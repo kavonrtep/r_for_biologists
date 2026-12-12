@@ -1,0 +1,23 @@
+---
+title: "Compare measurements"
+exercise_id: compare-measurements
+lesson_id: select-observations
+objectives: ["Identify measurements above a threshold."]
+minutes: 5
+difficulty: introductory
+assistance_mode: manual
+runtime: local
+status: draft
+---
+
+## Task
+
+State the inputs, expected result, and assistance mode. Include code that runs in a clean local R session.
+
+## Hint
+
+Ask a question that helps the student identify the next operation.
+
+## Check your result
+
+Describe feedback for a correct answer and a common mistake. Explain how to retry.

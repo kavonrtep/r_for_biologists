@@ -1,0 +1,25 @@
+---
+title: "Select observations"
+lesson_id: select-observations
+description: "Filter a vector of measurements."
+minutes: 15
+prerequisites: [vectors]
+objectives: ["Use a logical condition to select observations."]
+status: draft
+---
+
+## Worked example
+
+Explain the biological question, show the R expression, and give its expected output.
+
+## Manual practice
+
+Ask students to predict a result, run their code, and explain any difference.
+
+## Check the interpretation
+
+Include a flawed expression or conclusion. Give a check that distinguishes it from the correct result.
+
+## Apply it
+
+Link the related exercise, project inputs, success criteria, and next lesson. Credit any adapted material and record its revision in the migration inventory.
