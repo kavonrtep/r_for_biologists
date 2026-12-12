@@ -1,0 +1,9 @@
+name: r-course-bioinformatics
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=4.5
+  - bioconductor-biostrings
+  - bioconductor-genomicranges

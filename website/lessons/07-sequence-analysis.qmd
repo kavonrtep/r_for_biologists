@@ -36,3 +36,5 @@ A script reports 0.60 and another reports 0.75. Explain the denominators that pr
 With Biostrings installed, use letterFrequency(DNAStringSet('ACNGC'), letters = c('A','C','G','T')) and compare the counts to the manual result. Record the package version and ambiguity convention.
 
 Continue to [Trace an interval boundary](08-genomic-ranges.qmd).
+
+Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.

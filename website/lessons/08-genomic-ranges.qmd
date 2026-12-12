@@ -37,3 +37,5 @@ A colleague converts both ends by adding one. Compare the resulting widths with 
 With GenomicRanges installed, build two GRanges on a toy chromosome using the converted coordinates. Check findOverlaps on the original and modified pairs, and record the strand policy.
 
 Continue to [Audit a multivariate analysis](09-complex-analysis.qmd).
+
+Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.

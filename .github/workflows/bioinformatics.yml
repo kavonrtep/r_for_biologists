@@ -1,0 +1,21 @@
+name: Check sequence and interval examples
+on:
+  push:
+    branches: [main]
+    paths: ['examples/bioinformatics/**', '.github/workflows/bioinformatics.yml']
+  pull_request:
+    paths: ['examples/bioinformatics/**', '.github/workflows/bioinformatics.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: examples/bioinformatics/environment.yml
+          activate-environment: r-course-bioinformatics
+      - shell: bash -el {0}
+        run: Rscript --vanilla examples/bioinformatics/checks.R
