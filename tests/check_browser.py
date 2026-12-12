@@ -17,18 +17,25 @@ def check_browser(engine, base):
     page.goto(base)
     page.get_by_role("link", name="first lesson", exact=True).click()
     page.get_by_role("link", name="three R exercises").click()
-    section = page.locator("section#assign-a-sampling-time")
-    editor = section.locator(".cm-content")
-    expect(editor).to_be_visible(timeout=120_000)
-    for value, feedback in [
-        ("15", "Store the numeric duration in interval, then return it."),
-        ("30", "The interval is 30 minutes."),
-    ]:
-        editor.fill(f"interval <- {value}\ninterval")
-        editor.press("Control+Enter")
-        expect(section.get_by_text(feedback, exact=True)).to_be_visible(timeout=120_000)
+    exercises = [
+        ("assign-a-sampling-time", "interval <- 15\ninterval", "Store the numeric duration in interval, then return it.",
+         "interval <- 30\ninterval", "The interval is 30 minutes."),
+        ("subtract-the-blank", "c(0.12, 0.18, 0.27)", "Check the subtraction and return one corrected value per reading.",
+         "c(0.12, 0.18, 0.27) - 0.02", "All three readings are corrected."),
+        ("select-observation-times", "c(30, 60)", "Check the boundary at 0.20 and return time in minutes.",
+         "60", "Only the last measurement exceeds 0.20."),
+    ]
+    for section_id, wrong, hint, right, success in exercises:
+        section = page.locator(f"section#{section_id}")
+        editor = section.locator(".cm-content")
+        expect(editor).to_be_visible(timeout=120_000)
+        for code, feedback in ((wrong, hint), (right, success)):
+            editor.fill(code)
+            editor.press("Control+Enter")
+            expect(section.get_by_text(feedback, exact=True)).to_be_visible(timeout=120_000)
     page.reload()
-    expect(editor).to_contain_text("______", timeout=120_000)
+    expect(page.locator("section#select-observation-times .cm-content")).to_contain_text(
+        "______", timeout=120_000)
     page.get_by_role("link", name="growth project", exact=True).click()
     with page.expect_download() as download:
         page.get_by_role("link", name="Download the starter", exact=False).click()
