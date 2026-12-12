@@ -21,6 +21,9 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.11.9'
+      - name: Install Quarto Live
+        working-directory: website
+        run: quarto add r-wasm/quarto-live@v0.2.0 --no-prompt
       - name: Validate and render
         shell: bash -el {0}
         run: |

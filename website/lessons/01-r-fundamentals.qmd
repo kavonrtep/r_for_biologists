@@ -1,0 +1,46 @@
+---
+title: "Read a growth curve in R"
+lesson_id: r-fundamentals
+description: "Find the first observation above a threshold and explain the limits of that estimate."
+minutes: 35
+prerequisites: []
+objectives: ["Assign values to named objects", "Select times with a logical condition", "Distinguish a measurement from an inferred crossing time"]
+status: draft
+---
+
+At which measurement did a culture first exceed an optical density of 0.20? Start with four invented readings. Work manually through the predictions. You can ask a tutor to explain an error after you have tried running your code.
+
+## From console to script
+
+Type the following lines into the R console. The arrow saves a value under a name. The function `c()` collects values into a vector. Each time and reading at the same position describe one observation.
+
+```r
+minutes <- c(0, 30, 60, 90)
+od <- c(0.10, 0.16, 0.25, 0.38)
+od[2]
+# [1] 0.16
+```
+
+Which time belongs to that second reading? Predict the result of `minutes[2]` before you run it. Save the two assignments in a file named `curve.R` so you can recreate the objects in a fresh session.
+
+## Select the matching times
+
+```r
+above <- od > 0.20
+above
+# [1] FALSE FALSE TRUE TRUE
+minutes[above]
+# [1] 60 90
+```
+
+Compare the two selected times with the last time the reading was below 0.20. The first observed reading above the threshold is at 60 minutes. These observations leave the exact crossing time unknown.
+
+## Debug the claim
+
+A colleague writes `minutes[od > 0.20][2]` and reports the first crossing at 90 minutes. Predict what each pair of brackets returns. Change the index, run the expression again, and explain why the result changed. Then raise the threshold to 0.50. Inspect the selected vector before trying to extract its first element.
+
+## Practise and apply
+
+Complete the [three R exercises](../exercises/growth-vectors.qmd), then download the [two-culture starter](../projects/index.qmd). Save a plot and explain whether repeated time points increase the number of independent cultures. Use `?Extract` in R to look up indexing.
+
+The question follows the theme of the [legacy introductory assignment](https://github.com/kavonrtep/r_intro/blob/a8ba2348c65f039c7f284a5d5274d5dcbb8e71b5/01_Introduction/Assignment_1.md). All worked numbers on this page are synthetic.

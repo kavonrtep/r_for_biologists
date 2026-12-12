@@ -2,7 +2,7 @@
 title: Lessons
 ---
 
-The following modules are planned. While the first lesson is in development, try [running R locally](../setup/index.qmd).
+Begin with [Read a growth curve in R](01-r-fundamentals.qmd). This lesson is available for instructor review. The remaining modules below are planned.
 
 | Modules | What you will practise |
 |---|---|

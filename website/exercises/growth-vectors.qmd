@@ -1,0 +1,88 @@
+---
+title: "Practise assignment, arithmetic, and indexing"
+exercise_id: growth-vectors
+lesson_id: r-fundamentals
+objectives: ["Assign a number", "Subtract a blank from each reading", "Select times using optical density"]
+minutes: 10
+difficulty: introductory
+assistance_mode: manual
+runtime: browser
+status: draft
+format: live-html
+engine: knitr
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Use manual mode. Each editor starts independently. Replace the blank and run the code. If the browser runtime is unavailable, the local practice section below uses the same inputs and expected values.
+
+## Assign a sampling time
+
+Save 30 under the name `interval`, then print it.
+
+```{webr}
+#| exercise: sampling_interval
+interval <- ______
+interval
+```
+
+::: {.hint exercise="sampling_interval"}
+A number without quotation marks is numeric in R.
+:::
+
+```{webr}
+#| exercise: sampling_interval
+#| check: true
+ok <- isTRUE(all.equal(.result, 30)) &&
+  isTRUE(all.equal(.envir_result$interval, 30))
+list(correct = ok, message = if (ok) "The interval is 30 minutes." else "Store the numeric duration in interval, then return it.")
+```
+
+## Subtract the blank
+
+A blank well reads 0.02. Subtract that value from every reading.
+
+```{webr}
+#| exercise: subtract_blank
+od <- c(0.12, 0.18, 0.27)
+od - ______
+```
+
+::: {.hint exercise="subtract_blank"}
+R can subtract one number from every element of a vector.
+:::
+
+```{webr}
+#| exercise: subtract_blank
+#| check: true
+ok <- isTRUE(all.equal(.result, c(0.10, 0.16, 0.25)))
+list(correct = ok, message = if (ok) "All three readings are corrected." else "Check the subtraction and return one corrected value per reading.")
+```
+
+## Select observation times
+
+Return the times at which the readings strictly exceed 0.20.
+
+```{webr}
+#| exercise: select_times
+minutes <- c(0, 30, 60)
+od <- c(0.10, 0.20, 0.35)
+minutes[______]
+```
+
+::: {.hint exercise="select_times"}
+Build the condition from od and use it to index minutes.
+:::
+
+```{webr}
+#| exercise: select_times
+#| check: true
+ok <- isTRUE(all.equal(.result, 60))
+list(correct = ok, message = if (ok) "Only the last measurement exceeds 0.20." else "Check the boundary at 0.20 and return time in minutes.")
+```
+
+## Local practice
+
+In a fresh R console, create a numeric variable called `interval` equal to 30. Next create `od <- c(0.12, 0.18, 0.27)` and subtract the blank of 0.02. Expect three values, 0.10, 0.16, and 0.25. For the final task use `minutes <- c(0, 30, 60)` and `od <- c(0.10, 0.20, 0.35)`. Your result should contain only 60. Change the middle reading to 0.21 and explain why the result changes.
+
+Continue to the [growth project](../projects/index.qmd).

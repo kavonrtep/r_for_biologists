@@ -19,7 +19,13 @@ quarto --version
 Rscript --vanilla -e 'print(R.version.string)'
 ```
 
-On Ubuntu, an alternative to Conda is `sudo apt install r-base python3 python3-yaml` plus the same Quarto CLI. Use the system Python with this option. The foundation pages need only base R.
+On Ubuntu, an alternative to Conda is `sudo apt install r-base r-cran-knitr r-cran-rmarkdown python3 python3-yaml` plus the same Quarto CLI. Use the system Python with this option. The foundation pages need only base R.
+
+Install the pinned Quarto Live extension once from the site directory:
+
+```bash
+(cd website && quarto add r-wasm/quarto-live@v0.2.0 --no-prompt)
+```
 
 ## Preview and check the site
 

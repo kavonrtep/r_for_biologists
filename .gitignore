@@ -5,3 +5,4 @@ website/downloads/
 .Rhistory
 .RData
 __pycache__/
+website/_extensions/r-wasm/
