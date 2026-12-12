@@ -2,17 +2,17 @@
 
 Students use Positron Desktop on their own computer. The proposed connection is **Positron Remote SSH** to a Linux VPS. The student's project directory, R process, Git working tree, and Quarto render all live on the VPS. The course site and webR exercises open in the student's local browser. Positron installs its matching headless component on first connection. [Positron Remote SSH](https://positron.posit.co/remote-ssh.html)
 
-## Size the first pilot
+## Classroom VPS baseline
 
-| Resource | Single active learner, proposed trial |
+| Resource | Configuration for the VPS pilot |
 |---|---|
 | OS and architecture | Debian 13 stable, amd64, to match the architecture tested on the Ubuntu reference host. Confirm the chosen image with a real Remote SSH connection. [Debian release information](https://www.debian.org/releases/trixie/) |
-| Compute | Start with 2 vCPU and 4 GiB RAM for introductory R work. Posit specifies 2 GB for the remote component and recommends at least 4 GB for realistic work. [Positron system requirements](https://positron.posit.co/remote-ssh.html#system-requirements) |
-| Storage | Start with 30 GiB persistent SSD for the OS, first environment, package cache, and one home directory. The introductory course Conda prefix occupies about 1.7 GiB on the test host. Measure advanced environments and actual student files separately. |
+| Compute | 4 vCPU and 8 GiB RAM. |
+| Storage | Allow approximately 80 GB of free space on persistent SSD. Check the available column with `df -h` on the filesystem that will hold the course environments and student projects. The introductory course Conda prefix occupies about 1.7 GiB on the test host. Measure advanced environments and actual student files separately. |
 | Access | One ordinary Linux account and persistent private home per learner. Set up SSH authentication, an executable home for the remote component, and SSH forwarding for previewing a local Shiny app. Give students the hostname, account name, and verified host fingerprint. |
 | Network | Provide SSH access from student machines. Test HTTPS access for the remote component, Conda packages, and course downloads. Test webR from the classroom browser network. |
 
-These are pilot allocations. For a shared VPS, measure memory before students connect, then measure several simultaneous Positron sessions while each renders the sample report. Repeat with the largest assigned analysis or Shiny task. Record peak memory, swap activity, elapsed render time, and disk growth. Size the shared host from the expected simultaneous users plus operating-system and workload headroom. Include package caches and student projects in the storage budget. Class size and concurrency are still open.
+For a shared VPS, measure memory before students connect, then measure several simultaneous Positron sessions while each renders the sample report. Repeat with the largest assigned analysis or Shiny task. Record peak memory, swap activity, elapsed render time, and disk growth. Size the shared host from the expected simultaneous users plus operating-system and workload headroom. Include package caches and student projects in the storage budget. Class size and concurrency are still open.
 
 ## Prepare a Debian image
 
