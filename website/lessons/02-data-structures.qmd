@@ -12,7 +12,7 @@ objectives:
 status: draft
 ---
 
-A spreadsheet exported from a plate reader contains a blank reading. An identifier like 001 must survive the round trip through a text file. Inspect the types before calculating a mean.
+A plate reader exported one missing reading, written as `NA` in the CSV. An identifier like 001 must survive the round trip through a text file. Inspect the types before calculating a mean.
 
 ## Worked example
 
@@ -39,6 +39,6 @@ Try [three checked exercises](../exercises/data-checks.qmd) before continuing.
 
 ## Apply it
 
-Write the validated table to a temporary CSV without row names. Read it back using the same schema and check identifiers and missing values.
+Write the validated table with `write.csv(plate, "plate.csv", row.names = FALSE)`. Read the file back using the same column types. Check that the first ID is still the three-character string `"001"` and the missing reading still belongs to `"002"`. Explain why the two observed readings have a mean of 0.21, while replacing the missing value with zero gives 0.14.
 
 Continue to [Turn a calculation into a tested function](03-functions-testing.qmd).

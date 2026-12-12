@@ -41,6 +41,8 @@ A colleague writes `minutes[od > 0.20][2]` and reports the first crossing at 90 
 
 ## Practise and apply
 
-Complete the [three R exercises](../exercises/growth-vectors.qmd), then download the [two-culture starter](../projects/index.qmd). Save a plot and explain whether repeated time points increase the number of independent cultures. Use `?Extract` in R to look up indexing.
+Allow 35 minutes for the core lesson, including the [three R exercises](../exercises/growth-vectors.qmd). Before moving on, explain why the first observed time above 0.20 is 60 minutes and what the 30-minute sampling interval leaves uncertain.
+
+For a separate 35-minute project, download the [two-culture starter](../projects/index.qmd). Save a plot and explain whether repeated time points increase the number of independent cultures. Use `?Extract` in R to look up indexing.
 
 The question follows the theme of the [legacy introductory assignment](https://github.com/kavonrtep/r_intro/blob/a8ba2348c65f039c7f284a5d5274d5dcbb8e71b5/01_Introduction/Assignment_1.md). All worked numbers on this page are synthetic.

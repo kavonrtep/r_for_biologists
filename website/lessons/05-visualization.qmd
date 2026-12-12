@@ -35,6 +35,6 @@ Suppose the three values per condition were repeated measurements of one plant. 
 
 ## Apply it
 
-Save a labeled plot and a caption stating the experimental unit, the group sizes, and the units of height.
+In Positron, run the plot and inspect the **Plots** pane. Export the plot as `plant-heights.png`, reopen it, and count the six points. Write a caption giving the unit of height, the number of plants in each group, and which group has the larger spread. Check your caption against the observed ranges, 4–6 cm in shade and 6–12 cm in sun.
 
 Continue to [Report a paired effect](06-statistics-reporting.qmd).

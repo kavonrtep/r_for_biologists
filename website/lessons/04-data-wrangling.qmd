@@ -29,10 +29,20 @@ Reorder the metadata rows and rerun. Check that the summary is unchanged. With d
 
 ## Review the reasoning
 
-Append a second metadata record for B and inspect the row count after merging. Which group's mean changes? Decide what evidence would justify resolving the duplicate.
+Predict what happens if the same metadata row for B appears twice. Leave `samples` intact and create a faulty copy:
+
+```r
+repeated <- rbind(samples, samples[samples$id == "B", ])
+expanded <- merge(reads, repeated, by = "id")
+table(expanded$id)
+# A B C
+# 1 2 1
+```
+
+Calculate the light-group mean from `expanded`. B's reading of 0.3 now enters twice, so the apparent mean falls from 0.35 to about 0.333. The experiment still contains two light samples. Explain why checking for duplicate IDs before the join catches an error that a plausible mean can hide.
 
 ## Apply it
 
-Export a table with group means and sample counts. Verify a known group manually before using its summary in a figure.
+Return to the validated `joined` table. Use `table(joined$group)` to check the counts. Export a CSV with one row per group, its count, and its mean. Check that the light row contains two samples and a mean of 0.35.
 
 Continue to [Plot the observations behind a mean](05-visualization.qmd).
