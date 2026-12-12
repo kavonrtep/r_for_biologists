@@ -6,20 +6,9 @@ title: Setup
 
 For browser practice, open the [first lesson](../lessons/01-r-fundamentals.qmd) and follow its exercise link. You can try the three tasks before installing anything.
 
-## Use Positron with the classroom VPS
-
-Once the instructor supplies your SSH account, open Positron Desktop on your computer. In the Command Palette, run **Remote SSH: Show Remote Menu**, then **Connect to Host**. Use the account and hostname supplied by the instructor. Open your project folder in the remote window. The R console and terminal in that window work with files on the VPS. [Positron Remote SSH guide](https://positron.posit.co/remote-ssh.html)
-
-Download the growth ZIP **on the VPS**. From your home directory in the remote terminal, run:
-
-```bash
-curl -fLO https://kavonrtep.github.io/r_for_biologists/downloads/bacterial-growth-0.1.1.zip
-unzip bacterial-growth-0.1.1.zip
-```
-
-Open the extracted folder in Positron, select the course R interpreter supplied by the instructor, then follow **Check the downloaded project** below.
-
 ## Work on the local test machine
+
+Use the installed Positron and course R environment for current lessons. On the prepared test host, open the growth project from the course repository with `positron .pilot/bacterial-growth`, then continue to [Check the downloaded project](#check-the-downloaded-project).
 
 For a standalone installation, you need R and Git on the computer running the analysis. If you have Conda and need a local environment, run these commands in a **terminal**:
 
@@ -49,3 +38,16 @@ If you installed R with Conda and your terminal cannot find `Rscript`, run `cond
 Each task names an assistance mode. In **manual** mode, write and explain the code yourself. In **tutor** mode, first run your attempt, then ask for a hint or an explanation of the error. In **collaborator** mode, you can request help with a selected function or test. In **agent** mode, supply the scientific question, allowed changes, and acceptance checks before delegating work. Inspect the diff and run your own test afterwards.
 
 Use only the exercise folder and its public teaching data with an assistant. Keep credentials and unpublished research out of prompts. You can complete the first project using R help and the hints in the task sheet.
+
+## Later, connect to the classroom VPS
+
+Once the instructor supplies your SSH account, open Positron Desktop on your computer. In the Command Palette, run **Remote SSH: Show Remote Menu**, then **Connect to Host**. Use the account and hostname supplied by the instructor. Open your project folder in the remote window. The R console and terminal in that window work with files on the VPS. [Positron Remote SSH guide](https://positron.posit.co/remote-ssh.html)
+
+Download the growth ZIP **on the VPS**. From your home directory in the remote terminal, run:
+
+```bash
+curl -fLO https://kavonrtep.github.io/r_for_biologists/downloads/bacterial-growth-0.1.1.zip
+unzip bacterial-growth-0.1.1.zip
+```
+
+Open the extracted folder in Positron, select the course R interpreter supplied by the instructor, then follow [Check the downloaded project](#check-the-downloaded-project).
