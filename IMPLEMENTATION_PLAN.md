@@ -1,0 +1,42 @@
+# R for Biologists implementation plan
+
+The first release should let a student read one lesson, practise R in the browser, and run a downloaded growth-analysis project independently. Build and verify that journey before scaling to the rest of the course. Ticket IDs and milestone names below follow [PRD section 16](PRD_R_for_Biologists.md#16-delivery-roadmap-and-prioritized-implementation-backlog).
+
+## Starting point
+
+The owner selected [kavonrtep/r_for_biologists](https://github.com/kavonrtep/r_for_biologists) for the course. The workspace contains the PRD and contributor guide. Its Git metadata is read-only and Git does not recognize a work tree. In a writable checkout, inspect any existing remotes with `git remote -v`. For an uninitialized directory, run `git init -b main` first. If `origin` is absent, configure and verify it:
+
+```sh
+git remote add origin https://github.com/kavonrtep/r_for_biologists.git
+git remote get-url origin
+```
+
+Git, Python 3, and Rscript are on the current PATH. Quarto must be installed before the first local render.
+
+## M0 — Establish the site foundation
+
+| Order | Work and deliverables | Acceptance check |
+|---|---|---|
+| 1 · B01 | Retain the root PRD and AGENTS.md. Add a README with setup and preview instructions, ignore generated output, and record the tested tool versions and Pages assumptions in `docs/decisions/`. | Follow the README in a clean checkout and confirm the documented tools resolve. |
+| 2 · B02 | Create the Quarto project in `website/` with a home page, navigation, search, and clear content status. Use source-relative links. | Run `quarto preview website` and `quarto render website`. Follow core navigation under the expected project path, `/r_for_biologists/`. |
+| 3 · B03 | Add PR validation and a Pages workflow that packages the rendered site. Document the deployment procedure and confirm Pages eligibility before enabling publication. | Reproduce the build locally, check internal links and assets, and inspect the artifact for unintended files. Verify CI on the first authorized PR. |
+| 4 · B04 | Add lesson and exercise templates, define required metadata, and start `docs/migration.tsv` with legacy source paths, revisions, rights status, and adaptation decisions. | Validate a sample entry and confirm missing required fields are reported. |
+
+B03 and B04 can proceed independently after B02. Close M0 when the clean render, navigation, and documented build pass (WEB-01, WEB-03, NFR-01, NFR-02).
+
+## M1 — Deliver the first student journey
+
+1. **Lesson and exercises (B05–B06).** Review the legacy introduction and growth dataset for attribution and redistribution. Adapt one lesson with objectives and a flawed example to debug. Add three Quarto Live/webR exercises on assignment, vector operations, and subsetting, each with a hint, a value-based check, and a local fallback.
+2. **Portable starter (B07–B08).** Package the reviewed data, tasks, setup check, and student agent instructions in a manifest-driven ZIP. Verify the checksum, extract into a fresh directory outside the checkout, and run the README steps in a clean R session.
+3. **End-to-end verification (B09–B10).** Link the starter from the project page. In Chromium and Firefox, verify correct and incorrect answers, reset, fallback, download, and independent project setup. After authorized deployment, repeat on the actual Pages URL. Until then, record local results and leave hosted verification open.
+
+## Teaching releases
+
+| Milestone | Build | Exit evidence |
+|---|---|---|
+| M2 · B11–B13 | Adapt lessons 2–5, build catalogues and references, and pilot IDE and agent setup. | First five lessons reviewed for pacing, links tested, and setup reproduced in a student environment. |
+| M3 · B14–B15 | Add lessons 6–9, reproducible analyses, the assemblyQC starter, versioned project archives, and capstone specifications. | Clean-session reference analyses pass and downloaded release assets match their checksums. |
+| M4 · B16–B18 | Build the assemblyQC package, reuse its tested functions in a Shiny app, and prepare the final defense and rubric. | Package checks pass, app outputs match known examples, and the instructor approves the assessment and scope of all 12 modules. |
+| M5 · B19 | Select optional enhancements using teaching feedback. Candidates include Shinylive demos and randomized exercises. | Validate each chosen addition in the student environment. Obtain consent before publishing student work. |
+
+Resolve licensing and data rights before publication. Confirm teaching hours, prerequisites, and student tool access before expanding the curriculum. Set assessment and submission policy with the instructor before collecting student work.
