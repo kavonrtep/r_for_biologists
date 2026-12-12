@@ -30,9 +30,15 @@ def check_browser(engine, base):
         editor = section.locator(".cm-content")
         expect(editor).to_be_visible(timeout=120_000)
         for code, feedback in ((wrong, hint), (right, success)):
-            editor.fill(code)
+            editor.click()
+            editor.press("Control+a")
+            page.keyboard.insert_text(code)
             editor.press("Control+Enter")
-            expect(section.get_by_text(feedback, exact=True)).to_be_visible(timeout=120_000)
+            try:
+                expect(section.get_by_text(feedback, exact=True)).to_be_visible(timeout=60_000)
+            except AssertionError:
+                print(f"{engine.name}, {section_id}: {section.inner_text()}", flush=True)
+                raise
     page.reload()
     expect(page.locator("section#select-observation-times .cm-content")).to_contain_text(
         "______", timeout=120_000)
