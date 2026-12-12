@@ -36,11 +36,11 @@ B03 and B04 can proceed independently after B02. Close M0 when the clean render,
 | M4 · B16–B18 | Build the assemblyQC package, reuse its tested functions in a Shiny app, and prepare the final defense and rubric. | Package checks pass, app outputs match known examples, and the instructor approves the assessment and scope of all 12 modules. |
 | M5 · B19 | Select optional enhancements using teaching feedback. Candidates include Shinylive demos and randomized exercises. | Validate each chosen addition in the student environment. Obtain consent before publishing student work. |
 
-Resolve licensing and data rights before publication. Confirm teaching hours, prerequisites, and student tool access before expanding the curriculum. Set assessment and submission policy with the instructor before collecting student work.
+The instructor approved MIT for original code and CC BY 4.0 for original lessons and synthetic data. Review third-party data rights before including new inputs. Confirm teaching hours, prerequisites, and student tool access before expanding the curriculum. Set assessment and submission policy with the instructor before collecting student work.
 
 ## Delivery record
 
-- **M1.** The first lesson, three checked browser tasks, local fallback, and synthetic growth starter are implemented. The starter is reproducible across successive builds from a reviewed file list and smoke-tested in isolation. Chromium and Firefox completed the exercise and download journey in CI. Public Pages deployment and its hosted recheck await the publication decision.
+- **M1.** The first lesson, three checked browser tasks, local fallback, and synthetic growth starter are implemented. The starter is reproducible across successive builds from a reviewed file list and smoke-tested in isolation. Chromium and Firefox completed the exercise and download journey in CI. Public Pages deployment and its hosted recheck await the first manual deployment.
 - **M2.** Lessons 2–5, six additional browser tasks, metadata-driven listings, and the teaching environment pilot protocol are in the repository. The pilot and instructor review of pacing require classroom input.
 - **M3.** Lessons 6–9, portable assembly starter, plant trait reference analysis, Bioconductor checks, capstone options, and tagged release workflow are implemented. Publishing a versioned release awaits approval. Legacy data requiring redistribution review remain outside the bundles.
 - **M4.** Lessons 10–12, the worked assemblyQC package, Shiny application, test suite, and practice defense are available for review. Package and reactive-server checks passed in CI. Assessment weights, private submission route, and teaching readiness require instructor approval.

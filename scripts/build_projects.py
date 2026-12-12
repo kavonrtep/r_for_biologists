@@ -37,11 +37,16 @@ def build(project, output):
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
         archive = stage / filename
+        sources = {name: root / name for name in allowed}
+        for name in ("LICENSE.md", "LICENSES/MIT.txt", "LICENSES/CC-BY-4.0.txt"):
+            if name in sources:
+                raise ValueError(f"{slug}: reserved shared license path {name}")
+            sources[name] = Path(name)
         with ZipFile(archive, "w") as bundle:
-            for name in sorted(allowed):
+            for name, source in sorted(sources.items()):
                 entry = ZipInfo(f"{slug}/{name}")
                 entry.external_attr = 0o100644 << 16
-                bundle.writestr(entry, (root / name).read_bytes(), compress_type=ZIP_DEFLATED)
+                bundle.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED)
         with ZipFile(archive) as bundle:
             bundle.extractall(stage)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"], cwd=stage / slug, check=True)

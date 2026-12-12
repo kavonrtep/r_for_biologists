@@ -46,7 +46,11 @@ python3 scripts/check_site.py --site website/_site
 
 Add site pages under `website/`. Copy the appropriate file from `templates/` for a new lesson or exercise. Keep IDs stable, declare the assistance mode on exercises, and record adaptations in `docs/migration.tsv`.
 
-Pull requests and pushes to main run validation. For an authorized release, enable GitHub Actions as the repository's Pages source and manually run **Validate course site and publish Pages** on main. Check navigation at the project URL after deployment.
+### Publish a GitHub Pages preview
+
+1. Open [Settings → Pages](https://github.com/kavonrtep/r_for_biologists/settings/pages). Under **Build and deployment → Source**, select **GitHub Actions**. This is a one-time setting.
+2. Open the [Validate course site and publish Pages workflow](https://github.com/kavonrtep/r_for_biologists/actions/workflows/pages.yml). Click **Run workflow**, choose **main**, then click the green **Run workflow** button.
+3. Wait for both **build** and **deploy** to turn green. Open the [published course](https://kavonrtep.github.io/r_for_biologists/). Repeat step 2 whenever you want to publish changes from main.
 
 See the [implementation plan](IMPLEMENTATION_PLAN.md), [course requirements](PRD_R_for_Biologists.md), and [environment decision](docs/decisions/0001-course-environment.md).
 
@@ -55,3 +59,7 @@ See the [implementation plan](IMPLEMENTATION_PLAN.md), [course requirements](PRD
 All twelve lesson drafts are under `website/lessons/`. Run `python3 scripts/check_examples.py` to execute each lesson's worked R blocks in a clean session. The first three lessons include interactive practice and local alternatives. Both project archives are built from the allowlists in `manifests/projects.yml`. Advanced package and Shiny dependencies have a separate environment in `examples/environment.yml`.
 
 Before a classroom release, complete the [student environment pilot](docs/student-environment-pilot.md) and review lesson objectives, data attribution, and assessment expectations. For an approved release, tag the reviewed commit with a version such as `course-v0.1.0`, then run **Release versioned student projects** on main with that tag. The workflow builds from the tag and publishes ZIPs with checksums.
+
+## Licenses
+
+Original code and code examples use MIT. Original lessons and synthetic teaching data use CC BY 4.0. See the [license terms and attribution](LICENSE.md).

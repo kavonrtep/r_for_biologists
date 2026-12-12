@@ -45,7 +45,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="growth project", exact=True).click()
     with page.expect_download() as download:
         page.get_by_role("link", name="Download the starter", exact=False).click()
-    assert download.value.suggested_filename == "bacterial-growth-0.1.0.zip"
+    assert download.value.suggested_filename == "bacterial-growth-0.1.1.zip"
     page.close()
     fallback = browser.new_page(java_script_enabled=False)
     fallback.goto(base + "exercises/growth-vectors.html")

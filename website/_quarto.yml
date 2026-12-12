@@ -9,6 +9,8 @@ website:
   site-url: https://kavonrtep.github.io/r_for_biologists/
   repo-url: https://github.com/kavonrtep/r_for_biologists
   search: true
+  page-footer:
+    center: "© 2026 R for Biologists contributors · [Original code: MIT](https://github.com/kavonrtep/r_for_biologists/blob/main/LICENSES/MIT.txt) · [Lessons and synthetic data: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
   navbar:
     left:
       - lessons/index.qmd

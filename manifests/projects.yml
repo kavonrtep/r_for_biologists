@@ -1,6 +1,6 @@
 projects:
   - id: bacterial-growth
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -11,7 +11,7 @@ projects:
       - scripts/check_setup.R
       - scripts/explore.R
   - id: assembly-qc
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md

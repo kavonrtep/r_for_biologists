@@ -3,6 +3,6 @@ Title: Summarise Contig Lengths for Teaching
 Version: 0.1.0
 Authors@R: person("R for Biologists", "Contributors", email = "kavonrtep@users.noreply.github.com", role = c("aut", "cre"))
 Description: Small worked examples of contiguity metrics for positive integer contig lengths.
-License: file LICENSE
+License: MIT + file LICENSE
 Encoding: UTF-8
 Suggests: testthat, shiny
