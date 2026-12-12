@@ -1,0 +1,39 @@
+name: Check published student journey
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-published.yml']
+  workflow_run:
+    workflows: ['Validate course site and publish Pages']
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'workflow_dispatch' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: r-for-biologists
+      - name: Rebuild reference downloads and verify the published course
+        shell: bash -el {0}
+        run: |
+          python scripts/build_projects.py --target pages
+          python -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/browser/bin/playwright" install --with-deps chromium firefox
+          "$RUNNER_TEMP/browser/bin/python" tests/check_browser.py --base-url https://kavonrtep.github.io/r_for_biologists/

@@ -1,5 +1,9 @@
 """Exercise the rendered student journey on a server mounted at the project path."""
+import argparse
+import hashlib
 import os
+import subprocess
+from zipfile import ZipFile
 from pathlib import Path
 import tempfile
 from functools import partial
@@ -45,7 +49,25 @@ def check_browser(engine, base):
     page.get_by_role("link", name="growth project", exact=True).click()
     with page.expect_download() as download:
         page.get_by_role("link", name="Download the starter", exact=False).click()
-    assert download.value.suggested_filename == "bacterial-growth-0.1.1.zip"
+    archive_name = download.value.suggested_filename
+    assert archive_name == "bacterial-growth-0.1.1.zip"
+    expected_archive = Path("website/downloads") / archive_name
+    downloaded = download.value.path()
+    digest = hashlib.sha256(downloaded.read_bytes()).hexdigest()
+    assert digest == hashlib.sha256(expected_archive.read_bytes()).hexdigest()
+    checksum = page.request.get(base + "downloads/" + archive_name + ".sha256")
+    assert checksum.ok and checksum.text().split() == [digest, archive_name]
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        project = Path(workspace) / "bacterial-growth"
+        for script in ("scripts/check_setup.R", "scripts/explore.R"):
+            subprocess.run(["Rscript", "--vanilla", script], cwd=project, check=True)
+        subprocess.run(["git", "init", "--quiet"], cwd=project, check=True)
+        subprocess.run(["git", "add", "."], cwd=project, check=True)
+        subprocess.run(["git", "-c", "user.name=Course pilot", "-c",
+                        "user.email=pilot@example.invalid", "commit", "--quiet",
+                        "-m", "Start growth analysis"], cwd=project, check=True)
     page.close()
     fallback = browser.new_page(java_script_enabled=False)
     fallback.goto(base + "exercises/growth-vectors.html")
@@ -53,14 +75,26 @@ def check_browser(engine, base):
     browser.close()
 
 
+def check_browsers(base):
+    with sync_playwright() as pw:
+        for engine in (pw.chromium, pw.firefox):
+            check_browser(engine, base)
+            print(f"{engine.name}: verified student journey at {base}", flush=True)
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-url", help="Test a published site instead of the local render")
+    args = parser.parse_args()
+    if args.base_url:
+        check_browsers(args.base_url.rstrip("/") + "/")
+        raise SystemExit(0)
+
     with tempfile.TemporaryDirectory() as root:
         os.symlink(Path("website/_site").resolve(), Path(root) / "r_for_biologists")
         handler = partial(SimpleHTTPRequestHandler, directory=root)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             Thread(target=server.serve_forever, daemon=True).start()
             base = f"http://127.0.0.1:{server.server_port}/r_for_biologists/"
-            with sync_playwright() as pw:
-                for engine in (pw.chromium, pw.firefox):
-                    check_browser(engine, base)
+            check_browsers(base)
             server.shutdown()

@@ -33,6 +33,7 @@ jobs:
           quarto render website
           python scripts/check_site.py --site website/_site
       - name: Test exercises and downloads in Chromium and Firefox
+        shell: bash -el {0}
         run: |
           python3 -m venv "$RUNNER_TEMP/browser"
           "$RUNNER_TEMP/browser/bin/pip" install playwright==1.56.0
