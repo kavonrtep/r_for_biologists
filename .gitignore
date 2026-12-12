@@ -6,3 +6,5 @@ website/downloads/
 .RData
 __pycache__/
 website/_extensions/r-wasm/
+
+/.pilot/

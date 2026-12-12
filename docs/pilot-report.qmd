@@ -1,0 +1,14 @@
+---
+title: "Growth starter environment check"
+format: html
+---
+
+Render this report from the extracted bacterial-growth folder. The table contains synthetic measurements.
+
+```{r}
+growth <- read.delim("data/growth.tsv")
+culture <- subset(growth, replicate == "A")
+stopifnot(nrow(culture) == 4L, all(diff(culture$minutes) > 0))
+plot(od600 ~ minutes, culture, type = "b", xlab = "Time (min)", ylab = "OD600")
+R.version.string
+```

@@ -6,7 +6,22 @@ title: Setup
 
 For browser practice, open the [first lesson](../lessons/01-r-fundamentals.qmd) and follow its exercise link. You can try the three tasks before installing anything.
 
-For the downloadable growth project, you need R and Git on your computer. If your classroom already provides R, open the R console in your IDE. If you have Conda and need a local environment, run these two commands in a **terminal**:
+## Use Positron with the classroom VPS
+
+Once the instructor supplies your SSH account, open Positron Desktop on your computer. In the Command Palette, run **Remote SSH: Show Remote Menu**, then **Connect to Host**. Use the account and hostname supplied by the instructor. Open your project folder in the remote window. The R console and terminal in that window work with files on the VPS. [Positron Remote SSH guide](https://positron.posit.co/remote-ssh.html)
+
+Download the growth ZIP **on the VPS**. From your home directory in the remote terminal, run:
+
+```bash
+curl -fLO https://kavonrtep.github.io/r_for_biologists/downloads/bacterial-growth-0.1.1.zip
+unzip bacterial-growth-0.1.1.zip
+```
+
+Open the extracted folder in Positron, select the course R interpreter supplied by the instructor, then follow **Check the downloaded project** below.
+
+## Work on the local test machine
+
+For a standalone installation, you need R and Git on the computer running the analysis. If you have Conda and need a local environment, run these commands in a **terminal**:
 
 ```bash
 conda create -n r-growth --override-channels -c conda-forge r-base=4.5.3 git
@@ -22,7 +37,7 @@ mean(c(2, 4, 6))
 
 ## Check the downloaded project
 
-1. Download the [growth starter](../projects/index.qmd) and extract the ZIP. Open the extracted `bacterial-growth` directory in your IDE.
+1. If you have not already extracted it, download the [growth starter](../projects/index.qmd) and extract the ZIP on the machine running R. Open the extracted `bacterial-growth` directory in Positron.
 2. In the **R console**, run `file.exists("data/growth.tsv")`. Expect `TRUE`. If you see `FALSE`, use `getwd()` to inspect the working directory. Reopen the folder that contains `TASKS.md`.
 3. In a **terminal** in the same folder, run `Rscript --vanilla scripts/check_setup.R`. Look for “Eight observations are ready.”
 4. Run `Rscript --vanilla scripts/explore.R` and check the first row. Culture A starts at 0 minutes with an OD600 of 0.10. Follow the starter README to make your first Git commit, then open `TASKS.md`.
