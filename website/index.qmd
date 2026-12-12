@@ -1,0 +1,14 @@
+---
+title: R for Biologists
+subtitle: R programming and scientific computing for biologists
+---
+
+Learn to turn a biological question into an R analysis you can run, test, and explain. The course starts with vectors and tables and builds toward reproducible reports, R packages, and Shiny applications.
+
+## Start here
+
+If you are new to R, [check your setup](setup/index.qmd) and try the first console example. Then [explore the learning path](lessons/index.qmd).
+
+## Course status
+
+The course is in development. The first teaching release will pair an introductory lesson with three browser exercises and a downloadable bacterial-growth project.

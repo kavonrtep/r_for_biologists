@@ -1,0 +1,27 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: R for Biologists
+  site-url: https://kavonrtep.github.io/r_for_biologists/
+  repo-url: https://github.com/kavonrtep/r_for_biologists
+  search: true
+  navbar:
+    left:
+      - lessons/index.qmd
+      - exercises/index.qmd
+      - projects/index.qmd
+      - reference/index.qmd
+      - setup/index.qmd
+      - assessment/index.qmd
+    right:
+      - text: Source
+        href: https://github.com/kavonrtep/r_for_biologists
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-copy: true
+    code-overflow: wrap

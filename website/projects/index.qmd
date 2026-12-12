@@ -1,0 +1,5 @@
+---
+title: Projects
+---
+
+The first planned download is a bacterial-growth starter. You will use a table of time points and optical density measurements to compare growth curves and explain what the measurements can tell you. Its release will include data, tasks, and a setup check you can run in a separate project directory.

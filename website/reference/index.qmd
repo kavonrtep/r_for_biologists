@@ -1,0 +1,15 @@
+---
+title: Reference
+---
+
+## Select observations with a logical condition
+
+These three values are simulated optical density readings. Predict which values exceed 0.2 before running the example.
+
+```r
+od <- c(0.10, 0.20, 0.35)
+od[od > 0.20]
+# [1] 0.35
+```
+
+The comparison produces one logical value for each reading. Indexing keeps the readings where the condition is true. Change `>` to `>=` and explain which additional observation appears.

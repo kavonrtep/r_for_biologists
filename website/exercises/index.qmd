@@ -1,0 +1,5 @@
+---
+title: Exercises
+---
+
+Browser exercises are planned for the first lesson. You will assign values, calculate with vectors, and select observations using a logical condition. For practice today, open the [R reference example](../reference/index.qmd), predict its output, and check your prediction in R.

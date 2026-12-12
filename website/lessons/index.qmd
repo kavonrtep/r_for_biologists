@@ -1,0 +1,12 @@
+---
+title: Lessons
+---
+
+The following modules are planned. While the first lesson is in development, try [running R locally](../setup/index.qmd).
+
+| Modules | What you will practise |
+|---|---|
+| 1–3 · Fundamentals | Read a table, select observations, and write simple functions. |
+| 4–5 · Data analysis | Join tables, inspect missing values, and plot measurements. |
+| 6–9 · Scientific workflows | Report statistical results and work with sequences and genomic intervals. |
+| 10–12 · Research software | Test an R package, build a Shiny interface, and defend a reproducible project. |

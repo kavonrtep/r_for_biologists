@@ -1,0 +1,12 @@
+---
+title: Setup
+---
+
+To try the reference example, use an R console in your IDE or type `R --vanilla` in a terminal with R installed. At the R prompt, enter:
+
+```r
+mean(c(2, 4, 6))
+# [1] 4
+```
+
+If you see `4`, continue to [selecting observations](../reference/index.qmd). If your terminal cannot find R, activate your course environment and retry. Contributors can find Conda and Ubuntu setup commands in the [repository README](https://github.com/kavonrtep/r_for_biologists#readme).
