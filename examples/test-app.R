@@ -1,0 +1,12 @@
+app <- new.env()
+sys.source(system.file("shiny/app.R", package = "assemblyQC"), envir = app)
+shiny::testServer(app$server, {
+  session$setInputs(lengths = "10,8,2", minimum = 1)
+  stopifnot(metrics()$total_bp == 20, metrics()$l50 == 1)
+  session$setInputs(minimum = 5)
+  stopifnot(metrics()$total_bp == 18, metrics()$contigs == 2)
+  session$setInputs(minimum = 11)
+  stopifnot(inherits(try(metrics(), silent = TRUE), "try-error"))
+  session$setInputs(lengths = "4,-1", minimum = 1)
+  stopifnot(inherits(try(metrics(), silent = TRUE), "try-error"))
+})

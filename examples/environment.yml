@@ -1,0 +1,9 @@
+name: r-course-software
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - r-base=4.5.3
+  - r-testthat
+  - r-roxygen2
+  - r-shiny

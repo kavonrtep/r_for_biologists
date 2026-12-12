@@ -1,0 +1,26 @@
+name: Check assemblyQC teaching package
+on:
+  push:
+    branches: [main]
+    paths: ['examples/**', '.github/workflows/package.yml']
+  pull_request:
+    paths: ['examples/**', '.github/workflows/package.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: examples/environment.yml
+          activate-environment: r-course-software
+      - name: Build and check
+        shell: bash -el {0}
+        run: |
+          R CMD build examples/assemblyQC
+          R CMD check --no-manual --as-cran assemblyQC_0.1.0.tar.gz
+          R CMD INSTALL assemblyQC_0.1.0.tar.gz
+          Rscript --vanilla examples/test-app.R
