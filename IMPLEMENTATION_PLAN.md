@@ -4,14 +4,9 @@ The first release should let a student read one lesson, practise R in the browse
 
 ## Starting point
 
-The owner selected [kavonrtep/r_for_biologists](https://github.com/kavonrtep/r_for_biologists) for the course. The workspace contains the PRD and contributor guide. Its Git metadata is read-only and Git does not recognize a work tree. In a writable checkout, inspect any existing remotes with `git remote -v`. For an uninitialized directory, run `git init -b main` first. If `origin` is absent, configure and verify it:
+The course repository is [kavonrtep/r_for_biologists](https://github.com/kavonrtep/r_for_biologists). The initial commit is `6cd7eca`, and the local `main` branch tracks `origin/main` over SSH.
 
-```sh
-git remote add origin https://github.com/kavonrtep/r_for_biologists.git
-git remote get-url origin
-```
-
-Git, Python 3, and Rscript are on the current PATH. Quarto must be installed before the first local render.
+The local authoring environment uses Conda with R 4.5.3 and Python 3.13, plus Quarto 1.11.9 supplied by Positron. See the [README](README.md) for setup and build commands.
 
 ## M0 — Establish the site foundation
 
@@ -21,6 +16,8 @@ Git, Python 3, and Rscript are on the current PATH. Quarto must be installed bef
 | 2 · B02 | Create the Quarto project in `website/` with a home page, navigation, search, and clear content status. Use source-relative links. | Run `quarto preview website` and `quarto render website`. Follow core navigation under the expected project path, `/r_for_biologists/`. |
 | 3 · B03 | Add PR validation and a Pages workflow that packages the rendered site. Document the deployment procedure and confirm Pages eligibility before enabling publication. | Reproduce the build locally, check internal links and assets, and inspect the artifact for unintended files. Verify CI on the first authorized PR. |
 | 4 · B04 | Add lesson and exercise templates, define required metadata, and start `docs/migration.tsv` with legacy source paths, revisions, rights status, and adaptation decisions. | Validate a sample entry and confirm missing required fields are reported. |
+
+**Local implementation status.** B01–B04 are implemented. A clean source copy rendered seven pages, all seven appeared in the search index, and the internal link and asset check passed. The validators caught a missing assistance mode and a broken project-site link. Live preview verification remains open because the sandbox blocks listening on a local port. The first remote CI run and hosted Pages checks are pending.
 
 B03 and B04 can proceed independently after B02. Close M0 when the clean render, navigation, and documented build pass (WEB-01, WEB-03, NFR-01, NFR-02).
 

@@ -1,0 +1,44 @@
+# R for Biologists
+
+A Quarto course for biology students learning R through scientific questions, worked examples, and independent projects. The site foundation is available for local preview. The first lesson, browser exercises, and downloadable starter are planned for M1.
+
+## Set up the authoring environment
+
+From the repository root, create and activate a Conda environment:
+
+```bash
+conda env create --prefix ./.conda --file environment.yml
+conda activate ./.conda
+```
+
+Install Quarto CLI 1.11.9 separately. On Linux with Positron installed under `/usr/share/positron`, you can use its bundled CLI if the version matches:
+
+```bash
+export PATH="/usr/share/positron/resources/app/quarto/bin:$PATH"
+quarto --version
+Rscript --vanilla -e 'print(R.version.string)'
+```
+
+On Ubuntu, an alternative to Conda is `sudo apt install r-base python3 python3-yaml` plus the same Quarto CLI. Use the system Python with this option. The foundation pages need only base R.
+
+## Preview and check the site
+
+```bash
+python3 scripts/validate_content.py
+quarto preview website
+```
+
+Open the address printed by Quarto. Stop the preview with Ctrl+C. For a production render and internal link check, run:
+
+```bash
+quarto render website
+python3 scripts/check_site.py --site website/_site
+```
+
+## Contribute and publish
+
+Add site pages under `website/`. Copy the appropriate file from `templates/` for a new lesson or exercise. Keep IDs stable, declare the assistance mode on exercises, and record adaptations in `docs/migration.tsv`.
+
+Pull requests and pushes to main run validation. For an authorized release, enable GitHub Actions as the repository's Pages source and manually run **Validate course site and publish Pages** on main. Check navigation at the project URL after deployment.
+
+See the [implementation plan](IMPLEMENTATION_PLAN.md), [course requirements](PRD_R_for_Biologists.md), and [environment decision](docs/decisions/0001-course-environment.md).

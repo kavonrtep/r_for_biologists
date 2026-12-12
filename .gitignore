@@ -1,0 +1,7 @@
+.conda/
+.quarto/
+website/_site/
+website/downloads/
+.Rhistory
+.RData
+__pycache__/
