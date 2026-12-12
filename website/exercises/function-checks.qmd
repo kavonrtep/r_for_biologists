@@ -1,0 +1,81 @@
+---
+title: Test a function at its boundaries
+exercise_id: function-checks
+lesson_id: functions-testing
+objectives:
+- Test a function at its boundaries
+minutes: 10
+difficulty: introductory
+assistance_mode: manual
+runtime: browser
+status: draft
+format: live-html
+engine: knitr
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Work manually. Each editor starts with its own inputs. Replace the blank and run the code.
+
+## Count values strictly above two
+
+```{webr}
+#| exercise: boundary
+x <- c(1, 2, 3)
+sum(______)
+```
+
+::: {.hint exercise="boundary"}
+Use a strict comparison so the boundary value is excluded.
+:::
+
+```{webr}
+#| exercise: boundary
+#| check: true
+ok <- isTRUE(all.equal(.result, 1))
+list(correct = ok, message = if (ok) "Your result matches the hand check." else "Use a strict comparison so the boundary value is excluded.")
+```
+
+**Local R alternative.** Start with `x <- c(1, 2, 3)`. Complete `sum(______)`. Your result should equal `1`.
+
+## Predict the count for a vector of length zero
+
+```{webr}
+#| exercise: empty_input
+x <- numeric(0)
+sum(______)
+```
+
+::: {.hint exercise="empty_input"}
+The condition should return one logical per input value.
+:::
+
+```{webr}
+#| exercise: empty_input
+#| check: true
+ok <- isTRUE(all.equal(.result, 0))
+list(correct = ok, message = if (ok) "Your result matches the hand check." else "The condition should return one logical per input value.")
+```
+
+**Local R alternative.** Start with `x <- numeric(0)`. Complete `sum(______)`. Your result should equal `0`.
+
+## Count readings above two in each culture
+
+```{webr}
+#| exercise: each_sample
+cultures <- list(c(2, 3), c(3, 4))
+vapply(cultures, function(x) ______, integer(1))
+```
+
+::: {.hint exercise="each_sample"}
+Return one count per culture. Check the first result manually.
+:::
+
+```{webr}
+#| exercise: each_sample
+#| check: true
+ok <- isTRUE(all.equal(.result, c(1, 2)))
+list(correct = ok, message = if (ok) "Your result matches the hand check." else "Return one count per culture. Check the first result manually.")
+```
+
+**Local R alternative.** Start with `cultures <- list(c(2, 3), c(3, 4))`. Complete `vapply(cultures, function(x) ______, integer(1))`. Your result should equal `c(1, 2)`.

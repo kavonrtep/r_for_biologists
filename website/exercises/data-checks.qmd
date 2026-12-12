@@ -1,0 +1,81 @@
+---
+title: Inspect a sample table
+exercise_id: data-checks
+lesson_id: data-structures
+objectives:
+- Inspect a sample table
+minutes: 10
+difficulty: introductory
+assistance_mode: manual
+runtime: browser
+status: draft
+format: live-html
+engine: knitr
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Work manually. Each editor starts with its own inputs. Replace the blank and run the code.
+
+## Count the missing readings
+
+```{webr}
+#| exercise: missing_count
+od <- c(0.1, NA, 0.3)
+______
+```
+
+::: {.hint exercise="missing_count"}
+Use is.na() to obtain one logical value per reading.
+:::
+
+```{webr}
+#| exercise: missing_count
+#| check: true
+ok <- isTRUE(all.equal(.result, 1))
+list(correct = ok, message = if (ok) "Your result matches the hand check." else "Use is.na() to obtain one logical value per reading.")
+```
+
+**Local R alternative.** Start with `od <- c(0.1, NA, 0.3)`. Complete `______`. Your result should equal `1`.
+
+## Find a duplicated identifier
+
+```{webr}
+#| exercise: sample_keys
+id <- c("A", "B", "A")
+id[______]
+```
+
+::: {.hint exercise="sample_keys"}
+duplicated() marks later occurrences of a key.
+:::
+
+```{webr}
+#| exercise: sample_keys
+#| check: true
+ok <- isTRUE(all.equal(.result, "A"))
+list(correct = ok, message = if (ok) "Your result matches the hand check." else "duplicated() marks later occurrences of a key.")
+```
+
+**Local R alternative.** Start with `id <- c("A", "B", "A")`. Complete `id[______]`. Your result should equal `"A"`.
+
+## Select complete observations
+
+```{webr}
+#| exercise: table_rows
+x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))
+x$id[______]
+```
+
+::: {.hint exercise="table_rows"}
+Negate the missing-value test before indexing.
+:::
+
+```{webr}
+#| exercise: table_rows
+#| check: true
+ok <- isTRUE(all.equal(.result, "B"))
+list(correct = ok, message = if (ok) "Your result matches the hand check." else "Negate the missing-value test before indexing.")
+```
+
+**Local R alternative.** Start with `x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))`. Complete `x$id[______]`. Your result should equal `"B"`.

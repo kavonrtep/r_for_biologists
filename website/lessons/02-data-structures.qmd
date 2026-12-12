@@ -35,6 +35,8 @@ Import the same text without colClasses. Predict the first identifier and inspec
 
 A colleague replaces the missing reading by zero. Calculate both means, name the denominator in each case, and state what would have to be true for zero to be defensible.
 
+Try [three checked exercises](../exercises/data-checks.qmd) before continuing.
+
 ## Apply it
 
 Write the validated table to a temporary CSV without row names. Read it back using the same schema and check identifiers and missing values.

@@ -35,6 +35,8 @@ Predict the result for an empty numeric vector, then test it. Use a for loop to 
 
 Replace > with >= in a copy. Identify a test that detects the change and a test that passes for both implementations.
 
+Try [three checked exercises](../exercises/function-checks.qmd) before continuing.
+
 ## Apply it
 
 Save the function and three stopifnot checks in a script. Run it from a terminal with Rscript --vanilla. Ask a tutor to explain an error after checking the inputs.
