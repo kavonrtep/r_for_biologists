@@ -28,6 +28,7 @@ jobs:
         run: |
           python scripts/validate_content.py
           python scripts/check_examples.py
+          (cd examples/field-traits && Rscript --vanilla tests/check.R)
           python scripts/build_projects.py --target pages
           quarto render website
           python scripts/check_site.py --site website/_site

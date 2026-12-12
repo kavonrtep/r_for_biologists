@@ -36,3 +36,5 @@ A plot labels scores using metadata in reverse row order. Match labels by sample
 Create a command-line script that reads a trait table, rejects duplicate IDs and constant columns, and saves scores and a methods note. Include the input units and scaling choice.
 
 Continue to [Package assembly statistics](10-r-packages.qmd).
+
+For a complete CLI example, download or open the [plant trait analysis and clean-session checks](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/field-traits). It uses six invented plant records and needs only base R.
