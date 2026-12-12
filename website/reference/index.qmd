@@ -13,3 +13,11 @@ od[od > 0.20]
 ```
 
 The comparison produces one logical value for each reading. Indexing keeps the readings where the condition is true. Change `>` to `>=` and explain which additional observation appears.
+
+## Diagnose an unexpected result
+
+Start by checking the input with `str(x)`, `length(x)`, and `anyNA(x)`. Compare a small example with a result you calculate by hand. For example, `mean(c(2, NA))` returns a missing value. Before adding `na.rm = TRUE`, explain what an absent measurement means in this experiment.
+
+## Review a change with Git
+
+Run `git status` in your project to see which files changed. Run `git diff` to read the changes to tracked files. Add the intended files by name, inspect `git diff --staged`, and write a commit subject that describes the scientific or programming change. Use `git log --oneline` to locate the version you used for a report.

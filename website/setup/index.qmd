@@ -10,3 +10,9 @@ mean(c(2, 4, 6))
 ```
 
 If you see `4`, continue to [selecting observations](../reference/index.qmd). If your terminal cannot find R, activate your course environment and retry. Contributors can find Conda and Ubuntu setup commands in the [repository README](https://github.com/kavonrtep/r_for_biologists#readme).
+
+## Working with a tutor
+
+Each task names an assistance mode. In **manual** mode, write and explain the code yourself. In **tutor** mode, first run your attempt, then ask for a hint or an explanation of the error. In **collaborator** mode, you can request help with a selected function or test. In **agent** mode, supply the scientific question, allowed changes, and acceptance checks before delegating work. Inspect the diff and run your own test afterwards.
+
+Use only the exercise folder and its public teaching data with an assistant. Keep credentials and unpublished research out of prompts. You can complete the first project using R help and the hints in the task sheet.

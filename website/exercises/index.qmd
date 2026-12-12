@@ -1,5 +1,14 @@
 ---
 title: Exercises
+listing:
+  contents: "*.qmd"
+  type: table
+  fields: [title, difficulty, assistance_mode, minutes]
+  field-display-names:
+    assistance_mode: Mode
+    minutes: Minutes
+  sort: title
+  filter-ui: true
 ---
 
-[Practise assignment, arithmetic, and indexing](growth-vectors.qmd) with three beginner tasks in manual mode. Allow ten minutes. Each task gives feedback and a hint, and the page includes a local R alternative.
+Choose a task by topic and assistance mode. Browser exercises include a local practice option.

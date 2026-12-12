@@ -1,5 +1,10 @@
 ---
 title: Lessons
+listing:
+  contents: "[0-9]*.qmd"
+  type: table
+  fields: [title, minutes, status]
+  sort: filename
 ---
 
 Begin with [Read a growth curve in R](01-r-fundamentals.qmd). This lesson is available for instructor review. The remaining modules below are planned.
