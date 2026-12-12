@@ -7,7 +7,12 @@ import yaml
 
 def validate():
     seen = set()
-    pages = sorted(Path("website").rglob("*.qmd")) + sorted(Path("templates").glob("*.qmd"))
+    website = Path("website")
+    pages = sorted(
+        page for page in website.rglob("*.qmd")
+        if all(not part.startswith(("_", ".")) for part in page.relative_to(website).parts)
+    )
+    pages.extend(sorted(Path("templates").glob("*.qmd")))
     if not pages:
         raise ValueError("No course pages found. Run from the repository root.")
     for page in pages:
