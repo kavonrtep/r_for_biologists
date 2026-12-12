@@ -27,9 +27,16 @@ jobs:
         shell: bash -el {0}
         run: |
           python scripts/validate_content.py
+          python scripts/check_examples.py
           python scripts/build_projects.py --target pages
           quarto render website
           python scripts/check_site.py --site website/_site
+      - name: Test exercises and downloads in Chromium and Firefox
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/browser/bin/playwright" install --with-deps chromium firefox
+          "$RUNNER_TEMP/browser/bin/python" tests/check_browser.py
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
