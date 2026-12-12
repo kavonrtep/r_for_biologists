@@ -27,3 +27,17 @@ Use the local installation for the first learner walkthrough. Record which IDE w
 From the repository root, run `positron .pilot/bacterial-growth`. This local workspace contains a fresh 0.1.1 starter, an independent Git repository, and [pilot-report.qmd](pilot-report.qmd). Its folder settings point the R interpreter and integrated terminal at the course Conda environment. Positron Desktop 2026.11.1 is installed. The setup script, exploration script, and report render passed from the terminal.
 
 To repeat the desktop check, open `scripts/explore.R`, run it in the Positron console, and inspect `growth` in the Variables pane. Run `plot(od600 ~ minutes, subset(growth, replicate == "A"))` and inspect the Plots pane. Compare `R.home()` with the course Conda prefix, restart R, and render the report again. The instructor confirmed that Positron setup and report rendering work on this host. Schedule Remote SSH verification when a student VPS becomes available.
+
+## Foundational lesson walkthrough
+
+The technical walkthrough used clean R 4.5.3 sessions from the local Positron environment. Use the following time boxes for the first learner run. They are planning estimates. Record actual elapsed time and the first point where the learner needs help.
+
+| Lesson | Proposed time box | Evidence to collect before moving on |
+|---|---|---|
+| 1. Growth curve | 15 min worked example, 10 min debugging, 10 min exercises | The learner returns 60 and 90 minutes and explains why 60 is the first **observed** crossing. Schedule the 35-minute downloadable project separately. |
+| 2. Sample identities | 10 min import, 10 min exercises, 10 min CSV round trip | The learner preserves “001” through export and reimport, identifies the missing reading for “002”, and explains the denominators behind 0.21 and 0.14. |
+| 3. Functions and tests | 10 min function, 10 min exercises, 10 min script checks | The learner predicts the empty and exact-threshold results, then shows a test that fails after changing the comparison. Leave the loop rewrite as an extension. |
+| 4. Joining tables | 10 min valid join, 10 min duplicate audit, 10 min summary export | The learner finds the fourth joined row and explains how counting B twice moves the light-group mean from 0.35 to one third. |
+| 5. Visualization | 10 min plot, 10 min interpretation, 10 min export and caption | The learner reopens the figure, identifies three observations per group, and explains how the caption would change for repeated measurements of one plant. |
+
+The five core time boxes total 155 minutes. The local walkthrough reproduced the threshold selections, CSV round trip, boundary tests, duplicate-join effect, and PNG export with base R. It also checked the nine exercise graders in R using a correct and an incorrect result for each. The next pacing evidence is a learner completing these tasks in Positron.
