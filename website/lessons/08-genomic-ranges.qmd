@@ -1,0 +1,39 @@
+---
+title: Trace an interval boundary
+lesson_id: genomic-ranges
+description: Convert a zero-based half-open interval to one-based closed coordinates.
+minutes: 30
+prerequisites:
+- sequence-analysis
+objectives:
+- Convert a zero-based half-open interval to one-based closed coordinates.
+status: draft
+---
+
+Before counting overlaps, trace one example by hand. A BED interval starting at 0 and ending at 3 covers three positions. Its one-based closed representation spans 1 through 3.
+
+## Worked example
+
+```r
+bed_start <- c(0L, 3L)
+bed_end <- c(3L, 5L)
+first <- bed_start + 1L
+last <- bed_end
+stopifnot(identical(last - first + 1L, bed_end - bed_start))
+last[1] >= first[2]
+# [1] FALSE
+```
+
+## Manual practice
+
+Write down the two sets of covered bases. Move the second start left by one and determine the shared position.
+
+## Review the reasoning
+
+A colleague converts both ends by adding one. Compare the resulting widths with the BED widths and identify which endpoint introduced the error.
+
+## Apply it
+
+With GenomicRanges installed, build two GRanges on a toy chromosome using the converted coordinates. Check findOverlaps on the original and modified pairs, and record the strand policy.
+
+Continue to [Audit a multivariate analysis](09-complex-analysis.qmd).

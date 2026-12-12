@@ -1,0 +1,42 @@
+---
+title: Keep sample identities intact
+lesson_id: data-structures
+description: Identify a missing measurement and preserve a leading zero when importing
+  sample IDs.
+minutes: 30
+prerequisites:
+- r-fundamentals
+objectives:
+- Identify a missing measurement and preserve a leading zero when importing sample
+  IDs.
+status: draft
+---
+
+A spreadsheet exported from a plate reader contains a blank reading. An identifier like 001 must survive the round trip through a text file. Inspect the types before calculating a mean.
+
+## Worked example
+
+```r
+raw <- "id,od
+001,0.12
+002,NA
+003,0.30"
+plate <- read.csv(text = raw, colClasses = c("character", "numeric"))
+stopifnot(identical(plate$id[1], "001"), sum(is.na(plate$od)) == 1)
+mean(plate$od, na.rm = TRUE)
+# [1] 0.21
+```
+
+## Manual practice
+
+Import the same text without colClasses. Predict the first identifier and inspect str() to check. Explain what happens if a downstream file refers to sample 001.
+
+## Review the reasoning
+
+A colleague replaces the missing reading by zero. Calculate both means, name the denominator in each case, and state what would have to be true for zero to be defensible.
+
+## Apply it
+
+Write the validated table to a temporary CSV without row names. Read it back using the same schema and check identifiers and missing values.
+
+Continue to [Turn a calculation into a tested function](03-functions-testing.qmd).

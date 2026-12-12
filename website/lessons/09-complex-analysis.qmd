@@ -1,0 +1,38 @@
+---
+title: Audit a multivariate analysis
+lesson_id: complex-analysis
+description: Align sample IDs and inspect the influence of scaling on PCA.
+minutes: 30
+prerequisites:
+- genomic-ranges
+objectives:
+- Align sample IDs and inspect the influence of scaling on PCA.
+status: draft
+---
+
+A single high-variance measurement can dominate the first principal component. Start with a synthetic three-sample matrix small enough to inspect.
+
+## Worked example
+
+```r
+traits <- cbind(height = c(A = 2, B = 4, C = 8),
+                mass = c(A = 20, B = 60, C = 70))
+fit <- prcomp(traits, scale. = TRUE)
+stopifnot(nrow(fit$x) == 3, identical(rownames(fit$x), rownames(traits)))
+round(sum(fit$sdev^2), 3)
+# [1] 2
+```
+
+## Manual practice
+
+Run PCA without scaling. Multiply mass by 1000 and repeat both analyses. Which results are sensitive to changing the unit?
+
+## Review the reasoning
+
+A plot labels scores using metadata in reverse row order. Match labels by sample ID and independently verify the annotation of A.
+
+## Apply it
+
+Create a command-line script that reads a trait table, rejects duplicate IDs and constant columns, and saves scores and a methods note. Include the input units and scaling choice.
+
+Continue to [Package assembly statistics](10-r-packages.qmd).

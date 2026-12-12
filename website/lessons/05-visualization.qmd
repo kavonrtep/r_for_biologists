@@ -1,0 +1,40 @@
+---
+title: Plot the observations behind a mean
+lesson_id: visualization
+description: Plot individual measurements and distinguish biological replicates from
+  repeated observations.
+minutes: 30
+prerequisites:
+- data-wrangling
+objectives:
+- Plot individual measurements and distinguish biological replicates from repeated
+  observations.
+status: draft
+---
+
+A mean hides the number and spread of observations. Use a small set of synthetic measurements so every point can be checked against the source.
+
+## Worked example
+
+```r
+height <- data.frame(group = rep(c("shade", "sun"), each = 3),
+                     cm = c(4, 5, 6, 6, 9, 12))
+stripchart(cm ~ group, data = height, vertical = TRUE, pch = 19,
+           xlab = "Condition", ylab = "Plant height (cm)")
+aggregate(cm ~ group, height, mean)
+# shade: 5, sun: 9
+```
+
+## Manual practice
+
+Predict the point positions before plotting. With ggplot2 installed, map group to x and cm to y using aes(), then add geom_point(). Compare what both graphs show.
+
+## Review the reasoning
+
+Suppose the three values per condition were repeated measurements of one plant. Explain which visual elements still apply and which claim about between-plant variation fails.
+
+## Apply it
+
+Save a labeled plot and a caption stating the experimental unit, the group sizes, and the units of height.
+
+Continue to [Report a paired effect](06-statistics-reporting.qmd).

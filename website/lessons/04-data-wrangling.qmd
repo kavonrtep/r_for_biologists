@@ -1,0 +1,38 @@
+---
+title: Join measurements to sample metadata
+lesson_id: data-wrangling
+description: Check join cardinality and summarize replicates by condition.
+minutes: 30
+prerequisites:
+- functions-testing
+objectives:
+- Check join cardinality and summarize replicates by condition.
+status: draft
+---
+
+Link each measurement to one sample record before comparing conditions. Duplicate keys on the metadata side multiply observations.
+
+## Worked example
+
+```r
+reads <- data.frame(id = c("A", "B", "C"), od = c(0.1, 0.3, 0.4))
+samples <- data.frame(id = c("C", "A", "B"), group = c("light", "dark", "light"))
+stopifnot(!anyDuplicated(samples$id), all(reads$id %in% samples$id))
+joined <- merge(reads, samples, by = "id")
+aggregate(od ~ group, joined, mean)
+# dark: 0.10, light: 0.35
+```
+
+## Manual practice
+
+Reorder the metadata rows and rerun. Check that the summary is unchanged. With dplyr installed, try reads |> dplyr::left_join(samples, by = 'id', relationship = 'many-to-one').
+
+## Review the reasoning
+
+Append a second metadata record for B and inspect the row count after merging. Which group's mean changes? Decide what evidence would justify resolving the duplicate.
+
+## Apply it
+
+Export a table with group means and sample counts. Verify a known group manually before using its summary in a figure.
+
+Continue to [Plot the observations behind a mean](05-visualization.qmd).

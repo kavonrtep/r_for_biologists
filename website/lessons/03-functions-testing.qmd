@@ -1,0 +1,42 @@
+---
+title: Turn a calculation into a tested function
+lesson_id: functions-testing
+description: Define a threshold function and test an exact-boundary case.
+minutes: 30
+prerequisites:
+- data-structures
+objectives:
+- Define a threshold function and test an exact-boundary case.
+status: draft
+---
+
+A threshold rule is easier to audit when you can call it with known values. Decide in advance how to treat a reading exactly equal to the threshold.
+
+## Worked example
+
+```r
+count_above <- function(x, threshold) {
+  stopifnot(is.numeric(x), !anyNA(x), length(threshold) == 1L,
+            is.finite(threshold))
+  sum(x > threshold)
+}
+stopifnot(count_above(c(0.1, 0.2, 0.3), 0.2) == 1)
+vapply(list(A = c(0.1, 0.3), B = c(0.2, 0.2)), count_above,
+       integer(1), threshold = 0.2)
+# A B
+# 1 0
+```
+
+## Manual practice
+
+Predict the result for an empty numeric vector, then test it. Use a for loop to calculate the two culture counts and compare them to vapply().
+
+## Review the reasoning
+
+Replace > with >= in a copy. Identify a test that detects the change and a test that passes for both implementations.
+
+## Apply it
+
+Save the function and three stopifnot checks in a script. Run it from a terminal with Rscript --vanilla. Ask a tutor to explain an error after checking the inputs.
+
+Continue to [Join measurements to sample metadata](04-data-wrangling.qmd).
