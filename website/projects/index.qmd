@@ -17,3 +17,5 @@ Extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/chec
 [Download the assembly starter, version 0.1.0 (2 KB ZIP)](../downloads/assembly-qc-0.1.0.zip) · [SHA-256 checksum](../downloads/assembly-qc-0.1.0.zip.sha256)
 
 The [package lesson](../lessons/10-r-packages.qmd) develops this calculation into reusable functions. Inspect the [worked package and Shiny app](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) after writing your own boundary tests.
+
+The [download manifest](../downloads/manifest.json) lists exact file sizes, versions, and SHA-256 checksums for both starters.
