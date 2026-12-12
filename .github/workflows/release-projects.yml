@@ -1,0 +1,54 @@
+name: Release versioned student projects
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing course release tag (e.g. course-v0.1.0)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate tag format
+        env:
+          TAG: ${{ inputs.tag }}
+        run: '[[ "$TAG" =~ ^course-v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: r-for-biologists
+      - name: Build and verify all starters
+        shell: bash -el {0}
+        run: |
+          python scripts/build_projects.py --target pages
+          cd website/downloads
+          sha256sum --check *.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: student-projects
+          path: website/downloads/
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: student-projects
+          path: projects
+      - name: Create release with verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes "Versioned student starters and SHA-256 checksums." projects/*

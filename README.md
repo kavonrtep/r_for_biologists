@@ -49,3 +49,9 @@ Add site pages under `website/`. Copy the appropriate file from `templates/` for
 Pull requests and pushes to main run validation. For an authorized release, enable GitHub Actions as the repository's Pages source and manually run **Validate course site and publish Pages** on main. Check navigation at the project URL after deployment.
 
 See the [implementation plan](IMPLEMENTATION_PLAN.md), [course requirements](PRD_R_for_Biologists.md), and [environment decision](docs/decisions/0001-course-environment.md).
+
+## Teaching materials and releases
+
+All twelve lesson drafts are under `website/lessons/`. Run `python3 scripts/check_examples.py` to execute each lesson's worked R blocks in a clean session. The first three lessons include interactive practice and local alternatives. Both project archives are built from the allowlists in `manifests/projects.yml`. Advanced package and Shiny dependencies have a separate environment in `examples/environment.yml`.
+
+Before a classroom release, complete the [student environment pilot](docs/student-environment-pilot.md) and review lesson objectives, data attribution, and assessment expectations. For an approved release, tag the reviewed commit with a version such as `course-v0.1.0`, then run **Release versioned student projects** on main with that tag. The workflow builds from the tag and publishes ZIPs with checksums.
