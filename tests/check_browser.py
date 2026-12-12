@@ -12,6 +12,8 @@ from playwright.sync_api import expect, sync_playwright
 def check_browser(engine, base):
     browser = engine.launch()
     page = browser.new_page()
+    page.on("pageerror", lambda error: print(f"{engine.name}: {error}", flush=True))
+    page.on("requestfailed", lambda req: print(f"{engine.name}: {req.url} {req.failure}", flush=True))
     page.goto(base)
     page.get_by_role("link", name="first lesson", exact=True).click()
     page.get_by_role("link", name="three R exercises").click()
