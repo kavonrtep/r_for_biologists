@@ -17,7 +17,7 @@ The local authoring environment uses Conda with R 4.5.3 and Python 3.13, plus Qu
 | 3 · B03 | Add PR validation and a Pages workflow that packages the rendered site. Document the deployment procedure and confirm Pages eligibility before enabling publication. | Reproduce the build locally, check internal links and assets, and inspect the artifact for unintended files. Verify CI on the first authorized PR. |
 | 4 · B04 | Add lesson and exercise templates, define required metadata, and start `docs/migration.tsv` with legacy source paths, revisions, rights status, and adaptation decisions. | Validate a sample entry and confirm missing required fields are reported. |
 
-**Local implementation status.** B01–B04 are implemented. A clean source copy rendered seven pages, all seven appeared in the search index, and the internal link and asset check passed. The validators caught a missing assistance mode and a broken project-site link. Live preview verification remains open because the sandbox blocks listening on a local port. The first remote CI run and hosted Pages checks are pending.
+**Local implementation status.** B01–B04 are implemented. A clean source copy rendered seven pages, all seven appeared in the search index, and the internal link and asset check passed. The validators caught a missing assistance mode and a broken project-site link. Live preview verification remains open because the sandbox blocks listening on a local port. The foundation build passed in GitHub Actions. Later CI checks exercise the student journey on a server mounted at the project path.
 
 B03 and B04 can proceed independently after B02. Close M0 when the clean render, navigation, and documented build pass (WEB-01, WEB-03, NFR-01, NFR-02).
 
@@ -37,3 +37,11 @@ B03 and B04 can proceed independently after B02. Close M0 when the clean render,
 | M5 · B19 | Select optional enhancements using teaching feedback. Candidates include Shinylive demos and randomized exercises. | Validate each chosen addition in the student environment. Obtain consent before publishing student work. |
 
 Resolve licensing and data rights before publication. Confirm teaching hours, prerequisites, and student tool access before expanding the curriculum. Set assessment and submission policy with the instructor before collecting student work.
+
+## Delivery record
+
+- **M1.** The first lesson, three checked browser tasks, local fallback, and synthetic growth starter are implemented. The starter is reproducible across successive builds from a reviewed file list and smoke-tested in isolation. Chromium and Firefox completed the exercise and download journey in CI. Public Pages deployment and its hosted recheck await the publication decision.
+- **M2.** Lessons 2–5, six additional browser tasks, metadata-driven listings, and the teaching environment pilot protocol are in the repository. The pilot and instructor review of pacing require classroom input.
+- **M3.** Lessons 6–9, portable assembly starter, plant trait reference analysis, Bioconductor checks, capstone options, and tagged release workflow are implemented. Publishing a versioned release awaits approval. Legacy data requiring redistribution review remain outside the bundles.
+- **M4.** Lessons 10–12, the worked assemblyQC package, Shiny application, test suite, and practice defense are available for review. Package and reactive-server checks passed in CI. Assessment weights, private submission route, and teaching readiness require instructor approval.
+- **M5.** Select optional enhancements after the pilot and course evaluation. A student-work gallery requires individual publication consent.
