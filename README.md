@@ -1,6 +1,6 @@
 # R for Biologists
 
-A Quarto course for biology students learning R through scientific questions, worked examples, and independent projects. The site foundation is available for local preview. The first lesson, browser exercises, and downloadable starter are planned for M1.
+A Quarto course for biology students learning R through scientific questions, worked examples, and independent projects. The site foundation is available for local preview. The first practice project is a self-contained bacterial-growth analysis with synthetic data.
 
 ## Set up the authoring environment
 
@@ -25,6 +25,7 @@ On Ubuntu, an alternative to Conda is `sudo apt install r-base python3 python3-y
 
 ```bash
 python3 scripts/validate_content.py
+python3 scripts/build_projects.py --target pages
 quarto preview website
 ```
 

@@ -25,6 +25,7 @@ jobs:
         shell: bash -el {0}
         run: |
           python scripts/validate_content.py
+          python scripts/build_projects.py --target pages
           quarto render website
           python scripts/check_site.py --site website/_site
       - uses: actions/upload-pages-artifact@v3
