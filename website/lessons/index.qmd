@@ -4,10 +4,10 @@ listing:
   contents: "[0-9]*.qmd"
   type: table
   fields: [title, minutes, status]
-  sort: filename
+  sort: path
 ---
 
-Begin with [Read a growth curve in R](01-r-fundamentals.qmd). This lesson is available for instructor review. The remaining modules below are planned.
+Begin with [Read a growth curve in R](01-r-fundamentals.qmd). All twelve modules are drafts for instructor review.
 
 | Modules | What you will practise |
 |---|---|

@@ -1,0 +1,38 @@
+---
+title: Package assembly statistics
+lesson_id: r-packages
+description: Specify and test an assembly metric against a hand calculation.
+minutes: 30
+prerequisites:
+- complex-analysis
+objectives:
+- Specify and test an assembly metric against a hand calculation.
+status: draft
+---
+
+N50 is a length. Sort contig lengths from largest to smallest and accumulate them until the cumulative length reaches half the total. L50 counts the contigs in that prefix.
+
+## Worked example
+
+```r
+lengths <- c(2, 8, 10)
+ordered <- sort(lengths, decreasing = TRUE)
+crossing <- which(cumsum(ordered) >= sum(ordered) / 2)[1]
+c(N50 = ordered[crossing], L50 = crossing)
+# N50 L50
+#  10   1
+```
+
+## Manual practice
+
+Calculate both metrics for lengths 4, 4, 4 and for a single contig. Explain how you chose the crossing at exactly half.
+
+## Review the reasoning
+
+An implementation computes the median contig length. Find an input on which that equals N50 and one on which it differs.
+
+## Apply it
+
+Build the assemblyQC teaching package, run its tests, and add an independent example to the documentation. Describe one property of genome quality that these metrics cannot measure.
+
+Continue to [Connect a filter to assembly metrics](11-shiny.qmd).

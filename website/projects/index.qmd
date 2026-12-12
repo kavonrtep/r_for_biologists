@@ -9,3 +9,11 @@ title: Projects
 [Download the starter, version 0.1.0 (3 KB ZIP)](../downloads/bacterial-growth-0.1.0.zip) · [SHA-256 checksum](../downloads/bacterial-growth-0.1.0.zip.sha256)
 
 Extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. Follow the README to make your first Git commit. By the end you should have a script, a labeled figure, and a short interpretation you can reproduce offline.
+
+## Build an assembly summary
+
+**Intermediate · 45 minutes · Manual and collaborator modes.** Start with three synthetic contig lengths, calculate N50 and L50 by hand, then implement and test the same calculation in a command-line script. The project requires base R and works offline.
+
+[Download the assembly starter, version 0.1.0 (2 KB ZIP)](../downloads/assembly-qc-0.1.0.zip) · [SHA-256 checksum](../downloads/assembly-qc-0.1.0.zip.sha256)
+
+The [package lesson](../lessons/10-r-packages.qmd) develops this calculation into reusable functions. Inspect the [worked package and Shiny app](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) after writing your own boundary tests.

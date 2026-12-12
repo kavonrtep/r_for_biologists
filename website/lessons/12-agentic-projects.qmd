@@ -1,0 +1,37 @@
+---
+title: Defend a reproducible analysis
+lesson_id: agentic-projects
+description: Demonstrate a tested result and explain how a changed assumption affects
+  it.
+minutes: 30
+prerequisites:
+- shiny
+objectives:
+- Demonstrate a tested result and explain how a changed assumption affects it.
+status: draft
+---
+
+Choose an analysis question and write an input contract and acceptance test before delegating any implementation. Keep the final explanation and scientific judgment your own.
+
+## Worked example
+
+```r
+values <- c(1, 2, NA, 3)
+observed <- values[!is.na(values)]
+stopifnot(length(observed) == 3, mean(observed) == 2)
+sum(values, na.rm = TRUE) / length(values)
+# [1] 1.5
+```
+
+## Manual practice
+
+Explain both denominators without running R. Modify the input so that both calculations agree.
+
+## Review the reasoning
+
+Ask a collaborator to suggest an edge case. Predict the expected answer yourself, then run it. Record whether the result changed your specification.
+
+## Apply it
+
+Submit a runnable project, a short methods note, a verified example, and a brief account of assistance used when the instructor specifies a submission route. In a practice defense, explain one diff and make one change without assistance.
+

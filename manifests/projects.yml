@@ -10,3 +10,12 @@ projects:
       - data/growth.tsv
       - scripts/check_setup.R
       - scripts/explore.R
+  - id: assembly-qc
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/lengths.tsv
+      - scripts/check_setup.R

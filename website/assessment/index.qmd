@@ -3,3 +3,9 @@ title: Assessment
 ---
 
 Practise explaining what each expression does, predicting its output, and checking the result against the biological question. The instructor will publish grading criteria and submission instructions here once approved.
+
+## Practise a project defense
+
+Bring the biological question, the command that reproduces your result, and one small test with a hand-calculated answer. Explain a code change, predict how the result changes when an assumption changes, then run that case. Document the assistance used and the decisions you checked independently.
+
+For peer feedback, review the scientific interpretation, input checks, tests, code clarity, reproducibility, and usefulness of the output. The instructor will confirm formal weights, pass criteria, and the submission route.

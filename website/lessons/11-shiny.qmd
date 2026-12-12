@@ -1,0 +1,37 @@
+---
+title: Connect a filter to assembly metrics
+lesson_id: shiny
+description: Predict how a length filter changes an app's reported denominator.
+minutes: 30
+prerequisites:
+- r-packages
+objectives:
+- Predict how a length filter changes an app's reported denominator.
+status: draft
+---
+
+A reactive calculation should filter the inputs once and feed the same result to both plot and table. Use the same functions as the command-line calculation.
+
+## Worked example
+
+```r
+lengths <- c(10, 8, 2)
+retained <- lengths[lengths >= 5]
+stopifnot(identical(retained, c(10, 8)))
+sum(retained)
+# [1] 18
+```
+
+## Manual practice
+
+Calculate retained length and L50 by hand at thresholds 0, 5, and 11. Decide what the interface should display for zero remaining contigs.
+
+## Review the reasoning
+
+Review an app that changes its plot after filtering but still reports the original total. Trace which input the summary actually consumes.
+
+## Apply it
+
+Run the example Shiny app. Change the minimum length and check the table, plot, and exported values against your manual cases.
+
+Continue to [Defend a reproducible analysis](12-agentic-projects.qmd).
