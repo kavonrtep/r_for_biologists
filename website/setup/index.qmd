@@ -2,14 +2,32 @@
 title: Setup
 ---
 
-To try the reference example, use an R console in your IDE or type `R --vanilla` in a terminal with R installed. At the R prompt, enter:
+## Choose where to start
+
+For browser practice, open the [first lesson](../lessons/01-r-fundamentals.qmd) and follow its exercise link. You can try the three tasks before installing anything.
+
+For the downloadable growth project, you need R and Git on your computer. If your classroom already provides R, open the R console in your IDE. If you have Conda and need a local environment, run these two commands in a **terminal**:
+
+```bash
+conda create -n r-growth --override-channels -c conda-forge r-base=4.5.3 git
+conda activate r-growth
+```
+
+Open R by typing `R --vanilla` in that terminal. At the **R prompt** (`>`), enter:
 
 ```r
 mean(c(2, 4, 6))
 # [1] 4
 ```
 
-If you see `4`, continue to [selecting observations](../reference/index.qmd). If your terminal cannot find R, activate your course environment and retry. Contributors can find Conda and Ubuntu setup commands in the [repository README](https://github.com/kavonrtep/r_for_biologists#readme).
+## Check the downloaded project
+
+1. Download the [growth starter](../projects/index.qmd) and extract the ZIP. Open the extracted `bacterial-growth` directory in your IDE.
+2. In the **R console**, run `file.exists("data/growth.tsv")`. Expect `TRUE`. If you see `FALSE`, use `getwd()` to inspect the working directory. Reopen the folder that contains `TASKS.md`.
+3. In a **terminal** in the same folder, run `Rscript --vanilla scripts/check_setup.R`. Look for “Eight observations are ready.”
+4. Run `Rscript --vanilla scripts/explore.R` and check the first row. Culture A starts at 0 minutes with an OD600 of 0.10. Follow the starter README to make your first Git commit, then open `TASKS.md`.
+
+If you installed R with Conda and your terminal cannot find `Rscript`, run `conda activate r-growth` in that terminal. To build the course website or render reports, use the [authoring environment](https://github.com/kavonrtep/r_for_biologists#readme).
 
 ## Working with a tutor
 
