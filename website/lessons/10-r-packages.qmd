@@ -56,7 +56,34 @@ An implementation computes the median contig length. Find an input on which that
 
 ## Apply it
 
-Build the assemblyQC teaching package, run its tests, and add an independent example to the documentation. Describe one property of genome quality that these metrics cannot measure.
+### Turn a requirement into a failing test
+
+Work in your own copy of the course repository. Use the software environment in the [package README](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC). The [assembly starter](../projects/index.qmd#build-an-assembly-summary) supplies a small length table if you want to compare the package with your CLI.
+
+A colleague wants the longest contig in the same one-row summary as total length and N50. Call the new column `longest_bp`. Start in `examples/assemblyQC`. Add this case to `tests/testthat/test-metrics.R`. Why does the example put the longest contig second?
+
+```{.r}
+test_that("the summary reports the longest input contig in bases", {
+  result <- assembly_stats(c(3, 11, 6, 8))
+  expect_equal(result$longest_bp, 11)
+  expect_equal(result$total_bp, 28)
+})
+```
+
+From the package directory run `Rscript -e 'testthat::test_local()'`. Read the failed expectation. Which part of the promised output is already present? Open `R/metrics.R`, find the validated lengths in descending order, and add the column to the returned data frame. Rerun the tests. Add a second case of your own for a single contig. If you ask an agent to review the change, give it the input contract and your tests, then explain its suggested diff in your own words.
+
+### Make the change available to a second R session
+
+Update the roxygen `@return` text and add an `@examples` call for your changed output. From the package directory run `Rscript -e 'roxygen2::roxygenise()'`. Then run these commands from its parent directory, `examples/`:
+
+```bash
+R CMD build assemblyQC
+R CMD check --no-manual assemblyQC_0.1.0.tar.gz
+R CMD INSTALL assemblyQC_0.1.0.tar.gz
+Rscript --vanilla -e 'print(assemblyQC::assembly_stats(c(3, 11, 6, 8)))'
+```
+
+Look for 4 contigs, 28 total bases, N50 of 8 bp, L50 of 2, and a longest contig of 11 bp. Explain why a longer contig alone cannot establish that its sequence was assembled correctly. Keep the installed package for the next lesson.
 
 Original lecture material · [N50 and L50 in the original CLI lecture](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)
 
