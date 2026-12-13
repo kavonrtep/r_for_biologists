@@ -25,7 +25,7 @@ gc / sum(known)
 
 ## Manual practice
 
-Compute both fractions with and without the unknown position. Test the all-unknown case and specify what your function should return.
+Compute both fractions with and without the unknown position. Repeat with `NNNN`. Write down the numerator and denominator for each convention. When the denominator is zero, return a missing value and explain it in the report.
 
 ## Review the reasoning
 
@@ -33,8 +33,15 @@ A script reports 0.60 and another reports 0.75. Explain the denominators that pr
 
 ## Apply it
 
-With Biostrings installed, use letterFrequency(DNAStringSet('ACNGC'), letters = c('A','C','G','T')) and compare the counts to the manual result. Record the package version and ambiguity convention.
+With Biostrings installed, run the following in a fresh R session and compare the four counts with your hand calculation.
 
-Continue to [Trace an interval boundary](08-genomic-ranges.qmd).
+```{.r}
+seqs <- Biostrings::DNAStringSet(c(example = "ACNGC", unknown = "NNNN"))
+Biostrings::letterFrequency(seqs, letters = c("A", "C", "G", "T"))
+```
+
+For the second row, explain what the sum of those counts tells you. Record the package version and ambiguity convention.
 
 Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.
+
+Continue to [Trace an interval boundary](08-genomic-ranges.qmd).

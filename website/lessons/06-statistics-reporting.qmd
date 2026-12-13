@@ -10,14 +10,16 @@ objectives:
 status: draft
 ---
 
-Each row is a plant observed twice. Pairing retains the identity of the plant when calculating change.
+Four plants were measured twice. Heights are in centimetres. Use the same plant as its own baseline and report the mean change across plants.
 
 ## Worked example
 
 ```r
-before <- c(5, 6, 8, 4)
-after <- c(7, 7, 11, 6)
-delta <- after - before
+before <- c(A = 5, B = 6, C = 8, D = 4)
+after <- c(C = 11, D = 6, A = 7, B = 7)
+stopifnot(!anyDuplicated(names(before)), !anyDuplicated(names(after)),
+          setequal(names(before), names(after)))
+delta <- unname(after[names(before)] - before)
 stopifnot(identical(delta, c(2, 1, 3, 2)))
 mean(delta)
 # [1] 2
@@ -25,7 +27,7 @@ mean(delta)
 
 ## Manual practice
 
-Reverse the after vector. Compare the mean change and its standard deviation with the original. Explain why an unchanged mean cannot establish correct pairing.
+Predict the change for plant C before running the example. Then try subtracting the two vectors in file order with `unname(after) - unname(before)`. Calculate the mean and standard deviation both ways. Both means should be 2 cm. Which individual changes are wrong when labels are ignored? Explain why the two means still agree.
 
 ## Review the reasoning
 
@@ -33,6 +35,6 @@ Inspect a proposed claim that the treatment caused the change. List a design det
 
 ## Apply it
 
-Write a Quarto report with one small table, the estimate and units, the sample size, and a limitation. Render it in a clean session. For a project with dependencies, capture versions using renv.
+Write a Quarto report with one small table, the estimate and units, the number of independent plants, and a limitation. Include plant IDs and both heights so a reader can reproduce each difference. Render it in a clean session. For a project with dependencies, capture versions using renv.
 
 Continue to [Audit sequence composition](07-sequence-analysis.qmd).

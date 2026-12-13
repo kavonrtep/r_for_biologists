@@ -26,7 +26,7 @@ last[1] >= first[2]
 
 ## Manual practice
 
-Write down the two sets of covered bases. Move the second start left by one and determine the shared position.
+Write down the two sets of covered bases. Move the second BED start from 3 to 2, keeping its end at 5. Convert the revised interval, list the positions again, and circle the shared position. Check that the converted width equals the BED end minus the BED start in both cases.
 
 ## Review the reasoning
 
@@ -34,8 +34,8 @@ A colleague converts both ends by adding one. Compare the resulting widths with 
 
 ## Apply it
 
-With GenomicRanges installed, build two GRanges on a toy chromosome using the converted coordinates. Check findOverlaps on the original and modified pairs, and record the strand policy.
-
-Continue to [Audit a multivariate analysis](09-complex-analysis.qmd).
+With GenomicRanges installed, build two GRanges on a toy chromosome using the converted coordinates. Compare the first interval against the second as separate query and subject objects with `findOverlaps(query, subject, ignore.strand = TRUE)`. Predict the number of hits before and after the edit. For each hit, also report the number of bases shared. Record why strand was ignored for these invented intervals.
 
 Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.
+
+Continue to [Audit a multivariate analysis](09-complex-analysis.qmd).
