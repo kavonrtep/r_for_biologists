@@ -9,3 +9,14 @@ Practise explaining what each expression does, predicting its output, and checki
 Bring the biological question, the command that reproduces your result, and one small test with a hand-calculated answer. Explain a code change, predict how the result changes when an assumption changes, then run that case. Document the assistance used and the decisions you checked independently.
 
 For peer feedback, review the scientific interpretation, input checks, tests, code clarity, reproducibility, and usefulness of the output. The instructor will confirm formal weights, pass criteria, and the submission route.
+
+## Practice feedback sheet
+
+Use this sheet during the [module 12 rehearsal](../lessons/12-agentic-projects.qmd#rehearse-the-defense-with-a-clean-copy). Record the evidence you saw and one specific revision the presenter could make.
+
+| Ask the presenter | Evidence to record |
+|---|---|
+| Can I reproduce the result from your README? | Command, input source, output file, and whether the result matched. |
+| What does this value mean biologically? | Observation unit, calculation, units of the answer, and a limitation. |
+| What would happen if this input changed? | Prediction made before the run, observed result, and explanation. |
+| How did you check this change? | One diff, its independent test, and the presenter's account of any assistance. |
