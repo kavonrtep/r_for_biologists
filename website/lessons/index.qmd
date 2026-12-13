@@ -14,3 +14,5 @@ listing:
 ---
 
 Work through the modules in order. Open the lesson in each row and follow its examples. In modules 1–3, open the linked browser exercises when the lesson prompts you, then return to finish the lesson. Modules 4–12 include practice directly in the lesson. All twelve modules are drafts for instructor review.
+
+For the lecture notes that informed each topic, see the [original course lectures by module](../reference/original-lessons.qmd).

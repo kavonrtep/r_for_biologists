@@ -8,6 +8,10 @@ objectives: ["Use a logical condition to select observations."]
 status: draft
 ---
 
+## How the concept works
+
+Introduce the programming idea, define new terms, and trace a small runnable example before the main task. Give a result students can predict by hand and explain how changing one input changes that result. Link the original lecture material where relevant.
+
 ## Worked example
 
 Explain the biological question, show the R expression, and give its expected output.

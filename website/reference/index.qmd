@@ -2,6 +2,8 @@
 title: Reference
 ---
 
+[Original course lectures by module](original-lessons.qmd) pairs the current sequence with the original slide sources and examples.
+
 ## Select observations with a logical condition
 
 These three values are simulated optical density readings. Predict which values exceed 0.2 before running the example.
