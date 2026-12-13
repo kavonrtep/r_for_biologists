@@ -18,6 +18,6 @@ While timing is deferred, a maintainer can review the next block, **lessons 6–
 
 | Item | When to resume |
 |---|---|
-| Learner timing | When the instructor is ready, record actual minutes, stopping point, and first difficulty for each of lessons 1–5. The 155-minute core total and separate 35-minute growth project are estimates. No learner timing has been recorded. |
+| Learner timing | Deferred until a learner is available. Course development can proceed. Use the original course as the planning reference for the expected student level. Each lesson occupied a 90-minute class, with occasional homework. |
 | Student VPS | After provisioning, repeat the pilot over Positron Remote SSH. The planned Debian baseline is 4 vCPU, 8 GiB RAM, and about 80 GB free SSD. [VPS acceptance guide](docs/vps-requirements.md) |
 | Teaching release | Instructor review remains open for pacing, grading, and private submission. The first tagged starter release also awaits approval. [Release procedure](README.md#teaching-materials-and-releases) |

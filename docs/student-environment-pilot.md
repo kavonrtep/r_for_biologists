@@ -20,7 +20,7 @@ Tested on Ubuntu 26.04.1 LTS with Conda R 4.5.3, Git 2.53.0, and Quarto 1.11.9 f
 | Create a Git project and inspect a change | Made an initial commit, staged a new report, and inspected the staged diff. |
 | Render an R figure from the starter in a Quarto report | Plotted the four culture A readings against time. Two independent renders produced an HTML report and identical PNG checksums. |
 
-Use the local installation for the first learner walkthrough. Record which IDE was used, whether the learner could find the extracted folder and plot, and any access or accessibility issues. Time the first five lessons before approving their pacing.
+The prepared growth starter supports the local setup checks below. Learner timing is deferred until a learner is available. For current planning, use the original course as the reference for the expected student level. Each lesson occupied a 90-minute class, with occasional homework.
 
 ## Open the prepared project on the reference host
 
@@ -30,7 +30,7 @@ To repeat the desktop check, open `scripts/explore.R`, run it in the Positron co
 
 ## Foundational lesson walkthrough
 
-The technical walkthrough used clean R 4.5.3 sessions from the local Positron environment. Use the following time boxes for the first learner run. They are planning estimates. Record actual elapsed time and the first point where the learner needs help.
+The technical walkthrough used clean R 4.5.3 sessions from the local Positron environment. The table lists earlier estimates for selected activities within each lesson. If a learner pilot takes place later, record the stopping point, elapsed time, and first difficulty.
 
 | Lesson | Proposed time box | Evidence to collect before moving on |
 |---|---|---|
@@ -40,4 +40,4 @@ The technical walkthrough used clean R 4.5.3 sessions from the local Positron en
 | 4. Joining tables | 10 min valid join, 10 min duplicate audit, 10 min summary export | The learner finds the fourth joined row and explains how counting B twice moves the light-group mean from 0.35 to one third. |
 | 5. Visualization | 10 min plot, 10 min interpretation, 10 min export and caption | The learner reopens the figure, identifies three observations per group, and explains how the caption would change for repeated measurements of one plant. |
 
-The five core time boxes total 155 minutes. The local walkthrough reproduced the threshold selections, CSV round trip, boundary tests, duplicate-join effect, and PNG export with base R. It also checked the nine exercise graders in R using a correct and an incorrect result for each. The next pacing evidence is a learner completing these tasks in Positron.
+The five core time boxes total 155 minutes. The local walkthrough reproduced the threshold selections, CSV round trip, boundary tests, duplicate-join effect, and PNG export with base R. It also checked the nine exercise graders in R using a correct and an incorrect result for each. These checks establish that the activities run successfully. Student completion times remain unmeasured.
