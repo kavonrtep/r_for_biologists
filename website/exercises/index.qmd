@@ -1,14 +1,17 @@
 ---
 title: Exercises
 listing:
-  contents: "*.qmd"
-  type: table
-  fields: [title, difficulty, assistance_mode, minutes]
-  field-display-names:
-    assistance_mode: Mode
-    minutes: Minutes
-  sort: title
+  id: exercise-path
+  contents:
+    - "../lessons/[0-9]*.qmd"
+    - "../exercises/*.qmd"
+  template: ../_course-path.ejs
+  template-params:
+    exerciseSetsOnly: true
+  sort: path
   filter-ui: true
+  fields: [title, practice]
+  page-size: 100
 ---
 
-Choose a task by topic and assistance mode. Browser exercises include a local practice option.
+Start with the lesson in each row. When it prompts you to practise, open the browser exercises and work from top to bottom. Each set also includes a local R option. For modules 4–12, follow the practice sections in the [Lessons guide](../lessons/index.qmd).

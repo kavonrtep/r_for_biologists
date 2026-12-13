@@ -17,6 +17,8 @@ engine: knitr
 
 Work manually. Each editor starts with its own inputs. Replace the blank and run the code.
 
+These exercises accompany [module 2](../lessons/02-data-structures.qmd). Complete the three tasks in order.
+
 ## Count the missing readings
 
 ```{webr}
@@ -79,3 +81,5 @@ list(correct = ok, message = if (ok) "Your result matches the hand check." else 
 ```
 
 **Local R alternative.** Start with `x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))`. Complete `x$id[______]`. Your result should equal `"B"`.
+
+Return to [Apply it in module 2](../lessons/02-data-structures.qmd#apply-it) to finish the lesson.

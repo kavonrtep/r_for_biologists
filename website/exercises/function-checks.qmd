@@ -17,6 +17,8 @@ engine: knitr
 
 Work manually. Each editor starts with its own inputs. Replace the blank and run the code.
 
+These exercises accompany [module 3](../lessons/03-functions-testing.qmd). Complete the three tasks in order.
+
 ## Count values strictly above two
 
 ```{webr}
@@ -79,3 +81,5 @@ list(correct = ok, message = if (ok) "Your result matches the hand check." else 
 ```
 
 **Local R alternative.** Start with `cultures <- list(c(2, 3), c(3, 4))`. Complete `vapply(cultures, function(x) ______, integer(1))`. Your result should equal `c(1, 2)`.
+
+Return to [Apply it in module 3](../lessons/03-functions-testing.qmd#apply-it) to finish the lesson.

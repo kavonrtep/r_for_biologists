@@ -1,17 +1,16 @@
 ---
 title: Lessons
 listing:
-  contents: "[0-9]*.qmd"
-  type: table
-  fields: [title, minutes, status]
+  id: course-path
+  contents:
+    - "../lessons/[0-9]*.qmd"
+    - "../exercises/*.qmd"
+  template: ../_course-path.ejs
+  template-params:
+    exerciseSetsOnly: false
   sort: path
+  fields: [title, practice]
+  page-size: 100
 ---
 
-Begin with [Read a growth curve in R](01-r-fundamentals.qmd). All twelve modules are drafts for instructor review.
-
-| Modules | What you will practise |
-|---|---|
-| 1–3 · Fundamentals | Read a table, select observations, and write simple functions. |
-| 4–5 · Data analysis | Join tables, inspect missing values, and plot measurements. |
-| 6–9 · Scientific workflows | Report statistical results and work with sequences and genomic intervals. |
-| 10–12 · Research software | Test an R package, build a Shiny interface, and defend a reproducible project. |
+Work through the modules in order. Open the lesson in each row and follow its examples. In modules 1–3, open the linked browser exercises when the lesson prompts you, then return to finish the lesson. Modules 4–12 include practice directly in the lesson. All twelve modules are drafts for instructor review.

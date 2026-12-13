@@ -16,6 +16,8 @@ engine: knitr
 
 Use manual mode. Each editor starts independently. Replace the blank and run the code. If the browser runtime is unavailable, the local practice section below uses the same inputs and expected values.
 
+These exercises accompany [module 1](../lessons/01-r-fundamentals.qmd). Complete the three tasks in order.
+
 ## Assign a sampling time
 
 Save 30 under the name `interval`, then print it.
@@ -85,4 +87,4 @@ list(correct = ok, message = if (ok) "Only the last measurement exceeds 0.20." e
 
 In a fresh R console, create a numeric variable called `interval` equal to 30. Next create `od <- c(0.12, 0.18, 0.27)` and subtract the blank of 0.02. Expect three values, 0.10, 0.16, and 0.25. For the final task use `minutes <- c(0, 30, 60)` and `od <- c(0.10, 0.20, 0.35)`. Your result should contain only 60. Change the middle reading to 0.21 and explain why the result changes.
 
-Continue to the [growth project](../projects/index.qmd).
+Return to [module 1 to interpret the threshold and find the separate growth project](../lessons/01-r-fundamentals.qmd#practise-and-apply).

@@ -19,7 +19,11 @@ def check_browser(engine, base):
     page.on("pageerror", lambda error: print(f"{engine.name}: {error}", flush=True))
     page.on("requestfailed", lambda req: print(f"{engine.name}: {req.url} {req.failure}", flush=True))
     page.goto(base)
-    page.get_by_role("link", name="first lesson", exact=True).click()
+    page.get_by_role("link", name="explore the learning path").click()
+    rows = page.locator("tbody.list tr")
+    expect(rows).to_have_count(12)
+    expect(rows.first).to_contain_text("Practise assignment, arithmetic, and indexing")
+    rows.first.get_by_role("link", name="Read a growth curve in R").click()
     page.get_by_role("link", name="three R exercises").click()
     exercises = [
         ("assign-a-sampling-time", "interval <- 15\ninterval", "Store the numeric duration in interval, then return it.",
@@ -46,7 +50,8 @@ def check_browser(engine, base):
     page.reload()
     expect(page.locator("section#select-observation-times .cm-content")).to_contain_text(
         "______", timeout=120_000)
-    page.get_by_role("link", name="growth project", exact=True).click()
+    page.get_by_role("link", name="module 1 to interpret the threshold", exact=False).click()
+    page.get_by_role("link", name="two-culture starter").click()
     with page.expect_download() as download:
         page.get_by_role("link", name="Download the starter", exact=False).click()
     archive_name = download.value.suggested_filename
