@@ -10,6 +10,54 @@ status: draft
 
 At which measurement did a culture first exceed an optical density of 0.20? Start with four invented readings. Work manually through the predictions. You can ask a tutor to explain an error after you have tried running your code.
 
+For the original classroom presentation, open the [R Fundamentals slides](https://kavonrtep.github.io/r_intro/01_Introduction/notes/R_fundamentals.qmd.html). The examples below begin in the R console and lead into the growth assignment.
+
+## What happens when R reads a line?
+
+Open an R console in Positron and enter `6 + 4`. At the prompt, R reads an **expression**, evaluates it, and prints its value. The `[1]` in the output labels the position of the first displayed value. Type only the expression. In a script you can add a comment after `#` to explain a choice to the next reader.
+
+Imagine that a balance reports 14 grams for a dish and wet leaves together. The empty dish weighs 6 grams. Run these lines in order.
+
+```r
+dish_g <- 6
+loaded_g <- 14
+leaves_g <- loaded_g - dish_g
+leaves_g
+# [1] 8
+```
+
+Assignment gives a name to the result on the right. Predict what happens to `leaves_g` if you now enter `dish_g <- 7`. Print `leaves_g` again. It still holds 8. R computes a fresh difference when you rerun the subtraction. A script preserves the order of those steps when you restart R.
+
+## From one measurement to a vector
+
+An **atomic vector** is an ordered collection of values of one type. Use numeric values for masses, character strings such as `"dish A"` for labels, and logical values (`TRUE` or `FALSE`) for decisions. Quotes matter: `"14"` is text, while `14` can take part in arithmetic. Use `typeof()` to inspect either value.
+
+```r
+loaded_g <- c(14, 11, 17)
+net_g <- loaded_g - 6
+net_g
+# [1]  8  5 11
+mean(net_g)
+# [1] 8
+```
+
+Here `c()` combines three measurements. Subtraction acts on every element, so the result still has three values. A function call gives a named operation its inputs inside parentheses. `mean()` reduces those three values to one. Predict the lengths of `net_g` and `mean(net_g)`, then check with `length()`.
+
+## Two ways to ask which observations to keep
+
+A position answers “which reading came second?” A logical comparison answers “which readings met the rule?” In R the first position is 1. Square brackets select elements, and a comparison produces one decision per element.
+
+```r
+net_g[2]
+# [1] 5
+net_g >= 8
+# [1]  TRUE FALSE  TRUE
+net_g[net_g >= 8]
+# [1]  8 11
+```
+
+Change `>=` to `>` and predict which dish disappears. If the masses and dish labels occur in matching order, the same logical vector can select the corresponding labels. You will use that idea next to retrieve sampling times from optical densities. Use `?mean` to see the arguments and examples for a function, or `help.search("arithmetic mean")` if you only know what it should do.
+
 ## From console to script
 
 Type the following lines into the R console. The arrow saves a value under a name. The function `c()` collects values into a vector. Each time and reading at the same position describe one observation.
@@ -41,10 +89,10 @@ A colleague writes `minutes[od > 0.20][2]` and reports the first crossing at 90 
 
 ## Practise and apply
 
-Allow 35 minutes for the core lesson, including the [three R exercises](../exercises/growth-vectors.qmd). Before moving on, explain why the first observed time above 0.20 is 60 minutes and what the 30-minute sampling interval leaves uncertain.
+Work through the [three R exercises](../exercises/growth-vectors.qmd) in order. Before moving on, explain why the first observed time above 0.20 is 60 minutes and what the 30-minute sampling interval leaves uncertain.
 
-For a separate 35-minute project, download the [two-culture starter](../projects/index.qmd). Save a plot and explain whether repeated time points increase the number of independent cultures. Use `?Extract` in R to look up indexing.
+For a separate project, download the [two-culture starter](../projects/index.qmd). Save a plot and explain whether repeated time points increase the number of independent cultures. Use `?Extract` in R to look up indexing.
 
-The question follows the theme of the [legacy introductory assignment](https://github.com/kavonrtep/r_intro/blob/a8ba2348c65f039c7f284a5d5274d5dcbb8e71b5/01_Introduction/Assignment_1.md). All worked numbers on this page are synthetic.
+Original lecture material · [Introducing R](https://kavonrtep.github.io/r_intro/01_Introduction/notes/Intro_slides.qmd.html) · [Growth assignment](https://github.com/kavonrtep/r_intro/blob/a8ba2348c65f039c7f284a5d5274d5dcbb8e71b5/01_Introduction/Assignment_1.md)
 
 Continue to [module 2, Keep sample identities intact](02-data-structures.qmd).

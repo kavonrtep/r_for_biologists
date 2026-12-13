@@ -14,6 +14,25 @@ status: draft
 
 A mean hides the number and spread of observations. Use a small set of synthetic measurements so every point can be checked against the source.
 
+## Choose what one mark represents
+
+For each figure decide what a row represents, what a mark represents, and which variable belongs on each axis. A scatter plot gives each observation two numeric coordinates. A strip chart gives it a category and a numeric coordinate. A histogram groups one numeric variable into intervals and counts observations in each interval. A line adds a further claim: the points are ordered and it makes sense to follow their progression.
+
+For one plant measured on three successive days, predict the shape before running this code. In base graphics, `plot()` establishes the axes and draws the first marks. `lines()` adds to the current plot and connects observations in the supplied order.
+
+```r
+day <- c(1, 2, 3)
+cm <- c(4, 7, 7)
+plot(day, cm, pch = 19, xlab = "Day", ylab = "Height (cm)")
+lines(day, cm)
+```
+
+What biological statement does the horizontal segment make? If those rows described three different plants sampled once each, which marks would you keep? For the six plants in the example below, the question concerns variation within a condition. Keep each plant visible, then use a summary to describe the centre.
+
+## Read a plot as data, mapping, and geometry
+
+In ggplot2 a **mapping** associates a variable with a visual property such as position or colour. A **geometry** specifies the marks used to display the mapped values. After creating `height` below, compare `ggplot2::ggplot(height, ggplot2::aes(x = group, y = cm)) + ggplot2::geom_point()` with the base strip chart. In `geom_point(colour = "navy")` every point has the same colour. In `geom_point(ggplot2::aes(colour = group))` colour carries information about the group. Which would add information if group were already on the x-axis?
+
 ## Worked example
 
 ```r
@@ -36,5 +55,7 @@ Suppose the three values per condition were repeated measurements of one plant. 
 ## Apply it
 
 In Positron, run the plot and inspect the **Plots** pane. Export the plot as `plant-heights.png`, reopen it, and count the six points. Write a caption giving the unit of height, the number of plants in each group, and which group has the larger spread. Check your caption against the observed ranges, 4–6 cm in shade and 6–12 cm in sun.
+
+Original lecture material · [Base graphics](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html) · [Graphics with ggplot2](https://kavonrtep.github.io/r_intro/05_ggplot2/notes/ggplot2_graphics.html)
 
 Continue to [Report a paired effect](06-statistics-reporting.qmd).

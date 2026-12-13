@@ -14,6 +14,32 @@ status: draft
 
 A plate reader exported one missing reading, written as `NA` in the CSV. An identifier like 001 must survive the round trip through a text file. Inspect the types before calculating a mean.
 
+## Choose a structure for the observation
+
+An atomic vector holds one kind of value. What if each observation has a text label, a numeric measurement, and a condition? A **data frame** keeps these as separate vectors of equal length. Each row describes one observation, and each column has its own type. A **factor** represents a category with a declared set of levels. Giving a condition levels makes the intended order explicit even if the first row belongs to another group.
+
+```r
+plants <- data.frame(id = c("007", "008"), cm = c(9, 12),
+                     light = factor(c("sun", "shade"), levels = c("shade", "sun")))
+str(plants)
+plants$cm[2]                  # 12
+plants[plants$light == "sun", "id"]  # "007"
+```
+
+Read `plants[rows, columns]` from left to right. `$cm` extracts a single column. Try `plants[2, ]` and `plants[, "cm"]` and describe what each result allows you to identify.
+
+| Structure | When to use it | Try it in R |
+|---|---|---|
+| Matrix | Readings of one type arranged by row and column | `m <- cbind(day1 = c(9, 12), day2 = c(10, 15))`, then `m[2, 1]` |
+| Data frame | A rectangle whose columns may have different types | `names(plants)` and `nrow(plants)` |
+| List | Related objects with different shapes | `trial <- list(site = "north", records = plants)`, then `trial$records$id` |
+
+## How a text file becomes a table
+
+Open a CSV in a text editor. Commas mark field boundaries, the first line usually supplies names, and subsequent lines hold values. TSV uses tabs for the same purpose. In base R, `read.csv()` and `read.delim()` use those respective separators. For an unfamiliar file, inspect the first few lines and check the delimiter, header, and spelling of missing values before importing the full table.
+
+A text file can contain `001` without saying whether those characters encode an identifier or a count. Once an importer turns it into the number 1, the leading zeros are lost. In the example below, `colClasses` supplies that missing information. `NA` marks an unavailable observation. Arithmetic involving it usually returns `NA` until you decide how the missing observation should be handled.
+
 ## Worked example
 
 ```r
@@ -40,5 +66,7 @@ Try [three checked exercises](../exercises/data-checks.qmd) before continuing.
 ## Apply it
 
 Write the validated table with `write.csv(plate, "plate.csv", row.names = FALSE)`. Read the file back using the same column types. Check that the first ID is still the three-character string `"001"` and the missing reading still belongs to `"002"`. Explain why the two observed readings have a mean of 0.21, while replacing the missing value with zero gives 0.14.
+
+Original lecture material · [Data import and export](https://kavonrtep.github.io/r_intro/02_Data_Import_Export/notes/data_import_export.qmd.html) · [R data structures](https://kavonrtep.github.io/r_intro/01_Introduction/notes/R_fundamentals.qmd.html)
 
 Continue to [Turn a calculation into a tested function](03-functions-testing.qmd).

@@ -12,6 +12,33 @@ status: draft
 
 Link each measurement to one sample record before comparing conditions. Duplicate keys on the metadata side multiply observations.
 
+## Rows have a meaning before tables have a key
+
+A row might represent one plant, one leaf, or one visit to a plant. Write down what it represents before you count rows. In a measurement table one plant can appear several times. In a table assigning a habitat to each plant, the plant ID should appear once. An ID shared by both tables is a **join key**. Matching keys connects the records even if a colleague sorts the tables differently.
+
+```r
+visits <- data.frame(plant = c("P2", "P1", "P2"), cm = c(7, 4, 9))
+plots <- data.frame(plant = c("P1", "P2"), habitat = c("bank", "ridge"))
+i <- match(visits$plant, plots$plant)
+i                          # 2 1 2
+plots$habitat[i]           # "ridge" "bank" "ridge"
+```
+
+Cover the last line and assign each visit a habitat by hand. What would the first position in `i` contain if `P2` had no metadata? `match()` returns `NA` for an absent key and the first match for a duplicated key. Checking key completeness and uniqueness before joining makes those two failures visible.
+
+## From individual rows to a group summary
+
+Filtering keeps rows that meet a condition. Selecting keeps columns. Computing a new column preserves the observations, while summarising replaces many rows with one result per group. These operations answer different questions. For example, a count of visits measures sampling effort, whereas a count of distinct plant IDs measures the number of plants sampled.
+
+```r
+visits$habitat <- plots$habitat[i]
+visits[visits$cm > 6, c("plant", "cm")]
+aggregate(cm ~ habitat, data = visits, FUN = mean)
+# bank: 4 cm from one visit; ridge: 8 cm from two visits to P2
+```
+
+In tidyverse code the corresponding verbs are `filter()`, `select()`, `mutate()`, `group_by()`, and `summarise()`. The native R pipe `|>` passes a result to the next function as its first argument. With dplyr installed, try `visits |> dplyr::group_by(habitat) |> dplyr::summarise(mean_cm = mean(cm))`. Compare the ridge row with the arithmetic you can do from the original three visits.
+
 ## Worked example
 
 ```r
@@ -44,5 +71,7 @@ Calculate the light-group mean from `expanded`. B's reading of 0.3 now enters tw
 ## Apply it
 
 Return to the validated `joined` table. Use `table(joined$group)` to check the counts. Export a CSV with one row per group, its count, and its mean. Check that the light row contains two samples and a mean of 0.35.
+
+Original lecture material · [Tidyverse verbs](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse.html) · [Worked table analysis](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse_example.html)
 
 Continue to [Plot the observations behind a mean](05-visualization.qmd).
