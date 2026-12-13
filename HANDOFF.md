@@ -6,7 +6,7 @@ Updated 13 December 2026. **Use the local Positron installation for current work
 
 Open the prepared growth starter from the repository root with `positron .pilot/bacterial-growth`. This folder is local to the reference host. On a fresh checkout, extract the 0.1.1 growth starter and open its project folder. The instructor confirmed Positron and Quarto rendering on Ubuntu with Conda R 4.5.3. See the [local pilot record](docs/student-environment-pilot.md) and [setup commands](README.md).
 
-While timing is deferred, a maintainer can review the next block, **lessons 6–9**, in clean local sessions. An actionable first check is to follow lesson 9’s plant-trait CLI example from its README and verify that exported scores retain the input plant IDs after reordering rows. Record scientific or instructional issues against the relevant lesson. [Plant-trait example](examples/field-traits/README.md) · [Implementation plan](IMPLEMENTATION_PLAN.md)
+The lessons 6–9 review added checks for pairing, ambiguity, interval boundaries, and plant IDs after PCA. Next, review lessons 10–12 alongside the worked assemblyQC package, the Shiny example, and the practice defense. Learner timing remains deferred. [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 ## Verified work
 

@@ -33,8 +33,10 @@ A plot labels scores using metadata in reverse row order. Match labels by sample
 
 ## Apply it
 
-Create a command-line script that reads a trait table, rejects duplicate IDs and constant columns, and saves scores and a methods note. Include the input units and scaling choice.
+Run the [plant trait CLI example](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/field-traits) on the six plants in its bundled table. From the example folder, run `Rscript --vanilla analyse.R data/traits.tsv scores.csv`. Find plant E in the input and in the output. Check its habitat label against the input, then record its two scores.
+
+Save a second copy of the input with the rows in a different order. Run the same command with the new input and a different output filename. Match the two exports by plant ID. For each principal component, its scores should agree across plants after allowing for a possible sign change of the whole axis. Run `Rscript --vanilla tests/check.R` for the automated comparison.
+
+Write a methods note giving the height and leaf-width units, the scaling choice, and how you checked the alignment. As an extension, test that the CLI rejects a duplicated plant ID and a constant trait.
 
 Continue to [Package assembly statistics](10-r-packages.qmd).
-
-For a complete CLI example, download or open the [plant trait analysis and clean-session checks](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/field-traits). It uses six invented plant records and needs only base R.
