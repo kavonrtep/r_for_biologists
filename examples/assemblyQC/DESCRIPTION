@@ -6,3 +6,4 @@ Description: Small worked examples of contiguity metrics for positive integer co
 License: MIT + file LICENSE
 Encoding: UTF-8
 Suggests: testthat, shiny
+Config/roxygen2/version: 8.1.0

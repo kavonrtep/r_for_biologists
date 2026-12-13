@@ -5,6 +5,12 @@ shiny::testServer(app$server, {
   stopifnot(metrics()$total_bp == 20, metrics()$l50 == 1)
   session$setInputs(minimum = 5)
   stopifnot(metrics()$total_bp == 18, metrics()$contigs == 2)
+  downloaded <- read.csv(output$download)
+  stopifnot(isTRUE(all.equal(downloaded, metrics())),
+            downloaded$n50_bp == 10, downloaded$l50 == 1)
+  session$setInputs(minimum = 9)
+  updated <- read.csv(output$download)
+  stopifnot(updated$contigs == 1, updated$total_bp == 10)
   session$setInputs(minimum = 11)
   stopifnot(inherits(try(metrics(), silent = TRUE), "try-error"))
   session$setInputs(lengths = "4,-1", minimum = 1)
