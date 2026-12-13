@@ -12,6 +12,29 @@ status: draft
 
 A reactive calculation should filter the inputs once and feed the same result to both plot and table. Use the same functions as the command-line calculation.
 
+## Trace a change from the interface to the result
+
+In the [assembly explorer](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC), a user types lengths and chooses a minimum. The **user interface** defines the controls and places for results. The **server** reads the controls and computes those results for a session. A control's ID connects the two: the numeric control named `minimum` supplies `input$minimum` in the server.
+
+First model one change using plain R. Cover the last line and predict both totals. Which contig disappears when the minimum changes from 2 to 3?
+
+```r
+retained_bp <- function(bp, minimum) bp[bp >= minimum]
+bp <- c(10, 8, 2)
+sum(retained_bp(bp, 2))    # 20
+sum(retained_bp(bp, 3))    # 18
+```
+
+In a console you rerun these calls yourself. In Shiny, a `reactive()` expression records the reactive inputs it reads. When one changes, a dependent result is recomputed when it is next needed. The app stores filtered lengths in `retained`. Calling `retained()` retrieves the current vector. Trace these dependencies in `inst/shiny/app.R` while changing the minimum.
+
+| Consumer | Reads | Visible result |
+|---|---|---|
+| `renderPlot()` | `retained()` | One bar per retained contig |
+| `metrics()` | `assemblyQC::assembly_stats(retained())` | A one-row summary of the retained lengths |
+| Table and download | `metrics()` | Matching values on screen and in the CSV |
+
+With a minimum of 11 the valid input selects zero contigs. The app displays a message because N50 requires a nonempty collection. A negative length is a different case: the input itself violates the definition of a length. Try both and explain which stage can diagnose each problem.
+
 ## Worked example
 
 ```r
@@ -24,7 +47,7 @@ sum(retained)
 
 ## Manual practice
 
-Calculate retained length and L50 by hand at thresholds 0, 5, and 11. Decide what the interface should display for zero remaining contigs.
+Calculate retained length and L50 by hand at thresholds 1, 5, and 11. Decide what the interface should display for zero remaining contigs.
 
 ## Review the reasoning
 
@@ -33,5 +56,7 @@ Review an app that changes its plot after filtering but still reports the origin
 ## Apply it
 
 Run the example Shiny app. Change the minimum length and check the table, plot, and exported values against your manual cases.
+
+Original lecture material · [Related background on R plots](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html)
 
 Continue to [Defend a reproducible analysis](12-agentic-projects.qmd).

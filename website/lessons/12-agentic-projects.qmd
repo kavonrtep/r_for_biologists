@@ -13,6 +13,28 @@ status: draft
 
 Choose an analysis question and write an input contract and acceptance test before delegating any implementation. Keep the final explanation and scientific judgment your own.
 
+## Turn a scientific question into a testable specification
+
+“Summarise the field measurements” leaves several decisions open. Which column is the measurement? What are its units? How should a missing value affect the denominator? A specification describes observable behaviour precisely enough that two people can independently predict the same output. An acceptance test makes one of those predictions executable.
+
+Suppose a project reports the mean height of measured plants. Its input is a numeric vector in centimetres, with `NA` for a plant whose height was unavailable. Its output includes the mean and the number measured. If no heights are available, report a missing mean and a count of zero. Calculate the expected result for `c(4, NA, 8)` before running this example.
+
+```r
+height_summary <- function(cm) {
+  observed <- cm[!is.na(cm)]
+  avg <- if (length(observed)) mean(observed) else NA_real_
+  c(measured = length(observed), mean_cm = avg)
+}
+stopifnot(identical(height_summary(c(4, NA, 8)), c(measured = 2, mean_cm = 6)))
+height_summary(c(NA_real_, NA_real_))   # measured = 0, mean_cm = NA
+```
+
+## Defend a choice someone else can reproduce
+
+Put the question, input contract, and run command in the project README. Keep the raw observations intact and write derived outputs separately. Save a small test before asking a collaborator to suggest an implementation. Read the resulting change with `git diff` and trace one input all the way to its output.
+
+In a defense, a reviewer might ask what happens if the missing plant really measured zero. Change that one value on paper first: the count becomes three and the mean becomes four. Run the changed example and explain which assumption changed. This connects the code, a scientific quantity, and evidence another person can check. The next example illustrates how two plausible divisions can silently answer different questions.
+
 ## Worked example
 
 ```r
@@ -43,3 +65,5 @@ Submit a runnable project, a short methods note, a verified example, and a brief
 - **Multivariate traits.** Use the [plant trait example](09-complex-analysis.qmd) to test whether a change of measurement units changes a scaled analysis. Report the scaling rule and verify sample labels after a row shuffle.
 
 For any pathway, write a one-paragraph specification naming inputs, units, expected outputs, one failure case, and the criterion that would change your conclusion. Keep a reproducible run command in the project README.
+
+Original lecture material · [Project preparation, specification and review](https://kavonrtep.github.io/r_intro/Proteome_analysis_project/notes/agentic_coding_intro.html)

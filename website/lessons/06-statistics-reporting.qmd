@@ -1,5 +1,6 @@
 ---
 title: Report a paired effect
+engine: markdown
 lesson_id: statistics-reporting
 description: Calculate a paired effect and document the unit of replication.
 minutes: 30
@@ -11,6 +12,39 @@ status: draft
 ---
 
 Four plants were measured twice. Heights are in centimetres. Use the same plant as its own baseline and report the mean change across plants.
+
+## Decide what the estimate describes
+
+Imagine recording two heights for each plant a week apart. You have eight measurements on four plants. To estimate typical growth, calculate the change **within each plant**, then average the four changes. The independent unit in this example is a plant. Reporting eight independent plants would exaggerate the amount of information collected. In a paired design the identity of the partner matters even when the arithmetic gives a plausible mean.
+
+```r
+change_cm <- c(A = 2, B = 1, C = 3, D = 2)
+c(plants = length(change_cm), mean_cm = mean(change_cm),
+  smallest_cm = min(change_cm), largest_cm = max(change_cm))
+# plants 4, mean 2 cm, range 1 to 3 cm
+```
+
+The mean describes the centre of the changes. The range describes the observed variation between plants. If you also measured a fifth plant that shrank, which quantity could reveal that some plants shrank even if the average stayed positive? Now consider how you would recover these four changes from two files with different row orders.
+
+## Build the report from the calculation
+
+A Quarto document stores narrative, executable code, and rendering settings in a `.qmd` file. The YAML header selects the output format. An R chunk runs during rendering and contributes its output to the document. For a minimal report, save the following as `change.qmd` and render it from Positron. Change the third value from 3 to 7, predict the new mean, and render again. Both the table and sentence should use the revised data.
+
+````markdown
+---
+title: "Height change across four plants"
+format: html
+---
+
+```{r}
+change_cm <- c(A = 2, B = 1, C = 3, D = 2)
+knitr::kable(data.frame(plant = names(change_cm), change_cm = unname(change_cm)))
+```
+
+The mean change was `r mean(change_cm)` cm across `r length(change_cm)` plants.
+````
+
+Use the worked example next to replace the four precomputed differences with changes calculated from the original observations. That makes the pairing decision visible to a reader.
 
 ## Worked example
 
@@ -36,5 +70,7 @@ Inspect a proposed claim that the treatment caused the change. List a design det
 ## Apply it
 
 Write a Quarto report with one small table, the estimate and units, the number of independent plants, and a limitation. Include plant IDs and both heights so a reader can reproduce each difference. Render it in a clean session. For a project with dependencies, capture versions using renv.
+
+Original lecture material · [Quarto reporting](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/rmarkdown_quarto.html) · [Sample alignment in an expression analysis](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html)
 
 Continue to [Audit sequence composition](07-sequence-analysis.qmd).

@@ -12,6 +12,31 @@ status: draft
 
 Before counting overlaps, trace one example by hand. A BED interval starting at 0 and ending at 3 covers three positions. Its one-based closed representation spans 1 through 3.
 
+## A coordinate needs a reference and a convention
+
+A genomic interval identifies a stretch of a named reference sequence. To interpret it, you need the reference sequence name, the coordinate convention, and sometimes the strand. In a BED interval, counting starts at zero and the end boundary is excluded. In a `GRanges` interval, positions start at one and both endpoints are included. Draw five cells and label their outer boundaries 0 through 5. Then write base numbers 1 through 5 inside the cells.
+
+| Description | BED boundaries | Base numbers inside the interval | Width |
+|---|---|---|---|
+| First three bases | [0, 3) | 1, 2, 3 | 3 |
+| Last two bases | [3, 5) | 4, 5 | 2 |
+
+Following the cells explains the conversion. The left boundary 0 sits immediately before base 1. The right boundary 3 sits immediately after base 3. That is why only the start needs an offset in the worked example.
+
+## Distinguish an overlap hit from its width
+
+An overlap query asks which *pairs of intervals* share at least one base. Intersection width answers how many bases one such pair shares. Before calling a library, check a small case by enumerating the covered positions on the same toy chromosome.
+
+```r
+query_bases <- 2:5
+subject_bases <- 4:7
+shared <- intersect(query_bases, subject_bases)
+shared                     # positions 4 and 5
+length(shared)             # one pair overlaps by two bases
+```
+
+Listing every base works as a hand check. For larger sets, `GRanges` keeps the sequence name, range, strand, and optional metadata together. A hit from `findOverlaps()` identifies a query row and a subject row. Two intervals with identical numeric endpoints on different chromosomes occupy different places. Predict what their hit count should be before running the package example.
+
 ## Worked example
 
 ```r
@@ -37,5 +62,7 @@ A colleague converts both ends by adding one. Compare the resulting widths with 
 With GenomicRanges installed, build two GRanges on a toy chromosome using the converted coordinates. Compare the first interval against the second as separate query and subject objects with `findOverlaps(query, subject, ignore.strand = TRUE)`. Predict the number of hits before and after the edit. For each hit, also report the number of bases shared. Record why strand was ignored for these invented intervals.
 
 Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.
+
+Original lecture material · [GenomicRanges lecture](https://kavonrtep.github.io/r_intro/10_GenomicRanges/notes/GenomicRanges.html)
 
 Continue to [Audit a multivariate analysis](09-complex-analysis.qmd).

@@ -12,6 +12,29 @@ status: draft
 
 N50 is a length. Sort contig lengths from largest to smallest and accumulate them until the cumulative length reaches half the total. L50 counts the contigs in that prefix.
 
+## Move from a script to a package
+
+A script performs a sequence of actions when you run it. A package gives functions stable names, documents their inputs and outputs, and bundles tests with the implementation. This lets a command-line script and an interactive app call the same scientific calculation. In `assemblyQC::assembly_stats(x)`, `assemblyQC` names the package and `::` selects an exported function. Installing the package makes that function available in a fresh R session.
+
+| In the teaching package | What to look for |
+|---|---|
+| `DESCRIPTION` | Package name, version and dependencies |
+| `R/metrics.R` | The function body and its argument documentation |
+| `NAMESPACE` | The functions available to callers |
+| `tests/testthat/` | Inputs with independently known answers |
+
+## Start with a hand calculation that can test the function
+
+Suppose a file lists four contigs of lengths 6, 5, 3, and 2 bases. Together they span 16 bases. To find the length at which at least half the total span is covered, accumulate lengths from largest to smallest. Six alone falls short of 8. Six plus five reaches 11, so the second contig is the crossing. Its length is **N50 = 5 bases** and its rank is **L50 = 2 contigs**.
+
+```r
+bp <- c(6, 5, 3, 2)
+data.frame(rank = seq_along(bp), length_bp = bp, covered_bp = cumsum(bp))
+# covered_bp: 6, 11, 14, 16
+```
+
+Read the cumulative column and predict the result if the shortest contig were omitted. Using the [worked package and installation instructions](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC), compare `assemblyQC::assembly_stats(bp)` with your hand calculation. A test such as `stopifnot(assemblyQC::n50(bp) == 5)` records the expected value independently of the algorithm. The next example examines the exact-half boundary.
+
 ## Worked example
 
 ```r
@@ -34,5 +57,7 @@ An implementation computes the median contig length. Find an input on which that
 ## Apply it
 
 Build the assemblyQC teaching package, run its tests, and add an independent example to the documentation. Describe one property of genome quality that these metrics cannot measure.
+
+Original lecture material · [N50 and L50 in the original CLI lecture](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)
 
 Continue to [Connect a filter to assembly metrics](11-shiny.qmd).

@@ -12,6 +12,24 @@ status: draft
 
 A toy sequence contains one unknown base. A GC fraction depends on whether unknown positions contribute to the denominator. Declare the convention before using a library.
 
+## Count records, positions, and letters separately
+
+A sequence file may hold many records. Each record has an identifier and an ordered string of letters. In base R a character vector stores strings: its length counts records, while `nchar()` counts the characters in each record. Confusing the two gives a wrong denominator before any biological interpretation enters the analysis.
+
+```r
+reads <- c(field_1 = "ACNGC", field_2 = "AT")
+length(reads)              # 2 records
+nchar(reads)               # 5 and 2 positions
+letters_1 <- strsplit(unname(reads[1]), "")[[1]]
+table(letters_1)           # A: 1, C: 2, G: 1, N: 1
+```
+
+`strsplit()` returns a list because records can have different lengths. `[[1]]` extracts the vector of individual characters for the first record. Count the five characters on paper. `N` occupies one position and represents uncertainty about which base was there. Your choice of denominator determines the question a reported fraction answers.
+
+## A set of sequences can return a matrix of counts
+
+Biostrings supplies a `DNAStringSet` for a collection of DNA records. With `letterFrequency()` you specify the letters to count. The resulting matrix has a row per record and a column per requested letter. Read one row across to describe one record. Sum down a column to pool counts across records. If record lengths differ, a pooled fraction and the mean of per-record fractions can differ. For the two records above, try both using known bases only: pooling gives 3/6, while averaging gives (3/4 + 0/2)/2. Which gives each record equal weight?
+
 ## Worked example
 
 ```r
@@ -43,5 +61,7 @@ Biostrings::letterFrequency(seqs, letters = c("A", "C", "G", "T"))
 For the second row, explain what the sum of those counts tells you. Record the package version and ambiguity convention.
 
 Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.
+
+Original lecture material · [Sequence objects in Biostrings](https://kavonrtep.github.io/r_intro/09_Biostrings/notes/Biostrings_BSgenome.html)
 
 Continue to [Trace an interval boundary](08-genomic-ranges.qmd).
