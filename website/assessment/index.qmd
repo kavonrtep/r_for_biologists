@@ -4,6 +4,37 @@ title: Assessment
 
 Practise explaining what each expression does, predicting its output, and checking the result against the biological question. The instructor will publish grading criteria and submission instructions here once approved.
 
+## Practise independent R programming
+
+Work in a fresh R session without AI assistance. Predict your output before running the code. Four plants were surveyed, and one height was unavailable.
+
+```r
+plants <- data.frame(id = c("P01", "P02", "P03", "P04"),
+                     height_cm = c(9, NA, 12, 15))
+```
+
+1. Report how many plants were surveyed and how many heights were measured.
+2. Select the IDs with measured heights strictly above 12 cm. Explain what happens to the row for P02 and the row at exactly 12 cm.
+3. Put your selection rule in a function that takes the table and cutoff as arguments. Check the original result, a cutoff above all measured values, and a table with all heights missing.
+
+After working through the questions, check your predictions in the panel below.
+
+::: {.callout-note collapse="true"}
+## Check your work
+
+Four plants were surveyed and three heights were measured. At the cutoff of 12 cm, the result should contain only `"P04"`. P02 has no measured height and P03 is exactly at the cutoff. The function should return `character(0)` when the cutoff is above every measured height or all heights are missing.
+:::
+
+## Practise code review
+
+A report uses `sum(plants$height_cm, na.rm = TRUE) / nrow(plants)` as the mean height of measured plants. Compute what the code reports, compare it with the requested mean, and repair the calculation. State the denominator each version uses. Write a small test where the two versions give different results.
+
+::: {.callout-note collapse="true"}
+## Check your reasoning
+
+The report divides 36 cm by all four rows and gets 9 cm. The mean among measured plants divides the same sum by three and gets 12 cm. Use `mean(plants$height_cm, na.rm = TRUE)` for that calculation. The supplied table distinguishes the two versions. An all-missing input also tests whether your report handles an undefined mean.
+:::
+
 ## Practise a project defense
 
 Bring the biological question, the command that reproduces your result, and one small test with a hand-calculated answer. Explain a code change, predict how the result changes when an assumption changes, then run that case. Document the assistance used and the decisions you checked independently.
