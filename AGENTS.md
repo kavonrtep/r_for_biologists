@@ -17,6 +17,8 @@ The site, scripts, and test suite have yet to be implemented. Section 12.4 speci
 
 ## Authoring conventions
 
+Use the PRD to design each lesson. Consult the original lectures for prerequisite knowledge, conceptual depth, and the level of work students could do in a class. Write the new lesson around a biological question, explain the programming concept with a worked example, and give students a result to predict and verify. Select manual practice and agent-assisted work according to the PRD and the learning objective. Avoid one-to-one migration of legacy slides, prose, or assignments.
+
 Name lessons with a two-digit sequence and a hyphenated topic, such as `01-r-fundamentals.qmd`. Link to other pages using relative `.qmd` paths so navigation works under the GitHub Pages project URL. Follow the two-space YAML indentation in the specification. Keep generated site output out of source control.
 
 ## Testing expectations
