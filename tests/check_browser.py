@@ -13,6 +13,23 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_exercises(page, exercises):
+    for section_id, wrong, hint, right, success in exercises:
+        section = page.locator(f"section#{section_id}")
+        editor = section.locator(".cm-content")
+        expect(editor).to_be_visible(timeout=120_000)
+        for code, feedback in ((wrong, hint), (right, success)):
+            editor.click()
+            editor.press("Control+a")
+            page.keyboard.insert_text(code)
+            editor.press("Control+Enter")
+            try:
+                expect(section.locator(".exercise-grade")).to_have_text(feedback, timeout=60_000)
+            except AssertionError:
+                print(f"{page.url}, {section_id}: {section.inner_text()}", flush=True)
+                raise
+
+
 def check_browser(engine, base):
     browser = engine.launch()
     page = browser.new_page()
@@ -33,20 +50,7 @@ def check_browser(engine, base):
         ("select-observation-times", "c(30, 60)", "Check the boundary at 0.20 and return time in minutes.",
          "60", "Only the last measurement exceeds 0.20."),
     ]
-    for section_id, wrong, hint, right, success in exercises:
-        section = page.locator(f"section#{section_id}")
-        editor = section.locator(".cm-content")
-        expect(editor).to_be_visible(timeout=120_000)
-        for code, feedback in ((wrong, hint), (right, success)):
-            editor.click()
-            editor.press("Control+a")
-            page.keyboard.insert_text(code)
-            editor.press("Control+Enter")
-            try:
-                expect(section.get_by_text(feedback, exact=True)).to_be_visible(timeout=60_000)
-            except AssertionError:
-                print(f"{engine.name}, {section_id}: {section.inner_text()}", flush=True)
-                raise
+    check_exercises(page, exercises)
     page.reload()
     expect(page.locator("section#select-observation-times .cm-content")).to_contain_text(
         "______", timeout=120_000)
@@ -73,6 +77,39 @@ def check_browser(engine, base):
         subprocess.run(["git", "-c", "user.name=Course pilot", "-c",
                         "user.email=pilot@example.invalid", "commit", "--quiet",
                         "-m", "Start growth analysis"], cwd=project, check=True)
+    success = "Your result matches the hand check."
+    for module, exercises in (
+        (2, [
+            ("count-the-missing-readings", "od <- c(0.1, NA, 0.3)\nlength(od)",
+             "Use is.na() to obtain one logical value per reading.",
+             "od <- c(0.1, NA, 0.3)\nsum(is.na(od))", success),
+            ("find-a-duplicated-identifier", 'id <- c("A", "B", "A")\nid[2]',
+             "duplicated() marks later occurrences of a key.",
+             'id <- c("A", "B", "A")\nid[duplicated(id)]', success),
+            ("select-complete-observations", 'x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))\nx$id[is.na(x$od)]',
+             "Negate the missing-value test before indexing.",
+             'x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))\nx$id[!is.na(x$od)]', success),
+        ]),
+        (3, [
+            ("count-values-strictly-above-two", "x <- c(1, 2, 3)\nsum(x >= 2)",
+             "Use a strict comparison so the boundary value is excluded.",
+             "x <- c(1, 2, 3)\nsum(x > 2)", success),
+            ("predict-the-count-for-a-vector-of-length-zero", "x <- numeric(0)\nsum(TRUE)",
+             "The condition should return one logical per input value.",
+             "x <- numeric(0)\nsum(x > 2)", success),
+            ("count-readings-above-two-in-each-culture", "cultures <- list(c(2, 3), c(3, 4))\nvapply(cultures, function(x) sum(x >= 2), integer(1))",
+             "Return one count per culture. Check the first result manually.",
+             "cultures <- list(c(2, 3), c(3, 4))\nvapply(cultures, function(x) sum(x > 2), integer(1))", success),
+        ]),
+    ):
+        page.goto(base + "lessons/")
+        page.locator("tbody.list tr").nth(module - 1).get_by_role("link").first.click()
+        lesson_url = page.url
+        page.get_by_role("link", name="three checked exercises").click()
+        check_exercises(page, exercises)
+        page.get_by_role("link", name=f"Apply it in module {module}").click()
+        expect(page).to_have_url(lesson_url + "#apply-it")
+
     page.close()
     fallback = browser.new_page(java_script_enabled=False)
     fallback.goto(base + "exercises/growth-vectors.html")
