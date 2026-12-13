@@ -41,3 +41,11 @@ The technical walkthrough used clean R 4.5.3 sessions from the local Positron en
 | 5. Visualization | 10 min plot, 10 min interpretation, 10 min export and caption | The learner reopens the figure, identifies three observations per group, and explains how the caption would change for repeated measurements of one plant. |
 
 The five core time boxes total 155 minutes. The local walkthrough reproduced the threshold selections, CSV round trip, boundary tests, duplicate-join effect, and PNG export with base R. It also checked the nine exercise graders in R using a correct and an incorrect result for each. These checks establish that the activities run successfully. Student completion times remain unmeasured.
+
+## Package, app and defense walkthrough
+
+On the local Ubuntu host, create the environment from `examples/environment.yml` and activate `r-course-software`. The maintainer followed the package change in a disposable copy. The new test first failed on the missing column. After the implementation and expected-row update, the package tests passed, the documentation regenerated, and both the reference package and the changed package returned `Status: OK` from `R CMD check --no-manual`. A fresh R session reported 4 contigs, 28 total bases, N50 of 8 bp, L50 of 2, and a longest contig of 11 bp for the changed package.
+
+The module 11 teaching app displayed the added column using the installed package. The worked explorer launched locally. Chrome displayed the table and plot, and its CSV contained 20, 18, and 10 total bases at minimum lengths of 1, 5, and 9. An empty selection and an invalid length produced their respective messages. The server regression checks also read the actual CSV after two filter changes.
+
+Module 12 links a practice defense to a peer feedback sheet covering reproduction, interpretation, an independent change and disclosure of assistance. Formal assessment and private submission require instructor decisions.

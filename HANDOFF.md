@@ -4,9 +4,7 @@ Updated 13 December 2026. **Use the local Positron installation for current work
 
 ## Resume here
 
-Open the prepared growth starter from the repository root with `positron .pilot/bacterial-growth`. This folder is local to the reference host. On a fresh checkout, extract the 0.1.1 growth starter and open its project folder. The instructor confirmed Positron and Quarto rendering on Ubuntu with Conda R 4.5.3. See the [local pilot record](docs/student-environment-pilot.md) and [setup commands](README.md).
-
-The lessons 6–9 review added checks for pairing, ambiguity, interval boundaries, and plant IDs after PCA. Next, review lessons 10–12 alongside the worked assemblyQC package, the Shiny example, and the practice defense. Learner timing remains deferred. [Implementation plan](IMPLEMENTATION_PLAN.md)
+Lessons 10–12 now take students through a failing package test, a documented change to the installed package, an app that uses the change, and an independent defense rehearsal. The [software walkthrough](docs/student-environment-pilot.md#package-app-and-defense-walkthrough) records the verified results. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) tracks the outstanding instructor decisions on the first tagged release and assessment. Learner timing and student VPS provisioning remain deferred.
 
 ## Verified work
 
