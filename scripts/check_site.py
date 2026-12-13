@@ -31,6 +31,9 @@ def check(site):
                 continue
             path = unquote(target.path)
             prefix = urlsplit(BASE).path
+            # An absolute link can intentionally visit another Pages project on this host.
+            if urlsplit(ref).netloc and not path.startswith(prefix):
+                continue
             if path.startswith(prefix):
                 file = site / path[len(prefix):]
                 if file.is_dir():
