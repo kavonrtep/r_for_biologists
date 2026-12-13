@@ -4,7 +4,7 @@ Updated 13 December 2026. **Use the local Positron installation for current work
 
 ## Resume here
 
-Lessons 10–12 now take students through a failing package test, a documented change to the installed package, an app that uses the change, and an independent defense rehearsal. The [software walkthrough](docs/student-environment-pilot.md#package-app-and-defense-walkthrough) records the verified results. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) tracks the outstanding instructor decisions on the first tagged release and assessment. Learner timing and student VPS provisioning remain deferred.
+Lessons 10–12 now take students through a failing package test, a documented change to the installed package, an app that uses the change, and an independent defense rehearsal. The [software walkthrough](docs/student-environment-pilot.md#package-app-and-defense-walkthrough) records the verified results. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) tracks the outstanding instructor decisions on assessment. Learner timing and student VPS provisioning remain deferred.
 
 ## Verified work
 
@@ -12,7 +12,7 @@ Lessons 10–12 now take students through a failing package test, a documented c
 
 - **Published course.** Chromium and Firefox ran the three introductory exercises on GitHub Pages. The downloaded growth ZIP matched its checksum and passed setup and Git checks outside the repository. Publishing from `main` uses manual workflow dispatch. [Course site](https://kavonrtep.github.io/r_for_biologists/) · [Hosted test run](https://github.com/kavonrtep/r_for_biologists/actions/runs/48992940581)
 - **Foundations.** Lessons 1–5 rendered locally. The walkthrough checked threshold selection, a CSV round trip, boundary tests, the effect of a duplicated join key, and PNG export. All nine foundational exercise graders accepted a correct answer and rejected an incorrect value in R. [Walkthrough and proposed time boxes](docs/student-environment-pilot.md#foundational-lesson-walkthrough)
-- **Advanced materials.** Lessons 6–12 are drafted. Both starter archives are at 0.1.1. CI has checked the Bioconductor examples, assemblyQC package, and Shiny server behavior. Original code uses MIT. Original lessons and synthetic data use CC BY 4.0. [Release status](IMPLEMENTATION_PLAN.md#delivery-record) · [License scope](LICENSE.md)
+- **Advanced materials.** Lessons 6–12 are drafted. Both starter archives are at 0.1.1. The published release ZIPs match their Pages copies and checksums, and both passed setup after fresh extraction. [Starter release](https://github.com/kavonrtep/r_for_biologists/releases/tag/course-v0.1.1) CI has checked the Bioconductor examples, assemblyQC package, and Shiny server behavior. Original code uses MIT. Original lessons and synthetic data use CC BY 4.0. [Release status](IMPLEMENTATION_PLAN.md#delivery-record) · [License scope](LICENSE.md)
 
 ## Decisions to revisit
 
@@ -20,4 +20,4 @@ Lessons 10–12 now take students through a failing package test, a documented c
 |---|---|
 | Learner timing | Deferred until a learner is available. Course development can proceed. Use the original course as the planning reference for the expected student level. Each lesson occupied a 90-minute class, with occasional homework. |
 | Student VPS | After provisioning, repeat the pilot over Positron Remote SSH. The planned Debian baseline is 4 vCPU, 8 GiB RAM, and about 80 GB free SSD. [VPS acceptance guide](docs/vps-requirements.md) |
-| Teaching release | Instructor review remains open for pacing, grading, and private submission. The first tagged starter release also awaits approval. [Release procedure](README.md#teaching-materials-and-releases) |
+| Teaching release | Instructor review remains open for pacing, grading, and private submission. [Assessment practice](website/assessment/index.qmd) |

@@ -19,3 +19,5 @@ Extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/chec
 The [package lesson](../lessons/10-r-packages.qmd) develops this calculation into reusable functions. Inspect the [worked package and Shiny app](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) after writing your own boundary tests.
 
 The [download manifest](../downloads/manifest.json) lists exact file sizes, versions, and SHA-256 checksums for both starters.
+
+Both starters and their checksums are also available from the [versioned GitHub release](https://github.com/kavonrtep/r_for_biologists/releases/tag/course-v0.1.1).
