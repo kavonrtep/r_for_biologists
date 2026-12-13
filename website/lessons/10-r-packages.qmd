@@ -70,7 +70,7 @@ test_that("the summary reports the longest input contig in bases", {
 })
 ```
 
-From the package directory run `Rscript -e 'testthat::test_local()'`. Read the failed expectation. Which part of the promised output is already present? Open `R/metrics.R`, find the validated lengths in descending order, and add the column to the returned data frame. Rerun the tests. Add a second case of your own for a single contig. If you ask an agent to review the change, give it the input contract and your tests, then explain its suggested diff in your own words.
+From the package directory run `Rscript -e 'testthat::test_local()'`. Read the failed expectation. Which part of the promised output is already present? Open `R/metrics.R`, find the validated lengths in descending order, and add the column to the returned data frame. Rerun the tests. The original exact-half test compares the entire row, so extend its expected data frame with `longest_bp = 10` in the same column position. Keep its four original expected values and rerun. Add a second case of your own for a single contig. If you ask an agent to review the change, give it the input contract and your tests, then explain its suggested diff in your own words.
 
 ### Make the change available to a second R session
 

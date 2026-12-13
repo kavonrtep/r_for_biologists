@@ -55,7 +55,44 @@ Review an app that changes its plot after filtering but still reports the origin
 
 ## Apply it
 
-Run the example Shiny app. Change the minimum length and check the table, plot, and exported values against your manual cases.
+### Build a first interface around your installed package
+
+Use the software environment from module 10. In a new directory save the following as `app.R`. Run `shiny::runApp(".")` from an R console in that directory. The data are fixed so you can trace one user-controlled quantity all the way to the table.
+
+```{.r}
+library(shiny)
+
+ui <- fluidPage(
+  numericInput("minimum", "Minimum contig length (bp)", 1, min = 1, step = 1),
+  h3("Summary of retained contigs"),
+  tableOutput("summary")
+)
+
+server <- function(input, output, session) {
+  retained <- reactive({
+    req(is.finite(input$minimum))
+    validate(need(input$minimum >= 1 && input$minimum == floor(input$minimum),
+                  "Enter a positive whole minimum."))
+    bp <- c(10, 8, 2)
+    bp[bp >= input$minimum]
+  })
+  output$summary <- renderTable({
+    bp <- retained()
+    validate(need(length(bp) > 0, "No contigs meet this minimum."))
+    assemblyQC::assembly_stats(bp)
+  })
+}
+
+shinyApp(ui, server)
+```
+
+With the minimum at 8, predict the count, total bases, N50, and L50. Raise it to 9. Both tables have N50 of 10 bp. Explain how the count and total tell you that the retained data changed. If you installed your extended package from module 10, locate your extra column in the table.
+
+### Add a second output and check the download
+
+Add `plotOutput("length_plot")` to the UI and define `output$length_plot` with `renderPlot()` inside the server. Draw the values returned by `retained()` as bars labelled in bases. Handle an empty selection before plotting. Predict the number and heights of the bars at 1, 5, and 11. After the plot and table agree, you can ask a collaborator to suggest a layout improvement and repeat the same checks.
+
+Stop your app and launch the worked explorer with `shiny::runApp(system.file("shiny", package = "assemblyQC"))`. At a minimum of 5, download the CSV and open it in R with `read.csv(file.choose())`. Check for two contigs and 18 retained bases. Compare its N50 and L50 with the table. Which line in the worked server ensures that a download uses the same calculation as the screen?
 
 Original lecture material · [Related background on R plots](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html)
 

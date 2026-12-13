@@ -4,6 +4,7 @@ ui <- fluidPage(
   titlePanel("Explore contig lengths"),
   textInput("lengths", "Contig lengths in bases, separated by commas", "10,8,2"),
   numericInput("minimum", "Minimum retained length (bp)", 1, min = 1, step = 1),
+  h3("Summary of retained contigs"),
   tableOutput("metrics"), plotOutput("length_plot"),
   downloadButton("download", "Download retained summary")
 )
