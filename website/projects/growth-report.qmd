@@ -86,6 +86,26 @@ Explain what the sampling interval and number of independent cultures allow you 
 
 Restart R and run `quarto render report.qmd` in the project directory. Open the report and compare its table with `crossings.csv`. There are eight measurement rows and two hypothetical cultures. Explain what you would need to compare treatments, and why the first observed qualifying reading leaves the exact crossing time unresolved.
 
+## Compare fitted and observed values
+
+As an extension, fit a straight line to the four supplied readings for each hypothetical culture. Its slope describes the average linear change in OD over the sampled time window, in OD units per minute. Examine the residuals to see where the line misses and check how much the fitted slope depends on the final reading.
+
+```{.r}
+readings <- read.delim("data/growth.tsv", colClasses = c(replicate = "character"))
+cultures <- split(readings, readings$replicate)
+models <- lapply(cultures, function(data) lm(od600 ~ minutes, data = data))
+slope <- vapply(models, function(fit) unname(coef(fit)["minutes"]), numeric(1))
+round(slope, 4)
+#      A      B
+# 0.0031 0.0028
+
+plot(cultures$A$minutes, residuals(models$A), pch = 19,
+     xlab = "Elapsed time (minutes)", ylab = "Observed minus fitted OD")
+abline(h = 0, lty = 2)
+```
+
+**Manual check.** Predict whether the first and last points for A lie above or below the fitted line. Calculate the slope again using only its first three observations and show both slopes in the report. Explain how the choice of time window affects the estimate. Four points per curve give little information about curve shape, and repeated readings within one culture share its identity. Treat the slope as a descriptive feature of these simulated time points. Report the first observed threshold reading separately from the line fit.
+
 ## Prepare a project defense
 
 Record the steps to rebuild the report in your README. Commit your tests, scripts, and report source. In the defense, ask your reviewer to choose a sampled OD value as a new cutoff. Predict the result before changing the cutoff and rerendering. [Practice defense](../lessons/12-agentic-projects.qmd#rehearse-the-defense-with-a-clean-copy)

@@ -17,9 +17,7 @@ The local authoring environment uses Conda with R 4.5.3 and Python 3.13, plus Qu
 | 3 · B03 | Add PR validation and a Pages workflow that packages the rendered site. Document the deployment procedure and confirm Pages eligibility before enabling publication. | Reproduce the build locally, check internal links and assets, and inspect the artifact for unintended files. Verify CI on the first authorized PR. |
 | 4 · B04 | Add lesson and exercise templates, define required metadata, and start `docs/migration.tsv` with legacy source paths, revisions, rights status, and adaptation decisions. | Validate a sample entry and confirm missing required fields are reported. |
 
-**Local implementation status.** B01–B04 are implemented. A clean source copy rendered seven pages, all seven appeared in the search index, and the internal link and asset check passed. The validators caught a missing assistance mode and a broken project-site link. Live preview verification remains open because the sandbox blocks listening on a local port. The foundation build passed in GitHub Actions. Later CI checks exercise the student journey on a server mounted at the project path.
-
-B03 and B04 can proceed independently after B02. Close M0 when the clean render, navigation, and documented build pass (WEB-01, WEB-03, NFR-01, NFR-02).
+**Implementation status.** B01–B04 are implemented. The documented workflow builds the course from a clean source snapshot. The site checker verifies links and anchors, allowed public files, archive checksums, and the published artifact size. GitHub Actions serves the site at the project path for browser checks and publishes only the rendered artifact on manual dispatch. The legacy course remains read-only.
 
 ## M1 — Deliver the first student journey
 
