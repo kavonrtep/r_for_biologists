@@ -19,7 +19,7 @@ The [decision record](decisions/0002-classroom-server-ssh.md) explains why SSH r
 Run these steps as root from a checkout of this repository.
 
 1. **SSH.** Confirm that `/etc/ssh/sshd_config` has `PasswordAuthentication no` and `PubkeyAuthentication yes`. Keep `AllowTcpForwarding yes` (the default): Positron needs it, and students use it to preview Shiny apps.
-2. **Course software.** Run `./classroom/install-course-environments.sh --quarto 1.11.9`. It installs Miniforge in `/opt/miniforge`, creates the `r-course` and `r-course-bioc` environments from `website/assets/environments/`, installs Quarto, and makes every shell start with `r-course` active. Rerun it after changing the environment files.
+2. **Course software.** Run `./classroom/install-course-environments.sh --quarto 1.11.9`. It installs Miniforge in `/opt/miniforge`, creates the `r-course` and `r-course-bioc` environments from `website/assets/environments/`, and installs Quarto. It also writes `/opt/miniforge/etc/r-course-shell.sh`, which the account script adds to each student's `~/.bashrc` so that their terminals start with `r-course` active. Other accounts are not changed. Rerun it after changing the environment files.
 3. **Accounts and keys.** Write the account names, one per line, in `students.txt`, then run:
 
    ```bash
@@ -29,6 +29,24 @@ Run these steps as root from a checkout of this repository.
    For each student it creates a locked-password account with a private home, an ed25519 key pair with a random passphrase, the `authorized_keys` entry, and Positron settings that list the two course R installations. It writes one ZIP per student and `passphrases.tsv`. Each ZIP contains the private key, `connection.txt`, the server's host key, the client setup scripts and a README. Run it again with new names to add students. Use `--force` to issue a new key for a student who lost theirs; the old key stops working and keys the student added themselves are kept.
 4. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
 5. **Check one account** before the class, from a Windows computer in the classroom and from a Linux computer, by following the student steps on the [setup page](../website/setup/index.qmd).
+
+## Test on any Linux computer
+
+Any Linux computer with an SSH server can stand in for the classroom server, including the instructor's own workstation. This is the quickest way to try the whole student path, and a fallback if the classroom server is unavailable. The scripts change only the test account and `/opt/miniforge`. On Debian or Ubuntu:
+
+```bash
+sudo apt install openssh-server zip
+sudo systemctl enable --now ssh        # check: PasswordAuthentication no in /etc/ssh/sshd_config
+sudo ./classroom/install-course-environments.sh --skip-system
+echo rtest > /tmp/students.txt
+sudo ./classroom/create-student-accounts.sh --host localhost /tmp/students.txt /root/r-course-keys
+sudo cp /root/r-course-keys/rtest.zip ~ && sudo chown "$USER:" ~/rtest.zip
+unzip ~/rtest.zip -d ~/r-course-key && bash ~/r-course-key/rtest/setup-ssh.sh
+sudo cat /root/r-course-keys/passphrases.tsv
+ssh r-course                           # passphrase, then: which R; exit
+```
+
+Then, in Positron on the same computer, run **Remote SSH: Connect to Host → r-course** and follow the student steps from [Select R on the server](../website/setup/index.qmd). To test from another computer on the network, use the computer's hostname or IP address for `--host` instead of `localhost`. Remove the test account afterwards with `sudo userdel -r rtest`, delete the `r-course` block from `~/.ssh/config`, and stop the SSH server with `sudo systemctl disable --now ssh` if you do not otherwise need it.
 
 ## What students do
 
@@ -48,7 +66,7 @@ Record results in the [classroom pilot](student-environment-pilot.md).
 | Check | Status |
 |---|---|
 | Bundle creation, Linux client setup script, key and host-key verification against a test SSH server | Passed on Ubuntu 26.04 (OpenSSH), 14 December 2026. Reruns leave the SSH config unchanged. |
-| Positron Remote SSH from a Linux client: passphrase prompt, server installation, R discovery from the generated settings | Not yet tested |
+| Positron Remote SSH from a Linux client (instructor workstation as test server, see above): passphrase prompt, server installation, R discovery from the generated settings | Not yet tested |
 | Windows client: `setup-ssh.ps1` under the classroom execution policy, key permissions on a domain account, passphrase prompt in Positron | Not yet tested; waiting for the university installation of Positron |
 | Positron finds the course R from `~/.positron-server/data/Machine/settings.json`; otherwise add the paths in the remote settings by hand | Not yet tested |
 | Several simultaneous sessions rendering the pilot report: peak memory, swap, render time | Not yet tested |

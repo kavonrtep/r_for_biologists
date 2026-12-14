@@ -28,4 +28,5 @@ University IT is asked to install Positron system-wide on the classroom computer
 - A copied private key lets anyone log in as that student until the key is replaced. The passphrase reduces this risk. Module 6 teaches key pairs, and students then replace the issued key with their own per-device keys.
 - Windows OpenSSH refuses private keys with loose permissions, which is typical on network drives. The setup script copies the key into the local profile and fixes its permissions.
 - Each Positron version installs its own server component in the student's home. Ask students to keep the same Positron version during the term.
+- Any Linux computer with an SSH server can stand in for the classroom server, for testing or as a fallback; the server guide describes this.
 - Supersedes the remote-desktop setup. The VPS sizing in the server guide still applies.

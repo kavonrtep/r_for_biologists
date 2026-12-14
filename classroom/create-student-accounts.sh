@@ -9,7 +9,8 @@
 #   1. creates the Linux account with a private home directory (unless --bundles-only),
 #   2. generates an ed25519 key pair protected by a random passphrase,
 #   3. installs the public key in the account's ~/.ssh/authorized_keys,
-#   4. writes Positron settings that point at the course R installations,
+#   4. writes Positron settings that point at the course R installations, and makes the
+#      account's terminals start with the r-course environment (via ~/.bashrc),
 #   5. writes OUTDIR/<name>.zip containing the private key, the connection details, the
 #      server's host key and the client setup scripts.
 # Passphrases are written to OUTDIR/passphrases.tsv (mode 600). Give each student the ZIP
@@ -146,6 +147,11 @@ EOF
     chown "$user:" "$auth"
     chmod 600 "$auth"
     write_positron_settings "$user" "$home"
+    shellrc="$R_PREFIX/etc/r-course-shell.sh"
+    if ! grep -qsF "$shellrc" "$home/.bashrc"; then
+      echo "[ -f $shellrc ] && . $shellrc" >> "$home/.bashrc"
+      chown "$user:" "$home/.bashrc"
+    fi
   fi
 
   (cd "$OUTDIR" && zip -q -r "$user.zip" "$user")

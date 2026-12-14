@@ -2,22 +2,25 @@
 # Install the shared course software on the classroom server (Debian or Ubuntu, amd64).
 #
 # Usage (as root, from a checkout of the course repository):
-#   ./classroom/install-course-environments.sh [--prefix /opt/miniforge] [--quarto 1.11.9] [--skip-bioc]
+#   ./classroom/install-course-environments.sh [--prefix /opt/miniforge] [--quarto 1.11.9]
+#                                              [--skip-bioc] [--skip-system]
 #
 # It installs:
-#   - system tools: git, curl, unzip, zip;
+#   - system tools with apt: git, curl, unzip, zip (skip with --skip-system);
 #   - Miniforge in PREFIX, owned by root and readable by every user;
 #   - the conda environments r-course and r-course-bioc from website/assets/environments/;
-#   - Quarto CLI (optional, --quarto VERSION);
-#   - /etc/profile.d/r-course.sh and a line in /etc/bash.bashrc, so that every shell,
-#     including Positron terminals, starts with r-course active and can switch with
-#     `conda activate r-course-bioc`.
+#   - Quarto CLI (optional, --quarto VERSION; needs apt);
+#   - PREFIX/etc/r-course-shell.sh, which create-student-accounts.sh adds to each student's
+#     ~/.bashrc, so that their terminals start with r-course active and can switch with
+#     `conda activate r-course-bioc`. Other accounts on the machine are not changed, so the
+#     script is also safe on a personal Linux workstation used as a test server.
 # Running it again updates the environments from the YAML files.
 set -euo pipefail
 
 PREFIX=/opt/miniforge
 QUARTO=""
 BIOC=1
+SYSTEM=1
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 ENVS="$REPO/website/assets/environments"
 
@@ -26,6 +29,7 @@ while [[ $# -gt 0 ]]; do
     --prefix) PREFIX=$2; shift 2 ;;
     --quarto) QUARTO=$2; shift 2 ;;
     --skip-bioc) BIOC=0; shift ;;
+    --skip-system) SYSTEM=0; shift ;;
     -h|--help) sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 1 ;;
   esac
@@ -33,8 +37,10 @@ done
 [[ $EUID -eq 0 ]] || { echo "run as root" >&2; exit 1; }
 [[ -r "$ENVS/r-course.yml" ]] || { echo "cannot find $ENVS/r-course.yml" >&2; exit 1; }
 
-apt-get update
-apt-get install -y git curl ca-certificates unzip zip
+if [[ $SYSTEM -eq 1 ]]; then
+  apt-get update
+  apt-get install -y git curl ca-certificates unzip zip
+fi
 
 if [[ ! -x "$PREFIX/bin/conda" ]]; then
   installer=$(mktemp --suffix=.sh)
@@ -54,7 +60,9 @@ create_or_update() {
   fi
 }
 create_or_update r-course "$ENVS/r-course.yml"
-[[ $BIOC -eq 1 ]] && create_or_update r-course-bioc "$ENVS/r-course-bioc.yml"
+if [[ $BIOC -eq 1 ]]; then
+  create_or_update r-course-bioc "$ENVS/r-course-bioc.yml"
+fi
 "$CONDA" clean -afy >/dev/null
 chmod -R a+rX "$PREFIX"
 
@@ -66,10 +74,11 @@ if [[ -n "$QUARTO" ]]; then
   rm -f "$deb"
 fi
 
-cat > /etc/profile.d/r-course.sh <<EOF
-# Course R environment (installed by install-course-environments.sh)
-# Always define the conda shell function; activate r-course only once per session,
-# so that a shell started from an r-course-bioc shell keeps r-course-bioc.
+# Shell start-up file for student accounts. Always define the conda shell function;
+# activate r-course only if no environment is active, so that a shell started from an
+# r-course-bioc shell keeps r-course-bioc.
+cat > "$PREFIX/etc/r-course-shell.sh" <<EOF
+# Course R environment (written by install-course-environments.sh, sourced from ~/.bashrc)
 if [ -f "$PREFIX/etc/profile.d/conda.sh" ]; then
   . "$PREFIX/etc/profile.d/conda.sh"
   if [ -z "\${CONDA_DEFAULT_ENV:-}" ]; then
@@ -77,12 +86,11 @@ if [ -f "$PREFIX/etc/profile.d/conda.sh" ]; then
   fi
 fi
 EOF
-# Interactive non-login shells (Positron terminals) read /etc/bash.bashrc, not /etc/profile.d.
-if ! grep -q 'profile.d/r-course.sh' /etc/bash.bashrc; then
-  echo '[ -f /etc/profile.d/r-course.sh ] && . /etc/profile.d/r-course.sh' >> /etc/bash.bashrc
-fi
+chmod 644 "$PREFIX/etc/r-course-shell.sh"
 
 echo
 echo "Check from a student account:"
 echo "  Rscript -e 'R.home(); library(ggplot2); library(testthat)'"
-[[ $BIOC -eq 1 ]] && echo "  conda activate r-course-bioc && Rscript -e 'library(Biostrings); reverseComplement(DNAString(\"ATGC\"))'"
+if [[ $BIOC -eq 1 ]]; then
+  echo "  conda activate r-course-bioc && Rscript -e 'library(Biostrings); reverseComplement(DNAString(\"ATGC\"))'"
+fi
