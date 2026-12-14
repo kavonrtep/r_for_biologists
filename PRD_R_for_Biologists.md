@@ -4,8 +4,8 @@
 
 | Field | Value |
 |---|---|
-| Document status | v1.0 — proposed implementation baseline |
-| Date | 2026-12-12 |
+| Document status | v1.1 — content-depth revision of the v1.0 baseline |
+| Date | 2026-12-12 (v1.0); 2026-12-14 (v1.1) |
 | Product owner / instructor | Petr Novak |
 | Working course name | R Programming and Scientific Computing for Biologists |
 | Working subtitle | From R fundamentals to AI-assisted research software development |
@@ -14,9 +14,11 @@
 | Intended implementation workflow | Local development with Codex, Git, and small reviewable commits |
 | Publication target | GitHub Pages (static Quarto website) |
 | Intended audience | Biology and bioinformatics students with little or uneven programming experience |
-| Planning assumption | Approximately 12 sessions; duration, assessment rules and language to be confirmed |
+| Planning assumption | 12 taught core modules of about 90 minutes plus homework, followed by self-study extension modules; English; assessment rules to be confirmed |
 
 **Purpose of this document.** Define the educational product, technical architecture, content migration, implementation priorities, and testable acceptance criteria for a new course repository. This document is intended to be placed at the root of that repository as `PRD.md` and used as a long-lived specification for coding agents and the instructor.
+
+**Revision v1.1 (2026-12-14).** The first implementation delivered working infrastructure, but its lessons were short audit vignettes. They covered much less than the legacy lectures and gave students no clear route through the course. This revision makes conceptual depth a requirement. It adds a concept inventory with three competency levels (write, read, aware), coverage parity with the legacy course, a five-part module contract with runnable examples, a module on research-computing infrastructure, a module on working with coding agents, self-study extension modules, and a student orientation route. Changed or new sections: 1.1, 2.1, 3.1, 3.2, 4.6, 5.1, 5.3, 6.1, 6.3, 7.1, 15, 16 (M2R), 16.1 (B20–B28), 18 and 20.
 
 **Requirement terminology:** MUST = required for the specified release; SHOULD = preferred unless a documented reason prevents it; MAY = optional. P0 = foundation/MVP; P1 = first redesigned teaching release; P2 = subsequent enrichment. A proposed default is not an instructor-approved policy. Decisions still requiring approval are listed in Section 18.
 
@@ -35,13 +37,16 @@ The new repository is developed independently. The previous repository remains a
 ### 1.1 Product principles
 
 1. **R literacy is non-negotiable.** Students must be able to read, write, predict and modify basic R code without a coding agent.
-2. **Scientific correctness precedes software polish.** An executable script or attractive figure is not proof of a valid analysis.
-3. **Agents amplify knowledge rather than replace it.** Delegate implementation detail gradually; retain student responsibility for assumptions, specifications, tests and interpretation.
-4. **The website is the learning interface.** Repository navigation, cloning and build tools are not prerequisites for reading a lesson.
-5. **Projects are portable.** A student receives only the data, code and instructions needed for the task, with no hidden dependence on the course source repository.
-6. **Reproducibility is routine.** Start using scripts, Git, documentation and validation early rather than introducing them only at the end.
-7. **Build incrementally.** Demonstrate one complete teaching unit before redesigning the entire course. Avoid unnecessary infrastructure or frameworks.
-8. **Technology choices are reversible.** Content should remain useful across IDEs, coding agents and model providers.
+2. **Understand everything; write the core.** Every concept in the course is explained in depth, at least as thoroughly as the legacy lectures. Students write a defined core themselves. For the rest they must read, explain and verify code that an agent or a colleague writes (Section 4.6).
+3. **Scientific correctness precedes software polish.** An executable script or attractive figure is not proof of a valid analysis.
+4. **Agents amplify knowledge rather than replace it.** Delegate implementation detail gradually; retain student responsibility for assumptions, specifications, tests and interpretation.
+5. **The website is the learning interface.** Repository navigation, cloning and build tools are not prerequisites for reading a lesson.
+6. **Projects are portable.** A student receives only the data, code and instructions needed for the task, with no hidden dependence on the course source repository.
+7. **Reproducibility is routine.** Start using scripts, Git, documentation and validation early rather than introducing them only at the end.
+8. **Build incrementally.** Demonstrate one complete teaching unit before redesigning the entire course. Avoid unnecessary infrastructure or frameworks.
+9. **Technology choices are reversible.** Content should remain useful across IDEs, coding agents and model providers.
+10. **Infrastructure is content.** The terminal, files and paths, Git, environments, packages and agents are taught as concepts with their own explanations. They are not only setup instructions. Students who delegate code to agents need this understanding more, not less.
+11. **The website teaches, not only assigns.** A student who reads a module's Concepts guide without attending class should be able to learn the topic from it.
 
 ## 2. Problem statement and target users
 
@@ -53,6 +58,7 @@ The new repository is developed independently. The previous repository remains a
 - The current material includes separate rendered HTML files, source documents, duplicate datasets and some inconsistent navigation or syllabus descriptions.
 - Complex package APIs and project organization traditionally consume teaching time that could be spent on scientific reasoning and validation.
 - The instructor needs to update the course incrementally without disrupting existing materials or repeatedly configuring student environments.
+- *Added in v1.1.* The first redesigned lessons covered a fraction of the legacy concepts. Most explanations were one paragraph, and the code examples were static. Students had no orientation page explaining how to use the course. Infrastructure and verification work outpaced teaching content because no acceptance criterion measured conceptual coverage.
 
 ### 2.2 User personas and jobs to be done
 
@@ -79,6 +85,8 @@ By the end of the course, a student SHOULD be able to:
 - Organize a project with explicit dependencies, relative paths, Git history, documentation, tests and a reproducible report.
 - Create a small installable R package with documented functions and tests; build a simple Shiny application that calls reusable analytical functions.
 - Defend the correctness of a project, demonstrate a small independent code modification and explain the consequences of changing assumptions.
+- Use the terminal, file paths, Git history and project environments confidently. Explain what each does when an agent or a script uses them.
+- Explain how a coding agent works (context, tools, the agent loop), its typical failure modes and its security risks. Supervise an agent with a specification, tests and diff review.
 
 ### 3.2 Product goals and release measures
 
@@ -89,7 +97,9 @@ By the end of the course, a student SHOULD be able to:
 | G-03 | Independent practice | Every core lesson includes at least one manual code-reading, writing or debugging activity |
 | G-04 | Student project isolation | Every published starter passes a clean extraction and execution/validation check without the course checkout |
 | G-05 | Publication | A validated default-branch build deploys automatically to GitHub Pages |
-| G-06 | Teaching coverage | 12 planned modules are represented by a status-aware curriculum; core package and Shiny units are ready for full teaching release |
+| G-06 | Teaching coverage | 12 core modules are ready for teaching, and extension modules are represented with status; core package and Shiny units are ready for full teaching release |
+| G-10 | Conceptual depth | Every W and R concept in the [concept inventory](docs/concept-inventory.md) is explained with a runnable example in its module's Concepts guide; coverage is at least that of the corresponding legacy lecture |
+| G-11 | Orientation | A new student can find, from the home page and within two clicks, what to do first, what each week involves, and where to get help |
 | G-07 | Scientific validation | Advanced projects include testable invariants, methodological limitations and student-defined checks |
 | G-08 | Maintainability | A new lesson or starter can be added using documented templates and one standard build workflow |
 | G-09 | Learning evidence | Independent programming competence and agent-assisted project performance measured separately |
@@ -115,9 +125,9 @@ Targets are proposed evaluation criteria, not claims about existing student perf
 |---|---|---|
 | R programming literacy | Syntax, semantics, objects, functions, debugging, code reading and modification | Independent small exercises, output prediction, live edits |
 | Computational science | Biological questions, algorithms, experimental units, statistical assumptions, diagnostics, interpretation | Analysis plans, scientific audits, expected answers, reproducible results |
-| Agentic development | Specifications, context, task decomposition, testing, Git, dependency management, review | Small commits, reviewed diffs, independently justified tests, documented decisions |
+| Research computing and agentic development | Terminal, files and paths, Git, environments and dependencies, reports, packages; how agents work, specifications, context, task decomposition, testing, review, security | Small commits, reviewed diffs, independently justified tests, documented decisions, explanation of what a tool or agent did |
 
-The three tracks MUST appear throughout the curriculum. Agentic development is not an isolated final topic.
+The three tracks MUST appear throughout the curriculum. Agentic development is not an isolated final topic. Modules 06 and 07 give infrastructure and agents a full conceptual treatment. Earlier modules introduce the same topics at a basic level (see the cross-cutting threads in the concept inventory).
 
 ### 4.2 Four assistance modes
 
@@ -177,26 +187,66 @@ Example audit cases: BED versus GFF coordinate conventions; count columns versus
 
 This is a proposed template, not a confirmed timetable. Early modules should allocate more time to manual work, later ones to supervised project development.
 
+### 4.6 Competency levels: write, read, aware
+
+Students will delegate more implementation to agents as the course progresses. They must still understand every concept, but they need not write every construct from memory. Each concept in the [concept inventory](docs/concept-inventory.md) has one level.
+
+| Level | Student can… | Taught with | Assessed by |
+|---|---|---|---|
+| **W** · write | Write the code without assistance, predict its result and debug it | Explanation, runnable example, several manual exercises | Independent no-AI practical |
+| **R** · read and explain | Explain what code does and why, predict output and object shapes, spot a wrong assumption, make a small modification | Explanation, annotated runnable example, prediction and code-reading exercises, review of generated code | Code review, debugging, defense |
+| **A** · aware | Say what it is for, when it applies and where to learn more; recognise it in code | Short explanation with an example or diagram and a reference | Project decisions and defense questions |
+
+Rules:
+
+- Every level is *explained* in the Concepts guide. The level changes the practice and assessment, never whether a concept is taught.
+- Foundations (modules 1–3) are mostly W. Later modules shift toward R, matching the assistance-mode progression in Section 4.2.
+- Infrastructure concepts (shell, Git, environments, packages, agents) are taught to at least R level. Students must understand what an agent does with these tools on their behalf.
+- Concepts guides label W and R items visibly, for example with a "You will write this" or "Read and explain" callout, so that students know what is expected of them.
+
 ## 5. Curriculum and migration plan
 
-### 5.1 Proposed 12-session curriculum
+### 5.1 Curriculum: core and extension modules
 
-| # / slug | Core content and manual competency | Agent-assisted extension / deliverable | Legacy source |
-|---|---|---|---|
-| 01 `r-fundamentals` | R console vs script, assignment, vectors, indexing, operators, help, first Git commit | Tutor explains alternatives; first growth analysis; introduce project layout and Quarto | [01_Introduction](https://github.com/kavonrtep/r_intro/tree/main/01_Introduction) |
-| 02 `data-structures` | Types, matrices, lists, factors, data frames, import/export, NA, dimensions, identifier validation | Clean and validate biological datasets; document schema and decisions | [02_Data_Import_Export](https://github.com/kavonrtep/r_intro/tree/main/02_Data_Import_Export) |
-| 03 `functions-testing` | Functions, arguments, scope, return values, if/else, loops, apply, vectorization, debugging | Compare implementations, write tests, handle edge cases | [03_Control_Apply](https://github.com/kavonrtep/r_intro/tree/main/03_Control_Apply) |
-| 04 `data-wrangling` | Native pipe, dplyr, tidyr, stringr, grouping, pivots, join cardinality | Integrate annotation and experimental data; check row counts and keys | [07_Tidyverse](https://github.com/kavonrtep/r_intro/tree/main/07_Tidyverse) |
-| 05 `visualization` | Basic base graphics, ggplot aesthetics, layers, scales, facets, variability and uncertainty | Multi-panel scientific figures and styling with review | [04_Base_Graphics](https://github.com/kavonrtep/r_intro/tree/main/04_Base_Graphics), [05_ggplot2](https://github.com/kavonrtep/r_intro/tree/main/05_ggplot2) |
-| 06 `statistics-reporting` | Experimental design, effect sizes, model assumptions, multiple testing, PCA, Quarto | Reproducible report; introduce renv and clean execution; launch final project | [06_DESeq2](https://github.com/kavonrtep/r_intro/tree/main/06_DESeq2), [08_RMarkdown_CLI](https://github.com/kavonrtep/r_intro/tree/main/08_RMarkdown_CLI) |
-| 07 `sequence-analysis` | FASTA, DNAStringSet/AAStringSet, composition, matching, reverse complement | Compare manual and Biostrings algorithms; build validated sequence functions | [09_Biostrings](https://github.com/kavonrtep/r_intro/tree/main/09_Biostrings) |
-| 08 `genomic-ranges` | S3/S4 concepts, accessors, coordinate systems, strand, overlap, BED/GFF | Analyze gene/peak overlap with independently verified examples | [10_GenomicRanges](https://github.com/kavonrtep/r_intro/tree/main/10_GenomicRanges) |
-| 09 `complex-analysis` | Package discovery, vignettes, object inspection, data integration, domain-specific assumptions | Multi-package project: transcriptomics, phylogenetics, genomic visualization or microbiome; optional targets | [11_Genomic_Visualization](https://github.com/kavonrtep/r_intro/tree/main/11_Genomic_Visualization), [12_Phylogenetics](https://github.com/kavonrtep/r_intro/tree/main/12_Phylogenetics), example projects |
-| 10 `r-packages` | Function interfaces, package structure, dependencies, docs and tests | Create an installable assemblyQC or growth-analysis package | [assembly statistics assignment](https://github.com/kavonrtep/r_intro/blob/main/08_RMarkdown_CLI/Assignment_5.md); new content |
-| 11 `shiny` | UI/server, input/output, reactive expressions, event-driven execution, validation | Build a Shiny interface to the package from session 10 | New content; legacy interactive plots in [08_RMarkdown_CLI](https://github.com/kavonrtep/r_intro/tree/main/08_RMarkdown_CLI) |
-| 12 `agentic-projects` | Code review, reproducibility, scientific defense, limitations | Present and defend a complete computational solution | [Proteome_analysis_project](https://github.com/kavonrtep/r_intro/tree/main/Proteome_analysis_project), [Example_projects](https://github.com/kavonrtep/r_intro/tree/main/Example_projects) |
+*Revised in v1.1.* The course has 12 taught **core modules** and a set of self-study **extension modules**. Concepts, competency levels and legacy sources for each module are listed in the [concept inventory](docs/concept-inventory.md), which is normative for content coverage. The v1.0 curriculum table is superseded. The current lesson drafts map onto the new modules as shown in the last column.
 
-The numbered modules are a proposed sequencing, not a requirement that every topic fit exactly into one meeting. Specialized methods may be provided as independent references or project pathways. The existing base graphics and apply material is retained as a reference even where classroom time is reduced. DESeq2 requires sufficient statistical preparation; teach the appropriate count model and experimental design, not just its API. CLI scripts and command-line execution remain important and should appear in sessions 3, 6, 9 and the package project.
+| # / slug | Part | Core concepts (summary; see inventory) | Practical thread | Legacy source | Current draft |
+|---|---|---|---|---|---|
+| 01 `r-fundamentals` | Foundations | IDE, console vs script vs terminal, expressions, objects, types, coercion, vectors, `seq`/`rep`, recycling, indexing, logical operators, NA, functions and help, packages, first plot, first commit | Growth threshold | [01_Introduction](https://github.com/kavonrtep/r_intro/tree/main/01_Introduction) | 01 |
+| 02 `data-structures` | Foundations | Factors, lists, matrices, data frames, inspection, text formats and import settings, missing data, export and RDS, identifiers, ordering, string basics, paths and working directory | Sample identity through import and export | [02_Data_Import_Export](https://github.com/kavonrtep/r_intro/tree/main/02_Data_Import_Export) | 02 |
+| 03 `functions-testing` | Foundations | Conditionals, loops, vectorisation, apply family, functions, scope, validation, debugging tools, tests, `Rscript` | Boundary-safe threshold rule; per-gene statistics | [03_Control_Apply](https://github.com/kavonrtep/r_intro/tree/main/03_Control_Apply) | 03 |
+| 04 `data-wrangling` | Data analysis | Tidy data, pipes, dplyr verbs, grouping, `across`, pivots, joins and cardinality, stringr, regular expressions, dates, base R equivalents | Plant visits; expression-probe pipeline | [07_Tidyverse](https://github.com/kavonrtep/r_intro/tree/main/07_Tidyverse) | 04 |
+| 05 `visualization` | Data analysis | Base graphics and layouts, grammar of graphics, geoms, scales, facets, coordinates, themes, combining and exporting, heatmaps, honest figures | Observations behind a mean | [04_Base_Graphics](https://github.com/kavonrtep/r_intro/tree/main/04_Base_Graphics), [05_ggplot2](https://github.com/kavonrtep/r_intro/tree/main/05_ggplot2) | 05 |
+| 06 `reproducible-projects` | Research computing | Project layout, shell basics, programs and exit codes, Git model and commands, recovery, `.gitignore`, remotes (concept), CLI R scripts, Quarto in depth, library paths, renv and Conda, clean-session runs | Rerun a figure from a clean clone | [08_RMarkdown_CLI](https://github.com/kavonrtep/r_intro/tree/main/08_RMarkdown_CLI), agentic intro | parts of 06, 09 |
+| 07 `agentic-development` | Research computing | How agents work, specifications and plans, decomposition, rules files, context limits, tests as contract, diff review, hallucinations, replanning, security and sandboxing, privacy, disclosure | Agent-built mini analysis with a planted error | [Proteome project notes](https://github.com/kavonrtep/r_intro/tree/main/Proteome_analysis_project/notes) | parts of 12 and the review reference |
+| 08 `statistics` | Data analysis | Design and replication, descriptive statistics, intervals, common tests, formulas, linear models and diagnostics, correlation, multiple testing, simulation, distances, clustering, PCA and MDS | Paired effect; ordination of traits | [06_DESeq2](https://github.com/kavonrtep/r_intro/tree/main/06_DESeq2) (PCA, MDS, heatmaps) | parts of 06, 09 |
+| 09 `sequence-analysis` | Bioinformatics | Bioconductor and installation, S4 classes and methods, Biostrings classes and operations, composition and k-mers, pattern matching, FASTA, alignment, BSgenome and `getSeq` | GC content and denominators; GC profile around TSS | [09_Biostrings](https://github.com/kavonrtep/r_intro/tree/main/09_Biostrings) | 07 |
+| 10 `genomic-ranges` | Bioinformatics | Coordinate systems, IRanges and GRanges, accessors, intra- and inter-range operations, overlaps and Hits, nearest features, set operations, GRangesList, rtracklayer import, sequences for ranges | Peak annotation relative to genes | [10_GenomicRanges](https://github.com/kavonrtep/r_intro/tree/main/10_GenomicRanges) | 08 |
+| 11 `r-packages` | Research software | Package anatomy, usethis/devtools loop, roxygen2, namespaces and dependencies, testthat, `R CMD check`, data and README, CLI wrapper | assemblyQC package | [Assembly statistics assignment](https://github.com/kavonrtep/r_intro/blob/main/08_RMarkdown_CLI/Assignment_5.md) | 10 |
+| 12 `shiny` | Research software | UI/server, inputs and outputs, reactive graph, reactive vs observer vs event, validation, downloads, bslib, analysis/interface separation, testing, deployment options | assemblyQC app | New | 11 |
+| `capstone` (project page, not a module) | Project | Specification, provenance, defense, live modification | Student capstone | [Proteome project](https://github.com/kavonrtep/r_intro/tree/main/Proteome_analysis_project), [Example projects](https://github.com/kavonrtep/r_intro/tree/main/Example_projects) | 12, capstones page |
+
+Extension modules are self-study. Students take them after the core modules or as preparation for a capstone. They follow the module contract (Section 6.3) with lighter practice requirements.
+
+| # / slug | Topic | Legacy source |
+|---|---|---|
+| E1 `rna-seq` | Differential expression with DESeq2 | [06_DESeq2](https://github.com/kavonrtep/r_intro/tree/main/06_DESeq2) |
+| E2 `phylogenetics` | Trees with ape, treeio and ggtree | [12_Phylogenetics](https://github.com/kavonrtep/r_intro/tree/main/12_Phylogenetics), SARS-CoV-2 projects |
+| E3 `genomic-visualization` | Genome tracks, interaction plots, coverage | [11_Genomic_Visualization](https://github.com/kavonrtep/r_intro/tree/main/11_Genomic_Visualization) |
+| E4 `git-collaboration` | GitHub, branches, pull requests, code review, CI | New |
+| E5 `workflows` | Pipelines with targets; when to use Snakemake or Nextflow | New |
+| E6 `functional-programming` | purrr, list-columns, iteration at scale | [03_Control_Apply](https://github.com/kavonrtep/r_intro/tree/main/03_Control_Apply) |
+| E7 `how-r-works` | Environments, copy-on-modify, S3 and S4, lazy and tidy evaluation | New; S4 part of 09_Biostrings |
+| E8 `large-data` | Memory, profiling, Arrow, DuckDB, data.table | New |
+| E9 `advanced-shiny` | Shiny modules, caching, shinytest2, Shinylive | New |
+
+Sequencing notes:
+
+- Module 06 gathers infrastructure concepts that earlier modules use informally. Modules 01–05 introduce each item at a basic level, as listed in the cross-cutting threads of the inventory.
+- Module 07 comes before the bioinformatics modules because the assistance-mode progression (Section 4.2) gives agent work 35% of practical time from session 7 onward. Students need the concepts first.
+- Statistics follows the infrastructure modules so that its reports use Quarto and Git routinely.
+- Renumbering changes file prefixes but keeps existing lesson slugs where a module continues an existing draft. Add redirects or notes for any URL that changes.
+- DESeq2 is an extension. It needs the statistical preparation of module 08, and its count model and design must be taught, not only its API.
 
 ### 5.2 Legacy repository inventory and traceability
 
@@ -224,6 +274,15 @@ The original course was reviewed through its repository tree, syllabus, installa
 
 Migration tracking: maintain `docs/migration.tsv` with columns `legacy_path`, `legacy_commit`, `new_path`, `status`, `license_review`, `validation`, `notes`. Status values: `planned`, `reviewed`, `adapted`, `validated`, `published`, `deferred`. Preserve legacy links in new pages as useful references, not runtime dependencies. Do not copy generated HTML, old notebook bundles, R caches or large duplicated datasets as the default migration method.
 
+### 5.3 Concept inventory and coverage parity
+
+*Added in v1.1.* [`docs/concept-inventory.md`](docs/concept-inventory.md) lists, for every module, each concept with its competency level (Section 4.6), its legacy source and the coverage status of the current draft. It is the content specification for Concepts guides.
+
+- **Coverage parity.** A module's Concepts guide MUST cover every concept that the corresponding legacy lecture taught, unless the inventory moves it to another module or marks it as dropped with a reason. Coverage MAY exceed the legacy lecture, and it SHOULD do so for infrastructure and agent topics.
+- **Reuse stance.** "Avoid one-to-one migration" applies to prose, slides, datasets and assignments. It does not apply to topic coverage or depth. Keep the legacy concepts and level, and rewrite the explanations, examples and data for the new format. Legacy notes are the minimum checklist, not a template.
+- **Updating the inventory.** Add, move or drop concepts in the inventory before changing a Concepts guide. Record the reason for each drop. Update the status column when a module is rewritten.
+- **Review.** Before a module is marked ready, the instructor compares its Concepts guide with the inventory and the legacy lecture (Section 15, teaching-depth review).
+
 ## 6. Website product requirements
 
 ### 6.1 Information architecture
@@ -232,12 +291,14 @@ The new course website MUST be the canonical student-facing entry point. The rep
 
 | Navigation | Required content |
 |---|---|
-| Home | Course purpose, who it is for, how to start, learning path, announcements or current course version |
+| Home | Course purpose, who it is for, how to start, a visual course map of core and extension modules, announcements or current course version. Status text MUST be current. |
+| Start here | *Added in v1.1.* How the course works: the weekly rhythm (read Concepts before class, practise, class session, assignment), how a module page is organised, what W/R/A levels and assistance modes mean for the student, the website vs downloaded projects, how assessment relates to practice, and where to get help. Linked first from the home page and the navbar. |
 | Lessons | Ordered curriculum; grouped into fundamentals, data analysis, bioinformatics and software development |
 | Exercises | Discoverable practice catalogue with topics, prerequisites, assistance mode, difficulty and links to exercises |
 | Projects | Catalogue of downloadable, independent projects with summaries, requirements, expected outputs and release downloads |
 | Reference | R syntax and data structures, package discovery, debugging, Git, testing, agent workflows, reproducibility, scientific pitfalls |
-| Setup | Supported development environments, installation, first-run check, troubleshooting, safe agent configuration |
+| Setup | Supported development environments, installation, first-run check, troubleshooting, safe agent configuration. Students install one course environment for core modules 1–8 and 11–12, plus one optional Bioconductor environment for modules 9–10 and extensions. Additional per-task environments are not acceptable for core modules. |
+| Glossary | *Added in v1.1.* One page defining course terms (R, statistics, Git, shell, agent terms), linked from first use in Concepts guides |
 | Gallery | Optional collection of reproducible examples and approved student work; add only with permission and rights review |
 | Assessment | Published learning expectations, assessment policy and rubrics; no private answer keys or student records |
 
@@ -255,21 +316,26 @@ Use stable human-readable slugs rather than date- or week-dependent URLs. A sche
 - Distinguish a generated example or simulated dataset from actual biological observations.
 - Support keyboard navigation and readable contrast; no horizontal page overflow on mobile. Desktop is the primary environment for coding, but reading should work on mobile.
 
-### 6.3 Standard lesson contract
+### 6.3 Standard module contract
 
-Each published core lesson MUST have:
+*Revised in v1.1.* Each core module consists of the parts below. Each part is a separate page under one module hub. The hub keeps the module's stable URL.
 
-1. Title, stable slug, short summary, estimated time, prerequisites and measurable objectives.
-2. A conceptual explanation (what, why, when to use it).
-3. Short, readable executable R examples and expected outputs.
-4. Independent syntax practice with explicit assistance mode; at least one active task.
-5. A code-reading/debugging or scientific-validation example.
-6. A meaningful biological exercise or link to a starter project, including inputs, outputs and success criteria.
-7. Optional extension tasks differentiated by difficulty and assistance mode.
-8. Summary, references, related topics and next step.
-9. Provenance for adapted legacy materials and data, including important methodological caveats.
+1. **Overview (hub).** The hub is the module's stable URL and the structured entry point to its parts. Title, stable slug, the biological question, summary, prerequisites, measurable objectives, and a "Before class / In class / After class" box with time estimates that sum to a realistic 90-minute session plus homework. Links to each part, previous and next module.
+2. **Concepts guide.** A comprehensive, narrative explanation of every concept in the module's inventory: what it is, why it exists, when to use it, how it fails. It is written for a student learning alone. Requirements:
+   - Coverage of all W and R concepts and a mention of all A concepts (Section 5.3).
+   - Many small runnable examples, one idea each, with visible output. The examples run in the browser where webR supports the packages (Section 7.1). Otherwise they are evaluated at render time with frozen output.
+   - Predict-then-run prompts, common errors with their messages, and "check yourself" questions with collapsible answers.
+   - Diagrams for structural concepts (object structure, join cardinality, the Git model, package anatomy, reactive graph, agent loop), with alt text.
+   - Visible W/R/A labels and links to the glossary and reference pages.
+   - Length follows coverage. For orientation, a core Concepts guide typically has 3,000–7,000 words of prose plus examples. A guide much shorter than its legacy lecture needs a stated reason.
+3. **Practice.** Exercises with an explicit assistance mode. Core modules 01–05 need at least 8 browser exercises each, covering predict, fill-in, write, debug and audit types (Section 7.1). Later modules need at least 5 exercises, in the browser or locally. Each W concept has at least one exercise. R concepts are practised by prediction, code reading or review of generated code.
+4. **Case study.** A worked biological analysis that applies the module's concepts to a realistic question, data set and audit, ending in a result the student predicts and verifies. The current lesson drafts are the starting point for case studies.
+5. **Assignment.** Homework or a project step with inputs, outputs, success criteria, assistance mode and a link to a starter project where relevant.
+6. **Summary.** A short cheat sheet of the functions and commands introduced, a self-check list mapped to objectives, further reading, and provenance for adapted legacy material and data.
 
-For foundational lessons 1–3, target at least three interactive browser exercises per lesson in P1, plus at least one manual local task. For specialized lessons, browser execution is optional where packages are unavailable; provide equivalent runnable local examples.
+Extension modules follow the same contract. They need a Concepts guide, at least 3 exercises and an optional assignment. They do not need class time boxes.
+
+Instructor-facing material (review status, pacing notes, links to legacy lectures used during authoring) MUST NOT appear in the student view. Keep it in `docs/` or a clearly separated instructor page.
 
 ### 6.4 Functional requirements
 
@@ -283,6 +349,8 @@ For foundational lessons 1–3, target at least three interactive browser exerci
 | WEB-06 | P1 | Support lecture slides, selected plots and reproducible reports | Slides and examples are linked, readable and share assets where possible |
 | WEB-07 | P1 | Make migration status visible | Unpublished modules are marked planned or legacy reference; no dead placeholder download links |
 | WEB-08 | P2 | Add a gallery of demos and selected projects | Examples have provenance, accessibility fallback and publication permission |
+| WEB-09 | P1 | Student orientation | Start-here page, course map and per-module Before/In/After box exist; a test reader can state what to do first and each week without other help |
+| WEB-10 | P1 | Concepts guides with runnable examples | Every core module has a Concepts guide meeting Section 6.3; examples execute in the browser or show frozen render-time output; no hand-typed output comments in Concepts guides |
 
 ## 7. Interactive exercise system
 
@@ -301,6 +369,8 @@ Supported exercise types:
 | Debug | Repair an intentionally incorrect function or data join | Explain the error after attempt |
 | Investigate | Change parameters and observe a plot | Ask for biological interpretation |
 | Scientific audit | Identify off-by-one interval length, replication error or incorrect denominator | Explain the underlying assumption, not just syntax |
+
+*Added in v1.1.* **Runnable examples in Concepts guides.** The webR runtime that powers the exercises also runs the examples in Concepts guides. Use editable, runnable cells for base R, tidyverse, ggplot2 and statistics examples, so that students can change an example and run it again. Make each page readable before anyone runs code, either with cells that run automatically on load or with output rendered next to the cell. Verify which Bioconductor packages (Biostrings, IRanges, GenomicRanges) load in the pinned webR version before choosing a method for modules 09–10. Where they do not load, evaluate the examples at render time with knitr and `freeze`, using the course Bioconductor environment, and show the code as copyable static blocks. Hand-typed output comments are acceptable only in exercises and reference snippets, never as a substitute for executed examples in a Concepts guide. All examples remain covered by the clean-session example check (Section 15.1).
 
 Exercise solutions MUST NOT be judged solely by exact source-code matching if equivalent valid code is possible. Prefer checking values, types, dimensions and behavior. Use deterministic small inputs; where random examples are used, record or control seeds for reproducibility. Avoid multiple exercises accidentally sharing mutable state; use independent environments or explicit reset/setup. Exercise instructions must say which objects are preloaded and what is expected to be returned.
 
@@ -502,7 +572,7 @@ In agent mode propose a plan, then make small reviewable changes.
 
 ### 10.2 Course-authoring Codex instructions
 
-The new repository's root `AGENTS.md` must be distinct from student starter instructions. Its purpose is to guide Codex in implementing and maintaining the course. Do not copy course-authoring rules into starter archives. It SHOULD instruct the agent to read `PRD.md`, respect priority and scope, inspect existing files first, preserve legacy sources, use simple conventions, make small commits only when requested, verify builds and tests, avoid fabricated claims, and update migration and decision records. Do not automatically publish or push unless explicitly authorized by the instructor or by configured CI on approved branches.
+The new repository's root `AGENTS.md` must be distinct from student starter instructions. Its purpose is to guide Codex in implementing and maintaining the course. Do not copy course-authoring rules into starter archives. It SHOULD instruct the agent to read `PRD.md` and `docs/concept-inventory.md`, respect priority and scope, inspect existing files first, preserve legacy sources, use simple conventions, make small commits only when requested, verify builds and tests, avoid fabricated claims, and update migration and decision records. Do not automatically publish or push unless explicitly authorized by the instructor or by configured CI on approved branches.
 
 | ID | Priority | Requirement | Acceptance criterion |
 |---|---|---|---|
@@ -797,6 +867,7 @@ Browser exercise feedback is formative. Secure tests, Moodle/other LMS integrati
 | NFR-08 | P1 | Portability | Representative starters validated on the reference Linux environment and at least one other relevant student platform if supported |
 | NFR-09 | P1 | Versioning | Course release, starter version and legacy source commit recorded; previous project versions retrievable |
 | NFR-10 | P1 | Robustness | A failed interactive runtime has documented local alternative; failed build does not intentionally deploy partial site |
+| NFR-11 | P1 | Teaching depth | Each module passes the teaching-depth review below before it is marked ready; technical checks alone never mark a module ready |
 
 ### 15.1 Verification strategy
 
@@ -807,6 +878,7 @@ Browser exercise feedback is formative. Secure tests, Moodle/other LMS integrati
 - **Browser smoke:** in Chromium and Firefox or supported equivalents, open first lesson, execute correct and incorrect webR answers, inspect output, reset, navigate, download; test fallback with WebAssembly/network blocked. Use Playwright if useful after the first manual validation; do not claim a browser test was performed unless it actually ran.
 - **Shiny:** test local launch, input validation, known expected metrics, reactive updates and downloads. For Shinylive, test separately after export on GitHub Pages with actual package dependencies.
 - **Instructor review:** scientific correctness, appropriateness of assistance mode, challenge level, accessibility, rights and data provenance; required before a module is marked ready for teaching.
+- **Teaching-depth review** (*added in v1.1*): compare the module with its concept inventory and legacy lecture. Check that every W and R concept is explained with a runnable example, that every W concept has an exercise, that the session plan fits about 90 minutes plus homework, and that the Concepts guide can be followed by a student working alone. Record the result and the updated inventory status in the module's pull request. A coding agent may prepare a coverage table, but only the instructor approves the module.
 
 Definition of done for any content change: relevant requirements satisfied, no broken build, tests/checks reported (including limitations), page readable, sources attributable, documentation updated, and no unrelated refactoring. Definition of done for software: reproducible build, meaningful tests, no unresolved critical issues, clear setup instructions and reviewable diff.
 
@@ -860,6 +932,18 @@ Use small vertical slices, not a full migration in one agent task. Each mileston
 
 **Exit criteria:** all 12 modules represented as ready for teaching or explicitly scoped alternatives; working guided package/app; project assessment and defense process approved.
 
+### M2R — Content depth and orientation (P1, added in v1.1)
+
+The M0–M4 deliverables are technically complete, but their lessons do not meet the v1.1 module contract. M2–M4 teaching readiness is reopened. Infrastructure work (release automation, VPS preparation, archive tooling) is frozen except for fixes until M2R reaches module 05.
+
+1. Approve the concept inventory and the curriculum of Section 5.1 (B20).
+2. Build student orientation: start-here page, home page with course map, glossary, consolidated setup, instructor material moved out of student pages (B21).
+3. Pilot module 01 in the full contract: hub, Concepts guide with runnable webR examples, at least 8 exercises, case study, assignment, summary (B22). The instructor reviews the pilot. Agree on style, length and the exercise mix before scaling.
+4. Apply the agreed pattern to modules 02–05 (B23), then to the new modules 06 and 07 (B24), then to 08–10 (B25) and 11–12 (B26). Each module is one reviewable change and passes the teaching-depth review.
+5. Extension modules E1–E3 reuse legacy topics. Write them after the core modules (B27). E4–E9 follow on demand (B28).
+
+**Exit criteria:** all core modules meet Section 6.3 and pass the teaching-depth review; WEB-09 and WEB-10 are met; the inventory status shows no W or R gaps in core modules; setup uses at most two environments.
+
 ### M5 — Optional enhancements (P2)
 
 - Shinylive demos compatible with webR, exercise randomization, advanced targets pipeline, additional project templates and optional CI for student projects.
@@ -889,6 +973,15 @@ Use small vertical slices, not a full migration in one agent task. Each mileston
 | B17 | P1 | Shiny lesson and application | B16 |
 | B18 | P1 | Final project defense and assessment materials | B15, B17 |
 | B19 | P2 | Shinylive, advanced workflows, gallery, randomized exercises | M4 |
+| B20 | P1 | Concept inventory and curriculum approval (`docs/concept-inventory.md`, Section 5.1) | PRD v1.1 |
+| B21 | P1 | Start-here page, home course map, glossary, single setup route, instructor material out of student view | B20 |
+| B22 | P1 | Module 01 pilot in the full module contract, including runnable Concepts examples | B20 |
+| B23 | P1 | Modules 02–05 to the module contract | B22 approved |
+| B24 | P1 | New modules 06 `reproducible-projects` and 07 `agentic-development` | B22 approved |
+| B25 | P1 | Modules 08–10 to the module contract; Bioconductor execution strategy verified | B23, B24 |
+| B26 | P1 | Modules 11–12 to the module contract; capstone page separated | B25 |
+| B27 | P2 | Extension modules E1–E3 | B25 |
+| B28 | P2 | Extension modules E4–E9 as prioritised by the instructor | B26 |
 
 Ticket order is flexible where dependencies allow. A milestone is complete only when its acceptance criteria are met, not simply when files exist.
 
@@ -908,6 +1001,8 @@ Ticket order is flexible where dependencies allow. A milestone is complete only 
 | Agent changes unrelated files or invents results | Maintenance and trust problems | Root AGENTS, small scoped tickets, verification logs, reviewable diffs |
 | Legacy content duplicated or stale | Conflicting teaching instructions | Selective migration, commit-based provenance and single canonical source; link rather than copy unchanged large outputs |
 | Shiny app becomes a second analytical implementation | Divergent results and poor testing | Reuse package functions, keep UI and analysis separate, test input/output and calculations |
+| Content thinner than the legacy course (observed in v1.0) | Students cannot learn concepts from the site; class time is spent on explanations the site should give | Concept inventory, coverage parity (Section 5.3), module contract (Section 6.3), teaching-depth review gate (Section 15) |
+| Agent-written lessons drift toward terse or abstract prose | Pages pass checks but do not teach | Instructor-approved pilot module as a style reference; review of each module against the inventory |
 
 ## 18. Open decisions and implementation assumptions
 
@@ -917,8 +1012,8 @@ The following reflect choices made in this proposal, not confirmed institutional
 |---|---|---|
 | New repository name/owner and canonical site URL | New independent GitHub repo, project Pages site | M0 before deployment |
 | Public access and licensing | Public course pages; code/content license chosen by instructor; check data rights | M0/M1 before publication |
-| Exact course title, language and branding | Working English title in this PRD; restrained visual design | M0/M1 |
-| Number/duration of sessions and prerequisites | 12 modules, 90-minute example; novice R learners with uneven experience | Before M2 planning |
+| Exact course title, language and branding | Working English title in this PRD; English confirmed (v1.1); restrained visual design | Title: M2R |
+| Number/duration of sessions and prerequisites | 12 core modules of about 90 minutes plus homework, then extension modules; novice R learners with uneven experience (confirmed v1.1) | Resolved |
 | GitHub Pages deployment mechanism | Custom Actions artifact deployment, authorized main branch | M0 |
 | Browser execution | Quarto Live/webR, small tested examples, static fallback | M1 |
 | Primary IDE | Positron candidate, VS Code/RStudio fallback; pilot before mandating | M2 |
@@ -931,6 +1026,11 @@ The following reflect choices made in this proposal, not confirmed institutional
 | Dataset redistribution / attribution | Review each input and record provenance; replace restricted files with cleared/synthetic data | Before each migration |
 | Website code execution strategy | Lightweight site environment, selective frozen expensive outputs | M0/M1 |
 | Gallery / student work | Opt-in only, rights and privacy review | P2 |
+| Curriculum order (v1.1) | Core modules as in Section 5.1, with agentic development as module 07 and statistics as 08 (approved 2026-12-14) | Resolved |
+| Capstone defense session | Project page plus a separate defense session outside the 12 core modules (approved 2026-12-14) | Resolved |
+| Module page layout (v1.1) | Structured hub page with separate Concepts, Practice, Case study and Assignment pages (approved 2026-12-14); details settled in the B22 pilot | Resolved |
+| Bioconductor examples in the browser | Use webR if the pinned version loads Biostrings and GenomicRanges; otherwise knitr with freeze | B25 |
+| Extension module priority | E1 RNA-seq, E2 phylogenetics and E4 Git collaboration first (approved 2026-12-14) | Resolved |
 
 ## 19. Reference documentation
 
@@ -969,7 +1069,13 @@ The following reflect choices made in this proposal, not confirmed institutional
 
 Technical links are documentation, not evidence that these exact configurations have already been implemented or tested. The core Pages, Quarto Live, Quarto publishing and Shinylive capabilities were checked against their official documentation during PRD preparation. Re-verify specific APIs, action versions and package compatibility at implementation time.
 
-## 20. First instruction to Codex
+## 20. Instructions to coding agents
+
+### 20.1 Current instruction (v1.1, content-depth phase)
+
+> Read PRD.md sections 1.1, 4.6, 5.1, 5.3, 6.3, 7.1 and 16 (M2R), and `docs/concept-inventory.md`. The course infrastructure is complete; the task now is teaching content. Work on one ticket from B20–B28 at a time. For a module, first open the legacy lecture notes and assignments listed in the inventory in the local legacy checkout (read-only), then write the Concepts guide so that it covers every W and R concept with an explanation and a runnable example, and mentions every A concept. Write for a biology student learning alone: explain what, why, when and how it fails, using small biological examples. Do not compress explanations into audit vignettes; keep audit and scientific-validation material for the case study and exercises. Reuse the existing lesson draft as the case study. Update the inventory status column. Report a coverage table (concept, level, where covered) and the checks run. Do not change build, release or packaging infrastructure unless the ticket requires it.
+
+### 20.2 Original instruction (v1.0, kept for history)
 
 Place this file at the root of the new project directory as `PRD.md`. Start Codex with the following task (copy as a prompt):
 

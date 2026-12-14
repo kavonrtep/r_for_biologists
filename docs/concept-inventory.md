@@ -1,0 +1,406 @@
+# Concept inventory
+
+Status: approved by the instructor on 14 December 2026, including the levels for modules 01–03. Later modules' levels are reviewed when each module is written. This inventory is the content baseline required by [PRD section 5.3](../PRD_R_for_Biologists.md#53-concept-inventory-and-coverage-parity). Each module's Concepts guide MUST cover every concept marked **W** or **R**. It SHOULD mention each **A** concept with a pointer to where it is explained.
+
+## How to read this inventory
+
+### Competency levels
+
+Students later rely more on coding agents, so the course distinguishes concepts a student must *write* from concepts they must *understand*. Every concept is still explained in the Concepts guide. The level determines practice and assessment.
+
+| Level | Student can… | Taught with | Assessed by |
+|---|---|---|---|
+| **W** · write | Write the code from memory or documentation without assistance, predict its result, and debug it. | Explanation, runnable example, several manual exercises. | Independent no-AI practical. |
+| **R** · read and explain | Explain what the code does and why, predict output and object shape, spot a wrong assumption, and make a small modification. Writing it from scratch is not required. | Explanation, annotated runnable example, prediction and code-reading exercises, review of generated code. | Code review, debugging, project defense. |
+| **A** · aware | Say what the concept is for, when it applies, and where to find out more. Recognise it in someone else's code. | Short explanation with an example or diagram, plus a reference link. | Project decisions and defense questions. |
+
+### Current status
+
+The **Now** column records what the current lesson draft does (lessons dated 14 December 2026). It is based on reading lessons 1, 3 and 8 in full and a text search of all lessons, exercises, references and projects. Recheck it when each module is rewritten.
+
+| Mark | Meaning |
+|---|---|
+| ✓ | Explained with a worked example. |
+| ◐ | Used or mentioned, not taught as a concept. |
+| — | Absent. |
+
+### Legacy source abbreviations
+
+Paths refer to [kavonrtep/r_intro](https://github.com/kavonrtep/r_intro) at commit `a8ba234`.
+
+| Code | Legacy material |
+|---|---|
+| L01 | `01_Introduction/notes/R_fundamentals`, `Intro_slides`, `Rstudio.md`, `Assignment_1` |
+| L02 | `02_Data_Import_Export/notes/data_import_export`, `Assignment_1` |
+| L03 | `03_Control_Apply/notes/control_structures`, `Assignment_2`, `Assignment_3` |
+| L04 | `04_Base_Graphics/notes/base_graphics`, `04_Assignment_1` |
+| L05 | `05_ggplot2/notes/ggplot2_graphics`, `Assignment_5_ggplot2` |
+| L06 | `06_DESeq2/notes/deseq2`, `Assignment_7` |
+| L07 | `07_Tidyverse/notes/tidyverse`, `tidyverse_example`, `Assignment_4` |
+| L08 | `08_RMarkdown_CLI/notes/rmarkdown_quarto`, `command_line_scripts`, `Assignment_5` |
+| L09 | `09_Biostrings/notes/Biostrings_BSgenome`, `Biostrings_example1`, `Biostrings_example2` |
+| L10 | `10_GenomicRanges/notes/GenomicRanges`, `Assignment_8` |
+| L11 | `11_Genomic_Visualization/notes/Genomic_Data_Visualization` |
+| L12 | `12_Phylogenetics/notes/Phylogenetics`, `Assignment_6`, `Assignment_7_v1` |
+| LP | `Proteome_analysis_project/notes/agentic_coding_intro`, `agentic_coding_security_slides`, `AGENTS.md` |
+| LX | `Example_projects/SARS-CoV_*` |
+
+## Proposed course structure
+
+The course has a **core track** of 12 taught modules and an **extension track** of self-study modules that students take after the core track or alongside their capstone.
+
+| # | Slug | Module | Part | Replaces current draft | Legacy |
+|---|---|---|---|---|---|
+| 01 | `r-fundamentals` | R, objects and vectors | Foundations | 01 | L01 |
+| 02 | `data-structures` | Data structures, files and import | Foundations | 02 | L01, L02 |
+| 03 | `functions-testing` | Control flow, functions, iteration and testing | Foundations | 03 | L03 |
+| 04 | `data-wrangling` | Tidy data and the tidyverse | Data analysis | 04 | L07 |
+| 05 | `visualization` | Scientific graphics | Data analysis | 05 | L04, L05 |
+| 06 | `reproducible-projects` | Projects, Git, the command line and reports | Research computing | parts of 06, 09 | L08, LP |
+| 07 | `agentic-development` | Working with coding agents | Research computing | parts of 12 | LP, LX |
+| 08 | `statistics` | Statistics and exploratory multivariate analysis | Data analysis | parts of 06, 09 | L06 |
+| 09 | `sequence-analysis` | Bioconductor and biological sequences | Bioinformatics | 07 | L09 |
+| 10 | `genomic-ranges` | Genomic intervals and annotation | Bioinformatics | 08 | L10 |
+| 11 | `r-packages` | R packages | Research software | 10 | L08 (assembly task) |
+| 12 | `shiny` | Interactive applications with Shiny | Research software | 11 | new |
+| — | `capstone` | Capstone project and defense | Project | 12 | LP, LX |
+
+| # | Slug | Extension module | Legacy |
+|---|---|---|---|
+| E1 | `rna-seq` | Differential expression with DESeq2 | L06 |
+| E2 | `phylogenetics` | Phylogenetic trees with ape, treeio and ggtree | L12, LX |
+| E3 | `genomic-visualization` | Genome tracks, heatmaps and interaction plots | L11 |
+| E4 | `git-collaboration` | GitHub, branches, pull requests and continuous integration | new |
+| E5 | `workflows` | Pipelines with targets, caching and dependency graphs | new |
+| E6 | `functional-programming` | purrr, list-columns and iteration at scale | L03 (apply) |
+| E7 | `how-r-works` | Environments, scoping, S3 and S4 classes, lazy evaluation | L09 (S4) |
+| E8 | `large-data` | Large tables with Arrow, DuckDB or data.table; profiling | new |
+| E9 | `advanced-shiny` | Modules, testing and Shinylive deployment | new |
+
+The instructor approved this order on 14 December 2026. The capstone defense is a separate session after module 12. Extension modules E1, E2 and E4 are written first.
+
+## Cross-cutting threads
+
+These threads run through every module. Each module's Concepts guide includes the thread items listed for it, so infrastructure and agent literacy grow alongside R.
+
+| Thread | 01 | 02 | 03 | 04–05 | 06 | 07 | 08–10 | 11–12 |
+|---|---|---|---|---|---|---|---|---|
+| Files, paths and the terminal | Project folder; the console, script and terminal are different places | Working directory; relative and absolute paths; file formats | Running a script with `Rscript` | Reading and writing outputs to `results/` | **Full treatment**: shell navigation, paths, exit codes, arguments | Agent tool access to the filesystem | Large external files, indexes | Package files; app directories |
+| Git | First commit (concept: snapshot) | Commit after each change | Diff before commit | Small commits | **Full treatment**: model, history, restore, branches, remotes, `.gitignore` | Reviewing agent diffs; reverting | Routine | Package history |
+| Reproducibility and environments | Scripts over console history | Saving clean data; never editing raw data | Clean-session runs | Rendered output from source | **Full treatment**: library paths, `renv`, Conda, `sessionInfo()` | Pinning what the agent installs | Bioconductor releases | `DESCRIPTION` dependencies |
+| Testing and validation | Predict, then check | Validate import (types, keys, NA) | `stopifnot()`, boundary tests | Row counts, join audits | Checks in scripts | Tests as the agent's contract | Hand-checked toy data | `testthat`; app tests |
+| Agent use | Mode 0–1; asking for explanations | Mode 1 | Mode 1–2: compare implementations | Mode 2 | `AGENTS.md` as project context | **Full treatment** | Mode 2–3 with audits | Mode 3 with review |
+
+## Module inventories
+
+### 01 · R, objects and vectors
+
+Question thread: when did a bacterial culture first exceed a threshold optical density?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| What R is; R vs Positron; console vs script vs terminal | R | ◐ | L01 | Include a labelled screenshot of the IDE panes. |
+| Expressions, evaluation and printing; `[1]` index | W | ✓ | L01 | |
+| Arithmetic operators, precedence, built-in math functions (`sqrt`, `log`, `exp`, `round`, `abs`) | W | ◐ | L01 | Natural vs base-10 log is a common error. |
+| Objects and assignment; naming rules; comments | W | ✓ | L01 | |
+| Atomic types: double, integer, character, logical; `typeof()`, `class()` | W | ◐ | L01 | |
+| Implicit and explicit coercion (`as.numeric("1,5")` → NA with a warning) | W | — | L01 | A frequent source of silent errors. Link to the data import problems in 02. |
+| Vectors: `c()`, `length()`, `:`, `seq()`, `rep()` | W | ◐ | L01 | `seq()` and `rep()` are absent. |
+| Vectorised arithmetic and recycling, including the warning | W | ◐ | L01 | Recycling is not taught. |
+| Positional, negative, logical and name-based indexing | W | ◐ | L01 | Negative and name-based indexing are missing. |
+| Comparison and logical operators (`==`, `!=`, `&`, `|`, `!`, `%in%`) | W | ◐ | L01, L03 | |
+| Summary functions (`sum`, `mean`, `median`, `sd`, `min`, `max`, `range`, `which`, `which.max`) | W | ◐ | L01 | |
+| Missing values: `NA`, `is.na()`, `na.rm`, NA propagation; `NULL`, `NaN`, `Inf` | W | — | L01, L02 | Introduced in 01 and used in 02. |
+| Function calls: arguments by position and name, defaults | W | ◐ | L01 | |
+| Getting help: `?`, `help.search`, examples, vignettes, reading a help page | W | ◐ | L01 | Teach how to read the Usage, Arguments and Value sections. |
+| Packages: install vs load, `library()`, `pkg::fun()`, CRAN vs Bioconductor | R | — | L01 | |
+| Reading error and warning messages | W | ◐ | L01 | Use deliberately broken examples. |
+| A first plot with `plot()` | W | — | L01 | Base plotting is convenient for quick checks; covered properly in 05. |
+| *Thread:* project folder, first Git commit as a snapshot | A | ◐ | LP | The starter covers the commands; the concept needs explaining. |
+
+### 02 · Data structures, files and import
+
+Question thread: do sample identities survive import, cleaning and export?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Factors: levels, order, reference level, `droplevels`, factor-to-number pitfall | W | ◐ | L01 | Reference level matters later in 08 and E1. |
+| Lists: creation, `[` vs `[[` vs `$`, nesting, `str()` | W | ◐ | L01 | |
+| Matrices: creation, `dim`, `[i, j]`, `apply` preview, `t()`, matrix arithmetic, row and column names | W | — | L01 | Absent. Needed for count matrices in 08, 09 and E1. |
+| Data frames: columns as vectors, `$`, `[i, j]`, logical row selection, adding columns, `nrow`/`ncol`, `subset()` | W | ◐ | L01 | |
+| Tibbles vs data frames | A | — | L02 | |
+| Inspecting data: `str`, `summary`, `head`, `table`, `unique`, `dim`, `names` | W | ◐ | L01, L02 | |
+| Text file formats: TSV, CSV, delimiters, headers, quoting, decimal marks, comment lines | W | ◐ | L02 | |
+| `read.table` family: `sep`, `header`, `stringsAsFactors`, `na.strings`, `col.names`; what goes wrong with wrong settings | W | ◐ | L02 | Legacy has a good "wrong settings" section. |
+| `readr` equivalents and column specifications | R | — | L07 | |
+| Excel files (`readxl`) | A | — | L02 | |
+| Headerless biological formats (BED as a first example) | R | — | L02 | Prepares for 10. |
+| Missing data: finding, counting, `complete.cases`, removing vs keeping | W | ◐ | L02 | |
+| Export: `write.csv`/`write.table`/`write_tsv`; `saveRDS`/`readRDS` | W | ◐ | L02 | RDS is absent. |
+| Identifiers and keys: uniqueness, duplicates, whitespace and case | W | ✓ | — | A strength of the current draft. |
+| Sorting and ordering (`order`, `sort`, `rev`) | W | — | L01 | |
+| String basics: `paste`, `paste0`, `nchar`, `toupper`, `substr` | W | — | L01, L03 | Needed before stringr in 04. |
+| *Thread:* working directory, relative vs absolute paths, `getwd()`, project-root convention | W | ◐ | L01 (Rstudio.md) | The cause of most beginner import errors. |
+| *Thread:* raw data is read-only; derived data goes in `results/` | R | ◐ | LP | |
+
+### 03 · Control flow, functions, iteration and testing
+
+Question thread: does a threshold rule behave correctly at its boundary and on every sample?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| `if`, `else if`, `else`; single vs vectorised conditions; `ifelse()` | W | ◐ | L03 | `ifelse` is absent. |
+| `&&`/`||` vs `&`/`|` | R | — | L03 | |
+| `for` loops: `seq_along`, preallocation, accumulating results | W | ◐ | L03 | |
+| `while`, `repeat`, `break`, `next` | R | — | L03 | |
+| Nested loops (e.g. sliding windows over a sequence) | R | — | L03 | Legacy CpG island exercise. |
+| Vectorised alternatives to loops and why they are faster | W | ◐ | L03 | |
+| The apply concept: applying one function to each element, row or group | W (simple cases: `sapply` or `lapply` over a vector or list, `apply` over matrix rows or columns with an existing function), R (`vapply`, `tapply`, `mapply`, anonymous functions) | ◐ | L03 | Explain the concept thoroughly. Present tidyverse equivalents (grouped `summarise`, `across`, purrr `map`) as the preferred style from 04 onward. Only `vapply` appears now. |
+| Writing functions: arguments, defaults, return values, explicit `return()` | W | ✓ | L03 | |
+| Scope: local variables, function environment, why globals are risky | R | ◐ | L03 | |
+| Input validation: `stopifnot`, `stop`, `warning`, `match.arg` | W | ◐ | — | |
+| Handling errors: `tryCatch` | A | — | — | |
+| Debugging: reading errors, `print` tracing, `traceback()`, `browser()`, IDE breakpoints | R | ◐ | L03 | Reading error messages is W (module 01). The debugging tools are not examined without AI. |
+| Tests: expected values computed independently, boundary and empty cases | W | ✓ | — | A strength of the current draft. |
+| Timing code: `system.time()` | A | — | L03 (Assignment_3) | |
+| Applying functions to expression data (per-gene statistics) | R | — | L03 | Legacy biological application. |
+| *Thread:* run a script with `Rscript --vanilla`, see output in a terminal | W | ◐ | L08 | |
+| *Thread:* ask a tutor to explain, not solve; compare two implementations | R | ◐ | LP | |
+
+### 04 · Tidy data and the tidyverse
+
+Question thread: which plants were measured at which visit, and does joining to metadata change the row count?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Tidy data principles; wide vs long | W | ◐ | L07 | |
+| The tidyverse as a set of packages; tibbles | R | — | L07 | |
+| Pipes: native `|>` vs `%>%`; reading a pipeline step by step | W | ◐ | L07 | |
+| `select` and helpers (`starts_with`, `contains`, `-`) | W | ◐ | L07 | |
+| `filter` with multiple conditions, `%in%`, NA behaviour | W | ◐ | L07 | |
+| `mutate`, `if_else`, `case_when` | W | ◐ | L07 | `case_when` is absent. |
+| `arrange`, `distinct`, `count`, `slice_*` | W | — | L07 | |
+| `group_by` + `summarise`; `.by`; grouped `mutate`; `ungroup` | W | ◐ | L07 | |
+| `across()` for several columns | R | ◐ | — | |
+| `pivot_longer`, `pivot_wider`; `separate_wider_*`, `unite` | W | ◐ | L07 | `pivot_wider` is absent. |
+| Joins: left, inner, full, anti; keys; cardinality and row-count audits; `relationship` argument | W | ✓ (left only) | L07, L06 | Add anti-join as a validation tool. |
+| Base `merge()` for comparison | A | — | L06 | |
+| stringr: detect, replace, extract, split, pad | W | ◐ | L07 | |
+| Regular expressions: `.`, anchors, classes, quantifiers, alternation, escaping, `\\d`, `\\w` | R | — | L07 | Absent. The legacy course has a full section. |
+| Dates with lubridate | R | — | L05 (Assignment) | |
+| Base R equivalents of each verb | R | — | L01, L02 | PRD 4.4 asks for translation exercises. |
+| Worked real-data pipeline (expression probes: filter, flag controls, summarise, reshape, join annotation) | R | — | L07 | Legacy `tidyverse_example` is a good model. |
+
+### 05 · Scientific graphics
+
+Question thread: what does each mark on a plot represent, and does the figure show the observations behind a mean?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Choosing a plot for a question and a data type | R | ✓ | L04, L05 | |
+| Base graphics: `plot` types, `points`, `lines`, `abline`, `legend`, `text` | W | ◐ | L04 | |
+| Base `hist`, `boxplot` (formula input), `stripchart`, `barplot` | W | — | L04 | |
+| Base layout and parameters: `par(mfrow)`, `layout`, `col`, `pch`, `cex`, `lty`, `log`, limits | R | — | L04 | |
+| Grammar of graphics: data, aesthetics, geoms, stats, scales, coordinates, facets, themes | W | ✓ | L05 | |
+| Mapped vs fixed aesthetics | W | ◐ | L05 | |
+| Geoms: point, line, col vs bar, boxplot, violin, histogram, density, jitter, smooth | W | ◐ | L05 | Most are absent. |
+| Statistical layers: `geom_smooth` methods, summary statistics, error bars | R | ◐ | L05 | |
+| Scales: continuous, log, colour (viridis, manual), dates | W | ◐ | L05 | |
+| Facets: `facet_wrap`, `facet_grid`; free scales | W | ✓ | L05 | |
+| Coordinates: `coord_flip`, `coord_cartesian` vs filtering limits | R | — | L05 | Limits that silently drop data are an audit case. |
+| Themes and labels: built-in themes, `theme()`, `labs()` | W | ◐ | L05 | |
+| Combining plots (patchwork or `grid.arrange`) | R | — | L05 | |
+| Export: `ggsave`, `png`/`pdf` devices, bitmap vs vector, size and resolution | W | ◐ | L04, L05 | |
+| Heatmaps (`pheatmap` or `geom_tile`) | R | — | L06, L07 | Needed in 08 and E1. |
+| Interactive plots (plotly) | A | — | L06 | |
+| Honest figures: showing observations and variability, misleading axes, colour accessibility | R | ✓ | — | |
+
+### 06 · Projects, Git, the command line and reports (infrastructure module)
+
+Question thread: can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Project layout: `data/raw`, `data/derived`, `R/`, `scripts/`, `results/`, `README` | W | ◐ | LP | |
+| The shell: what a terminal is; `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`; absolute vs relative paths; `~`; tab completion | W | — | — | Prerequisite for agents, Git and CLI scripts. |
+| Programs, arguments, standard output and error, exit codes; `PATH` | R | — | L08 | |
+| Git model: working tree, staging area, commit, history as snapshots; what a hash is | R | ◐ | LP | Explain with a diagram. |
+| Git commands: `status`, `add`, `commit`, `log`, `diff`, `restore`, `show` | W | ◐ | LP | |
+| Writing good commit messages; small commits | W | ◐ | LP | |
+| `.gitignore`; what not to commit (data, secrets, outputs) | W | — | — | |
+| Branches and merging (concept); remotes, `clone`, `push`, `pull` | R | — | — | Full workflow is in E4. |
+| Recovering from mistakes: undo a change, go back to a commit | R | — | — | |
+| Command-line R scripts: `Rscript`, shebang, `commandArgs()`, `optparse`, validating arguments, writing outputs, progress messages | W (`commandArgs`), R (`optparse`) | ◐ | L08 | |
+| Quarto: YAML header, Markdown, code chunks, chunk options, inline code, figures, tables (`kable`), rendering, caching | W | ◐ | L08 | |
+| Quarto from the command line; parameters | R | — | L08 | |
+| R library paths; where packages live; `sessionInfo()` | R | — | — | |
+| `renv`: init, snapshot, restore; what the lockfile does and does not pin | R | ◐ | — | |
+| Conda environments for R and system tools | A | ◐ | — | Matches the course setup. |
+| Clean-session reproducibility; no `setwd()`, no `rm(list = ls())`; avoid saving the workspace | W | ✓ | — | |
+| *Thread:* `AGENTS.md` and README as project context for people and agents | R | ◐ | LP | |
+
+### 07 · Working with coding agents
+
+Question thread: how do you get a correct analysis from an agent and prove that it is correct?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| What a coding agent is: language model, context window, tools, the agent loop | R | — | LP | Include a diagram of the loop. |
+| Assistance modes and why the course uses them | R | ✓ | — | |
+| Specification-driven vs "vibe" coding; anatomy of a plan (question, inputs, outputs, steps, success criteria) | W | ◐ | LP | |
+| Decomposing work into small, checkable steps | W | ◐ | LP | |
+| Rules files (`AGENTS.md`): code style, data rules, workflow | W | ◐ | LP | |
+| Context management: what the agent can see; the attention curve and why long sessions degrade | R | — | LP | Legacy slides have figures. |
+| Tests as the contract; writing expected values before the code | W | ✓ | LP | |
+| Reviewing agent output: reading diffs, running checks, hallucinated functions and arguments, silent logical errors | W | ◐ | LP | |
+| When to stop and replan | R | — | LP | |
+| Security: what an agent can do on your machine; prompt injection; secrets; permissions; sandboxing | R | — | LP (security slides) | Absent. |
+| Data privacy and what you may send to a model provider | R | — | — | |
+| Disclosing AI use; keeping a decision log | W | ◐ | — | |
+| Why learning R still matters with agents | R | ◐ | LP | |
+| Worked case: an end-to-end agent-assisted mini project with a planted error to catch | R | — | LP, LX | |
+
+### 08 · Statistics and exploratory multivariate analysis
+
+Question thread: is the observed difference larger than replicate-to-replicate variation, and how should it be reported?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Experimental design: unit of observation, biological vs technical replicates, pairing, confounding | R | ✓ | L06 | |
+| Descriptive statistics and distributions; checking with plots | W | ◐ | — | |
+| Sampling variability, standard error, confidence intervals | R | ◐ | — | |
+| Hypothesis tests in R: `t.test` (paired and unpaired), `wilcox.test`, `chisq.test`/`fisher.test` | W | ◐ | — | |
+| Effect sizes vs p-values | R | ✓ | — | |
+| Formula interface (`y ~ x`) | W | ◐ | — | |
+| Linear models: `lm`, `summary`, coefficients, factors and reference levels, `anova` | R | ◐ | — | |
+| Model diagnostics: residual plots, assumptions, influential points | R | ✓ | — | |
+| Correlation and its limits | R | — | — | |
+| Multiple testing: family-wise error vs FDR; `p.adjust` | W | ✓ | L06 | |
+| Simulation to understand a method (`set.seed`, `rnorm`, `sample`) | R | — | — | |
+| Distance matrices, hierarchical clustering, heatmaps | R | — | L06, L07 | |
+| PCA: centring, scaling, `prcomp`, scores vs loadings, variance explained; MDS | R | ◐ | L06 | |
+| Tidy model output (`broom`) | A | — | — | |
+| Reporting statistics in a Quarto report | W | ✓ | L08 | |
+
+### 09 · Bioconductor and biological sequences
+
+Question thread: what is the GC content of each sequence, and does the denominator handle ambiguous bases?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| What Bioconductor is; release cycle; `BiocManager::install`, version matching | R | ◐ | L09 | |
+| S4 objects: classes, slots, accessors, methods and generic functions; why not `$` or `@` | R | ◐ | L09 | Legacy Part 3 is a good model. |
+| Finding help: vignettes, `browseVignettes`, `showMethods`, `?"function,Class-method"` | W | — | L09 | |
+| `DNAString`, `DNAStringSet`, `AAString`; `width`, `length`, `names`, indexing | W | ✓ | L09 | |
+| Sequence operations: `reverseComplement`, `translate`, `subseq` | W | ◐ | L09 | `translate` is absent. |
+| Composition: `alphabetFrequency`, `letterFrequency`, k-mers (`oligonucleotideFrequency`), sliding windows | W | ✓ | L09 | |
+| Pattern matching: `matchPattern`, `vmatchPattern`, `countPattern`, mismatches, IUPAC codes | W | ◐ | L09 | |
+| Reading and writing FASTA; protein FASTA | W | ✓ | L09 | |
+| Multiple sequence alignments; consensus | A | — | L09 | |
+| Pairwise alignment and scoring matrices (`pwalign`) | R | — | L09 | |
+| Palindromes and restriction sites | A | — | L09 | |
+| BSgenome packages; `getSeq`; genome provenance | R | ◐ | L09 | |
+| TxDb transcript databases | A | — | L09 | |
+| Case study: GC profile around transcription start sites in two species; the `chr` prefix problem | R | — | L09 (examples 1–2) | An excellent legacy case study to rework. |
+
+### 10 · Genomic intervals and annotation
+
+Question thread: which ChIP-seq peaks fall in promoters, and does the answer depend on the coordinate convention?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Coordinate systems: 0-based half-open (BED) vs 1-based closed (GFF, GRanges) | W | ✓ | L10 | A strength of the current draft. |
+| `IRanges` and `GRanges`: construction, `seqnames`, `ranges`, `strand`, metadata columns (`mcols`) | W | ◐ | L10 | No `GRanges()` construction is shown now. |
+| Accessors: `start`, `end`, `width`, `seqlevels`, `seqinfo` | W | ◐ | L10 | |
+| Subsetting GRanges | W | — | L10 | |
+| Intra-range operations: `shift`, `resize`, `narrow`, `flank`, `promoters`, `restrict`, `trim` | W | — | L10 | Absent. |
+| Inter-range operations: `reduce`, `disjoin`, `gaps`, `coverage` | R | — | L10 | |
+| Overlaps: `findOverlaps`, `Hits` objects, `countOverlaps`, `subsetByOverlaps`, `overlapsAny`; overlap types | W | ◐ | L10 | |
+| Nearest-feature operations: `nearest`, `distance`, `precede`, `follow`; strand effects | R | — | L10 | |
+| Set operations: `union`, `intersect`, `setdiff` | R | — | L10 | |
+| `GRangesList` (for example, exons by gene) | R | — | L10 | |
+| Importing BED and GFF with `rtracklayer`; seqname styles | W | — | L09, L10 | |
+| Extracting sequences for ranges (`getSeq`) | W | — | L10 | Connects to 09. |
+| Visualising ranges (a track plot helper) | R | — | L10 | |
+| Case study: peak annotation (promoter, genic, intergenic; nearest gene; distance to TSS) | R | — | L10 (Assignment_8) | |
+
+### 11 · R packages
+
+Question thread: how do you turn tested assembly-statistics functions into something another person can install and trust?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Why packages: reuse, documentation, tests, dependencies | R | ✓ | — | |
+| Package anatomy: `DESCRIPTION`, `NAMESPACE`, `R/`, `man/`, `tests/`, `inst/`, `data/` | R | ◐ | — | Explain with a diagram. |
+| The development loop: `usethis::create_package`, `use_r`, `devtools::load_all`, `document`, `test`, `check`, `install` | W | — | — | |
+| roxygen2 documentation; `@export`, `@param`, `@return`, `@examples` | W | ◐ | — | |
+| Exports and namespaces; `pkg::fun` inside packages; Imports vs Suggests | R | ◐ | — | |
+| testthat: `test_that`, expectations, test-driven changes, fixtures | W | ✓ | — | |
+| `R CMD check`: reading errors, warnings and notes | R | ◐ | — | |
+| Including example data and a README | R | — | — | |
+| Versioning and a NEWS file | A | — | — | |
+| A command-line interface wrapping package functions | R | ◐ | L08 | |
+| Package websites (pkgdown) | A | — | — | |
+| Algorithm thread: total length, N50, L50, ties, boundaries, integer overflow | W | ✓ | L08 | |
+
+### 12 · Interactive applications with Shiny
+
+Question thread: how does a filter in the interface change the assembly statistics, and how do you know the number shown is right?
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| App structure: UI, server, `shinyApp`; running locally | W | ◐ | — | |
+| Inputs and outputs; render functions and output functions | W | ◐ | — | |
+| Reactivity: the reactive graph, `reactive()`, laziness and caching | R | ✓ | — | Explain with a diagram. |
+| `observe`, `observeEvent`, `eventReactive`; when to use each | R | — | — | |
+| Validation: `req`, `validate`, `need` | W | ◐ | — | |
+| Downloads: `downloadHandler` | R | ◐ | — | |
+| Layout with bslib | R | — | — | |
+| Separating analysis (package) from interface | W | ✓ | — | |
+| Testing: `testServer`, manual test plan | R | ◐ | — | |
+| Deployment options: local, Shiny Server, shinyapps.io, Shinylive | A | — | — | |
+
+### Capstone project and defense
+
+Content for the capstone page rather than a Concepts guide. The current draft covers it in module 12, capstone briefs, and the assessment page.
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Writing a project specification | W | ✓ | LP | |
+| Data provenance and access terms | R | ✓ | LX | |
+| Defending a result: explaining code, assumptions and limitations | W | ✓ | LP | |
+| Making a small independent modification live | W | ✓ | — | |
+
+### Extension modules
+
+Extension modules follow the same contract as core modules, but they are self-paced and have lighter exercise requirements (see PRD 6.3).
+
+| Module | Key concepts | Legacy |
+|---|---|---|
+| E1 `rna-seq` | Count data and why raw counts; `DESeqDataSet`; design formula and reference level; size factors and dispersion (concept); `results`, contrasts, shrinkage; VST; PCA, MA, volcano plots and heatmaps; annotation (`org.*.eg.db`); sample–metadata alignment | L06 |
+| E2 `phylogenetics` | Newick and Nexus; `phylo` structure (edge matrix, tip labels, branch lengths, node numbering); rooting, ladderizing, pruning; MRCA and clade extraction; plotting with ape and ggtree; attaching metadata (`treedata`); time-calibrated trees; `gheatmap` and tip-order pitfalls | L12, LX |
+| E3 `genomic-visualization` | Track-based plots (Gviz), ideograms, gene models, data tracks; trackViewer interaction plots; ggplot-based genome plots; coverage and density | L11 |
+| E4 `git-collaboration` | GitHub, SSH keys, remotes, branches, merge conflicts, pull requests, code review, issues, GitHub Actions for tests | — |
+| E5 `workflows` | Dependency graphs, targets, caching and invalidation; when a pipeline tool (Snakemake, Nextflow) is better | — |
+| E6 `functional-programming` | purrr `map` family, anonymous functions, list-columns, nested data, safely and possibly | L03 |
+| E7 `how-r-works` | Environments and scoping in depth, copy-on-modify, S3 classes and generics, S4 classes, lazy evaluation, tidy evaluation basics | L09 |
+| E8 `large-data` | Memory, profiling, data.table vs dplyr, Arrow and DuckDB for larger-than-memory data | — |
+| E9 `advanced-shiny` | Shiny modules, `bindCache`, testing with shinytest2, Shinylive export | — |
+
+## Gap summary
+
+| Module | Main gaps against the legacy course and this inventory |
+|---|---|
+| 01 | Coercion, `seq` and `rep`, recycling, NA, help pages, packages, base plot, IDE orientation |
+| 02 | Matrices, lists in depth, factors, import settings, RDS, string basics, sorting, paths |
+| 03 | The apply family, `ifelse`, `while` and `break`, debugging tools, nested loops, biological application |
+| 04 | `arrange`, `count`, `case_when`, `pivot_wider`, other joins, regular expressions, worked real-data pipeline |
+| 05 | Base histograms and boxplots, `par` and layouts, most geoms, coordinates, themes, combining plots, heatmaps |
+| 06 | New module. Shell, Git model and recovery, `.gitignore`, CLI scripts, Quarto features and environments are mostly absent |
+| 07 | New module. Agent internals, context limits, security and a worked agent case study are absent |
+| 08 | Simulation, correlation, clustering, PCA mechanics, linear models with factors |
+| 09 | `translate`, alignment, BSgenome and `getSeq`, S4 help, GC-profile case study |
+| 10 | GRanges construction and operations, nearest features, GRangesList, `rtracklayer`, peak-annotation case study |
+| 11 | The usethis and devtools development loop, package anatomy, check output |
+| 12 | `observeEvent` and `eventReactive`, bslib layout, deployment options |
+| E1–E9 | Not started. E1, E2 and E3 can reuse legacy topics and need new data. |

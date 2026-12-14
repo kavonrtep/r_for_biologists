@@ -8,6 +8,20 @@ The course repository is [kavonrtep/r_for_biologists](https://github.com/kavonrt
 
 The local authoring environment uses Conda with R 4.5.3 and Python 3.13, plus Quarto 1.11.9 supplied by Positron. See the [README](README.md) for setup and build commands.
 
+## Current phase: M2R — content depth and orientation
+
+PRD v1.1 (14 December 2026) reopens the teaching readiness of M2–M4. The infrastructure is complete. The lessons are short audit vignettes that cover much less than the original lectures, and students have no orientation page. The [concept inventory](docs/concept-inventory.md) lists the required concepts per module, their competency levels and the current gaps. Work proceeds in [PRD section 16, M2R](PRD_R_for_Biologists.md#m2r--content-depth-and-orientation-p1-added-in-v11):
+
+| Order | Ticket | Deliverable | Status |
+|---|---|---|---|
+| 1 | B20 | Concept inventory and revised curriculum approved | Done 14 December 2026 |
+| 2 | B21 | Start-here page, home course map, glossary, single setup route | Not started |
+| 3 | B22 | Module 01 pilot in the full module contract | Not started |
+| 4 | B23–B26 | Remaining core modules, one per change, each with a teaching-depth review | Waiting for the pilot |
+| 5 | B27–B28 | Extension modules | Waiting for core modules |
+
+Infrastructure work is frozen except for fixes until module 05 is complete. The milestone records below describe the technical state before v1.1.
+
 ## M0 — Establish the site foundation
 
 | Order | Work and deliverables | Acceptance check |

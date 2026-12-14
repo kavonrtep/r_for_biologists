@@ -2,7 +2,7 @@
 
 ## Project structure
 
-This checkout contains the [course specification](PRD_R_for_Biologists.md) for a Quarto-based R course for biologists. Start with section 16 to identify the current milestone and its acceptance criteria. The legacy course is a read-only reference.
+This checkout contains the [course specification](PRD_R_for_Biologists.md) for a Quarto-based R course for biologists. Start with section 16 to identify the current milestone and its acceptance criteria. The current phase is M2R, content depth (see section 20.1). The legacy course is a read-only reference.
 
 Create directories as their first content lands. The proposed layout places lesson sources in `website/lessons/`, browser exercises in `website/exercises/`, and shared images in `website/assets/`. Keep downloadable student projects in `starters/` so they can run independently of the website. Place packaging and validation scripts in `scripts/` and their test inputs in `tests/fixtures/`.
 
@@ -17,7 +17,7 @@ Follow the build contract in section 12.4 and run these commands from the reposi
 
 ## Authoring conventions
 
-Use the PRD to design each lesson. Consult the original lectures for prerequisite knowledge, conceptual depth, and the level of work students could do in a class. Write the new lesson around a biological question, explain the programming concept with a worked example, and give students a result to predict and verify. Select manual practice and agent-assisted work according to the PRD and the learning objective. Avoid one-to-one migration of legacy slides, prose, or assignments.
+Design each module from the module contract in PRD section 6.3 and its concept list in [the concept inventory](docs/concept-inventory.md). Read the legacy lectures and assignments listed there (read-only). Cover every concept they teach, at the same depth or deeper. Write the Concepts guide for a student learning alone: explain what, why, when and how each concept fails, with small runnable examples. Keep audit-style reasoning for the case study and exercises. Label concepts as write, read or aware, and choose manual or agent-assisted practice according to the PRD. Rewrite legacy prose, examples and data rather than copying them, but do not drop legacy topics without recording the reason in the inventory.
 
 Name lessons with a two-digit sequence and a hyphenated topic, such as `01-r-fundamentals.qmd`. Link to other pages using relative `.qmd` paths so navigation works under the GitHub Pages project URL. Follow the two-space YAML indentation in the specification. Keep generated site output out of source control.
 
