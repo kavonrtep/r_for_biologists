@@ -1,7 +1,7 @@
 """Check rendered links, public files, and size under the Pages project URL."""
 
 import argparse
-from hashlib import sha256
+from hashlib import file_digest
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -47,7 +47,8 @@ def check_downloads(site, errors):
         if not (archive.is_file() and checksum_file.is_file()):
             errors.append(f"Missing download or checksum for {name}")
             continue
-        digest = sha256(archive.read_bytes()).hexdigest()
+        with archive.open("rb") as stream:
+            digest = file_digest(stream, "sha256").hexdigest()
         if (archive.stat().st_size != record["bytes"] or digest != record["sha256"]
                 or checksum_file.read_text().split() != [digest, name]):
             errors.append(f"Download size or checksum mismatch for {name}")

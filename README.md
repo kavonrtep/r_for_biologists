@@ -42,6 +42,8 @@ quarto render website
 python3 scripts/check_site.py --site website/_site
 ```
 
+Run publication checks from a fresh source copy when possible. If a local build still contains archives from earlier versions, move them out of the generated `website/downloads/` directory and rerender. The publication check expects the ZIPs listed in the current download manifest.
+
 ## Contribute and publish
 
 Add site pages under `website/`. Copy the appropriate file from `templates/` for a new lesson or exercise. Keep IDs stable, declare the assistance mode on exercises, and record adaptations in `docs/migration.tsv`.
