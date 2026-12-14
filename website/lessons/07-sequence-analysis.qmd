@@ -9,6 +9,7 @@ objectives:
   - Count records, sequence positions, and known letters as separate quantities.
   - Compare GC fractions under two denominator choices.
   - Check a package result against a hand calculation, including an all-unknown record.
+  - Read a FASTA file and verify the coordinates of an exact match.
 status: draft
 ---
 
@@ -67,5 +68,30 @@ Use the [Bioconductor environment and checked examples](https://github.com/kavon
 ### Tutor option
 
 After writing the expected per-record counts, ask for a hint on how to check the denominator used for the all-unknown row. You can do the same check by tracing your base R test for known bases and comparing it with the row sum from Biostrings.
+
+## Read a FASTA record and check an exact match
+
+A FASTA record begins with a header line starting with `>`. The identifier in that line belongs to the sequence beneath it. The two short strings below were invented for this exercise. They do not represent a gene or a reference sequence.
+
+```text
+>short_record
+TTACGAAA
+>ambiguous_record
+ACNGC
+```
+
+Save the text as `toy.fa` in your exercise directory. In `DNAStringSet`, square brackets select a set of records. Double brackets extract one sequence, which is the subject of `matchPattern()`. Locate `ACG` in `short_record` on paper, counting from 1, before running the code.
+
+```{.r}
+records <- Biostrings::readDNAStringSet("toy.fa")
+stopifnot(identical(names(records), c("short_record", "ambiguous_record")))
+subject <- records[[1]]
+hit <- Biostrings::matchPattern("ACG", subject, fixed = TRUE)
+cbind(start = BiocGenerics::start(hit), end = BiocGenerics::end(hit))
+#      start end
+# [1,]     3   5
+```
+
+**Manual check.** Predict whether `ACG` occurs in the second record if the `N` is treated as a literal symbol. Test with `fixed = TRUE`. Next, take the complement of each letter in `TTACGAAA` on paper and reverse the order. Compare your result with `as.character(Biostrings::reverseComplement(subject))`. Check that the length and the total count of G and C stay the same. [Biostrings quick overview](https://www.bioconductor.org/packages/devel/bioc/vignettes/Biostrings/inst/doc/BiostringsQuickOverview.pdf)
 
 Original lecture material · [Sequence objects in Biostrings](https://kavonrtep.github.io/r_intro/09_Biostrings/notes/Biostrings_BSgenome.html)

@@ -69,6 +69,29 @@ Use the [Bioconductor environment and checked examples](https://github.com/kavon
 
 Before requesting a code review, write the expected widths for adjacent intervals and intervals sharing one base. Ask the reviewer to locate where a conversion that adds 1 to both ends would fail. You can carry out the same review by listing the covered bases yourself and comparing them with the package output.
 
+## Export interval IDs alongside each overlap
+
+`GRanges` is an S4 class. Its accessors, such as `seqnames()`, `strand()`, and `width()`, expose specific parts of each record. Store annotations such as an interval ID as metadata with `mcols()`. The hit object stores query and subject row indices. Use those indices to retrieve IDs so your results still identify the intervals after sorting. [GenomicRanges introduction](https://bioconductor.org/packages/release/bioc/vignettes/GenomicRanges/inst/doc/GenomicRangesIntroduction.html)
+
+```{.r}
+query <- GenomicRanges::GRanges("toy1", IRanges::IRanges(1, 3), id = "Q")
+subjects <- GenomicRanges::GRanges(c("toy1", "toy1", "toy2"),
+                                  IRanges::IRanges(c(4, 3, 1), c(5, 5, 3)),
+                                  id = c("adjacent", "shared", "other_reference"))
+hits <- GenomicRanges::findOverlaps(query, subjects, ignore.strand = TRUE)
+query_rows <- S4Vectors::queryHits(hits)
+subject_rows <- S4Vectors::subjectHits(hits)
+span <- IRanges::pintersect(GenomicRanges::ranges(query)[query_rows],
+                           GenomicRanges::ranges(subjects)[subject_rows])
+data.frame(query_id = S4Vectors::mcols(query)$id[query_rows],
+           subject_id = S4Vectors::mcols(subjects)$id[subject_rows],
+           shared_bp = BiocGenerics::width(span))
+#   query_id subject_id shared_bp
+# 1        Q     shared         1
+```
+
+**Manual check.** Explain why the two subjects sharing a number with Q do not both produce hits. Give Q the `+` strand and `shared` the `-` strand using the strand accessor. Predict the result when you set `ignore.strand = FALSE`. Confirm this with your drawing before comparing the package output. Keep the coordinate convention and strand policy in your methods note.
+
 Original lecture material · [GenomicRanges lecture](https://kavonrtep.github.io/r_intro/10_GenomicRanges/notes/GenomicRanges.html)
 
 For an extension with several queries and an unmatched interval, try the [capstone interval audit](../projects/capstones.qmd#audit-genomic-interval-annotations).

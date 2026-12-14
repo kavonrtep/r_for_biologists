@@ -1,4 +1,4 @@
-name: Check sequence and interval examples
+name: Check sequence, interval, and tree examples
 on:
   push:
     branches: [main]

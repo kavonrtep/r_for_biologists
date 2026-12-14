@@ -84,4 +84,26 @@ In `c("condition", "sun", "shade")`, sun is the numerator. In the export, a posi
 
 **Collaborator option.** Write down what should happen when you shuffle the metadata rows or replace one ID with an unmatched ID. Then ask for a review of the validation code. You can also run the supplied checks yourself and explain which line catches each failure. For a second review, predict the directions of the two feature estimates after reversing the contrast. [Walkthrough and check script](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/plant-counts)
 
+## Match metadata to the tips of a tree
+
+In this optional example, a Newick string describes relationships among four invented plant taxa. Parentheses group descendant tips. Labels such as `A` identify individual tips and `:1` gives the length of the adjacent branch. Here the branch lengths are arbitrary distances. Use the same ID check as in PCA before colouring the tree by habitat. This exercise starts from a given tree. [ape package manual](https://cran.r-project.org/web/packages/ape/refman/ape.html) · [Original phylogenetics lecture](https://kavonrtep.github.io/r_intro/12_Phylogenetics/notes/Phylogenetics.html)
+
+```{.r}
+tree <- ape::read.tree(text = "((A:1,B:1):2,(C:2,D:2):1);")
+sites <- data.frame(id = c("D", "B", "A", "C"),
+                    habitat = c("ridge", "bank", "ridge", "bank"))
+stopifnot(!anyDuplicated(tree$tip.label), !anyDuplicated(sites$id),
+          setequal(tree$tip.label, sites$id))
+matched <- sites[match(tree$tip.label, sites$id), ]
+stopifnot(identical(tree$tip.label, matched$id))
+path_length <- stats::cophenetic(tree)
+path_length["A", c("B", "C")]
+# B C
+# 2 6
+```
+
+A tip-to-tip distance sums the branches along their connecting path. Trace the two paths by hand before checking the output. `tree$tip.label` extracts the labels from the tree object. Inspect the other components with `str(tree, max.level = 1)` and use the package help to check the branch units of a real tree.
+
+**Manual check.** Predict the habitat for each tip. Plot the tree and label the tips by habitat using the matched table. Shuffle the rows of `sites` and verify that the tip labels and distances stay the same. Replace one ID and check where the analysis stops. This tree supports a check of distance and alignment. A biological interpretation would also need evidence for how the tree and branch lengths were estimated. [Install ape in the lab environment](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics)
+
 Original lecture material · [PCA in the original expression analysis](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html) · [Command-line scripts](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)

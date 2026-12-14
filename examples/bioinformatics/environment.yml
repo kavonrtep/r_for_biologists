@@ -7,3 +7,4 @@ dependencies:
   - r-base=4.5
   - bioconductor-biostrings
   - bioconductor-genomicranges
+  - r-ape
