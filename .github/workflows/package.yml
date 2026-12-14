@@ -25,3 +25,4 @@ jobs:
           if grep -Eq '^Status:.*(ERROR|WARNING)' assemblyQC.Rcheck/00check.log; then exit 1; fi
           R CMD INSTALL assemblyQC_0.1.0.tar.gz
           Rscript --vanilla examples/test-app.R
+          (cd examples/assembly-comparison && Rscript --vanilla check.R)
