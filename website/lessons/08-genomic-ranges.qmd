@@ -65,4 +65,6 @@ Use the [Bioconductor environment and checked examples](https://github.com/kavon
 
 Original lecture material · [GenomicRanges lecture](https://kavonrtep.github.io/r_intro/10_GenomicRanges/notes/GenomicRanges.html)
 
+For an extension with several queries and an unmatched interval, try the [capstone interval audit](../projects/capstones.qmd#audit-genomic-interval-annotations).
+
 Continue to [Audit a multivariate analysis](09-complex-analysis.qmd).

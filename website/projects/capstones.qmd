@@ -1,0 +1,78 @@
+---
+title: Capstone project briefs
+---
+
+Choose one question during module 6. Start with one independently checked result, then extend the analysis. The supplied datasets fit in a small project and can be used offline after setup.
+
+## Plan, build, and check your project
+
+| Checkpoint | Evidence to save |
+|---|---|
+| Write the specification | A README with the question, input source and units, the unit of observation, one expected result, and a failure case. State the software needed to run it. |
+| Check the first result | Calculate one answer by hand and turn it into a test before asking an agent for implementation help. Commit the test and document any decision the agent helped with. |
+| Reproduce the analysis | Give a peer a fresh copy. Ask them to run one documented command or sequence to produce your table and figure. Include a short interpretation and one limitation. |
+| Defend one choice | Pick an assumption from your brief. Predict what happens if it changes, then make and check the change yourself. [Practice defense](../lessons/12-agentic-projects.qmd#rehearse-the-defense-with-a-clean-copy) |
+
+## Growth measurements
+
+**Question.** Does changing whether equality counts alter the first qualifying observation for either culture?
+
+**Inputs and outputs.** Use the two synthetic culture trajectories from the growth archive. Elapsed time is in minutes and OD at 600 nm is dimensionless. Produce a one-row-per-culture CSV and a Quarto report with both curves and the cutoff. [Growth report project](growth-report.qmd)
+
+**Validate.** Use one observed value as the cutoff. Predict the result for that culture under each rule. Check that the calculation gives the same answer when you shuffle the rows, and returns a missing time when no observation qualifies.
+
+**Defend.** Choose an interval between two sampled times and explain what can be inferred about the exact threshold crossing and what extra observations would narrow the interval. Explain why repeated measurements of two cultures give two culture trajectories.
+
+## Compare assembly contiguity
+
+**Question.** How does a minimum contig length affect the reported contiguity of different assemblies?
+
+**Inputs and outputs.** Begin with the two invented assemblies in the worked CLI example. Add a third fabricated length table whose N50 you can calculate by hand. Record one row per assembly and minimum in your combined results, including the number of retained contigs, total bases, N50 in bases, and L50 in contigs. Include a length plot for each minimum and a short comparison. [Worked CLI and input table](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison)
+
+**Validate.** Include a length exactly at the minimum. Verify that it stays in the count and total. Include a malformed length and a minimum that would exclude all contigs from one assembly. In each case confirm the CLI reports the problem before creating a result directory. Explain which inputs are needed to distinguish contigs with the same identifier in different assemblies.
+
+**Defend.** Change the minimum live and trace one N50 change or one unchanged value through the retained lengths. Name another source of evidence you would need to make a claim about completeness or correctness.
+
+## Plant trait ordination
+
+**Question.** How sensitive are the positions of individual plants in a principal component analysis to the measurement units?
+
+**Inputs and outputs.** Use the six invented plants in the trait example. The input records height in centimetres, leaf width in millimetres, and a habitat label. Run scaled and unscaled PCA, convert one trait to a different unit, and repeat both fits. Save scores with plant IDs, a table of variance explained, and a labeled plot. [Trait CLI and input table](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/field-traits)
+
+**Validate.** Compare fits by plant ID after independently reordering the rows. For the scaled fits, even if an entire axis reverses sign, distances between plants in the two-dimensional scores should agree to numeric tolerance. Check the percentage of variance captured by PC1 as well. Choose a tolerance and record it in your tests. Include a constant-trait case and explain the diagnostic.
+
+**Defend.** Explain why centring and scaling affect the interpretation. Describe what the plot shows about these six records and what additional evidence would support a general claim about habitats.
+
+## Audit genomic interval annotations
+
+**Question.** How does an off-by-one error in coordinate conversion change which annotations overlap an interval?
+
+**Inputs and outputs.** Use the invented sequence labels below. Save the two text blocks as separate TSV files, or enter them as R data frames. The starts and ends use the zero-based, end-excluded convention. Each record gives one interval on a named reference sequence. Use sequence names when comparing coordinates. The toy intervals are unstranded. [Coordinate conversion lesson](../lessons/08-genomic-ranges.qmd)
+
+Probe intervals
+
+```text
+id	sequence	start	end
+P1	toy1	2	6
+P2	toy1	8	10
+P3	toy2	1	2
+```
+
+Annotation intervals
+
+```text
+id	sequence	start	end
+G1	toy1	0	4
+G2	toy1	4	8
+G3	toy2	0	4
+```
+
+Export a table of overlapping probe–annotation pairs with the number of shared bases for each pair. Also export a summary with one row per probe, including those with zero hits. Draw the intervals on separate lines by reference sequence, or use one small table of converted starts and ends in your report.
+
+**Validate.** Draw the cells for `toy1` on paper. P1 should share two bases each with G1 and G2. P2 should have no hits, and P3 should share one base with G3. Check both the number of hits and the number of shared bases. Add a test where an interval on a different sequence has the same endpoints. Deliberately add 1 to both endpoints during conversion and identify the first failed expectation.
+
+**Defend.** Explain why two hits do not necessarily imply coverage by two disjoint segments. Use a case with overlapping annotations to explain how counting hits differs from counting uniquely covered bases.
+
+## Use your own research question
+
+Use the same checkpoints and keep the first analysis small enough to reproduce by hand. Record which data your reviewer may access and how to obtain them. If access is restricted, create a small public or synthetic input with the same columns and boundary cases so the analysis can be run and checked independently.

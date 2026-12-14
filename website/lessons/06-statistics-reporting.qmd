@@ -73,7 +73,7 @@ Write a Quarto report with one small table, the estimate and units, the number o
 
 ## Start a capstone specification
 
-Choose a question you can answer with a small data set and a result you can verify by hand. Record the input source, the unit of observation, the desired output, one failure case, and the command a reviewer will run. If you choose the growth data, draft a report that compares two threshold rules and plans a check of one culture by hand. [Growth report](../projects/growth-report.qmd) · [Capstone options](12-agentic-projects.qmd#choose-a-question)
+Choose a question you can answer with a small data set and a result you can verify by hand. Record the input source, the unit of observation, the desired output, one failure case, and the command a reviewer will run. If you choose the growth data, draft a report that compares two threshold rules and plans a check of one culture by hand. [Growth report](../projects/growth-report.qmd) · [Capstone briefs](../projects/capstones.qmd)
 
 Original lecture material · [Quarto reporting](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/rmarkdown_quarto.html) · [Sample alignment in an expression analysis](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html)
 

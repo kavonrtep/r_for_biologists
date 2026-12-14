@@ -55,17 +55,13 @@ Ask a collaborator to suggest an edge case. Predict the expected answer yourself
 
 ## Choose a question
 
-- **Measurement analysis.** Compare threshold crossings under two rules in the [growth report project](../projects/growth-report.qmd). Deliver a plot with individual cultures and explain the time resolution.
-- **Research software.** Extend the assembly starter to compare two length tables. Check both cases by hand, include an invalid input, and demonstrate how filtering changes the summary.
-- **Multivariate traits.** Use the [plant trait example](09-complex-analysis.qmd) to test whether a change of measurement units changes a scaled analysis. Report the scaling rule and verify sample labels after a row shuffle.
-
-For any pathway, write a one-paragraph specification naming inputs, units, expected outputs, one failure case, and the criterion that would change your conclusion. Keep a reproducible run command in the project README.
+Return to the specification you started in module 6. The project briefs give inputs, deliverables, and hand checks for growth measurements, assembly contiguity, plant traits, and genomic intervals. Identify one check a reviewer can run and one assumption you can change during the defense. [Capstone briefs](../projects/capstones.qmd)
 
 ## Rehearse the defense with a clean copy
 
 1. **Reproduce the result.** Give a reviewer your README, the project files, and the bundled or documented input. Have them run the command in a fresh directory. Record the expected output, its units, and any step that relied on your own R session.
 2. **Trace one result.** Pick one output row or figure point. Identify its source observation, the transformation that produced it, and an independent check. Explain one limitation of the biological interpretation.
-3. **Change one assumption live.** For the growth project, change a strict threshold to an inclusive one and choose an observation exactly at the boundary. For assembly metrics, change the minimum length. For plant traits, change the unit of one column. Predict the effect before editing or running code. Explain any difference you observe without assistance.
+3. **Change one assumption live.** For the growth project, change a strict threshold to an inclusive one and choose an observation exactly at the boundary. For assembly metrics, change the minimum length. For plant traits, change the unit of one column. For the interval audit, move one endpoint across a boundary. Predict the effect before editing or running code. Explain any difference you observe without assistance.
 4. **Review one decision.** Show a small diff and its test. Identify what you wrote or decided, what assistance you used, and one suggestion you verified, revised, or declined. If you worked independently, say so.
 
 Use the [practice defense feedback sheet](../assessment/index.qmd#practice-feedback-sheet) to record one result reproduced and one point to improve. The instructor will provide the private submission route for assessed work.

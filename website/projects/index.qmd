@@ -20,6 +20,12 @@ Return to the same data as you learn functions, plotting, and Quarto. Each check
 
 The [package lesson](../lessons/10-r-packages.qmd) develops this calculation into reusable functions. Inspect the [worked package and Shiny app](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) after writing your own boundary tests.
 
+To compare several assemblies from one input table, use the installed package through the worked driver and check both the CSV and the length plot. [Assembly comparison example](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison)
+
+## Plan a capstone
+
+Start with a small dataset and a result you can verify by hand. Choose growth measurements, assembly contiguity, plant trait ordination, or an interval audit. [Capstone briefs](capstones.qmd)
+
 The [download manifest](../downloads/manifest.json) lists exact file sizes, versions, and SHA-256 checksums for both starters.
 
 Both starters and their checksums are also available from the [versioned GitHub release](https://github.com/kavonrtep/r_for_biologists/releases/tag/course-v0.1.1).

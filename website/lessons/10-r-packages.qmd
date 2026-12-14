@@ -85,6 +85,8 @@ Rscript --vanilla -e 'print(assemblyQC::assembly_stats(c(3, 11, 6, 8)))'
 
 Look for 4 contigs, 28 total bases, N50 of 8 bp, L50 of 2, and a longest contig of 11 bp. Explain why a longer contig alone cannot establish that its sequence was assembled correctly. Keep the installed package for the next lesson.
 
+To see how a caller applies the same package function to more than one assembly, run the [worked command-line comparison](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison) from a clean session. Predict which output changes when the cutoff moves from 1 to 5 bp.
+
 Original lecture material · [N50 and L50 in the original CLI lecture](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)
 
 Continue to [Connect a filter to assembly metrics](11-shiny.qmd).
