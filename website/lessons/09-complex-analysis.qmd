@@ -70,11 +70,10 @@ Before asking for a review, predict the IDs and habitat labels you should see af
 
 In this optional extension, use a small simulated RNA-seq count matrix. Each column represents one sample from one hypothetical plant. The sample table assigns each plant to sun or shade. Each feature row represents a separate count outcome. The six samples are independent by construction, and the feature names are invented placeholders.
 
-Save the script and environment file in a new project directory. Put the two tables in a `data/` subdirectory. You can run the worked example offline after creating the environment. [Analysis script](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/analyse.R) · [Environment file](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/environment.yml) · [Count table](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/data/counts.tsv) · [Sample table](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/data/samples.tsv)
+Save the script in a new project directory. Put the two tables in a `data/` subdirectory. The example needs DESeq2, which is in the [Bioconductor course environment](../setup/index.qmd#bioconductor). It runs offline. [Analysis script](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/analyse.R) · [Count table](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/data/counts.tsv) · [Sample table](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/data/samples.tsv)
 
 ```bash
-conda env create -f environment.yml
-conda activate r-course-counts
+conda activate r-course-bioc
 Rscript --vanilla analyse.R data/counts.tsv data/samples.tsv results.csv
 ```
 

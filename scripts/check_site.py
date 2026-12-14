@@ -9,10 +9,10 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 BASE = "https://kavonrtep.github.io/r_for_biologists/"
 SECTIONS = {"lessons", "exercises", "projects", "reference", "setup", "assessment"}
-ROOT_FILES = {"index.html", "course.css", "listings.json", "search.json",
+ROOT_FILES = {"index.html", "start-here.html", "course.css", "listings.json", "search.json",
               "robots.txt", "sitemap.xml"}
 FIGURES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
-ASSETS = FIGURES | {".tsv", ".csv", ".fasta", ".nwk"}
+ASSETS = FIGURES | {".tsv", ".csv", ".fasta", ".nwk", ".yml"}
 SITE_LIBS = {".css", ".js", ".map", ".woff", ".woff2"} | FIGURES
 
 

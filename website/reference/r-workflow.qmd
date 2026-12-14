@@ -19,7 +19,7 @@ For example, `x <- data.frame(id = c("01", "02", "03"), cm = c(4, NA, 12))` stor
 
 Use `?mean` to check the arguments and examples for a function you already know by name. Use `help.search("missing values")` if you know the topic. This searches the help pages available to your R installation. Once a package is installed, an expression such as `utils::read.delim()` identifies exactly which package provides the function. Use `help("read.delim", package = "utils")` to check what separator and header conventions it assumes.
 
-When a package cannot be found, run `R.home()` and `.libPaths()` in the session that reported the error. Compare them with the same commands in the terminal R session where you installed the package. If the two sessions see different environments, activate the environment for the project and select the corresponding R interpreter in your IDE before trying another install. [Course setup](../setup/index.qmd#scientific-computing-and-reports)
+When a package cannot be found, run `R.home()` and `.libPaths()` in the session that reported the error. Compare them with the same commands in the terminal R session where you installed the package. If the two sessions see different environments, activate the environment for the project and select the corresponding R interpreter in your IDE before trying another install. [Course setup](../setup/index.qmd#troubleshooting)
 
 ## Predict a value and make the prediction executable
 

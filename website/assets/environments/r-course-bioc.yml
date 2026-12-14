@@ -1,0 +1,34 @@
+# Bioconductor environment for R for Biologists, modules 9-10 and
+# extension modules. It contains the core packages as well, so you can
+# use it for all course work once you need Bioconductor.
+# Create it with:  conda env create -f r-course-bioc.yml
+name: r-course-bioc
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=4.5
+  - git
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-stringr
+  - r-purrr
+  - r-ggplot2
+  - r-patchwork
+  - r-pheatmap
+  - r-knitr
+  - r-rmarkdown
+  - r-testthat
+  # Sequences and genomic intervals (modules 9-10)
+  - bioconductor-biostrings
+  - bioconductor-pwalign
+  - bioconductor-genomicranges
+  - bioconductor-rtracklayer
+  - bioconductor-bsgenome
+  # Expression and phylogenetics (extensions E1-E2)
+  - bioconductor-deseq2
+  - r-ape
+  - bioconductor-treeio
+  - bioconductor-ggtree

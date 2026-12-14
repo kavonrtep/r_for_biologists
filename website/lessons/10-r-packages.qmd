@@ -60,7 +60,7 @@ An implementation computes the median contig length. Find an input on which that
 
 ### Turn a requirement into a failing test
 
-Download and extract the [assembly workshop](../downloads/assembly-workshop-0.1.0.zip). Open its folder in Positron and follow the README to run the setup check and activate the software environment. The [assembly starter](../projects/assembly-qc.qmd) supplies a small length table if you want to compare the package with your CLI.
+Download and extract the [assembly workshop](../downloads/assembly-workshop-0.1.0.zip). Open its folder in Positron and follow the README to run the setup check. Use the `r-course` environment; it contains the packages that the README lists. The [assembly starter](../projects/assembly-qc.qmd) supplies a small length table if you want to compare the package with your CLI.
 
 A colleague wants the longest contig in the same one-row summary as total length and N50. Call the new column `longest_bp`. Start in the `assemblyQC/` directory inside your workshop folder. Add this case to `tests/testthat/test-metrics.R`. Why does the example put the longest contig second?
 

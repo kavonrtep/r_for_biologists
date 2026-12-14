@@ -4,6 +4,7 @@ project:
   resources:
     - downloads/**
     - assets/plant-visits/**
+    - assets/environments/**
 
 filters:
   - _lesson-context.lua
@@ -37,6 +38,7 @@ website:
           - auto: "lessons/*1[0-2]-*.qmd"
   navbar:
     left:
+      - start-here.qmd
       - lessons/index.qmd
       - exercises/index.qmd
       - projects/index.qmd

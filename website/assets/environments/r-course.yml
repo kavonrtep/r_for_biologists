@@ -1,0 +1,34 @@
+# Core environment for R for Biologists, modules 1-8 and 11-12.
+# Create it with:  conda env create -f r-course.yml
+name: r-course
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - r-base=4.5
+  - git
+  # Tables, strings, dates and plots (modules 2-5, 8)
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-readxl
+  - r-stringr
+  - r-lubridate
+  - r-purrr
+  - r-tibble
+  - r-ggplot2
+  - r-patchwork
+  - r-pheatmap
+  - r-broom
+  # Reports, scripts and reproducibility (module 6)
+  - r-knitr
+  - r-rmarkdown
+  - r-optparse
+  - r-renv
+  # Tests, packages and applications (modules 3, 11-12)
+  - r-testthat
+  - r-devtools
+  - r-usethis
+  - r-roxygen2
+  - r-shiny
+  - r-bslib

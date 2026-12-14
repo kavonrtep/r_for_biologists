@@ -1,68 +1,116 @@
 ---
 title: Setup
+description: Install R, Positron, Git, and the course environment, then check that everything works.
 ---
 
-## Choose where to start
+You can start without installing anything. The [browser exercises](../exercises/growth-vectors.qmd) for module 1 run R inside your web browser. Set up your own computer before the first downloaded project, which you will need by the end of module 1.
 
-For browser practice, open the [first lesson](../lessons/01-r-fundamentals.qmd) and follow its exercise link. You can try the three tasks before installing anything.
+The course uses **two environments**. An environment is a folder containing a specific version of R and a specific set of packages, managed by Conda.
 
-## Set up R and Git for local work
+| Environment | Use it for | When to install |
+|---|---|---|
+| `r-course` | Core modules 1–8, 11 and 12: base R, tidyverse, ggplot2, Quarto reports, tests, packages and Shiny | Before the first project in module 1 |
+| `r-course-bioc` | Modules 9 and 10 and the extension modules: Bioconductor sequences and genomic ranges, DESeq2, phylogenetic trees. It also contains the main core packages. | Before module 9 |
 
-For the first project, use R 4.5 or later, Git, and an editor such as Positron. If your instructor has already provided an R installation, use it for the first check. If you have Conda and need a local environment, run these commands in a terminal.
+If your instructor provides a computer or a server with R already installed, use that instead. Skip to [Check your setup](#check-your-setup).
+
+## Install the tools
+
+1. **Positron** is the editor used in this course. It combines an R console, a script editor, a terminal, a file browser and a data viewer. Download it from [positron.posit.co](https://positron.posit.co/download.html). Positron includes Quarto, which renders reports.
+2. **Miniforge** provides the `conda` command that creates the course environments. Download the installer for your system from [the Miniforge page](https://github.com/conda-forge/miniforge#install) and follow its instructions. On Windows, use the *Miniforge Prompt* for the commands below.
+3. **Git** records the history of your projects. The course environment installs Git. If you already have Git, that copy works too.
+
+## Create the core environment
+
+Download the environment file [r-course.yml](../assets/environments/r-course.yml) (right-click and choose *Save link as*). In a terminal, go to the folder where you saved it and run:
 
 ```bash
-conda create -n r-growth --override-channels -c conda-forge r-base=4.5.3 git
-conda activate r-growth
+conda env create -f r-course.yml
+conda activate r-course
 ```
 
-In that terminal, run `Rscript --version` and `git --version`. Open R with `R --vanilla`. At the R prompt (`>`), enter the following expression.
+Creating the environment downloads about 230 packages and takes several minutes. You need to create it only once. Run `conda activate r-course` again in each new terminal in which you want to use the course R.
+
+Tell Git who you are. Git records this name and email with each commit you make. It stays on your computer unless you publish your project.
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.org"
+```
+
+### Select the environment in Positron
+
+In Positron, open the interpreter menu at the top right of the window and choose the R installation located inside the `r-course` environment. Its path contains `envs/r-course`. If it is not listed, restart Positron after creating the environment.
+
+## Check your setup
+
+Run these commands in a terminal where `r-course` is active:
+
+```bash
+Rscript --version
+git --version
+```
+
+Then, in the Positron R console, run:
 
 ```r
 mean(c(2, 4, 6))
 # [1] 4
+R.home()
+library(ggplot2)
+library(testthat)
 ```
 
-Check this in your Positron R console as well. If the two sessions differ, run `R.home()` in each to see which installation is active. Select the course interpreter in Positron before running the project.
+`R.home()` prints the location of the R that is running. It should contain `r-course`. Both `library()` calls should finish without an error message.
 
 ## Check the downloaded project
 
-1. If you have not already extracted it, download the [growth starter](../projects/bacterial-growth.qmd) and extract the ZIP on the machine running R. Open the extracted `bacterial-growth` directory in Positron.
-2. In the **R console**, run `file.exists("data/growth.tsv")`. Expect `TRUE`. If you see `FALSE`, use `getwd()` to inspect the working directory. Reopen the folder that contains `TASKS.md`.
+1. Download the [growth starter](../projects/bacterial-growth.qmd) and extract the ZIP. Open the extracted `bacterial-growth` folder in Positron with **File → Open Folder**.
+2. In the **R console**, run `file.exists("data/growth.tsv")`. Expect `TRUE`. If you see `FALSE`, run `getwd()` to see the working directory, and reopen the folder that contains `TASKS.md`.
 3. In a **terminal** in the same folder, run `Rscript --vanilla scripts/check_setup.R`. Look for “Eight observations are ready.”
 4. Run `Rscript --vanilla scripts/explore.R` and check the first row. Culture A starts at 0 minutes with an OD600 of 0.10. Follow the starter README to make your first Git commit, then open `TASKS.md`.
 
-If you installed R with Conda and your terminal cannot find `Rscript`, run `conda activate r-growth` in that terminal. Use the [R workflow reference](../reference/r-workflow.qmd) to check files, objects, and tests from a fresh session.
+## Add the Bioconductor environment {#bioconductor}
 
-## Scientific computing and reports
-
-Add the environment for the task you are doing. Run setup commands from the course repository root when they mention `examples/`.
-
-| Task | Where to start | First check |
-|---|---|---|
-| Render a Quarto report | Use Quarto and the R reporting packages from the course environment. [Setup commands](https://github.com/kavonrtep/r_for_biologists#readme) | Run `quarto --version`, then render the small example in [module 6](../lessons/06-statistics-reporting.qmd#build-the-report-from-the-calculation). |
-| Run the Bioconductor examples | Create the `r-course-bioinformatics` environment for Biostrings, GenomicRanges, and ape. [Environment and commands](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) | Run `examples/bioinformatics/checks.R` with R in that environment. Check the printed package versions. |
-| Try the optional expression count workflow | Install DESeq2 in its own `r-course-counts` environment. [Module 9 walkthrough](../lessons/09-complex-analysis.qmd#audit-an-expression-count-workflow) | Run the example and compare the signs for F001 and F004. |
-| Work on the package or launch Shiny | Create the `r-course-software` environment and install the worked package. [Workshop download and setup](../projects/assembly-qc.qmd) | In a fresh R session, run `assemblyQC::assembly_stats(c(2, 8, 10))` and check for 20 total bases. |
-
-### Table and plotting packages for modules 4 and 5
-
-If `dplyr`, `tidyr`, `stringr`, or `ggplot2` is missing from your course R session, you can use a separate Conda environment. Run the following in a terminal and select its R interpreter in Positron. The paired reporting step reads the exported CSV with base R.
+Before module 9, download [r-course-bioc.yml](../assets/environments/r-course-bioc.yml) and create the second environment in the same way:
 
 ```bash
-conda create -n r-course-tables --override-channels -c conda-forge \
-  r-base=4.5.3 r-dplyr r-tidyr r-stringr r-ggplot2
-conda activate r-course-tables
+conda env create -f r-course-bioc.yml
+conda activate r-course-bioc
 ```
+
+Select its R interpreter in Positron when you work on modules 9 and 10, the expression count example, or the extension modules. Check it in the R console:
+
+```r
+library(Biostrings)
+library(GenomicRanges)
+reverseComplement(DNAString("ATGC"))
+# 4-letter DNAString object
+# seq: GCAT
+```
+
+## Environment files inside downloads
+
+Some project downloads, such as the assembly workshop, include their own `environment.yml`. These files list only what that project needs. The course environments already contain the same packages, so you can use `r-course` instead of creating another environment. Use `r-course-bioc` for the expression count example in module 9.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| The terminal reports `Rscript: command not found` | Run `conda activate r-course` in that terminal. |
+| A package loads in the terminal but not in Positron, or the reverse | Run `R.home()` and `.libPaths()` in both sessions. If they differ, select the `r-course` interpreter in Positron. [More on library paths](../reference/r-workflow.qmd) |
+| `conda env create` fails part-way | Run it again. If it still fails, copy the last 20 lines of output when you ask for help. |
+| A file cannot be found | Run `getwd()`. Open the project folder itself in Positron, not a folder above it. |
 
 ## Working with an assistant
 
-Start in your extracted project folder. Follow the assistance mode named by the task and verify results yourself. The guide includes an equivalent workflow using R help and your own tests. [Assistance modes and review](../reference/review-assistance.qmd)
+Start in your extracted project folder. Follow the assistance mode named by the task and verify results yourself. [Assistance modes and review](../reference/review-assistance.qmd)
 
-## Later, connect to the classroom VPS
+## Later, connect to the classroom server
 
-Once the instructor supplies your SSH account, open Positron Desktop on your computer. In the Command Palette, run **Remote SSH: Show Remote Menu**, then **Connect to Host**. Use the account and hostname supplied by the instructor. Open your project folder in the remote window. The R console and terminal in that window work with files on the VPS. [Positron Remote SSH guide](https://positron.posit.co/remote-ssh.html)
+Once the instructor supplies your SSH account, open Positron Desktop on your computer. In the Command Palette, run **Remote SSH: Show Remote Menu**, then **Connect to Host**. Use the account and hostname supplied by the instructor. Open your project folder in the remote window. The R console and terminal in that window work with files on the server. [Positron Remote SSH guide](https://positron.posit.co/remote-ssh.html)
 
-Download the growth ZIP **on the VPS**. From your home directory in the remote terminal, run:
+Download the growth ZIP **on the server**. From your home directory in the remote terminal, run:
 
 ```bash
 curl -fLO https://kavonrtep.github.io/r_for_biologists/downloads/bacterial-growth-0.1.1.zip
