@@ -10,6 +10,7 @@ objectives:
   - Match plant measurements by identifier and calculate a mean within-plant change.
   - Render a Quarto report whose table and interpretation use the same calculation.
   - Distinguish the unit of replication from the number of measurements.
+  - Check how a plant influences an effect estimate and interpret adjusted p-values.
 status: draft
 ---
 
@@ -68,6 +69,42 @@ Predict the change for plant C before running the example. Then try subtracting 
 ## Review the reasoning
 
 Inspect a proposed claim that the treatment caused the change. List a design detail you would need to distinguish treatment from a time effect.
+
+## Check how much one plant influences the estimate
+
+For the four matched differences above, the model `delta ~ 1` fits a single mean. A **residual** is the observed change minus the fitted mean. Inspect residuals by plant ID so you can trace an unusual value back to its measurements.
+
+```r
+model <- lm(delta ~ 1)
+fit_check <- data.frame(plant = names(before), change_cm = delta,
+                        fitted_cm = fitted(model), residual_cm = residuals(model))
+fit_check
+# Fitted change: 2 cm for every plant. Residuals for A to D: 0, -1, 1, 0 cm.
+stopifnot(isTRUE(all.equal(unname(residuals(model)), c(0, -1, 1, 0))))
+
+sensitivity <- delta
+sensitivity[4] <- 10
+c(all_plants = mean(sensitivity), without_D = mean(sensitivity[-4]))
+# 4 cm from all four plants and 2 cm from the first three.
+```
+
+The 10 cm difference represents a deliberately altered measurement for a sensitivity check. In a real study, check the source record and units before deciding how to handle an unusual value. Report how much the result depends on it. If two plants share a pot and the pot receives the treatment, the design must account for the pot. Looking at residuals alone cannot establish that the plants were sampled independently.
+
+Use `t.test(delta)$conf.int` to inspect the 95% confidence interval for the mean difference under the one-sample t model. The estimate is 2 cm. The interval is approximately 0.70 to 3.30 cm. The model assumes independent differences and normally distributed differences for exact small-sample inference. Four observations give little evidence about that distribution. In the simulated visit report, describe the observed change and its variability and explain what design would support a treatment comparison.
+
+## Adjust a family of tests together
+
+If you test several predefined outcomes in the same study, read their p-values together. These four invented p-values are for a planned comparison of height, leaf width, leaf count, and mass. In settings where its assumptions hold, the Benjamini–Hochberg method targets the expected proportion of false discoveries among the findings called significant. [R documentation for p.adjust](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html)
+
+```r
+p <- c(height = 0.005, leaf_width = 0.020, leaf_count = 0.040, mass = 0.200)
+adjusted <- p.adjust(p, method = "BH")
+round(adjusted, 3)
+# height 0.020, leaf_width 0.040, leaf_count 0.053, mass 0.200
+stopifnot(sum(p < 0.05) == 3, sum(adjusted < 0.05) == 2)
+```
+
+**Manual check.** Identify the outcome that crosses the reporting threshold only before adjustment. Explain why keeping all four hypotheses in the calculation matters. For a finding you report, include the estimated effect and its units alongside the adjusted p-value. [Apply this to a count table in module 9](09-complex-analysis.qmd#audit-an-expression-count-workflow)
 
 ## Apply it
 
