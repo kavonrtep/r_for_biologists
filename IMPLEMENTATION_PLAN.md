@@ -36,6 +36,17 @@ The local authoring environment uses Conda with R 4.5.3 and Python 3.13, plus Qu
 
 The instructor approved MIT for original code and CC BY 4.0 for original lessons and synthetic data. Review third-party data rights before including new inputs. Confirm teaching hours, prerequisites, and student tool access before expanding the curriculum. Set assessment and submission policy with the instructor before collecting student work.
 
+## Milestone acceptance
+
+| Milestone | Implementation evidence | Remaining condition |
+|---|---|---|
+| M0 · B01–B04 | Clean Quarto build, grouped lesson navigation, source validation, and deployment artifact checks. | Repeat these checks when changing the build. |
+| M1 · B05–B10 | End-to-end browser exercises and growth starter passed on GitHub Pages. | Repeat the hosted check after publishing. |
+| M2 · B11–B13 | Foundations, catalogues, setup guides, formative work, and local Positron checks are available. | Instructor review of lesson scope and pacing. Representative learner timing and the student VPS check are deferred. |
+| M3 · B14–B15 | Reproducible statistics, Bioconductor and tree examples, published starter assets, and capstone briefs. New teaching examples use independently invented data. | Review the optional exercise scope with the class. Review terms and provenance before redistributing any legacy dataset. |
+| M4 · B16–B18 | Tested package, local Shiny app, and capstone defense. The [instructor review](docs/teaching-release-review.md) includes the proposed rubric and a trial grading case. | Approve grading, the independent pass threshold, accommodations, and private submission. |
+| M5 · B19 | Accessibility and artifact checks are in place for the teaching preview. | Choose optional enhancements using learner evidence. Obtain permission for any student work selected for publication. |
+
 ## Delivery record
 
 - **M1.** The first lesson, three checked browser tasks, local fallback, and synthetic growth starter are implemented. The starter is reproducible across successive builds from a reviewed file list and smoke-tested in isolation. Chromium and Firefox completed the exercise and download journey in CI. The [Pages deployment](https://github.com/kavonrtep/r_for_biologists/actions/runs/48991875590) succeeded. The [hosted acceptance run](https://github.com/kavonrtep/r_for_biologists/actions/runs/48992940581) verified correct and incorrect answers for all three tasks in Chromium and Firefox, the local practice text with JavaScript disabled, and the published starter ZIP. The downloaded bytes matched the clean build and published checksum. Both browsers’ downloads passed the two R scripts and initial Git commit in a fresh directory.
