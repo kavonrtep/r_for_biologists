@@ -19,3 +19,24 @@ projects:
       - .gitignore
       - data/lengths.tsv
       - scripts/check_setup.R
+  - id: assembly-workshop
+    version: 0.1.0
+    example_files:
+      README.md: assembly-workshop.md
+      check_setup.R: check-workshop.R
+      environment.yml: environment.yml
+      assemblyQC/DESCRIPTION: assemblyQC/DESCRIPTION
+      assemblyQC/LICENSE: assemblyQC/LICENSE
+      assemblyQC/NAMESPACE: assemblyQC/NAMESPACE
+      assemblyQC/R/metrics.R: assemblyQC/R/metrics.R
+      assemblyQC/README.md: assemblyQC/README.md
+      assemblyQC/inst/shiny/app.R: assemblyQC/inst/shiny/app.R
+      assemblyQC/man/assembly_stats.Rd: assemblyQC/man/assembly_stats.Rd
+      assemblyQC/man/l50.Rd: assemblyQC/man/l50.Rd
+      assemblyQC/man/n50.Rd: assemblyQC/man/n50.Rd
+      assemblyQC/tests/testthat/test-metrics.R: assemblyQC/tests/testthat/test-metrics.R
+      assemblyQC/tests/testthat.R: assemblyQC/tests/testthat.R
+      assembly-comparison/README.md: assembly-comparison/README.md
+      assembly-comparison/check.R: assembly-comparison/check.R
+      assembly-comparison/compare.R: assembly-comparison/compare.R
+      assembly-comparison/data/assemblies.tsv: assembly-comparison/data/assemblies.tsv

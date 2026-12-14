@@ -2,10 +2,10 @@
 
 Both hypothetical assemblies in `data/assemblies.tsv` span 20 bases. They contain invented lengths. Each record belongs to one assembly and one contig. Contig IDs can recur across assemblies. Read the lengths for A and B separately, then calculate N50 and L50 by hand. Which assembly appears more contiguous by those metrics?
 
-From the repository root, activate the [software environment](../assemblyQC/README.md) and install the worked package with `R CMD INSTALL examples/assemblyQC`. Then run the commands below from the repository root. Once the package is installed, both runs work offline.
+From the directory containing `assemblyQC/` and `assembly-comparison/`, activate the [software environment](../assemblyQC/README.md) and install the worked package with `R CMD INSTALL assemblyQC`. Then run the commands below from that same directory. Once the package is installed, both runs work offline.
 
 ```bash
-cd examples/assembly-comparison
+cd assembly-comparison
 Rscript --vanilla compare.R data/assemblies.tsv all-contigs
 Rscript --vanilla compare.R data/assemblies.tsv minimum-5 5
 ```
