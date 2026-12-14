@@ -7,6 +7,8 @@ import yaml
 
 def validate():
     seen = set()
+    lesson_sources = {}
+    exercise_sources = []
     website = Path("website")
     pages = sorted(
         page for page in website.rglob("*.qmd")
@@ -36,6 +38,18 @@ def validate():
         for field in fields:
             if not isinstance(metadata, dict) or field not in metadata or metadata[field] in (None, ""):
                 raise ValueError(f"{page}: missing {field}")
+        if "objectives" in fields:
+            objectives = metadata["objectives"]
+            if not isinstance(objectives, list) or not objectives or not all(
+                isinstance(goal, str) and goal.strip() for goal in objectives
+            ):
+                raise ValueError(f"{page}: objectives must be a nonempty list of text")
+        if "prerequisites" in fields:
+            prerequisites = metadata["prerequisites"]
+            if not isinstance(prerequisites, list) or not all(
+                isinstance(lesson_id, str) and lesson_id.strip() for lesson_id in prerequisites
+            ):
+                raise ValueError(f"{page}: prerequisites must be a list of lesson IDs")
         if project:
             if metadata["difficulty"] not in ("Beginner", "Intermediate", "Advanced"):
                 raise ValueError(f"{page}: unknown project difficulty")
@@ -51,6 +65,17 @@ def validate():
             if key in seen:
                 raise ValueError(f"{page}: duplicate {field} {key[1]}")
             seen.add(key)
+            if exercise:
+                exercise_sources.append((page, metadata["lesson_id"]))
+            else:
+                lesson_sources[metadata["lesson_id"]] = (page, metadata["prerequisites"])
+    for page, prerequisites in lesson_sources.values():
+        for prerequisite in prerequisites:
+            if prerequisite not in lesson_sources or lesson_sources[prerequisite][0] >= page:
+                raise ValueError(f"{page}: prerequisite {prerequisite} must name an earlier lesson")
+    for page, lesson_id in exercise_sources:
+        if lesson_id not in lesson_sources:
+            raise ValueError(f"{page}: exercise refers to unknown lesson {lesson_id}")
     print(f"Validated {len(pages)} pages and templates.")
 
 

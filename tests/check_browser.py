@@ -52,6 +52,20 @@ def check_catalogues(page, base):
     expect(exercise_rows.first).to_contain_text("Read a growth curve in R")
 
 
+def check_lesson_navigation(page, base):
+    page.goto(base + "lessons/03-functions-testing.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 3")
+    expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
+    expect(context.get_by_role("link", name="Keep sample identities intact")).to_have_attribute(
+        "href", "../lessons/02-data-structures.html"
+    )
+    expect(page.locator(".nav-page-previous a")).to_contain_text("Keep sample identities intact")
+    page.locator(".nav-page-next a").click()
+    expect(page).to_have_url(base + "lessons/04-data-wrangling.html")
+    expect(page.locator("#lesson-context")).to_contain_text("Module 4")
+
+
 def check_browser(engine, base):
     browser = engine.launch()
     page = browser.new_page()
@@ -133,6 +147,7 @@ def check_browser(engine, base):
         expect(page).to_have_url(lesson_url + "#apply-it")
 
     check_catalogues(page, base)
+    check_lesson_navigation(page, base)
 
     page.close()
     fallback = browser.new_page(java_script_enabled=False)

@@ -4,13 +4,36 @@ project:
   resources:
     - downloads/**
 
+filters:
+  - _lesson-context.lua
+
 website:
   title: R for Biologists
   site-url: https://kavonrtep.github.io/r_for_biologists/
   repo-url: https://github.com/kavonrtep/r_for_biologists
   search: true
+  page-navigation: true
   page-footer:
     center: "© 2026 R for Biologists contributors · [Original code: MIT](https://github.com/kavonrtep/r_for_biologists/blob/main/LICENSES/MIT.txt) · [Lessons and synthetic data: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+  sidebar:
+    id: lessons
+    title: Lessons
+    style: docked
+    collapse-level: 1
+    contents:
+      - lessons/index.qmd
+      - section: R fundamentals
+        contents:
+          - auto: "lessons/*0[1-3]-*.qmd"
+      - section: Data analysis
+        contents:
+          - auto: "lessons/*0[4-6]-*.qmd"
+      - section: Bioinformatics and scientific workflows
+        contents:
+          - auto: "lessons/*0[7-9]-*.qmd"
+      - section: Research software and capstones
+        contents:
+          - auto: "lessons/*1[0-2]-*.qmd"
   navbar:
     left:
       - lessons/index.qmd
