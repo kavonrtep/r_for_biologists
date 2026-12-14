@@ -55,19 +55,19 @@ def check_catalogues(page, base):
 def check_lesson_navigation(page, base):
     page.goto(base + "lessons/03-functions-testing.html")
     context = page.locator("#lesson-context")
-    expect(context).to_contain_text("Module 3")
+    expect(context).to_contain_text("Lesson 3")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
     prerequisite = context.get_by_role("link", name="Keep sample identities intact")
     assert prerequisite.evaluate("(link) => link.href") == base + "lessons/02-data-structures.html"
     expect(page.locator(".nav-page-previous a")).to_contain_text("Keep sample identities intact")
     page.locator(".nav-page-next a").click()
     expect(page).to_have_url(base + "lessons/04-data-wrangling.html")
-    expect(page.locator("#lesson-context")).to_contain_text("Module 4")
+    expect(page.locator("#lesson-context")).to_contain_text("Lesson 4")
 
 
 def check_narrow_layout(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 720})
-    for path in ("projects/", "lessons/", "setup/"):
+    for path in ("", "start-here.html", "projects/", "lessons/", "setup/", "reference/glossary.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -96,12 +96,17 @@ def check_browser(engine, base):
     page = browser.new_page()
     page.on("pageerror", lambda error: print(f"{engine.name}: {error}", flush=True))
     page.on("requestfailed", lambda req: print(f"{engine.name}: {req.url} {req.failure}", flush=True))
-    page.goto(base)
-    page.get_by_role("link", name="explore the learning path").click()
+    page.goto(base + "lessons/")
     rows = page.locator("tbody.list tr")
     expect(rows).to_have_count(12)
     expect(rows.first).to_contain_text("Practise assignment, arithmetic, and indexing")
-    rows.first.get_by_role("link", name="Read a growth curve in R").click()
+    page.goto(base)
+    page.get_by_role("link", name="how the course works").click()
+    expect(page).to_have_url(base + "start-here.html")
+    expect(page.get_by_role("heading", name="Your first steps")).to_be_visible()
+    page.get_by_role("link", name="module 1", exact=True).click()
+    expect(page).to_have_url(base + "lessons/01-r-fundamentals.html")
+    expect(page.locator("#lesson-context")).to_contain_text("First draft")
     page.get_by_role("link", name="three R exercises").click()
     exercises = [
         ("assign-a-sampling-time", "interval <- 15\ninterval", "Store the numeric duration in interval, then return it.",
