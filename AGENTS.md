@@ -8,12 +8,12 @@ Create directories as their first content lands. The proposed layout places less
 
 ## Local development and validation
 
-The site, scripts, and test suite have yet to be implemented. Section 12.4 specifies this planned workflow from the repository root:
+Follow the build contract in section 12.4 and run these commands from the repository root:
 
 1. Run `python3 scripts/validate_content.py` to check source metadata and links.
 2. Run `python3 scripts/build_projects.py --target pages` to package downloadable starters.
 3. Use `quarto preview website` to inspect lessons while editing.
-4. Run `quarto render website`, then `python3 scripts/check_site.py --site website/_site` to verify the generated pages and resource paths.
+4. Run `quarto render website`, then `python3 scripts/check_site.py --site website/_site` to verify links and anchors, the public artifact, and archive checksums.
 
 ## Authoring conventions
 
@@ -27,6 +27,6 @@ For student R packages, place behavior-focused tests in `tests/testthat/test-<to
 
 ## Commits and pull requests
 
-This checkout has no accessible Git history to establish a commit format. Use small, reviewable commits with an action-oriented subject such as `Add bacterial growth starter`. In a pull request, identify the milestone or requirement, describe the student-facing change, and list the checks run and any checks still pending.
+Use small, reviewable commits with an action-oriented subject such as `Add bacterial growth starter`. In a pull request, identify the milestone or requirement, describe the student-facing change, and list the checks run and any checks still pending.
 
 Develop in small local commits and validate course changes locally. Group related changes into a substantial course update before pushing to GitHub. Run the Pages publishing workflow once for the batch.

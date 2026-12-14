@@ -65,6 +65,15 @@ def check_lesson_navigation(page, base):
     expect(page.locator("#lesson-context")).to_contain_text("Module 4")
 
 
+def check_narrow_layout(browser, base):
+    page = browser.new_page(viewport={"width": 320, "height": 720})
+    for path in ("projects/", "lessons/", "setup/"):
+        page.goto(base + path)
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
+    page.close()
+
+
 def check_browser(engine, base):
     browser = engine.launch()
     page = browser.new_page()
@@ -152,6 +161,7 @@ def check_browser(engine, base):
     fallback = browser.new_page(java_script_enabled=False)
     fallback.goto(base + "exercises/growth-vectors.html")
     expect(fallback.get_by_role("heading", name="Local practice")).to_be_visible()
+    check_narrow_layout(browser, base)
     browser.close()
 
 

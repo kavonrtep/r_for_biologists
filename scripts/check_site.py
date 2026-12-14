@@ -1,49 +1,118 @@
-"""Check that rendered HTML links and assets resolve under the Pages project URL."""
+"""Check rendered links, public files, and size under the Pages project URL."""
 
 import argparse
+from hashlib import sha256
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 BASE = "https://kavonrtep.github.io/r_for_biologists/"
+SECTIONS = {"lessons", "exercises", "projects", "reference", "setup", "assessment"}
+ROOT_FILES = {"index.html", "course.css", "listings.json", "search.json",
+              "robots.txt", "sitemap.xml"}
+FIGURES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
+ASSETS = FIGURES | {".tsv", ".csv", ".fasta", ".nwk"}
+SITE_LIBS = {".css", ".js", ".map", ".woff", ".woff2"} | FIGURES
 
 
 class References(HTMLParser):
-    def __init__(self):
+    def __init__(self, path):
         super().__init__()
         self.urls = []
+        self.anchors = set()
+        self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         self.urls.extend(value for key, value in attrs if key in ("href", "src") and value)
+        self.anchors.update(value for key, value in attrs if key == "id" and value)
+        if tag == "a":
+            self.anchors.update(value for key, value in attrs if key == "name" and value)
+
+
+def check_downloads(site, errors):
+    manifest = site / "downloads" / "manifest.json"
+    if not manifest.is_file():
+        errors.append("Missing downloads/manifest.json")
+        return {"manifest.json"}
+    expected = {"manifest.json"}
+    for record in json.loads(manifest.read_text(encoding="utf-8")):
+        name = f'{record["id"]}-{record["version"]}.zip'
+        if name != record["filename"] or name != Path(name).name:
+            errors.append(f"Invalid download filename: {record['filename']}")
+            continue
+        checksum = f"{name}.sha256"
+        expected.update({name, checksum})
+        archive, checksum_file = manifest.parent / name, manifest.parent / checksum
+        if not (archive.is_file() and checksum_file.is_file()):
+            errors.append(f"Missing download or checksum for {name}")
+            continue
+        digest = sha256(archive.read_bytes()).hexdigest()
+        if (archive.stat().st_size != record["bytes"] or digest != record["sha256"]
+                or checksum_file.read_text().split() != [digest, name]):
+            errors.append(f"Download size or checksum mismatch for {name}")
+    return expected
+
+
+def public_file(path, downloads):
+    if any(part.startswith(".") for part in path.parts):
+        return False
+    if len(path.parts) == 1:
+        return path.name in ROOT_FILES
+    section = path.parts[0]
+    suffix = path.suffix.lower()
+    if section == "downloads":
+        return len(path.parts) == 2 and path.name in downloads
+    if section == "assets":
+        return suffix in ASSETS
+    if section == "site_libs":
+        return suffix in SITE_LIBS
+    return section in SECTIONS and (suffix in FIGURES or suffix == ".html")
 
 
 def check(site):
-    required = ["", "lessons", "exercises", "projects", "reference", "setup", "assessment"]
-    errors = [f"Missing {section}/index.html" for section in required
-              if not (site / section / "index.html").is_file()]
-    for page in sorted(site.rglob("*.html")):
-        parser = References()
-        parser.feed(page.read_text())
+    site = site.resolve()
+    required = [site / "index.html", *(site / name / "index.html" for name in sorted(SECTIONS))]
+    errors = [f"Missing {page.relative_to(site)}" for page in required if not page.is_file()]
+    files = []
+    size = 0
+    for path in sorted(site.rglob("*")):
+        if path.is_symlink():
+            errors.append(f"Unexpected symbolic link: {path.relative_to(site)}")
+        elif path.is_file():
+            files.append(path)
+            size += path.stat().st_size
+    if size > 800_000_000:
+        raise SystemExit(f"Pages artifact is {size:,} bytes and exceeds the 800 MB course limit.")
+    if size > 250_000_000:
+        print(f"Review the Pages artifact size of {size:,} bytes against the 250 MB target.")
+    downloads = check_downloads(site, errors)
+    for path in files:
+        if not public_file(path.relative_to(site), downloads):
+            errors.append(f"Unexpected public file: {path.relative_to(site)}")
+
+    pages = {path: References(path) for path in files if path.suffix == ".html"}
+    base = urlsplit(BASE)
+    for page, parser in pages.items():
         page_url = urljoin(BASE, page.relative_to(site).as_posix())
         for ref in parser.urls:
             target = urlsplit(urljoin(page_url, ref))
-            if target.scheme not in ("http", "https") or target.netloc != urlsplit(BASE).netloc:
+            if target.scheme not in ("http", "https") or target.netloc != base.netloc:
                 continue
             path = unquote(target.path)
-            prefix = urlsplit(BASE).path
-            # An absolute link can intentionally visit another Pages project on this host.
-            if urlsplit(ref).netloc and not path.startswith(prefix):
+            # Absolute links may intentionally visit another Pages project on this host.
+            if urlsplit(ref).netloc and not path.startswith(base.path):
                 continue
-            if path.startswith(prefix):
-                file = site / path[len(prefix):]
-                if file.is_dir():
-                    file = file / "index.html"
-                if file.is_file():
-                    continue
-            errors.append(f"{page}: unresolved {ref}")
+            file = (site / path[len(base.path):]).resolve() if path.startswith(base.path) else None
+            if file and file.is_dir():
+                file /= "index.html"
+            if not (file and file.is_relative_to(site) and file.is_file()):
+                errors.append(f"{page.relative_to(site)}: unresolved {ref}")
+            elif target.fragment and file in pages and unquote(target.fragment) not in pages[file].anchors:
+                errors.append(f"{page.relative_to(site)}: missing anchor {ref}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print("All required pages and local HTML link and asset paths resolve.")
+    print(f"Verified links, public files, and downloads in {len(pages)} pages ({size:,} bytes).")
 
 
 if __name__ == "__main__":
