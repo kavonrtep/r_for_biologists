@@ -6,7 +6,7 @@ Updated 14 December 2026. **Use the local Positron installation for current work
 
 The [capstone briefs](website/projects/capstones.qmd) are linked from modules 6 and 12. The [assembly comparison](examples/assembly-comparison/README.md) runs offline with the installed teaching package and supplies hand-checked results and a plot for two minimum lengths. The [growth project](website/projects/growth-report.qmd) continues from the released starter to a Quarto report. Learner timing and student VPS provisioning remain deferred. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) records outstanding classroom decisions.
 
-The next publishing batch includes searchable project and exercise catalogues, direct starter pages, and student setup and debugging guides. Lessons 6–9 now pair optional tutor or collaborator work with independent checks. [Projects](website/projects/index.qmd) · [Student setup](website/setup/index.qmd) · [Reference](website/reference/index.qmd)
+The next publishing batch includes searchable project and exercise catalogues, direct starter pages, and student setup and debugging guides. Lessons show their objectives, prerequisites, review status, and activity estimates. The lesson sidebar groups all 12 modules and provides previous and next links. Lessons 6–9 pair optional tutor or collaborator work with independent checks. [Lessons](website/lessons/index.qmd) · [Projects](website/projects/index.qmd) · [Student setup](website/setup/index.qmd) · [Reference](website/reference/index.qmd)
 
 ## Verified work
 
