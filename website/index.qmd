@@ -3,12 +3,82 @@ title: R for Biologists
 subtitle: R programming and scientific computing for biologists
 ---
 
-Learn to turn a biological question into an R analysis you can run, test, and explain. The course starts with vectors and tables and builds toward reproducible reports, R packages, and Shiny applications.
+Learn to turn a biological question into an R analysis you can run, test, and explain. The course starts with vectors and tables and continues through statistics, sequences, and genomic intervals to reproducible reports, R packages, and Shiny applications. Along the way you learn the tools that research software depends on, such as the command line, Git, and project environments, and how to work with coding agents responsibly.
+
+The course is for biology students with little or no programming experience. You need a computer on which you can install software. A modern web browser is enough for the first exercises.
 
 ## Start here
 
-If you are new to R, [check your setup](setup/index.qmd) and try the first console example. Then [explore the learning path](lessons/index.qmd).
+New to the course? Read **[how the course works](start-here.qmd)** first. It explains the weekly rhythm, what each part of a module is for, and what you are expected to write yourself. Then [set up your computer](setup/index.qmd) and begin [module 1](lessons/01-r-fundamentals.qmd).
 
-## Course status
+## Course map {#course-map}
 
-The [first lesson](lessons/01-r-fundamentals.qmd), [practice exercises](exercises/growth-vectors.qmd), and [downloadable starter](projects/bacterial-growth.qmd) are available for review.
+The course is being expanded. Each module will have a full Concepts guide, practice, a case study, and an assignment. Modules marked *first draft* currently have a single, shorter lesson page. The link in the last column opens the current material for that topic.
+
+### Foundations
+
+| Module | Topic | Current material |
+|---|---|---|
+| 1 | R, objects and vectors | First draft: [Read a growth curve in R](lessons/01-r-fundamentals.qmd) |
+| 2 | Data structures, files and import | First draft: [Keep sample identities intact](lessons/02-data-structures.qmd) |
+| 3 | Control flow, functions, iteration and testing | First draft: [Turn a calculation into a tested function](lessons/03-functions-testing.qmd) |
+
+### Data analysis
+
+| Module | Topic | Current material |
+|---|---|---|
+| 4 | Tidy data and the tidyverse | First draft: [Join measurements to sample metadata](lessons/04-data-wrangling.qmd) |
+| 5 | Scientific graphics | First draft: [Plot the observations behind a mean](lessons/05-visualization.qmd) |
+
+### Research computing
+
+| Module | Topic | Current material |
+|---|---|---|
+| 6 | Projects, Git, the command line and reports | Planned. Until then, see the [R workflow reference](reference/r-workflow.qmd) and the reporting part of [Report a paired effect](lessons/06-statistics-reporting.qmd) |
+| 7 | Working with coding agents | Planned. Until then, see [Ask for help and verify changes](reference/review-assistance.qmd) |
+
+### Statistics
+
+| Module | Topic | Current material |
+|---|---|---|
+| 8 | Statistics and exploratory multivariate analysis | First draft: [Report a paired effect](lessons/06-statistics-reporting.qmd) and [Audit a multivariate analysis](lessons/09-complex-analysis.qmd) |
+
+### Bioinformatics
+
+| Module | Topic | Current material |
+|---|---|---|
+| 9 | Bioconductor and biological sequences | First draft: [Audit sequence composition](lessons/07-sequence-analysis.qmd) |
+| 10 | Genomic intervals and annotation | First draft: [Trace an interval boundary](lessons/08-genomic-ranges.qmd) |
+
+### Research software
+
+| Module | Topic | Current material |
+|---|---|---|
+| 11 | R packages | First draft: [Package assembly statistics](lessons/10-r-packages.qmd) |
+| 12 | Interactive applications with Shiny | First draft: [Connect a filter to assembly metrics](lessons/11-shiny.qmd) |
+
+### Capstone
+
+| | Topic | Current material |
+|---|---|---|
+| Final session | Capstone project and defense | [Defend a reproducible analysis](lessons/12-agentic-projects.qmd) · [Capstone briefs](projects/capstones.qmd) |
+
+### Extension modules for self-study
+
+Take these after the core modules, or earlier when your capstone needs them. They are planned and will be added after the core modules are complete.
+
+| Module | Topic |
+|---|---|
+| E1 | Differential expression with DESeq2. An optional example is already in [Audit a multivariate analysis](lessons/09-complex-analysis.qmd#audit-an-expression-count-workflow). |
+| E2 | Phylogenetic trees with ape, treeio and ggtree |
+| E3 | Genome tracks and genomic visualisation |
+| E4 | Collaboration with GitHub: branches, pull requests, continuous integration |
+| E5 | Analysis pipelines with targets |
+| E6 | Functional programming with purrr |
+| E7 | How R works: environments, classes, evaluation |
+| E8 | Working with large data |
+| E9 | Advanced Shiny |
+
+## Projects you will build
+
+You will download two longitudinal projects and develop them over several modules: a [bacterial growth analysis](projects/bacterial-growth.qmd) that grows into a Quarto report, and an [assembly statistics project](projects/assembly-qc.qmd) that becomes an R package and a Shiny app. All [projects](projects/index.qmd) run offline on your own computer.

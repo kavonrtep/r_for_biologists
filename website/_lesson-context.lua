@@ -22,12 +22,26 @@ function Pandoc(doc)
     return doc
   end
 
-  local status = pandoc.utils.stringify(meta.status):gsub("^%l", string.upper)
+  local status = pandoc.utils.stringify(meta.status)
   local estimate = pandoc.utils.stringify(meta.minutes)
   local details = pandoc.Para({pandoc.Str(
-    "Module " .. tonumber(number) .. " · " .. status .. " · " .. estimate .. " min activity estimate"
+    "Lesson " .. tonumber(number) .. " · about " .. estimate .. " min of reading and examples"
   )})
   local blocks = pandoc.List({details})
+  if status ~= "ready" then
+    local callout = quarto.Callout({
+      type = "note",
+      title = "First draft",
+      content = pandoc.Blocks({pandoc.Para({
+        pandoc.Str("This lesson is being expanded into a full module with a Concepts guide, more practice, and a case study. Its explanations are still short. For more detail on the same topics, read the "),
+        pandoc.Link("original course lectures", "../reference/original-lessons.qmd"),
+        pandoc.Str(". The "),
+        pandoc.Link("course map", "../index.qmd#course-map"),
+        pandoc.Str(" shows where this lesson fits in the new module order.")
+      })})
+    })
+    blocks:insert(callout)
+  end
   if #meta.prerequisites > 0 then
     local targets = lesson_targets()
     local links = pandoc.List({pandoc.Str("Before this lesson, review"), pandoc.Space()})

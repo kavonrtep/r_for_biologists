@@ -15,7 +15,7 @@ PRD v1.1 (14 December 2026) reopens the teaching readiness of M2–M4. The infra
 | Order | Ticket | Deliverable | Status |
 |---|---|---|---|
 | 1 | B20 | Concept inventory and revised curriculum approved | Done 14 December 2026 |
-| 2 | B21 | Start-here page, home course map, glossary, single setup route | Not started |
+| 2 | B21 | Start-here page, home course map, glossary, single setup route | Done 14 December 2026; both environments created and checked locally |
 | 3 | B22 | Module 01 pilot in the full module contract | Not started |
 | 4 | B23–B26 | Remaining core modules, one per change, each with a teaching-depth review | Waiting for the pilot |
 | 5 | B27–B28 | Extension modules | Waiting for core modules |

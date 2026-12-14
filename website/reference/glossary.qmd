@@ -1,0 +1,194 @@
+---
+title: Glossary
+description: Short definitions of the terms used across the course, grouped by topic.
+---
+
+Definitions are short on purpose. Each module's Concepts guide explains the idea in full. Use your browser's search (Ctrl+F or ⌘F) to find a term.
+
+## R language
+
+Argument
+: A value passed to a function in a call, such as `na.rm = TRUE` in `mean(x, na.rm = TRUE)`. Arguments can be matched by position or by name.
+
+Assignment
+: Giving a name to a value with `<-`, for example `od <- 0.25`. The name then refers to that value until you assign it again.
+
+Atomic vector
+: An ordered collection of values that all have the same type: logical, integer, double (numeric), or character. Most R values are vectors, even a single number.
+
+Coercion
+: Conversion of a value from one type to another. It can be explicit (`as.numeric("2.5")`) or implicit, as when `c(1, "a")` turns the number into text. Failed conversions produce `NA` with a warning.
+
+Data frame
+: A table in which each column is a vector of the same length. Different columns can have different types. A **tibble** is the tidyverse version of a data frame.
+
+Environment
+: In R, a collection of names and the values they refer to. Each function call has its own environment. (A **Conda environment** is something different; see [Projects and reproducibility](#projects-and-reproducibility).)
+
+Expression
+: A piece of code that R can evaluate to produce a value, such as `6 + 4` or `mean(x)`.
+
+Factor
+: A vector for categorical data. It stores the allowed categories, called **levels**, and their order. The first level is the **reference level** in many statistical models.
+
+Function
+: A named, reusable piece of code that takes arguments and returns a value. You can call built-in functions and write your own with `function()`.
+
+Indexing
+: Selecting elements with square brackets, by position (`x[2]`), by name (`x["a"]`), or by a logical condition (`x[x > 0]`).
+
+List
+: A vector whose elements can be of any type and length, including other lists. Use `[[` or `$` to extract one element.
+
+Matrix
+: A two-dimensional table in which all values have the same type, such as a count matrix of genes by samples.
+
+`NA`
+: A missing value. Most calculations that involve `NA` return `NA` unless you say how to handle it, for example with `na.rm = TRUE`.
+
+Package
+: A bundle of functions, documentation, and sometimes data. You **install** a package once and **load** it with `library()` in each session that uses it.
+
+Recycling
+: Repeating the shorter vector to match the longer one in an operation, as in `c(1, 2, 3, 4) * c(1, 10)`. R warns when the longer length is not a multiple of the shorter.
+
+Scope
+: The rules that decide where R looks up a name. Variables created inside a function are local to that call.
+
+Vectorised operation
+: An operation that acts on every element of a vector at once, such as `od - 0.02`, without a loop.
+
+Working directory
+: The folder that R uses to resolve relative file paths. Check it with `getwd()`. In this course it is the project folder.
+
+## Data and analysis
+
+Effect size
+: How large a difference or association is, in the units of the measurement or as a standardised value. It answers a different question from a p-value.
+
+Join
+: Combining two tables by matching values in one or more **key** columns. A join can add, keep, or duplicate rows depending on how many rows match each key.
+
+Key
+: A column, or set of columns, that identifies each row, such as a sample ID.
+
+Long and wide format
+: In long format each row is one observation (one plant on one day). In wide format one row holds several observations (one plant, one column per day).
+
+Multiple testing
+: Running many statistical tests at once. Some tests will be "significant" by chance, so p-values are adjusted, for example to control the false discovery rate (FDR).
+
+Replicate
+: A repeated measurement. **Biological replicates** are independent samples, such as separate cultures. **Technical replicates** measure the same sample again. Only biological replicates tell you about variation between samples.
+
+Tidy data
+: A table in which each variable is a column, each observation is a row, and each value is a cell.
+
+Unit of observation
+: The thing that one independent measurement describes, such as a plant, a culture, or a patient. Statistical tests assume you count these correctly.
+
+## Bioinformatics
+
+BED and GFF
+: Text formats for genomic intervals. BED uses 0-based, half-open coordinates (start not included in the count, end excluded). GFF uses 1-based, closed coordinates (both ends included).
+
+Bioconductor
+: A project that distributes R packages for biological data, released twice a year. Install its packages with `BiocManager::install()` or from the course environment.
+
+FASTA
+: A text format for sequences. Each record has a header line starting with `>` followed by sequence lines.
+
+GRanges
+: The Bioconductor object for genomic intervals. It stores sequence names, start and end positions, strand, and optional metadata columns.
+
+N50
+: The length *L* such that contigs of length *L* or longer contain at least half of an assembly's total length. It measures contiguity, not correctness or completeness.
+
+S4 object
+: A formal kind of R object used throughout Bioconductor. Its data are stored in **slots** and should be read with **accessor** functions such as `width()` or `seqnames()`.
+
+Strand
+: The DNA strand on which a feature lies: `+`, `-`, or `*` for unknown or not applicable.
+
+## Projects and reproducibility
+
+Clean session
+: A fresh R session with no objects left over from earlier work. A script that runs correctly in a clean session does not depend on hidden state.
+
+Command line, shell, terminal
+: The **terminal** is the window where you type commands. The **shell** is the program that interprets them. The **command line** is the text interface itself.
+
+Conda environment
+: A folder containing a particular version of R and a particular set of packages and tools. The course uses `r-course` and `r-course-bioc`. Activate one with `conda activate`.
+
+Exit code
+: The number a program returns when it finishes. Zero means success. Other values report an error, which scripts and tools can detect.
+
+Path
+: The location of a file. An **absolute path** starts from the root of the file system (`/home/ana/project/data.tsv`). A **relative path** starts from the working directory (`data/data.tsv`).
+
+Quarto
+: A system that renders documents mixing text and code, such as reports and this website, into HTML, PDF, or Word.
+
+`renv`
+: An R package that records the exact package versions used by a project in a **lockfile** so that they can be restored later.
+
+`Rscript`
+: The command that runs an R script from the terminal, for example `Rscript --vanilla analyse.R`.
+
+## Git
+
+Commit
+: A saved snapshot of the files you added to the staging area, together with a message and an identifier (a **hash**).
+
+Diff
+: The line-by-line difference between two versions of files.
+
+Repository
+: A project folder whose history Git tracks. The history lives in a hidden `.git` folder.
+
+Staging area
+: The set of changes you have selected with `git add` to go into the next commit.
+
+Branch
+: An independent line of commits. Branches let you try a change without affecting the main version.
+
+Remote
+: A copy of a repository stored elsewhere, for example on GitHub. You **push** commits to it and **pull** commits from it.
+
+`.gitignore`
+: A file listing files and folders that Git should not track, such as large outputs or secrets.
+
+## Software development
+
+Package (development)
+: A folder with a `DESCRIPTION` file, an `R/` folder of functions, documentation in `man/`, and tests in `tests/`. `devtools` and `usethis` automate its development loop.
+
+Reactive expression
+: In Shiny, a calculation that reruns automatically when an input it depends on changes, and otherwise reuses its last result.
+
+Test
+: Code that checks a function against an expected result that you worked out independently. `stopifnot()` and the `testthat` package run tests.
+
+## Working with agents
+
+Agent loop
+: The cycle in which a coding agent reads its context, decides on an action, uses a tool (edit a file, run a command), observes the result, and repeats until the task is done.
+
+Assistance mode
+: The level of AI help that a task allows: manual, tutor, collaborator, or agent. See [Start here](../start-here.qmd#working-with-ai-assistants).
+
+Context
+: Everything the agent can see when it decides what to do: your instructions, project files it has read, command output, and the conversation so far. Context has a size limit, and quality drops when it fills up.
+
+Hallucination
+: Output that sounds plausible but is wrong, such as a function or argument that does not exist. Running the code and checking results catches most hallucinations.
+
+Prompt injection
+: Instructions hidden in data or files that an agent reads and may follow as if you had written them. It is a reason to review what an agent does and to limit its permissions.
+
+Rules file
+: A file such as `AGENTS.md` that tells an agent the project's conventions, data rules, and workflow.
+
+Specification
+: A written description of the question, inputs, outputs, steps, and success criteria of a task, prepared before any code is written.

@@ -1,0 +1,93 @@
+---
+title: Start here
+subtitle: How this course works and what to do first
+description: The weekly rhythm, how modules are organised, what you are expected to write yourself, and where to get help.
+---
+
+This course teaches you to turn a biological question into an R analysis that you can run, check, and explain. You will learn R itself, the tools that make an analysis reproducible (projects, Git, reports, packages), and how to work with a coding agent without handing over your scientific judgement. Read this page once at the beginning. It takes about ten minutes.
+
+## Your first steps
+
+1. Read this page to the end.
+2. Try R in your browser. Open the [first browser exercises](exercises/growth-vectors.qmd). You do not need to install anything.
+3. Install R, Positron and the course environment by following the [setup guide](setup/index.qmd). Allow about 30 minutes.
+4. Start [module 1](lessons/01-r-fundamentals.qmd).
+5. At the end of module 1, download the [growth starter project](projects/bacterial-growth.qmd), check that it runs, and make your first Git commit.
+
+## How the course is organised
+
+The course has three parts.
+
+- **Twelve core modules**, one per class session. They build on each other, so take them in order. They cover R fundamentals, data analysis, research computing, bioinformatics, and research software.
+- **A capstone project**, which you plan from module 8 onwards and defend in a separate final session.
+- **Extension modules** for self-study after the core modules, or when your capstone needs them. They include RNA-seq analysis, phylogenetics, and genomic visualisation.
+
+The [course map](index.qmd#course-map) on the home page lists all modules.
+
+## How a module works
+
+Each module answers one biological question and is organised into the same parts.
+
+| Part | What it is for |
+|---|---|
+| **Overview** | The question, the objectives, what you need to know first, and what to do before, during and after class. |
+| **Concepts** | A full explanation of every new idea, with small examples that you can run and change in the browser. Read it before class. If you miss a class, the Concepts guide should let you learn the topic on your own. |
+| **Practice** | Short exercises with immediate feedback: predict an output, fill a gap, write a function, fix a bug, find a scientific error. |
+| **Case study** | A worked biological analysis that applies the concepts to a realistic question and data set. |
+| **Assignment** | Homework, usually a step in a downloadable project that you run on your own computer. |
+| **Summary** | A short cheat sheet of the functions introduced and a checklist of what you should now be able to do. |
+
+::: {.callout-note}
+## The course is being expanded
+
+The modules are being rewritten into this structure, starting with module 1. Until a module is rewritten, it has a single lesson page with a shorter explanation. Where that is the case, the lesson page says so and links to the original lecture notes for more detail.
+:::
+
+## Your week
+
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the module's Concepts guide and run its examples. Note what you do not understand. | 45–60 min |
+| **In class** | A short explanation of the difficult points, independent exercises, prediction and debugging, then a biological extension. We finish by checking results and discussing what they mean. | 90 min |
+| **After class** | Finish the practice exercises and the assignment. Commit your project to Git with a message that says what changed. | 1–2 hours |
+
+## What you are expected to do yourself
+
+Later in the course you will use coding agents to write larger amounts of code. You still need to understand all of it. Each concept is therefore marked with what you must be able to do:
+
+| Label | You must be able to… | Example |
+|---|---|---|
+| **Write** | Write the code yourself, without an assistant, predict its result and fix it. | Select the rows of a data frame where a measurement exceeds a threshold. |
+| **Read** | Explain what the code does, predict its output, spot a wrong assumption and make a small change. You do not need to write it from memory. | Explain why a `left_join()` produced more rows than the input table. |
+| **Aware** | Know what it is for, when to use it and where to find out more. | Know that `tryCatch()` handles errors and when that is useful. |
+
+Every concept is explained in full, whatever its label. The label tells you how it will be practised and assessed: **Write** concepts appear in the practical exam without AI assistance, and **Read** concepts in the code-review exercises and your project defense.
+
+## Working with AI assistants
+
+Each exercise and project task states an **assistance mode**. The modes exist so that you practise the skills that the exercise is about.
+
+| Mode | What you do | What an assistant may do |
+|---|---|---|
+| **Manual** | Everything: design, write, run, debug, explain. | Nothing. R help and the course pages are allowed. |
+| **Tutor** | Write the code and reason it through yourself. | Explain concepts and error messages, give hints. It must not write the solution. |
+| **Collaborator** | Specify the task, write the core logic, check every change. | Write selected functions or tests, suggest alternatives. |
+| **Agent** | Define the question, the constraints, the tests and what counts as success. Review and verify everything. | Implement and run multi-file changes within the scope you set. |
+
+Early modules are mostly manual. Agent work increases from module 7, which explains how coding agents work, how to supervise them, and what can go wrong. You are always responsible for the correctness of your results. You can complete every task without an AI assistant. [Assistance modes in detail](reference/review-assistance.qmd)
+
+## Where you work
+
+- **In the browser.** Practice exercises, and the examples in rewritten Concepts guides, run R in your browser. Nothing is saved between visits, so copy anything you want to keep into a script.
+- **On your computer.** Projects are ZIP files that you download, extract, and open in Positron. Each one contains its data, instructions and a setup check, and it does not depend on this website. You keep your work in Git.
+
+## Assessment
+
+The course assesses independent R programming without AI assistance, code review and debugging, an agent-assisted project, and a live project defense. Browser exercises give feedback but are not graded. The [assessment page](assessment/index.qmd) has practice tasks. Your instructor will confirm the weights and how to submit your work.
+
+## Getting help
+
+1. **Read the error message.** Copy its key words into a search or into R help (`?function_name`).
+2. **Make the problem small.** Reproduce it with a few lines and a tiny data set. This often reveals the cause.
+3. **Use the course pages.** The [reference pages](reference/index.qmd) cover debugging, clean-session checks and Git. The [glossary](reference/glossary.qmd) defines course terms.
+4. **Ask.** In class, or with an assistant in tutor mode. Say what you expected, what happened instead, and include the smallest code that shows it.

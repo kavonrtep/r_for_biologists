@@ -20,7 +20,7 @@ For a shared VPS, measure memory before students connect, then measure several s
 2. Install Miniforge for amd64. From a course checkout, use an administrator-owned prefix readable by students, for example `conda env create --prefix /opt/r-course/intro --file environment.yml`. Run this as the account that owns the prefix. Keep student projects in their home directories. [Miniforge installation](https://github.com/conda-forge/miniforge#install)
 3. Install Quarto CLI 1.11.9 on the VPS for reporting exercises. Make `quarto`, `git`, and the course environment's `Rscript` available in a fresh student terminal. Verify with `quarto --version`, `git --version`, and `Rscript --version`. [Quarto releases](https://github.com/quarto-dev/quarto-cli/releases)
 4. In the **remote** Positron window, select the same R interpreter. If it is absent from the picker, add `/opt/r-course/intro/bin/R` to `positron.r.customBinaries` in remote settings. Compare `R.home()` in the console with `R RHOME` in the remote terminal. [Positron R discovery](https://positron.posit.co/r-installations.html)
-5. Before advanced lessons, prepare separate environments from `examples/bioinformatics/environment.yml` and `examples/environment.yml` and run their documented checks. Snapshot the tested image before rolling it out and confirm that a student's project survives reconnect and reboot.
+5. Prepare the two student environments from `website/assets/environments/r-course.yml` and `r-course-bioc.yml` and run the checks on the setup page. Snapshot the tested image before rolling it out and confirm that a student's project survives reconnect and reboot.
 
 ## Accept the image
 

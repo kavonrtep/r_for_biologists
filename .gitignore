@@ -8,3 +8,4 @@ __pycache__/
 website/_extensions/r-wasm/
 
 /.pilot/
+.playwright-mcp/
