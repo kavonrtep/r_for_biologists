@@ -1,0 +1,88 @@
+---
+title: From growth curves to a reproducible report
+engine: markdown
+---
+
+Use the same eight simulated optical density readings from your first growth project. Your question is whether changing the threshold rule changes the first qualifying observation for either culture. Work in the extracted project directory with R and Quarto. Keep `data/growth.tsv` as supplied. [Download the growth starter](index.qmd#compare-two-growth-curves)
+
+| After module | Add to your project |
+|---|---|
+| [2. Data structures](../lessons/02-data-structures.qmd) | Inspect the table and define its row and key. |
+| [3. Functions and testing](../lessons/03-functions-testing.qmd) | Write and test a threshold function on small cases. |
+| [4. Data wrangling](../lessons/04-data-wrangling.qmd) | Check culture–time keys and create one result row per culture. |
+| [5. Visualization](../lessons/05-visualization.qmd) | Draw each culture separately and mark the comparison cutoff. |
+| [6. Reporting](../lessons/06-statistics-reporting.qmd) | Render a clean report with the comparison and its limits. |
+
+## Inspect the observations and identify the key
+
+Run this from the extracted project directory. Each row represents one reading. The same culture ID can appear more than once because each culture was measured repeatedly.
+
+```r
+readings <- read.delim("data/growth.tsv", colClasses = c(replicate = "character"))
+str(readings)
+table(readings$replicate)
+anyDuplicated(readings[c("replicate", "minutes")])
+```
+
+Expect four readings per culture and a duplicate index of zero. Append one row to a copy in memory and rerun the duplicate check. Which of the two key columns could legitimately appear multiple times on its own? Also check `minutes` and `od600` for missing or non-finite values. Make your analysis stop on a duplicate key or an invalid measurement so these failures stay visible. A time without a qualifying observation will be represented separately by a numeric `NA` in the output.
+
+## Turn the rule into a function
+
+Define `first_observed(minutes, od600, cutoff, inclusive = FALSE)` in `scripts/thresholds.R`. It works on one culture's validated readings and returns the smallest sampled time satisfying the rule. Use `>` by default and `>=` when `inclusive` is true. Return `NA_real_` when the selected times vector is empty. The row order may vary, so make your choice from the time values themselves.
+
+Before implementing the function, put these checks in `scripts/check_thresholds.R`. Explain the answers by hand, then run `Rscript --vanilla scripts/check_thresholds.R` from the project directory.
+
+```r
+source("scripts/thresholds.R")
+time <- c(60, 0, 30)
+od <- c(0.30, 0.10, 0.20)
+stopifnot(first_observed(time, od, 0.20) == 60,
+          first_observed(time, od, 0.20, inclusive = TRUE) == 30,
+          identical(first_observed(time, od, 0.50), NA_real_))
+```
+
+The first two calls differ only at the reading exactly on the boundary. Add a case with two qualifying readings where the earlier one appears later in the vector. A tutor can ask you to trace the vector of selected times after you have tried the test.
+
+## Compare rules by culture
+
+In `scripts/analyse.R`, validate the imported table, then use `split(readings, readings$replicate)` to make a named list of culture tables. Predict both results for culture B at a cutoff of **0.21** by reading its four rows. Use your function to build `crossings`, a table containing `replicate`, `strict_min`, and `inclusive_min`. Save it as `crossings.csv`.
+
+Check that the result has two rows with distinct culture IDs. Repeat the analysis with the rows in reverse order in memory and compare results by culture ID. You may ask a collaborator to suggest an order-independence test once you have written down the expectation. Explain how the test would catch code that always returns the first matching row.
+
+## Plot and report what you observed
+
+Put the plotting code in `scripts/plot_growth.R`. It should draw from the `readings` table created by the analysis. Keep all four measured points visible for each culture, connect points in time order within each culture, label elapsed time in minutes and OD at 600 nm, and add a reference line at 0.21. Check that the marks exactly on the line are accounted for in the inclusive result.
+
+Save this scaffold as `report.qmd` in the project directory once your scripts are ready. Replace the methods and interpretation prompts with your own text.
+
+````markdown
+---
+title: "Comparing threshold rules on two growth curves"
+format: html
+---
+
+## Methods
+
+Name the synthetic input, sampling interval and two rules.
+
+```{r}
+source("scripts/analyse.R")
+knitr::kable(crossings)
+```
+
+```{r}
+#| fig-alt: Optical density measurements over time for cultures A and B, with a reference line at 0.21.
+source("scripts/plot_growth.R")
+```
+
+## Interpretation
+
+State which culture's reported time changes when equality is allowed.
+Explain what the sampling interval and number of independent cultures allow you to conclude.
+````
+
+Restart R and run `quarto render report.qmd` in the project directory. Open the report and compare its table with `crossings.csv`. There are eight measurement rows and two hypothetical cultures. Explain what you would need to compare treatments, and why the first observed qualifying reading leaves the exact crossing time unresolved.
+
+## Prepare a project defense
+
+Record the steps to rebuild the report in your README. Commit your tests, scripts, and report source. In the defense, ask your reviewer to choose a sampled OD value as a new cutoff. Predict the result before changing the cutoff and rerendering. [Practice defense](../lessons/12-agentic-projects.qmd#rehearse-the-defense-with-a-clean-copy)
