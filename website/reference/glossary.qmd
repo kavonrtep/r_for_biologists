@@ -130,11 +130,20 @@ Path
 Quarto
 : A system that renders documents mixing text and code, such as reports and this website, into HTML, PDF, or Word.
 
+Remote server
+: A computer you use over the network rather than in front of you. In this course, Positron runs on your computer and connects to the course server, where R and your projects are.
+
 `renv`
 : An R package that records the exact package versions used by a project in a **lockfile** so that they can be restored later.
 
 `Rscript`
 : The command that runs an R script from the terminal, for example `Rscript --vanilla analyse.R`.
+
+SSH
+: *Secure Shell*, the standard way to log in to and work on a remote computer. Data travel encrypted. `ssh r-course` opens a terminal on the course server; Positron's Remote SSH uses the same connection.
+
+SSH key
+: A pair of files that proves your identity without a password. The **private key** stays with you and is protected by a **passphrase**. The **public key** is placed on the server in `~/.ssh/authorized_keys`. Whoever holds the private key and its passphrase can log in as you.
 
 ## Git
 

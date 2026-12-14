@@ -10,7 +10,7 @@ This course teaches you to turn a biological question into an R analysis that yo
 
 1. Read this page to the end.
 2. Try R in your browser. Open the [first browser exercises](exercises/growth-vectors.qmd). You do not need to install anything.
-3. Install R, Positron and the course environment by following the [setup guide](setup/index.qmd). Allow about 30 minutes.
+3. Connect Positron to the course server by following the [setup guide](setup/index.qmd). You need the key file and passphrase that the instructor gives you. Allow about 20 minutes.
 4. Start [module 1](lessons/01-r-fundamentals.qmd).
 5. At the end of module 1, download the [growth starter project](projects/bacterial-growth.qmd), check that it runs, and make your first Git commit.
 
@@ -79,7 +79,7 @@ Early modules are mostly manual. Agent work increases from module 7, which expla
 ## Where you work
 
 - **In the browser.** Practice exercises, and the examples in rewritten Concepts guides, run R in your browser. Nothing is saved between visits, so copy anything you want to keep into a script.
-- **On your computer.** Projects are ZIP files that you download, extract, and open in Positron. Each one contains its data, instructions and a setup check, and it does not depend on this website. You keep your work in Git.
+- **On the course server.** You open Positron on the computer in front of you, at the university or at home, and it connects to the course server, where R and your projects are. Projects are ZIP files that you download to the server, extract, and open in Positron. Each one contains its data, instructions and a setup check, and it does not depend on this website. You keep your work in Git. If you want R on your own computer as well, the setup guide explains how to install it.
 
 ## Assessment
 
