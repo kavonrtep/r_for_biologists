@@ -92,7 +92,15 @@ With the minimum at 8, predict the count, total bases, N50, and L50. Raise it to
 
 Add `plotOutput("length_plot")` to the UI and define `output$length_plot` with `renderPlot()` inside the server. Draw the values returned by `retained()` as bars labelled in bases. Handle an empty selection before plotting. Predict the number and heights of the bars at 1, 5, and 11. After the plot and table agree, you can ask a collaborator to suggest a layout improvement and repeat the same checks.
 
-Stop your app and launch the worked explorer with `shiny::runApp(system.file("shiny", package = "assemblyQC"))`. At a minimum of 5, download the CSV and open it in R with `read.csv(file.choose())`. Check for two contigs and 18 retained bases. Compare its N50 and L50 with the table. Which line in the worked server ensures that a download uses the same calculation as the screen?
+Stop your app and launch the worked explorer with `shiny::runApp(system.file("shiny", package = "assemblyQC"))`. At a minimum of 5, download the CSV and open it in R with `read.csv(file.choose())`. Check for two contigs and 18 retained bases. Compare its N50 and L50 with the table. Which line in the worked server ensures that a download uses the same calculation as the screen? Use these values to check the app with its default input of 10, 8, and 2 bases.
+
+| Minimum (bp) | Retained contigs | Retained bases (bp) | N50 (bp) | L50 (contigs) |
+|---|---|---|---|---|
+| 1 | 3 | 20 | 10 | 1 |
+| 5 | 2 | 18 | 10 | 1 |
+| 9 | 1 | 10 | 10 | 1 |
+
+At 11 bp the app reports that no contigs meet the minimum. The [command-line comparison](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison) calls the same metric function for each assembly after filtering. Run it at a cutoff of 5 bp and compare its assembly A row with the middle row here.
 
 Original lecture material · [Related background on R plots](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html)
 

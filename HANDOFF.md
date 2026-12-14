@@ -4,7 +4,7 @@ Updated 14 December 2026. **Use the local Positron installation for current work
 
 ## Resume here
 
-The growth starter now has checkpoints from modules 2–6 that lead to a tested Quarto report. A clean run from the released ZIP reproduced both threshold results, the plot, and the CSV. The [growth project](website/projects/growth-report.qmd) links to the module 12 rehearsal. Learner timing and student VPS provisioning remain deferred. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) records outstanding classroom decisions.
+The [capstone briefs](website/projects/capstones.qmd) are linked from modules 6 and 12. The [assembly comparison](examples/assembly-comparison/README.md) runs offline with the installed teaching package and supplies hand-checked results and a plot for two minimum lengths. The [growth project](website/projects/growth-report.qmd) continues from the released starter to a Quarto report. Learner timing and student VPS provisioning remain deferred. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) records outstanding classroom decisions.
 
 ## Verified work
 
