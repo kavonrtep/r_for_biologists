@@ -57,9 +57,8 @@ def check_lesson_navigation(page, base):
     context = page.locator("#lesson-context")
     expect(context).to_contain_text("Module 3")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
-    expect(context.get_by_role("link", name="Keep sample identities intact")).to_have_attribute(
-        "href", "../lessons/02-data-structures.html"
-    )
+    prerequisite = context.get_by_role("link", name="Keep sample identities intact")
+    assert prerequisite.evaluate("(link) => link.href") == base + "lessons/02-data-structures.html"
     expect(page.locator(".nav-page-previous a")).to_contain_text("Keep sample identities intact")
     page.locator(".nav-page-next a").click()
     expect(page).to_have_url(base + "lessons/04-data-wrangling.html")
