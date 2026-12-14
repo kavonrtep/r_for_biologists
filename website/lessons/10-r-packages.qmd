@@ -6,7 +6,9 @@ minutes: 30
 prerequisites:
 - complex-analysis
 objectives:
-- Specify and test an assembly metric against a hand calculation.
+  - Trace an exported calculation through the package source, help, and tests.
+  - Write a failing test from a hand-calculated expected result, then implement the change.
+  - Build, check, and install the package, and call it in a fresh R session.
 status: draft
 ---
 
@@ -88,5 +90,3 @@ Look for 4 contigs, 28 total bases, N50 of 8 bp, L50 of 2, and a longest contig 
 To see how a caller applies the same package function to more than one assembly, run the [worked command-line comparison](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison) from a clean session. Predict which output changes when the cutoff moves from 1 to 5 bp.
 
 Original lecture material · [N50 and L50 in the original CLI lecture](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)
-
-Continue to [Connect a filter to assembly metrics](11-shiny.qmd).

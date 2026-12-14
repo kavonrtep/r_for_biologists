@@ -6,7 +6,9 @@ minutes: 30
 prerequisites:
 - genomic-ranges
 objectives:
-- Align sample IDs and inspect the influence of scaling on PCA.
+  - Give a biological interpretation of a PCA score and a loading.
+  - Predict what changes when a trait is rescaled.
+  - Verify that exported scores stay with the correct plant IDs after row reordering.
 status: draft
 ---
 
@@ -65,5 +67,3 @@ Write a methods note giving the height and leaf-width units, the scaling choice,
 Before asking for a review, predict the IDs and habitat labels you should see after reordering the input. Ask a reviewer to find any step that assumes matching row order. For an independent review, trace one plant ID through the input table, the score matrix, and the CSV, or rerun the supplied test after changing the row order again.
 
 Original lecture material · [PCA in the original expression analysis](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html) · [Command-line scripts](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)
-
-Continue to [Package assembly statistics](10-r-packages.qmd).

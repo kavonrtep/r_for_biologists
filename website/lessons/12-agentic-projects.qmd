@@ -7,7 +7,9 @@ minutes: 30
 prerequisites:
 - shiny
 objectives:
-- Demonstrate a tested result and explain how a changed assumption affects it.
+  - Write a specification with inputs, outputs, and an independently checkable result.
+  - Reproduce a result from a README and trace it to an input observation.
+  - Predict the effect of a changed assumption and verify it during a practice defense.
 status: draft
 ---
 

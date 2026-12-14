@@ -7,8 +7,9 @@ minutes: 30
 prerequisites:
 - data-wrangling
 objectives:
-- Plot individual measurements and distinguish biological replicates from repeated
-  observations.
+  - Choose marks and axes that match the observation unit and the question.
+  - Plot individual observations and export a figure with a caption.
+  - Explain which interpretation changes when observations are repeated measurements.
 status: draft
 ---
 
@@ -59,5 +60,3 @@ In Positron, run the plot and inspect the **Plots** pane. Export the plot as `pl
 Use the same plotting ideas to show both cultures and a horizontal cutoff on your growth figure. [Growth figure checkpoint](../projects/growth-report.qmd#plot-and-report-what-you-observed)
 
 Original lecture material · [Base graphics](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html) · [Graphics with ggplot2](https://kavonrtep.github.io/r_intro/05_ggplot2/notes/ggplot2_graphics.html)
-
-Continue to [Report a paired effect](06-statistics-reporting.qmd).

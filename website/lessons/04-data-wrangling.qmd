@@ -6,7 +6,9 @@ minutes: 30
 prerequisites:
 - functions-testing
 objectives:
-- Check join cardinality and summarize replicates by condition.
+  - Identify the observation unit and key in each table before joining.
+  - Check for missing matches and duplicated keys.
+  - Explain how a duplicated key changes a grouped summary.
 status: draft
 ---
 
@@ -73,5 +75,3 @@ Calculate the light-group mean from `expanded`. B's reading of 0.3 now enters tw
 Return to the validated `joined` table. Use `table(joined$group)` to check the counts. Export a CSV with one row per group, its count, and its mean. Check that the light row contains two samples and a mean of 0.35.
 
 Original lecture material · [Tidyverse verbs](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse.html) · [Worked table analysis](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse_example.html)
-
-Continue to [Plot the observations behind a mean](05-visualization.qmd).

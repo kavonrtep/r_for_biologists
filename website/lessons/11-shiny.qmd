@@ -6,7 +6,9 @@ minutes: 30
 prerequisites:
 - r-packages
 objectives:
-- Predict how a length filter changes an app's reported denominator.
+  - Trace a Shiny input through a reactive expression to a table and a plot.
+  - Reuse the installed calculation and handle a filter that retains zero contigs.
+  - Compare a downloaded CSV with the table shown for the same input.
 status: draft
 ---
 
@@ -103,5 +105,3 @@ Stop your app and launch the worked explorer with `shiny::runApp(system.file("sh
 At 11 bp the app reports that no contigs meet the minimum. The [command-line comparison](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison) calls the same metric function for each assembly after filtering. Run it at a cutoff of 5 bp and compare its assembly A row with the middle row here.
 
 Original lecture material · [Related background on R plots](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html)
-
-Continue to [Defend a reproducible analysis](12-agentic-projects.qmd).

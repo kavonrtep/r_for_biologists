@@ -26,4 +26,4 @@ Include a flawed expression or conclusion. Give a check that distinguishes it fr
 
 ## Apply it
 
-Link the related exercise, project inputs, success criteria, and next lesson. Credit any adapted material and record its revision in the migration inventory.
+Link the related exercise, project inputs, and success criteria. The lesson sidebar provides previous and next links. Credit any adapted material and record its revision in the migration inventory.

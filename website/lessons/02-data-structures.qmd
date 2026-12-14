@@ -7,8 +7,9 @@ minutes: 30
 prerequisites:
 - r-fundamentals
 objectives:
-- Identify a missing measurement and preserve a leading zero when importing sample
-  IDs.
+  - Choose between a vector, a matrix, a list, and a data frame for a given input.
+  - Import and export a table while preserving the original sample IDs.
+  - Explain how handling missing readings changes the denominator of a mean.
 status: draft
 ---
 
@@ -68,5 +69,3 @@ Try [three checked exercises](../exercises/data-checks.qmd) before continuing.
 Write the validated table with `write.csv(plate, "plate.csv", row.names = FALSE)`. Read the file back using the same column types. Check that the first ID is still the three-character string `"001"` and the missing reading still belongs to `"002"`. Explain why the two observed readings have a mean of 0.21, while replacing the missing value with zero gives 0.14.
 
 Original lecture material · [Data import and export](https://kavonrtep.github.io/r_intro/02_Data_Import_Export/notes/data_import_export.qmd.html) · [R data structures](https://kavonrtep.github.io/r_intro/01_Introduction/notes/R_fundamentals.qmd.html)
-
-Continue to [Turn a calculation into a tested function](03-functions-testing.qmd).

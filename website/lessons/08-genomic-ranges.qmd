@@ -6,7 +6,9 @@ minutes: 30
 prerequisites:
 - sequence-analysis
 objectives:
-- Convert a zero-based half-open interval to one-based closed coordinates.
+  - Convert zero-based, end-excluded intervals to one-based, closed ranges.
+  - Check interval widths and predict which pairs overlap.
+  - Explain the role of the reference sequence name and how strand is treated.
 status: draft
 ---
 
@@ -70,5 +72,3 @@ Before requesting a code review, write the expected widths for adjacent interval
 Original lecture material · [GenomicRanges lecture](https://kavonrtep.github.io/r_intro/10_GenomicRanges/notes/GenomicRanges.html)
 
 For an extension with several queries and an unmatched interval, try the [capstone interval audit](../projects/capstones.qmd#audit-genomic-interval-annotations).
-
-Continue to [Audit a multivariate analysis](09-complex-analysis.qmd).

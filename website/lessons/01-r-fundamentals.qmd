@@ -4,7 +4,10 @@ lesson_id: r-fundamentals
 description: "Find the first observation above a threshold and explain the limits of that estimate."
 minutes: 35
 prerequisites: []
-objectives: ["Assign values to named objects", "Select times with a logical condition", "Distinguish a measurement from an inferred crossing time"]
+objectives:
+  - Assign values to named objects and rerun a calculation from a script.
+  - Use positional and logical indexing to find matching measurements.
+  - Distinguish a sampled threshold crossing from an exact crossing time.
 status: draft
 ---
 
@@ -94,5 +97,3 @@ Work through the [three R exercises](../exercises/growth-vectors.qmd) in order. 
 For a separate project, download the [two-culture starter](../projects/bacterial-growth.qmd). Save a plot and explain whether repeated time points increase the number of independent cultures. Use `?Extract` in R to look up indexing.
 
 Original lecture material · [Introducing R](https://kavonrtep.github.io/r_intro/01_Introduction/notes/Intro_slides.qmd.html) · [Growth assignment](https://github.com/kavonrtep/r_intro/blob/a8ba2348c65f039c7f284a5d5274d5dcbb8e71b5/01_Introduction/Assignment_1.md)
-
-Continue to [module 2, Keep sample identities intact](02-data-structures.qmd).

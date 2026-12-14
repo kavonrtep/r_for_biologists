@@ -6,7 +6,9 @@ minutes: 30
 prerequisites:
 - statistics-reporting
 objectives:
-- Choose and check the denominator of a composition calculation.
+  - Count records, sequence positions, and known letters as separate quantities.
+  - Compare GC fractions under two denominator choices.
+  - Check a package result against a hand calculation, including an all-unknown record.
 status: draft
 ---
 
@@ -67,5 +69,3 @@ Use the [Bioconductor environment and checked examples](https://github.com/kavon
 After writing the expected per-record counts, ask for a hint on how to check the denominator used for the all-unknown row. You can do the same check by tracing your base R test for known bases and comparing it with the row sum from Biostrings.
 
 Original lecture material · [Sequence objects in Biostrings](https://kavonrtep.github.io/r_intro/09_Biostrings/notes/Biostrings_BSgenome.html)
-
-Continue to [Trace an interval boundary](08-genomic-ranges.qmd).
