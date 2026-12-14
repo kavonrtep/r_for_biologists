@@ -100,6 +100,7 @@ Question thread: when did a bacterial culture first exceed a threshold optical d
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
 | What R is; R vs Positron; console vs script vs terminal | R | ◐ | L01 | Include a labelled screenshot of the IDE panes. |
+| Working on the course server: local vs remote window, where files and R run, connecting with Positron Remote SSH | A | ◐ | — | The setup page covers the steps; the concept is explained in 06. Replaces the earlier remote desktop. |
 | Expressions, evaluation and printing; `[1]` index | W | ✓ | L01 | |
 | Arithmetic operators, precedence, built-in math functions (`sqrt`, `log`, `exp`, `round`, `abs`) | W | ◐ | L01 | Natural vs base-10 log is a common error. |
 | Objects and assignment; naming rules; comments | W | ✓ | L01 | |
@@ -224,6 +225,7 @@ Question thread: can someone else, or you in six months, rerun this analysis fro
 | Project layout: `data/raw`, `data/derived`, `R/`, `scripts/`, `results/`, `README` | W | ◐ | LP | |
 | The shell: what a terminal is; `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`; absolute vs relative paths; `~`; tab completion | W | — | — | Prerequisite for agents, Git and CLI scripts. |
 | Programs, arguments, standard output and error, exit codes; `PATH` | R | — | L08 | |
+| SSH: client and server, key pairs and passphrases, `authorized_keys`, `~/.ssh/config`, host fingerprints; creating your own key on each device; port forwarding to preview an app | R | — | — | Students replace the instructor-issued key with their own. Also used for GitHub in E4 and for HPC clusters. |
 | Git model: working tree, staging area, commit, history as snapshots; what a hash is | R | ◐ | LP | Explain with a diagram. |
 | Git commands: `status`, `add`, `commit`, `log`, `diff`, `restore`, `show` | W | ◐ | LP | |
 | Writing good commit messages; small commits | W | ◐ | LP | |

@@ -610,6 +610,10 @@ Before standardizing, pilot on actual classroom infrastructure and representativ
 
 Use a lightweight, versioned authoring environment for the website, separate from student project dependencies. A website build should not install every large Bioconductor genome package merely to render static content. Use project-local `renv` for nontrivial local student projects, document compatible R/Bioconductor release versions and OS-level requirements. `renv.lock` does not pin the operating system, external executables or Quarto itself; document those separately. Do not commit installed libraries. Consider a shared instructor-prepared lab environment or container only if the IDE pilot demonstrates a need; avoid requiring Docker from beginners by default.
 
+### 11.3 Classroom server and remote access
+
+Added in v1.1. Students run Positron Desktop on university or home computers and connect with Positron Remote SSH to a Linux classroom server administered by the instructor. R, the two course environments, projects, Git and Quarto run on the server; browser exercises run locally. This replaces the remote-desktop (RDP) access of the earlier course. The server accepts only SSH keys. The instructor issues one passphrase-protected key per student; students keep it on their university home drive and run a setup script once per computer from a Positron terminal. In module 06 they create their own per-device keys. University IT installs Positron on classroom computers; at home students use the user-level installer. A local Conda installation of `r-course` is the documented fallback. Scripts are in `classroom/`; procedure, sizing and open checks are in `docs/vps-requirements.md`; rationale in `docs/decisions/0002-classroom-server-ssh.md`.
+
 ## 12. Technical architecture and repository conventions
 
 ### 12.1 Architecture

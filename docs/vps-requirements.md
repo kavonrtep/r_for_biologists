@@ -1,27 +1,59 @@
-# Positron classroom VPS
+# Classroom server
 
-Students use Positron Desktop on their own computer. The proposed connection is **Positron Remote SSH** to a Linux VPS. The student's project directory, R process, Git working tree, and Quarto render all live on the VPS. The course site and webR exercises open in the student's local browser. Positron installs its matching headless component on first connection. [Positron Remote SSH](https://positron.posit.co/remote-ssh.html)
+Students work on a Linux server that the instructor administers. On their own computer they run only Positron Desktop and a web browser. Positron connects over SSH with **Positron Remote SSH**. The R process, the course environments, the student's projects, Git and Quarto all run on the server. The course website and the webR exercises open in the local browser. Positron installs its server component in the student's home directory on the first connection. [Positron Remote SSH](https://positron.posit.co/remote-ssh.html)
 
-## Classroom VPS baseline
+The [decision record](decisions/0002-classroom-server-ssh.md) explains why SSH replaced the earlier remote-desktop setup and why the instructor issues the keys.
 
-| Resource | Configuration for the VPS pilot |
+## Server baseline
+
+| Resource | Configuration |
 |---|---|
-| OS and architecture | Debian 13 stable, amd64, to match the architecture tested on the Ubuntu reference host. Confirm the chosen image with a real Remote SSH connection. [Debian release information](https://www.debian.org/releases/trixie/) |
-| Compute | 4 vCPU and 8 GiB RAM. |
-| Storage | Allow approximately 80 GB of free space on persistent SSD. Check the available column with `df -h` on the filesystem that will hold the course environments and student projects. The introductory course Conda prefix occupies about 1.7 GiB on the test host. Measure advanced environments and actual student files separately. |
-| Access | One ordinary Linux account and persistent private home per learner. Set up SSH authentication, an executable home for the remote component, and SSH forwarding for previewing a local Shiny app. Give students the hostname, account name, and verified host fingerprint. |
-| Network | Provide SSH access from student machines. Test HTTPS access for the remote component, Conda packages, and course downloads. Test webR from the classroom browser network. |
+| OS and architecture | Debian 13 stable, amd64. Debian 12 or a current Ubuntu LTS also works. |
+| Compute | About 10 students: 4 vCPU and 8 GiB RAM for the core modules. Use 16 GiB for the Bioconductor modules (9, 10, E1–E3). Expect each connected Positron session to use several hundred MiB before R loads any data; measure it in the pilot. |
+| Storage | About 80 GB free. The two course environments need about 5 GiB; each Positron server installation adds a few hundred MiB per student and Positron version. |
+| Access | SSH with keys only (no passwords). One ordinary Linux account and private home per student. |
+| Network | SSH reachable from the university network and from home. Outgoing HTTPS for the Positron server download, Conda packages and course downloads. |
 
-For a shared VPS, measure memory before students connect, then measure several simultaneous Positron sessions while each renders the sample report. Repeat with the largest assigned analysis or Shiny task. Record peak memory, swap activity, elapsed render time, and disk growth. Size the shared host from the expected simultaneous users plus operating-system and workload headroom. Include package caches and student projects in the storage budget. Class size and concurrency are still open.
+## Prepare the server
 
-## Prepare a Debian image
+Run these steps as root from a checkout of this repository.
 
-1. Install the system tools with `sudo apt update` and `sudo apt install openssh-server git curl ca-certificates unzip tar`. Confirm that a student can log in and reconnect using their own account.
-2. Install Miniforge for amd64. From a course checkout, use an administrator-owned prefix readable by students, for example `conda env create --prefix /opt/r-course/intro --file environment.yml`. Run this as the account that owns the prefix. Keep student projects in their home directories. [Miniforge installation](https://github.com/conda-forge/miniforge#install)
-3. Install Quarto CLI 1.11.9 on the VPS for reporting exercises. Make `quarto`, `git`, and the course environment's `Rscript` available in a fresh student terminal. Verify with `quarto --version`, `git --version`, and `Rscript --version`. [Quarto releases](https://github.com/quarto-dev/quarto-cli/releases)
-4. In the **remote** Positron window, select the same R interpreter. If it is absent from the picker, add `/opt/r-course/intro/bin/R` to `positron.r.customBinaries` in remote settings. Compare `R.home()` in the console with `R RHOME` in the remote terminal. [Positron R discovery](https://positron.posit.co/r-installations.html)
-5. Prepare the two student environments from `website/assets/environments/r-course.yml` and `r-course-bioc.yml` and run the checks on the setup page. Snapshot the tested image before rolling it out and confirm that a student's project survives reconnect and reboot.
+1. **SSH.** Confirm that `/etc/ssh/sshd_config` has `PasswordAuthentication no` and `PubkeyAuthentication yes`. Keep `AllowTcpForwarding yes` (the default): Positron needs it, and students use it to preview Shiny apps.
+2. **Course software.** Run `./classroom/install-course-environments.sh --quarto 1.11.9`. It installs Miniforge in `/opt/miniforge`, creates the `r-course` and `r-course-bioc` environments from `website/assets/environments/`, installs Quarto, and makes every shell start with `r-course` active. Rerun it after changing the environment files.
+3. **Accounts and keys.** Write the account names, one per line, in `students.txt`, then run:
 
-## Accept the image
+   ```bash
+   ./classroom/create-student-accounts.sh --host SERVER-NAME students.txt /root/r-course-keys
+   ```
 
-Follow the [classroom pilot](student-environment-pilot.md) from an ordinary student account. Open the growth starter remotely, run its setup check, inspect the data frame in Positron, plot one culture, restart R, and render [the pilot report](pilot-report.qmd) from the extracted folder. Check a Git commit, remote port forwarding for advanced modules, and isolation between two student homes on a shared server. Record Debian version, VPS allocation, client OS and Positron version, concurrency, and any failures before booking the class.
+   For each student it creates a locked-password account with a private home, an ed25519 key pair with a random passphrase, the `authorized_keys` entry, and Positron settings that list the two course R installations. It writes one ZIP per student and `passphrases.tsv`. Each ZIP contains the private key, `connection.txt`, the server's host key, the client setup scripts and a README. Run it again with new names to add students. Use `--force` to issue a new key for a student who lost theirs; the old key stops working and keys the student added themselves are kept.
+4. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
+5. **Check one account** before the class, from a Windows computer in the classroom and from a Linux computer, by following the student steps on the [setup page](../website/setup/index.qmd).
+
+## What students do
+
+Students store the extracted ZIP folder in their university home drive, so that it is available on every classroom computer. On each computer they use, they run the setup script once from a terminal in Positron:
+
+- Windows: `powershell -ExecutionPolicy Bypass -File .\setup-ssh.ps1`
+- Linux or macOS: `bash setup-ssh.sh`
+
+The script copies the key into the local `~/.ssh` folder, restricts its permissions (Windows OpenSSH refuses a key that other accounts can read, which is common on network drives), adds the server's host key to `known_hosts`, and writes a `Host r-course` entry at the top of `~/.ssh/config`. Students then connect with **Remote SSH: Connect to Host → r-course**. If the classroom computers delete the local profile at logout, students rerun the script after logging in.
+
+In module 6, after the SSH concepts, students generate their own key on each device and add its public key to `~/.ssh/authorized_keys` on the server. The issued key can then be removed with `--force` or by deleting its line, which ends with `r-course-<account>`.
+
+## Open checks
+
+Record results in the [classroom pilot](student-environment-pilot.md).
+
+| Check | Status |
+|---|---|
+| Bundle creation, Linux client setup script, key and host-key verification against a test SSH server | Passed on Ubuntu 26.04 (OpenSSH), 14 December 2026. Reruns leave the SSH config unchanged. |
+| Positron Remote SSH from a Linux client: passphrase prompt, server installation, R discovery from the generated settings | Not yet tested |
+| Windows client: `setup-ssh.ps1` under the classroom execution policy, key permissions on a domain account, passphrase prompt in Positron | Not yet tested; waiting for the university installation of Positron |
+| Positron finds the course R from `~/.positron-server/data/Machine/settings.json`; otherwise add the paths in the remote settings by hand | Not yet tested |
+| Several simultaneous sessions rendering the pilot report: peak memory, swap, render time | Not yet tested |
+| Student homes are not readable by other students | Not yet tested |
+
+## Accept the server
+
+Follow the [classroom pilot](student-environment-pilot.md) from an ordinary student account. Open the growth starter remotely, run its setup check, inspect the data frame in Positron, plot one culture, restart R, and render [the pilot report](pilot-report.qmd) from the extracted folder. Check a Git commit, port forwarding for a Shiny app, and isolation between two student homes. Record the Debian version, server size, client OS and Positron version, number of simultaneous users, and any failures before the first class.
