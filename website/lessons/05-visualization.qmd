@@ -56,6 +56,8 @@ Suppose the three values per condition were repeated measurements of one plant. 
 
 In Positron, run the plot and inspect the **Plots** pane. Export the plot as `plant-heights.png`, reopen it, and count the six points. Write a caption giving the unit of height, the number of plants in each group, and which group has the larger spread. Check your caption against the observed ranges, 4–6 cm in shade and 6–12 cm in sun.
 
+Use the same plotting ideas to show both cultures and a horizontal cutoff on your growth figure. [Growth figure checkpoint](../projects/growth-report.qmd#plot-and-report-what-you-observed)
+
 Original lecture material · [Base graphics](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html) · [Graphics with ggplot2](https://kavonrtep.github.io/r_intro/05_ggplot2/notes/ggplot2_graphics.html)
 
 Continue to [Report a paired effect](06-statistics-reporting.qmd).

@@ -55,7 +55,7 @@ Ask a collaborator to suggest an edge case. Predict the expected answer yourself
 
 ## Choose a question
 
-- **Measurement analysis.** Compare threshold crossings under two rules in the growth starter. Deliver a plot with individual cultures and explain the time resolution.
+- **Measurement analysis.** Compare threshold crossings under two rules in the [growth report project](../projects/growth-report.qmd). Deliver a plot with individual cultures and explain the time resolution.
 - **Research software.** Extend the assembly starter to compare two length tables. Check both cases by hand, include an invalid input, and demonstrate how filtering changes the summary.
 - **Multivariate traits.** Use the [plant trait example](09-complex-analysis.qmd) to test whether a change of measurement units changes a scaled analysis. Report the scaling rule and verify sample labels after a row shuffle.
 

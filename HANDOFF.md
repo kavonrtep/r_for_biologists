@@ -1,10 +1,10 @@
 # R for Biologists handoff
 
-Updated 13 December 2026. **Use the local Positron installation for current work.** The instructor has deferred learner timing and student VPS provisioning.
+Updated 14 December 2026. **Use the local Positron installation for current work.** The instructor has deferred learner timing and student VPS provisioning.
 
 ## Resume here
 
-Lessons 10–12 now take students through a failing package test, a documented change to the installed package, an app that uses the change, and an independent defense rehearsal. The [software walkthrough](docs/student-environment-pilot.md#package-app-and-defense-walkthrough) records the verified results. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) tracks the outstanding instructor decisions on assessment. Learner timing and student VPS provisioning remain deferred.
+The growth starter now has checkpoints from modules 2–6 that lead to a tested Quarto report. A clean run from the released ZIP reproduced both threshold results, the plot, and the CSV. The [growth project](website/projects/growth-report.qmd) links to the module 12 rehearsal. Learner timing and student VPS provisioning remain deferred. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) records outstanding classroom decisions.
 
 ## Verified work
 

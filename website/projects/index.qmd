@@ -10,6 +10,8 @@ title: Projects
 
 Extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. Follow the README to make your first Git commit. By the end you should have a script, a labeled figure, and a short interpretation you can reproduce offline.
 
+Return to the same data as you learn functions, plotting, and Quarto. Each checkpoint names the output to save and a check you can run. [Growth project checkpoints](growth-report.qmd)
+
 ## Build an assembly summary
 
 **Intermediate · 45 minutes · Manual and collaborator modes.** Start with three synthetic contig lengths, calculate N50 and L50 by hand, then implement and test the same calculation in a command-line script. The project requires base R and works offline.

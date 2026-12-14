@@ -69,6 +69,8 @@ Try [three checked exercises](../exercises/function-checks.qmd) before continuin
 
 Save the function and three stopifnot checks in a script. Name it `counts.R` and run `Rscript --vanilla counts.R` from its directory. A successful `stopifnot()` is silent. Deliberately change one expected count and confirm that the script stops at that check. Ask a tutor to explain an error after checking the inputs.
 
+If you completed the first growth project, reuse its data for a second function and test it at the cutoff and with no qualifying observation. [Growth function checkpoint](../projects/growth-report.qmd#turn-the-rule-into-a-function)
+
 Original lecture material · [Control structures, apply and functions](https://kavonrtep.github.io/r_intro/03_Control_Apply/notes/control_structures.html)
 
 Continue to [Join measurements to sample metadata](04-data-wrangling.qmd).
