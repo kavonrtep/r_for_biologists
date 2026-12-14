@@ -1,0 +1,10 @@
+@media (max-width: 575.98px) {
+  main .table {
+    overflow-wrap: anywhere;
+  }
+
+  main :not(pre) > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
