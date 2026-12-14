@@ -71,6 +71,10 @@ Inspect a proposed claim that the treatment caused the change. List a design det
 
 Write a Quarto report with one small table, the estimate and units, the number of independent plants, and a limitation. Include plant IDs and both heights so a reader can reproduce each difference. Render it in a clean session. For a project with dependencies, capture versions using renv.
 
+### Tutor option
+
+After rendering your report, ask why pairing can change the standard deviation even when the mean is unchanged. For an independent check, sort the before and after values by plant ID yourself, then compare the four differences with the report table. Keep your conclusion in your own words.
+
 ## Start a capstone specification
 
 Choose a question you can answer with a small data set and a result you can verify by hand. Record the input source, the unit of observation, the desired output, one failure case, and the command a reviewer will run. If you choose the growth data, draft a report that compares two threshold rules and plans a check of one culture by hand. [Growth report](../projects/growth-report.qmd) · [Capstone briefs](../projects/capstones.qmd)

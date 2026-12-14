@@ -63,6 +63,10 @@ With GenomicRanges installed, build two GRanges on a toy chromosome using the co
 
 Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.
 
+### Collaborator option
+
+Before requesting a code review, write the expected widths for adjacent intervals and intervals sharing one base. Ask the reviewer to locate where a conversion that adds 1 to both ends would fail. You can carry out the same review by listing the covered bases yourself and comparing them with the package output.
+
 Original lecture material · [GenomicRanges lecture](https://kavonrtep.github.io/r_intro/10_GenomicRanges/notes/GenomicRanges.html)
 
 For an extension with several queries and an unmatched interval, try the [capstone interval audit](../projects/capstones.qmd#audit-genomic-interval-annotations).

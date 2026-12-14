@@ -62,6 +62,10 @@ For the second row, explain what the sum of those counts tells you. Record the p
 
 Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.
 
+### Tutor option
+
+After writing the expected per-record counts, ask for a hint on how to check the denominator used for the all-unknown row. You can do the same check by tracing your base R test for known bases and comparing it with the row sum from Biostrings.
+
 Original lecture material · [Sequence objects in Biostrings](https://kavonrtep.github.io/r_intro/09_Biostrings/notes/Biostrings_BSgenome.html)
 
 Continue to [Trace an interval boundary](08-genomic-ranges.qmd).
