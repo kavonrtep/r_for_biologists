@@ -8,6 +8,8 @@ The [capstone briefs](website/projects/capstones.qmd) are linked from modules 6 
 
 The student-facing update brings searchable project and exercise catalogues, direct starter pages, and student setup and debugging guides. Lessons show their objectives, prerequisites, review status, and activity estimates. The lesson sidebar groups all 12 modules and provides previous and next links. Lessons 6–9 pair optional tutor or collaborator work with independent checks. Modules 4–6 share a five-plant exercise that goes from two TSV downloads to an audited join, a faceted figure, and a paired Quarto report. [Lessons](website/lessons/index.qmd) · [Projects](website/projects/index.qmd) · [Student setup](website/setup/index.qmd) · [Reference](website/reference/index.qmd)
 
+The next publishing batch adds model checks and a multiple-testing example in module 6 and a separate, optional DESeq2 walkthrough in module 9. Clean-session checks reproduced the adjusted p-values, verified the direction of two effects in a synthetic count table, and caught mismatched sample IDs. [Model checks](website/lessons/06-statistics-reporting.qmd#check-how-much-one-plant-influences-the-estimate) · [Count example](examples/plant-counts/README.md)
+
 ## Verified work
 
 - **Lecture content.** Each module introduces its programming or analysis concepts with an example before the main task. The [lecture guide](website/reference/original-lessons.qmd) maps the current sequence to the original classroom presentations. Review the expanded lessons against the original 90-minute class scope when planning instruction.
