@@ -28,3 +28,5 @@ For student R packages, place behavior-focused tests in `tests/testthat/test-<to
 ## Commits and pull requests
 
 This checkout has no accessible Git history to establish a commit format. Use small, reviewable commits with an action-oriented subject such as `Add bacterial growth starter`. In a pull request, identify the milestone or requirement, describe the student-facing change, and list the checks run and any checks still pending.
+
+Develop in small local commits and validate course changes locally. Group related changes into a substantial course update before pushing to GitHub. Run the Pages publishing workflow once for the batch.
