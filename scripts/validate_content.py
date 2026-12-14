@@ -24,6 +24,9 @@ def validate():
         section = page.parent.name
         lesson = section == "lessons" or page == Path("templates/lesson.qmd")
         exercise = section == "exercises" or page == Path("templates/exercise.qmd")
+        project = section == "projects" and page.name != "index.qmd"
+        if project:
+            fields += ["description", "difficulty", "catalogue_order"]
         if page.name != "index.qmd" and (lesson or exercise):
             fields += ["lesson_id", "objectives", "minutes", "status"]
             if exercise:
@@ -33,6 +36,11 @@ def validate():
         for field in fields:
             if not isinstance(metadata, dict) or field not in metadata or metadata[field] in (None, ""):
                 raise ValueError(f"{page}: missing {field}")
+        if project:
+            if metadata["difficulty"] not in ("Beginner", "Intermediate", "Advanced"):
+                raise ValueError(f"{page}: unknown project difficulty")
+            if type(metadata["catalogue_order"]) is not int or metadata["catalogue_order"] < 1:
+                raise ValueError(f"{page}: catalogue_order must be a positive integer")
         if "assistance_mode" in fields and metadata["assistance_mode"] not in (
             "manual", "tutor", "collaborator", "agent"
         ):

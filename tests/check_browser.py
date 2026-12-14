@@ -30,6 +30,27 @@ def check_exercises(page, exercises):
                 raise
 
 
+def check_catalogues(page, base):
+    page.goto(base + "projects/")
+    filter_input = page.get_by_placeholder("Filter")
+    project_rows = page.locator("tbody.list tr")
+    expect(project_rows).to_have_count(4)
+    expect(project_rows.first).to_contain_text("Compare two growth curves")
+    filter_input.fill("intermediate")
+    expect(project_rows).to_have_count(2)
+    expect(project_rows.first).to_contain_text("Build an assembly summary")
+    filter_input.fill("threshold rule")
+    expect(project_rows).to_have_count(1)
+    project_rows.first.get_by_role("link", name="From growth curves to a reproducible report").click()
+    expect(page).to_have_url(base + "projects/growth-report.html")
+
+    page.goto(base + "exercises/")
+    page.get_by_placeholder("Filter").fill("assignment, arithmetic")
+    exercise_rows = page.locator("tbody.list tr")
+    expect(exercise_rows).to_have_count(1)
+    expect(exercise_rows.first).to_contain_text("Read a growth curve in R")
+
+
 def check_browser(engine, base):
     browser = engine.launch()
     page = browser.new_page()
@@ -109,6 +130,8 @@ def check_browser(engine, base):
         check_exercises(page, exercises)
         page.get_by_role("link", name=f"Apply it in module {module}").click()
         expect(page).to_have_url(lesson_url + "#apply-it")
+
+    check_catalogues(page, base)
 
     page.close()
     fallback = browser.new_page(java_script_enabled=False)

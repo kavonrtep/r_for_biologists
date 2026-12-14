@@ -1,30 +1,28 @@
 ---
 title: Projects
+listing:
+  id: project-catalogue
+  contents: "*.qmd"
+  type: table
+  fields: [title, difficulty, description]
+  field-display-names:
+    description: What you will do
+  sort: catalogue_order
+  sort-ui: false
+  filter-ui: [title, difficulty, description]
 ---
 
-## Compare two growth curves
+Filter by topic or difficulty, then open a project for its input data, requirements, and expected results.
 
-**Beginner · 35 minutes · Manual and tutor modes.** Use base R to select observations, draw a growth curve, and explain what a threshold crossing tells you. The table contains eight synthetic optical density measurements from two hypothetical cultures. You need R, Git, and the indexing skills introduced in the first lesson.
+```{=html}
+<span id="compare-two-growth-curves"></span>
+<span id="build-an-assembly-summary"></span>
+```
 
-[Download the starter, version 0.1.1 (9.4 KB ZIP)](../downloads/bacterial-growth-0.1.1.zip) · [SHA-256 checksum](../downloads/bacterial-growth-0.1.1.zip.sha256)
+::: {#project-catalogue}
+:::
 
-Extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. Follow the README to make your first Git commit. By the end you should have a script, a labeled figure, and a short interpretation you can reproduce offline.
-
-Return to the same data as you learn functions, plotting, and Quarto. Each checkpoint names the output to save and a check you can run. [Growth project checkpoints](growth-report.qmd)
-
-## Build an assembly summary
-
-**Intermediate · 45 minutes · Manual and collaborator modes.** Start with three synthetic contig lengths, calculate N50 and L50 by hand, then implement and test the same calculation in a command-line script. The project requires base R and works offline.
-
-[Download the assembly starter, version 0.1.1 (8.6 KB ZIP)](../downloads/assembly-qc-0.1.1.zip) · [SHA-256 checksum](../downloads/assembly-qc-0.1.1.zip.sha256)
-
-The [package lesson](../lessons/10-r-packages.qmd) develops this calculation into reusable functions. Inspect the [worked package and Shiny app](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) after writing your own boundary tests.
-
-To compare several assemblies from one input table, use the installed package through the worked driver and check both the CSV and the length plot. [Assembly comparison example](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison)
-
-## Plan a capstone
-
-Start with a small dataset and a result you can verify by hand. Choose growth measurements, assembly contiguity, plant trait ordination, or an interval audit. [Capstone briefs](capstones.qmd)
+## Archived downloads
 
 The [download manifest](../downloads/manifest.json) lists exact file sizes, versions, and SHA-256 checksums for both starters.
 

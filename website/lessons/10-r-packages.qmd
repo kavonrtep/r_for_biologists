@@ -58,7 +58,7 @@ An implementation computes the median contig length. Find an input on which that
 
 ### Turn a requirement into a failing test
 
-Work in your own copy of the course repository. Use the software environment in the [package README](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC). The [assembly starter](../projects/index.qmd#build-an-assembly-summary) supplies a small length table if you want to compare the package with your CLI.
+Work in your own copy of the course repository. Use the software environment in the [package README](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC). The [assembly starter](../projects/assembly-qc.qmd) supplies a small length table if you want to compare the package with your CLI.
 
 A colleague wants the longest contig in the same one-row summary as total length and N50. Call the new column `longest_bp`. Start in `examples/assemblyQC`. Add this case to `tests/testthat/test-metrics.R`. Why does the example put the longest contig second?
 

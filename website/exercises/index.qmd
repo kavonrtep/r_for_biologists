@@ -9,7 +9,7 @@ listing:
   template-params:
     exerciseSetsOnly: true
   sort: path
-  filter-ui: true
+  filter-ui: [title, practice]
   fields: [title, practice]
   page-size: 100
 ---

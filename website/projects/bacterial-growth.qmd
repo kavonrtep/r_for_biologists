@@ -1,0 +1,15 @@
+---
+title: Compare two growth curves
+description: Plot two culture trajectories and find the first observation above a threshold.
+difficulty: Beginner
+catalogue_order: 1
+---
+
+**Beginner · 35 minutes · Manual and tutor modes.** Use base R to select observations, draw a growth curve, and explain what a threshold crossing tells you. The table contains eight synthetic optical density measurements from two hypothetical cultures. You need R, Git, and the indexing skills introduced in the first lesson.
+
+[Download the starter, version 0.1.1 (9.4 KB ZIP)](../downloads/bacterial-growth-0.1.1.zip) · [SHA-256 checksum](../downloads/bacterial-growth-0.1.1.zip.sha256)
+
+Extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. Follow the README to make your first Git commit. By the end you should have a script, a labeled figure, and a short interpretation you can reproduce offline.
+
+Return to the same data as you learn functions, plotting, and Quarto. Each checkpoint names the output to save and a check you can run. [Growth project checkpoints](growth-report.qmd)
+

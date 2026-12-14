@@ -11,4 +11,4 @@ If you are new to R, [check your setup](setup/index.qmd) and try the first conso
 
 ## Course status
 
-The [first lesson](lessons/01-r-fundamentals.qmd), [practice exercises](exercises/growth-vectors.qmd), and [downloadable starter](projects/index.qmd) are available for review.
+The [first lesson](lessons/01-r-fundamentals.qmd), [practice exercises](exercises/growth-vectors.qmd), and [downloadable starter](projects/bacterial-growth.qmd) are available for review.
