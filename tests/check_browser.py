@@ -74,6 +74,23 @@ def check_narrow_layout(browser, base):
     page.close()
 
 
+def check_workshop_download(page, base):
+    page.goto(base + "lessons/10-r-packages.html")
+    with page.expect_download() as downloaded:
+        page.get_by_role("link", name="assembly workshop", exact=True).click()
+    archive = downloaded.value
+    filename = "assembly-workshop-0.1.0.zip"
+    assert archive.suggested_filename == filename
+    digest = hashlib.sha256(archive.path().read_bytes()).hexdigest()
+    checksum = page.request.get(base + "downloads/" + filename + ".sha256")
+    assert checksum.ok and checksum.text().split() == [digest, filename]
+    with tempfile.TemporaryDirectory(prefix="assembly workshop ") as workspace:
+        with ZipFile(archive.path()) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "check_setup.R"],
+                       cwd=Path(workspace) / "assembly-workshop", check=True)
+
+
 def check_browser(engine, base):
     browser = engine.launch()
     page = browser.new_page()
@@ -156,6 +173,7 @@ def check_browser(engine, base):
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)
+    check_workshop_download(page, base)
 
     page.close()
     fallback = browser.new_page(java_script_enabled=False)

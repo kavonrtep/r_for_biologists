@@ -35,7 +35,7 @@ data.frame(rank = seq_along(bp), length_bp = bp, covered_bp = cumsum(bp))
 # covered_bp: 6, 11, 14, 16
 ```
 
-Read the cumulative column and predict the result if the shortest contig were omitted. Using the [worked package and installation instructions](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC), compare `assemblyQC::assembly_stats(bp)` with your hand calculation. A test such as `stopifnot(assemblyQC::n50(bp) == 5)` records the expected value independently of the algorithm. The next example examines the exact-half boundary.
+Read the cumulative column and predict the result if the shortest contig were omitted. Using the [assembly workshop and installation instructions](../projects/assembly-qc.qmd), compare `assemblyQC::assembly_stats(bp)` with your hand calculation. A test such as `stopifnot(assemblyQC::n50(bp) == 5)` records the expected value independently of the algorithm. The next example examines the exact-half boundary.
 
 ## Worked example
 
@@ -60,9 +60,9 @@ An implementation computes the median contig length. Find an input on which that
 
 ### Turn a requirement into a failing test
 
-Work in your own copy of the course repository. Use the software environment in the [package README](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC). The [assembly starter](../projects/assembly-qc.qmd) supplies a small length table if you want to compare the package with your CLI.
+Download and extract the [assembly workshop](../downloads/assembly-workshop-0.1.0.zip). Open its folder in Positron and follow the README to run the setup check and activate the software environment. The [assembly starter](../projects/assembly-qc.qmd) supplies a small length table if you want to compare the package with your CLI.
 
-A colleague wants the longest contig in the same one-row summary as total length and N50. Call the new column `longest_bp`. Start in `examples/assemblyQC`. Add this case to `tests/testthat/test-metrics.R`. Why does the example put the longest contig second?
+A colleague wants the longest contig in the same one-row summary as total length and N50. Call the new column `longest_bp`. Start in the `assemblyQC/` directory inside your workshop folder. Add this case to `tests/testthat/test-metrics.R`. Why does the example put the longest contig second?
 
 ```{.r}
 test_that("the summary reports the longest input contig in bases", {
@@ -76,7 +76,7 @@ From the package directory run `Rscript -e 'testthat::test_local()'`. Read the f
 
 ### Make the change available to a second R session
 
-Update the roxygen `@return` text and add an `@examples` call for your changed output. From the package directory run `Rscript -e 'roxygen2::roxygenise()'`. Then run these commands from its parent directory, `examples/`:
+Update the roxygen `@return` text and add an `@examples` call for your changed output. From the package directory run `Rscript -e 'roxygen2::roxygenise()'`. Then run these commands from the workshop root, the parent directory of `assemblyQC/`.
 
 ```bash
 R CMD build assemblyQC
@@ -87,6 +87,6 @@ Rscript --vanilla -e 'print(assemblyQC::assembly_stats(c(3, 11, 6, 8)))'
 
 Look for 4 contigs, 28 total bases, N50 of 8 bp, L50 of 2, and a longest contig of 11 bp. Explain why a longer contig alone cannot establish that its sequence was assembled correctly. Keep the installed package for the next lesson.
 
-To see how a caller applies the same package function to more than one assembly, run the [worked command-line comparison](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison) from a clean session. Predict which output changes when the cutoff moves from 1 to 5 bp.
+To see how a caller applies the same package function to more than one assembly, open the README in the workshop’s `assembly-comparison/` directory and follow its commands from a clean session. Predict which output changes when the cutoff moves from 1 to 5 bp.
 
 Original lecture material · [N50 and L50 in the original CLI lecture](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)

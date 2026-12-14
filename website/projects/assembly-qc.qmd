@@ -11,5 +11,7 @@ catalogue_order: 2
 
 The [package lesson](../lessons/10-r-packages.qmd) develops this calculation into reusable functions. Inspect the [worked package and Shiny app](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) after writing your own boundary tests.
 
+For modules 10 and 11, use the separate workshop archive. It contains the editable R package, the Shiny example, and the command-line comparison. Open the extracted folder and follow its README to install the workshop dependencies. [Download the assembly workshop, version 0.1.0](../downloads/assembly-workshop-0.1.0.zip) · [SHA-256 checksum](../downloads/assembly-workshop-0.1.0.zip.sha256)
+
 To compare several assemblies from one input table, use the installed package through the worked driver and check both the CSV and the length plot. [Assembly comparison example](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison)
 

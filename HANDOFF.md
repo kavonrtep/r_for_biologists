@@ -8,7 +8,7 @@ The [capstone briefs](website/projects/capstones.qmd) are linked from modules 6 
 
 The student-facing update brings searchable project and exercise catalogues, direct starter pages, and student setup and debugging guides. Lessons show their objectives, prerequisites, review status, and activity estimates. The lesson sidebar groups all 12 modules and provides previous and next links. Lessons 6–9 pair optional tutor or collaborator work with independent checks. Modules 4–6 share a five-plant exercise that goes from two TSV downloads to an audited join, a faceted figure, and a paired Quarto report. [Lessons](website/lessons/index.qmd) · [Projects](website/projects/index.qmd) · [Student setup](website/setup/index.qmd) · [Reference](website/reference/index.qmd)
 
-The teaching preview includes paired model diagnostics, multiple testing, a simulated DESeq2 walkthrough, and hand-checked FASTA, interval, and tree exercises. Deployment validates the contents and size of the public site. The [instructor review](docs/teaching-release-review.md) gathers the decisions still needed for a classroom release. Learner timing, the student VPS check, and pilot-driven enhancements remain deferred.
+The teaching preview includes paired model diagnostics, multiple testing, a simulated DESeq2 walkthrough, and hand-checked FASTA, interval, and tree exercises. Modules 10–11 use a standalone assembly workshop download with an editable package, the app, and the command-line comparison. Deployment validates the contents and size of the public site. The [instructor review](docs/teaching-release-review.md) gathers the decisions still needed for a classroom release. Learner timing, the student VPS check, and pilot-driven enhancements remain deferred.
 
 ## Verified work
 

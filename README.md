@@ -58,7 +58,7 @@ See the [implementation plan](IMPLEMENTATION_PLAN.md), [course requirements](PRD
 
 ## Teaching materials and releases
 
-All twelve lesson drafts are under `website/lessons/`. Run `python3 scripts/check_examples.py` to execute each lesson's worked R blocks in a clean session. The first three lessons include interactive practice and local alternatives. Both project archives are built from the allowlists in `manifests/projects.yml`. Advanced package and Shiny dependencies have a separate environment in `examples/environment.yml`.
+All twelve lesson drafts are under `website/lessons/`. Run `python3 scripts/check_examples.py` to execute each lesson's worked R blocks in a clean session. The first three lessons include interactive practice and local alternatives. The student starters and worked assembly workshop are built from the allowlists in `manifests/projects.yml`. Advanced package and Shiny dependencies have a separate environment in `examples/environment.yml`.
 
 The course uses Positron. For the planned Debian student hosts, see the [VPS sizing, setup, and acceptance guide](docs/vps-requirements.md). Before a classroom release, complete the [student environment pilot](docs/student-environment-pilot.md) and use the [teaching release review](docs/teaching-release-review.md) to review lesson scope, data attribution, and assessment expectations. For an approved release, tag the reviewed commit with a version such as `course-v0.1.0`, then run **Release versioned student projects** on main with that tag. The workflow builds from the tag and publishes ZIPs with checksums.
 
