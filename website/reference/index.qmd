@@ -4,6 +4,11 @@ title: Reference
 
 [Original course lectures by module](original-lessons.qmd) pairs the current sequence with the original slide sources and examples.
 
+For common checks, open the guide for the work you are doing.
+
+- [Read, debug, and rerun R code](r-workflow.qmd) covers object types, R help, boundary tests, and clean-session runs.
+- [Ask for help and verify changes](review-assistance.qmd) shows the four assistance modes and how to review a proposed edit.
+
 ## Select observations with a logical condition
 
 These three values are simulated optical density readings. Predict which values exceed 0.2 before running the example.

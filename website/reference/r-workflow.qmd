@@ -1,0 +1,40 @@
+---
+title: Read, debug, and rerun R code
+---
+
+Use these checks from a fresh R session when an example gives an unexpected result or when you need to verify a change before committing it.
+
+## Inspect the object before changing the expression
+
+| Question | R command | What to look for |
+|---|---|---|
+| What kind of object did I get? | `str(x)` | Types, names, nested objects, and a few values. |
+| How many values or rows does it contain? | `length(x)` or `dim(x)` | For a data frame, `length(x)` counts columns. `nrow(x)` counts observations stored as rows. |
+| Does it contain missing values? | `anyNA(x)` | `TRUE` means at least one value is missing. For a table, inspect the relevant column next. |
+| Can I use a sample ID as a key? | `anyDuplicated(x$id)` | Zero means no repeated values. A positive integer gives the first duplicate position. Check for missing IDs separately. |
+
+For example, `x <- data.frame(id = c("01", "02", "03"), cm = c(4, NA, 12))` stores three rows and two columns. Try `str(x)` and `length(x)`. What would change if you removed the quotes around the IDs before constructing the column?
+
+## Find and read help inside R
+
+Use `?mean` to check the arguments and examples for a function you already know by name. Use `help.search("missing values")` if you know the topic. This searches the help pages available to your R installation. Once a package is installed, an expression such as `utils::read.delim()` identifies exactly which package provides the function. Use `help("read.delim", package = "utils")` to check what separator and header conventions it assumes.
+
+When a package cannot be found, run `R.home()` and `.libPaths()` in the session that reported the error. Compare them with the same commands in the terminal R session where you installed the package. If the two sessions see different environments, activate the environment for the project and select the corresponding R interpreter in your IDE before trying another install. [Course setup](../setup/index.qmd#scientific-computing-and-reports)
+
+## Predict a value and make the prediction executable
+
+Suppose a table of heights is meant to contribute only observations above 8 cm. In the example above, both an absent height and a height of exactly 8 cm should be excluded. Compute the expected IDs before testing the expression.
+
+```r
+x <- data.frame(id = c("01", "02", "03", "04"), cm = c(4, NA, 12, 8))
+selected <- x$id[!is.na(x$cm) & x$cm > 8]
+stopifnot(identical(selected, "03"))
+```
+
+Remove `!is.na(x$cm) &` and rerun. R carries `NA` into the logical index, so the resulting vector contains both `NA` and `"03"`. Restore that part, then replace `>` with `>=`. This time `"04"` appears. The test catches two failures because each input row has a role. When a check fails, print the condition vector and compare it with your prediction before changing the code. [Functions and tests](../lessons/03-functions-testing.qmd)
+
+## Reproduce the result in a fresh session
+
+Save the input import and analysis in scripts using paths relative to the project folder. Close the current R session. In a terminal at the project root, run `Rscript --vanilla` followed by your script path. For a report, run `quarto render` followed by the `.qmd` path. If a previously working script now reports that an object is missing, find the command that created it in the interactive session and put it before its first use in the script.
+
+Record the exact command, input paths, and expected outputs in the README. Use `sessionInfo()` to record the R and loaded package versions when documenting an analysis. Tell a reviewer which dependency environment you used so they can rerun your code independently. [Quarto reporting lesson](../lessons/06-statistics-reporting.qmd)

@@ -6,38 +6,46 @@ title: Setup
 
 For browser practice, open the [first lesson](../lessons/01-r-fundamentals.qmd) and follow its exercise link. You can try the three tasks before installing anything.
 
-## Work on the local test machine
+## Set up R and Git for local work
 
-Use the installed Positron and course R environment for current lessons. On the prepared test host, open the growth project from the course repository with `positron .pilot/bacterial-growth`, then continue to [Check the downloaded project](#check-the-downloaded-project).
-
-For a standalone installation, you need R and Git on the computer running the analysis. If you have Conda and need a local environment, run these commands in a **terminal**:
+For the first project, use R 4.5 or later, Git, and an editor such as Positron. If your instructor has already provided an R installation, use it for the first check. If you have Conda and need a local environment, run these commands in a terminal.
 
 ```bash
 conda create -n r-growth --override-channels -c conda-forge r-base=4.5.3 git
 conda activate r-growth
 ```
 
-Open R by typing `R --vanilla` in that terminal. At the **R prompt** (`>`), enter:
+In that terminal, run `Rscript --version` and `git --version`. Open R with `R --vanilla`. At the R prompt (`>`), enter the following expression.
 
 ```r
 mean(c(2, 4, 6))
 # [1] 4
 ```
 
+Check this in your Positron R console as well. If the two sessions differ, run `R.home()` in each to see which installation is active. Select the course interpreter in Positron before running the project.
+
 ## Check the downloaded project
 
-1. If you have not already extracted it, download the [growth starter](../projects/index.qmd) and extract the ZIP on the machine running R. Open the extracted `bacterial-growth` directory in Positron.
+1. If you have not already extracted it, download the [growth starter](../projects/bacterial-growth.qmd) and extract the ZIP on the machine running R. Open the extracted `bacterial-growth` directory in Positron.
 2. In the **R console**, run `file.exists("data/growth.tsv")`. Expect `TRUE`. If you see `FALSE`, use `getwd()` to inspect the working directory. Reopen the folder that contains `TASKS.md`.
 3. In a **terminal** in the same folder, run `Rscript --vanilla scripts/check_setup.R`. Look for “Eight observations are ready.”
 4. Run `Rscript --vanilla scripts/explore.R` and check the first row. Culture A starts at 0 minutes with an OD600 of 0.10. Follow the starter README to make your first Git commit, then open `TASKS.md`.
 
-If you installed R with Conda and your terminal cannot find `Rscript`, run `conda activate r-growth` in that terminal. To build the course website or render reports, use the [authoring environment](https://github.com/kavonrtep/r_for_biologists#readme).
+If you installed R with Conda and your terminal cannot find `Rscript`, run `conda activate r-growth` in that terminal. Use the [R workflow reference](../reference/r-workflow.qmd) to check files, objects, and tests from a fresh session.
 
-## Working with a tutor
+## Scientific computing and reports
 
-Each task names an assistance mode. In **manual** mode, write and explain the code yourself. In **tutor** mode, first run your attempt, then ask for a hint or an explanation of the error. In **collaborator** mode, you can request help with a selected function or test. In **agent** mode, supply the scientific question, allowed changes, and acceptance checks before delegating work. Inspect the diff and run your own test afterwards.
+Add the environment for the task you are doing. Run setup commands from the course repository root when they mention `examples/`.
 
-Use only the exercise folder and its public teaching data with an assistant. Keep credentials and unpublished research out of prompts. You can complete the first project using R help and the hints in the task sheet.
+| Task | Where to start | First check |
+|---|---|---|
+| Render a Quarto report | Use Quarto and the R reporting packages from the course environment. [Setup commands](https://github.com/kavonrtep/r_for_biologists#readme) | Run `quarto --version`, then render the small example in [module 6](../lessons/06-statistics-reporting.qmd#build-the-report-from-the-calculation). |
+| Run the Bioconductor examples | Create the `r-course-bioinformatics` environment for Biostrings and GenomicRanges. [Environment and commands](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) | Run `examples/bioinformatics/checks.R` with R in that environment. Check the printed package versions. |
+| Work on the package or launch Shiny | Create the `r-course-software` environment and install the worked package. [Package README](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) | In a fresh R session, run `assemblyQC::assembly_stats(c(2, 8, 10))` and check for 20 total bases. |
+
+## Working with an assistant
+
+Start in your extracted project folder. Follow the assistance mode named by the task and verify results yourself. The guide includes an equivalent workflow using R help and your own tests. [Assistance modes and review](../reference/review-assistance.qmd)
 
 ## Later, connect to the classroom VPS
 

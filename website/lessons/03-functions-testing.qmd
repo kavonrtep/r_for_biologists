@@ -67,7 +67,7 @@ Try [three checked exercises](../exercises/function-checks.qmd) before continuin
 
 ## Apply it
 
-Save the function and three stopifnot checks in a script. Name it `counts.R` and run `Rscript --vanilla counts.R` from its directory. A successful `stopifnot()` is silent. Deliberately change one expected count and confirm that the script stops at that check. Ask a tutor to explain an error after checking the inputs.
+Save the function and three stopifnot checks in a script. Name it `counts.R` and run `Rscript --vanilla counts.R` from its directory. A successful `stopifnot()` is silent. Deliberately change one expected count and confirm that the script stops at that check. Ask a tutor to explain an error after checking the inputs, or trace the inputs and expected value yourself. [Debugging and clean-session checks](../reference/r-workflow.qmd#predict-a-value-and-make-the-prediction-executable)
 
 If you completed the first growth project, reuse its data for a second function and test it at the cutoff and with no qualifying observation. [Growth function checkpoint](../projects/growth-report.qmd#turn-the-rule-into-a-function)
 

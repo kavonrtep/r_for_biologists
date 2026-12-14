@@ -11,7 +11,7 @@ objectives:
 status: draft
 ---
 
-Choose an analysis question and write an input contract and acceptance test before delegating any implementation. Keep the final explanation and scientific judgment your own.
+Choose an analysis question and write an input contract and acceptance test before delegating any implementation. Keep the final explanation and scientific judgment your own. [Assistance modes and review](../reference/review-assistance.qmd)
 
 ## Turn a scientific question into a testable specification
 
