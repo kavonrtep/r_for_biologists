@@ -66,4 +66,22 @@ Write a methods note giving the height and leaf-width units, the scaling choice,
 
 Before asking for a review, predict the IDs and habitat labels you should see after reordering the input. Ask a reviewer to find any step that assumes matching row order. For an independent review, trace one plant ID through the input table, the score matrix, and the CSV, or rerun the supplied test after changing the row order again.
 
+## Audit an expression count workflow
+
+In this optional extension, use a small simulated RNA-seq count matrix. Each column represents one sample from one hypothetical plant. The sample table assigns each plant to sun or shade. Each feature row represents a separate count outcome. The six samples are independent by construction, and the feature names are invented placeholders.
+
+Save the script and environment file in a new project directory. Put the two tables in a `data/` subdirectory. You can run the worked example offline after creating the environment. [Analysis script](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/analyse.R) · [Environment file](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/environment.yml) · [Count table](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/data/counts.tsv) · [Sample table](https://raw.githubusercontent.com/kavonrtep/r_for_biologists/main/examples/plant-counts/data/samples.tsv)
+
+```bash
+conda env create -f environment.yml
+conda activate r-course-counts
+Rscript --vanilla analyse.R data/counts.tsv data/samples.tsv results.csv
+```
+
+**Manual check.** Start by predicting which condition belongs to L01. The first metadata row belongs to L04. Count columns and metadata rows have to describe samples in the same order. Open the script and locate the check for matching ID sets and the reordering step that comes before the model. The fitting step takes raw whole counts. It accounts for differences in library size and estimates the variation of counts across samples. [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
+
+In `c("condition", "sun", "shade")`, sun is the numerator. In the export, a positive log2 fold change means higher estimated counts in sun after normalization. Expect F001 to have a positive estimate, F004 a negative estimate, and the all-zero row F121 to have a missing adjusted p-value. Interpret the sign and magnitude and report the adjusted p-value alongside them. The estimates from this artificial input describe the simulation. [Multiple-testing example](06-statistics-reporting.qmd#adjust-a-family-of-tests-together)
+
+**Collaborator option.** Write down what should happen when you shuffle the metadata rows or replace one ID with an unmatched ID. Then ask for a review of the validation code. You can also run the supplied checks yourself and explain which line catches each failure. For a second review, predict the directions of the two feature estimates after reversing the contrast. [Walkthrough and check script](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/plant-counts)
+
 Original lecture material · [PCA in the original expression analysis](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html) · [Command-line scripts](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)

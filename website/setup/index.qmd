@@ -41,6 +41,7 @@ Add the environment for the task you are doing. Run setup commands from the cour
 |---|---|---|
 | Render a Quarto report | Use Quarto and the R reporting packages from the course environment. [Setup commands](https://github.com/kavonrtep/r_for_biologists#readme) | Run `quarto --version`, then render the small example in [module 6](../lessons/06-statistics-reporting.qmd#build-the-report-from-the-calculation). |
 | Run the Bioconductor examples | Create the `r-course-bioinformatics` environment for Biostrings and GenomicRanges. [Environment and commands](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) | Run `examples/bioinformatics/checks.R` with R in that environment. Check the printed package versions. |
+| Try the optional expression count workflow | Install DESeq2 in its own `r-course-counts` environment. [Module 9 walkthrough](../lessons/09-complex-analysis.qmd#audit-an-expression-count-workflow) | Run the example and compare the signs for F001 and F004. |
 | Work on the package or launch Shiny | Create the `r-course-software` environment and install the worked package. [Package README](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) | In a fresh R session, run `assemblyQC::assembly_stats(c(2, 8, 10))` and check for 20 total bases. |
 
 ### Table and plotting packages for modules 4 and 5

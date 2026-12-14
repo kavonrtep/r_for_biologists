@@ -1,0 +1,23 @@
+name: Check the plant count example
+on:
+  push:
+    branches: [main]
+    paths: ['examples/plant-counts/**', '.github/workflows/plant-counts.yml']
+  pull_request:
+    paths: ['examples/plant-counts/**', '.github/workflows/plant-counts.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: examples/plant-counts/environment.yml
+          activate-environment: r-course-counts
+      - shell: bash -el {0}
+        run: cd examples/plant-counts && Rscript --vanilla check.R
