@@ -43,6 +43,16 @@ Add the environment for the task you are doing. Run setup commands from the cour
 | Run the Bioconductor examples | Create the `r-course-bioinformatics` environment for Biostrings and GenomicRanges. [Environment and commands](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) | Run `examples/bioinformatics/checks.R` with R in that environment. Check the printed package versions. |
 | Work on the package or launch Shiny | Create the `r-course-software` environment and install the worked package. [Package README](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC) | In a fresh R session, run `assemblyQC::assembly_stats(c(2, 8, 10))` and check for 20 total bases. |
 
+### Table and plotting packages for modules 4 and 5
+
+If `dplyr`, `tidyr`, `stringr`, or `ggplot2` is missing from your course R session, you can use a separate Conda environment. Run the following in a terminal and select its R interpreter in Positron. The paired reporting step reads the exported CSV with base R.
+
+```bash
+conda create -n r-course-tables --override-channels -c conda-forge \
+  r-base=4.5.3 r-dplyr r-tidyr r-stringr r-ggplot2
+conda activate r-course-tables
+```
+
 ## Working with an assistant
 
 Start in your extracted project folder. Follow the assistance mode named by the task and verify results yourself. The guide includes an equivalent workflow using R help and your own tests. [Assistance modes and review](../reference/review-assistance.qmd)

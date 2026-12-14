@@ -77,6 +77,26 @@ Write a Quarto report with one small table, the estimate and units, the number o
 
 After rendering your report, ask why pairing can change the standard deviation even when the mean is unchanged. For an independent check, sort the before and after values by plant ID yourself, then compare the four differences with the report table. Keep your conclusion in your own words.
 
+## Report the visit study
+
+Use the validated visit CSV from module 4 and the figure from module 5. Match by plant before subtracting. With the provided table, an `NA` in either visit carries through to the plant's difference. Keep the incomplete plant in the table so the report can state how many plants contributed to the paired estimate. [Prepare the data](04-data-wrangling.qmd#reshape-a-table-without-losing-visits) · [Plot the visits](05-visualization.qmd#plot-the-same-plants-across-visits)
+
+```{.r}
+visits <- read.csv("plant-visits-long.csv", colClasses = c(plant = "character"))
+stopifnot(!anyDuplicated(visits[c("plant", "day")]))
+baseline <- subset(visits, day == 0, select = c(plant, cm))
+followup <- subset(visits, day == 7, select = c(plant, cm))
+pairs <- merge(baseline, followup, by = "plant", suffixes = c("_day0", "_day7"), all = TRUE)
+pairs$change_cm <- pairs$cm_day7 - pairs$cm_day0
+pairs
+c(plants = nrow(pairs), complete = sum(!is.na(pairs$change_cm)),
+  mean_change_cm = mean(pairs$change_cm, na.rm = TRUE))
+```
+
+**Manual check.** Predict the difference for one plant and confirm it using its two recorded heights. Find the plant with no calculated change. The mean paired change is 2 cm across four complete plants out of five. Compare it with the difference of the two visits’ available-case means. Write down who contributes to each mean before deciding which result answers the paired question.
+
+In your Quarto report, use the code above to reproduce the five-row table. Include the figure and mention that P05 lacks a follow-up height. Report the mean change in centimetres, the number of complete plants, and one limitation. Explain why this observational example with invented data cannot isolate a habitat effect. Convert your report into a clean-session check by rendering it again from a terminal in the project directory.
+
 ## Start a capstone specification
 
 Choose a question you can answer with a small data set and a result you can verify by hand. Record the input source, the unit of observation, the desired output, one failure case, and the command a reviewer will run. If you choose the growth data, draft a report that compares two threshold rules and plans a check of one culture by hand. [Growth report](../projects/growth-report.qmd) · [Capstone briefs](../projects/capstones.qmd)

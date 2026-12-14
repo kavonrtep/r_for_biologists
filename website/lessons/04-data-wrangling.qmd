@@ -7,6 +7,7 @@ prerequisites:
 - functions-testing
 objectives:
   - Identify the observation unit and key in each table before joining.
+  - Reshape a visit table while retaining the plant and day that identify each row.
   - Check for missing matches and duplicated keys.
   - Explain how a duplicated key changes a grouped summary.
 status: draft
@@ -73,5 +74,49 @@ Calculate the light-group mean from `expanded`. B's reading of 0.3 now enters tw
 ## Apply it
 
 Return to the validated `joined` table. Use `table(joined$group)` to check the counts. Export a CSV with one row per group, its count, and its mean. Check that the light row contains two samples and a mean of 0.35.
+
+## Reshape a table without losing visits
+
+A field sheet often puts visits in separate columns because it is easy to enter one row per plant. For a plot of height over time, each point needs a day and a height in the same row. **Wide** means the visits are spread across columns. **Long** means that each row is one plant on one scheduled visit. In the long table, both the plant ID and the day identify a row.
+
+Download both TSV files into the same folder and set that folder as the project root. They contain invented records for five plants. The two visit columns give height in centimetres on days 0 and 7. P05 has a scheduled day-7 visit with an unavailable height. A second table gives one habitat per plant. The field sheet used lower-case IDs and the habitat table used upper-case IDs for the same plants. [Height readings](../assets/plant-visits/heights.tsv) · [Habitat records](../assets/plant-visits/habitat.tsv) · [Package setup](../setup/index.qmd#table-and-plotting-packages-for-modules-4-and-5)
+
+```{.r}
+wide <- read.delim("heights.tsv", colClasses = c(plant = "character"))
+habitat <- read.delim("habitat.tsv", colClasses = c(plant = "character"))
+
+normalize_id <- function(ids) stringr::str_to_upper(stringr::str_trim(ids))
+wide <- wide |> dplyr::mutate(plant = normalize_id(plant))
+habitat <- habitat |> dplyr::mutate(plant = normalize_id(plant))
+stopifnot(!anyNA(wide$plant), all(nzchar(wide$plant)), !anyDuplicated(wide$plant),
+          !anyNA(habitat$plant), all(nzchar(habitat$plant)), !anyDuplicated(habitat$plant))
+
+visits <- wide |>
+  tidyr::pivot_longer(c(day_0, day_7), names_to = "day", names_prefix = "day_",
+                      names_transform = list(day = as.integer), values_to = "cm")
+stopifnot(nrow(visits) == 2 * nrow(wide), !anyDuplicated(visits[c("plant", "day")]),
+          all(visits$plant %in% habitat$plant))
+visits <- visits |> dplyr::left_join(habitat, by = "plant", relationship = "many-to-one")
+```
+
+`names_to` names the visit column and `values_to` names the measurement column. Removing `day_` and converting the remaining text to an integer makes the day usable as an x-coordinate. Predict the two rows for P05 and check them in `visits`. Both scheduled visits should be present. The day-7 `cm` value should still be `NA`.
+
+In this dataset, normalizing the ID case follows the input specification. Before applying the same rule elsewhere, check whether case has meaning for those IDs. Duplicate checks after normalization can catch two source codes that collapse to the same value. In a many-to-one join, the left table can contain two visits to P05, and the right table must supply at most one habitat for that plant. The separate membership check also catches visits whose ID has no habitat match.
+
+## Count scheduled visits and observed heights
+
+`n()` counts rows in each group. Summing `!is.na(cm)` counts rows with a recorded height. Keep both counts as part of the summary so a mean with a changing denominator stays visible.
+
+```{.r}
+visit_summary <- visits |>
+  dplyr::group_by(habitat, day) |>
+  dplyr::summarise(scheduled = dplyr::n(), measured = sum(!is.na(cm)),
+                   mean_cm = if (any(!is.na(cm))) mean(cm, na.rm = TRUE) else NA_real_,
+                   .groups = "drop")
+visit_summary
+write.csv(visits, "plant-visits-long.csv", row.names = FALSE)
+```
+
+**Manual check.** Predict the scheduled count, measured count, and mean for the shade group at day 7. The result should be three visits, two observed heights, and a mean of 9 cm. Change one habitat ID in a copy to an unrecognized value and check which assertion catches it. Keep the validated `plant-visits-long.csv` for plotting in the next lesson. [Plot the visits](05-visualization.qmd#plot-the-same-plants-across-visits)
 
 Original lecture material · [Tidyverse verbs](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse.html) · [Worked table analysis](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse_example.html)

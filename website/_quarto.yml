@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - downloads/**
+    - assets/plant-visits/**
 
 filters:
   - _lesson-context.lua
