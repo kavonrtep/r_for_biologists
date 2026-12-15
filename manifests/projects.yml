@@ -21,6 +21,16 @@ projects:
       - data/raw/plate_layout.tsv
       - data/raw/germination_counts.csv
       - scripts/check_setup.R
+  - id: cpg-islands
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/raw/contig_7.fa
+      - scripts/check_setup.R
   - id: assembly-qc
     version: 0.1.1
     files:
