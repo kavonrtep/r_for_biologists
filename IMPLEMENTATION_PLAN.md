@@ -17,7 +17,7 @@ PRD v1.1 (14 December 2026) reopens the teaching readiness of M2–M4. The infra
 | 1 | B20 | Concept inventory and revised curriculum approved | Done 14 December 2026 |
 | 2 | B21 | Start-here page, home course map, glossary, single setup route | Done 14 December 2026; both environments created and checked locally |
 | 3 | B22 | Module 01 pilot in the full module contract | Done 15 December 2026; approved by the instructor ([review note](docs/reviews/module-01.md)) |
-| 4 | B23–B26 | Remaining core modules, one per change, each with a teaching-depth review | B23 module 02 written 15 December 2026, waiting for review ([review note](docs/reviews/module-02.md)); 03–05 next |
+| 4 | B23–B26 | Remaining core modules, one per change, each with a teaching-depth review | B23 module 02 and B24 module 03 written 15 December 2026, waiting for review ([module 02](docs/reviews/module-02.md), [module 03](docs/reviews/module-03.md)); 04–05 next |
 | 5 | B27–B28 | Extension modules | Waiting for core modules |
 
 Classroom access changed on 14 December 2026 from remote desktop to Positron Remote SSH with instructor-issued keys ([decision](docs/decisions/0002-classroom-server-ssh.md), [server guide](docs/vps-requirements.md)). The setup page now leads with the server connection. Server testing is deferred by the instructor until later in the term preparation. Until then, the instructor's Linux workstation is the fallback server. A Linux client test, a Windows test after the university installs Positron, and the open checks in the server guide remain pending.

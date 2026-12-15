@@ -152,25 +152,27 @@ Written in the full module contract on 15 December 2026 (B23) and waiting for th
 
 Question thread: does a threshold rule behave correctly at its boundary and on every sample?
 
+Written in the full module contract on 15 December 2026 (B24) and waiting for the instructor's review ([review note](reviews/module-03.md)). The legacy per-gene expression assignment becomes the case study (salt-treated *Arabidopsis* roots instead of the legacy gender comparison); the legacy CpG island exercise and assignment become the module assignment. The legacy heatmap and histogram are left to module 05.
+
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| `if`, `else if`, `else`; single vs vectorised conditions; `ifelse()` | W | ◐ | L03 | `ifelse` is absent. |
-| `&&`/`||` vs `&`/`|` | R | — | L03 | |
-| `for` loops: `seq_along`, preallocation, accumulating results | W | ◐ | L03 | |
-| `while`, `repeat`, `break`, `next` | R | — | L03 | |
-| Nested loops (e.g. sliding windows over a sequence) | R | — | L03 | Legacy CpG island exercise. |
-| Vectorised alternatives to loops and why they are faster | W | ◐ | L03 | |
-| The apply concept: applying one function to each element, row or group | W (simple cases: `sapply` or `lapply` over a vector or list, `apply` over matrix rows or columns with an existing function), R (`vapply`, `tapply`, `mapply`, anonymous functions) | ◐ | L03 | Explain the concept thoroughly. Present tidyverse equivalents (grouped `summarise`, `across`, purrr `map`) as the preferred style from 04 onward. Only `vapply` appears now. |
+| `if`, `else if`, `else`; single vs vectorised conditions; `ifelse()` | W | ✓ | L03 | |
+| `&&`/`||` vs `&`/`|` | R | ✓ | L03 | |
+| `for` loops: `seq_along`, preallocation, accumulating results | W | ✓ | L03 | |
+| `while`, `repeat`, `break`, `next` | R | ✓ | L03 | |
+| Nested loops (e.g. sliding windows over a sequence) | R | ✓ | L03 | Legacy CpG island exercise; the assignment scans a contig. |
+| Vectorised alternatives to loops and why they are faster | W | ✓ | L03 | |
+| The apply concept: applying one function to each element, row or group | W (simple cases: `sapply` or `lapply` over a vector or list, `apply` over matrix rows or columns with an existing function), R (`vapply`, `tapply`, `mapply`, anonymous functions) | ✓ | L03 | Explain the concept thoroughly. Present tidyverse equivalents (grouped `summarise`, `across`, purrr `map`) as the preferred style from 04 onward. |
 | Writing functions: arguments, defaults, return values, explicit `return()` | W | ✓ | L03 | |
-| Scope: local variables, function environment, why globals are risky | R | ◐ | L03 | |
-| Input validation: `stopifnot`, `stop`, `warning`, `match.arg` | W | ◐ | — | |
-| Handling errors: `tryCatch` | A | — | — | |
-| Debugging: reading errors, `print` tracing, `traceback()`, `browser()`, IDE breakpoints | R | ◐ | L03 | Reading error messages is W (module 01). The debugging tools are not examined without AI. |
+| Scope: local variables, function environment, why globals are risky | R | ✓ | L03 | |
+| Input validation: `stopifnot`, `stop`, `warning`, `match.arg` | W | ✓ | — | |
+| Handling errors: `tryCatch` | A | ✓ | — | |
+| Debugging: reading errors, `print` tracing, `traceback()`, `browser()`, IDE breakpoints | R | ✓ | L03 | Reading error messages is W (module 01). The debugging tools are not examined without AI. |
 | Tests: expected values computed independently, boundary and empty cases | W | ✓ | — | A strength of the current draft. |
-| Timing code: `system.time()` | A | — | L03 (Assignment_3) | |
-| Applying functions to expression data (per-gene statistics) | R | — | L03 | Legacy biological application. |
-| *Thread:* run a script with `Rscript --vanilla`, see output in a terminal | W | ◐ | L08 | |
-| *Thread:* ask a tutor to explain, not solve; compare two implementations | R | ◐ | LP | |
+| Timing code: `system.time()` | A | ✓ | L03 (Assignment_3) | |
+| Applying functions to expression data (per-gene statistics) | R | ✓ | L03 | The case study: one t-test per gene with `apply()`. |
+| *Thread:* run a script with `Rscript --vanilla`, see output in a terminal | W | ✓ | L08 | |
+| *Thread:* ask a tutor to explain, not solve; compare two implementations | R | ✓ | LP | |
 
 ### 04 · Tidy data and the tidyverse
 
