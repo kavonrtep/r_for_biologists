@@ -1,0 +1,238 @@
+---
+title: "Case study: is the sos1 mutant more sensitive to salt?"
+subtitle: "Module 2 · Case study"
+description: "Import a semicolon-separated root-length file with comments, decimal commas and missing values; find and fix duplicated, mistyped and padded sample identities; compare relative root growth; export the cleaned table."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+This case study takes a realistic file from a colleague through every step of module 2: look at the raw text, import it with the right settings, check it, clean it in code, answer the question, and write a cleaned table that keeps every sample identity intact. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+
+## The question
+
+*SOS1* (*SALT OVERLY SENSITIVE 1*) encodes a sodium/proton antiporter in the plasma membrane that pumps sodium out of root cells. Plants without a functional *SOS1* accumulate sodium and are known to be hypersensitive to salt. A colleague grew wild-type *Arabidopsis thaliana* (Col-0) and an *sos1* mutant on agar plates with or without 100 mM NaCl, and measured the primary root length of each seedling after 7 days in ImageJ. Six seedlings per genotype and treatment.
+
+> Is root growth of *sos1* reduced more by salt than root growth of the wild type?
+
+Because the two genotypes may differ in root length even without salt, the fair comparison is **relative root length**: the mean under salt divided by the mean under control conditions, for each genotype. The data are invented for this course, but every problem in the file is one you will meet in real exports.
+
+## Step 1: look at the raw file
+
+The first box creates the file in a project-style folder, exactly as it arrived. Read the raw lines that follow before doing anything else.
+
+```{webr}
+dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
+writeLines(c(
+  "# Root length 7 days after transfer to plates with or without 100 mM NaCl",
+  "# Measured in ImageJ; root_mm in millimetres; n.d. = not determined",
+  "sample_id;genotype;treatment;root_mm",
+  "001;Col-0;control;49,8", "002;Col-0;control;43,0", "003;Col-0;control;46,3",
+  "004;Col-0;control;47,2", "005;Col-0;control;n.d.", "006;Col-0;control;44,6",
+  "007;Col-0;NaCl;38,3", "008;Col-0;NaCl;32,7", "009;Col-0;NaCl;40,1",
+  "009;Col-0;NaCl;40,1", "010;Col-0;NaCl;32,8", "011;Col-0;NaCl;37,6",
+  "012;Col-0;NaCl;41,0", "013;sos1;control;39,1", "014 ;sos1;control;43,0",
+  "015;sos1;control;43,5", "016;SOS1;control;46,2", "017;sos1;control;43,0",
+  "018;sos1;control;34,7", "019;sos1;NaCl;6,5", "020;sos1;NaCl;19,6",
+  "021;sos1;NaCl;13,9", "022;sos1;NaCl;", "023;sos1;NaCl;14,4",
+  "024;sos1;NaCl;19,3"), "data/raw/root_lengths.csv")
+readLines("data/raw/root_lengths.csv", n = 6)
+length(readLines("data/raw/root_lengths.csv"))
+```
+
+From these lines: semicolons separate the fields; there is a header after **two comment lines**; decimals use a **comma**; missing values are written `n.d.`; and `sample_id` has leading zeros, so it must stay text. The file has 28 lines: 2 comments, 1 header, and therefore 25 data rows. The design (2 genotypes × 2 treatments × 6 seedlings) predicts 24. Keep that discrepancy in mind.
+
+## Step 2: import with every setting stated
+
+```{webr}
+roots <- read.table("data/raw/root_lengths.csv",
+                    sep = ";", dec = ",", header = TRUE,
+                    comment.char = "#", na.strings = c("n.d.", ""),
+                    colClasses = c(sample_id = "character"))
+str(roots)
+```
+
+`root_mm` is numeric, so every value except the missing ones was read as a number, and `sample_id` kept its zeros. `na.strings` includes `""` for the empty field of sample 022.
+
+## Step 3: check before you trust
+
+**Predict:** if the design is balanced, what should `table(roots$genotype, roots$treatment)` show?
+
+```{webr}
+table(roots$genotype, roots$treatment)
+```
+
+Two problems are visible at once. There is a third genotype, `SOS1`, with one seedling, which is clearly a capitalisation variant of `sos1`. And Col-0 under NaCl has 7 seedlings instead of 6. Check the identifiers:
+
+```{webr}
+roots$sample_id[duplicated(roots$sample_id)]
+roots[roots$sample_id == "009", ]
+```
+
+Sample 009 appears twice with identical values: the same row entered twice, not two different seedlings. Now **predict** whether sample `"014"` can be found:
+
+```{webr}
+"014" %in% roots$sample_id
+roots$sample_id[nchar(roots$sample_id) != 3]
+```
+
+It cannot. Its ID has a trailing space, `"014 "`, invisible in a printed table. A sample sheet or a second measurement file would not match it.
+
+Finally, the missing values:
+
+```{webr}
+colSums(is.na(roots))
+roots[!complete.cases(roots), ]
+```
+
+Two seedlings have no root length: 005 (`n.d.` in the file) and 022 (empty field). Nothing else is missing.
+
+## Step 4: clean in code, never in the raw file
+
+Each problem gets one line of code, with a comment saying why. The raw file stays as it was, so anyone can see what was changed and rerun it.
+
+```{webr}
+# Trailing space in one ID ("014 ")
+roots$sample_id <- trimws(roots$sample_id)
+# Capitalisation variant of the mutant name
+roots$genotype[roots$genotype == "SOS1"] <- "sos1"
+# Sample 009 was entered twice with identical values
+roots <- roots[!duplicated(roots), ]
+# Categories with the wild type and the control as reference levels
+roots$genotype  <- factor(roots$genotype,  levels = c("Col-0", "sos1"))
+roots$treatment <- factor(roots$treatment, levels = c("control", "NaCl"))
+```
+
+Then check again. A cleaning step is only finished when a check confirms it:
+
+```{webr}
+nrow(roots)
+anyDuplicated(roots$sample_id)
+table(roots$genotype, roots$treatment)
+stopifnot(nrow(roots) == 24, !anyDuplicated(roots$sample_id),
+          all(nchar(roots$sample_id) == 3))
+```
+
+24 seedlings, unique three-character IDs, 6 per group. `stopifnot()` stops with an error if any condition is false; at the end of a cleaning script it documents what the cleaned data guarantee. `anyDuplicated()` returns 0 when there are no duplicates, which counts as `FALSE`.
+
+**About the missing values.** Removing the two seedlings with `na.omit()` would be harmless here, because nothing else in their rows is used. But we keep them and use `na.rm = TRUE`, so that the table still shows all 24 seedlings that were planted, and we report the number of measured seedlings per group. Whether the missing roots matter is a biological question: if seedlings died *because* of salt, dropping them would make the salt effect look smaller than it is. The file says only "not determined", so we note it as a limitation.
+
+## Step 5: look at the data
+
+A box plot shows the distribution of root lengths in each group. `root_mm ~ genotype + treatment` means "root length, split by genotype and treatment" (module 5 covers plotting properly).
+
+```{webr}
+boxplot(root_mm ~ genotype + treatment, data = roots,
+        ylab = "Primary root length (mm)", xlab = "",
+        col = c("grey90", "tan"))
+```
+
+Without salt the two genotypes look similar. With salt, both are shorter, but *sos1* much more so.
+
+## Step 6: answer the question
+
+Compute the mean and the number of measured seedlings for each group, using the logical indexing from module 1 on the columns of the data frame:
+
+```{webr}
+col_ctrl  <- roots$root_mm[roots$genotype == "Col-0" & roots$treatment == "control"]
+col_salt  <- roots$root_mm[roots$genotype == "Col-0" & roots$treatment == "NaCl"]
+sos_ctrl  <- roots$root_mm[roots$genotype == "sos1"  & roots$treatment == "control"]
+sos_salt  <- roots$root_mm[roots$genotype == "sos1"  & roots$treatment == "NaCl"]
+
+means <- c(col_ctrl = mean(col_ctrl, na.rm = TRUE), col_salt = mean(col_salt, na.rm = TRUE),
+           sos_ctrl = mean(sos_ctrl, na.rm = TRUE), sos_salt = mean(sos_salt, na.rm = TRUE))
+n <- c(col_ctrl = sum(!is.na(col_ctrl)), col_salt = sum(!is.na(col_salt)),
+       sos_ctrl = sum(!is.na(sos_ctrl)), sos_salt = sum(!is.na(sos_salt)))
+round(means, 1)
+n
+```
+
+Writing the same line four times is tedious and error-prone. Module 3 replaces it with a function, and module 4 with a single grouped summary. The result is the same.
+
+**Predict** the relative root length for each genotype from the means above, then check:
+
+```{webr}
+relative <- c(Col0 = means[["col_salt"]] / means[["col_ctrl"]],
+              sos1 = means[["sos_salt"]] / means[["sos_ctrl"]])
+round(relative, 2)
+```
+
+Under 100 mM NaCl, wild-type roots reached 80% of their control length, *sos1* roots only 35%. Salt reduced root growth in both genotypes, and much more strongly in the mutant, as expected for a plant that cannot export sodium from its roots.
+
+`order()` shows which individual seedlings had the shortest roots:
+
+```{webr}
+head(roots[order(roots$root_mm), ], 4)
+```
+
+All four are *sos1* on salt. The missing values are sorted to the end.
+
+## Step 7: what would the uncorrected problems have changed?
+
+Each problem seems small. **Predict** which group mean each one would have changed, and in which direction, then check:
+
+```{webr}
+# Without fixing the capitalisation: seedling 016 is not counted as sos1
+round(mean(c(39.1, 43.0, 43.5, 43.0, 34.7)), 2)
+# Without removing the duplicate: seedling 009 counts twice
+round(mean(c(col_salt, 40.1), na.rm = TRUE), 2)
+```
+
+The *sos1* control mean would drop from 41.58 to 40.66 mm, and the Col-0 salt mean would rise from 37.08 to 37.51 mm, with n wrongly reported as 7. Neither changes the conclusion here, but both are silent: no error, no warning. In a larger data set, or with a smaller effect, the same mistakes change results. The trailing space would have no effect on these means, but sample 014 would disappear the moment this table is joined with any other, for example the seed-batch sheet.
+
+## Step 8: write the cleaned data
+
+Write the cleaned table to `data/derived/`, both as a text file for people and other programs, and as RDS for the next R script. Then read both back and check that the identities survived.
+
+```{webr}
+dir.create("data/derived", showWarnings = FALSE)
+write.csv(roots, "data/derived/root_lengths_clean.csv", row.names = FALSE)
+saveRDS(roots, "data/derived/root_lengths_clean.rds")
+
+from_csv <- read.csv("data/derived/root_lengths_clean.csv",
+                     colClasses = c(sample_id = "character"))
+from_rds <- readRDS("data/derived/root_lengths_clean.rds")
+identical(from_csv$sample_id, roots$sample_id)
+class(from_csv$genotype)
+identical(from_rds, roots)
+```
+
+The CSV keeps the IDs because we stated `colClasses` when reading it back, but the factors came back as plain text: their levels and order must be set again by whoever reads the file. The RDS file returns exactly the object we saved.
+
+## What to report
+
+> Primary root length was measured for six seedlings per genotype and treatment; two seedlings (one Col-0 control, one *sos1* on NaCl) were not measured and are excluded from the means. On 100 mM NaCl, mean root length was 37.1 mm for Col-0 (n = 6) and 14.7 mm for *sos1* (n = 5), compared with 46.2 mm (n = 5) and 41.6 mm (n = 6) without salt. Relative root length under salt was 0.80 for Col-0 and 0.35 for *sos1*. Before analysis, one duplicated record (sample 009), one capitalisation variant of the genotype name and one identifier with a trailing space were corrected in code; the raw file is unchanged.
+
+The last sentence belongs in your methods or lab notes. A reader can only trust a result whose cleaning steps are visible. Whether the difference between genotypes is larger than expected by chance needs a statistical model with an interaction term, which is the subject of module 8.
+
+## Check yourself
+
+::: {.callout-tip collapse="true"}
+## Which single check revealed two of the three identity problems?
+
+`table(roots$genotype, roots$treatment)`. The unexpected `SOS1` row showed the capitalisation problem, and the count of 7 showed the duplicate. Tabulating the design is one of the cheapest and most effective checks after any import.
+:::
+
+::: {.callout-tip collapse="true"}
+## Why was `duplicated(roots)` safe for removing the duplicate, but `duplicated(roots$sample_id)` would not be?
+
+`duplicated(roots)` marks a row only if **every** column is identical to an earlier row, so it removes true double entries. `duplicated(roots$sample_id)` marks any repeated ID, even if the two rows have different measurements. Those would be two different seedlings given the same ID, or a corrected re-measurement, and you would need to find out which before removing anything.
+:::
+
+::: {.callout-tip collapse="true"}
+## Why not open the raw file in a spreadsheet, fix the three problems by hand and save it?
+
+The fixes would be invisible and unrepeatable. Nobody, including you in six months, could tell what was changed, and if the colleague sends an updated file, you would have to repeat the edits by hand. Saving from a spreadsheet can also change the file itself, for example the delimiter, the decimal mark or the IDs.
+:::
+
+Next, do the [assignment](assignment.qmd), which applies the same steps to a seed germination screen.
