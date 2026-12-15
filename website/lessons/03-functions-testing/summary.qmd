@@ -1,0 +1,135 @@
+---
+title: "Summary: control flow, functions, iteration and testing"
+subtitle: "Module 3 · Summary"
+description: "Cheat sheet of the control flow, function, apply and testing tools from module 3, which tool to choose for repetition, messages to recognise, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### Decisions
+
+| Code | What it does | Level |
+|---|---|---|
+| `if (cond) { ... } else if (cond) { ... } else { ... }` | Run one branch; `cond` must be a single `TRUE` or `FALSE` | [Write]{.level-w} |
+| `any(x > 1)`, `all(x > 1)` | Reduce many comparisons to one decision | [Write]{.level-w} |
+| `ifelse(cond, yes, no)` | One value per element of a vector; `NA` stays `NA` | [Write]{.level-w} |
+| `&&`, <code>&#124;&#124;</code> | And, or for single values in `if`; stop as soon as the answer is known | [Read]{.level-r} |
+| `&`, <code>&#124;</code> | And, or element by element, for vectors | [Write]{.level-w} |
+
+### Repetition
+
+| Code | What it does | Level |
+|---|---|---|
+| `for (x in values) { ... }` | Run the body once for each value | [Write]{.level-w} |
+| `seq_along(x)`, `seq_len(n)` | Positions 1 to `length(x)` or 1 to `n`; empty when the input is empty | [Write]{.level-w} |
+| `out <- numeric(n)`, `character(n)`, `vector("list", n)` | Preallocate a result, then fill `out[i]` | [Write]{.level-w} |
+| `while (cond) { ... }` | Repeat while a condition holds | [Read]{.level-r} |
+| `repeat { ... }`, `break`, `next` | Loop until `break`; leave the loop; skip to the next iteration | [Read]{.level-r} |
+| `x[-1] / x[-length(x)]` | Vectorised neighbour comparison, without a loop | [Write]{.level-w} |
+| `system.time(expr)` | How long an expression takes (`elapsed`, in seconds) | [Aware]{.level-a} |
+
+### Functions
+
+| Code | What it does | Level |
+|---|---|---|
+| `f <- function(x, k = 2) { ... }` | Define a function with an argument and a default | [Write]{.level-w} |
+| `return(value)` | Leave the function now with this value; otherwise the last expression is returned | [Write]{.level-w} |
+| `list(a = ..., b = ...)` as the last line | Return several results | [Write]{.level-w} |
+| local variables, lookup outside | Variables made inside stay inside; names not found inside are looked up where the function was defined | [Read]{.level-r} |
+| `stopifnot(cond1, cond2)` | Stop if any condition is not `TRUE` | [Write]{.level-w} |
+| `stop("message")`, `warning("message")` | Stop with your own message; warn but continue | [Write]{.level-w} |
+| `method <- match.arg(method)` | Accept only one of the choices listed in the default | [Write]{.level-w} |
+| `tryCatch(expr, error = function(e) ...)` | Run a fallback when an expression fails | [Aware]{.level-a} |
+
+### Apply family
+
+| Code | What it does | Level |
+|---|---|---|
+| `lapply(x, f)` | Apply `f` to each element; always returns a list | [Write]{.level-w} |
+| `sapply(x, f, extra = ...)` | Same, simplified to a vector or matrix when possible | [Write]{.level-w} |
+| `apply(m, 1, f)`, `apply(m, 2, f)` | Apply `f` to each row or each column of a matrix | [Write]{.level-w} |
+| `function(x) ...`, `\(x) ...` | An anonymous function, written inside the call | [Read]{.level-r} |
+| `vapply(x, f, numeric(1))` | Like `sapply()`, but checks the type and length of each result | [Read]{.level-r} |
+| `tapply(x, groups, f)` | Apply `f` to the values of each group | [Read]{.level-r} |
+| `mapply(f, a, b)` | Apply `f` to the first elements of `a` and `b`, then the second, ... | [Read]{.level-r} |
+
+### Tests and debugging
+
+| Code | What it does | Level |
+|---|---|---|
+| `stopifnot(f(input) == expected)` | A test: silent if it passes, stops if it fails | [Write]{.level-w} |
+| `stopifnot(isTRUE(all.equal(a, b)))` | Compare decimal numbers with a tolerance | [Write]{.level-w} |
+| `inherits(try(f(bad), silent = TRUE), "try-error")` | `TRUE` if `f(bad)` stops with an error | [Write]{.level-w} |
+| `Rscript --vanilla script.R` | Run a script in a fresh session from the terminal | [Write]{.level-w} |
+| `print()` and `cat()` inside a function | Show intermediate values | [Read]{.level-r} |
+| `traceback()`, `browser()`, breakpoints | Show the chain of calls after an error; pause inside a function | [Read]{.level-r} |
+
+## Which tool for repetition?
+
+| Situation | Use |
+|---|---|
+| The same arithmetic on every element of a vector | A vectorised expression: `x * 2`, `x > 0.2`, `ifelse()` |
+| Sums or means of rows or columns of a matrix | `rowSums()`, `colMeans()` and friends |
+| Any other function on each row or column | `apply(m, 1, f)` |
+| A function on each element of a list, or of a vector where the function is not vectorised | `sapply()`, `lapply()`, `vapply()` |
+| A summary per group | `tapply()` (from module 4: grouped `summarise()`) |
+| Each step depends on the previous result, or you need `next` and `break` | A `for` loop |
+| The number of repetitions is not known in advance | A `while` loop |
+
+## What to test
+
+| Case | Example for "at least 10 reads in at least 3 samples" |
+|---|---|
+| A typical input, worked out by hand | `c(50, 80, 120, 0)` is kept |
+| Exactly at each boundary | `c(10, 10, 10, 0)` is kept; `c(9, 10, 10, 0)` is not |
+| Empty or minimal input | `numeric(0)` is not kept |
+| Wrong input | `"10"` stops with an error |
+| A property that always holds | CPM of every sample sums to one million |
+| A second implementation | The loop and the vectorised version agree |
+| A known answer in real data (positive control) | The six stress markers are up after salt |
+
+## Messages you should recognise
+
+| Message | Usual cause | What to do |
+|---|---|---|
+| `the condition has length > 1` | A vector given to `if` | Use `any()`, `all()`, or `ifelse()` |
+| `missing value where TRUE/FALSE needed` | The condition of `if` or `while` is `NA` | Handle `NA` first: `!is.na(x) && x > 1` |
+| `unexpected 'else'` | `else` at the start of a new line | Put it after the brace: `} else {` |
+| `argument "x" is missing, with no default` | A function called without a required argument | Give the argument, or a default |
+| `could not find function "f"` | The function was never defined in this session, or misspelled | Run the definition; check the spelling |
+| `object 'x' not found` inside a function | The function uses a name it was not given | Pass it as an argument |
+| `x is not TRUE` (from `stopifnot`) | A check or test failed | Read which condition; check the input, then the function |
+| `'arg' should be one of ...` | A value not allowed by `match.arg()` | Use one of the listed choices |
+| `values must be length 1` (from `vapply`) | A call returned the wrong shape | Look at what `f` returns for one element |
+| `data are essentially constant` (from `t.test`) | All values identical, often all zero | Filter such rows first, or catch with `tryCatch()` |
+
+## Can you…?
+
+- [ ] Choose a branch with `if`, `else if` and `else`, and explain why the order of conditions matters. ([Concepts](concepts.qmd#making-a-decision-if-else-if-and-else))
+- [ ] Explain when to use `if` and when `ifelse()`, and what each does with `NA`. ([Concepts](concepts.qmd#one-decision-per-element-ifelse))
+- [ ] Write a `for` loop over `seq_along()` with a preallocated result, and say why `1:length(x)` is risky. ([Concepts](concepts.qmd#repeating-work-for-loops))
+- [ ] Read a `while` loop and a loop with `next` and `break`, and say when each stops. ([Concepts](concepts.qmd#while-repeat-break-and-next))
+- [ ] Follow a nested loop over windows of a sequence. ([Concepts](concepts.qmd#nested-loops-a-sliding-window))
+- [ ] Replace a simple loop with a vectorised expression, and check that both agree. ([Concepts](concepts.qmd#vectorised-alternatives-and-timing-code))
+- [ ] Write a function with arguments, defaults and a return value. ([Concepts](concepts.qmd#writing-functions))
+- [ ] Explain why a function should get everything it needs through its arguments. ([Concepts](concepts.qmd#scope-what-a-function-can-see))
+- [ ] Make a function refuse wrong input with `stopifnot()`, `stop()` or `match.arg()`. ([Concepts](concepts.qmd#checking-the-input))
+- [ ] Apply a function to each element of a list with `sapply()`, and to each row of a matrix with `apply()`. ([Concepts](concepts.qmd#the-apply-family-one-function-for-each-element))
+- [ ] Write tests with independently worked-out answers, at the boundary and for empty input, and check that a test can fail. ([Concepts](concepts.qmd#testing-functions))
+- [ ] Describe how you would find the cause of an error inside a function. ([Concepts](concepts.qmd#debugging))
+- [ ] Run a script with `Rscript --vanilla` and read its output. ([Concepts](concepts.qmd#running-a-script-from-the-terminal))
+- [ ] Analyse every row of a count table with tested functions and check the result against positive controls. ([Case study](case-study.qmd))
+
+## Further reading
+
+- *Hands-On Programming with R*, chapters [Programs](https://rstudio-education.github.io/hopr/programs.html) (if, else) and [Loops](https://rstudio-education.github.io/hopr/loops.html).
+- *R for Data Science* (2nd edition), chapter [Functions](https://r4ds.hadley.nz/functions). It uses tidyverse examples, which you will meet in module 4.
+- *Advanced R* (2nd edition), chapters [Functions](https://adv-r.hadley.nz/functions.html) and [Debugging](https://adv-r.hadley.nz/debugging.html), for when you want to know how it all works.
+- Wilson et al. (2014), [Best practices for scientific computing](https://doi.org/10.1371/journal.pbio.1001745), *PLOS Biology* 12: e1001745. Short, and still the best argument for tests and small functions in research code.
+- Gardiner-Garden and Frommer (1987), [CpG islands in vertebrate genomes](https://doi.org/10.1016/0022-2836(87)90689-9), *Journal of Molecular Biology* 196: 261–282. The island criteria used in the assignment.
+
+## Sources
+
+This module was rewritten for this course. It covers the topics of the original course's lecture *Control structures, apply and functions* and its two assignments, on per-gene statistics of an expression table and on CpG island detection ([original lectures](../../reference/original-lessons.qmd)). All data in this module are simulated for teaching.

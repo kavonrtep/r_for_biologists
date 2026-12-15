@@ -34,7 +34,7 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(5)
+    expect(project_rows).to_have_count(6)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
     expect(project_rows).to_have_count(2)
@@ -54,6 +54,10 @@ def check_catalogues(page, base):
     page.get_by_placeholder("Filter").press_sequentially("structures, import and identifiers")
     expect(exercise_rows).to_have_count(1)
     expect(exercise_rows.first).to_contain_text("Data structures, files and import")
+    page.get_by_placeholder("Filter").fill("")
+    page.get_by_placeholder("Filter").press_sequentially("decisions, loops, functions and tests")
+    expect(exercise_rows).to_have_count(1)
+    expect(exercise_rows.first).to_contain_text("Control flow, functions, iteration and testing")
 
 
 def check_module_parts(page, base, module, title, section, output):
@@ -84,23 +88,24 @@ def download_starter(page, base, archive_name):
 
 
 def check_lesson_navigation(page, base):
-    page.goto(base + "lessons/03-functions-testing.html")
+    page.goto(base + "lessons/04-data-wrangling.html")
     context = page.locator("#lesson-context")
-    expect(context).to_contain_text("Lesson 3")
+    expect(context).to_contain_text("Lesson 4")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
-    prerequisite = context.get_by_role("link", name="Data structures, files and import")
-    assert prerequisite.evaluate("(link) => link.href") == base + "lessons/02-data-structures.html"
+    prerequisite = context.get_by_role("link", name="Control flow, functions, iteration and testing")
+    assert prerequisite.evaluate("(link) => link.href") == base + "lessons/03-functions-testing.html"
     expect(page.locator(".nav-page-previous a")).to_contain_text("Slides")
     page.locator(".nav-page-next a").click()
-    expect(page).to_have_url(base + "lessons/04-data-wrangling.html")
-    expect(page.locator("#lesson-context")).to_contain_text("Lesson 4")
+    expect(page).to_have_url(base + "lessons/05-visualization.html")
+    expect(page.locator("#lesson-context")).to_contain_text("Lesson 5")
 
 
 def check_narrow_layout(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 720})
     for path in ("", "start-here.html", "projects/", "lessons/", "setup/", "reference/glossary.html",
                  "lessons/01-r-fundamentals.html", "lessons/01-r-fundamentals/summary.html",
-                 "lessons/02-data-structures.html", "lessons/02-data-structures/summary.html"):
+                 "lessons/02-data-structures.html", "lessons/02-data-structures/summary.html",
+                 "lessons/03-functions-testing.html", "lessons/03-functions-testing/case-study.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -213,26 +218,42 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "seed-germination", check=True)
-    for module, exercises in (
-        (3, [
-            ("count-values-strictly-above-two", "x <- c(1, 2, 3)\nsum(x >= 2)",
-             "Use a strict comparison so the boundary value is excluded.",
-             "x <- c(1, 2, 3)\nsum(x > 2)", success),
-            ("predict-the-count-for-a-vector-of-length-zero", "x <- numeric(0)\nsum(TRUE)",
-             "The condition should return one logical per input value.",
-             "x <- numeric(0)\nsum(x > 2)", success),
-            ("count-readings-above-two-in-each-culture", "cultures <- list(c(2, 3), c(3, 4))\nvapply(cultures, function(x) sum(x >= 2), integer(1))",
-             "Return one count per culture. Check the first result manually.",
-             "cultures <- list(c(2, 3), c(3, 4))\nvapply(cultures, function(x) sum(x > 2), integer(1))", success),
-        ]),
-    ):
-        page.goto(base + "lessons/")
-        page.locator("tbody.list tr").nth(module - 1).get_by_role("link").first.click()
-        lesson_url = page.url
-        page.get_by_role("link", name="three checked exercises").click()
-        check_exercises(page, exercises)
-        page.get_by_role("link", name=f"Apply it in module {module}").click()
-        expect(page).to_have_url(lesson_url + "#apply-it")
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(2).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/03-functions-testing.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 3")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "03-functions-testing", "Control flow, functions, iteration and testing",
+                       "making-a-decision-if-else-if-and-else", "above threshold")
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/function-checks.html")
+    check_exercises(page, [
+        ("count-values-strictly-above-two", "x <- c(1, 2, 3)\nsum(x >= 2)",
+         "Use a strict comparison so the boundary value is excluded.",
+         "x <- c(1, 2, 3)\nsum(x > 2)", success),
+        ("predict-the-count-for-a-vector-of-length-zero", "x <- numeric(0)\nsum(TRUE)",
+         "The condition should return one logical per input value.",
+         "x <- numeric(0)\nsum(x > 2)", success),
+        ("count-readings-above-two-in-each-culture",
+         "cultures <- list(c(2, 3), c(3, 4))\nvapply(cultures, function(x) sum(x >= 2), integer(1))",
+         "Return one count per culture. Check the first result manually.",
+         "cultures <- list(c(2, 3), c(3, 4))\nvapply(cultures, function(x) sum(x > 2), integer(1))", success),
+        ("find-the-test-that-can-fail",
+         "right <- function(x) sum(x >= 10) >= 3\nwrong <- function(x) sum(x > 10) >= 3\nx <- c(50, 80, 120, 0)\nright(x) != wrong(x)",
+         "The two versions still agree. Use counts of exactly 10, for example c(10, 10, 10, 0).",
+         "right <- function(x) sum(x >= 10) >= 3\nwrong <- function(x) sum(x > 10) >= 3\nx <- c(10, 10, 10, 0)\nright(x) != wrong(x)",
+         "Correct: only a value at the boundary tells the two versions apart."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="CpG islands in a genomic contig").click()
+    downloaded = download_starter(page, base, "cpg-islands-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "cpg-islands", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

@@ -1,76 +1,91 @@
 ---
-title: Turn a calculation into a tested function
+title: "Control flow, functions, iteration and testing"
 lesson_id: functions-testing
-description: Define a threshold function and test an exact-boundary case.
-minutes: 30
+description: "Decisions with if and ifelse(); loops and the apply family; writing functions that check their input; testing them at their boundaries; debugging; running scripts with Rscript."
+minutes: 270
+module: true
 prerequisites:
-- data-structures
+  - data-structures
 objectives:
-  - Define and call a function with a named parameter and a default.
-  - Choose between a vector comparison, a conditional, and repetition over a list.
-  - Write tests for an empty input and a reading at the cutoff.
-status: draft
+  - Choose a branch with `if`, `else if` and `else`, and compute one decision per element with `ifelse()`.
+  - Write a `for` loop over `seq_along()` with a preallocated result, read `while`, `next` and `break`, and replace simple loops with vectorised code.
+  - Write functions with arguments, defaults and return values that get everything they need through their arguments.
+  - Make a function refuse wrong input with `stopifnot()`, `stop()` and `match.arg()`.
+  - Apply a function to each element of a list with `sapply()` and to each row or column of a matrix with `apply()`, and read `vapply()`, `tapply()` and anonymous functions.
+  - Test a function with independently worked-out answers, at its boundaries and on empty input, and check that the tests can fail.
+  - Run a script with `Rscript --vanilla`, and describe how to find the cause of an error inside a function.
+status: review
 ---
 
-A threshold rule is easier to audit when you can call it with known values. Decide in advance how to treat a reading exactly equal to the threshold.
+**Does a threshold rule behave correctly at its boundary, and on every sample?** Analyses are full of rules: keep genes with enough reads, call a change significant, flag a reading above a cutoff. This module shows how to write such a rule once, as a function, apply it to every gene or sample with a loop or the apply family, and convince yourself that it is right with tests. By the end you will find the salt-responsive genes in an RNA-seq count table, with a tested function for every step.
 
-## Give a repeated decision a name
+You need [module 2](02-data-structures.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
-Suppose a field team flags plants taller than a cutoff. A **function** records a rule once and gives each input a local name, called a parameter. Calling the function binds actual values to those parameters and evaluates the body. The last evaluated expression supplies its result. A default value lets the caller omit an argument.
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](03-functions-testing/concepts.qmd)**
+
+`if` and `ifelse()`, loops, functions, scope, input checks, the apply family, tests, debugging and `Rscript`, with examples you can run and change. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/function-checks.qmd)**
+
+Nineteen browser exercises with instant feedback, from choosing a branch to finding the test that can fail. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](03-functions-testing/case-study.qmd)**
+
+Which genes respond to salt? Normalise, filter, test and classify 300 genes with tested functions, and check the result against known stress genes. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](03-functions-testing/assignment.qmd)**
+
+CpG islands in a 10 kb contig: two tested functions, a sliding-window scan written two ways, and a script that runs with `Rscript`. About 2 hours.
+:::
+::: {}
+**5 · [Summary](03-functions-testing/summary.qmd)**
+
+Cheat sheet, which tool for repetition, what to test, messages to recognise, and a self-check list.
+:::
+::: {}
+**6 · [Slides](03-functions-testing/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](03-functions-testing/concepts.qmd) and run its examples. Note one calculation you have repeated by copy and paste in your own work. | 60 min |
+| **In class** | Clone the `03-cpg-islands` repository; questions about module 2 (10 min). Discussion of the key ideas with the [slides](03-functions-testing/slides.qmd): predict decisions, loops and boundary cases (30 min). [Practice exercises](../exercises/function-checks.qmd) on your own (15 min). [Case study](03-functions-testing/case-study.qmd) in pairs (25 min). Discussion: what makes a test convincing? (10 min) | 90 min |
+| **After class** | Finish the practice exercises. Do the [assignment](03-functions-testing/assignment.qmd) and push it. Check yourself with the [summary](03-functions-testing/summary.qmd). | 2 hours |
+
+## A first look
+
+The module builds towards a few lines like these: a rule written once, tests that decide what it must do at its boundary, and one call that applies it to every gene.
 
 ```r
-flag_height <- function(cm, cutoff = 10) {
-  cm > cutoff
+is_expressed <- function(x, min_reads = 10, min_samples = 3) {
+  stopifnot(is.numeric(x))
+  sum(x >= min_reads) >= min_samples
 }
-flag_height(c(8, 10, 12))       # FALSE FALSE TRUE
-flag_height(10, cutoff = 9)     # TRUE
+stopifnot(is_expressed(c(10, 10, 10, 0)))    # exactly at the boundary: kept
+stopifnot(!is_expressed(c(9, 10, 10, 0)))    # one sample short: dropped
+stopifnot(!is_expressed(numeric(0)))         # no samples: dropped
+
+counts <- matrix(c(10, 10, 10, 4,  0, 3, 1, 0,  250, 310, 198, 402), nrow = 3,
+                 byrow = TRUE, dimnames = list(c("gene142", "gene150", "RD29A"), NULL))
+apply(counts, 1, is_expressed)
+# gene142 gene150   RD29A
+#    TRUE   FALSE    TRUE
 ```
 
-Trace the first call for the middle plant. Is a plant exactly 10 cm tall flagged? Changing the argument changes one call. Changing the operator changes the rule for every caller. This is a reason to keep an example at the boundary as a **test** with an independently predicted answer.
+Write `>` instead of `>=` and *gene142* disappears from the results without any error; only the first test notices. The [case study](03-functions-testing/case-study.qmd) shows that this gene is one of the most strongly reduced after salt.
 
-## Choose how a calculation repeats
+## Where this leads
 
-Comparisons on a vector make one decision per element. An `if` statement chooses a branch using one logical value. A `for` loop applies a sequence of instructions to successive inputs. Here each site has a different number of plants, so a named list holds the two vectors.
-
-```r
-sites <- list(bank = c(8, 10, 12), ridge = c(15, 17))
-for (site in names(sites)) {
-  flags <- flag_height(sites[[site]])
-  if (any(flags)) print(site)
-}
-```
-
-`sites[[site]]` extracts the vector for the current site. `any(flags)` asks whether at least one plant exceeded the cutoff. To report a count, use `sum(flags)`: each true value contributes one. The example below wraps that calculation in a function and uses `vapply()` to call it once per culture. Its `integer(1)` argument specifies that each call should return one integer, so an unexpected result shape becomes an error.
-
-## Worked example
-
-```r
-count_above <- function(x, threshold) {
-  stopifnot(is.numeric(x), !anyNA(x), length(threshold) == 1L,
-            is.finite(threshold))
-  sum(x > threshold)
-}
-stopifnot(count_above(c(0.1, 0.2, 0.3), 0.2) == 1)
-vapply(list(A = c(0.1, 0.3), B = c(0.2, 0.2)), count_above,
-       integer(1), threshold = 0.2)
-# A B
-# 1 0
-```
-
-## Manual practice
-
-Predict the count for a reading exactly equal to 0.2 and for an empty numeric vector. Call the function on each input and write one check that would fail if someone changed the comparison. As an extension, use a for loop to reproduce the two culture counts from `vapply()`.
-
-## Review the reasoning
-
-Replace > with >= in a copy. Identify a test that detects the change and a test that passes for both implementations.
-
-Try [three checked exercises](../exercises/function-checks.qmd) before continuing.
-
-## Apply it
-
-Save the function and three stopifnot checks in a script. Name it `counts.R` and run `Rscript --vanilla counts.R` from its directory. A successful `stopifnot()` is silent. Deliberately change one expected count and confirm that the script stops at that check. Ask a tutor to explain an error after checking the inputs, or trace the inputs and expected value yourself. [Debugging and clean-session checks](../reference/r-workflow.qmd#predict-a-value-and-make-the-prediction-executable)
-
-If you completed the first growth project, reuse its data for a second function and test it at the cutoff and with no qualifying observation. [Growth function checkpoint](../projects/growth-report.qmd#turn-the-rule-into-a-function)
-
-Original lecture material · [Control structures, apply and functions](https://kavonrtep.github.io/r_intro/03_Control_Apply/notes/control_structures.html)
+[Module 4](04-data-wrangling.qmd) replaces `apply()` and `tapply()` with the tidyverse: grouped `summarise()`, `across()` and `map()` do the same jobs with a consistent syntax. The habits of this module carry through the rest of the course: functions with checked input, tests at the boundary, and scripts that run with `Rscript`. In module 11 your functions move into an R package with `testthat` tests.

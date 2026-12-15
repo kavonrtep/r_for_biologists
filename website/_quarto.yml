@@ -56,7 +56,21 @@ website:
                 href: lessons/02-data-structures/summary.qmd
               - text: Slides
                 href: lessons/02-data-structures/slides.qmd
-          - lessons/03-functions-testing.qmd
+          - section: "Control flow, functions, iteration and testing"
+            href: lessons/03-functions-testing.qmd
+            contents:
+              - text: Concepts
+                href: lessons/03-functions-testing/concepts.qmd
+              - text: Practice
+                href: exercises/function-checks.qmd
+              - text: Case study
+                href: lessons/03-functions-testing/case-study.qmd
+              - text: Assignment
+                href: lessons/03-functions-testing/assignment.qmd
+              - text: Summary
+                href: lessons/03-functions-testing/summary.qmd
+              - text: Slides
+                href: lessons/03-functions-testing/slides.qmd
       - section: Data analysis
         contents:
           - auto: "lessons/*0[4-6]-*.qmd"

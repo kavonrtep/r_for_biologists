@@ -80,4 +80,4 @@ The culture was first *observed* above 0.20 at 60 minutes. When did it actually 
 
 ## Where this leads
 
-[Module 2](02-data-structures.qmd) stores related vectors together in data frames and reads them from files. The growth data return in [module 3](03-functions-testing.qmd), where you turn the threshold rule into a tested function, and in the [growth report project](../projects/growth-report.qmd).
+[Module 2](02-data-structures.qmd) stores related vectors together in data frames and reads them from files. In [module 3](03-functions-testing.qmd) you turn threshold rules like this one into tested functions. The growth data return in the [growth report project](../projects/growth-report.qmd).

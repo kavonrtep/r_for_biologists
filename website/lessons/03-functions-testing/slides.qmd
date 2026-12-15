@@ -1,0 +1,315 @@
+---
+title: "Control flow, functions, iteration and testing"
+subtitle: "Module 3 · R for Biologists"
+description: "Class slides for module 3: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    footer: "[Module 3](../03-functions-testing.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+## Today's question
+
+**Does a threshold rule behave correctly at its boundary, and on every sample?**
+
+```
+keep a gene if it has at least 10 reads in at least 3 samples
+```
+
+| gene | ctrl_1 | ctrl_2 | ctrl_3 | ctrl_4 | salt_1 | salt_2 | salt_3 | salt_4 |
+|---|---|---|---|---|---|---|---|---|
+| gene142 | 10 | 10 | 10 | 4 | 3 | 2 | 5 | 1 |
+
+. . .
+
+Kept or not? By the end: write the rule once, **test it at its boundary**, and run it on 300 genes.
+
+## Plan for today
+
+1. Clone the `03-cpg-islands` repository; questions on module 2 (10 min)
+2. Key ideas: predict, then run (30 min)
+3. Practice exercises (15 min)
+4. Case study in pairs: which genes respond to salt? (25 min)
+5. Discussion: what makes a test convincing? (10 min)
+
+::: {.notes}
+Students read the Concepts guide before class. Spend the time on predictions, especially the boundary cases.
+:::
+
+# Decisions
+
+## `if` makes one decision
+
+```{r}
+od <- 0.27
+if (od < 0.05) {
+  "lag"
+} else if (od < 0.5) {
+  "exponential"
+} else {
+  "stationary"
+}
+```
+
+- Conditions are checked **in order**; the first `TRUE` wins
+- `} else {` on the same line as the closing brace
+
+## Predict
+
+```{r}
+#| eval: false
+readings <- c(0.12, 0.27, 0.31)
+if (readings > 0.2) "above"
+```
+
+. . .
+
+```{r}
+#| echo: false
+#| error: true
+readings <- c(0.12, 0.27, 0.31)
+if (readings > 0.2) "above"
+```
+
+Three conditions, one decision. **Which did you mean?** `any()`, `all()`, or one answer per reading:
+
+```{r}
+ifelse(readings > 0.2, "above", "below")
+```
+
+## Predict: `NA` in a decision
+
+```{r}
+#| eval: false
+od <- c(0.12, NA, 0.31)
+ifelse(od > 0.2, "above", "below")
+if (od[2] > 0.2) "above"
+```
+
+. . .
+
+```{r}
+#| echo: false
+#| error: true
+od <- c(0.12, NA, 0.31)
+ifelse(od > 0.2, "above", "below")
+if (od[2] > 0.2) "above"
+```
+
+`ifelse()` keeps `NA` honest. `if` cannot decide on "unknown": handle it first, `!is.na(x) && x > 0.2`.
+
+# Repetition
+
+## A loop with a preallocated result
+
+```{r}
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45)
+doubling <- numeric(length(od) - 1)
+for (i in seq_along(doubling)) {
+  doubling[i] <- od[i + 1] / od[i]
+}
+round(doubling, 2)
+```
+
+. . .
+
+The same without a loop:
+
+```{r}
+round(od[-1] / od[-length(od)], 2)
+```
+
+**Always:** work out the first iteration by hand.
+
+## Predict: an empty input
+
+```{r}
+#| eval: false
+x <- numeric(0)
+for (i in 1:length(x)) print(i)
+```
+
+. . .
+
+```{r}
+#| echo: false
+x <- numeric(0)
+for (i in 1:length(x)) print(i)
+```
+
+`1:0` is `c(1, 0)`: two iterations over elements that do not exist. `seq_along(x)` is empty, so the loop runs zero times.
+
+## `while`, `next`, `break`
+
+```{r}
+cells <- 1000
+generations <- 0
+while (cells < 1e6) {
+  cells <- cells * 2
+  generations <- generations + 1
+}
+generations
+```
+
+- `while` when the number of steps is unknown; something in the body must change the condition
+- `next` skips an iteration; `break` leaves the loop
+
+# Functions
+
+## A rule with a name
+
+```{r}
+is_expressed <- function(x, min_reads = 10, min_samples = 3) {
+  stopifnot(is.numeric(x))
+  sum(x >= min_reads) >= min_samples
+}
+is_expressed(c(50, 80, 120, 0))
+is_expressed(c(50, 80, 120, 0), min_samples = 4)
+```
+
+- Arguments are the inputs; defaults can be left out
+- The last expression is the result
+- Check the input first: stop loudly rather than return a plausible wrong answer
+
+## Predict: which `threshold`?
+
+```{r}
+#| eval: false
+threshold <- 0.2
+flag <- function(x) x > threshold
+flag(0.25)
+threshold <- 0.3
+flag(0.25)
+```
+
+. . .
+
+```{r}
+#| echo: false
+threshold <- 0.2
+flag <- function(x) x > threshold
+flag(0.25)
+threshold <- 0.3
+flag(0.25)
+```
+
+The same call, two answers. The function used a name from **outside**. Pass it as an argument: `function(x, threshold = 0.2)`.
+
+# Apply
+
+## One function for each element, row or group
+
+```{r}
+plates <- list(plate1 = c(12, 15, 9), plate2 = c(20, 22), plate3 = c(7, 8, 9, 10))
+sapply(plates, mean)
+counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
+                 dimnames = list(c("geneA", "geneB", "geneC"), c("ctrl_1", "ctrl_2", "salt_1")))
+apply(counts, 1, function(x) sum(x >= 10))
+```
+
+- `sapply()` / `lapply()`: each element of a list or vector
+- `apply(m, 1, f)`: each row; `apply(m, 2, f)`: each column
+- Module 4: the tidyverse versions, same idea
+
+## Which tool? {.smaller}
+
+| Situation | Use |
+|---|---|
+| Same arithmetic on every element | Vectorised: `x * 2`, `x > 0.2`, `ifelse()` |
+| Row or column sums and means | `rowSums()`, `colMeans()` |
+| Any other function per row or column | `apply()` |
+| A function per list element | `sapply()`, `lapply()`, `vapply()` |
+| A summary per group | `tapply()` (module 4: `summarise()`) |
+| Each step depends on the previous one | `for` loop |
+| Unknown number of steps | `while` loop |
+
+# Tests
+
+## A test has an answer worked out independently
+
+```{r}
+cpm <- function(counts) counts / sum(counts) * 1e6
+# 50 of 1000 reads = 5% = 50,000 per million
+stopifnot(isTRUE(all.equal(cpm(c(50, 950)), c(50000, 950000))))
+```
+
+. . .
+
+Choose inputs where mistakes show:
+
+- a **typical** case worked out by hand
+- **exactly at the boundary**: 10 reads when the rule says "at least 10"
+- **empty** input: `numeric(0)`
+- **wrong** input: text, `NA`, negative numbers: the function must stop
+
+## Predict: which test catches `>` instead of `>=`?
+
+```{r}
+right <- function(x) sum(x >= 10) >= 3
+wrong <- function(x) sum(x > 10) >= 3
+```
+
+| Input | right | wrong |
+|---|---|---|
+| `c(50, 80, 120, 0)` | ? | ? |
+| `c(9, 10, 10, 0)` | ? | ? |
+| `c(10, 10, 10, 0)` | ? | ? |
+
+. . .
+
+Only the last input gives different answers (`TRUE` against `FALSE`). **A test that cannot fail is not a test.**
+
+## When it goes wrong
+
+1. **Read** the message: what failed, in which function?
+2. **Shrink** the input until it still fails: three numbers, not 300 genes
+3. **Look inside**: `print()` intermediate values; `traceback()`; `browser()` or a breakpoint
+4. **Fix**, and add a test for the bug
+
+Asking an assistant? Give it the small input and the full message, and ask it to **explain**, not to fix.
+
+# Case study
+
+## Which genes respond to salt?
+
+300 genes, 4 control and 4 salt samples, salt libraries sequenced twice as deep.
+
+1. `cpm()`: tested on a 2 × 2 matrix worked out by hand
+2. `is_expressed()`: tested at both boundaries, applied to every row
+3. Log2 change: a loop **and** a vectorised version, which must agree
+4. `welch_p()` per gene with `apply()`; `classify()` with nested `ifelse()`
+5. **Positive control:** six known stress genes must come out "up"
+
+Work in pairs through the [case study](case-study.qmd). At each **Predict**, write your answer before running.
+
+## Discussion
+
+- What would have happened to *gene142* with `>` in the filter?
+- Without CPM, 86 genes are "up" instead of 20. Would the positive control have warned you? What would?
+- The six markers are up. What does that prove, and what not?
+
+. . .
+
+Tests check the code; positive controls check the analysis. You need both.
+
+# Before next week
+
+## Assignment and preparation
+
+- Finish the [practice exercises](../../exercises/function-checks.qmd)
+- [Assignment](assignment.qmd): CpG islands in a 10 kb contig. Two tested functions, a scan written two ways, and `Rscript --vanilla scripts/cpg.R` must run cleanly
+
+```bash
+git add scripts/cpg.R notes.md results
+git commit -m "Scan contig 7 for CpG islands"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 4](../04-data-wrangling.qmd): the tidyverse. Read its guide before class.

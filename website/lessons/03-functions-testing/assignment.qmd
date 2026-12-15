@@ -1,0 +1,129 @@
+---
+title: "Assignment: CpG islands in a genomic contig"
+subtitle: "Module 3 · Assignment"
+description: "Write and test two sequence functions, scan a 10 kb contig with a sliding window as a loop and with sapply(), compare an independent implementation, find the CpG islands and hand in a script that runs with Rscript."
+---
+
+In the [case study](case-study.qmd) every rule was a small function, tested on inputs worked out by hand and then applied to every gene. In this assignment you do the same with a DNA sequence: two functions, tests at their boundaries, a sliding-window scan written two ways, and a report of the regions that look like CpG islands. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `03-cpg-islands` on the course server. It contains the [CpG islands in a genomic contig](../../projects/cpg-islands.qmd) starter. |
+| **Assistance** | Tasks 1–5 and 7–9: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Task 6: **compare** (an assistant may write a second implementation; your tests decide whether it is right). |
+| **You hand in** | `scripts/cpg.R`, `notes.md`, `results/windows.csv` and `results/cpg_islands.csv`, committed and pushed before the deadline. |
+
+## The biology
+
+In mammals, most cytosines in CpG dinucleotides (a C followed by a G on the same strand) are methylated. Methylated cytosine tends to lose its amino group and become thymine, so over evolutionary time CpG sites are lost: in most of the genome there are only a quarter to a third as many CG pairs as the base composition predicts. The exceptions are **CpG islands**, stretches of a few hundred to a few thousand bases that stay unmethylated, often at gene promoters. In them, CG pairs occur at about the expected frequency and the GC content is high.
+
+A classic definition (Gardiner-Garden and Frommer, 1987) calls a region of at least 200 bases an island if its GC content is above 50% and its **observed/expected CpG ratio** is above 0.6. Finding islands means calculating both values for every window along a sequence, which is exactly the kind of repeated calculation this module is about.
+
+The contig you will scan is 10,000 bases long and simulated for teaching.
+
+## Get the repository
+
+Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
+
+```bash
+git clone /srv/r-course/git/ACCOUNT/03-cpg-islands.git ~/03-cpg-islands
+```
+
+Open `~/03-cpg-islands` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The sequence file is present: 167 sequence lines."
+
+Write all code in `scripts/cpg.R` and your notes in `notes.md`. Do not edit `data/raw/contig_7.fa`.
+
+## Task 1: read the sequence (manual)
+
+Read the FASTA file into one string as shown in `data/README.md`. Check with `stopifnot()` that it has 10,000 characters and contains only A, C, G and T. `strsplit(dna, "")[[1]]` splits a string into single letters, and `%in%` tests each letter against a set.
+
+## Task 2: GC content (manual)
+
+Write `gc_content(x)`, which returns the fraction of letters in the string `x` that are G or C. It must stop with a clear message if `x` is not a single string, or if it is empty.
+
+Before you use it, write tests with answers worked out by hand: `"GGCC"` is 1, `"ATAT"` is 0, `"ACGT"` is 0.5, and `""` gives an error. Check the error as in the [Concepts guide](concepts.qmd#testing-functions):
+
+```r
+stopifnot(inherits(try(gc_content(""), silent = TRUE), "try-error"))
+```
+
+## Task 3: observed/expected CpG (manual)
+
+If C and G were placed at random in a sequence of length *n* with *c* C's and *g* G's, it would contain about *c* × *g* / *n* CG pairs. The observed/expected ratio is
+
+> (number of CG pairs × *n*) / (*c* × *g*)
+
+Write `cpg_obs_exp(x)`. Count CG pairs by comparing each letter except the last with the letter after it, as in the Concepts guide section on [vectorised alternatives](concepts.qmd#vectorised-alternatives-and-timing-code). Return `NA` when the sequence has no C or no G, because the ratio is then undefined (it would divide by zero).
+
+Work out the expected value by hand for `"CGCG"`, `"CCGG"`, `"GCGC"` and `"AAAA"`, write each calculation in `notes.md`, and turn them into tests. Careful: in `"CGCG"` the middle `GC` is not a CG pair.
+
+## Task 4: scan with a loop (manual)
+
+For every window of 200 bases, starting at positions 1, 2, ..., 9801, calculate both values with a `for` loop. Preallocate the two result vectors before the loop. Store the result in a data frame `windows` with the columns `start`, `end`, `gc` and `obs_exp`. Check with `stopifnot()` that it has 9,801 rows and that the first row agrees with `gc_content(substr(dna, 1, 200))`.
+
+::: {.callout-tip collapse="true"}
+## Hint: the last start position
+
+A window starting at position *s* ends at *s* + 199. The last window must end at 10,000, so the last start is 10,000 - 200 + 1. Write it in terms of `nchar(dna)` and the window size, not as the number 9801.
+:::
+
+## Task 5: scan with `sapply()` (manual)
+
+Make all windows at once with `substring(dna, starts, starts + 199)` (note: `substring`, which accepts vectors of starts and ends) and calculate the GC content of every window with `sapply()`. Check that the result equals the loop's with `stopifnot(isTRUE(all.equal(...)))`. Time both versions with `system.time()` and note the elapsed times in `notes.md`.
+
+## Task 6: compare an independent implementation (compare)
+
+There is a much faster way to get the GC content of every window, without calling `gc_content()` 9,801 times: make one logical vector "is this base G or C?" for the whole sequence, take its cumulative sum with `cumsum()`, and get each window's count as the difference of two cumulative sums.
+
+Write this version yourself, or ask an assistant to write it. Before you accept it, it must pass the same comparison with the loop result as in task 5. Time it. In `notes.md`, explain in two or three sentences why it is faster, and say whether it was your own code or an assistant's.
+
+## Task 7: find the islands (manual)
+
+Mark each window as an island window if its GC content is above 0.5 **and** its observed/expected ratio is above 0.6. Then find the runs of consecutive island windows with this code:
+
+```r
+change <- diff(c(FALSE, is_island, FALSE))
+run_start <- which(change == 1)
+run_end <- which(change == -1) - 1
+```
+
+Try it on a short vector first, such as `is_island <- c(FALSE, TRUE, TRUE, FALSE, TRUE)`, and check that you understand the result. Turn each run into a region that goes from the start of its first window to the end of its last window, and keep regions of at least 200 bases. Write a table with the columns `start`, `end` and `length` to `results/cpg_islands.csv`, and the window table to `results/windows.csv`. Create the folder first with `dir.create("results", showWarnings = FALSE)`.
+
+## Task 8: interpret (manual)
+
+In `notes.md`, in 100–200 words:
+
+- how many islands you found, and where;
+- the GC content and observed/expected ratio of the first 2,000 bases (background) compared with each island (use your functions on `substr()` of the sequence);
+- why the boundaries you report are probably not the exact edges of the islands. Think about a 200-base window that overlaps the edge of an island.
+
+## Task 9: run it like a pipeline and hand in (manual)
+
+In a terminal in the project folder, run
+
+```bash
+Rscript --vanilla scripts/cpg.R
+```
+
+It must run without errors and recreate both result files. All your tests run as part of it; a failing test stops the script. Then commit and push:
+
+```bash
+git add scripts/cpg.R notes.md results
+git commit -m "Scan contig 7 for CpG islands"
+git push
+```
+
+## Success criteria
+
+- [ ] `Rscript --vanilla scripts/cpg.R` runs without errors, and never modifies `data/raw/`.
+- [ ] `gc_content()` and `cpg_obs_exp()` check their input and are tested on hand-worked values, including the empty string and the sequence without C or G.
+- [ ] `notes.md` shows how each expected test value was worked out.
+- [ ] The loop preallocates its results; the loop, `sapply()` and `cumsum()` results are compared with `all.equal()` inside `stopifnot()`.
+- [ ] The timings and the reason for the speed difference are in `notes.md`.
+- [ ] `results/cpg_islands.csv` lists each island with start, end and length; the start and end are positions in the contig, not window numbers.
+- [ ] The interpretation compares background and islands with numbers, and explains why the edges are approximate.
+
+## Going further (optional)
+
+- Wrap tasks 4 and 7 in a function `find_islands(dna, window = 200, min_gc = 0.5, min_obs_exp = 0.6)` with tests, and compare the regions found with windows of 100 and 400 bases.
+- Calculate the observed/expected ratio of the **whole** contig. Is it above 0.6? Why does that not mean that the whole contig is an island?
+- Plot the profile with `plot(windows$start, windows$obs_exp, type = "l")` and mark the island edges with `abline(v = ...)`. Plotting is the topic of module 4.

@@ -1,14 +1,18 @@
 ---
-title: Test a function at its boundaries
+title: "Module 3 practice: decisions, loops, functions and tests"
 exercise_id: function-checks
 lesson_id: functions-testing
 objectives:
-- Test a function at its boundaries
-minutes: 10
+  - "Choose a branch with if and compute one decision per element with ifelse()"
+  - "Write a for loop over positions with a preallocated result"
+  - "Write functions with arguments, defaults and input checks"
+  - "Apply a function to each element, row or group"
+  - "Test a function at its boundaries and on empty input"
+minutes: 45
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
-status: draft
+status: ready
 format:
   live-html:
     theme: cosmo
@@ -23,9 +27,133 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-Work manually. Each editor starts with its own inputs. Replace the blank and run the code.
+These exercises practise the [module 3 Concepts guide](../lessons/03-functions-testing/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
 
-These exercises accompany [module 3](../lessons/03-functions-testing.qmd). Complete the three tasks in order.
+Before you run anything, predict the result by hand. Most of these exercises are about a value at a boundary, and the point is to decide it before R does. Each exercise starts with its own objects, so you can do them in any order. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
+
+## Pick the right branch
+
+*Write · if and else.* With the thresholds below, a reading of 0.6 is in the stationary phase. Fill in the missing condition so that the code returns `"stationary"`, and readings between 0.05 and 0.5 would return `"exponential"`.
+
+```{webr}
+#| exercise: branch_order
+od <- 0.6
+if (od < 0.05) {
+  "lag"
+} else if (______) {
+  "exponential"
+} else {
+  "stationary"
+}
+```
+
+::: {.hint exercise="branch_order"}
+The second branch is only reached when `od < 0.05` is FALSE. What else must be true for the exponential phase?
+:::
+
+```{webr}
+#| exercise: branch_order
+#| check: true
+ok <- identical(.result, "stationary")
+list(correct = ok, message = if (ok) "Correct: 0.6 fails both conditions and reaches else." else "0.6 should not count as exponential. Test od against the upper threshold, 0.5.")
+```
+
+```{webr}
+#| exercise: branch_order
+#| solution: true
+od <- 0.6
+if (od < 0.05) {
+  "lag"
+} else if (od < 0.5) {
+  "exponential"
+} else {
+  "stationary"
+}
+```
+
+## One decision for a whole vector
+
+*Write · if with a vector.* `if` needs one `TRUE` or `FALSE`. Fill in the function that turns the three comparisons into one answer to the question "is at least one reading above 0.2?".
+
+```{webr}
+#| exercise: any_above
+readings <- c(0.12, 0.27, 0.31)
+if (______(readings > 0.2)) "at least one above" else "none above"
+```
+
+::: {.hint exercise="any_above"}
+One function answers "is at least one TRUE?", another "are all TRUE?".
+:::
+
+```{webr}
+#| exercise: any_above
+#| check: true
+ok <- identical(.result, "at least one above")
+list(correct = ok, message = if (ok) "Correct: any() reduces three comparisons to one decision." else "Use any(), which is TRUE when at least one comparison is TRUE.")
+```
+
+```{webr}
+#| exercise: any_above
+#| solution: true
+readings <- c(0.12, 0.27, 0.31)
+if (any(readings > 0.2)) "at least one above" else "none above"
+```
+
+## One label per reading
+
+*Write · ifelse().* Label each reading `"above"` or `"below"` 0.2. Predict first: what should the missing reading become?
+
+```{webr}
+#| exercise: label_each
+od <- c(0.12, 0.27, NA, 0.31)
+ifelse(______, "above", "below")
+```
+
+::: {.hint exercise="label_each"}
+The condition is a comparison of the whole vector with 0.2, giving one logical per reading.
+:::
+
+```{webr}
+#| exercise: label_each
+#| check: true
+ok <- identical(.result, c("below", "above", NA, "above"))
+list(correct = ok, message = if (ok) "Correct, and the missing reading stays NA: it is neither above nor below." else "Compare od with 0.2: expect below, above, NA, above.")
+```
+
+```{webr}
+#| exercise: label_each
+#| solution: true
+od <- c(0.12, 0.27, NA, 0.31)
+ifelse(od > 0.2, "above", "below")
+```
+
+## Three classes with nested `ifelse()`
+
+*Write · ifelse().* Classify log2 changes as `"up"` (at least 1), `"down"` (at most -1) or `"unchanged"`. Complete the inner `ifelse()`. A change of exactly 1 is up.
+
+```{webr}
+#| exercise: three_classes
+log2_change <- c(2.1, -0.4, -1.8, 1)
+ifelse(log2_change >= 1, "up", ______)
+```
+
+::: {.hint exercise="three_classes"}
+The inner call is another `ifelse()`: its condition tests for down, its yes value is "down", and its no value is "unchanged".
+:::
+
+```{webr}
+#| exercise: three_classes
+#| check: true
+ok <- identical(.result, c("up", "unchanged", "down", "up"))
+list(correct = ok, message = if (ok) "Correct, including the boundary value 1." else "Expect up, unchanged, down, up. The inner condition is log2_change <= -1.")
+```
+
+```{webr}
+#| exercise: three_classes
+#| solution: true
+log2_change <- c(2.1, -0.4, -1.8, 1)
+ifelse(log2_change >= 1, "up", ifelse(log2_change <= -1, "down", "unchanged"))
+```
 
 ## Count values strictly above two
 
@@ -53,8 +181,6 @@ x <- c(1, 2, 3)
 sum(x > 2)
 ```
 
-**Local R alternative.** Start with `x <- c(1, 2, 3)`. Complete `sum(______)`. Your result should equal `1`.
-
 ## Predict the count for a vector of length zero
 
 ```{webr}
@@ -81,7 +207,309 @@ x <- numeric(0)
 sum(x > 2)
 ```
 
-**Local R alternative.** Start with `x <- numeric(0)`. Complete `sum(______)`. Your result should equal `0`.
+## Fill a preallocated result in a loop
+
+*Write · for loops.* Store the ratio of each reading to the previous one. Work out the first ratio by hand before running.
+
+```{webr}
+#| exercise: loop_ratio
+od <- c(0.05, 0.10, 0.25, 0.50)
+ratio <- numeric(length(od) - 1)
+for (i in seq_along(ratio)) {
+  ratio[i] <- ______
+}
+ratio
+```
+
+::: {.hint exercise="loop_ratio"}
+For `i = 1` the ratio is the second reading divided by the first: `od[i + 1] / od[i]`.
+:::
+
+```{webr}
+#| exercise: loop_ratio
+#| check: true
+ok <- isTRUE(all.equal(.result, c(2, 2.5, 2)))
+list(correct = ok, message = if (ok) "Correct: 2, 2.5 and 2." else "Expect 2, 2.5 and 2: each reading divided by the one before it.")
+```
+
+```{webr}
+#| exercise: loop_ratio
+#| solution: true
+od <- c(0.05, 0.10, 0.25, 0.50)
+ratio <- numeric(length(od) - 1)
+for (i in seq_along(ratio)) {
+  ratio[i] <- od[i + 1] / od[i]
+}
+ratio
+```
+
+## Skip a missing value
+
+*Read · next.* Add up the readings, skipping the missing one. Fill in the condition that sends the loop to the next reading.
+
+```{webr}
+#| exercise: skip_missing
+total <- 0
+for (r in c(12, NA, 15, 9)) {
+  if (______) next
+  total <- total + r
+}
+total
+```
+
+::: {.hint exercise="skip_missing"}
+Which function tells you that a single value is missing?
+:::
+
+```{webr}
+#| exercise: skip_missing
+#| check: true
+ok <- isTRUE(all.equal(.result, 36))
+list(correct = ok, message = if (ok) "Correct: 12 + 15 + 9 = 36." else "Expect 36. The condition is is.na(r).")
+```
+
+```{webr}
+#| exercise: skip_missing
+#| solution: true
+total <- 0
+for (r in c(12, NA, 15, 9)) {
+  if (is.na(r)) next
+  total <- total + r
+}
+total
+```
+
+## Loop until a condition is met
+
+*Read · while.* A culture starts with 1000 cells and doubles every generation. Count the generations until it reaches at least one million. Predict the answer first.
+
+```{webr}
+#| exercise: until_million
+cells <- 1000
+generations <- 0
+while (______) {
+  cells <- cells * 2
+  generations <- generations + 1
+}
+generations
+```
+
+::: {.hint exercise="until_million"}
+Keep looping while the culture is still below one million, `1e6`.
+:::
+
+```{webr}
+#| exercise: until_million
+#| check: true
+ok <- isTRUE(all.equal(.result, 10))
+list(correct = ok, message = if (ok) "Correct: 1000 times 2 to the power 10 is 1,024,000." else "Expect 10 generations. Loop while cells < 1e6.")
+```
+
+```{webr}
+#| exercise: until_million
+#| solution: true
+cells <- 1000
+generations <- 0
+while (cells < 1e6) {
+  cells <- cells * 2
+  generations <- generations + 1
+}
+generations
+```
+
+## Write a function
+
+*Write · functions.* Complete the body of `fold_change()` so that it returns treated divided by control.
+
+```{webr}
+#| exercise: write_fold
+fold_change <- function(treated, control) {
+  ______
+}
+fold_change(120, 40)
+```
+
+::: {.hint exercise="write_fold"}
+The value of the last expression in the body is returned. Use the argument names.
+:::
+
+```{webr}
+#| exercise: write_fold
+#| check: true
+f <- .envir_result$fold_change
+ok <- is.function(f) && isTRUE(all.equal(.result, 3)) && isTRUE(all.equal(f(10, 4), 2.5))
+list(correct = ok, message = if (ok) "Correct: the function works for any pair of values." else "The body should be treated / control, so that fold_change(120, 40) is 3.")
+```
+
+```{webr}
+#| exercise: write_fold
+#| solution: true
+fold_change <- function(treated, control) {
+  treated / control
+}
+fold_change(120, 40)
+```
+
+## Give an argument a default
+
+*Write · defaults.* Give `threshold` a default of 0.2, so that the call without it works.
+
+```{webr}
+#| exercise: default_threshold
+above <- function(x, threshold = ______) {
+  x > threshold
+}
+above(c(0.1, 0.2, 0.3))
+```
+
+::: {.hint exercise="default_threshold"}
+Write the default value after the equals sign in the argument list.
+:::
+
+```{webr}
+#| exercise: default_threshold
+#| check: true
+f <- .envir_result$above
+ok <- identical(.result, c(FALSE, FALSE, TRUE)) && is.function(f) && identical(formals(f)$threshold, 0.2)
+list(correct = ok, message = if (ok) "Correct. Note that 0.2 itself is not above the threshold." else "Set threshold = 0.2 in the argument list.")
+```
+
+```{webr}
+#| exercise: default_threshold
+#| solution: true
+above <- function(x, threshold = 0.2) {
+  x > threshold
+}
+above(c(0.1, 0.2, 0.3))
+```
+
+## Refuse the wrong input
+
+*Write · input checks.* Add a condition to `stopifnot()` so that `cpm()` stops when `counts` is not numeric. The check uses your function on numbers and on text.
+
+```{webr}
+#| exercise: check_input
+cpm <- function(counts) {
+  stopifnot(______)
+  counts / sum(counts) * 1e6
+}
+cpm(c(50, 950))
+```
+
+::: {.hint exercise="check_input"}
+`is.numeric(counts)` is TRUE for numbers and FALSE for text.
+:::
+
+```{webr}
+#| exercise: check_input
+#| check: true
+f <- .envir_result$cpm
+refuses <- is.function(f) && inherits(try(f(c("50", "950")), silent = TRUE), "try-error")
+ok <- isTRUE(all.equal(.result, c(50000, 950000))) && refuses
+list(correct = ok, message = if (ok) "Correct: numbers give CPM and text stops with an error." else "cpm(c(50, 950)) must give 50000 and 950000, and text must stop the function. Use stopifnot(is.numeric(counts)).")
+```
+
+```{webr}
+#| exercise: check_input
+#| solution: true
+cpm <- function(counts) {
+  stopifnot(is.numeric(counts))
+  counts / sum(counts) * 1e6
+}
+cpm(c(50, 950))
+```
+
+## Predict a value: which `k`?
+
+*Read · scope.* Predict what `f(3)` returns, and write that number. Then check by running `f(3)` yourself.
+
+```{webr}
+#| exercise: which_k
+k <- 10
+f <- function(x, k = 2) x * k
+answer <- ______
+answer
+```
+
+::: {.hint exercise="which_k"}
+Inside `f`, the name `k` is the function's own argument. Is it given in the call?
+:::
+
+```{webr}
+#| exercise: which_k
+#| check: true
+ok <- isTRUE(all.equal(.result, 6))
+list(correct = ok, message = if (ok) "Correct: the argument k, with default 2, hides the global k." else "Expect 6. The function uses its own argument k, which defaults to 2.")
+```
+
+```{webr}
+#| exercise: which_k
+#| solution: true
+k <- 10
+f <- function(x, k = 2) x * k
+answer <- 6
+answer
+```
+
+## Summarise each element of a list
+
+*Write · sapply().* The plates have different numbers of wells. Return the mean of each plate.
+
+```{webr}
+#| exercise: plate_means
+plates <- list(plate1 = c(12, 15, 9), plate2 = c(20, 22), plate3 = c(7, 8, 9, 10))
+sapply(plates, ______)
+```
+
+::: {.hint exercise="plate_means"}
+Give the function itself, without brackets: `sapply(plates, mean)`.
+:::
+
+```{webr}
+#| exercise: plate_means
+#| check: true
+ok <- isTRUE(all.equal(.result, c(plate1 = 12, plate2 = 21, plate3 = 8.5)))
+list(correct = ok, message = if (ok) "Correct: one named mean per plate." else "Expect 12, 21 and 8.5, named by plate.")
+```
+
+```{webr}
+#| exercise: plate_means
+#| solution: true
+plates <- list(plate1 = c(12, 15, 9), plate2 = c(20, 22), plate3 = c(7, 8, 9, 10))
+sapply(plates, mean)
+```
+
+## Apply a function to each row
+
+*Write · apply().* Find the highest count of each gene (each row).
+
+```{webr}
+#| exercise: row_max
+counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
+                 dimnames = list(c("geneA", "geneB", "geneC"),
+                                 c("ctrl_1", "ctrl_2", "salt_1")))
+apply(counts, ______, max)
+```
+
+::: {.hint exercise="row_max"}
+`MARGIN = 1` means rows, `2` means columns.
+:::
+
+```{webr}
+#| exercise: row_max
+#| check: true
+ok <- isTRUE(all.equal(.result, c(geneA = 340, geneB = 410, geneC = 2)))
+list(correct = ok, message = if (ok) "Correct: one maximum per gene." else "Expect geneA 340, geneB 410, geneC 2. Rows are margin 1.")
+```
+
+```{webr}
+#| exercise: row_max
+#| solution: true
+counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
+                 dimnames = list(c("geneA", "geneB", "geneC"),
+                                 c("ctrl_1", "ctrl_2", "salt_1")))
+apply(counts, 1, max)
+```
 
 ## Count readings above two in each culture
 
@@ -109,6 +537,93 @@ cultures <- list(c(2, 3), c(3, 4))
 vapply(cultures, function(x) sum(x > 2), integer(1))
 ```
 
-**Local R alternative.** Start with `cultures <- list(c(2, 3), c(3, 4))`. Complete `vapply(cultures, function(x) ______, integer(1))`. Your result should equal `c(1, 2)`.
+## A mean for each group
 
-Return to [Apply it in module 3](../lessons/03-functions-testing.qmd#apply-it) to finish the lesson.
+*Read · tapply().* Calculate the mean root length of each genotype.
+
+```{webr}
+#| exercise: group_means
+root_mm <- c(46, 44, 38, 33, 7, 20)
+genotype <- c("Col-0", "Col-0", "Col-0", "sos1", "sos1", "sos1")
+tapply(root_mm, genotype, ______)
+```
+
+::: {.hint exercise="group_means"}
+`tapply(values, groups, function)` splits the values by group and applies the function to each part.
+:::
+
+```{webr}
+#| exercise: group_means
+#| check: true
+ok <- isTRUE(all.equal(as.vector(.result), c(128 / 3, 20))) && identical(names(.result), c("Col-0", "sos1"))
+list(correct = ok, message = if (ok) "Correct: 42.7 for Col-0 and 20 for sos1." else "Use mean as the function: expect 42.7 and 20.")
+```
+
+```{webr}
+#| exercise: group_means
+#| solution: true
+root_mm <- c(46, 44, 38, 33, 7, 20)
+genotype <- c("Col-0", "Col-0", "Col-0", "sos1", "sos1", "sos1")
+tapply(root_mm, genotype, mean)
+```
+
+## Find the test that can fail
+
+*Write · tests.* Somebody wrote the filter with `>` instead of `>=`. Choose an input vector `x` for which the two versions disagree, so that a test with this input would catch the mistake.
+
+```{webr}
+#| exercise: failing_test
+right <- function(x) sum(x >= 10) >= 3
+wrong <- function(x) sum(x > 10) >= 3
+x <- ______
+right(x) != wrong(x)
+```
+
+::: {.hint exercise="failing_test"}
+The versions differ only when a count is exactly 10. Try three samples with exactly 10 reads.
+:::
+
+```{webr}
+#| exercise: failing_test
+#| check: true
+ok <- isTRUE(.result)
+list(correct = ok, message = if (ok) "Correct: only a value at the boundary tells the two versions apart." else "The two versions still agree. Use counts of exactly 10, for example c(10, 10, 10, 0).")
+```
+
+```{webr}
+#| exercise: failing_test
+#| solution: true
+right <- function(x) sum(x >= 10) >= 3
+wrong <- function(x) sum(x > 10) >= 3
+x <- c(10, 10, 10, 0)
+right(x) != wrong(x)
+```
+
+## Investigate: a loop against a vectorised expression
+
+*Investigate · timing. Not graded.* Run the code. Do the loop and the vectorised version agree? How much faster is the vectorised version? Change `1e5` to `1e6` and run again. Then empty the input with `x <- numeric(0)`: does the loop still work, and would it with `1:length(x)` instead of `seq_along(x)`?
+
+```{webr}
+x <- runif(1e5)
+t_loop <- system.time({
+  out <- numeric(length(x))
+  for (i in seq_along(x)) out[i] <- x[i] * 2
+})
+t_vec <- system.time(out2 <- x * 2)
+identical(out, out2)
+rbind(loop = t_loop["elapsed"], vectorised = t_vec["elapsed"])
+```
+
+## Local practice
+
+If the browser runtime is unavailable, do these exercises in a fresh R console. The inputs are the same as above.
+
+1. Classify `od <- 0.6` with the lag/exponential/stationary thresholds (expect `"stationary"`), and decide with `any()` whether any of `c(0.12, 0.27, 0.31)` is above 0.2.
+2. Label `c(0.12, 0.27, NA, 0.31)` as above or below 0.2 with `ifelse()` (expect below, above, NA, above), and classify `c(2.1, -0.4, -1.8, 1)` as up, unchanged, down, up.
+3. Count values strictly above 2 in `c(1, 2, 3)` (expect 1) and in `numeric(0)` (expect 0).
+4. Write the ratio loop for `c(0.05, 0.10, 0.25, 0.50)` (expect 2, 2.5, 2), the loop that skips `NA` in `c(12, NA, 15, 9)` (expect 36), and the `while` loop from 1000 cells to one million (expect 10 generations).
+5. Write `fold_change()`, `above()` with a default threshold of 0.2, and `cpm()` with `stopifnot(is.numeric(counts))`. Check that `cpm("50")` stops.
+6. Use `sapply()` for the plate means (expect 12, 21, 8.5), `apply()` for the row maxima (expect 340, 410, 2), and `tapply()` for the genotype means (expect 42.7 and 20).
+7. Find an input for which `sum(x >= 10) >= 3` and `sum(x > 10) >= 3` disagree, and turn it into a `stopifnot()` test that the right version passes.
+
+When you have finished, continue with the [case study](../lessons/03-functions-testing/case-study.qmd) or go back to the [module overview](../lessons/03-functions-testing.qmd).

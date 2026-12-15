@@ -1,6 +1,6 @@
 # Tasks
 
-Work in **manual** mode for tasks 1–5 and 7 (R help and the course pages are allowed; an assistant may explain an error message but not write code). Task 6 is **compare** mode: an assistant may write a second implementation of a function you have already written and tested, and your tests decide whether it is right.
+Work in **manual** mode for tasks 1–5 and 7–9 (R help and the course pages are allowed; an assistant may explain an error message but not write code). Task 6 is **compare** mode: an assistant may write a second implementation of a function you have already written and tested, and your tests decide whether it is right.
 
 Put all code in `scripts/cpg.R`, so that `Rscript --vanilla scripts/cpg.R` runs it from top to bottom.
 
