@@ -8,12 +8,20 @@ Create directories as their first content lands. The proposed layout places less
 
 ## Local development and validation
 
-Follow the build contract in section 12.4 and run these commands from the repository root:
+Follow the build contract in section 12.4. Run these commands from the repository root:
 
-1. Run `python3 scripts/validate_content.py` to check source metadata and links.
-2. Run `python3 scripts/build_projects.py --target pages` to package downloadable starters.
-3. Use `quarto preview website` to inspect lessons while editing.
-4. Run `quarto render website`, then `python3 scripts/check_site.py --site website/_site` to verify links and anchors, the public artifact, and archive checksums.
+1. `scripts/check_all.sh` takes a few seconds. It lints the sources (`scripts/lint_content.py`), validates metadata, checks every exercise's hidden solution against its check (`scripts/check_exercises.py`), and runs the R examples.
+2. `scripts/check_all.sh full` also packages the starters, renders the site, and checks links, anchors, archives and slide overflow.
+3. `scripts/check_all.sh browser` also runs the student-journey browser test. Run `scripts/setup_test_env.sh` once to create `.venv-test`.
+4. Use `quarto preview website` to inspect lessons while editing. Use `.venv-test/bin/python tests/screenshot.py` to capture rendered sections or slides for review.
+5. Run `scripts/publish.sh [site paths]` to push `main`, run the Pages deploy, and check the published pages.
+
+Claude Code hooks in `.claude/settings.json` do three things:
+- lint each edited page;
+- block edits to the legacy course;
+- block bare `git push`.
+
+The `course-module` skill in `.claude/skills/` describes how to build a module.
 
 ## Authoring conventions
 
