@@ -1,0 +1,269 @@
+---
+title: "Case study: which genes respond to salt?"
+subtitle: "Module 3 · Case study"
+description: "Normalise an RNA-seq count table with a tested function, filter genes with a rule tested at its boundary, run one test per gene with apply(), classify the genes with ifelse(), and check the result against known salt-responsive genes."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/salt_counts.csv
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+This case study turns a gene-by-sample count table into a list of salt-responsive genes. Every rule in the analysis is a small function, and every function gets a test before it touches the real data. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+
+## The question
+
+A colleague grew *Arabidopsis thaliana* seedlings in hydroponics and moved half of them to 150 mM NaCl for 6 hours. Root RNA from four control and four salt-treated pools was sequenced, and the reads were counted per gene. You receive a table with one row per gene and one column per sample. To keep the table small, it holds 300 genes. The counts are simulated for this course, but they have the properties of real counts.
+
+> Which genes change their expression after salt treatment?
+
+There is a built-in check. Six of the genes are well-known markers of salt and drought stress: *RD29A*, *RD29B*, *P5CS1*, *RAB18*, *COR15A* and *KIN1*. They are induced by salt in essentially every published experiment. An analysis that does not find them all as "up" is wrong, however clean its code looks. Such known answers are called **positive controls**.
+
+The plan has four rules, and each becomes a function:
+
+1. **Normalise:** convert counts to counts per million (CPM), so that samples sequenced to different depths can be compared.
+2. **Filter:** keep a gene if it has **at least 10 reads in at least 3 samples**. Genes with almost no reads give unreliable tests.
+3. **Test:** for each gene, compare the four salt samples with the four control samples: a log2 change and a Welch t-test.
+4. **Classify:** call a gene "up" or "down" if p < 0.05 and the change is at least two-fold (log2 change of at least 1 in either direction); otherwise "unchanged".
+
+## Step 1: read and check the table
+
+```{webr}
+counts_df <- read.csv("data/salt_counts.csv")
+dim(counts_df)
+head(counts_df, 3)
+```
+
+**Predict:** the counts must go into a numeric matrix for `apply()`. Which column must be left out, and where should it go instead?
+
+```{webr}
+counts <- as.matrix(counts_df[, -1])
+rownames(counts) <- counts_df$gene_id
+group <- ifelse(startsWith(colnames(counts), "salt"), "salt", "control")
+group
+colSums(counts)
+stopifnot(is.numeric(counts), !anyNA(counts), all(counts >= 0),
+          !anyDuplicated(rownames(counts)), sum(group == "salt") == 4)
+```
+
+The gene identifiers become row names, so that every result keeps its gene. `group` is built from the column names with `ifelse()`, one decision per sample, rather than typed by hand.
+
+Look at `colSums()`: the salt libraries have about 79,000 to 106,000 reads, the control libraries 36,000 to 54,000. Salt samples were sequenced about twice as deeply. Raw counts are not comparable.
+
+## Step 2: a tested normalisation function
+
+The CPM calculation is the one from module 2. As a function, it can check its input and be tested on a matrix small enough to work out by hand.
+
+```{webr}
+cpm <- function(counts) {
+  stopifnot(is.matrix(counts), is.numeric(counts), all(counts >= 0))
+  t(t(counts) / colSums(counts)) * 1e6
+}
+toy <- matrix(c(10, 90,
+                50, 50), nrow = 2)
+cpm(toy)
+```
+
+**Predict before the test:** the first toy sample has 100 reads, 10 of them for the first gene. What is that gene's CPM?
+
+```{webr}
+# 10 of 100 reads = 10% = 100,000 per million; 50 of 100 = 500,000
+stopifnot(isTRUE(all.equal(cpm(toy), matrix(c(1e5, 9e5, 5e5, 5e5), nrow = 2))))
+# every sample sums to one million
+stopifnot(isTRUE(all.equal(colSums(cpm(counts)), rep(1e6, 8), check.attributes = FALSE)))
+```
+
+The expected values came from arithmetic, not from running `cpm()`. That is what makes it a test. The second check is a property that must hold for any input.
+
+## Step 3: a filter rule tested at its boundary
+
+"At least 10 reads in at least 3 samples" contains two boundaries. Write the rule for **one gene** (one vector of counts), and test exactly at both boundaries before using it.
+
+```{webr}
+is_expressed <- function(x, min_reads = 10, min_samples = 3) {
+  stopifnot(is.numeric(x))
+  sum(x >= min_reads) >= min_samples
+}
+stopifnot(is_expressed(c(10, 10, 10, 0, 0, 0, 0, 0)))    # exactly at both boundaries
+stopifnot(!is_expressed(c(9, 10, 10, 0, 0, 0, 0, 0)))    # one sample short
+stopifnot(!is_expressed(c(500, 400, 0, 0, 0, 0, 0, 0)))  # high but in two samples only
+stopifnot(!is_expressed(numeric(0)))                     # no samples
+```
+
+Now apply it to every row:
+
+```{webr}
+keep <- apply(counts, 1, is_expressed)
+table(keep)
+names(keep)[!keep]
+```
+
+`apply(counts, 1, is_expressed)` gives each row, one gene's eight counts, to the function and collects 300 `TRUE`/`FALSE` answers, named by gene. 293 genes pass; 7 do not.
+
+**Predict:** one gene sits exactly on the boundary. What happens to it if the rule is written with `>` instead of `>=`?
+
+```{webr}
+counts["gene142", ]
+keep_strict <- apply(counts, 1, function(x) sum(x > 10) >= 3)
+setdiff(names(which(keep)), names(which(keep_strict)))
+```
+
+*gene142* has exactly 10 reads in three control samples. With `>=` it is kept; with `>` it is silently dropped. On a typical gene the two versions agree, which is why only a test at the boundary can tell them apart. Hold on to *gene142*: it matters in step 5.
+
+## Step 4: one test per gene
+
+First the log2 change for every gene: the mean of log2 CPM in salt minus the mean in control. A log2 change of 1 is a doubling, -1 a halving. Here it is written twice, as a loop and vectorised, and the two must agree.
+
+```{webr}
+log_cpm <- log2(cpm(counts[keep, ]) + 1)
+
+lfc_loop <- numeric(nrow(log_cpm))
+names(lfc_loop) <- rownames(log_cpm)
+for (i in seq_len(nrow(log_cpm))) {
+  lfc_loop[i] <- mean(log_cpm[i, group == "salt"]) - mean(log_cpm[i, group == "control"])
+}
+
+lfc <- rowMeans(log_cpm[, group == "salt"]) - rowMeans(log_cpm[, group == "control"])
+stopifnot(isTRUE(all.equal(lfc, lfc_loop)))
+round(head(lfc), 2)
+```
+
+`+ 1` avoids `log2(0)`, which is `-Inf`. The loop preallocates `lfc_loop` and fills it by position; the vectorised version does the same in one line. Two independent implementations that agree on 293 genes are strong evidence that both are right.
+
+Now a t-test per gene. `t.test()` works on two vectors, so wrap it in a function of **one gene's values** and let `apply()` call it for each row:
+
+```{webr}
+welch_p <- function(x, group) {
+  t.test(x[group == "salt"], x[group == "control"])$p.value
+}
+welch_p(log_cpm["RD29A", ], group)
+p <- apply(log_cpm, 1, welch_p, group = group)
+length(p)
+round(head(p), 3)
+```
+
+The extra argument `group = group` after the function is passed on to `welch_p()` in every call. That is safer than letting the function find `group` outside (see "Scope" in the [Concepts guide](concepts.qmd#scope-what-a-function-can-see)).
+
+## Step 5: classify, then check the positive controls
+
+```{webr}
+classify <- function(lfc, p, min_lfc = 1, alpha = 0.05) {
+  stopifnot(length(lfc) == length(p), !anyNA(lfc), !anyNA(p))
+  ifelse(p < alpha & lfc >= min_lfc, "up",
+         ifelse(p < alpha & lfc <= -min_lfc, "down", "unchanged"))
+}
+```
+
+**Predict:** what should `classify()` return for these four genes? (1) log2 change 1, p 0.01; (2) -1, 0.01; (3) 0.99, 0.01; (4) 2, 0.05.
+
+```{webr}
+stopifnot(identical(classify(c(1, -1, 0.99, 2), c(0.01, 0.01, 0.01, 0.05)),
+                    c("up", "down", "unchanged", "unchanged")))
+```
+
+Each of the four is a boundary: exactly two-fold up, exactly two-fold down, just under two-fold, and exactly at p = 0.05 (not below it). Now classify all genes, with the levels in a fixed order:
+
+```{webr}
+gene_class <- classify(lfc, p)
+table(factor(gene_class, levels = c("up", "down", "unchanged")))
+```
+
+20 genes are up, 12 down and 261 unchanged. The decisive check:
+
+```{webr}
+markers <- c("RD29A", "RD29B", "P5CS1", "RAB18", "COR15A", "KIN1")
+data.frame(log2_change = round(lfc[markers], 2), p = signif(p[markers], 2),
+           class = gene_class[markers])
+stopifnot(all(gene_class[markers] == "up"))
+```
+
+All six markers are up, induced 2.5- to 8-fold (log2 change 1.32 to 3.04). The analysis passes its positive control.
+
+```{webr}
+gene_class["gene142"]
+```
+
+Remember *gene142*, the boundary gene? It is one of the 12 genes **down** after salt, with one of the largest decreases. With `>` instead of `>=` in the filter, it would not be in the results at all.
+
+## Step 6: what would the uncorrected mistakes have changed?
+
+**Skipping normalisation.** Run the same analysis on log2 raw counts instead of log2 CPM:
+
+```{webr}
+log_raw <- log2(counts[keep, ] + 1)
+lfc_raw <- rowMeans(log_raw[, group == "salt"]) - rowMeans(log_raw[, group == "control"])
+p_raw <- apply(log_raw, 1, welch_p, group = group)
+table(factor(classify(lfc_raw, p_raw), levels = c("up", "down", "unchanged")))
+```
+
+86 genes "up" instead of 20. Because the salt libraries are twice as deep, every gene looks about two-fold higher in salt. Most of these "salt-induced" genes only reflect sequencing depth.
+
+**Skipping the filter.** Without it, the three genes with no reads in any sample give no p-value:
+
+```{webr}
+#| error: true
+log_all <- log2(cpm(counts) + 1)
+p_all <- apply(log_all, 1, welch_p, group = group)
+sum(is.na(p_all))
+lfc_all <- rowMeans(log_all[, group == "salt"]) - rowMeans(log_all[, group == "control"])
+classify(lfc_all, p_all)
+```
+
+`classify()` stops, because its input check refuses missing p-values. Without that check, `NA < 0.05 & FALSE` is `FALSE`, and the three genes nobody detected would be reported as "unchanged", a claim the data cannot support. The input check turned a silent error into a loud one.
+
+## Step 7: how many of these could be chance?
+
+```{webr}
+sum(p < 0.05)
+0.05 * length(p)
+```
+
+53 genes have p < 0.05. If salt changed nothing at all, about 5% of 293 tests, roughly 15 genes, would still pass by chance. The two-fold rule removes some of them, but not all: some of the 32 genes called "up" or "down" are probably false positives. Module 8 corrects for testing many genes at once (adjusted p-values), and the RNA-seq extension module uses a statistical model built for counts (DESeq2). The structure, a tested function applied to every gene, stays the same.
+
+## Step 8: save the result
+
+```{webr}
+results <- data.frame(gene_id = names(lfc), log2_change = round(lfc, 2),
+                      p_value = signif(p, 3), class = gene_class)
+results <- results[order(results$class, -abs(results$log2_change)), ]
+dir.create("results", showWarnings = FALSE)
+write.csv(results, "results/salt_response.csv", row.names = FALSE)
+head(results[results$class == "up", ], 5)
+stopifnot(nrow(read.csv("results/salt_response.csv")) == 293)
+```
+
+## What to report
+
+> Of 300 genes, 293 had at least 10 reads in at least 3 of the 8 samples and were analysed. Counts were normalised to counts per million, because salt libraries were about twice as deep as control libraries, and compared on a log2 scale with a Welch t-test per gene. With p < 0.05 and at least a two-fold change, 20 genes were up and 12 down after 6 h of 150 mM NaCl. All six known stress markers (*RD29A*, *RD29B*, *P5CS1*, *RAB18*, *COR15A*, *KIN1*) were up. P-values were not corrected for 293 tests; about 15 genes would pass p < 0.05 by chance, so individual genes need confirmation.
+
+Every number in the paragraph comes from the code above, and the code tests each rule it uses.
+
+## Check yourself
+
+::: {.callout-tip collapse="true"}
+## Why was `is_expressed()` written for one gene rather than for the whole matrix?
+
+A function of one vector is easy to test with hand-made inputs such as `c(10, 10, 10, 0, 0, 0, 0, 0)`, and `apply()` then runs it on every row. A matrix version would need a test matrix for every case, and the boundary logic would be mixed with the looping.
+:::
+
+::: {.callout-tip collapse="true"}
+## The CPM test compared with values computed by arithmetic. Why not run `cpm(toy)` once and paste its output into the test?
+
+Then the test would only check that `cpm()` gives the same answer as last time, not that the answer is right. A wrong function would have produced a wrong "expected" value, and the test would pass.
+:::
+
+::: {.callout-tip collapse="true"}
+## The six markers are up. Does that prove the other 26 calls are correct?
+
+No. Positive controls show that the analysis can find real changes, and they would expose gross mistakes such as swapped groups. They do not show that every other call is right: some of the 32 are likely false positives (step 7), and genes with small changes may be missed.
+:::

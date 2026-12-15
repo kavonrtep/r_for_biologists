@@ -1,0 +1,632 @@
+---
+title: "Concepts: control flow, functions, iteration and testing"
+subtitle: "Module 3 · Concepts guide"
+description: "Make decisions with if and ifelse, repeat work with loops and the apply family, package a rule as a function that checks its input, and test it at its boundaries."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+In modules 1 and 2 every line of code ran once, from top to bottom. Real analyses need more. They make decisions ("flag this sample if its reading is above the threshold"), repeat work ("do this for every gene"), and reuse rules ("use the same normalisation in every script"). This guide explains the three tools for that: **control flow** (`if`, loops), **functions**, and **iteration** with the apply family. It ends with the habit that makes all of them trustworthy: **testing** a function against answers you worked out independently. Allow about an hour.
+
+As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session; you can edit and rerun every box.
+
+## Making a decision: `if`, `else if` and `else`
+
+[Write]{.level-w}
+
+`if` runs a block of code only when a condition is `TRUE`. `else` gives the alternative. `else if` adds more branches, checked in order until one is `TRUE`.
+
+```{webr}
+od <- 0.27
+if (od > 0.2) {
+  print("above threshold")
+} else {
+  print("below threshold")
+}
+```
+
+```{webr}
+classify_od <- 0.08
+if (classify_od < 0.05) {
+  stage <- "lag"
+} else if (classify_od < 0.5) {
+  stage <- "exponential"
+} else {
+  stage <- "stationary"
+}
+stage
+```
+
+Read the second example from the top. R checks `classify_od < 0.05`: `FALSE`. Then `classify_od < 0.5`: `TRUE`, so `stage` becomes `"exponential"` and the remaining branches are skipped. The order of the branches matters: a value of 0.03 matches both of the first two conditions, but only the first branch runs.
+
+The curly braces `{ }` group the lines of each branch. Put `else` on the same line as the closing brace of the previous branch, `} else {`. On a line of its own, R would treat the `if` as finished and then fail on a lonely `else`.
+
+### The condition must be one `TRUE` or `FALSE`
+
+`if` makes **one** decision. Its condition must be a single logical value. Two things break this, and you will meet both:
+
+```{webr}
+#| error: true
+readings <- c(0.12, 0.27, 0.31)
+if (readings > 0.2) print("above")
+```
+
+The condition `readings > 0.2` has three values, and R does not know which one to use: "the condition has length > 1". Decide what you mean: `any(readings > 0.2)` (at least one) or `all(readings > 0.2)` (every one), or use `ifelse()` (next section) to make one decision per element.
+
+```{webr}
+#| error: true
+reading <- NA
+if (reading > 0.2) print("above")
+```
+
+A comparison with `NA` gives `NA`, and `if` cannot decide on "unknown": "missing value where TRUE/FALSE needed". Handle missing values first, for example `if (!is.na(reading) && reading > 0.2)`.
+
+## One decision per element: `ifelse()`
+
+[Write]{.level-w}
+
+`ifelse(condition, yes, no)` works on a whole vector at once. For each element, it returns the `yes` value where the condition is `TRUE` and the `no` value where it is `FALSE`:
+
+```{webr}
+readings <- c(0.12, 0.27, NA, 0.31)
+ifelse(readings > 0.2, "above", "below")
+```
+
+Where the condition is `NA`, the result is `NA`. That is honest: an unknown reading is neither above nor below. Nested `ifelse()` calls make more than two classes, as in the case study:
+
+```{webr}
+log2_change <- c(2.1, -0.4, -1.8, 0.9)
+ifelse(log2_change >= 1, "up", ifelse(log2_change <= -1, "down", "unchanged"))
+```
+
+**Rule of thumb:** use `if` to choose which code runs (once); use `ifelse()` to compute a value for every element of a vector.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: `x <- c(5, 12, NA)`. What do `if (any(x > 10)) "yes"` and `ifelse(x > 10, "yes", "no")` return?
+
+The `if` returns `"yes"`: at least one value is above 10, and `any()` gives `TRUE` because one known `TRUE` settles it despite the `NA`. The `ifelse()` returns one answer per element: `"no" "yes" NA`.
+:::
+
+## `&&` and `||` versus `&` and `|`
+
+[Read]{.level-r}
+
+Module 1 introduced `&` (and) and `|` (or), which compare vectors element by element. R also has `&&` and `||`, which work on **single** values and are meant for `if` conditions:
+
+```{webr}
+c(TRUE, FALSE) & c(TRUE, TRUE)
+TRUE && FALSE
+```
+
+The double forms stop as soon as the answer is known ("short-circuit"). In `!is.na(reading) && reading > 0.2`, if the reading is missing, the left side is `FALSE` and R never evaluates the comparison that would give `NA`. Giving `&&` a vector of length two or more is an error in current R. Use `&` and `|` inside `ifelse()`, indexing and `subset()`; use `&&` and `||` inside `if ()`.
+
+## Repeating work: `for` loops
+
+[Write]{.level-w}
+
+A `for` loop runs the same block once for each element of a vector. The loop variable takes each value in turn:
+
+```{webr}
+for (sample in c("ctrl_1", "ctrl_2", "salt_1")) {
+  print(paste("Processing", sample))
+}
+```
+
+To store a result for each element, create the result vector **before** the loop, with the right length, and fill it by position. `seq_along(x)` gives the positions 1, 2, ..., `length(x)`:
+
+```{webr}
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45)
+doubling <- numeric(length(od) - 1)
+for (i in seq_along(doubling)) {
+  doubling[i] <- od[i + 1] / od[i]
+}
+round(doubling, 2)
+```
+
+Reading the loop aloud helps: "for each position `i` of `doubling`, store the ratio of the next reading to this one". Before running a loop, work out the first iteration by hand: here `i` is 1, so `doubling[1]` is `od[2] / od[1]` = 0.09 / 0.05 = 1.8.
+
+### Two classic mistakes
+
+**`1:length(x)` on an empty vector.** If `x` has no elements, `1:length(x)` is `1:0`, which is the vector `c(1, 0)`. The loop runs twice on elements that do not exist. `seq_along(x)` gives an empty sequence, and the loop correctly runs zero times:
+
+```{webr}
+x <- numeric(0)
+1:length(x)
+seq_along(x)
+```
+
+**Growing a vector inside the loop.** `result <- c(result, new_value)` works, but R copies the whole vector at every step, which becomes very slow for thousands of elements. Preallocate with `numeric(n)`, `character(n)` or `vector("list", n)`, and fill by position.
+
+To accumulate a single result, start with a neutral value and update it in each iteration:
+
+```{webr}
+total <- 0
+for (reading in c(12, 15, 9)) {
+  total <- total + reading
+}
+total
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why is `for (i in 1:length(x))` dangerous, and what replaces it?
+
+When `x` is empty, `1:length(x)` is `c(1, 0)`, so the loop runs twice on elements that do not exist. `seq_along(x)` gives an empty sequence, and the loop runs zero times.
+:::
+
+## `while`, `repeat`, `break` and `next`
+
+[Read]{.level-r}
+
+A `while` loop repeats as long as its condition is `TRUE`. Use it when you do not know in advance how many iterations you need:
+
+```{webr}
+cells <- 1000
+hours <- 0
+while (cells < 1e6) {
+  cells <- cells * 2
+  hours <- hours + 0.5     # one doubling every 30 minutes
+}
+hours
+```
+
+Make sure something inside the loop changes the condition. Otherwise the loop never ends; stop it with **Esc** in the console, or with the red stop button in Positron.
+
+`next` skips to the next iteration; `break` leaves the loop entirely. `repeat` loops forever until a `break`:
+
+```{webr}
+for (reading in c(0.12, NA, 0.27, 0.95, 0.31)) {
+  if (is.na(reading)) next              # skip missing readings
+  if (reading > 0.9) {
+    print("saturated reading: stopping")
+    break
+  }
+  print(reading)
+}
+```
+
+You will read these in other people's code more often than you write them. Most loops in data analysis are `for` loops over samples, genes or files, or are replaced by vectorised code or `sapply()`.
+
+## Nested loops: a sliding window
+
+[Read]{.level-r}
+
+A loop can contain another loop. A classic case in sequence analysis is a **sliding window**: for each start position, look at the next few bases, and summarise them. Here we count the CG dinucleotides (CpG sites) in every window of 10 bases:
+
+```{webr}
+dna <- "ATCGCGTTAACGATCGGGCTAATTA"
+bases <- strsplit(dna, "")[[1]]        # split into single letters
+window <- 10
+starts <- 1:(length(bases) - window + 1)
+cpg <- integer(length(starts))
+for (s in seq_along(starts)) {                    # outer loop: windows
+  for (j in starts[s]:(starts[s] + window - 2)) { # inner loop: positions
+    if (bases[j] == "C" && bases[j + 1] == "G") cpg[s] <- cpg[s] + 1L
+  }
+}
+cpg
+```
+
+The outer loop moves the window; the inner loop walks along the bases inside it. The inner range stops one base early (`window - 2`), because each check also looks at the following base. The assignment uses exactly this idea to find **CpG islands**, GC-rich stretches where CpG sites are not depleted, along a 10,000-base sequence.
+
+Nested loops multiply the work: 16 windows × 9 positions here, but 9,801 windows × 199 positions for a 10 kb sequence with 200-base windows. That is when vectorised code pays off.
+
+## Vectorised alternatives, and timing code
+
+[Write]{.level-w}
+
+Many loops can be replaced by a single vectorised expression, as you saw in module 1. The doubling ratios above, without a loop:
+
+```{webr}
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45)
+round(od[-1] / od[-length(od)], 2)
+```
+
+`od[-1]` is every reading except the first, `od[-length(od)]` every reading except the last; dividing them pairs each reading with the one before it. Vectorised code is shorter, harder to get wrong at the edges, and much faster, because the loop runs inside R's compiled C code instead of one R step at a time.
+
+For the CpG count, the vectorised version builds one logical vector, "is there a CG starting at this position?", and sums it for each window:
+
+```{webr}
+is_cg <- bases[-length(bases)] == "C" & bases[-1] == "G"
+sapply(starts, function(s) sum(is_cg[s:(s + window - 2)]))
+```
+
+The result matches the nested loop. (`sapply()` is explained below; it still loops over windows, but the inner loop is gone.)
+
+[Aware]{.level-a} `system.time()` measures how long an expression takes. The `elapsed` value is the wall-clock time in seconds:
+
+```{webr}
+x <- runif(1e5)
+system.time({
+  out <- numeric(length(x))
+  for (i in seq_along(x)) out[i] <- x[i] * 2
+})
+system.time(out2 <- x * 2)
+```
+
+Do not optimise code that is fast enough. Write it clearly first; measure only when something is slow.
+
+## Writing functions
+
+[Write]{.level-w}
+
+A **function** packages a calculation so that you can reuse it with different inputs. You have called many functions (`mean()`, `read.table()`); now you write your own.
+
+```{webr}
+cpm <- function(counts) {
+  counts / sum(counts) * 1e6
+}
+cpm(c(geneA = 50, geneB = 150, geneC = 800))
+```
+
+The parts are:
+
+- the **name**, `cpm`, assigned with `<-` like any other object;
+- the **arguments** in `function( )`, here one, `counts`: the inputs, given local names;
+- the **body** in `{ }`: the code that runs each time you call the function;
+- the **return value**: the value of the last expression in the body.
+
+You can return early or explicitly with `return()`. It is most useful to leave a function before the end:
+
+```{webr}
+fold_change <- function(treated, control) {
+  if (control == 0) {
+    return(NA_real_)       # undefined: leave the function now
+  }
+  treated / control
+}
+fold_change(120, 40)
+fold_change(5, 0)
+```
+
+### Defaults and named arguments
+
+An argument with a **default** can be left out when you call the function:
+
+```{webr}
+above_threshold <- function(x, threshold = 0.2) {
+  x > threshold
+}
+above_threshold(c(0.1, 0.2, 0.3))
+above_threshold(c(0.1, 0.2, 0.3), threshold = 0.15)
+```
+
+Arguments are matched by position or by name. Name every argument after the first in calls you write: `above_threshold(od, threshold = 0.15)` says what 0.15 means, `above_threshold(od, 0.15)` does not.
+
+### Returning several values
+
+A function returns one object. To return several results, return a list (module 2):
+
+```{webr}
+summarise_reads <- function(x) {
+  list(n = length(x), mean = mean(x), sd = sd(x))
+}
+res <- summarise_reads(c(12, 15, 9, 14))
+res$mean
+```
+
+### When to write a function
+
+Write a function when you would otherwise copy and paste the same code a third time, when a calculation has a name in your field (CPM, fold change, GC content), or when you want to test a rule on its own. In the module 2 case study, the four group means were the same line written four times; a function `group_mean(data, genotype, treatment)` would replace them.
+
+## Scope: what a function can see
+
+[Read]{.level-r}
+
+Variables created inside a function are **local**: they exist only while the function runs, and they do not change anything outside it.
+
+```{webr}
+total <- 999
+add_up <- function(x) {
+  total <- sum(x)          # a new, local 'total'
+  total
+}
+add_up(c(1, 2, 3))
+total                       # unchanged
+```
+
+But if a function uses a name that it did not receive as an argument and did not create, R looks it up **outside**, in the environment where the function was defined. This works, and it is risky:
+
+```{webr}
+threshold <- 0.2
+flag <- function(x) x > threshold   # 'threshold' comes from outside
+flag(0.25)
+threshold <- 0.3                    # someone changes it later in the script
+flag(0.25)                          # same call, different answer
+```
+
+The same call gave a different answer because of a line elsewhere in the script. Such bugs are hard to find. Pass everything a function needs as an argument, with a default if it has a sensible one, like `above_threshold()` above.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: `f <- function(x, k = 2) x * k` and `k <- 10`. What does `f(3)` return?
+
+6. The function has its own argument `k`, with default 2, so it never looks at the global `k`. Only names that a function neither receives nor creates are looked up outside.
+:::
+
+## Checking the input
+
+[Write]{.level-w}
+
+A function that receives the wrong input should stop with a clear message, not return a plausible wrong answer. Check the input at the start:
+
+```{webr}
+#| error: true
+cpm <- function(counts) {
+  stopifnot(is.numeric(counts), all(counts >= 0, na.rm = TRUE))
+  counts / sum(counts) * 1e6
+}
+cpm(c("50", "150"))
+```
+
+`stopifnot()` stops if any condition is not `TRUE`, and repeats the failing condition in its message. For a message written for the user, use `stop()`; for a problem that does not prevent a result, `warning()`:
+
+```{webr}
+#| error: true
+cpm <- function(counts) {
+  if (!is.numeric(counts)) stop("counts must be numbers, not ", class(counts)[1])
+  if (anyNA(counts)) warning("counts contain NA; the result will be NA")
+  counts / sum(counts) * 1e6
+}
+cpm(c(10, NA, 30))
+cpm(c("50", "150"))
+```
+
+`match.arg()` checks an argument that must be one of a few choices, and lets the user abbreviate it:
+
+```{webr}
+#| error: true
+transform_counts <- function(x, method = c("log2", "sqrt")) {
+  method <- match.arg(method)       # the first choice is the default
+  if (method == "log2") log2(x + 1) else sqrt(x)
+}
+transform_counts(c(0, 3, 15))
+transform_counts(c(0, 3, 15), method = "sq")
+transform_counts(c(0, 3, 15), method = "log10")
+```
+
+Check what would make the result wrong without an error: the wrong type, missing values, negative counts, a threshold given as two numbers, an empty input.
+
+## Handling errors: `tryCatch()`
+
+[Aware]{.level-a}
+
+Sometimes an error is expected for some inputs, and you want to record it and carry on. A t-test on values that do not vary at all is such a case:
+
+```{webr}
+#| error: true
+t.test(c(5, 5, 5), c(5, 5, 5))
+```
+
+`tryCatch()` runs an expression and, if it fails, runs a handler instead:
+
+```{webr}
+safe_p <- function(a, b) {
+  tryCatch(t.test(a, b)$p.value,
+           error = function(e) NA_real_)
+}
+safe_p(c(5, 5, 5), c(5, 5, 5))
+safe_p(c(5, 6, 4), c(9, 8, 10))
+```
+
+Use it sparingly, and only for errors you understand. Catching every error hides real bugs.
+
+## The apply family: one function for each element
+
+[Write]{.level-w} for `sapply()`, `lapply()` and `apply()` with an existing function; [Read]{.level-r} for `vapply()`, `tapply()`, `mapply()` and anonymous functions.
+
+Many loops follow the same pattern: take each element of a vector, list or matrix, apply the same function, and collect the results. The **apply family** expresses that pattern in one call. You say *what* to do to each element; R handles the looping and the result vector.
+
+```
+for loop                                  apply style
+result <- numeric(length(x))              result <- sapply(x, f)
+for (i in seq_along(x)) {
+  result[i] <- f(x[[i]])
+}
+```
+
+### `lapply()` and `sapply()` over a list
+
+`lapply(x, f)` applies `f` to each element of `x` and returns a **list**. `sapply()` does the same and simplifies the result to a vector or matrix when it can:
+
+```{webr}
+plates <- list(plate1 = c(12, 15, 9), plate2 = c(20, 22), plate3 = c(7, 8, 9, 10))
+lapply(plates, mean)
+sapply(plates, mean)
+sapply(plates, length)
+```
+
+The list has one vector per plate, of different lengths, so it cannot be a matrix or data frame; applying a function to each element is the natural way to summarise it.
+
+Extra arguments after the function are passed on to it:
+
+```{webr}
+sapply(plates, quantile, probs = 0.5)
+```
+
+### `apply()` over the rows or columns of a matrix
+
+`apply(m, MARGIN, f)` applies `f` to each row (`MARGIN = 1`) or each column (`MARGIN = 2`) of a matrix:
+
+```{webr}
+counts <- matrix(c(120, 98, 0, 15,  340, 410, 2, 9,  55, 61, 1, 30), nrow = 4,
+                 dimnames = list(c("geneA", "geneB", "geneC", "geneD"),
+                                 c("ctrl_1", "ctrl_2", "salt_1")))
+apply(counts, 1, max)     # each gene (row)
+apply(counts, 2, sum)     # each sample (column), the same as colSums()
+```
+
+For sums and means, `rowSums()`, `colMeans()` and friends are faster; `apply()` is for everything else, such as `max`, `sd` or your own functions.
+
+### Anonymous functions
+
+[Read]{.level-r} When the function is short and used once, write it directly inside the call, without a name. These are **anonymous functions**. R also accepts the short form `\(x)` for `function(x)`:
+
+```{webr}
+apply(counts, 1, function(x) sum(x > 10))   # samples with more than 10 reads
+sapply(plates, \(x) max(x) - min(x))         # range of each plate
+```
+
+### `vapply()`, `tapply()` and `mapply()`
+
+[Read]{.level-r}
+
+- `vapply(x, f, FUN.VALUE)` is `sapply()` with a promise about the result: `FUN.VALUE = numeric(1)` says each call returns one number. If a call returns something else, you get an error instead of an oddly shaped result. Safer in functions and scripts.
+- `tapply(x, groups, f)` splits a vector by a grouping variable and applies `f` to each group. It is the base R version of "mean per group".
+- `mapply(f, a, b)` applies `f` to the first elements of `a` and `b`, then the second elements, and so on.
+
+```{webr}
+vapply(plates, mean, numeric(1))
+root_mm <- c(46.2, 44.6, 38.3, 32.7, 6.5, 19.6)
+genotype <- c("Col-0", "Col-0", "Col-0", "sos1", "sos1", "sos1")
+tapply(root_mm, genotype, mean)
+mapply(function(n, total) n / total * 100, c(44, 49, 8), c(50, 50, 50))
+```
+
+In module 4 you will meet the tidyverse equivalents, grouped `summarise()` and `across()` in dplyr and `map()` in purrr. They do the same jobs with a more consistent syntax and are the preferred style from then on. The idea, "apply one function to each element, row or group", is the same.
+
+## Applying functions to expression data
+
+[Read]{.level-r}
+
+Gene expression tables are the classic use of `apply()`: genes are rows, samples are columns, and many questions are "for each gene, ...". With the small count matrix above:
+
+```{webr}
+group <- c("ctrl", "ctrl", "salt")
+log_cpm <- log2(t(t(counts) / colSums(counts)) * 1e6 + 1)
+gene_mean <- apply(log_cpm, 1, mean)
+gene_sd <- apply(log_cpm, 1, sd)
+round(cbind(mean = gene_mean, sd = gene_sd), 2)
+```
+
+The same pattern runs a statistical test for each gene. The anonymous function receives one row (one gene's values) at a time:
+
+```{webr}
+apply(log_cpm, 1, function(x) mean(x[group == "salt"]) - mean(x[group == "ctrl"]))
+```
+
+The case study does this on a real-sized table: 300 genes, four control and four salt samples, a t-test for each gene. That is 300 tests. With a threshold of p < 0.05, about 15 genes would pass by chance alone even if salt changed nothing. Module 8 shows how to correct for this.
+
+## Testing functions
+
+[Write]{.level-w}
+
+A function is only useful if it is right, and "it ran without error" is not evidence. A **test** calls the function with an input for which you know the answer, worked out **independently**, by hand or from first principles, and checks that the function returns it.
+
+```{webr}
+cpm <- function(counts) {
+  stopifnot(is.numeric(counts), all(counts >= 0))
+  counts / sum(counts) * 1e6
+}
+# 50 of 1000 reads is 5%, which is 50,000 per million
+stopifnot(isTRUE(all.equal(cpm(c(50, 950)), c(50000, 950000))))
+# CPM always sums to one million
+stopifnot(isTRUE(all.equal(sum(cpm(c(3, 8, 1))), 1e6)))
+```
+
+A silent `stopifnot()` means the test passed. If it fails, R stops and shows which condition was false. `isTRUE(all.equal(a, b))` compares decimal numbers with a tolerance, as in module 1.
+
+### Which cases to test
+
+Good tests are not random. Choose inputs where mistakes show:
+
+- **A typical case**, with an answer you worked out by hand.
+- **The boundary.** If a rule says "at least 10 reads", test exactly 10. The difference between `>` and `>=` is invisible on typical data and decides the result at the boundary.
+- **Empty and minimal input**: a vector of length zero, a single value.
+- **Bad input**: the wrong type, `NA`, a negative count. The test checks that the function **stops**:
+
+```{webr}
+expressed <- function(counts, min_reads = 10, min_samples = 3) {
+  stopifnot(is.numeric(counts))
+  sum(counts >= min_reads) >= min_samples
+}
+stopifnot(expressed(c(10, 10, 10, 0)))            # exactly at both boundaries: kept
+stopifnot(!expressed(c(9, 10, 10, 0)))          # only two samples reach 10
+stopifnot(!expressed(numeric(0)))                 # no samples at all
+stopifnot(inherits(try(expressed("10"), silent = TRUE), "try-error"))  # text is refused
+```
+
+The last line checks that the function refuses text: `try()` catches the error, and `inherits(..., "try-error")` is `TRUE` if one happened.
+
+Write tests **before** or while you write the function, not after: deciding what `expressed(c(10, 10, 10, 0))` should return forces you to decide what "at least" means. Keep the tests in the script, so that they run every time. In module 11 you will put tests in their own files with the `testthat` package.
+
+### A test must be able to fail
+
+A test that passes for a wrong function is useless. Check this deliberately: change `>=` to `>` in a copy of the function and run the tests again. The boundary test should now fail. If no test fails, add one that would.
+
+```{webr}
+#| error: true
+expressed_wrong <- function(counts, min_reads = 10, min_samples = 3) {
+  sum(counts > min_reads) >= min_samples        # '>' instead of '>='
+}
+stopifnot(!expressed_wrong(c(9, 10, 10, 0)))  # still passes: this test cannot tell
+stopifnot(expressed_wrong(c(10, 10, 10, 0)))    # fails: the boundary test catches it
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a rule keeps genes with "at least 5 reads". Which single test input best tells `>=` from `>`?
+
+A reading of exactly 5. It is kept with `>=` and dropped with `>`. Any other value gives the same answer for both versions, so a test without the boundary value cannot detect the mistake.
+:::
+
+## Debugging
+
+[Read]{.level-r}
+
+When a function gives an error or a wrong answer, find the cause before you change anything:
+
+1. **Read the error message** (module 1): what failed, and in which function? `Error in t.test.default(...)` names the function where it happened.
+2. **Make it small.** Call the function with the smallest input that still goes wrong. Most bugs become obvious with three numbers instead of 300 genes.
+3. **Look inside.** Add `print()` or `cat()` lines that show intermediate values, run again, and compare each value with what you expected. Remove them when done.
+4. **`traceback()`.** Run it straight after an error. It lists the chain of function calls that led there, innermost first.
+5. **`browser()`.** Put `browser()` in a function's body, and R pauses there when the function runs. You can inspect the local variables in the console and step through line by line (`n` for next, `c` to continue, `Q` to quit). In Positron you can do the same by clicking in the margin of a line to set a **breakpoint**.
+
+Debugging tools are not examined, but knowing that they exist saves hours. When you ask a tutor or an AI assistant for help, give it the smallest input that fails and the full error message, and ask it to **explain** the cause rather than fix the code. Then make the fix yourself and add a test for it.
+
+## Running a script from the terminal
+
+[Write]{.level-w}
+
+A script with its functions and tests should run from top to bottom in a fresh R session, without anything you typed in the console. Check that with `Rscript` in a terminal in the project folder:
+
+```bash
+Rscript --vanilla scripts/cpg.R
+```
+
+`--vanilla` starts R without any saved workspace or personal settings, so the script must create everything it uses. If a `stopifnot()` test fails, the script stops there and prints the failing condition; if all tests pass, you see only the script's own output. Do this before every commit of an assignment.
+
+## Comparing two implementations
+
+[Read]{.level-r}
+
+Often there are several ways to write the same calculation: a loop, `sapply()`, a vectorised expression. Write two and compare their results on the same input. If they agree on typical, boundary and empty inputs, you can trust both much more than either alone:
+
+```{webr}
+doubling_loop <- function(od) {
+  out <- numeric(max(length(od) - 1, 0))
+  for (i in seq_along(out)) out[i] <- od[i + 1] / od[i]
+  out
+}
+doubling_vec <- function(od) od[-1] / od[-length(od)]
+od <- c(0.05, 0.09, 0.17, 0.29)
+stopifnot(isTRUE(all.equal(doubling_loop(od), doubling_vec(od))))
+doubling_loop(0.05)
+doubling_vec(0.05)
+```
+
+Both agree on typical data, and both return an empty vector for a single reading. This is also a good way to work with an AI assistant: ask it for a *second* implementation of a function you wrote, or to explain how two versions differ, and then let the tests decide.
+
+## What to do next
+
+- Try the [practice exercises](../../exercises/function-checks.qmd).
+- Work through the [case study](case-study.qmd): which genes respond to salt, with a tested function for every step.
+- The [summary](summary.qmd) lists every function and pattern on one page.
