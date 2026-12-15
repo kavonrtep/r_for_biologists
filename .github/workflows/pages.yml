@@ -26,7 +26,9 @@ jobs:
       - name: Validate and render
         shell: bash -el {0}
         run: |
+          python scripts/lint_content.py
           python scripts/validate_content.py
+          python scripts/check_exercises.py
           python scripts/check_examples.py
           (cd examples/field-traits && Rscript --vanilla tests/check.R)
           python scripts/build_projects.py --target pages
@@ -36,8 +38,9 @@ jobs:
         shell: bash -el {0}
         run: |
           python3 -m venv "$RUNNER_TEMP/browser"
-          "$RUNNER_TEMP/browser/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/browser/bin/pip" install -r tests/requirements.txt
           "$RUNNER_TEMP/browser/bin/playwright" install --with-deps chromium firefox
+          "$RUNNER_TEMP/browser/bin/python" tests/check_slides.py
           "$RUNNER_TEMP/browser/bin/python" tests/check_browser.py
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'

@@ -9,3 +9,4 @@ website/_extensions/r-wasm/
 
 /.pilot/
 .playwright-mcp/
+.venv-test/

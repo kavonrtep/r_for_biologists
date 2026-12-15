@@ -44,7 +44,7 @@ Students read the Concepts guide before class. Spend time on what surprised them
 
 # Where code runs
 
-## R and Positron
+## R and Positron {.smaller}
 
 - **R**: the language and the interpreter that evaluates it
 - **Positron**: the editor that starts R and shows what it does
