@@ -22,6 +22,8 @@ format:
     code-copy: true
     code-overflow: wrap
 engine: knitr
+live:
+  show-solutions: false
 ---
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
@@ -52,6 +54,13 @@ ok <- isTRUE(all.equal(.result, 30)) &&
 list(correct = ok, message = if (ok) "The interval is 30 minutes." else "Store the numeric duration in interval, then return it.")
 ```
 
+```{webr}
+#| exercise: sampling_interval
+#| solution: true
+interval <- 30
+interval
+```
+
 ## Subtract the blank
 
 *Write · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading.
@@ -71,6 +80,13 @@ R can subtract one number from every element of a vector.
 #| check: true
 ok <- isTRUE(all.equal(.result, c(0.10, 0.16, 0.25)))
 list(correct = ok, message = if (ok) "All three readings are corrected." else "Check the subtraction and return one corrected value per reading.")
+```
+
+```{webr}
+#| exercise: subtract_blank
+#| solution: true
+od <- c(0.12, 0.18, 0.27)
+od - 0.02
 ```
 
 ## Select observation times
@@ -95,6 +111,14 @@ ok <- isTRUE(all.equal(.result, 60))
 list(correct = ok, message = if (ok) "Only the last measurement exceeds 0.20." else "Check the boundary at 0.20 and return time in minutes.")
 ```
 
+```{webr}
+#| exercise: select_times
+#| solution: true
+minutes <- c(0, 30, 60)
+od <- c(0.10, 0.20, 0.35)
+minutes[od > 0.20]
+```
+
 ## Predict the type
 
 *Write · coercion.* **Predict** the type of `c(1, "2", TRUE)` without running it. Replace the blank with your prediction as a quoted word, for example `"logical"`. Then check your reasoning by running `typeof(c(1, "2", TRUE))` in a separate line.
@@ -114,6 +138,13 @@ A vector holds one type. R converts every element to the most flexible type pres
 #| check: true
 ok <- identical(.envir_result$prediction, "character")
 list(correct = ok, message = if (ok) "Correct: \"2\" can only be stored as text, so the 1 and TRUE become \"1\" and \"TRUE\"." else "Not quite. Which type can represent all three values without losing information?")
+```
+
+```{webr}
+#| exercise: predict_type
+#| solution: true
+prediction <- "character"
+prediction
 ```
 
 ## Build the sampling times
@@ -137,6 +168,13 @@ ok <- isTRUE(all.equal(as.numeric(.result), seq(0, 360, by = 30)))
 list(correct = ok, message = if (ok) "13 sampling times from 0 to 360 minutes." else paste0("Your vector has ", length(.result), " values. Expect 13, from 0 to 360 in steps of 30."))
 ```
 
+```{webr}
+#| exercise: sampling_times
+#| solution: true
+minutes <- seq(0, 360, by = 30)
+minutes
+```
+
 ## Label the replicates
 
 *Write · repetition.* Three replicate wells of the wild type were followed by three wells of the mutant. Create the labels `"WT" "WT" "WT" "dnaA" "dnaA" "dnaA"` with `rep()`.
@@ -156,6 +194,13 @@ strain
 #| check: true
 ok <- identical(.result, c("WT", "WT", "WT", "dnaA", "dnaA", "dnaA"))
 list(correct = ok, message = if (ok) "Each label is repeated three times in a row." else "Compare your result with the requested order. Did you alternate the labels instead?")
+```
+
+```{webr}
+#| exercise: replicate_labels
+#| solution: true
+strain <- rep(c("WT", "dnaA"), each = 3)
+strain
 ```
 
 ## Drop the first reading
@@ -179,6 +224,13 @@ ok <- isTRUE(all.equal(.result, c(0.10, 0.16, 0.25, 0.38)))
 list(correct = ok, message = if (ok) "Four readings remain." else "Return the last four readings, in their original order.")
 ```
 
+```{webr}
+#| exercise: drop_first
+#| solution: true
+od <- c(0.02, 0.10, 0.16, 0.25, 0.38)
+od[-1]
+```
+
 ## Select by name
 
 *Write · name-based indexing.* Return the doubling time of the mutant by using its name.
@@ -198,6 +250,13 @@ Names are character strings, so they go in quotes inside the brackets.
 #| check: true
 ok <- isTRUE(all.equal(unname(.result), 61)) && identical(names(.result), "dnaA")
 list(correct = ok, message = if (ok) "The mutant doubles every 61 minutes." else "Select the element named dnaA.")
+```
+
+```{webr}
+#| exercise: select_name
+#| solution: true
+doubling_min <- c(WT = 43, dnaA = 61, recA = 48)
+doubling_min["dnaA"]
 ```
 
 ## Count readings above a threshold
@@ -221,6 +280,13 @@ ok <- isTRUE(all.equal(as.numeric(.result), 3)) && length(.result) == 1
 list(correct = ok, message = if (ok) "Three readings exceed 0.2." else if (length(.result) > 1) "You returned several values. Count them instead." else "Check the comparison: strictly above means >.")
 ```
 
+```{webr}
+#| exercise: count_above
+#| solution: true
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45, 0.65)
+sum(od > 0.2)
+```
+
 ## Average with a missing reading
 
 *Write · missing values.* One well dried out, so its reading is missing. Return the mean of the remaining readings.
@@ -242,6 +308,13 @@ ok <- isTRUE(all.equal(.result, mean(c(0.31, 0.28, 0.33))))
 list(correct = ok, message = if (ok) "The mean of the three known readings is about 0.307. Report that it is based on three wells." else if (is.na(.result)) "The result is NA because one reading is unknown. Tell mean() to remove it." else "Average only the three known readings.")
 ```
 
+```{webr}
+#| exercise: mean_missing
+#| solution: true
+od <- c(0.31, 0.28, NA, 0.33)
+mean(od, na.rm = TRUE)
+```
+
 ## Find an argument in the help page
 
 *Write · getting help.* Open the help page for `seq` (run `?seq` in a new line, or in Positron). Find the argument that sets **how many** values the result has, and use it to create five evenly spaced values from 0 to 1.
@@ -260,6 +333,12 @@ Look in the Usage and Arguments sections. The argument name contains a dot.
 #| check: true
 ok <- isTRUE(all.equal(.result, c(0, 0.25, 0.5, 0.75, 1)))
 list(correct = ok, message = if (ok) "length.out sets the number of values." else "Expect 0, 0.25, 0.5, 0.75 and 1.")
+```
+
+```{webr}
+#| exercise: help_seq
+#| solution: true
+seq(0, 1, length.out = 5)
 ```
 
 ## Fix the text readings
@@ -283,6 +362,13 @@ ok <- is.numeric(.result) && isTRUE(all.equal(.result, c(0.10, 0.16, 0.25)))
 list(correct = ok, message = if (ok) "as.numeric() converted the text to numbers first." else "Return three numeric values: 0.10, 0.16 and 0.25.")
 ```
 
+```{webr}
+#| exercise: fix_text
+#| solution: true
+readings <- c("0.12", "0.18", "0.27")
+as.numeric(readings) - 0.02
+```
+
 ## Fix the syntax error
 
 *Write · reading error messages.* This code does not run. Read the error message, find the cause and fix it so that the code returns the mean reading.
@@ -302,6 +388,13 @@ mean(od)
 #| check: true
 ok <- isTRUE(all.equal(.result, 0.19))
 list(correct = ok, message = if (ok) "A missing comma was the cause." else "Return the mean of the three readings, 0.19.")
+```
+
+```{webr}
+#| exercise: fix_syntax
+#| solution: true
+od <- c(0.12, 0.18, 0.27)
+mean(od)
 ```
 
 ## First observed time with a missing reading
@@ -326,6 +419,14 @@ ok <- length(.result) == 1 && isTRUE(all.equal(as.numeric(.result), 90))
 list(correct = ok, message = if (ok) "90 minutes is the first observed time. Because the 60-minute reading is missing, the culture crossed somewhere between 30 and 90 minutes." else if (length(.result) == 1 && is.na(.result)) "The NA came from the missing reading. Use which() to skip it." else "Return one number: the first time with a known reading above 0.2.")
 ```
 
+```{webr}
+#| exercise: first_crossing
+#| solution: true
+minutes <- c(0, 30, 60, 90, 120)
+od <- c(0.05, 0.09, NA, 0.29, 0.45)
+minutes[which(od > 0.2)[1]]
+```
+
 ## Audit a crossing claim
 
 *Audit · indexing.* A colleague reports that the culture first exceeded an OD of 0.20 at 90 minutes, using the code below. **Predict** what each pair of brackets returns, then correct the code so it returns the first observed time above 0.20.
@@ -346,6 +447,14 @@ minutes[od > 0.20][2]
 #| check: true
 ok <- length(.result) == 1 && isTRUE(all.equal(as.numeric(.result), 60))
 list(correct = ok, message = if (ok) "The first observed time above 0.20 is 60 minutes; [2] picked the second." else "Return a single time: the first one above the threshold.")
+```
+
+```{webr}
+#| exercise: audit_claim
+#| solution: true
+minutes <- c(0, 30, 60, 90, 120)
+od <- c(0.10, 0.16, 0.25, 0.38, 0.52)
+minutes[od > 0.20][1]
 ```
 
 ## Investigate: plot the curve

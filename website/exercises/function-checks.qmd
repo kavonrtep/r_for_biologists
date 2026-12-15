@@ -17,6 +17,8 @@ format:
     code-copy: true
     code-overflow: wrap
 engine: knitr
+live:
+  show-solutions: false
 ---
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
@@ -44,6 +46,13 @@ ok <- isTRUE(all.equal(.result, 1))
 list(correct = ok, message = if (ok) "Your result matches the hand check." else "Use a strict comparison so the boundary value is excluded.")
 ```
 
+```{webr}
+#| exercise: boundary
+#| solution: true
+x <- c(1, 2, 3)
+sum(x > 2)
+```
+
 **Local R alternative.** Start with `x <- c(1, 2, 3)`. Complete `sum(______)`. Your result should equal `1`.
 
 ## Predict the count for a vector of length zero
@@ -65,6 +74,13 @@ ok <- isTRUE(all.equal(.result, 0))
 list(correct = ok, message = if (ok) "Your result matches the hand check." else "The condition should return one logical per input value.")
 ```
 
+```{webr}
+#| exercise: empty_input
+#| solution: true
+x <- numeric(0)
+sum(x > 2)
+```
+
 **Local R alternative.** Start with `x <- numeric(0)`. Complete `sum(______)`. Your result should equal `0`.
 
 ## Count readings above two in each culture
@@ -84,6 +100,13 @@ Return one count per culture. Check the first result manually.
 #| check: true
 ok <- isTRUE(all.equal(.result, c(1, 2)))
 list(correct = ok, message = if (ok) "Your result matches the hand check." else "Return one count per culture. Check the first result manually.")
+```
+
+```{webr}
+#| exercise: each_sample
+#| solution: true
+cultures <- list(c(2, 3), c(3, 4))
+vapply(cultures, function(x) sum(x > 2), integer(1))
 ```
 
 **Local R alternative.** Start with `cultures <- list(c(2, 3), c(3, 4))`. Complete `vapply(cultures, function(x) ______, integer(1))`. Your result should equal `c(1, 2)`.

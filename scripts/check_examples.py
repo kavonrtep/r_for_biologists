@@ -16,8 +16,10 @@ import tempfile
 
 def run(page, code):
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["Rscript", "--vanilla", "-"], input=code, text=True, cwd=tmp,
-                       check=True, stdout=subprocess.DEVNULL)
+        result = subprocess.run(["Rscript", "--vanilla", "-"], input=code, text=True, cwd=tmp,
+                                capture_output=True)
+    if result.returncode:
+        raise SystemExit(f"{page}: R examples failed\n{result.stderr[-3000:]}")
     print(f"Checked {page}")
 
 
