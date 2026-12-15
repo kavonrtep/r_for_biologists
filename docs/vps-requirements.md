@@ -30,6 +30,28 @@ Run these steps as root from a checkout of this repository.
 4. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
 5. **Check one account** before the class, from a Windows computer in the classroom and from a Linux computer, by following the student steps on the [setup page](../website/setup/index.qmd).
 
+## Assignment repositories
+
+Each assignment is handed in through a private Git repository per student on the server ([decision](decisions/0003-assignment-hand-in.md)).
+
+1. Add every instructor account to the staff group: `sudo usermod -aG r-course-staff INSTRUCTOR` (the first run of the script below creates the group). Log out and in again.
+2. Before an assignment, create the repositories from its starter:
+
+   ```bash
+   sudo ./classroom/create-assignment-repos.sh 01-growth starters/bacterial-growth students.txt
+   ```
+
+   This creates `/srv/r-course/git/<account>/01-growth.git` with the starter as its first commit. Existing repositories are left unchanged, so you can rerun it after adding a student.
+3. Students clone it in a server terminal: `git clone /srv/r-course/git/ACCOUNT/01-growth.git ~/01-growth`, work, commit and `git push`.
+4. After the deadline:
+
+   ```bash
+   ./classroom/collect-assignment.sh 01-growth students.txt --deadline "2027-03-03 23:59" --export ~/marking/01-growth
+   ```
+
+   It lists, for each student, the number of commits since the starter, the last commit before the deadline and its message, marks later commits, and exports those files for marking.
+5. Feedback: clone the student's repository, add `FEEDBACK.md` or comments, commit and push. Git refuses to work in a repository owned by another user unless you allow it once: `git config --global --add safe.directory '*'` (instructor accounts only).
+
 ## Test on any Linux computer
 
 Any Linux computer with an SSH server can stand in for the classroom server, including the instructor's own workstation. This is the quickest way to try the whole student path, and a fallback if the classroom server is unavailable. The scripts change only the test account and `/opt/miniforge`. On Debian or Ubuntu:
