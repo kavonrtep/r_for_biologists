@@ -9,10 +9,24 @@ The [decision record](decisions/0002-classroom-server-ssh.md) explains why SSH r
 | Resource | Configuration |
 |---|---|
 | OS and architecture | Debian 13 stable, amd64. Debian 12 or a current Ubuntu LTS also works. |
-| Compute | About 10 students: 4 vCPU and 8 GiB RAM for the core modules. Use 16 GiB for the Bioconductor modules (9, 10, E1–E3). Expect each connected Positron session to use several hundred MiB before R loads any data; measure it in the pilot. |
+| Compute | One shared instance for the whole class, not one per student. The planned university OpenStack flavour has 32 vCPU and 64 GiB RAM, well above the minimum (about 4 vCPU and 8 GiB for 10 students in the core modules, 16 GiB for the Bioconductor modules 9, 10 and E1–E3). The headroom goes to per-user limits, so that one runaway R session cannot slow down the class. Each connected Positron session uses several hundred MiB before R loads any data; measure it in the load test. |
 | Storage | About 80 GB free. The two course environments need about 5 GiB; each Positron server installation adds a few hundred MiB per student and Positron version. |
 | Access | SSH with keys only (no passwords). One ordinary Linux account and private home per student. |
 | Network | SSH reachable from the university network and from home. Outgoing HTTPS for the Positron server download, Conda packages, course downloads and the course AI service API (`llm.ai.e-infra.cz`). |
+
+## Create the instance (OpenStack web interface)
+
+The university OpenStack does not allow API access, so the instance is created by hand in the web interface (Horizon). Everything after that is done over SSH with the scripts in `classroom/`, so the configuration is recorded in this repository and can be repeated on a new instance.
+
+1. **Image:** Debian 13 (or the newest Debian or Ubuntu LTS image offered).
+2. **Flavour:** 32 vCPU, 64 GiB RAM.
+3. **Disk:** at least 80 GB. Prefer a root disk large enough for everything. If homes and repositories go on a separate volume, remember that instance snapshots do not include attached volumes (see [Backup](#backup)).
+4. **Key pair:** the instructor's public SSH key, for the first login as the image's default user (`debian` or `ubuntu`).
+5. **Security group:** allow incoming TCP 22 from anywhere (students also connect from home; the server accepts keys only). No other incoming ports: Shiny previews use SSH port forwarding.
+6. **Floating IP:** associate one, and ask for a DNS name if the university provides it. Use this name for `--host` when creating the student bundles.
+7. Log in with `ssh debian@SERVER-NAME`, clone this repository, and continue with [Prepare the server](#prepare-the-server).
+
+Record the image, flavour, disk layout, IP address and DNS name in the [classroom pilot](student-environment-pilot.md).
 
 ## Prepare the server
 
@@ -81,6 +95,16 @@ The script copies the key into the local `~/.ssh` folder, restricts its permissi
 
 In module 6, after the SSH concepts, students generate their own key on each device and add its public key to `~/.ssh/authorized_keys` on the server. The issued key can then be removed with `--force` or by deleting its line, which ends with `r-course-<account>`.
 
+## Backup
+
+Backups are regular **OpenStack snapshots** of the instance, taken from the web interface (or by university IT, if they offer scheduled snapshots).
+
+- Take a snapshot after the server is fully prepared and before the first class, and then regularly during the term, for example weekly and before each assignment deadline.
+- A snapshot captures the root disk only. If `/home` or `/srv/r-course/git` live on a separate volume, snapshot that volume too.
+- A snapshot is taken while the server runs, so it is crash-consistent: Git repositories survive this, but take snapshots at a quiet time.
+- Snapshots are stored in the same cloud. As a second copy of what cannot be rebuilt, also copy the assignment repositories off the server, for example `rsync -a SERVER-NAME:/srv/r-course/git/ ~/r-course-backup/git/` after each deadline. Everything else (environments, accounts) can be recreated with the scripts.
+- To restore, launch a new instance from the snapshot and move the floating IP to it. The snapshot keeps the server's host key, so students' `known_hosts` entries and SSH configurations keep working.
+
 ## Open checks
 
 Record results in the [classroom pilot](student-environment-pilot.md).
@@ -92,6 +116,9 @@ Record results in the [classroom pilot](student-environment-pilot.md).
 | Windows client: `setup-ssh.ps1` under the classroom execution policy, key permissions on a domain account, passphrase prompt in Positron | Not yet tested; waiting for the university installation of Positron |
 | Positron finds the course R from `~/.positron-server/data/Machine/settings.json`; otherwise add the paths in the remote settings by hand | Not yet tested |
 | Several simultaneous sessions rendering the pilot report: peak memory, swap, render time | Not yet tested |
+| Load test on the 32 vCPU / 64 GiB instance: the whole class connected at once in Positron, running a Concepts guide, rendering a report and loading the Bioconductor environment; memory per session | Not yet tested; planned when the instance exists |
+| Per-user CPU and memory limits (systemd user slices), sized from the load test, so that one student's session cannot exhaust the server | Not yet configured; to be added to the server scripts |
+| Restore from a snapshot: new instance, floating IP moved, students reconnect without changing their setup | Not yet tested |
 | Student homes are not readable by other students | Not yet tested |
 
 ## Accept the server
