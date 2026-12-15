@@ -1,0 +1,12 @@
+---
+title: Seed germination on abscisic acid
+description: Import two messy raw files, repair their plate identifiers, combine them and compare germination of three Arabidopsis lines on ABA.
+difficulty: Beginner
+catalogue_order: 2
+---
+
+**Beginner · 90 minutes · Manual and tutor modes.** Read a tab-separated plate layout and a comma-separated count export with description lines, `-` for missing values and plate numbers that lost their leading zeros. Find a misspelled line name, an identifier with a trailing space and a recounted plate, fix them in code, combine the tables and write a cleaned file. The data are synthetic. You need the skills from [module 2](../lessons/02-data-structures.qmd).
+
+[Download the starter, version 0.1.0 (10.9 KB ZIP)](../downloads/seed-germination-0.1.0.zip) · [SHA-256 checksum](../downloads/seed-germination-0.1.0.zip.sha256)
+
+In the course this starter is already in your assignment repository `02-germination` on the course server; see the [module 2 assignment](../lessons/02-data-structures/assignment.qmd). To work on your own computer, extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root.
