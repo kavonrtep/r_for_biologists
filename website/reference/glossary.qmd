@@ -181,8 +181,12 @@ Test
 
 ## Working with agents
 
+
 Agent loop
 : The cycle in which a coding agent reads its context, decides on an action, uses a tool (edit a file, run a command), observes the result, and repeats until the task is done.
+
+API key
+: A secret string that identifies you to an online service, such as the course AI service, when a program rather than a person connects to it. Treat it like a password: never put it in code, Git or chat messages.
 
 Assistance mode
 : The level of AI help that a task allows: manual, tutor, collaborator, or agent. See [Start here](../start-here.qmd#working-with-ai-assistants).

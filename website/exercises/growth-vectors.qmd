@@ -13,7 +13,7 @@ minutes: 45
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
-status: review
+status: ready
 format:
   live-html:
     theme: cosmo

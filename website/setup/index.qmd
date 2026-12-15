@@ -111,6 +111,63 @@ git config --global user.email "you@example.org"
 
 You do not need to connect GitHub to the course server yet. Module 6 shows how to do that with an SSH key of your own.
 
+## Register for the course AI service {#ai-service}
+
+The course uses **e-INFRA CZ AI as a Service**, run by CERIT-SC for Czech research and education, as its AI assistant. It offers a chat in the browser and an API (*application programming interface*) that coding agents use from the server. The models run on Czech academic infrastructure: by default your questions are not sent to commercial AI providers, and they are not used to train models.
+
+You will use the chat as a tutor from the first weeks, and coding agents on the server from module 7. **Register now**: approval of a new account can take several days, and you cannot start an agent exercise without it.
+
+### Register
+
+Choose the first route that applies to you (details: [CERIT Chat AI documentation](https://docs.cerit.io/en/docs/ai-as-a-service/chat-ai)):
+
+| You have… | Do this |
+|---|---|
+| An active MetaCentrum account | Nothing to register. Log in as below. |
+| A Masaryk University account | Use the [fast-track form](https://signup.e-infra.cz/registrar/?vo=e-infra.cz&group=projects%3Achat-ai&targetnew=https%3A%2F%2Fchat.ai.e-infra.cz&targetexisting=https%3A%2F%2Fchat.ai.e-infra.cz&targetextended=https%3A%2F%2Fchat.ai.e-infra.cz); it is approved automatically. |
+| Neither | Apply for a MetaCentrum account with the [registration form](https://metavo.metacentrum.cz/en/application/index.html), logging in with your university account. Give this course as the purpose. Wait for the confirmation email. |
+
+If registration fails or takes more than a week, tell the instructor.
+
+### Smoke test 1: the chat
+
+1. Open [chat.ai.e-infra.cz](https://chat.ai.e-infra.cz), click **Login**, choose **e-INFRA CZ** and sign in.
+2. Ask a question, for example *"In R, what is the difference between `log()` and `log10()`? Answer in two sentences."*
+3. Check the answer against the [Concepts guide](../lessons/01-r-fundamentals/concepts.qmd#logarithms-the-most-common-unit-mistake). An assistant can be wrong; checking is part of using it.
+
+### Smoke test 2: the API key, from the server
+
+Coding agents need an **API key**, a secret string that identifies you to the service.
+
+1. In the chat, open **Settings → Account → API keys** and create a key. Copy the **API key** (it starts with `sk-`), not the "JWT token" shown nearby.
+2. In a terminal on the course server, store the key in a file that only you can read. The first command asks for the key without showing it; paste it and press Enter.
+
+   ```bash
+   read -rs -p "API key: " key && printf '%s\n' "$key" > ~/.e-infra-key && unset key
+   chmod 600 ~/.e-infra-key
+   ```
+
+3. Ask the service which models it offers, and send it one question:
+
+   ```bash
+   curl -s -H "Authorization: Bearer $(cat ~/.e-infra-key)" \
+     https://llm.ai.e-infra.cz/v1/models | grep -o '"id": *"[^"]*"' | head
+   curl -s https://llm.ai.e-infra.cz/v1/chat/completions \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer $(cat ~/.e-infra-key)" \
+     -d '{"model": "mini", "messages": [{"role": "user", "content": "Reply with the single word: ready"}]}' \
+     | grep -o '"content": *"[^"]*"'
+   ```
+
+   The first command lists model names such as `"id":"mini"`. The second should print `"content":"ready"` or similar. An error such as `401` or `Authentication Error` means the key is wrong; create a new one and repeat step 2.
+
+### Rules for the key and the service
+
+- **The key is personal, like a password.** Never put it in a script, a Git repository, a chat message or a screenshot. Sharing it breaks the service's terms and can get your access blocked. If it leaks, delete it in **Settings → Account → API keys** and create a new one.
+- **Do not upload unpublished or sensitive data** (patient data, unpublished results of other people, personal information). Files uploaded to the chat are stored and cannot currently be deleted by you. See the [data privacy policy](https://docs.cerit.io/en/docs/ai-as-a-service/ai-data-privacy).
+- The service allows at most **four requests at the same time** per person; more give the error `429`. Models and their names change; the [model list](https://docs.cerit.io/en/docs/ai-as-a-service/llm-models) and the [status page](https://llm.ai.e-infra.cz/status/) are current.
+- Each exercise states which **assistance mode** is allowed. Module 7 shows how to connect a coding agent on the server to this service.
+
 ## Check your setup
 
 Run these commands in a server terminal:

@@ -97,7 +97,7 @@ These threads run through every module. Each module's Concepts guide includes th
 
 Question thread: when did a bacterial culture first exceed a threshold optical density?
 
-Written in the full module contract on 15 December 2026 (B22) and awaiting the instructor's teaching-depth review ([review note](reviews/module-01.md)). Legacy L01 also introduced factors, lists, matrices and data frames; these are covered in module 02, as planned.
+Written in the full module contract and approved by the instructor on 15 December 2026 (B22) ([review note](reviews/module-01.md)). Legacy L01 also introduced factors, lists, matrices and data frames; these are covered in module 02, as planned.
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|

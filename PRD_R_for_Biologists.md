@@ -621,6 +621,10 @@ Added in v1.1. Students run Positron Desktop on university or home computers and
 
 *Added 2026-12-15.* For each assignment the instructor creates one bare Git repository per student on the course server (`/srv/r-course/git/<account>/<assignment>.git`), seeded with the starter. It belongs to the student and the staff group; other students cannot read it. Students clone it into their home folder in the first class, work and commit there, and hand in with `git push`; the instructor marks the last commit before the deadline and returns feedback as a commit, which students `git pull`. This replaces ZIP downloads for assignments (project pages keep their ZIPs for independent use), teaches clone, push and pull from module 01 without external accounts, and keeps student work on university infrastructure. From module 06, and for the capstone, students use GitHub: they create an account before the first class and, after module 06, connect it with their own SSH key; the capstone lives in a private GitHub repository shared with the instructor. Scripts: `classroom/create-assignment-repos.sh` and `classroom/collect-assignment.sh`. Rationale: `docs/decisions/0003-assignment-hand-in.md`.
 
+### 11.5 AI assistant service
+
+*Added 2026-12-15.* The course AI service is **e-INFRA CZ AI as a Service** (CERIT-SC): a chat at chat.ai.e-infra.cz and an OpenAI-compatible API at `https://llm.ai.e-infra.cz/v1/`, with documented configurations for coding agents (Claude Code, Codex, OpenCode and editor extensions). Models run on Czech academic infrastructure; queries are not sent to external providers by default and are not used for training. Students register at the start of the course (MetaCentrum account, or the Masaryk University fast-track), because approval can take days, and run two smoke tests: a chat question, and an API call from the course server with a personal API key stored in `~/.e-infra-key` (mode 600). The student procedure is on the setup page. The agent used in module 07, its configuration on the server, and key handling for agents are decided when module 07 is written. This service is the default for tutor, collaborator and agent modes; students do not need a commercial subscription. Record: `docs/decisions/0004-ai-service.md`.
+
 ## 12. Technical architecture and repository conventions
 
 ### 12.1 Architecture
@@ -1040,6 +1044,7 @@ The following reflect choices made in this proposal, not confirmed institutional
 | Curriculum order (v1.1) | Core modules as in Section 5.1, with agentic development as module 07 and statistics as 08 (approved 2026-12-14) | Resolved |
 | Capstone defense session | Project page plus a separate defense session outside the 12 core modules (approved 2026-12-14) | Resolved |
 | Module page layout (v1.1) | Structured hub page with separate Concepts, Practice, Case study, Assignment, Summary and Slides pages (approved 2026-12-14; slides added 2026-12-15) | Resolved |
+| AI assistant service | e-INFRA CZ AI as a Service (CERIT-SC) chat and API; students register and run smoke tests at the start of the course; agent tool chosen with module 07 (Section 11.5, 2026-12-15) | Resolved |
 | Student time budget | 12–13 classes of 90 minutes; about 3 hours of self-study per week (40 hours in total); about 20 hours for the capstone project and presentation instead of exam preparation (confirmed 2026-12-15) | Resolved |
 | Bioconductor examples in the browser | Use webR if the pinned version loads Biostrings and GenomicRanges; otherwise knitr with freeze | B25 |
 | Extension module priority | E1 RNA-seq, E2 phylogenetics and E4 Git collaboration first (approved 2026-12-14) | Resolved |

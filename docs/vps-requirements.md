@@ -12,7 +12,7 @@ The [decision record](decisions/0002-classroom-server-ssh.md) explains why SSH r
 | Compute | About 10 students: 4 vCPU and 8 GiB RAM for the core modules. Use 16 GiB for the Bioconductor modules (9, 10, E1–E3). Expect each connected Positron session to use several hundred MiB before R loads any data; measure it in the pilot. |
 | Storage | About 80 GB free. The two course environments need about 5 GiB; each Positron server installation adds a few hundred MiB per student and Positron version. |
 | Access | SSH with keys only (no passwords). One ordinary Linux account and private home per student. |
-| Network | SSH reachable from the university network and from home. Outgoing HTTPS for the Positron server download, Conda packages and course downloads. |
+| Network | SSH reachable from the university network and from home. Outgoing HTTPS for the Positron server download, Conda packages, course downloads and the course AI service API (`llm.ai.e-infra.cz`). |
 
 ## Prepare the server
 
