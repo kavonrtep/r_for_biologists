@@ -24,11 +24,18 @@ function Pandoc(doc)
 
   local status = pandoc.utils.stringify(meta.status)
   local estimate = pandoc.utils.stringify(meta.minutes)
-  local details = pandoc.Para({pandoc.Str(
-    "Lesson " .. tonumber(number) .. " · about " .. estimate .. " min of reading and examples"
-  )})
+  local label
+  if meta.module then
+    local hours = math.floor(tonumber(estimate) / 30 + 0.5) / 2
+    if hours == math.floor(hours) then hours = math.floor(hours) end
+    label = "Module " .. tonumber(number) .. " · about " .. hours .. " hours in total, including a 90-minute class"
+  else
+    label = "Lesson " .. tonumber(number) .. " · about " .. estimate .. " min of reading and examples"
+  end
+  local details = pandoc.Para({pandoc.Str(label)})
   local blocks = pandoc.List({details})
-  if status ~= "ready" then
+  -- Pages rewritten into the full module contract carry status "review" or "ready".
+  if status == "draft" then
     local callout = quarto.Callout({
       type = "note",
       title = "First draft",

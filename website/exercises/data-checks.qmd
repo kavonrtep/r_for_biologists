@@ -9,7 +9,13 @@ difficulty: introductory
 assistance_mode: manual
 runtime: browser
 status: draft
-format: live-html
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
 engine: knitr
 ---
 

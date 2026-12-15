@@ -8,3 +8,32 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Competency labels in Concepts guides: [Write]{.level-w} [Read]{.level-r} [Aware]{.level-a} */
+.level-w, .level-r, .level-a {
+  display: inline-block;
+  padding: 0.05em 0.5em;
+  border-radius: 0.25em;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+.level-w { background: #1b6e3a; color: #fff; }
+.level-r { background: #1f5f99; color: #fff; }
+.level-a { background: #e9ecef; color: #343a40; border: 1px solid #adb5bd; }
+
+/* Module part navigation on hub pages */
+.module-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+.module-parts > div {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+}
+.module-parts p { margin-bottom: 0.25rem; }
