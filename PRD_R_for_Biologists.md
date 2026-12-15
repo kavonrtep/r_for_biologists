@@ -14,7 +14,7 @@
 | Intended implementation workflow | Local development with Codex, Git, and small reviewable commits |
 | Publication target | GitHub Pages (static Quarto website) |
 | Intended audience | Biology and bioinformatics students with little or uneven programming experience |
-| Planning assumption | 12 taught core modules of about 90 minutes plus homework, followed by self-study extension modules; English; assessment rules to be confirmed |
+| Planning assumption | 12–13 weekly 90-minute classes; about 40 hours of student self-study (about 3 hours a week, before and after class); about 20 hours for the capstone project and its presentation in place of exam preparation; self-study extension modules; English; assessment weights to be confirmed |
 
 **Purpose of this document.** Define the educational product, technical architecture, content migration, implementation priorities, and testable acceptance criteria for a new course repository. This document is intended to be placed at the root of that repository as `PRD.md` and used as a long-lived specification for coding agents and the instructor.
 
@@ -332,6 +332,9 @@ Use stable human-readable slugs rather than date- or week-dependent URLs. A sche
 4. **Case study.** A worked biological analysis that applies the module's concepts to a realistic question, data set and audit, ending in a result the student predicts and verifies. The current lesson drafts are the starting point for case studies.
 5. **Assignment.** Homework or a project step with inputs, outputs, success criteria, assistance mode and a link to a starter project where relevant.
 6. **Summary.** A short cheat sheet of the functions and commands introduced, a self-check list mapped to objectives, further reading, and provenance for adapted legacy material and data.
+7. **Slides.** *Added 2026-12-15.* A reveal.js deck of the same topics for classroom discussion, not a copy of the Concepts guide: short statements of each key idea, predict-then-reveal questions, "what goes wrong" examples, discussion questions, the case-study questions and the assignment hand-in. Code is evaluated at render time; outputs are revealed as fragments. Students can use the deck for revision.
+
+**Time budget.** *Added 2026-12-15.* Each core module fits about 3 hours of student work outside class: about 1 hour before class (Concepts guide) and about 2 hours after (remaining practice and the assignment). The case study and part of the practice are done in class. The hub's week plan must add up to these figures.
 
 Extension modules follow the same contract. They need a Concepts guide, at least 3 exercises and an optional assignment. They do not need class time boxes.
 
@@ -613,6 +616,10 @@ Use a lightweight, versioned authoring environment for the website, separate fro
 ### 11.3 Classroom server and remote access
 
 Added in v1.1. Students run Positron Desktop on university or home computers and connect with Positron Remote SSH to a Linux classroom server administered by the instructor. R, the two course environments, projects, Git and Quarto run on the server; browser exercises run locally. This replaces the remote-desktop (RDP) access of the earlier course. The server accepts only SSH keys. The instructor issues one passphrase-protected key per student; students keep it on their university home drive and run a setup script once per computer from a Positron terminal. In module 06 they create their own per-device keys. University IT installs Positron on classroom computers; at home students use the user-level installer. A local Conda installation of `r-course` is the documented fallback. Scripts are in `classroom/`; procedure, sizing and open checks are in `docs/vps-requirements.md`; rationale in `docs/decisions/0002-classroom-server-ssh.md`.
+
+### 11.4 Assignment hand-in
+
+*Added 2026-12-15.* For each assignment the instructor creates one bare Git repository per student on the course server (`/srv/r-course/git/<account>/<assignment>.git`), seeded with the starter. It belongs to the student and the staff group; other students cannot read it. Students clone it into their home folder in the first class, work and commit there, and hand in with `git push`; the instructor marks the last commit before the deadline and returns feedback as a commit, which students `git pull`. This replaces ZIP downloads for assignments (project pages keep their ZIPs for independent use), teaches clone, push and pull from module 01 without external accounts, and keeps student work on university infrastructure. From module 06, and for the capstone, students use GitHub: they create an account before the first class and, after module 06, connect it with their own SSH key; the capstone lives in a private GitHub repository shared with the instructor. Scripts: `classroom/create-assignment-repos.sh` and `classroom/collect-assignment.sh`. Rationale: `docs/decisions/0003-assignment-hand-in.md`.
 
 ## 12. Technical architecture and repository conventions
 
@@ -1026,13 +1033,14 @@ The following reflect choices made in this proposal, not confirmed institutional
 | Starter distribution | Pages for one small MVP ZIP, Releases for versioned larger projects | M1/M3 |
 | Project approach | Growth analysis and assemblyQC as longitudinal examples, advanced project choices later | M1/M3 |
 | Assessment weights and separate pass threshold | Section 14 proposal; threshold not specified | Before course assessment starts |
-| Student project submission system and privacy | Existing institutional process or approved private repository submission | Before M2/M3 |
+| Student project submission system and privacy | Assignments: one private Git repository per student and assignment on the course server, created from the starter; students clone it and hand in with `git push`; feedback is a commit. Capstone: a private GitHub repository shared with the instructor. Students create a GitHub account before the first class. GitHub Classroom is not used (retired by GitHub in August 2026). See Section 11.4 (approved 2026-12-15) | Resolved |
 | Dataset redistribution / attribution | Review each input and record provenance; replace restricted files with cleared/synthetic data | Before each migration |
 | Website code execution strategy | Lightweight site environment, selective frozen expensive outputs | M0/M1 |
 | Gallery / student work | Opt-in only, rights and privacy review | P2 |
 | Curriculum order (v1.1) | Core modules as in Section 5.1, with agentic development as module 07 and statistics as 08 (approved 2026-12-14) | Resolved |
 | Capstone defense session | Project page plus a separate defense session outside the 12 core modules (approved 2026-12-14) | Resolved |
-| Module page layout (v1.1) | Structured hub page with separate Concepts, Practice, Case study and Assignment pages (approved 2026-12-14); details settled in the B22 pilot | Resolved |
+| Module page layout (v1.1) | Structured hub page with separate Concepts, Practice, Case study, Assignment, Summary and Slides pages (approved 2026-12-14; slides added 2026-12-15) | Resolved |
+| Student time budget | 12–13 classes of 90 minutes; about 3 hours of self-study per week (40 hours in total); about 20 hours for the capstone project and presentation instead of exam preparation (confirmed 2026-12-15) | Resolved |
 | Bioconductor examples in the browser | Use webR if the pinned version loads Biostrings and GenomicRanges; otherwise knitr with freeze | B25 |
 | Extension module priority | E1 RNA-seq, E2 phylogenetics and E4 Git collaboration first (approved 2026-12-14) | Resolved |
 

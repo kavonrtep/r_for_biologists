@@ -119,7 +119,7 @@ Written in the full module contract on 15 December 2026 (B22) and awaiting the i
 | Packages: install vs load, `library()`, `pkg::fun()`, CRAN vs Bioconductor | R | ✓ | L01 | |
 | Reading error and warning messages | W | ✓ | L01 | Use deliberately broken examples. |
 | A first plot with `plot()` | W | ✓ | L01 | Base plotting is convenient for quick checks; covered properly in 05. |
-| *Thread:* project folder, first Git commit as a snapshot | A | ✓ | LP | Explained briefly in the Concepts guide; the assignment makes the first commits. Full treatment in 06. |
+| *Thread:* project folder, first Git commit as a snapshot; clone, push and pull to hand in assignments | A | ✓ | LP | Explained briefly in the Concepts guide; the first class demonstrates cloning the assignment repository, and the assignment is handed in with `git push`. Full treatment in 06. |
 
 ### 02 · Data structures, files and import
 
@@ -232,7 +232,8 @@ Question thread: can someone else, or you in six months, rerun this analysis fro
 | Git commands: `status`, `add`, `commit`, `log`, `diff`, `restore`, `show` | W | ◐ | LP | |
 | Writing good commit messages; small commits | W | ◐ | LP | |
 | `.gitignore`; what not to commit (data, secrets, outputs) | W | — | — | |
-| Branches and merging (concept); remotes, `clone`, `push`, `pull` | R | — | — | Full workflow is in E4. |
+| Branches and merging (concept); remotes, `clone`, `push`, `pull` | R | — | — | Students have cloned, pushed and pulled assignment repositories since module 01; 06 explains the model behind it. Full workflow is in E4. |
+| GitHub: connecting an account with your own SSH key; a private repository shared with the instructor for the capstone | W | — | — | Students registered before module 01. |
 | Recovering from mistakes: undo a change, go back to a commit | R | — | — | |
 | Command-line R scripts: `Rscript`, shebang, `commandArgs()`, `optparse`, validating arguments, writing outputs, progress messages | W (`commandArgs`), R (`optparse`) | ◐ | L08 | |
 | Quarto: YAML header, Markdown, code chunks, chunk options, inline code, figures, tables (`kable`), rendering, caching | W | ◐ | L08 | |
