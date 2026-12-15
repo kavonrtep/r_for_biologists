@@ -51,6 +51,7 @@ The canonical example is module 02: `website/lessons/02-data-structures.qmd` and
 - **Links**: relative `.qmd` paths only; never `.html` or the published URL.
 - **Slides**: predict pattern = chunk with `#| eval: false`, then `. . .`, then the same code with `#| echo: false`. Crowded slide: add `{.smaller}` or split. Slides use `{r}` chunks; no files outside `tempfile()`.
 - **Writing generated content**: write pages with the Write tool. If a script must generate text, save it as a file in the scratchpad first; never nest heredocs or put R strings with escaped quotes inside Python string literals.
+- **webR differs from desktop R**: it sorts text in the C locale (capitals first: `NaCl` before `control`, `SOS1` before `sos1`). Never let prose depend on the default order of strings, factor levels or `table()` rows; set levels explicitly, or check the browser output with `tests/screenshot.py`.
 - **Regexes over qmd**: with `re.S`, use `[^\n]*` for option lines. Prefer `scripts/course_qmd.py` (`cells`, `exercises`, `front_matter`).
 - **Prose**: British spelling, plain words, short paragraphs; a student learning alone must be able to follow the Concepts guide.
 

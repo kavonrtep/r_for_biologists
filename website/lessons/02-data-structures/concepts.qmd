@@ -52,7 +52,7 @@ levels(treatment)
 table(treatment)
 ```
 
-Why not keep them as text? Because a factor knows the complete set of categories and their **order**, and statistical and plotting functions use both. By default the levels are sorted alphabetically. Set them explicitly when the order means something:
+Why not keep them as text? Because a factor knows the complete set of categories and their **order**, and statistical and plotting functions use both. By default the levels are sorted alphabetically, but "alphabetical" depends on the computer's language settings (its **locale**). R in this browser puts capital letters first, so it lists `NaCl` before `control`. R on the course server ignores case and lists `control` first. The same code can therefore give a different reference level on different computers. Set the levels explicitly whenever the order means something:
 
 ```{webr}
 dose <- factor(c("low", "high", "medium", "low"),
