@@ -125,26 +125,28 @@ Written in the full module contract and approved by the instructor on 15 Decembe
 
 Question thread: do sample identities survive import, cleaning and export?
 
+Written in the full module contract on 15 December 2026 (B23) and waiting for the instructor's review ([review note](reviews/module-02.md)). Covers the factors, lists, matrices and data frames from legacy L01. Legacy base-plot examples are reduced to one box plot; base graphics are taught in module 05.
+
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| Factors: levels, order, reference level, `droplevels`, factor-to-number pitfall | W | ◐ | L01 | Reference level matters later in 08 and E1. |
-| Lists: creation, `[` vs `[[` vs `$`, nesting, `str()` | W | ◐ | L01 | |
-| Matrices: creation, `dim`, `[i, j]`, `apply` preview, `t()`, matrix arithmetic, row and column names | W | — | L01 | Absent. Needed for count matrices in 08, 09 and E1. |
-| Data frames: columns as vectors, `$`, `[i, j]`, logical row selection, adding columns, `nrow`/`ncol`, `subset()` | W | ◐ | L01 | |
-| Tibbles vs data frames | A | — | L02 | |
-| Inspecting data: `str`, `summary`, `head`, `table`, `unique`, `dim`, `names` | W | ◐ | L01, L02 | |
-| Text file formats: TSV, CSV, delimiters, headers, quoting, decimal marks, comment lines | W | ◐ | L02 | |
-| `read.table` family: `sep`, `header`, `stringsAsFactors`, `na.strings`, `col.names`; what goes wrong with wrong settings | W | ◐ | L02 | Legacy has a good "wrong settings" section. |
-| `readr` equivalents and column specifications | R | — | L07 | |
-| Excel files (`readxl`) | A | — | L02 | |
-| Headerless biological formats (BED as a first example) | R | — | L02 | Prepares for 10. |
-| Missing data: finding, counting, `complete.cases`, removing vs keeping | W | ◐ | L02 | |
-| Export: `write.csv`/`write.table`/`write_tsv`; `saveRDS`/`readRDS` | W | ◐ | L02 | RDS is absent. |
-| Identifiers and keys: uniqueness, duplicates, whitespace and case | W | ✓ | — | A strength of the current draft. |
-| Sorting and ordering (`order`, `sort`, `rev`) | W | — | L01 | |
-| String basics: `paste`, `paste0`, `nchar`, `toupper`, `substr` | W | — | L01, L03 | Needed before stringr in 04. |
-| *Thread:* working directory, relative vs absolute paths, `getwd()`, project-root convention | W | ◐ | L01 (Rstudio.md) | The cause of most beginner import errors. |
-| *Thread:* raw data is read-only; derived data goes in `results/` | R | ◐ | LP | |
+| Factors: levels, order, reference level, `droplevels`, factor-to-number pitfall | W | ✓ | L01 | Reference level matters later in 08 and E1. |
+| Lists: creation, `[` vs `[[` vs `$`, nesting, `str()` | W | ✓ | L01 | |
+| Matrices: creation, `dim`, `[i, j]`, `apply` preview, `t()`, matrix arithmetic, row and column names | W | ✓ | L01 | `apply()` and `sweep()` named as a preview; taught in 03. CPM example with `t()`. Needed for count matrices in 08, 09 and E1. |
+| Data frames: columns as vectors, `$`, `[i, j]`, logical row selection, adding columns, `nrow`/`ncol`, `subset()` | W | ✓ | L01 | |
+| Tibbles vs data frames | A | ✓ | L02 | |
+| Inspecting data: `str`, `summary`, `head`, `table`, `unique`, `dim`, `names` | W | ✓ | L01, L02 | |
+| Text file formats: TSV, CSV, delimiters, headers, quoting, decimal marks, comment lines | W | ✓ | L02 | Quoting is mentioned only through `quote = FALSE` on export. |
+| `read.table` family: `sep`, `header`, `stringsAsFactors`, `na.strings`, `col.names`; what goes wrong with wrong settings | W | ✓ | L02 | Four wrong-settings examples with their symptoms. |
+| `readr` equivalents and column specifications | R | ✓ | L07 | Live examples, including `problems()`. |
+| Excel files (`readxl`) | A | ✓ | L02 | With the gene-name-to-date problem. |
+| Headerless biological formats (BED as a first example) | R | ✓ | L02 | Prepares for 10. |
+| Missing data: finding, counting, `complete.cases`, removing vs keeping | W | ✓ | L02 | |
+| Export: `write.csv`/`write.table`/`write_tsv`; `saveRDS`/`readRDS` | W | ✓ | L02 | Round trip shows what CSV loses. |
+| Identifiers and keys: uniqueness, duplicates, whitespace and case | W | ✓ | — | Also `setdiff()`, `%in%`, `sprintf()` padding; `match()` at Read level in the assignment. |
+| Sorting and ordering (`order`, `sort`, `rev`) | W | ✓ | L01 | |
+| String basics: `paste`, `paste0`, `nchar`, `toupper`, `substr` | W | ✓ | L01, L03 | Also `trimws()` and `sprintf()`. |
+| *Thread:* working directory, relative vs absolute paths, `getwd()`, project-root convention | W | ✓ | L01 (Rstudio.md) | The cause of most beginner import errors. |
+| *Thread:* raw data is read-only; derived data goes in `results/` | R | ✓ | LP | Layout `data/raw`, `data/derived`, `results`. |
 
 ### 03 · Control flow, functions, iteration and testing
 
