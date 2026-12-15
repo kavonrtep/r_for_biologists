@@ -97,27 +97,29 @@ These threads run through every module. Each module's Concepts guide includes th
 
 Question thread: when did a bacterial culture first exceed a threshold optical density?
 
+Written in the full module contract on 15 December 2026 (B22) and awaiting the instructor's teaching-depth review ([review note](reviews/module-01.md)). Legacy L01 also introduced factors, lists, matrices and data frames; these are covered in module 02, as planned.
+
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| What R is; R vs Positron; console vs script vs terminal | R | ◐ | L01 | Include a labelled screenshot of the IDE panes. |
-| Working on the course server: local vs remote window, where files and R run, connecting with Positron Remote SSH | A | ◐ | — | The setup page covers the steps; the concept is explained in 06. Replaces the earlier remote desktop. |
+| What R is; R vs Positron; console vs script vs terminal | R | ✓ | L01 | Covered with a table of the panes. Add a labelled screenshot of the remote Positron window once the server is tested. |
+| Working on the course server: local vs remote window, where files and R run, connecting with Positron Remote SSH | A | ✓ | — | The setup page covers the steps; the concept is explained in 06. Replaces the earlier remote desktop. |
 | Expressions, evaluation and printing; `[1]` index | W | ✓ | L01 | |
-| Arithmetic operators, precedence, built-in math functions (`sqrt`, `log`, `exp`, `round`, `abs`) | W | ◐ | L01 | Natural vs base-10 log is a common error. |
+| Arithmetic operators, precedence, built-in math functions (`sqrt`, `log`, `exp`, `round`, `abs`) | W | ✓ | L01 | Natural vs base-10 log is a common error. |
 | Objects and assignment; naming rules; comments | W | ✓ | L01 | |
-| Atomic types: double, integer, character, logical; `typeof()`, `class()` | W | ◐ | L01 | |
-| Implicit and explicit coercion (`as.numeric("1,5")` → NA with a warning) | W | — | L01 | A frequent source of silent errors. Link to the data import problems in 02. |
-| Vectors: `c()`, `length()`, `:`, `seq()`, `rep()` | W | ◐ | L01 | `seq()` and `rep()` are absent. |
-| Vectorised arithmetic and recycling, including the warning | W | ◐ | L01 | Recycling is not taught. |
-| Positional, negative, logical and name-based indexing | W | ◐ | L01 | Negative and name-based indexing are missing. |
-| Comparison and logical operators (`==`, `!=`, `&`, `|`, `!`, `%in%`) | W | ◐ | L01, L03 | |
-| Summary functions (`sum`, `mean`, `median`, `sd`, `min`, `max`, `range`, `which`, `which.max`) | W | ◐ | L01 | |
-| Missing values: `NA`, `is.na()`, `na.rm`, NA propagation; `NULL`, `NaN`, `Inf` | W | — | L01, L02 | Introduced in 01 and used in 02. |
-| Function calls: arguments by position and name, defaults | W | ◐ | L01 | |
-| Getting help: `?`, `help.search`, examples, vignettes, reading a help page | W | ◐ | L01 | Teach how to read the Usage, Arguments and Value sections. |
-| Packages: install vs load, `library()`, `pkg::fun()`, CRAN vs Bioconductor | R | — | L01 | |
-| Reading error and warning messages | W | ◐ | L01 | Use deliberately broken examples. |
-| A first plot with `plot()` | W | — | L01 | Base plotting is convenient for quick checks; covered properly in 05. |
-| *Thread:* project folder, first Git commit as a snapshot | A | ◐ | LP | The starter covers the commands; the concept needs explaining. |
+| Atomic types: double, integer, character, logical; `typeof()`, `class()` | W | ✓ | L01 | |
+| Implicit and explicit coercion (`as.numeric("1,5")` → NA with a warning) | W | ✓ | L01 | A frequent source of silent errors. Link to the data import problems in 02. |
+| Vectors: `c()`, `length()`, `:`, `seq()`, `rep()` | W | ✓ | L01 | |
+| Vectorised arithmetic and recycling, including the warning | W | ✓ | L01 | |
+| Positional, negative, logical and name-based indexing | W | ✓ | L01 | |
+| Comparison and logical operators (`==`, `!=`, `&`, `|`, `!`, `%in%`) | W | ✓ | L01, L03 | |
+| Summary functions (`sum`, `mean`, `median`, `sd`, `min`, `max`, `range`, `which`, `which.max`) | W | ✓ | L01 | |
+| Missing values: `NA`, `is.na()`, `na.rm`, NA propagation; `NULL`, `NaN`, `Inf` | W | ✓ | L01, L02 | Introduced in 01 and used in 02. |
+| Function calls: arguments by position and name, defaults | W | ✓ | L01 | |
+| Getting help: `?`, `help.search`, examples, vignettes, reading a help page | W | ✓ | L01 | Teach how to read the Usage, Arguments and Value sections. |
+| Packages: install vs load, `library()`, `pkg::fun()`, CRAN vs Bioconductor | R | ✓ | L01 | |
+| Reading error and warning messages | W | ✓ | L01 | Use deliberately broken examples. |
+| A first plot with `plot()` | W | ✓ | L01 | Base plotting is convenient for quick checks; covered properly in 05. |
+| *Thread:* project folder, first Git commit as a snapshot | A | ✓ | LP | Explained briefly in the Concepts guide; the assignment makes the first commits. Full treatment in 06. |
 
 ### 02 · Data structures, files and import
 
