@@ -73,6 +73,8 @@ def public_file(path, downloads):
         if len(path.parts) > 2 and path.parts[1] == "revealjs":
             return suffix in REVEALJS
         return suffix in SITE_LIBS
+    if section == "lessons" and len(path.parts) == 4 and path.parts[2] == "data":
+        return suffix in ASSETS  # webR resources of a module part, e.g. lessons/03-x/data/a.csv
     return section in SECTIONS and (suffix in FIGURES or suffix == ".html")
 
 

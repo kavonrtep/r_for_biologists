@@ -2,7 +2,8 @@
 
 Lesson pages: every ```r block. Module parts (Concepts guides and case studies in
 website/lessons/NN-topic/): every {webr} block that is not an exercise, in page order and
-in one session, as the browser runs them. A block marked `#| error: true` must contain at
+in one session, as the browser runs them, with the page's `resources` files copied
+into the working folder. A block marked `#| error: true` must contain at
 least one line that fails; its lines run one at a time from text, so that a deliberate
 syntax error does not stop the check.
 """
@@ -10,12 +11,19 @@ syntax error does not stop the check.
 from pathlib import Path
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 
+from course_qmd import front_matter
 
-def run(page, code):
+
+def run(page, code, resources=()):
     with tempfile.TemporaryDirectory() as tmp:
+        for resource in resources:
+            target = Path(tmp) / resource
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(page.parent / resource, target)
         result = subprocess.run(["Rscript", "--vanilla", "-"], input=code, text=True, cwd=tmp,
                                 capture_output=True)
     if result.returncode:
@@ -49,4 +57,5 @@ for page in sorted(Path("website/lessons").glob("[0-9]*/*.qmd")):
         else:
             code.append(block)
     if code:
-        run(page, "\n".join(code))
+        resources = front_matter(page.read_text())[0].get("resources") or []
+        run(page, "\n".join(code), [resources] if isinstance(resources, str) else resources)
