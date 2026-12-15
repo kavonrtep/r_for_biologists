@@ -1,0 +1,89 @@
+---
+title: "Assignment: compare two growth curves"
+subtitle: "Module 1 · Assignment"
+description: "Apply the threshold analysis to the starter project's two cultures on the course server, save a figure and an interpretation, and make your first Git commits."
+---
+
+In this assignment you repeat the reasoning of the [case study](case-study.qmd) on your own, in a project on the course server. It is also your first complete working session: a project folder, a script, a saved figure, a short written interpretation, and Git commits. Allow about 1.5 hours.
+
+| | |
+|---|---|
+| **Starter** | [Compare two growth curves](../../projects/bacterial-growth.qmd) (`bacterial-growth-0.1.1.zip`) |
+| **Assistance** | Tasks 1, 2 and 4: **manual**. Task 3: **tutor** (an assistant may ask you questions or explain an error, but must not write the interpretation). |
+| **You hand in** | The project folder with `scripts/curves.R`, `growth.png`, `interpretation.md` and at least two Git commits. Your instructor will tell you how to submit it. |
+
+## Before you start
+
+1. [Connect to the course server](../../setup/index.qmd#connect) in Positron.
+2. Download and extract the starter on the server, check it and make the first commit, as described in [Check the downloaded project](../../setup/index.qmd#check-the-downloaded-project).
+3. Read the starter's `README.md`, `TASKS.md` and `data/README.md`.
+
+The data are in a single table, `data/growth.tsv`, with one row per measurement: the time in minutes, the culture (`A` or `B`) and the OD600. Tables (**data frames**) are the topic of module 2. For now, use these lines to turn the table into the parallel vectors you know from module 1. Read them as "the `minutes` column, for the rows where the `replicate` column is `"A"`":
+
+```r
+growth <- read.delim("data/growth.tsv")
+minutes_a <- growth$minutes[growth$replicate == "A"]
+od_a      <- growth$od600[growth$replicate == "A"]
+minutes_b <- growth$minutes[growth$replicate == "B"]
+od_b      <- growth$od600[growth$replicate == "B"]
+```
+
+Check that each pair has the same length and that the times are in increasing order, for example with `minutes_a` and `diff(minutes_a)`.
+
+## Task 1: find each culture's first crossing (manual)
+
+Create `scripts/curves.R` and start it with the lines above. Then, for each culture:
+
+1. **Predict** from the printed readings the first time at which the OD is strictly above 0.20. Write the prediction as a comment in the script.
+2. Compute it with indexing, as in the case study: the first observed time above 0.20, and the sampling time just before it.
+3. Print both values and check them against your prediction.
+
+The data dictionary (`data/README.md`) does not mention a blank. Treat the readings as blank-corrected, and say in your interpretation that you made this assumption and why it matters (the case study showed how a blank can shift the answer).
+
+## Task 2: plot both curves (manual)
+
+Add code to the script that draws both cultures on one plot and saves it as `growth.png` in the project folder:
+
+```r
+png("growth.png", width = 1600, height = 1200, res = 200)
+# your plot() and lines() calls here
+dev.off()
+```
+
+The plot must have axis labels with units, distinguishable lines or symbols for the two cultures, a legend, and a dashed horizontal line at the threshold. Check that each curve has four points. Open `growth.png` in Positron's file browser to look at it.
+
+## Task 3: write the interpretation (tutor)
+
+Write `interpretation.md`, a short Markdown file of 100–200 words, with:
+
+- for each culture, the first observed time above 0.20 and the preceding sampling time;
+- what the 30-minute sampling interval leaves uncertain, and what you would change in the experiment to narrow it;
+- whether the eight measurements are eight independent observations, and why or why not.
+
+You may ask an assistant in tutor mode to question your reasoning or to explain an R error. Write the text yourself.
+
+## Task 4: rerun and commit (manual)
+
+1. Restart R (in Positron: **Session → Restart R**), then run the whole script from the top, or run `Rscript --vanilla scripts/curves.R` in a terminal in the project folder. Check that it recreates `growth.png` and prints the same times.
+2. Commit the script, the figure and the interpretation, with a message that says what you did:
+
+   ```bash
+   git add scripts/curves.R growth.png interpretation.md
+   git commit -m "Find threshold crossings and plot both cultures"
+   git log --oneline
+   ```
+
+`git log --oneline` should show two commits: the starter commit and yours. Module 6 explains Git in detail; for now, a commit is a snapshot you can return to.
+
+## Success criteria
+
+- [ ] The script runs from a restarted R session without errors and without relying on objects created by hand.
+- [ ] It prints, for each culture, the first time strictly above 0.20 and the time before it, and these match your predictions or you explain why they did not.
+- [ ] `growth.png` shows both cultures with labelled axes and units, a legend and the threshold line.
+- [ ] `interpretation.md` reports a crossing interval, not just a single time, and explains why the four time points of one culture are not independent replicates.
+- [ ] The work is committed in Git with a meaningful message.
+
+## Going further (optional)
+
+- Estimate each culture's crossing time by linear interpolation, as in the case study, and say in `interpretation.md` what this assumes.
+- Compute the doubling time of each culture between 30 and 90 minutes. Do the cultures grow at the same rate?

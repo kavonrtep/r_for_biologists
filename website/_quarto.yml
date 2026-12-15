@@ -26,7 +26,21 @@ website:
       - lessons/index.qmd
       - section: R fundamentals
         contents:
-          - auto: "lessons/*0[1-3]-*.qmd"
+          - section: "R, objects and vectors"
+            href: lessons/01-r-fundamentals.qmd
+            contents:
+              - text: Concepts
+                href: lessons/01-r-fundamentals/concepts.qmd
+              - text: Practice
+                href: exercises/growth-vectors.qmd
+              - text: Case study
+                href: lessons/01-r-fundamentals/case-study.qmd
+              - text: Assignment
+                href: lessons/01-r-fundamentals/assignment.qmd
+              - text: Summary
+                href: lessons/01-r-fundamentals/summary.qmd
+          - lessons/02-data-structures.qmd
+          - lessons/03-functions-testing.qmd
       - section: Data analysis
         contents:
           - auto: "lessons/*0[4-6]-*.qmd"

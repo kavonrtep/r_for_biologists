@@ -40,7 +40,7 @@ Each module answers one biological question and is organised into the same parts
 ::: {.callout-note}
 ## The course is being expanded
 
-The modules are being rewritten into this structure, starting with module 1. Until a module is rewritten, it has a single lesson page with a shorter explanation. Where that is the case, the lesson page says so and links to the original lecture notes for more detail.
+Module 1 already has this structure, and the other modules are being rewritten in the same way. Until a module is rewritten, it has a single lesson page with a shorter explanation. Where that is the case, the lesson page says so and links to the original lecture notes for more detail.
 :::
 
 ## Your week

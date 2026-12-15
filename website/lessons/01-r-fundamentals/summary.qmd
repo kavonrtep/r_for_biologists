@@ -1,0 +1,129 @@
+---
+title: "Summary: R, objects and vectors"
+subtitle: "Module 1 · Summary"
+description: "Cheat sheet of the functions and operators from module 1, a self-check list, and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### Working in R
+
+| Code | What it does | Level |
+|---|---|---|
+| `x <- value` | Assign a value to the name `x` | [Write]{.level-w} |
+| `# text` | Comment: ignored by R | [Write]{.level-w} |
+| `ls()`, `rm(x)` | List objects; remove an object | [Write]{.level-w} |
+| `?name`, `help(name)`, `??"topic"`, `example(name)`, `args(name)` | Help page; search help; run examples; show arguments | [Write]{.level-w} |
+| `install.packages("pkg")`, `BiocManager::install("pkg")` | Install a package from CRAN or Bioconductor, once per environment | [Read]{.level-r} |
+| `library(pkg)`, `pkg::fun()` | Load a package in this session; call one function from a package | [Read]{.level-r} |
+| `getwd()` | Show the working directory | [Aware]{.level-a} |
+
+### Arithmetic and mathematics
+
+| Code | What it does | Level |
+|---|---|---|
+| `+ - * / ^` | Arithmetic; `^` is power | [Write]{.level-w} |
+| `%/%`, `%%` | Whole-number division; remainder | [Write]{.level-w} |
+| `sqrt()`, `abs()`, `exp()`, `round(x, digits)` | Square root, absolute value, *e*^x^, rounding | [Write]{.level-w} |
+| `log()`, `log2()`, `log10()`, `log(x, base = b)` | Natural log (base *e*), base 2, base 10, any base | [Write]{.level-w} |
+| `isTRUE(all.equal(a, b))` | Compare computed decimals with a tolerance | [Read]{.level-r} |
+
+### Types and coercion
+
+| Code | What it does | Level |
+|---|---|---|
+| `typeof()`, `class()` | Storage type; kind of object | [Write]{.level-w} |
+| `is.numeric()`, `is.character()`, `is.logical()` | Test a type | [Write]{.level-w} |
+| `as.numeric()`, `as.integer()`, `as.character()`, `as.logical()` | Convert; impossible values become `NA` with a warning | [Write]{.level-w} |
+| `14L` | An integer rather than a double | [Write]{.level-w} |
+
+Implicit coercion order: logical → integer → double → character. `TRUE` counts as 1 and `FALSE` as 0.
+
+### Vectors
+
+| Code | What it does | Level |
+|---|---|---|
+| `c(...)`, `length(x)` | Combine values; number of elements | [Write]{.level-w} |
+| `from:to`, `seq(from, to, by = )`, `seq(from, to, length.out = )` | Regular sequences | [Write]{.level-w} |
+| `seq_len(n)`, `seq_along(x)` | `1, ..., n`; positions of `x` (safe for length 0) | [Write]{.level-w} |
+| `rep(x, times = )`, `rep(x, each = )` | Repeat the whole vector; repeat each element | [Write]{.level-w} |
+| `c(a = 1, b = 2)`, `names(x)` | Named elements; get or set names | [Write]{.level-w} |
+| `x - 0.04`, `a / b` | Element-wise arithmetic; shorter vector is recycled | [Write]{.level-w} |
+
+### Indexing and comparisons
+
+| Code | What it does | Level |
+|---|---|---|
+| `x[2]`, `x[c(1, 3)]`, `x[2:4]` | Select by position (first position is 1) | [Write]{.level-w} |
+| `x[-1]` | All except the first | [Write]{.level-w} |
+| `x[x > 0.2]`, `y[x > 0.2]` | Select by condition; select from a parallel vector | [Write]{.level-w} |
+| `x["name"]` | Select by name | [Write]{.level-w} |
+| `x[3] <- value` | Replace selected elements | [Write]{.level-w} |
+| `== != < > <= >=` | Compare element by element | [Write]{.level-w} |
+| `&`, <code>&#124;</code>, `!` | And, or, not (element by element) | [Write]{.level-w} |
+| `x %in% c(...)` | Is each element one of these values? | [Write]{.level-w} |
+| `any()`, `all()` | Is at least one / every value `TRUE`? | [Write]{.level-w} |
+| `which(cond)`, `which(cond)[1]` | Positions where `TRUE` (ignores `NA`); the first of them | [Write]{.level-w} |
+| `&&`, <code>&#124;&#124;</code> | And, or for single values, in `if` conditions (module 3) | [Aware]{.level-a} |
+
+### Summaries and missing values
+
+| Code | What it does | Level |
+|---|---|---|
+| `sum()`, `mean()`, `median()`, `sd()`, `min()`, `max()`, `range()` | Summaries | [Write]{.level-w} |
+| `sum(cond)`, `mean(cond)` | Count; proportion of `TRUE` | [Write]{.level-w} |
+| `which.max()`, `which.min()` | Position of the largest or smallest value | [Write]{.level-w} |
+| `sort()`, `rev()`, `diff()`, `cumsum()` | Order; reverse; differences between neighbours; running total | [Write]{.level-w} |
+| `NA`, `is.na(x)`, `mean(x, na.rm = TRUE)` | Missing value; test for it; ignore it in a summary | [Write]{.level-w} |
+| `NaN`, `Inf`, `NULL` | Undefined result; infinity; no value at all | [Read]{.level-r} |
+
+### Plotting
+
+| Code | What it does | Level |
+|---|---|---|
+| `plot(x, y, type = "b", xlab = , ylab = , main = , ylim = )` | Scatter or line plot with labels | [Write]{.level-w} |
+| `lines()`, `points()`, `abline(h = )`, `legend()` | Add a series, points, a reference line, a legend | [Write]{.level-w} |
+| `png("file.png", ...)` … `dev.off()` | Save a plot to a file from a script | [Write]{.level-w} |
+
+## Messages you should recognise
+
+| Message | Usual cause |
+|---|---|
+| `object 'x' not found` | Misspelled name, different capitals, or the line creating it was not run |
+| `could not find function "f"` | Misspelled function, or its package is not loaded |
+| `unexpected symbol` / `unexpected numeric constant` | Missing comma, bracket or operator just before the reported place |
+| `non-numeric argument to binary operator` | Arithmetic with text; check `typeof()` |
+| `there is no package called 'p'` | The package is not installed in this R's library |
+| Warning: `NAs introduced by coercion` | Some text could not be converted to a number. Find out which values. |
+| Warning: `longer object length is not a multiple of shorter object length` | Two vectors that should match do not; usually a real error |
+
+## Can you…?
+
+Check each objective of the [module](../01-r-fundamentals.qmd). If you cannot do one, the link takes you back to the relevant section.
+
+- [ ] Explain the difference between R and Positron, and between the console, a script and the terminal. ([Concepts](concepts.qmd#r-positron-and-where-code-runs))
+- [ ] Predict the result of arithmetic with operator precedence, and choose the correct logarithm. ([Concepts](concepts.qmd#arithmetic-and-built-in-mathematical-functions))
+- [ ] Explain why changing `dish_g` does not change `leaves_g`. ([Concepts](concepts.qmd#objects-and-assignment))
+- [ ] Predict the type of a combined vector, and explain what "NAs introduced by coercion" means for your data. ([Concepts](concepts.qmd#coercion-when-r-changes-a-type))
+- [ ] Build sampling times and sample labels with `seq()` and `rep()`. ([Concepts](concepts.qmd#vectors))
+- [ ] Predict the result of arithmetic on two vectors, including recycling. ([Concepts](concepts.qmd#vectorised-arithmetic-and-recycling))
+- [ ] Select elements by position, exclusion, condition and name, including from a parallel vector. ([Concepts](concepts.qmd#indexing-selecting-elements))
+- [ ] Count and summarise values that meet a condition, and handle missing values deliberately. ([Concepts](concepts.qmd#missing-values-na-nan-inf-and-null))
+- [ ] Read a help page and find an argument you need. ([Concepts](concepts.qmd#getting-help))
+- [ ] Explain the difference between installing and loading a package. ([Concepts](concepts.qmd#packages))
+- [ ] Find the cause of the common errors above. ([Concepts](concepts.qmd#reading-error-and-warning-messages))
+- [ ] Plot two series with labels, a legend and a reference line. ([Concepts](concepts.qmd#a-first-plot))
+- [ ] Report a threshold crossing as an interval and explain what sampling and missing readings leave uncertain. ([Case study](case-study.qmd))
+
+## Further reading
+
+- *R for Data Science* (2nd edition), chapters [Workflow: basics](https://r4ds.hadley.nz/workflow-basics) and [Workflow: getting help](https://r4ds.hadley.nz/workflow-help).
+- *Hands-On Programming with R*, chapter [The Very Basics](https://rstudio-education.github.io/hopr/basics.html).
+- *An Introduction to R* (the official manual), sections on [simple manipulations and vectors](https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Simple-manipulations-numbers-and-vectors).
+- [Positron documentation](https://positron.posit.co/), for the editor's panes and shortcuts.
+
+## Sources
+
+This module was rewritten for this course. It covers the topics of the original course's lecture *R Fundamentals* and its introduction, and its growth-curve assignment ([original lectures](../../reference/original-lessons.qmd)). Data frames, factors, lists and matrices, which the original first lecture also introduced, are now taught in [module 2](../02-data-structures.qmd). All data in this module are invented for teaching.

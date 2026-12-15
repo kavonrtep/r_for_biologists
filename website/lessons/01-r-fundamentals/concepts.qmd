@@ -1,0 +1,811 @@
+---
+title: "Concepts: R, objects and vectors"
+subtitle: "Module 1 · Concepts guide"
+description: "What R does with each line you type, how values are stored and indexed, how missing values behave, and how to read help pages and error messages."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+This guide explains every idea that module 1 uses. Read it before class, and come back to it whenever an exercise or the case study surprises you. It is written so that you can learn the topic on your own if you miss a class. Allow about an hour.
+
+**How to read it.** Each section starts with a label that says what you must be able to do with the concept (see [Start here](../../start-here.qmd#what-you-are-expected-to-do-yourself)):
+
+- [Write]{.level-w} write the code yourself without help, predict its result and fix it;
+- [Read]{.level-r} explain what code does and predict its output;
+- [Aware]{.level-a} know what it is for and where to find out more.
+
+**The code boxes run R in your browser.** The first box on the page takes a few seconds to start R; after that, each box runs immediately. Every box is editable: change a number and press **Run code** (or **Ctrl+Enter**) to see what happens. All boxes on this page share one R session, so an object created in one box is available in the boxes below it. Nothing is saved when you leave the page. If you want to keep something, copy it into a script.
+
+When a section says **Predict**, write down what you expect before you run or change the code. Comparing your prediction with the result is the fastest way to find gaps in your understanding.
+
+## R, Positron and where code runs
+
+[Read]{.level-r}
+
+**R** is a programming language and the program that runs it. When you type `2 + 3`, a program called the **R interpreter** reads the text, works out what it means, and returns the value. R was designed by statisticians for working with data, which is why it is good at operating on whole columns of measurements at once, and why it comes with statistics and graphics built in. Thousands of additional **packages** extend it, including the Bioconductor packages for sequences and genomic data that you will use later.
+
+**Positron** is the editor you use to work with R. It is not R itself: it is a program that starts R for you and shows you what R is doing. If R is the engine, Positron is the dashboard. The same R code works in any editor, in a terminal, or on a cluster without Positron at all.
+
+Positron's window has several areas. You will use these from the first day:
+
+| Area | What it is for |
+|---|---|
+| **Editor** (top left) | Writing and saving scripts: plain text files ending in `.R`. Run the current line or selection in the console with **Ctrl+Enter** (**Cmd+Enter** on macOS). |
+| **Console** (bottom) | Where R runs. Type a line, press Enter, and R prints the result. The `>` at the start of the line is the **prompt**: R is waiting for input. |
+| **Terminal** (a tab next to the console) | A command line for the operating system, not for R. You type commands such as `ls`, `git commit` or `Rscript analysis.R` there. Module 6 explains it. |
+| **Variables** pane (right) | The objects that exist in the current R session, with their type and size. |
+| **Plots**, **Help** and **Files** panes (right) | The last plot you drew, help pages, and the files of the open folder. |
+
+The difference between the **console** and a **script** matters from the first day. The console is for trying things: what you type there is gone once you close R. A script is the record of your analysis. If you can delete every object, rerun the script from the top and get the same result, your analysis is reproducible. Work in a script, run lines from it into the console, and use the console directly only for quick checks.
+
+[Aware]{.level-a} In this course R usually runs on the **course server**, not on the computer in front of you. Positron connects to the server over SSH, so the console, terminal and files in its window are on the server ([setup](../../setup/index.qmd)). This changes nothing in the R code. It only matters when you look for a file: a file you saved on your laptop's desktop is not visible to R on the server.
+
+## Expressions, evaluation and printing
+
+[Write]{.level-w}
+
+Everything you type into R is an **expression**. R **evaluates** it, which means it computes its value, and, in the console, **prints** the value.
+
+```{webr}
+6 + 4
+```
+
+The `[1]` is not part of the answer. R prints long results across several lines and starts each line with the position of its first element in square brackets. Here the result has one element, so the line starts with `[1]`. You will see why this matters when the result is longer:
+
+```{webr}
+100:130
+```
+
+The second line starts with the position of the first value on it. The exact number depends on the width of your screen.
+
+If you press Enter before an expression is complete, for example after `6 +`, the console shows `+` instead of `>`. R is waiting for the rest of the expression. Finish it, or press **Esc** to abandon it. A missing closing bracket or quotation mark is the usual reason for getting stuck at a `+` prompt.
+
+Everything after `#` on a line is a **comment**. R ignores it. Comments explain *why* you did something; the code itself shows *what* you did.
+
+```{webr}
+# Mass of the dish alone, weighed before adding leaves
+6 + 4  # this part of the line is ignored too
+```
+
+## Arithmetic and built-in mathematical functions
+
+[Write]{.level-w}
+
+R uses the usual arithmetic operators. `^` raises to a power. `%/%` gives the whole-number part of a division and `%%` the remainder, which is useful for questions like "which wells are in even rows?".
+
+```{webr}
+10 + 3
+10 - 3
+10 * 3
+10 / 3
+10 ^ 3
+10 %/% 3
+10 %% 3
+```
+
+R follows the standard order of operations: powers first, then multiplication and division, then addition and subtraction. Use parentheses whenever the order is not obvious to a reader. **Predict** both results before you look at the output:
+
+```{webr}
+2 + 3 * 4
+(2 + 3) * 4
+-2 ^ 2
+```
+
+The last one surprises many people: the power is applied before the minus sign, so it means `-(2^2)`. Write `(-2)^2` if you mean the square of −2.
+
+Mathematical functions are written as a name followed by parentheses that hold the input:
+
+```{webr}
+sqrt(16)
+abs(-0.3)
+exp(1)
+round(3.14159, digits = 2)
+```
+
+### Logarithms: the most common unit mistake
+
+`log()` in R is the **natural** logarithm (base *e*), as in mathematics, not base 10 as on many calculators. Use `log10()` or `log2()` when you need those bases, or give the base explicitly.
+
+```{webr}
+log(100)
+log10(100)
+log2(8)
+log(8, base = 2)
+```
+
+Biologists use all three. Base 2 is common for fold changes in gene expression (a log2 fold change of 1 means doubling) and for counting cell doublings. Base 10 is common for dilutions and p-values. Natural logarithms appear in growth rates. When you compare your number with a paper, check which base the paper used.
+
+### Decimal numbers are stored approximately
+
+[Read]{.level-r} Computers store most decimal fractions approximately, in binary. Usually you never notice, but an exact comparison can fail:
+
+```{webr}
+0.1 + 0.2 == 0.3
+0.1 + 0.2 - 0.3
+isTRUE(all.equal(0.1 + 0.2, 0.3))
+```
+
+The difference is about 5 × 10⁻¹⁷, far below any measurement error, but `==` compares exactly. When you compare computed decimals, use `all.equal()`, which allows a tiny tolerance. Comparisons such as `od > 0.20` with measured values are usually fine; the problem appears when a value you computed is supposed to be *exactly* equal to another.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what is `5 %% 2 == 1`, and what does it tell you?
+
+`5 %% 2` is the remainder after dividing 5 by 2, which is 1, so the comparison is `TRUE`. A number `n` is odd exactly when `n %% 2 == 1`. You could use this to select odd-numbered wells or every second time point.
+:::
+
+## Objects and assignment
+
+[Write]{.level-w}
+
+To keep a value, give it a name. The arrow `<-` **assigns** the value on its right to the name on its left. The named value is called an **object** (or a variable).
+
+```{webr}
+dish_g <- 6
+loaded_g <- 14
+leaves_g <- loaded_g - dish_g
+leaves_g
+```
+
+Assignment prints nothing. To see the value, type the name on its own line. In Positron, **Alt+-** (Alt and the minus key) types ` <- ` for you.
+
+R also accepts `=` for assignment, and you will see it in other people's code. This course uses `<-` for assignment and keeps `=` for naming arguments inside function calls, such as `round(x, digits = 2)`. Mixing the two works but makes code harder to read.
+
+**Assignment copies a value; it does not create a formula.** This is different from a spreadsheet. **Predict** what `leaves_g` contains after the dish is reweighed:
+
+```{webr}
+dish_g <- 7
+leaves_g
+```
+
+It is still 8. `leaves_g` was computed when the line `leaves_g <- loaded_g - dish_g` ran. To update it, you must run that line again. This is one reason to work in a script: after a change, rerun the whole script from the top, and every result is recomputed in order.
+
+### Names
+
+A name can contain letters, digits, `.` and `_`, and must start with a letter (or a dot not followed by a digit). Names are **case-sensitive**: `od`, `OD` and `Od` are three different objects. Choose names that say what the value is and include the unit when there is one: `dry_mass_g`, `interval_min`, `od600`. This course uses lower case with underscores ("snake case").
+
+```{webr}
+#| error: true
+OD <- 0.25
+od
+```
+
+The error says that no object called `od` exists, because we created `OD`. "Object not found" is the most common error in R, and it is usually a typing mistake, a different capitalisation, or a line that was never run.
+
+Avoid names that are already functions you use, such as `c`, `t`, `mean` or `data`. R can usually tell the difference, but readers cannot.
+
+### Seeing and removing objects
+
+The **Variables** pane lists the objects in your session. In code, `ls()` lists their names and `rm()` removes one. In a script, do not remove objects to "clean up"; instead restart R and rerun the script, which gives you a truly clean state (module 6 explains why).
+
+```{webr}
+ls()
+rm(dish_g)
+ls()
+```
+
+## Atomic types
+
+[Write]{.level-w}
+
+Every value in R has a **type**. Four types cover almost everything in this course:
+
+| Type | Example values | Used for |
+|---|---|---|
+| **double** | `0.25`, `14`, `-3.5e-4` | Measurements and most numbers. "Numeric" usually means double. |
+| **integer** | `14L`, `1:3` | Counts and positions. The `L` suffix makes a whole number an integer. |
+| **character** | `"WT"`, `"dnaA"`, `"0.25"` | Labels, sample names, sequences. Always in quotes. |
+| **logical** | `TRUE`, `FALSE` | Decisions: did this reading pass the threshold? |
+
+`typeof()` tells you the type that R uses to store a value. `class()` tells you what kind of object it is, which matters more for complex objects such as data frames (module 2). For simple values, `class()` says "numeric" where `typeof()` says "double".
+
+```{webr}
+typeof(0.25)
+typeof(14L)
+typeof("0.25")
+typeof(TRUE)
+class(0.25)
+```
+
+Quotation marks make all the difference. `14` is a number that can take part in arithmetic. `"14"` is text that happens to contain digits:
+
+```{webr}
+#| error: true
+14 + 1
+"14" + 1
+```
+
+"Non-numeric argument to binary operator" means that one side of an arithmetic operator (a **binary operator** has two sides) is not a number. When you see it, check the types of your inputs with `typeof()` or `class()`. It often means that numbers were read from a file as text.
+
+Write `TRUE` and `FALSE` in full and in capitals. R also accepts `T` and `F` as abbreviations, but these are ordinary names that can be overwritten, so avoid them.
+
+Functions that start with `is.` test a type and return `TRUE` or `FALSE`: `is.numeric()`, `is.character()`, `is.logical()`.
+
+## Coercion: when R changes a type
+
+[Write]{.level-w}
+
+**Coercion** is converting a value from one type to another. It happens in two ways.
+
+### Explicit coercion
+
+You ask for it with the `as.` functions:
+
+```{webr}
+as.numeric("0.25")
+as.character(0.25)
+as.integer(2.9)
+as.logical(c("TRUE", "false", "yes"))
+```
+
+Two of these deserve attention. `as.integer()` cuts off the decimal part without rounding (2.9 becomes 2); use `round()` if you want rounding. And `as.logical()` understands only a few spellings, so `"yes"` becomes `NA`, R's marker for a missing value.
+
+When a conversion is impossible, R does not stop. It returns `NA` and gives a **warning**:
+
+```{webr}
+as.numeric(c("0.25", "0,31", "n.d.", " 0.4 "))
+```
+
+`"0,31"` uses a decimal comma, and `"n.d."` (not determined) is not a number at all, so both become `NA`. The leading and trailing spaces in `" 0.4 "` are tolerated. This is one of the most common sources of silently wrong results in biological data: a spreadsheet column with a few decimal commas, or "n.d." entries, is read as text; you convert it, get a warning that you overlook, and the mean is computed from fewer values than you think. **Never ignore the warning "NAs introduced by coercion".** Find out which values caused it (module 2 shows how to do this while importing a file).
+
+### Implicit coercion
+
+A vector (next section) can hold only one type. If you combine values of different types, R converts them all to the most flexible type, following this order:
+
+logical → integer → double → character
+
+```{webr}
+c(1, "a", TRUE)
+c(1.5, TRUE, FALSE)
+```
+
+In the first line everything became text, because only character can represent `"a"`. In the second, `TRUE` became 1 and `FALSE` became 0.
+
+That last rule is extremely useful. Arithmetic on logical values treats `TRUE` as 1 and `FALSE` as 0, so `sum()` of a logical vector **counts** the `TRUE` values, and `mean()` gives their **proportion**:
+
+```{webr}
+passed <- c(TRUE, FALSE, TRUE, TRUE)
+sum(passed)
+mean(passed)
+```
+
+You will use this pattern constantly: "how many readings exceed the threshold?" is `sum(od > 0.2)`.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what is `typeof(c(1L, 2.5))`, and why?
+
+`"double"`. An integer and a double are combined, and double is the more flexible of the two, so the integer 1 is converted to the double 1.
+:::
+
+## Vectors
+
+[Write]{.level-w}
+
+A **vector** is an ordered sequence of values of the same type. Even a single number is a vector of length one, which is why it prints with `[1]`. Most work in R is done on whole vectors at once.
+
+`c()` (for *combine*) builds a vector from its arguments. `length()` returns the number of elements.
+
+```{webr}
+od <- c(0.10, 0.16, 0.25, 0.38)
+strain <- c("WT", "WT", "dnaA", "dnaA")
+od
+length(od)
+```
+
+### Sequences and repetition
+
+You often need regular sequences, for example sampling times. The colon operator `from:to` counts in steps of 1. `seq()` is more flexible: give it a step with `by`, or the number of values with `length.out`.
+
+```{webr}
+1:5
+seq(0, 120, by = 30)
+seq(0, 1, length.out = 5)
+```
+
+`rep()` repeats values. `times` repeats the whole vector; `each` repeats every element before moving to the next. **Predict** the two results:
+
+```{webr}
+rep(c("WT", "dnaA"), times = 3)
+rep(c("WT", "dnaA"), each = 3)
+```
+
+This is how you build sample labels for a plate: three replicates of each strain in a row is `each = 3`; alternating strains is `times = 3`.
+
+`seq_len(n)` gives `1, 2, ..., n`, and `seq_along(x)` gives the positions of `x`. Both behave correctly when the length is zero, unlike `1:length(x)`, which gives `1 0` for an empty vector. You will need this in module 3 for loops.
+
+```{webr}
+seq_along(c("a", "b", "c"))
+x <- c()
+1:length(x)
+seq_along(x)
+```
+
+### Naming elements
+
+Elements can have names. Names make results easier to read and let you select elements by name.
+
+```{webr}
+doubling_min <- c(WT = 43, dnaA = 61)
+doubling_min
+names(doubling_min)
+```
+
+## Vectorised arithmetic and recycling
+
+[Write]{.level-w}
+
+Arithmetic and most functions work **element by element** on whole vectors. You do not write a loop to subtract a blank from every reading:
+
+```{webr}
+raw_od <- c(0.14, 0.20, 0.29, 0.42)
+blank <- 0.04
+raw_od - blank
+```
+
+When both vectors have the same length, R pairs the elements by position:
+
+```{webr}
+expression_a <- c(120, 340, 55)
+expression_b <- c(60, 340, 110)
+expression_a / expression_b
+log2(expression_a / expression_b)
+```
+
+The log2 fold changes are 1 (doubled), 0 (unchanged) and −1 (halved).
+
+### Recycling
+
+What happened to `blank`, which has one element, when we subtracted it from four readings? R **recycled** it: it reused the shorter vector from the beginning until it matched the length of the longer one. A single value is recycled across a whole vector, which is what you want almost every time.
+
+Recycling also applies to longer vectors. **Predict** the result:
+
+```{webr}
+c(1, 2, 3, 4) * c(1, 10)
+```
+
+The short vector `c(1, 10)` was reused twice. That can be useful, but it is more often a mistake. If the longer length is not a multiple of the shorter, R recycles anyway and warns:
+
+```{webr}
+c(1, 2, 3, 4, 5) + c(1, 10)
+```
+
+A recycling warning almost always means that two vectors you expected to match do not, for example because one sample is missing. Treat it as an error and find the cause.
+
+## Indexing: selecting elements
+
+[Write]{.level-w}
+
+Square brackets select elements from a vector. This is called **indexing** or **subsetting**. There are four ways to say which elements you want.
+
+**By position.** Positions start at 1, not 0 as in some other languages.
+
+```{webr}
+minutes <- c(0, 30, 60, 90, 120)
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45)
+od[2]
+od[c(1, 3)]
+od[2:4]
+```
+
+**By excluding positions** with a minus sign. `od[-1]` means "all except the first".
+
+```{webr}
+od[-1]
+od[-c(1, 2)]
+```
+
+Asking for a position beyond the end gives `NA`, not an error. This can hide mistakes, so check `length()` when an index comes from a calculation.
+
+```{webr}
+od[7]
+```
+
+**By a logical vector.** Give one `TRUE` or `FALSE` per element, and R keeps the elements where it is `TRUE`. You almost never type the logical vector by hand; you create it with a comparison (next section).
+
+```{webr}
+od > 0.2
+od[od > 0.2]
+minutes[od > 0.2]
+```
+
+The last line is the key idea of this module. `minutes` and `od` are **parallel vectors**: the same position in both describes the same observation. A condition computed from one vector can therefore select the matching elements of the other. Here it answers "at which times was the OD above 0.2?". Parallel vectors only work if their order really matches; module 2 introduces data frames, which keep related columns together.
+
+**By name**, if the elements have names:
+
+```{webr}
+doubling_min <- c(WT = 43, dnaA = 61)
+doubling_min["dnaA"]
+```
+
+### Replacing selected elements
+
+An index on the left of `<-` changes the selected elements and leaves the rest alone. Here, the third reading was recorded wrongly and is replaced by a corrected value:
+
+```{webr}
+od_fixed <- od
+od_fixed[3] <- 0.18
+od_fixed
+```
+
+### `which()`: from TRUE/FALSE to positions
+
+`which()` returns the positions of the `TRUE` values. `which(od > 0.2)[1]` is the position of the first reading above the threshold.
+
+```{webr}
+which(od > 0.2)
+first <- which(od > 0.2)[1]
+minutes[first]
+minutes[first - 1]
+```
+
+The last two lines say that the OD first exceeded 0.2 at some point between 60 and 90 minutes. The case study builds on exactly this.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what do `od[od > 0.2][1]` and `minutes[od > 0.2][1]` return?
+
+Read the brackets from the inside out. `od > 0.2` is a logical vector; `od[od > 0.2]` keeps the readings above 0.2, that is `0.29 0.45`; and `[1]` takes the first of those, `0.29`. The second expression does the same to `minutes`, returning 90, the first time above the threshold. Changing `[1]` to `[2]` would return the *second* time above the threshold, not the first.
+:::
+
+## Comparison and logical operators
+
+[Write]{.level-w}
+
+Comparisons return logical values, one per element:
+
+| Operator | Meaning |
+|---|---|
+| `==` | equal to (two equals signs; one `=` is assignment or an argument) |
+| `!=` | not equal to |
+| `<`, `>` | less than, greater than |
+| `<=`, `>=` | less than or equal to, greater than or equal to |
+
+**Predict** which readings pass each comparison. The boundary value 0.20 decides the difference between `>` and `>=`:
+
+```{webr}
+od2 <- c(0.10, 0.20, 0.35)
+od2 > 0.20
+od2 >= 0.20
+```
+
+A threshold rule must say which side the boundary belongs to. "Above 0.2" usually means `>`, and the difference matters whenever a reading equals the threshold exactly.
+
+Combine conditions with `&` (and: both must be true), `|` (or: at least one) and `!` (not):
+
+```{webr}
+od > 0.1 & od < 0.4
+od < 0.1 | od > 0.4
+!(od > 0.2)
+```
+
+`%in%` asks whether each element of the left side occurs anywhere in the right side. It is the clean way to write "is one of":
+
+```{webr}
+strain <- c("WT", "dnaA", "WT", "recA", "dnaA")
+strain %in% c("dnaA", "recA")
+strain[strain %in% c("dnaA", "recA")]
+```
+
+A common mistake is to write `strain == c("dnaA", "recA")` instead. That compares element by element, recycling the right side: the first strain with `"dnaA"`, the second with `"recA"`, the third with `"dnaA"` again, and so on. The result is wrong, and R warns only because 5 is not a multiple of 2. With six strains there would be no warning at all.
+
+```{webr}
+strain == c("dnaA", "recA")
+```
+
+Use `%in%` for membership.
+
+`any()` and `all()` reduce a logical vector to a single value: is at least one element `TRUE`? Are all of them?
+
+```{webr}
+any(od > 0.4)
+all(od > 0)
+```
+
+[Aware]{.level-a} You will also see `&&` and `||`. They work on single values only and are used in `if` conditions (module 3). Use `&` and `|` for vectors.
+
+## Summary functions
+
+[Write]{.level-w}
+
+Summary functions reduce a vector to one value or a few:
+
+```{webr}
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45)
+sum(od)
+mean(od)
+median(od)
+sd(od)
+min(od)
+max(od)
+range(od)
+```
+
+`which.max()` and `which.min()` return the *position* of the largest or smallest value, which you can use to look up the matching element in a parallel vector:
+
+```{webr}
+which.max(od)
+minutes[which.max(od)]
+```
+
+`sort()` puts values in order, and `rev()` reverses a vector. `cumsum()` returns running totals, and `diff()` the differences between neighbours, for example how much the OD rose in each interval:
+
+```{webr}
+sort(c(0.3, 0.1, 0.2))
+diff(od)
+```
+
+## Missing values: NA, NaN, Inf and NULL
+
+[Write]{.level-w}
+
+Real data have gaps: a well that dried out, a reading that was not taken. R represents a missing value with **`NA`** ("not available"). `NA` is not zero and not text; it means "a value exists, but we do not know it".
+
+### NA propagates
+
+Any calculation that involves an unknown value has an unknown result:
+
+```{webr}
+od <- c(0.05, 0.09, NA, 0.29, 0.45)
+od + 1
+mean(od)
+max(od)
+```
+
+This is deliberate. If R silently skipped the missing reading, you might not notice that your mean was based on four values instead of five. Most summary functions have an argument `na.rm` ("NA remove"). Set it to `TRUE` when you have decided that dropping missing values is correct:
+
+```{webr}
+mean(od, na.rm = TRUE)
+sum(!is.na(od))
+```
+
+The second line counts the values that the mean is based on. Report that number along with the mean.
+
+### Testing for NA
+
+You cannot find missing values with `==`, because comparing anything with an unknown value gives an unknown result:
+
+```{webr}
+od == NA
+is.na(od)
+which(is.na(od))
+```
+
+Always use `is.na()`.
+
+### NA in indexing: a trap
+
+**Predict** the result before running it. Which times does this select?
+
+```{webr}
+minutes <- c(0, 30, 60, 90, 120)
+minutes[od > 0.2]
+```
+
+The comparison for the missing reading is `NA`, and indexing with `NA` returns `NA`. The result contains an `NA` that is not a time at all. `which()` treats `NA` as not `TRUE`, so it returns only positions it is sure about:
+
+```{webr}
+minutes[which(od > 0.2)]
+```
+
+Neither answer is "right" automatically. You must decide what the missing reading means for your question. If the reading at 60 minutes is missing and the OD is above 0.2 at 90 minutes, you cannot say whether the culture crossed the threshold before or after 60 minutes. The case study works through this.
+
+### NaN, Inf and NULL
+
+[Read]{.level-r} Three other special values look similar but mean different things:
+
+```{webr}
+0 / 0
+1 / 0
+log(0)
+length(NULL)
+c(1, NULL, 3)
+```
+
+- **`NaN`** ("not a number") is the result of an undefined calculation such as 0/0. `is.na()` is also `TRUE` for `NaN`.
+- **`Inf`** and **`-Inf`** are infinity, for example from dividing by zero or taking `log(0)`. Taking the log of a blank-corrected OD of 0 gives `-Inf`, which then breaks a plot or a mean.
+- **`NULL`** means "no value at all": an empty object of length zero. `NA` is a placeholder for a value that exists but is unknown; `NULL` is the absence of anything. Adding `NULL` to a vector adds nothing.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what does `mean(c(2, NA, 4) > 3, na.rm = TRUE)` return?
+
+The comparison gives `FALSE NA TRUE`. With `na.rm = TRUE` the `NA` is dropped, and the mean of `FALSE TRUE` is 0.5: half of the *known* values are above 3.
+:::
+
+## Function calls and arguments
+
+[Write]{.level-w}
+
+A **function** is a named piece of code that takes inputs and returns a value. You **call** it by writing its name followed by parentheses that contain the inputs, called **arguments**.
+
+Arguments can be given **by position** or **by name**. Look at how `round()` is defined (its "usage"): `round(x, digits = 0)`. It has two arguments, `x` and `digits`, and `digits` has a **default** value of 0, which is used if you do not supply one.
+
+```{webr}
+round(3.14159)
+round(3.14159, 2)
+round(3.14159, digits = 2)
+round(digits = 2, x = 3.14159)
+```
+
+All of the last three give 3.14. Positional arguments are matched in the order of the usage; named arguments can come in any order. A good habit is to give the first one or two obvious arguments by position and the rest by name: `seq(0, 120, by = 30)` is clearer than `seq(0, 120, 30)`, because the reader does not have to remember that the third argument of `seq()` is the step.
+
+Function calls can be **nested**: the result of the inner call becomes an argument of the outer one. R evaluates from the inside out:
+
+```{webr}
+round(mean(c(0.21, 0.24, 0.26)), 2)
+```
+
+When nesting becomes hard to read, store the intermediate result in an object with a meaningful name.
+
+`args()` shows a function's arguments and defaults without opening the help page:
+
+```{webr}
+args(seq)
+```
+
+The `...` ("dots") in a usage means that the function accepts any number of further arguments, as `c()` does, or passes them on to another function.
+
+## Getting help
+
+[Write]{.level-w}
+
+You will spend a lot of time reading help pages, and so does every experienced R user. Learning to read them quickly is a skill that pays off immediately.
+
+| What you know | What to type |
+|---|---|
+| The function's name | `?mean` or `help(mean)` |
+| An operator | Put it in quotes or backticks: `` ?`%in%` `` or `?"["` |
+| Only what you want to do | `??"standard deviation"` or `help.search("standard deviation")` |
+| The function, but you want to see it used | `example(mean)` |
+| The package, and you want a longer tutorial | `vignette(package = "ggplot2")` lists its vignettes |
+
+In Positron, help pages open in the Help pane. You can also put the cursor on a function name in a script and press **F1**.
+
+### Reading a help page
+
+Every help page has the same sections. You do not need to read them in order:
+
+- **Description**: what the function does, in one or two sentences.
+- **Usage**: how to call it, with each argument and its default value. Read this first.
+- **Arguments**: what each argument means and which values it accepts.
+- **Value**: what the function returns. This tells you the type and length of the result.
+- **Details**: how the function works and what it does in special cases, such as missing values.
+- **Examples**: code you can copy and run. Often the quickest way to understand a function. Scroll to the bottom first.
+
+The help page for `seq` tells you, under Usage, that it has arguments `from`, `to`, `by` and `length.out`, and under Value that `seq_len` and `seq_along` return integers. Open a help page in Positron for a function from this guide and find those sections.
+
+When help pages are not enough, search the web with the function name, "R" and the exact error message, or ask an assistant to explain an error (tutor mode). Check what you find against the help page.
+
+## Packages
+
+[Read]{.level-r}
+
+A **package** is a bundle of functions, data and documentation that extends R. Base R comes with a set of packages that are always available. Thousands more are published in repositories:
+
+- **CRAN** (the Comprehensive R Archive Network) is the main repository for general packages, such as `ggplot2` for graphics or `dplyr` for tables.
+- **Bioconductor** is the repository for bioinformatics packages, such as `Biostrings` for sequences, `GenomicRanges` for genomic intervals and `DESeq2` for differential expression. Its packages are released together twice a year and tested to work with each other.
+
+Using a package has two steps, and the difference between them is a frequent source of confusion:
+
+1. **Install** it once per computer (or per environment): download and set it up. `install.packages("ggplot2")` installs from CRAN; `BiocManager::install("Biostrings")` from Bioconductor.
+2. **Load** it in each R session in which you want to use it: `library(ggplot2)`. This makes its functions available by name.
+
+Installing is like buying a book; loading is taking it off the shelf. In this course you do not normally install packages: the course environments on the server already contain them. Put `library()` calls at the top of your script, so that a reader sees what the script needs.
+
+Instead of loading a package you can name it explicitly with `::`, for example `dplyr::filter()`. This calls `filter()` from `dplyr` without loading the whole package. It also makes clear which package a function comes from, which matters because two packages can have functions with the same name. When you see `pkg::fun()` in this course, it means "function `fun` from package `pkg`".
+
+If you try to load a package that is not installed, R says so:
+
+```{webr}
+#| error: true
+library(notapackage)
+```
+
+"There is no package called …" means the package is not installed in the library that this R session uses. It does not mean that the package does not exist. Module 6 explains where packages are installed and why two R sessions can see different packages.
+
+## Reading error and warning messages
+
+[Write]{.level-w}
+
+R talks to you in three ways, and they mean different things:
+
+- An **error** stops the evaluation. Nothing is returned, and no object is created or changed. The message starts with `Error`.
+- A **warning** lets the evaluation finish but tells you that something may be wrong. The result exists, and it may be incorrect. The message starts with `Warning`.
+- A **message** is information, such as a package announcing itself when it loads. It does not indicate a problem.
+
+Warnings are the dangerous ones, because the code appears to have worked. You have already met two that usually signal a real problem: "NAs introduced by coercion" and "longer object length is not a multiple of shorter object length".
+
+Read an error message from left to right: it often says *where* the error happened (the function that was running) and *what* went wrong. Here are the errors you will meet most often in the first weeks. Run each box, read the message, and find the cause before reading the explanation.
+
+```{webr}
+#| error: true
+reading <- 0.25
+Reading
+```
+
+"Object 'Reading' not found": the name is misspelled or has different capitals, or the line that creates it was never run. Check the Variables pane.
+
+```{webr}
+#| error: true
+maen(c(1, 2, 3))
+```
+
+"Could not find function": the function name is misspelled, or it belongs to a package that is not loaded.
+
+```{webr}
+#| error: true
+od <- c(0.1, 0.2 0.3)
+```
+
+"Unexpected numeric constant" (or "unexpected symbol"): R could not parse the line. Something is missing just before the place it points to. Here a comma is missing between `0.2` and `0.3`.
+
+```{webr}
+#| error: true
+"0.25" * 2
+```
+
+"Non-numeric argument to binary operator": you are doing arithmetic with text. Check the type with `typeof()`.
+
+A strategy for any error:
+
+1. Read the whole message, including the function it names.
+2. Run the failing line on its own. If it contains nested calls, run the inner parts separately and look at each result.
+3. Check the inputs: print them, and check their type and length.
+4. Search for the key part of the message, or ask a tutor to explain it after you have tried.
+
+## A first plot
+
+[Write]{.level-w}
+
+Base R draws a quick plot with `plot()`. Give it the x values and the y values; parallel vectors are exactly what it needs. Plotting the data is the fastest way to notice a problem that summary numbers hide.
+
+```{webr}
+minutes <- seq(0, 240, by = 30)
+od <- c(0.05, 0.05, 0.09, 0.17, 0.29, 0.45, 0.65, 0.83, 0.98)
+plot(minutes, od)
+```
+
+Arguments control the appearance. `type = "b"` draws both points and lines; `xlab`, `ylab` and `main` set the axis labels and the title. Always label axes with units. `abline(h = 0.2)` adds a horizontal line at the threshold, on top of the existing plot.
+
+```{webr}
+plot(minutes, od, type = "b",
+     xlab = "Time (min)", ylab = "OD600 (blank-corrected)",
+     main = "Culture A")
+abline(h = 0.2, lty = 2)
+```
+
+`lines()` and `points()` add further data to an existing plot, and `legend()` adds a legend. If the second series has larger values than the first, set the y range in the first `plot()` call with `ylim`, otherwise the new points fall outside the plot:
+
+```{webr}
+od_b <- c(0.05, 0.05, 0.05, 0.08, 0.13, 0.19, 0.28, 0.39, 0.50)
+plot(minutes, od, type = "b", ylim = c(0, 1),
+     xlab = "Time (min)", ylab = "OD600 (blank-corrected)")
+lines(minutes, od_b, type = "b", col = "firebrick", pch = 2)
+legend("topleft", legend = c("WT", "dnaA"),
+       col = c("black", "firebrick"), pch = c(1, 2), lty = 1)
+```
+
+Base graphics are convenient for quick checks. Module 5 introduces `ggplot2` for publication figures. In Positron, plots appear in the Plots pane, where you can also save them; in a script, save them with `png()` and `dev.off()` (see the assignment).
+
+## Projects, scripts and a first Git commit
+
+[Aware]{.level-a}
+
+An analysis is more than code: it is data, scripts, figures and notes that belong together. Keep them in one **project folder** and open that folder in Positron (**File → Open Folder**). R then uses it as its **working directory**: the folder where it looks for files named with a relative path such as `data/growth.tsv`. `getwd()` shows the current working directory. If R cannot find a file, check the working directory first.
+
+**Git** records the history of a project folder. A **commit** is a snapshot of your files at a moment you chose, with a message saying what changed. You can always look back at, or return to, any earlier snapshot. In module 1 you make your first commit in the starter project by following its README; module 6 explains what Git does and why it is central to reproducible research and to working with coding agents.
+
+## What to do next
+
+- Try the [practice exercises](../../exercises/growth-vectors.qmd). Each one practises a concept from this guide.
+- Read the [case study](case-study.qmd), which uses these ideas to answer a question about two bacterial strains.
+- The [summary](summary.qmd) lists every function in this guide on one page.
+- Look up terms in the [glossary](../../reference/glossary.qmd).

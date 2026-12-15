@@ -1,26 +1,38 @@
 ---
-title: "Practise assignment, arithmetic, and indexing"
+title: "Module 1 practice: objects, vectors and indexing"
 exercise_id: growth-vectors
 lesson_id: r-fundamentals
-objectives: ["Assign a number", "Subtract a blank from each reading", "Select times using optical density"]
-minutes: 10
+objectives:
+  - "Assign values and compute with vectors"
+  - "Predict types and coercion"
+  - "Build sequences and labels"
+  - "Select elements by position, name and condition"
+  - "Handle missing values in summaries"
+  - "Read help pages and repair errors"
+minutes: 45
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
-status: draft
-format: live-html
+status: review
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
 engine: knitr
 ---
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-Use manual mode. Each editor starts independently. Replace the blank and run the code. If the browser runtime is unavailable, the local practice section below uses the same inputs and expected values.
+These exercises practise the [module 1 Concepts guide](../lessons/01-r-fundamentals/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
 
-These exercises accompany [module 1](../lessons/01-r-fundamentals.qmd). Complete the three tasks in order.
+Each exercise starts with its own fresh objects, so you can do them in any order, but they are arranged from simple to harder. When an exercise asks you to **predict**, decide on your answer before running anything. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
 ## Assign a sampling time
 
-Save 30 under the name `interval`, then print it.
+*Write · objects and assignment.* Save 30 under the name `interval`, then print it.
 
 ```{webr}
 #| exercise: sampling_interval
@@ -42,7 +54,7 @@ list(correct = ok, message = if (ok) "The interval is 30 minutes." else "Store t
 
 ## Subtract the blank
 
-A blank well reads 0.02. Subtract that value from every reading.
+*Write · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading.
 
 ```{webr}
 #| exercise: subtract_blank
@@ -63,7 +75,7 @@ list(correct = ok, message = if (ok) "All three readings are corrected." else "C
 
 ## Select observation times
 
-Return the times at which the readings strictly exceed 0.20.
+*Write · comparison and logical indexing.* Return the times at which the readings strictly exceed 0.20.
 
 ```{webr}
 #| exercise: select_times
@@ -83,8 +95,281 @@ ok <- isTRUE(all.equal(.result, 60))
 list(correct = ok, message = if (ok) "Only the last measurement exceeds 0.20." else "Check the boundary at 0.20 and return time in minutes.")
 ```
 
+## Predict the type
+
+*Write · coercion.* **Predict** the type of `c(1, "2", TRUE)` without running it. Replace the blank with your prediction as a quoted word, for example `"logical"`. Then check your reasoning by running `typeof(c(1, "2", TRUE))` in a separate line.
+
+```{webr}
+#| exercise: predict_type
+prediction <- ______
+prediction
+```
+
+::: {.hint exercise="predict_type"}
+A vector holds one type. R converts every element to the most flexible type present: logical → integer → double → character.
+:::
+
+```{webr}
+#| exercise: predict_type
+#| check: true
+ok <- identical(.envir_result$prediction, "character")
+list(correct = ok, message = if (ok) "Correct: \"2\" can only be stored as text, so the 1 and TRUE become \"1\" and \"TRUE\"." else "Not quite. Which type can represent all three values without losing information?")
+```
+
+## Build the sampling times
+
+*Write · sequences.* A plate reader measured every 30 minutes from 0 to 360 minutes. Create the vector of sampling times with `seq()`.
+
+```{webr}
+#| exercise: sampling_times
+minutes <- seq(______)
+minutes
+```
+
+::: {.hint exercise="sampling_times"}
+`seq(from, to, by = step)`. The result should start at 0, end at 360 and have 13 values.
+:::
+
+```{webr}
+#| exercise: sampling_times
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), seq(0, 360, by = 30)))
+list(correct = ok, message = if (ok) "13 sampling times from 0 to 360 minutes." else paste0("Your vector has ", length(.result), " values. Expect 13, from 0 to 360 in steps of 30."))
+```
+
+## Label the replicates
+
+*Write · repetition.* Three replicate wells of the wild type were followed by three wells of the mutant. Create the labels `"WT" "WT" "WT" "dnaA" "dnaA" "dnaA"` with `rep()`.
+
+```{webr}
+#| exercise: replicate_labels
+strain <- rep(c("WT", "dnaA"), ______)
+strain
+```
+
+::: {.hint exercise="replicate_labels"}
+`times` repeats the whole vector; `each` repeats each element before moving on.
+:::
+
+```{webr}
+#| exercise: replicate_labels
+#| check: true
+ok <- identical(.result, c("WT", "WT", "WT", "dnaA", "dnaA", "dnaA"))
+list(correct = ok, message = if (ok) "Each label is repeated three times in a row." else "Compare your result with the requested order. Did you alternate the labels instead?")
+```
+
+## Drop the first reading
+
+*Write · negative indexing.* The first reading was taken before the cells were added. Return all readings except the first.
+
+```{webr}
+#| exercise: drop_first
+od <- c(0.02, 0.10, 0.16, 0.25, 0.38)
+od[______]
+```
+
+::: {.hint exercise="drop_first"}
+A negative position excludes that element.
+:::
+
+```{webr}
+#| exercise: drop_first
+#| check: true
+ok <- isTRUE(all.equal(.result, c(0.10, 0.16, 0.25, 0.38)))
+list(correct = ok, message = if (ok) "Four readings remain." else "Return the last four readings, in their original order.")
+```
+
+## Select by name
+
+*Write · name-based indexing.* Return the doubling time of the mutant by using its name.
+
+```{webr}
+#| exercise: select_name
+doubling_min <- c(WT = 43, dnaA = 61, recA = 48)
+doubling_min[______]
+```
+
+::: {.hint exercise="select_name"}
+Names are character strings, so they go in quotes inside the brackets.
+:::
+
+```{webr}
+#| exercise: select_name
+#| check: true
+ok <- isTRUE(all.equal(unname(.result), 61)) && identical(names(.result), "dnaA")
+list(correct = ok, message = if (ok) "The mutant doubles every 61 minutes." else "Select the element named dnaA.")
+```
+
+## Count readings above a threshold
+
+*Write · logical values as numbers.* Return the **number** of readings strictly above 0.2. The answer should be a single number, not a vector of readings.
+
+```{webr}
+#| exercise: count_above
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45, 0.65)
+______
+```
+
+::: {.hint exercise="count_above"}
+A comparison gives TRUE or FALSE for each reading. `sum()` treats TRUE as 1 and FALSE as 0.
+:::
+
+```{webr}
+#| exercise: count_above
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 3)) && length(.result) == 1
+list(correct = ok, message = if (ok) "Three readings exceed 0.2." else if (length(.result) > 1) "You returned several values. Count them instead." else "Check the comparison: strictly above means >.")
+```
+
+## Average with a missing reading
+
+*Write · missing values.* One well dried out, so its reading is missing. Return the mean of the remaining readings.
+
+```{webr}
+#| exercise: mean_missing
+od <- c(0.31, 0.28, NA, 0.33)
+mean(od______)
+```
+
+::: {.hint exercise="mean_missing"}
+Most summary functions have an argument that removes missing values before computing.
+:::
+
+```{webr}
+#| exercise: mean_missing
+#| check: true
+ok <- isTRUE(all.equal(.result, mean(c(0.31, 0.28, 0.33))))
+list(correct = ok, message = if (ok) "The mean of the three known readings is about 0.307. Report that it is based on three wells." else if (is.na(.result)) "The result is NA because one reading is unknown. Tell mean() to remove it." else "Average only the three known readings.")
+```
+
+## Find an argument in the help page
+
+*Write · getting help.* Open the help page for `seq` (run `?seq` in a new line, or in Positron). Find the argument that sets **how many** values the result has, and use it to create five evenly spaced values from 0 to 1.
+
+```{webr}
+#| exercise: help_seq
+seq(0, 1, ______ = 5)
+```
+
+::: {.hint exercise="help_seq"}
+Look in the Usage and Arguments sections. The argument name contains a dot.
+:::
+
+```{webr}
+#| exercise: help_seq
+#| check: true
+ok <- isTRUE(all.equal(.result, c(0, 0.25, 0.5, 0.75, 1)))
+list(correct = ok, message = if (ok) "length.out sets the number of values." else "Expect 0, 0.25, 0.5, 0.75 and 1.")
+```
+
+## Fix the text readings
+
+*Write · debug and coercion.* The readings were read from a file as text. Run the code and read the error. Then fix the second line so that it returns the blank-corrected readings as numbers.
+
+```{webr}
+#| exercise: fix_text
+readings <- c("0.12", "0.18", "0.27")
+readings - 0.02
+```
+
+::: {.hint exercise="fix_text"}
+"Non-numeric argument to binary operator" means one side of `-` is not a number. Convert the text explicitly before subtracting.
+:::
+
+```{webr}
+#| exercise: fix_text
+#| check: true
+ok <- is.numeric(.result) && isTRUE(all.equal(.result, c(0.10, 0.16, 0.25)))
+list(correct = ok, message = if (ok) "as.numeric() converted the text to numbers first." else "Return three numeric values: 0.10, 0.16 and 0.25.")
+```
+
+## Fix the syntax error
+
+*Write · reading error messages.* This code does not run. Read the error message, find the cause and fix it so that the code returns the mean reading.
+
+```{webr}
+#| exercise: fix_syntax
+od <- c(0.12, 0.18 0.27)
+mean(od)
+```
+
+::: {.hint exercise="fix_syntax"}
+"Unexpected numeric constant" points at a number R did not expect. What is missing just before it?
+:::
+
+```{webr}
+#| exercise: fix_syntax
+#| check: true
+ok <- isTRUE(all.equal(.result, 0.19))
+list(correct = ok, message = if (ok) "A missing comma was the cause." else "Return the mean of the three readings, 0.19.")
+```
+
+## First observed time with a missing reading
+
+*Write · `which()` and missing values.* The 60-minute reading is missing. Return the first observed time at which the OD exceeds 0.2, as a single number.
+
+```{webr}
+#| exercise: first_crossing
+minutes <- c(0, 30, 60, 90, 120)
+od <- c(0.05, 0.09, NA, 0.29, 0.45)
+______
+```
+
+::: {.hint exercise="first_crossing"}
+`minutes[od > 0.2]` contains an NA, because the comparison is unknown for the missing reading. `which()` returns only the positions that are definitely TRUE. Then take the first.
+:::
+
+```{webr}
+#| exercise: first_crossing
+#| check: true
+ok <- length(.result) == 1 && isTRUE(all.equal(as.numeric(.result), 90))
+list(correct = ok, message = if (ok) "90 minutes is the first observed time. Because the 60-minute reading is missing, the culture crossed somewhere between 30 and 90 minutes." else if (length(.result) == 1 && is.na(.result)) "The NA came from the missing reading. Use which() to skip it." else "Return one number: the first time with a known reading above 0.2.")
+```
+
+## Audit a crossing claim
+
+*Audit · indexing.* A colleague reports that the culture first exceeded an OD of 0.20 at 90 minutes, using the code below. **Predict** what each pair of brackets returns, then correct the code so it returns the first observed time above 0.20.
+
+```{webr}
+#| exercise: audit_claim
+minutes <- c(0, 30, 60, 90, 120)
+od <- c(0.10, 0.16, 0.25, 0.38, 0.52)
+minutes[od > 0.20][2]
+```
+
+::: {.hint exercise="audit_claim"}
+`minutes[od > 0.20]` returns all the times above the threshold. Which element of that result is the first one?
+:::
+
+```{webr}
+#| exercise: audit_claim
+#| check: true
+ok <- length(.result) == 1 && isTRUE(all.equal(as.numeric(.result), 60))
+list(correct = ok, message = if (ok) "The first observed time above 0.20 is 60 minutes; [2] picked the second." else "Return a single time: the first one above the threshold.")
+```
+
+## Investigate: plot the curve
+
+*Investigate · base plotting. Not graded.* Run the code, then change it: add the axis labels `"Time (min)"` and `"OD600"`, draw the threshold at 0.2 with `abline(h = 0.2)`, and change `type = "p"` to `type = "b"`. Between which two sampling times does the curve cross the threshold? Could the culture have crossed at 70 minutes? At 95?
+
+```{webr}
+minutes <- c(0, 30, 60, 90, 120, 150)
+od <- c(0.05, 0.09, 0.17, 0.29, 0.45, 0.65)
+plot(minutes, od, type = "p")
+```
+
 ## Local practice
 
-In a fresh R console, create a numeric variable called `interval` equal to 30. Next create `od <- c(0.12, 0.18, 0.27)` and subtract the blank of 0.02. Expect three values, 0.10, 0.16, and 0.25. For the final task use `minutes <- c(0, 30, 60)` and `od <- c(0.10, 0.20, 0.35)`. Your result should contain only 60. Change the middle reading to 0.21 and explain why the result changes.
+If the browser runtime is unavailable, do these exercises in a fresh R console. The inputs are the same as above.
 
-Return to [module 1 to interpret the threshold and find the separate growth project](../lessons/01-r-fundamentals.qmd#practise-and-apply).
+1. Create `interval` equal to 30. Subtract a blank of 0.02 from `c(0.12, 0.18, 0.27)`; expect 0.10, 0.16 and 0.25.
+2. With `minutes <- c(0, 30, 60)` and `od <- c(0.10, 0.20, 0.35)`, select the times where the OD is strictly above 0.20; expect only 60. Change the middle reading to 0.21 and explain why the result changes.
+3. Predict `typeof(c(1, "2", TRUE))`, then check it.
+4. Create `seq(0, 360, by = 30)` and check that it has 13 values. Create the labels `"WT" "WT" "WT" "dnaA" "dnaA" "dnaA"` with `rep()`.
+5. From `od <- c(0.02, 0.10, 0.16, 0.25, 0.38)`, drop the first reading. From `c(WT = 43, dnaA = 61, recA = 48)`, select `dnaA` by name.
+6. Count the readings above 0.2 in `c(0.05, 0.09, 0.17, 0.29, 0.45, 0.65)` (expect 3). Average `c(0.31, 0.28, NA, 0.33)` ignoring the missing value (expect about 0.307).
+7. Use `?seq` to create five evenly spaced values from 0 to 1.
+8. Fix `c("0.12", "0.18", "0.27") - 0.02` and `od <- c(0.12, 0.18 0.27)`.
+9. With `minutes <- c(0, 30, 60, 90, 120)` and `od <- c(0.05, 0.09, NA, 0.29, 0.45)`, find the first observed time above 0.2 (expect 90), and explain what the missing reading leaves uncertain.
+
+When you have finished, continue with the [case study](../lessons/01-r-fundamentals/case-study.qmd) or go back to the [module overview](../lessons/01-r-fundamentals.qmd).

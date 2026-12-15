@@ -19,7 +19,7 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 
 | Module | Topic | Current material |
 |---|---|---|
-| 1 | R, objects and vectors | First draft: [Read a growth curve in R](lessons/01-r-fundamentals.qmd) |
+| 1 | R, objects and vectors | **Full module:** [R, objects and vectors](lessons/01-r-fundamentals.qmd) |
 | 2 | Data structures, files and import | First draft: [Keep sample identities intact](lessons/02-data-structures.qmd) |
 | 3 | Control flow, functions, iteration and testing | First draft: [Turn a calculation into a tested function](lessons/03-functions-testing.qmd) |
 

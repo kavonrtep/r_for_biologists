@@ -1,99 +1,78 @@
 ---
-title: "Read a growth curve in R"
+title: "R, objects and vectors"
 lesson_id: r-fundamentals
-description: "Find the first observation above a threshold and explain the limits of that estimate."
-minutes: 35
+description: "How R evaluates code, how values are stored in vectors and selected by position, name and condition, and how to report when a culture crossed a threshold."
+minutes: 315
+module: true
 prerequisites: []
 objectives:
-  - Assign values to named objects and rerun a calculation from a script.
-  - Use positional and logical indexing to find matching measurements.
-  - Distinguish a sampled threshold crossing from an exact crossing time.
-status: draft
+  - Run code from a script in Positron and explain where it runs.
+  - Create objects and vectors, and predict the results of arithmetic, recycling and type coercion.
+  - Select elements by position, exclusion, name and condition, including from a parallel vector.
+  - Summarise vectors that contain missing values, and decide deliberately how to treat them.
+  - Find what you need in a help page, and diagnose the most common error and warning messages.
+  - Plot two series with labelled axes, a legend and a reference line.
+  - Report a threshold crossing as an interval, and explain what the sampling and missing readings leave uncertain.
+status: review
 ---
 
-At which measurement did a culture first exceed an optical density of 0.20? Start with four invented readings. Work manually through the predictions. You can ask a tutor to explain an error after you have tried running your code.
+**When did a bacterial culture first exceed a threshold optical density?** This module teaches the foundations of R through that question: how R evaluates what you type, how measurements are stored in vectors, and how to select the readings that meet a condition. By the end you will compare a wild-type strain with a replication mutant, and report not only *when* each crossed the threshold, but how precisely the data can say so.
 
-For the original classroom presentation, open the [R Fundamentals slides](https://kavonrtep.github.io/r_intro/01_Introduction/notes/R_fundamentals.qmd.html). The examples below begin in the R console and lead into the growth assignment.
+You need no previous programming experience. You can do the Concepts guide, the practice and the case study in your browser. For the assignment you need the [connection to the course server](../setup/index.qmd).
 
-## What happens when R reads a line?
+## Parts of this module
 
-Open an R console in Positron and enter `6 + 4`. At the prompt, R reads an **expression**, evaluates it, and prints its value. The `[1]` in the output labels the position of the first displayed value. Type only the expression. In a script you can add a comment after `#` to explain a choice to the next reader.
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](01-r-fundamentals/concepts.qmd)**
 
-Imagine that a balance reports 14 grams for a dish and wet leaves together. The empty dish weighs 6 grams. Run these lines in order.
+Every idea in the module, explained with examples you can run and change. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/growth-vectors.qmd)**
 
-```r
-dish_g <- 6
-loaded_g <- 14
-leaves_g <- loaded_g - dish_g
-leaves_g
-# [1] 8
-```
+Fifteen browser exercises with instant feedback: predict, fill in, write, debug and audit. About 45 min.
+:::
+::: {}
+**3 · [Case study](01-r-fundamentals/case-study.qmd)**
 
-Assignment gives a name to the result on the right. Predict what happens to `leaves_g` if you now enter `dish_g <- 7`. Print `leaves_g` again. It still holds 8. R computes a fresh difference when you rerun the subtraction. A script preserves the order of those steps when you restart R.
+When does a *dnaA* mutant start to grow? Blank correction, threshold crossings, a missing reading. About 30 min.
+:::
+::: {}
+**4 · [Assignment](01-r-fundamentals/assignment.qmd)**
 
-## From one measurement to a vector
+Compare two growth curves in a project on the server, save a figure, and make your first Git commits. About 90 min.
+:::
+::: {}
+**5 · [Summary](01-r-fundamentals/summary.qmd)**
 
-An **atomic vector** is an ordered collection of values of one type. Use numeric values for masses, character strings such as `"dish A"` for labels, and logical values (`TRUE` or `FALSE`) for decisions. Quotes matter: `"14"` is text, while `14` can take part in arithmetic. Use `typeof()` to inspect either value.
+Cheat sheet, common error messages, and a self-check list.
+:::
+:::
 
-```r
-loaded_g <- c(14, 11, 17)
-net_g <- loaded_g - 6
-net_g
-# [1]  8  5 11
-mean(net_g)
-# [1] 8
-```
+## Your week
 
-Here `c()` combines three measurements. Subtraction acts on every element, so the result still has three values. A function call gives a named operation its inputs inside parentheses. `mean()` reduces those three values to one. Predict the lengths of `net_g` and `mean(net_g)`, then check with `length()`.
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](01-r-fundamentals/concepts.qmd) and run its examples. Do the first three [practice exercises](../exercises/growth-vectors.qmd). Write down anything that surprised you. If you have received your server key, [set up the connection](../setup/index.qmd#connect). | 75 min |
+| **In class** | Questions from the Concepts guide (10 min). Connect to the server and work in a script: predict and debug short examples together (20 min). Practice exercises on your own (25 min). Case study steps 1–3 in pairs (20 min). Discussion: why is a crossing an interval, and what does the missing reading change? (15 min) | 90 min |
+| **After class** | Finish the practice exercises and the case study. Do the [assignment](01-r-fundamentals/assignment.qmd) and commit it. Check yourself with the [summary](01-r-fundamentals/summary.qmd). | 2.5 hours |
 
-## Two ways to ask which observations to keep
+## A first look
 
-A position answers “which reading came second?” A logical comparison answers “which readings met the rule?” In R the first position is 1. Square brackets select elements, and a comparison produces one decision per element.
-
-```r
-net_g[2]
-# [1] 5
-net_g >= 8
-# [1]  TRUE FALSE  TRUE
-net_g[net_g >= 8]
-# [1]  8 11
-```
-
-Change `>=` to `>` and predict which dish disappears. If the masses and dish labels occur in matching order, the same logical vector can select the corresponding labels. You will use that idea next to retrieve sampling times from optical densities. Use `?mean` to see the arguments and examples for a function, or `help.search("arithmetic mean")` if you only know what it should do.
-
-## From console to script
-
-Type the following lines into the R console. The arrow saves a value under a name. The function `c()` collects values into a vector. Each time and reading at the same position describe one observation.
+The whole module builds towards a few lines like these. By the end of the Concepts guide you will be able to read every part of them, and to say what they leave out:
 
 ```r
 minutes <- c(0, 30, 60, 90)
 od <- c(0.10, 0.16, 0.25, 0.38)
-od[2]
-# [1] 0.16
-```
-
-Which time belongs to that second reading? Predict the result of `minutes[2]` before you run it. Save the two assignments in a file named `curve.R` so you can recreate the objects in a fresh session.
-
-## Select the matching times
-
-```r
-above <- od > 0.20
-above
-# [1] FALSE FALSE TRUE TRUE
-minutes[above]
+minutes[od > 0.20]
 # [1] 60 90
+minutes[which(od > 0.20)[1]]
+# [1] 60
 ```
 
-Compare the two selected times with the last time the reading was below 0.20. The first observed reading above the threshold is at 60 minutes. These observations leave the exact crossing time unknown.
+The culture was first *observed* above 0.20 at 60 minutes. When did it actually cross? Somewhere after 30 minutes. The [case study](01-r-fundamentals/case-study.qmd) shows why that distinction matters.
 
-## Debug the claim
+## Where this leads
 
-A colleague writes `minutes[od > 0.20][2]` and reports the first crossing at 90 minutes. Predict what each pair of brackets returns. Change the index, run the expression again, and explain why the result changed. Then raise the threshold to 0.50. Inspect the selected vector before trying to extract its first element.
-
-## Practise and apply
-
-Work through the [three R exercises](../exercises/growth-vectors.qmd) in order. Before moving on, explain why the first observed time above 0.20 is 60 minutes and what the 30-minute sampling interval leaves uncertain.
-
-For a separate project, download the [two-culture starter](../projects/bacterial-growth.qmd). Save a plot and explain whether repeated time points increase the number of independent cultures. Use `?Extract` in R to look up indexing.
-
-Original lecture material · [Introducing R](https://kavonrtep.github.io/r_intro/01_Introduction/notes/Intro_slides.qmd.html) · [Growth assignment](https://github.com/kavonrtep/r_intro/blob/a8ba2348c65f039c7f284a5d5274d5dcbb8e71b5/01_Introduction/Assignment_1.md)
+[Module 2](02-data-structures.qmd) stores related vectors together in data frames and reads them from files. The growth data return in [module 3](03-functions-testing.qmd), where you turn the threshold rule into a tested function, and in the [growth report project](../projects/growth-report.qmd).

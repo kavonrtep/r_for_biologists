@@ -46,10 +46,23 @@ def check_catalogues(page, base):
     expect(page).to_have_url(base + "projects/growth-report.html")
 
     page.goto(base + "exercises/")
-    page.get_by_placeholder("Filter").press_sequentially("assignment, arithmetic")
+    page.get_by_placeholder("Filter").press_sequentially("objects, vectors and indexing")
     exercise_rows = page.locator("tbody.list tr")
     expect(exercise_rows).to_have_count(1)
-    expect(exercise_rows.first).to_contain_text("Read a growth curve in R")
+    expect(exercise_rows.first).to_contain_text("R, objects and vectors")
+
+
+def check_module_parts(page, base):
+    """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
+    hub = page.url
+    parts = page.locator(".module-parts a")
+    expect(parts).to_have_count(5)
+    page.goto(base + "lessons/01-r-fundamentals/concepts.html")
+    expect(page.locator(".nav-page-previous a")).to_contain_text("R, objects and vectors")
+    expect(page.locator(".nav-page-next a")).to_contain_text("Practice")
+    first_example = page.locator("section#expressions-evaluation-and-printing")
+    expect(first_example).to_contain_text("[1] 10", timeout=120_000)
+    page.goto(hub)
 
 
 def check_lesson_navigation(page, base):
@@ -67,7 +80,8 @@ def check_lesson_navigation(page, base):
 
 def check_narrow_layout(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 720})
-    for path in ("", "start-here.html", "projects/", "lessons/", "setup/", "reference/glossary.html"):
+    for path in ("", "start-here.html", "projects/", "lessons/", "setup/", "reference/glossary.html",
+                 "lessons/01-r-fundamentals.html", "lessons/01-r-fundamentals/summary.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -99,15 +113,19 @@ def check_browser(engine, base):
     page.goto(base + "lessons/")
     rows = page.locator("tbody.list tr")
     expect(rows).to_have_count(12)
-    expect(rows.first).to_contain_text("Practise assignment, arithmetic, and indexing")
+    expect(rows.first).to_contain_text("Module 1 practice: objects, vectors and indexing")
     page.goto(base)
     page.get_by_role("link", name="how the course works").click()
     expect(page).to_have_url(base + "start-here.html")
     expect(page.get_by_role("heading", name="Your first steps")).to_be_visible()
     page.get_by_role("link", name="module 1", exact=True).click()
     expect(page).to_have_url(base + "lessons/01-r-fundamentals.html")
-    expect(page.locator("#lesson-context")).to_contain_text("First draft")
-    page.get_by_role("link", name="three R exercises").click()
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 1")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base)
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/growth-vectors.html")
     exercises = [
         ("assign-a-sampling-time", "interval <- 15\ninterval", "Store the numeric duration in interval, then return it.",
          "interval <- 30\ninterval", "The interval is 30 minutes."),
@@ -115,13 +133,20 @@ def check_browser(engine, base):
          "c(0.12, 0.18, 0.27) - 0.02", "All three readings are corrected."),
         ("select-observation-times", "c(30, 60)", "Check the boundary at 0.20 and return time in minutes.",
          "60", "Only the last measurement exceeds 0.20."),
+        ("first-observed-time-with-a-missing-reading",
+         "minutes <- c(0, 30, 60, 90, 120)\nod <- c(0.05, 0.09, NA, 0.29, 0.45)\nminutes[od > 0.2][1]",
+         "The NA came from the missing reading. Use which() to skip it.",
+         "minutes <- c(0, 30, 60, 90, 120)\nod <- c(0.05, 0.09, NA, 0.29, 0.45)\nminutes[which(od > 0.2)[1]]",
+         "90 minutes is the first observed time. Because the 60-minute reading is missing, "
+         "the culture crossed somewhere between 30 and 90 minutes."),
     ]
     check_exercises(page, exercises)
     page.reload()
     expect(page.locator("section#select-observation-times .cm-content")).to_contain_text(
         "______", timeout=120_000)
-    page.get_by_role("link", name="module 1 to interpret the threshold", exact=False).click()
-    page.get_by_role("link", name="two-culture starter").click()
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Compare two growth curves").click()
     with page.expect_download() as download:
         page.get_by_role("link", name="Download the starter", exact=False).click()
     archive_name = download.value.suggested_filename

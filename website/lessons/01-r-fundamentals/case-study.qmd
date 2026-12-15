@@ -1,0 +1,214 @@
+---
+title: "Case study: when does a replication mutant start to grow?"
+subtitle: "Module 1 · Case study"
+description: "Blank-correct two growth curves, find when each crosses a threshold, deal with a missing reading, and state what the sampling interval leaves uncertain."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+This case study applies the [Concepts guide](concepts.qmd) to a small but realistic question. Read it from top to bottom. The code boxes run R in your browser and share one session, so later boxes use objects created earlier. Before each result, there is a **Predict** prompt: write your answer down before you look. Allow about 30 minutes.
+
+## The question
+
+DnaA is the protein that starts each round of chromosome replication in *Escherichia coli*. It binds the origin of replication, *oriC*, and opens the DNA so that the replication machinery can load. A strain with a temperature-sensitive *dnaA* allele replicates normally at a low temperature but initiates replication poorly at a higher, restrictive temperature. Cells that cannot start new rounds of replication keep growing for a while, but divide less often.
+
+A colleague grew the wild type (WT) and the *dnaA* mutant at the restrictive temperature in a plate reader and measured the optical density at 600 nm (OD600) every 30 minutes for 6 hours. They ask:
+
+> How much later than the wild type does the mutant reach an OD600 of 0.2?
+
+An OD threshold is a common, simple way to compare when cultures leave the lag phase. Here it also shows how easily a small analysis can go wrong. The data are invented for this course, but their shape, a blank, the sampling interval and one missing reading are typical of real plate-reader data.
+
+## The data
+
+Each strain is the mean of three wells. The plate reader also measured a well with medium only (the **blank**), which reads 0.04 throughout. The 180-minute reading of the mutant is missing, because the reader skipped that well.
+
+```{webr}
+minutes <- seq(0, 360, by = 30)
+wt_raw   <- c(0.09, 0.09, 0.13, 0.21, 0.33, 0.49, 0.69, 0.87, 1.02, 1.11, 1.17, 1.20, 1.22)
+dnaA_raw <- c(0.09, 0.09, 0.09, 0.09, 0.12, 0.17,   NA, 0.32, 0.43, 0.54, 0.65, 0.74, 0.81)
+blank <- 0.04
+```
+
+**Check the data before analysing them.** Are the three vectors parallel, that is, of the same length? A mismatch here would make every later step wrong, possibly without a warning.
+
+```{webr}
+length(minutes)
+length(wt_raw)
+length(dnaA_raw)
+sum(is.na(dnaA_raw))
+minutes[is.na(dnaA_raw)]
+```
+
+Thirteen time points each, and one missing reading at 180 minutes, as documented.
+
+## Look at the curves first
+
+A plot shows the shape of the data and any obvious problem. Note `ylim`: without it, the mutant curve would be drawn on the wild-type scale only if it happened to fit.
+
+```{webr}
+plot(minutes, wt_raw, type = "b", ylim = c(0, 1.3),
+     xlab = "Time (min)", ylab = "OD600 (raw)",
+     main = "Raw readings")
+lines(minutes, dnaA_raw, type = "b", col = "firebrick", pch = 2)
+legend("topleft", legend = c("WT", "dnaA"),
+       col = c("black", "firebrick"), pch = c(1, 2), lty = 1)
+```
+
+Both strains start at the same density, and both grow. The mutant starts later and grows more slowly. The line for the mutant has a gap at 180 minutes, where the reading is missing: `lines()` does not invent a value.
+
+## Step 1: subtract the blank
+
+The medium itself absorbs some light, so a reading of 0.09 does not mean the cells contribute 0.09. Subtract the blank from every reading. Vectorised arithmetic does this in one line per strain, and `NA` stays `NA`.
+
+```{webr}
+wt   <- wt_raw - blank
+dnaA <- dnaA_raw - blank
+wt
+dnaA
+```
+
+**Why this matters.** **Predict** at which time the *raw* wild-type readings first exceed 0.2, and compare it with the blank-corrected readings.
+
+```{webr}
+minutes[which(wt_raw > 0.2)[1]]
+minutes[which(wt > 0.2)[1]]
+```
+
+Without blank correction, the wild type appears to cross 0.2 at 90 minutes instead of 120. The blank is 0.04, a fifth of the threshold, so ignoring it shifts the answer by a whole sampling interval. Whether the threshold applies to raw or corrected values must be stated in the methods; here, and from now on, we use corrected values.
+
+## Step 2: when does each strain cross 0.2?
+
+For the wild type, use the method from the Concepts guide: find the positions above the threshold with `which()`, take the first, and look up the time. Also look up the **previous** sampling time, which was still below the threshold.
+
+```{webr}
+threshold <- 0.2
+wt_first <- which(wt > threshold)[1]
+minutes[wt_first]
+minutes[wt_first - 1]
+wt[c(wt_first - 1, wt_first)]
+```
+
+The wild type was at 0.17 at 90 minutes and at 0.29 at 120 minutes. It crossed 0.2 at some time **after 90 and no later than 120 minutes**. "120 minutes" is the first *observed* time above the threshold, not the crossing time.
+
+Now the mutant. **Predict** what `minutes[dnaA > threshold]` returns, given the missing reading.
+
+```{webr}
+minutes[dnaA > threshold]
+```
+
+The first element is `NA`: the comparison for the missing reading is unknown, and indexing with an unknown value returns an unknown value. Taking `[1]` of this would give `NA`, and `min()` would also give `NA`. `which()` skips unknown comparisons:
+
+```{webr}
+dnaA_first <- which(dnaA > threshold)[1]
+minutes[dnaA_first]
+minutes[dnaA_first - 1]
+dnaA[c(dnaA_first - 1, dnaA_first)]
+```
+
+This is where many analyses go wrong. `which()` returned the first *known* reading above 0.2, at 210 minutes. The reading just before it is the missing one. The last known reading below the threshold is at 150 minutes (0.13). So for the mutant we can only say that it crossed **after 150 and no later than 210 minutes**: a 60-minute window, twice as wide as for the wild type. We do not know whether the mutant crossed before or after 180 minutes.
+
+To find the last known reading below the threshold in code, select the positions before `dnaA_first` whose reading is known:
+
+```{webr}
+before <- seq_len(dnaA_first - 1)
+last_below <- max(before[!is.na(dnaA[before])])
+minutes[last_below]
+```
+
+## Step 3: how much later is the mutant?
+
+The question asks for a difference. With observed times only, the honest answer is a range: the smallest possible delay is the earliest possible mutant crossing minus the latest possible wild-type crossing, and the largest is the reverse.
+
+```{webr}
+wt_window   <- c(minutes[wt_first - 1], minutes[wt_first])
+dnaA_window <- c(minutes[last_below], minutes[dnaA_first])
+wt_window
+dnaA_window
+delay_range <- c(dnaA_window[1] - wt_window[2], dnaA_window[2] - wt_window[1])
+delay_range
+```
+
+The mutant reached OD 0.2 between **30 and 120 minutes** later than the wild type. Comparing only the first observed times (210 − 120 = 90 minutes) gives a single number that looks precise but is not.
+
+**Predict** how this range would change if the 180-minute reading had been 0.19. (Answer: the mutant window would become 180–210 minutes and the delay range 60–120 minutes. Try it: change the `NA` in `dnaA_raw` to `0.23`, which is 0.19 after blank correction, and rerun the boxes on this page from Step 1.)
+
+### A point estimate, and its assumption
+
+If you need a single number, you can **interpolate**: assume the OD changes in a straight line between two neighbouring readings and find where that line meets 0.2. For the wild type, between (90, 0.17) and (120, 0.29):
+
+```{webr}
+t1 <- minutes[wt_first - 1]; t2 <- minutes[wt_first]
+y1 <- wt[wt_first - 1];      y2 <- wt[wt_first]
+wt_cross <- t1 + (threshold - y1) * (t2 - t1) / (y2 - y1)
+wt_cross
+```
+
+About 97.5 minutes. For the mutant the same calculation would have to bridge 60 minutes, across a missing reading, during exponential growth, when a straight line is a poor description of the curve. An interpolated value is an **estimate based on an assumption**, and a report should say so. Here, the range from Step 3 is the more defensible answer.
+
+## Step 4: do the strains also grow at different rates?
+
+A delay in reaching 0.2 can come from a longer lag phase, slower growth, or both. During exponential growth, the OD doubles at a constant interval, the **doubling time**. Between two times *t₁* and *t₂* in the exponential phase,
+
+doubling time = (*t₂* − *t₁*) × log(2) / log(OD₂ / OD₁)
+
+This formula works with any logarithm base, as long as both logarithms use the same one. Plotting log2 of the OD makes the exponential phase a straight line, which helps choose the interval:
+
+```{webr}
+plot(minutes, log2(wt), type = "b", ylim = c(-4.5, 0.5),
+     xlab = "Time (min)", ylab = "log2 OD600 (blank-corrected)")
+lines(minutes, log2(dnaA), type = "b", col = "firebrick", pch = 2)
+legend("bottomright", legend = c("WT", "dnaA"),
+       col = c("black", "firebrick"), pch = c(1, 2), lty = 1)
+```
+
+Look for the steepest straight stretch of each curve. For the wild type that is 60 to 120 minutes. For the mutant it is 120 to 210 minutes; the missing reading does not matter here, because the formula needs only the two end points. Later the curves bend as the cultures approach saturation, and the formula would overestimate the doubling time. Compute the doubling time for each interval, and name the elements so that the result explains itself.
+
+```{webr}
+wt_dt   <- (120 - 60)  * log(2) / log(wt[minutes == 120]   / wt[minutes == 60])
+dnaA_dt <- (210 - 120) * log(2) / log(dnaA[minutes == 210] / dnaA[minutes == 120])
+doubling_min <- round(c(WT = wt_dt, dnaA = dnaA_dt))
+doubling_min
+```
+
+The wild type doubles about every 36 minutes, the mutant about every 50 minutes. `minutes == 120` is a logical vector with a single `TRUE`, so `wt[minutes == 120]` selects the reading taken at 120 minutes, whatever its position. So the mutant both starts later *and* grows more slowly at the restrictive temperature, which is what we would expect if fewer replication rounds are initiated. In module 3 you will write this formula once as a function instead of repeating it.
+
+**Predict** what happens if you use `log10()` in both places instead of `log()`. (The doubling time is unchanged: a ratio of two logarithms with the same base does not depend on the base. Using `log()` in one place and `log10()` in the other would be wrong by a factor of 2.3.)
+
+## What to report
+
+> At the restrictive temperature, the blank-corrected OD600 of the wild type first exceeded 0.2 at 120 minutes (crossing between 90 and 120 minutes). The *dnaA* mutant first exceeded 0.2 at 210 minutes; because the 180-minute reading was missing, its crossing lies between 150 and 210 minutes. The mutant therefore reached OD 0.2 between 30 and 120 minutes later than the wild type. In exponential phase the wild type doubled about every 36 minutes and the mutant about every 50 minutes. Each value is the mean of three wells of one experiment.
+
+Notice what the last sentence does. The three wells are **technical replicates** from one experiment, not independent cultures from separate experiments. They tell you how precise the measurement is, not how reproducible the biological difference is. A claim about the mutant needs independent biological replicates; module 8 returns to this.
+
+## Check yourself
+
+::: {.callout-tip collapse="true"}
+## Why did `minutes[dnaA > threshold]` contain an NA, and why is dropping it not enough?
+
+The comparison for the missing reading is `NA`, and indexing with `NA` returns `NA`. Dropping it with `which()` gives the correct first *observed* time, but the missing reading still matters: it widens the interval in which the crossing could have happened. Dropping missing values is a decision about the science, not only about the code.
+:::
+
+::: {.callout-tip collapse="true"}
+## The wild type was at 0.17 at 90 minutes and 0.29 at 120. Can you say it crossed 0.2 at 97.5 minutes?
+
+Only as an estimate that assumes a straight line between the two readings. The observations show only that it crossed after 90 and no later than 120 minutes.
+:::
+
+::: {.callout-tip collapse="true"}
+## What would happen to the doubling times if you forgot to subtract the blank?
+
+The ratio OD₂/OD₁ would be smaller, because adding the same constant to both readings brings their ratio closer to 1, so the doubling times would come out too long. For the wild type between 60 and 120 minutes, the raw ratio is 0.33/0.13 ≈ 2.5 instead of 0.29/0.09 ≈ 3.2, and the doubling time would be 45 instead of 36 minutes.
+:::
+
+Next, do the [assignment](assignment.qmd), where you apply the same reasoning to the starter project's data on the course server.
