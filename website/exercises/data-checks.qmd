@@ -1,14 +1,18 @@
 ---
-title: Inspect a sample table
+title: "Module 2 practice: structures, import and identifiers"
 exercise_id: data-checks
 lesson_id: data-structures
 objectives:
-- Inspect a sample table
-minutes: 10
+  - "Create factors with a chosen reference level"
+  - "Index matrices, lists and data frames"
+  - "Import text with the right settings"
+  - "Check and repair sample identifiers"
+  - "Count and handle missing values"
+minutes: 45
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
-status: draft
+status: ready
 format:
   live-html:
     theme: cosmo
@@ -21,11 +25,55 @@ engine: knitr
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-Work manually. Each editor starts with its own inputs. Replace the blank and run the code.
+These exercises practise the [module 2 Concepts guide](../lessons/02-data-structures/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
 
-These exercises accompany [module 2](../lessons/02-data-structures.qmd). Complete the three tasks in order.
+Each exercise starts with its own objects, so you can do them in any order. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
+
+## Choose the reference level
+
+*Write · factors.* Make `control` the first level, so that it becomes the reference.
+
+```{webr}
+#| exercise: reference_level
+treatment <- factor(c("NaCl", "control", "NaCl"), levels = ______)
+levels(treatment)
+```
+
+::: {.hint exercise="reference_level"}
+Give `levels =` a character vector with both levels, in the order you want.
+:::
+
+```{webr}
+#| exercise: reference_level
+#| check: true
+ok <- identical(as.character(.result), c("control", "NaCl"))
+list(correct = ok, message = if (ok) "control is now the reference level." else "The result should be the two levels, with control first.")
+```
+
+## Convert a factor to numbers
+
+*Write · factors.* These temperatures were read as a factor. Return them as the numbers 30, 37, 42 and 37. 
+
+```{webr}
+#| exercise: factor_numbers
+temperature <- factor(c("30", "37", "42", "37"))
+______
+```
+
+::: {.hint exercise="factor_numbers"}
+`as.numeric()` alone returns the level codes. Convert to text with `as.character()` first.
+:::
+
+```{webr}
+#| exercise: factor_numbers
+#| check: true
+ok <- is.numeric(.result) && isTRUE(all.equal(as.numeric(.result), c(30, 37, 42, 37)))
+list(correct = ok, message = if (ok) "These are the temperatures, not the level codes." else "Expect 30 37 42 37. If you see 1 2 3 2, those are the level codes.")
+```
 
 ## Count the missing readings
+
+*Write · missing data.* Count how many readings are missing.
 
 ```{webr}
 #| exercise: missing_count
@@ -44,9 +92,120 @@ ok <- isTRUE(all.equal(.result, 1))
 list(correct = ok, message = if (ok) "Your result matches the hand check." else "Use is.na() to obtain one logical value per reading.")
 ```
 
-**Local R alternative.** Start with `od <- c(0.1, NA, 0.3)`. Complete `______`. Your result should equal `1`.
+## Select a matrix cell
+
+*Write · matrices.* Return the read count of `geneB` in sample `salt_1`. 
+
+```{webr}
+#| exercise: matrix_cell
+counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
+                 dimnames = list(c("geneA", "geneB", "geneC"),
+                                 c("ctrl_1", "ctrl_2", "salt_1")))
+counts[______]
+```
+
+::: {.hint exercise="matrix_cell"}
+A matrix takes `[row, column]`. You can use the names in quotes.
+:::
+
+```{webr}
+#| exercise: matrix_cell
+#| check: true
+ok <- isTRUE(all.equal(unname(.result), 61))
+list(correct = ok, message = if (ok) "geneB has 61 reads in salt_1." else "Rows first, then columns: the result should be a single number.")
+```
+
+## Total reads per sample
+
+*Write · matrices.* Return the total number of reads in each sample (the library sizes). 
+
+```{webr}
+#| exercise: library_size
+counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
+                 dimnames = list(c("geneA", "geneB", "geneC"),
+                                 c("ctrl_1", "ctrl_2", "salt_1")))
+______
+```
+
+::: {.hint exercise="library_size"}
+Samples are columns. Which function sums each column?
+:::
+
+```{webr}
+#| exercise: library_size
+#| check: true
+ok <- isTRUE(all.equal(unname(.result), c(218, 752, 117)))
+list(correct = ok, message = if (ok) "One total per sample: 218, 752 and 117." else "Return three totals, one per column.")
+```
+
+## Repair the list error
+
+*Write · lists.* This code fails with *non-numeric argument to binary operator*. Change the brackets so that it returns 200. 
+
+```{webr}
+#| exercise: list_element
+experiment <- list(name = "plate 3", nacl_mM = 100)
+experiment["nacl_mM"] * 2
+```
+
+::: {.hint exercise="list_element"}
+Single brackets return a smaller list. Use `[[ ]]` or `$` to get the value inside.
+:::
+
+```{webr}
+#| exercise: list_element
+#| check: true
+ok <- isTRUE(all.equal(.result, 200))
+list(correct = ok, message = if (ok) "[[ ]] and $ return the content of the element." else "Return the number 200, not a list.")
+```
+
+## Select rows by a condition
+
+*Write · data frames.* Return the sample IDs of the plants with roots longer than 30 mm. 
+
+```{webr}
+#| exercise: rows_condition
+plants <- data.frame(sample_id = c("007", "008", "019", "020"),
+                     root_mm = c(38.3, 32.7, 6.5, 19.6))
+plants[______, "sample_id"]
+```
+
+::: {.hint exercise="rows_condition"}
+Inside the brackets, write the full column name: `plants$root_mm > 30`.
+:::
+
+```{webr}
+#| exercise: rows_condition
+#| check: true
+ok <- identical(.result, c("007", "008"))
+list(correct = ok, message = if (ok) "Samples 007 and 008 have roots longer than 30 mm." else "Expect the two IDs 007 and 008.")
+```
+
+## Sort a table
+
+*Write · sorting.* Return the sample IDs ordered from the shortest to the longest root. 
+
+```{webr}
+#| exercise: order_rows
+plants <- data.frame(sample_id = c("007", "008", "019", "020"),
+                     root_mm = c(38.3, 32.7, 6.5, 19.6))
+plants[order(______), "sample_id"]
+```
+
+::: {.hint exercise="order_rows"}
+`order()` needs the column you sort by: `plants$root_mm`.
+:::
+
+```{webr}
+#| exercise: order_rows
+#| check: true
+ok <- identical(.result, c("019", "020", "008", "007"))
+list(correct = ok, message = if (ok) "order() returned the row positions from shortest to longest." else "Expect 019, 020, 008, 007.")
+```
 
 ## Find a duplicated identifier
+
+*Write · identifiers and keys.* Return the identifier that occurs twice.
 
 ```{webr}
 #| exercise: sample_keys
@@ -65,9 +224,74 @@ ok <- isTRUE(all.equal(.result, "A"))
 list(correct = ok, message = if (ok) "Your result matches the hand check." else "duplicated() marks later occurrences of a key.")
 ```
 
-**Local R alternative.** Start with `id <- c("A", "B", "A")`. Complete `id[______]`. Your result should equal `"A"`.
+## Find samples without a measurement
+
+*Write · identifiers and keys.* Return the sample IDs from the sheet that do not occur in the measurements. 
+
+```{webr}
+#| exercise: missing_samples
+sheet <- c("001", "002", "003", "004", "005")
+measured <- c("001", "002", "005")
+______
+```
+
+::: {.hint exercise="missing_samples"}
+`setdiff(a, b)` returns the elements of `a` that are not in `b`. Which set comes first?
+:::
+
+```{webr}
+#| exercise: missing_samples
+#| check: true
+ok <- identical(.result, c("003", "004"))
+list(correct = ok, message = if (ok) "Samples 003 and 004 have no measurement." else "Expect 003 and 004. Check the order of the arguments.")
+```
+
+## Restore the leading zeros
+
+*Write · text.* A spreadsheet stored these sample numbers without zeros. Rebuild the three-character IDs `"001"`, `"007"`, `"012"`. 
+
+```{webr}
+#| exercise: leading_zeros
+number <- c(1, 7, 12)
+sprintf(______, number)
+```
+
+::: {.hint exercise="leading_zeros"}
+The format `"%03d"` pads an integer with zeros to three digits.
+:::
+
+```{webr}
+#| exercise: leading_zeros
+#| check: true
+ok <- identical(.result, c("001", "007", "012"))
+list(correct = ok, message = if (ok) "The IDs have three characters again." else "Expect 001, 007 and 012.")
+```
+
+## Clean padded identifiers
+
+*Write · text.* Two IDs have stray spaces. Clean them so that all three are found in the sheet. 
+
+```{webr}
+#| exercise: trim_ids
+sheet <- c("001", "002", "003")
+id <- c("001", "002 ", " 003")
+______ %in% sheet
+```
+
+::: {.hint exercise="trim_ids"}
+`trimws()` removes spaces at the start and end of each string.
+:::
+
+```{webr}
+#| exercise: trim_ids
+#| check: true
+ok <- identical(.result, c(TRUE, TRUE, TRUE))
+list(correct = ok, message = if (ok) "After trimws(), every ID matches the sheet." else "All three results should be TRUE.")
+```
 
 ## Select complete observations
+
+*Write · missing data.* Return the IDs of the samples with a reading.
 
 ```{webr}
 #| exercise: table_rows
@@ -86,6 +310,97 @@ ok <- isTRUE(all.equal(.result, "B"))
 list(correct = ok, message = if (ok) "Your result matches the hand check." else "Negate the missing-value test before indexing.")
 ```
 
-**Local R alternative.** Start with `x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))`. Complete `x$id[______]`. Your result should equal `"B"`.
+## Keep the identifiers when importing
 
-Return to [Apply it in module 2](../lessons/02-data-structures.qmd#apply-it) to finish the lesson.
+*Write · importing.* Read the table so that `sample_id` keeps its leading zeros. 
+
+```{webr}
+#| exercise: import_ids
+txt <- "sample_id,od\n001,0.31\n002,0.28"
+d <- read.csv(text = txt, colClasses = c(sample_id = ______))
+d$sample_id
+```
+
+::: {.hint exercise="import_ids"}
+Which type keeps 001 exactly as it is written?
+:::
+
+```{webr}
+#| exercise: import_ids
+#| check: true
+ok <- identical(.result, c("001", "002"))
+list(correct = ok, message = if (ok) "sample_id stayed text, with its zeros." else "Expect the text 001 and 002, not the numbers 1 and 2.")
+```
+
+## Import a European CSV
+
+*Write · importing.* This export uses semicolons, decimal commas and `n.d.` for missing values. Complete the call so that `od` becomes the numbers 0.31 and `NA`. 
+
+```{webr}
+#| exercise: import_settings
+txt <- "id;od\nA;0,31\nB;n.d."
+d <- read.table(text = txt, sep = ";", header = TRUE,
+                dec = ______, na.strings = ______)
+d$od
+```
+
+::: {.hint exercise="import_settings"}
+Both blanks are text in quotes: the decimal mark and the code for missing.
+:::
+
+```{webr}
+#| exercise: import_settings
+#| check: true
+ok <- is.numeric(.result) && isTRUE(all.equal(.result, c(0.31, NA)))
+list(correct = ok, message = if (ok) "od is numeric, with NA for the undetermined value." else "Expect a numeric vector: 0.31 NA.")
+```
+
+## Count missing values per column
+
+*Write · missing data.* Return the number of missing values in each column. 
+
+```{webr}
+#| exercise: na_per_column
+plates <- data.frame(sample_id = c("001", "002", "003"),
+                     genotype = c("Col-0", NA, "sos1"),
+                     root_mm = c(49.8, NA, NA))
+______
+```
+
+::: {.hint exercise="na_per_column"}
+`is.na()` on a data frame gives a logical table; `colSums()` counts the TRUE values per column.
+:::
+
+```{webr}
+#| exercise: na_per_column
+#| check: true
+ok <- isTRUE(all.equal(unname(.result), c(0, 1, 2)))
+list(correct = ok, message = if (ok) "0, 1 and 2 missing values." else "Return one count per column: 0, 1 and 2.")
+```
+
+## Investigate: a round trip through a file
+
+*Investigate · exporting. Not graded.* Run the code. Which column changed type on the way through the CSV file, and what was lost? Add `colClasses` to `read.csv()` so that the IDs survive, then replace the CSV with `saveRDS()` and `readRDS()` and compare with `identical()`.
+
+```{webr}
+d <- data.frame(sample_id = c("001", "002"),
+                genotype = factor(c("sos1", "Col-0"), levels = c("Col-0", "sos1")))
+write.csv(d, "d.csv", row.names = FALSE)
+back <- read.csv("d.csv")
+str(d)
+str(back)
+```
+
+## Local practice
+
+If the browser runtime is unavailable, do these exercises in a fresh R console. The inputs are the same as above.
+
+1. Create `factor(c("NaCl", "control", "NaCl"))` with `control` as the first level. Convert `factor(c("30", "37", "42", "37"))` to the numbers 30 37 42 37.
+2. Count the missing values in `c(0.1, NA, 0.3)` (expect 1), and in each column of the `plates` table above (expect 0, 1, 2).
+3. Build the `counts` matrix above. Select geneB in salt_1 (expect 61) and compute the column totals (expect 218, 752, 117).
+4. Fix `list(name = "plate 3", nacl_mM = 100)["nacl_mM"] * 2` so that it returns 200.
+5. With the `plants` table above, select the IDs with roots longer than 30 mm (expect 007, 008), and sort the IDs from shortest to longest root (expect 019, 020, 008, 007).
+6. Find the duplicate in `c("A", "B", "A")`, the sheet IDs missing from the measurements (expect 003, 004), rebuild `"001" "007" "012"` from `c(1, 7, 12)`, and clean `c("001", "002 ", " 003")`.
+7. Read `"sample_id,od\n001,0.31\n002,0.28"` with `read.csv(text = ...)` keeping the zeros, and `"id;od\nA;0,31\nB;n.d."` with `read.table(text = ...)` so that `od` is numeric.
+
+When you have finished, continue with the [case study](../lessons/02-data-structures/case-study.qmd) or go back to the [module overview](../lessons/02-data-structures.qmd).

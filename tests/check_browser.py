@@ -34,7 +34,7 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(4)
+    expect(project_rows).to_have_count(5)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
     expect(project_rows).to_have_count(2)
@@ -50,19 +50,37 @@ def check_catalogues(page, base):
     exercise_rows = page.locator("tbody.list tr")
     expect(exercise_rows).to_have_count(1)
     expect(exercise_rows.first).to_contain_text("R, objects and vectors")
+    page.get_by_placeholder("Filter").fill("")
+    page.get_by_placeholder("Filter").press_sequentially("structures, import and identifiers")
+    expect(exercise_rows).to_have_count(1)
+    expect(exercise_rows.first).to_contain_text("Data structures, files and import")
 
 
-def check_module_parts(page, base):
+def check_module_parts(page, base, module, title, section, output):
     """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
     hub = page.url
     parts = page.locator(".module-parts a")
     expect(parts).to_have_count(6)
-    page.goto(base + "lessons/01-r-fundamentals/concepts.html")
-    expect(page.locator(".nav-page-previous a")).to_contain_text("R, objects and vectors")
+    page.goto(base + f"lessons/{module}/concepts.html")
+    expect(page.locator(".nav-page-previous a")).to_contain_text(title)
     expect(page.locator(".nav-page-next a")).to_contain_text("Practice")
-    first_example = page.locator("section#expressions-evaluation-and-printing")
-    expect(first_example).to_contain_text("[1] 10", timeout=120_000)
+    first_example = page.locator(f"section#{section}")
+    expect(first_example).to_contain_text(output, timeout=120_000)
     page.goto(hub)
+
+
+def download_starter(page, base, archive_name):
+    """Download a starter from its project page, verify the checksum and return the archive path."""
+    with page.expect_download() as download:
+        page.get_by_role("link", name="Download the starter", exact=False).click()
+    assert download.value.suggested_filename == archive_name
+    expected_archive = Path("website/downloads") / archive_name
+    downloaded = download.value.path()
+    digest = hashlib.sha256(downloaded.read_bytes()).hexdigest()
+    assert digest == hashlib.sha256(expected_archive.read_bytes()).hexdigest()
+    checksum = page.request.get(base + "downloads/" + archive_name + ".sha256")
+    assert checksum.ok and checksum.text().split() == [digest, archive_name]
+    return downloaded
 
 
 def check_lesson_navigation(page, base):
@@ -70,9 +88,9 @@ def check_lesson_navigation(page, base):
     context = page.locator("#lesson-context")
     expect(context).to_contain_text("Lesson 3")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
-    prerequisite = context.get_by_role("link", name="Keep sample identities intact")
+    prerequisite = context.get_by_role("link", name="Data structures, files and import")
     assert prerequisite.evaluate("(link) => link.href") == base + "lessons/02-data-structures.html"
-    expect(page.locator(".nav-page-previous a")).to_contain_text("Keep sample identities intact")
+    expect(page.locator(".nav-page-previous a")).to_contain_text("Slides")
     page.locator(".nav-page-next a").click()
     expect(page).to_have_url(base + "lessons/04-data-wrangling.html")
     expect(page.locator("#lesson-context")).to_contain_text("Lesson 4")
@@ -81,7 +99,8 @@ def check_lesson_navigation(page, base):
 def check_narrow_layout(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 720})
     for path in ("", "start-here.html", "projects/", "lessons/", "setup/", "reference/glossary.html",
-                 "lessons/01-r-fundamentals.html", "lessons/01-r-fundamentals/summary.html"):
+                 "lessons/01-r-fundamentals.html", "lessons/01-r-fundamentals/summary.html",
+                 "lessons/02-data-structures.html", "lessons/02-data-structures/summary.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -123,7 +142,8 @@ def check_browser(engine, base):
     context = page.locator("#lesson-context")
     expect(context).to_contain_text("Module 1")
     expect(context).not_to_contain_text("First draft")
-    check_module_parts(page, base)
+    check_module_parts(page, base, "01-r-fundamentals", "R, objects and vectors",
+                       "expressions-evaluation-and-printing", "[1] 10")
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/growth-vectors.html")
     exercises = [
@@ -147,16 +167,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="Compare two growth curves").click()
-    with page.expect_download() as download:
-        page.get_by_role("link", name="Download the starter", exact=False).click()
-    archive_name = download.value.suggested_filename
-    assert archive_name == "bacterial-growth-0.1.1.zip"
-    expected_archive = Path("website/downloads") / archive_name
-    downloaded = download.value.path()
-    digest = hashlib.sha256(downloaded.read_bytes()).hexdigest()
-    assert digest == hashlib.sha256(expected_archive.read_bytes()).hexdigest()
-    checksum = page.request.get(base + "downloads/" + archive_name + ".sha256")
-    assert checksum.ok and checksum.text().split() == [digest, archive_name]
+    downloaded = download_starter(page, base, "bacterial-growth-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
@@ -169,18 +180,40 @@ def check_browser(engine, base):
                         "user.email=pilot@example.invalid", "commit", "--quiet",
                         "-m", "Start growth analysis"], cwd=project, check=True)
     success = "Your result matches the hand check."
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(1).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/02-data-structures.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 2")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "02-data-structures", "Data structures, files and import",
+                       "factors-categories-with-levels", "Levels: control NaCl")
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/data-checks.html")
+    check_exercises(page, [
+        ("count-the-missing-readings", "od <- c(0.1, NA, 0.3)\nlength(od)",
+         "Use is.na() to obtain one logical value per reading.",
+         "od <- c(0.1, NA, 0.3)\nsum(is.na(od))", success),
+        ("find-a-duplicated-identifier", 'id <- c("A", "B", "A")\nid[2]',
+         "duplicated() marks later occurrences of a key.",
+         'id <- c("A", "B", "A")\nid[duplicated(id)]', success),
+        ("select-complete-observations", 'x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))\nx$id[is.na(x$od)]',
+         "Negate the missing-value test before indexing.",
+         'x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))\nx$id[!is.na(x$od)]', success),
+        ("restore-the-leading-zeros", 'number <- c(1, 7, 12)\nas.character(number)',
+         "Expect 001, 007 and 012.",
+         'number <- c(1, 7, 12)\nsprintf("%03d", number)', "The IDs have three characters again."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Seed germination on abscisic acid").click()
+    downloaded = download_starter(page, base, "seed-germination-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "seed-germination", check=True)
     for module, exercises in (
-        (2, [
-            ("count-the-missing-readings", "od <- c(0.1, NA, 0.3)\nlength(od)",
-             "Use is.na() to obtain one logical value per reading.",
-             "od <- c(0.1, NA, 0.3)\nsum(is.na(od))", success),
-            ("find-a-duplicated-identifier", 'id <- c("A", "B", "A")\nid[2]',
-             "duplicated() marks later occurrences of a key.",
-             'id <- c("A", "B", "A")\nid[duplicated(id)]', success),
-            ("select-complete-observations", 'x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))\nx$id[is.na(x$od)]',
-             "Negate the missing-value test before indexing.",
-             'x <- data.frame(id = c("A", "B"), od = c(NA, 0.3))\nx$id[!is.na(x$od)]', success),
-        ]),
         (3, [
             ("count-values-strictly-above-two", "x <- c(1, 2, 3)\nsum(x >= 2)",
              "Use a strict comparison so the boundary value is excluded.",

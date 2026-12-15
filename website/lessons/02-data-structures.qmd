@@ -1,71 +1,90 @@
 ---
-title: Keep sample identities intact
+title: "Data structures, files and import"
 lesson_id: data-structures
-description: Identify a missing measurement and preserve a leading zero when importing
-  sample IDs.
-minutes: 30
+description: "Factors, matrices, lists and data frames; reading delimited files with the right settings; checking and repairing sample identifiers; handling missing values; writing results that keep every identity intact."
+minutes: 270
+module: true
 prerequisites:
-- r-fundamentals
+  - r-fundamentals
 objectives:
-  - Choose between a vector, a matrix, a list, and a data frame for a given input.
-  - Import and export a table while preserving the original sample IDs.
-  - Explain how handling missing readings changes the denominator of a mean.
-status: draft
+  - Choose between a vector, factor, matrix, list and data frame, and set a factor's reference level deliberately.
+  - Index matrices, lists and data frames by position, name and condition, and add or change columns.
+  - Read the raw lines of a delimited file and import it with the right separator, header, decimal mark, missing-value codes and column types.
+  - Recognise the symptoms of wrong import settings, and check every import with `str()`.
+  - Find duplicated, padded and mismatched identifiers, and fix them in code without editing raw data.
+  - Find, count and deliberately handle missing values in a table.
+  - Write tables and R objects, and check that identifiers survive the round trip.
+status: review
 ---
 
-A plate reader exported one missing reading, written as `NA` in the CSV. An identifier like 001 must survive the round trip through a text file. Inspect the types before calculating a mean.
+**Do sample identities survive import, cleaning and export?** Real data arrive as files written by instruments, spreadsheets and colleagues, and each file has its own conventions. This module teaches the structures R uses for tables and other collections, and how to bring a file into R without losing or changing anything on the way. By the end you will clean a messy root-length file from a salt-stress experiment, and answer the biological question with every sample still accounted for.
 
-## Choose a structure for the observation
+You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
-An atomic vector holds one kind of value. What if each observation has a text label, a numeric measurement, and a condition? A **data frame** keeps these as separate vectors of equal length. Each row describes one observation, and each column has its own type. A **factor** represents a category with a declared set of levels. Giving a condition levels makes the intended order explicit even if the first row belongs to another group.
+## Parts of this module
 
-```r
-plants <- data.frame(id = c("007", "008"), cm = c(9, 12),
-                     light = factor(c("sun", "shade"), levels = c("shade", "sun")))
-str(plants)
-plants$cm[2]                  # 12
-plants[plants$light == "sun", "id"]  # "007"
-```
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](02-data-structures/concepts.qmd)**
 
-Read `plants[rows, columns]` from left to right. `$cm` extracts a single column. Try `plants[2, ]` and `plants[, "cm"]` and describe what each result allows you to identify.
+Factors, matrices, lists, data frames, file formats, import settings, missing values, keys and export, with examples you can run and change. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/data-checks.qmd)**
 
-| Structure | When to use it | Try it in R |
+Sixteen browser exercises with instant feedback, from reference levels to importing a European CSV. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](02-data-structures/case-study.qmd)**
+
+Is the *sos1* mutant more sensitive to salt? A raw file with comments, decimal commas, a duplicate and two broken identifiers. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](02-data-structures/assignment.qmd)**
+
+Seed germination on abscisic acid: two raw files that must agree. Clean, combine, summarise in a matrix and hand in with `git push`. About 90 min.
+:::
+::: {}
+**5 · [Summary](02-data-structures/summary.qmd)**
+
+Cheat sheet, import settings at a glance, messages to recognise, and a self-check list.
+:::
+::: {}
+**6 · [Slides](02-data-structures/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
 |---|---|---|
-| Matrix | Readings of one type arranged by row and column | `m <- cbind(day1 = c(9, 12), day2 = c(10, 15))`, then `m[2, 1]` |
-| Data frame | A rectangle whose columns may have different types | `names(plants)` and `nrow(plants)` |
-| List | Related objects with different shapes | `trial <- list(site = "north", records = plants)`, then `trial$records$id` |
+| **Before class** | Read the [Concepts guide](02-data-structures/concepts.qmd) and run its examples. Note one import problem you have met in your own work, or one thing that surprised you. | 60 min |
+| **In class** | Clone the `02-germination` repository; questions about module 1 (10 min). Discussion of the key ideas with the [slides](02-data-structures/slides.qmd): predict the result of wrong import settings and broken keys (30 min). Practice exercises on your own (15 min). [Case study](02-data-structures/case-study.qmd) in pairs (25 min). Discussion: what must a cleaning script report? (10 min) | 90 min |
+| **After class** | Finish the [practice exercises](../exercises/data-checks.qmd). Do the [assignment](02-data-structures/assignment.qmd) and push it. Check yourself with the [summary](02-data-structures/summary.qmd). | 2 hours |
 
-## How a text file becomes a table
+## A first look
 
-Open a CSV in a text editor. Commas mark field boundaries, the first line usually supplies names, and subsequent lines hold values. TSV uses tabs for the same purpose. In base R, `read.csv()` and `read.delim()` use those respective separators. For an unfamiliar file, inspect the first few lines and check the delimiter, header, and spelling of missing values before importing the full table.
-
-A text file can contain `001` without saying whether those characters encode an identifier or a count. Once an importer turns it into the number 1, the leading zeros are lost. In the example below, `colClasses` supplies that missing information. `NA` marks an unavailable observation. Arithmetic involving it usually returns `NA` until you decide how the missing observation should be handled.
-
-## Worked example
+The module builds towards a few lines like these. By the end of the Concepts guide you will be able to say what every argument protects against:
 
 ```r
-raw <- "id,od
-001,0.12
-002,NA
-003,0.30"
-plate <- read.csv(text = raw, colClasses = c("character", "numeric"))
-stopifnot(identical(plate$id[1], "001"), sum(is.na(plate$od)) == 1)
-mean(plate$od, na.rm = TRUE)
-# [1] 0.21
+raw <- "sample_id;genotype;root_mm
+001;Col-0;49,8
+002;Col-0;n.d.
+019;sos1;6,5"
+roots <- read.table(text = raw, sep = ";", dec = ",", header = TRUE,
+                    na.strings = "n.d.",
+                    colClasses = c(sample_id = "character"))
+str(roots)
+# 'data.frame':	3 obs. of  3 variables:
+#  $ sample_id: chr  "001" "002" "019"
+#  $ genotype : chr  "Col-0" "Col-0" "sos1"
+#  $ root_mm  : num  49.8 NA 6.5
 ```
 
-## Manual practice
+Leave out `colClasses` and sample `001` becomes the number 1. Leave out `na.strings` and the root lengths become text. Neither gives an error. The [case study](02-data-structures/case-study.qmd) shows how to catch such problems, and what they would have changed.
 
-Import the same text without colClasses. Predict the first identifier and inspect str() to check. Explain what happens if a downstream file refers to sample 001.
+## Where this leads
 
-## Review the reasoning
-
-A colleague replaces the missing reading by zero. Calculate both means, name the denominator in each case, and state what would have to be true for zero to be defensible.
-
-Try [three checked exercises](../exercises/data-checks.qmd) before continuing.
-
-## Apply it
-
-Write the validated table with `write.csv(plate, "plate.csv", row.names = FALSE)`. Read the file back using the same column types. Check that the first ID is still the three-character string `"001"` and the missing reading still belongs to `"002"`. Explain why the two observed readings have a mean of 0.21, while replacing the missing value with zero gives 0.14.
-
-Original lecture material · [Data import and export](https://kavonrtep.github.io/r_intro/02_Data_Import_Export/notes/data_import_export.qmd.html) · [R data structures](https://kavonrtep.github.io/r_intro/01_Introduction/notes/R_fundamentals.qmd.html)
+[Module 3](03-functions-testing.qmd) turns repeated calculations, such as the four group means in the case study, into tested functions. [Module 4](04-data-wrangling.qmd) replaces indexing with `dplyr` verbs, grouped summaries and joins, which depend on the key checks you learn here.

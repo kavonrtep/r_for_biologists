@@ -1,0 +1,133 @@
+---
+title: "Summary: data structures, files and import"
+subtitle: "Module 2 · Summary"
+description: "Cheat sheet of the structures and functions from module 2, the import settings that matter, messages to recognise, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### Structures
+
+| Code | What it does | Level |
+|---|---|---|
+| `str(x)` | Show the structure, type and first values of any object | [Write]{.level-w} |
+| `factor(x, levels = c(...))` | Categories with fixed levels; the first level is the reference | [Write]{.level-w} |
+| `levels()`, `relevel(f, ref = "...")`, `droplevels()` | Show levels; change the reference level; remove unused levels | [Write]{.level-w} |
+| `as.numeric(as.character(f))` | Convert a factor of numbers to the numbers, not the level codes | [Write]{.level-w} |
+| `matrix(values, nrow =, byrow =, dimnames =)` | Build a matrix (filled column by column by default) | [Write]{.level-w} |
+| `m[row, col]`, `m[, "name"]`, `m[i, , drop = FALSE]` | Index a matrix; keep the dimensions | [Write]{.level-w} |
+| `dim()`, `nrow()`, `ncol()`, `rownames()`, `colnames()`, `t()` | Dimensions, names, transpose | [Write]{.level-w} |
+| `rowSums()`, `colSums()`, `rowMeans()`, `colMeans()`, `cbind()`, `rbind()` | Row and column summaries; join columns or rows | [Write]{.level-w} |
+| `list(name = value, ...)` | A container for elements of any type | [Write]{.level-w} |
+| `l["a"]`, `l[["a"]]`, `l$a`, `l$a <- NULL` | A smaller list; the element itself; the same; remove an element | [Write]{.level-w} |
+| `data.frame(col = values, ...)` | A table: one vector per column, all of the same length | [Write]{.level-w} |
+| `df$col`, `df[rows, cols]`, `df[df$x > 1, ]`, `subset(df, x > 1, select = c(a, b))` | Extract a column; select rows and columns | [Write]{.level-w} |
+| `df$new <- ...`, `df$col[condition] <- value` | Add a column; change selected values | [Write]{.level-w} |
+| `%*%`, `array()` | Matrix multiplication; more than two dimensions | [Aware]{.level-a} |
+| tibble, `as.data.frame()` | The tidyverse data frame; convert back | [Aware]{.level-a} |
+
+### Inspecting, sorting and text
+
+| Code | What it does | Level |
+|---|---|---|
+| `head()`, `tail()`, `summary()`, `names()` | First and last rows; per-column summary; column names | [Write]{.level-w} |
+| `unique()`, `table(a)`, `table(a, b)` | Distinct values; counts; a design table | [Write]{.level-w} |
+| `sort(x)`, `order(x)`, `df[order(df$a, -df$b), ]`, `rev()` | Sorted values; sorting positions; sort rows; reverse | [Write]{.level-w} |
+| `paste()`, `paste0()`, `paste(x, collapse = ", ")` | Join text, with or without a space; collapse a vector | [Write]{.level-w} |
+| `nchar()`, `trimws()`, `toupper()`, `tolower()`, `substr(x, start, stop)` | Length; remove outer spaces; change case; extract part | [Write]{.level-w} |
+| `sprintf("%03d", n)`, `sprintf("%.1f", x)` | Pad integers with zeros; format decimals | [Write]{.level-w} |
+
+### Files and paths
+
+| Code | What it does | Level |
+|---|---|---|
+| `getwd()`, `list.files()`, `file.exists()` | Where am I, what is here, does this file exist? | [Write]{.level-w} |
+| `dir.create("data/derived", showWarnings = FALSE)` | Create a folder | [Write]{.level-w} |
+| `data/raw/`, `data/derived/`, `scripts/`, `results/` | Raw data read-only; derived data written by scripts | [Read]{.level-r} |
+| `setwd()` | Change the working directory: avoid in scripts | [Read]{.level-r} |
+
+### Reading and writing
+
+| Code | What it does | Level |
+|---|---|---|
+| `readLines(file, n = 5)` | Look at the raw lines before importing | [Write]{.level-w} |
+| `read.table()`, `read.csv()`, `read.csv2()`, `read.delim()` | Read delimited text; differ in separator, decimal and header defaults | [Write]{.level-w} |
+| `sep`, `header`, `dec`, `comment.char`, `skip`, `na.strings`, `colClasses`, `col.names` | The import settings to check every time | [Write]{.level-w} |
+| `write.csv(df, file, row.names = FALSE)`, `write.table(df, file, sep = "\t", row.names = FALSE)` | Write CSV or TSV without a row-number column | [Write]{.level-w} |
+| `saveRDS(x, file)`, `readRDS(file)` | Save and restore one R object exactly | [Write]{.level-w} |
+| `read.table(file, header = FALSE, col.names = ...)` | Read a headerless format such as BED | [Read]{.level-r} |
+| `readr::read_csv()`, `read_tsv()`, `read_csv2()`, `cols()`, `problems()` | The tidyverse readers, column specifications and parsing problems | [Read]{.level-r} |
+| `readxl::read_excel(file, sheet =)` | Read an Excel sheet | [Aware]{.level-a} |
+
+### Missing data and keys
+
+| Code | What it does | Level |
+|---|---|---|
+| `colSums(is.na(df))` | Missing values per column | [Write]{.level-w} |
+| `complete.cases(df)`, `df[!complete.cases(df), ]`, `na.omit(df)` | Rows without missing values; show incomplete rows; drop them | [Write]{.level-w} |
+| `duplicated(x)`, `duplicated(x, fromLast = TRUE)`, `anyDuplicated(x)` | Mark repeats; keep the last instead of the first; any repeat? | [Write]{.level-w} |
+| `duplicated(df)` | Mark rows identical in every column | [Write]{.level-w} |
+| `a %in% b`, `setdiff(a, b)`, `setequal(a, b)` | Which keys match; which are missing; are two key sets the same? | [Write]{.level-w} |
+| `match(a, b)` | Position of each element of `a` in `b`, to look up values | [Read]{.level-r} |
+| `stopifnot(...)` | Stop if any condition is false | [Write]{.level-w} |
+
+## Import settings at a glance
+
+| What you see in the raw lines | Setting |
+|---|---|
+| Fields separated by `;` and decimals like `49,8` | `read.csv2()`, or `sep = ";", dec = ","` |
+| Fields separated by tabs | `read.delim()`, or `sep = "\t"` |
+| Description lines above the header | `skip = n`, or `comment.char = "#"` if they start with `#` |
+| No header line | `header = FALSE, col.names = c(...)` |
+| `n.d.`, `-`, empty fields or `NA` for missing values | `na.strings = c("n.d.", "-", "", "NA")` |
+| IDs with leading zeros, such as `007` | `colClasses = c(id = "character")` |
+
+After every import: `str()`. A numeric column shown as `chr` contains a value that is not a number.
+
+## Messages you should recognise
+
+| Message or symptom | Usual cause |
+|---|---|
+| `cannot open file 'data/x.csv': No such file or directory` | Wrong working directory, typo, or different capitalisation. Check `getwd()`, `list.files()` |
+| `more columns than column names`, `duplicate 'row.names' are not allowed` | Wrong separator, wrong `header`, or description lines not skipped |
+| One column with names like `sample_id.genotype.treatment` | Wrong separator: the whole line was read as one field |
+| A numeric column read as `chr` | A missing-value code not in `na.strings`, or the wrong decimal mark |
+| `001` became `1` | The ID column was read as numbers; use `colClasses` |
+| `non-numeric argument to binary operator` on a list | Single brackets returned a list; use `[[ ]]` or `$` |
+| `undefined columns selected` | A misspelled column name, or a missing comma in `df[rows, ]` |
+| `object 'root_mm' not found` inside `df[...]` | Write `df$root_mm`, not `root_mm`, inside the brackets |
+| `arguments imply differing number of rows` | `data.frame()` columns of different lengths |
+| A factor converted to `1 2 3 2` | `as.numeric()` on a factor gives level codes; convert to text first |
+| An extra column `X` after reading your own CSV | It was written with row names; use `row.names = FALSE` |
+
+## Can you…?
+
+- [ ] Choose between a vector, factor, matrix, list and data frame for a given piece of data. ([Concepts](concepts.qmd#choosing-a-structure))
+- [ ] Create a factor with the control or wild type as the reference level, and explain why it matters. ([Concepts](concepts.qmd#factors-categories-with-levels))
+- [ ] Index a matrix by position and name, and compute row and column summaries. ([Concepts](concepts.qmd#matrices-a-grid-of-one-type))
+- [ ] Explain the difference between `l["a"]`, `l[["a"]]` and `l$a`. ([Concepts](concepts.qmd#lists-a-container-for-anything))
+- [ ] Select rows of a data frame by a condition, and add or change a column. ([Concepts](concepts.qmd#data-frames-tables-of-observations))
+- [ ] Inspect an unfamiliar table and check that the design is balanced. ([Concepts](concepts.qmd#inspecting-a-table))
+- [ ] Sort a table by one or more columns. ([Concepts](concepts.qmd#sorting-and-ordering))
+- [ ] Clean and rebuild identifiers with `trimws()`, `toupper()` and `sprintf()`. ([Concepts](concepts.qmd#working-with-text))
+- [ ] Explain the working directory and why scripts use relative paths and never edit raw data. ([Concepts](concepts.qmd#files-folders-and-paths))
+- [ ] Read the raw lines of a file and choose the import settings from them. ([Concepts](concepts.qmd#text-file-formats))
+- [ ] Recognise the symptoms of a wrong separator, decimal mark or missing-value code. ([Concepts](concepts.qmd#what-goes-wrong-with-the-wrong-settings))
+- [ ] Find, count and deliberately handle missing values in a table. ([Concepts](concepts.qmd#missing-data-in-tables))
+- [ ] Find duplicated, padded and mismatched keys, and compare two sets of keys. ([Concepts](concepts.qmd#identifiers-and-keys))
+- [ ] Write a table without row names, and explain what a CSV round trip loses that RDS keeps. ([Concepts](concepts.qmd#writing-results))
+- [ ] Clean a messy file in code and report every change. ([Case study](case-study.qmd))
+
+## Further reading
+
+- *R for Data Science* (2nd edition), chapters [Data import](https://r4ds.hadley.nz/data-import) and [Workflow: scripts and projects](https://r4ds.hadley.nz/workflow-scripts).
+- *Hands-On Programming with R*, chapter [R Objects](https://rstudio-education.github.io/hopr/r-objects.html), on vectors, matrices, lists and data frames.
+- *An Introduction to R* (the official manual), sections on [factors](https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Factors), [arrays and matrices](https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Arrays-and-matrices) and [lists and data frames](https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Lists-and-data-frames).
+- Broman and Woo (2018), [Data organization in spreadsheets](https://doi.org/10.1080/00031305.2017.1375989), *The American Statistician* 72: 2–10. Short and practical rules for data you will later read into R.
+- Ziemann, Eren and El-Osta (2016), [Gene name errors are widespread in the scientific literature](https://doi.org/10.1186/s13059-016-1044-7), *Genome Biology* 17: 177.
+
+## Sources
+
+This module was rewritten for this course. It covers the topics of the original course's lecture *Data import and export* and its first assignment, and the factors, lists, matrices and data frames from the original first lecture ([original lectures](../../reference/original-lessons.qmd)). All data in this module are invented for teaching.

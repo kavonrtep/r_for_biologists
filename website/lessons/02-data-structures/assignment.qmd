@@ -1,0 +1,130 @@
+---
+title: "Assignment: seed germination on abscisic acid"
+subtitle: "Module 2 · Assignment"
+description: "Import two messy raw files, repair their plate identifiers in code, combine them, summarise germination in a matrix, write cleaned files and hand in with git push."
+---
+
+In this assignment you repeat the steps of the [case study](case-study.qmd) on your own: look at the raw files, import them with the right settings, find and fix identity problems in code, combine two tables, and write cleaned results that keep every identifier intact. This time there are **two** files that must agree with each other. Allow about 1.5 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `02-germination` on the course server. It contains the [Seed germination on abscisic acid](../../projects/seed-germination.qmd) starter. |
+| **Assistance** | Tasks 1–5 and 7: **manual** (R help and the course pages are allowed). Task 6: **tutor** (an assistant may ask you questions or explain an error, but must not write the text). |
+| **You hand in** | `scripts/clean_germination.R`, `notes.md`, `data/derived/germination_clean.tsv`, `data/derived/germination_clean.rds` and `results/germination_day5.csv`, committed and pushed before the deadline. |
+
+## The experiment
+
+Seeds normally stay dormant until the plant hormone **abscisic acid** (ABA) falls and gibberellins rise. Adding ABA to the medium therefore blocks germination of wild-type seeds. Mutants in ABA signalling or synthesis respond differently, which is how many of them were found. Three *Arabidopsis* lines were sown on plates with or without 1 µM ABA, two plates per line and treatment, about 50 seeds per plate:
+
+- **Col-0**, the wild type;
+- **abi1-1** (*ABA INSENSITIVE 1*), a dominant mutation in a protein phosphatase of the ABA signalling pathway;
+- **aba2-1** (*ABA DEFICIENT 2*), a mutation in an enzyme of ABA synthesis.
+
+Germinated seeds (radicle visible) were counted on days 3 and 5. The question is: **which line germinates on ABA, and what does that say about its defect?** The data are invented for teaching.
+
+## Get the repository
+
+Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
+
+```bash
+git clone /srv/r-course/git/ACCOUNT/02-germination.git ~/02-germination
+```
+
+Open `~/02-germination` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "Both raw files are present."
+
+The project has two raw files in `data/raw/`. **Do not edit them**, not even to fix an obvious mistake: every change happens in your script.
+
+- `plate_layout.tsv`: which line and treatment is on each plate, and how many seeds were sown.
+- `germination_counts.csv`: the counts, exported from a spreadsheet.
+
+## Task 1: look before importing (manual)
+
+Print the first lines of both files with `readLines()`. In `notes.md`, write for each file: the separator; whether there is a header; which lines must be skipped; how missing values are written; and which columns must be kept as text. Then read `data/README.md` and note anything it tells you that the files themselves do not.
+
+## Task 2: import (manual)
+
+Create `scripts/clean_germination.R`. Read both files with every relevant setting stated, so that plate identifiers are text and counts are numbers. Check each table with `str()`. If a count column is `chr`, find the value that caused it with `unique()` and fix your import, not the data.
+
+## Task 3: check and fix the identifiers (manual)
+
+Plate identifiers should be two-character text, `"01"` to `"12"`, in both files. Use the checks from the Concepts guide:
+
+- tabulate line against treatment in the layout: is the design balanced?
+- look for duplicated plates in the counts;
+- compare the identifiers of the two files with `setdiff()` **in both directions**, and with `nchar()`.
+
+You should find several problems. Fix each one in code, with a comment that says what was wrong and why your fix is correct. Where `data/README.md` says how to handle a case, follow it. When a decision is yours, explain it in `notes.md`. End this part of the script with `stopifnot()` checks that both tables now have 12 unique plate identifiers and that the two sets match exactly (`setequal()` helps).
+
+::: {.callout-tip collapse="true"}
+## Hint: identifiers that lost their zeros
+
+If the counts store plates as `1`, `2`, ... `12`, `sprintf("%02d", ...)` rebuilds `"01"`, `"02"`, ... `"12"`. It needs numbers, so convert with `as.integer()` first. Check the result against the layout before you go on.
+:::
+
+::: {.callout-tip collapse="true"}
+## Hint: keeping the later of two rows
+
+`duplicated(x)` marks every repeat after the **first** occurrence. `duplicated(x, fromLast = TRUE)` marks every repeat before the **last** one. Which do you need to keep the recount?
+:::
+
+## Task 4: combine and calculate (manual)
+
+Add the line, treatment and number of seeds sown from the layout to the counts table. Once both tables use the same identifiers, `match()` finds each plate's row in the layout:
+
+```r
+row <- match(counts$plate_id, layout$plate_id)
+counts$line <- layout$line[row]
+```
+
+`match(a, b)` returns, for each element of `a`, its position in `b`, so `layout$line[row]` puts the layout values in the order of the counts table. Check one plate by hand.
+
+Then:
+
+1. Make `line` a factor with Col-0 as the reference level, and `treatment` a factor with `mock` as the reference.
+2. Calculate the percentage of sown seeds that had germinated by day 5 on each plate.
+3. Calculate the mean percentage for each line and treatment, and store the six values in a **matrix** with lines as rows and treatments as columns, with names for both. Print it rounded to one decimal.
+
+## Task 5: write the results (manual)
+
+1. Create the output folders with `dir.create("data/derived", showWarnings = FALSE)` and `dir.create("results", showWarnings = FALSE)`.
+2. Write the per-plate table to `data/derived/germination_clean.tsv` (tab-separated, no row names) and to `data/derived/germination_clean.rds`.
+3. Read both back and check with `stopifnot()` that the plate identifiers are unchanged. For the TSV, think about which arguments you need when reading it back.
+4. Write the matrix of means to `results/germination_day5.csv`. Here the row names *are* the line names, so keep them.
+
+## Task 6: interpret (tutor)
+
+In `notes.md`, write 150–250 words with:
+
+- every plate you changed or excluded, and why;
+- which line germinates on ABA, and how that fits its known defect. Why does the ABA-deficient line not behave the same way?
+- how many plates each mean is based on, and one limitation of the experiment.
+
+You may ask an assistant in tutor mode to question your reasoning or to explain an error. Write the text yourself.
+
+## Task 7: rerun and hand in (manual)
+
+Restart R and run the script from the top (or `Rscript --vanilla scripts/clean_germination.R` in the terminal). It must recreate all output files without errors. Then commit and push:
+
+```bash
+git add scripts/clean_germination.R notes.md data/derived results
+git commit -m "Import, clean and summarise germination counts"
+git push
+```
+
+Commit more often than that if you like; the instructor marks your last commit before the deadline.
+
+## Success criteria
+
+- [ ] The script runs from a restarted R session, without errors, and never modifies `data/raw/`.
+- [ ] Both files are imported with stated settings; plate identifiers are text and counts are numeric.
+- [ ] Every identifier problem is fixed in code with a comment, and `stopifnot()` checks confirm 12 unique, matching plate identifiers.
+- [ ] The recounted plate uses the recount, and the plate that was not scored is kept but excluded from its group's mean, with the reason in `notes.md`.
+- [ ] The matrix has named rows and columns in reference-level order, and its values can be checked by hand from the plate table.
+- [ ] The cleaned TSV and RDS files are read back and checked.
+- [ ] `notes.md` connects the result to the biology and states how many plates each mean is based on.
+
+## Going further (optional)
+
+- Calculate the percentage germinated on day 3 as well, and say whether the day 3 data change your conclusion.
+- Draw a `barplot()` of the matrix with `beside = TRUE` and a legend, and save it as `results/germination_day5.png`.
+- Write a function `percent(germinated, sown)` that refuses impossible input, such as more germinated seeds than sown. Module 3 shows how.

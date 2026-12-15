@@ -1,0 +1,328 @@
+---
+title: "Data structures, files and import"
+subtitle: "Module 2 · R for Biologists"
+description: "Class slides for module 2: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    footer: "[Module 2](../02-data-structures.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: default
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+## Today's question
+
+**Do sample identities survive import, cleaning and export?**
+
+```
+001;Col-0;control;49,8
+005;Col-0;control;n.d.
+009;Col-0;NaCl;40,1
+009;Col-0;NaCl;40,1
+014 ;sos1;control;43,0
+016;SOS1;control;46,2
+```
+
+. . .
+
+By the end: find every problem in these six lines, and fix each one **in code**.
+
+## Plan for today
+
+1. Clone the `02-germination` repository; questions on module 1 (10 min)
+2. Key ideas: predict, then run (30 min)
+3. Practice exercises (15 min)
+4. Case study in pairs: *sos1* and salt (25 min)
+5. Discussion: what a cleaning script must report (10 min)
+
+::: {.notes}
+Students read the Concepts guide before class. Spend the time on predictions and on what surprised them.
+:::
+
+# Structures
+
+## Which structure?
+
+| Data | Structure |
+|---|---|
+| OD readings of one culture | ? |
+| Genotype of each plant | ? |
+| Read counts: 20,000 genes × 12 samples | ? |
+| Sample sheet: ID, genotype, treatment, root length | ? |
+| A test result: statistic, p-value, method name | ? |
+
+. . .
+
+vector · factor · matrix · data frame · list
+
+**Ask:** one type or several? Rows and columns?
+
+## Factors: the reference level
+
+```{r}
+genotype <- factor(c("wild type", "mutant", "wild type"))
+levels(genotype)
+```
+
+. . .
+
+```{r}
+genotype <- factor(genotype, levels = c("wild type", "mutant"))
+levels(genotype)
+```
+
+- The **first** level is the reference: models compare everything with it
+- Alphabetical order is an accident. Choose it.
+
+## Predict
+
+```{r}
+#| eval: false
+temperature <- factor(c("30", "37", "42", "37"))
+as.numeric(temperature)
+```
+
+. . .
+
+```{r}
+#| echo: false
+temperature <- factor(c("30", "37", "42", "37"))
+as.numeric(temperature)
+```
+
+Level **codes**, not temperatures. Use `as.numeric(as.character(temperature))`.
+
+**Discuss:** how does a numeric column become a factor or text in the first place?
+
+## Matrices: `[row, column]`
+
+```{r}
+counts <- matrix(c(120, 98, 0,  340, 410, 2,  55, 61, 1), nrow = 3,
+                 dimnames = list(c("geneA", "geneB", "geneC"),
+                                 c("ctrl_1", "ctrl_2", "salt_1")))
+counts
+counts["geneB", "salt_1"]
+colSums(counts)
+```
+
+## Predict: recycling down the columns
+
+```{r}
+#| eval: false
+counts / colSums(counts)
+```
+
+Is geneA in `ctrl_2` divided by the `ctrl_2` total?
+
+. . .
+
+```{r}
+#| echo: false
+round(counts / colSums(counts), 3)
+```
+
+No: the totals were recycled **down the columns**, gene by gene. `t(t(counts) / colSums(counts))` divides each sample by its own total. Always check one value by hand.
+
+## Lists: the carriage and its content
+
+```{r}
+experiment <- list(name = "plate 3", nacl_mM = 100)
+experiment["nacl_mM"]
+experiment[["nacl_mM"]]
+```
+
+. . .
+
+- `l["a"]`: a smaller list (a train with one carriage)
+- `l[["a"]]` and `l$a`: what is **inside** the carriage
+- `experiment["nacl_mM"] * 2` fails: you cannot multiply a list
+
+## Data frames: rows and columns
+
+```{r}
+plants <- data.frame(sample_id = c("007", "008", "019", "020"),
+                     genotype  = c("Col-0", "Col-0", "sos1", "sos1"),
+                     root_mm   = c(38.3, 32.7, 6.5, 19.6))
+plants[plants$root_mm > 30, ]
+plants[order(plants$root_mm), "sample_id"]
+```
+
+**Discuss:** why `plants$root_mm` inside the brackets, and what does the comma do?
+
+# Files and import
+
+## Paths and raw data
+
+```
+02-roots/
+├── data/raw/        as received: never edited
+├── data/derived/    written by scripts
+├── scripts/
+└── results/
+```
+
+- Open the project folder; write **relative** paths: `"data/raw/roots.csv"`
+- No `setwd()` in scripts
+- "Cannot open file": `getwd()`, `list.files()`, `file.exists()` before anything else
+
+**Discuss:** why is fixing a typo in the raw file by hand a problem, even if the fix is right?
+
+## Look before you import
+
+```{r}
+#| echo: false
+raw <- c("# Root length 7 days after transfer, 100 mM NaCl",
+         "# root_mm in millimetres; n.d. = not determined",
+         "sample_id;genotype;treatment;root_mm",
+         "001;Col-0;control;49,8",
+         "002;Col-0;control;n.d.",
+         "007;Col-0;NaCl;38,3")
+writeLines(raw)
+```
+
+Separator? Header? Lines to skip? Decimal mark? Missing values? Columns that must stay text?
+
+## Predict: which settings are missing?
+
+```{r}
+#| eval: false
+bad <- read.csv2(text = raw, comment.char = "#")
+str(bad)
+```
+
+. . .
+
+```{r}
+#| echo: false
+bad <- read.csv2(text = raw, comment.char = "#")
+str(bad)
+```
+
+`001` is now `1`, and one `n.d.` made the whole column text. **No error, no warning.**
+
+## Every setting stated
+
+```{r}
+roots <- read.table(text = raw, sep = ";", dec = ",", header = TRUE,
+                    comment.char = "#", na.strings = "n.d.",
+                    colClasses = c(sample_id = "character"))
+str(roots)
+```
+
+After every import: **`str()`**. A number column shown as `chr` hides a value that is not a number.
+
+## Symptoms of wrong settings {.smaller}
+
+| You see | Likely cause |
+|---|---|
+| One column called `sample_id.genotype.treatment` | Wrong separator |
+| `more columns than column names` | Description lines, wrong separator or header |
+| Values cut in two: `49` and `8` | Decimal comma read with `,` as separator |
+| Number column is `chr` | Unknown missing-value code or decimal mark |
+| `001` became `1` | IDs read as numbers: use `colClasses` |
+
+## Other readers, same questions
+
+- **BED** and many genomics formats: no header, columns fixed by the specification
+
+  `read.table(file, header = FALSE, col.names = c("chrom", "start", "end", ...))`
+
+- **readr**: `read_csv()`, `read_tsv()`: arguments `na`, `comment`, `col_types`; `problems()` lists values that did not fit
+- **readxl**: `read_excel(file, sheet = )`. Spreadsheets turned *SEPT2* into a date; archive data as CSV or TSV
+
+# Missing values and keys
+
+## Missing data: three choices {.smaller}
+
+```{r}
+plates <- data.frame(sample_id = c("001", "002", "003"),
+                     genotype  = c("Col-0", NA, "sos1"),
+                     root_mm   = c(49.8, NA, 6.5))
+colSums(is.na(plates))
+plates[!complete.cases(plates), ]
+```
+
+1. Keep the row, use `na.rm = TRUE` where needed
+2. Drop rows: `na.omit()`; removes a row even if the NA is in a column you do not use
+3. Fix the cause: an unrecognised code is not a missing value
+
+**Discuss:** if seedlings that died on salt were recorded as `n.d.`, what happens to the salt effect if you drop them?
+
+## Four ways keys break
+
+```{r}
+ids <- c("001", "002", "002", "4", " 005", "SOS1_006")
+ids[duplicated(ids)]
+nchar(ids)
+setdiff(c("001", "002", "003", "004", "005"), ids)
+```
+
+Duplicates · lost leading zeros · whitespace · case and spelling
+
+`trimws()` · `sprintf("%03d", n)` · `toupper()`/`tolower()` · `duplicated()` · `setdiff()`
+
+## Predict: what does a CSV round trip keep?
+
+```{r}
+#| eval: false
+roots$genotype <- factor(roots$genotype)
+f <- tempfile(fileext = ".csv")
+write.csv(roots, f, row.names = FALSE)
+str(read.csv(f))
+```
+
+. . .
+
+```{r}
+#| echo: false
+roots$genotype <- factor(roots$genotype)
+f <- tempfile(fileext = ".csv")
+write.csv(roots, f, row.names = FALSE)
+str(read.csv(f))
+```
+
+Text stores values, not types: state `colClasses` again. `saveRDS()` / `readRDS()` keep everything, but only R reads them.
+
+# Case study
+
+## Is *sos1* more sensitive to salt?
+
+- Col-0 and *sos1*, control or 100 mM NaCl, 6 seedlings each, root length after 7 days
+- The raw file has **25** data rows. The design predicts **24**.
+
+In pairs, work through the [case study](case-study.qmd):
+
+1. What does `table(genotype, treatment)` reveal?
+2. Which problems give **no error and no warning**?
+3. Why `duplicated(roots)` and not `duplicated(roots$sample_id)`?
+4. What must the methods section say about cleaning?
+
+## Discussion
+
+- Relative root length: Col-0 **0.80**, *sos1* **0.35**
+- Uncorrected, two group means change, silently
+- Sample 014 would disappear in the first join
+
+. . .
+
+A cleaning script is part of the result: every change in code, a comment saying why, a `stopifnot()` saying what is now guaranteed.
+
+# Before next week
+
+## Assignment and preparation
+
+- Finish the [practice exercises](../../exercises/data-checks.qmd)
+- [Assignment](assignment.qmd): germination on ABA, two files that must agree. Commit and **push** to hand in
+
+```bash
+git add scripts/clean_germination.R notes.md data/derived results
+git commit -m "Import, clean and summarise germination counts"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 3](../03-functions-testing.qmd): writing your own functions and tests. Read its guide before class.

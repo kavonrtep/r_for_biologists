@@ -41,7 +41,21 @@ website:
                 href: lessons/01-r-fundamentals/summary.qmd
               - text: Slides
                 href: lessons/01-r-fundamentals/slides.qmd
-          - lessons/02-data-structures.qmd
+          - section: "Data structures, files and import"
+            href: lessons/02-data-structures.qmd
+            contents:
+              - text: Concepts
+                href: lessons/02-data-structures/concepts.qmd
+              - text: Practice
+                href: exercises/data-checks.qmd
+              - text: Case study
+                href: lessons/02-data-structures/case-study.qmd
+              - text: Assignment
+                href: lessons/02-data-structures/assignment.qmd
+              - text: Summary
+                href: lessons/02-data-structures/summary.qmd
+              - text: Slides
+                href: lessons/02-data-structures/slides.qmd
           - lessons/03-functions-testing.qmd
       - section: Data analysis
         contents:
