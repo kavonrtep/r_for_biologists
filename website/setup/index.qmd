@@ -100,6 +100,17 @@ git config --global user.name "Your Name"
 git config --global user.email "you@example.org"
 ```
 
+## Create a GitHub account {#github}
+
+**GitHub** is a website that hosts Git repositories. In the first half of the course you hand in assignments to repositories on the course server. From module 6, and for the final project, you will use GitHub, as most researchers and coding agents do. Create an account before the first class, so that it is ready when you need it:
+
+1. Go to [github.com/signup](https://github.com/signup) and register. Use an email address you will keep after the course; you can add your university address later.
+2. Choose a username you would be happy to show on a CV, for example based on your name. Your profile can be minimal. You do not need to give your full name or make anything public.
+3. Turn on **two-factor authentication** when GitHub asks you to (Settings → Password and authentication). GitHub requires it for accounts that contribute code. An authenticator app on your phone is the simplest method. Save the recovery codes somewhere safe.
+4. Optional: with a university email address you can apply for the free [GitHub Student Developer Pack](https://education.github.com/pack).
+
+You do not need to connect GitHub to the course server yet. Module 6 shows how to do that with an SSH key of your own.
+
 ## Check your setup
 
 Run these commands in a server terminal:

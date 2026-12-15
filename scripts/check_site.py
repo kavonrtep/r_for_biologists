@@ -14,6 +14,9 @@ ROOT_FILES = {"index.html", "start-here.html", "course.css", "listings.json", "s
 FIGURES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 ASSETS = FIGURES | {".tsv", ".csv", ".fasta", ".nwk", ".yml"}
 SITE_LIBS = {".css", ".js", ".map", ".woff", ".woff2"} | FIGURES
+# Quarto's reveal.js library for class slides also ships older font formats, licences,
+# the speaker-notes window and plugin metadata.
+REVEALJS = SITE_LIBS | {".eot", ".ttf", ".html", ".yml", ""}
 
 
 class References(HTMLParser):
@@ -67,6 +70,8 @@ def public_file(path, downloads):
     if section == "assets":
         return suffix in ASSETS
     if section == "site_libs":
+        if len(path.parts) > 2 and path.parts[1] == "revealjs":
+            return suffix in REVEALJS
         return suffix in SITE_LIBS
     return section in SECTIONS and (suffix in FIGURES or suffix == ".html")
 

@@ -56,7 +56,7 @@ def check_module_parts(page, base):
     """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
     hub = page.url
     parts = page.locator(".module-parts a")
-    expect(parts).to_have_count(5)
+    expect(parts).to_have_count(6)
     page.goto(base + "lessons/01-r-fundamentals/concepts.html")
     expect(page.locator(".nav-page-previous a")).to_contain_text("R, objects and vectors")
     expect(page.locator(".nav-page-next a")).to_contain_text("Practice")

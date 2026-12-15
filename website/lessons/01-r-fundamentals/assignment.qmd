@@ -1,22 +1,38 @@
 ---
 title: "Assignment: compare two growth curves"
 subtitle: "Module 1 · Assignment"
-description: "Apply the threshold analysis to the starter project's two cultures on the course server, save a figure and an interpretation, and make your first Git commits."
+description: "Apply the threshold analysis to two cultures in your assignment repository on the course server, save a figure and an interpretation, and hand in with git push."
 ---
 
-In this assignment you repeat the reasoning of the [case study](case-study.qmd) on your own, in a project on the course server. It is also your first complete working session: a project folder, a script, a saved figure, a short written interpretation, and Git commits. Allow about 1.5 hours.
+In this assignment you repeat the reasoning of the [case study](case-study.qmd) on your own, in a project on the course server. It is also your first complete working session: a project folder, a script, a saved figure, a short written interpretation, Git commits, and handing in. Allow about 1.5 hours.
 
 | | |
 |---|---|
-| **Starter** | [Compare two growth curves](../../projects/bacterial-growth.qmd) (`bacterial-growth-0.1.1.zip`) |
+| **Starter** | Your assignment repository `01-growth` on the course server. It contains the [Compare two growth curves](../../projects/bacterial-growth.qmd) starter. |
 | **Assistance** | Tasks 1, 2 and 4: **manual**. Task 3: **tutor** (an assistant may ask you questions or explain an error, but must not write the interpretation). |
-| **You hand in** | The project folder with `scripts/curves.R`, `growth.png`, `interpretation.md` and at least two Git commits. Your instructor will tell you how to submit it. |
+| **You hand in** | `scripts/curves.R`, `growth.png` and `interpretation.md`, committed and pushed to your assignment repository before the deadline. |
 
-## Before you start
+## Set up your assignment repository
 
-1. [Connect to the course server](../../setup/index.qmd#connect) in Positron.
-2. Download and extract the starter on the server, check it and make the first commit, as described in [Check the downloaded project](../../setup/index.qmd#check-the-downloaded-project).
-3. Read the starter's `README.md`, `TASKS.md` and `data/README.md`.
+::: {.callout-note}
+## Demonstrated in the first class
+
+The instructor shows these steps in the first class. Detailed written instructions will be added here.
+:::
+
+Each assignment has its own Git repository on the course server, already containing the starter files. Only you and the instructor can see it. In outline:
+
+1. In Positron, [connect to the course server](../../setup/index.qmd#connect).
+2. In a server terminal, copy your repository into your home folder (replace `ACCOUNT` with your account name):
+
+   ```bash
+   git clone /srv/r-course/git/ACCOUNT/01-growth.git ~/01-growth
+   ```
+
+3. Open the `~/01-growth` folder in Positron with **File → Open Folder**, and read `README.md`, `TASKS.md` and `data/README.md`.
+4. Run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "Eight observations are ready."
+
+You hand in by **pushing** your commits back to this repository (Task 4). You can push as often as you like; the instructor marks your last commit made before the deadline.
 
 The data are in a single table, `data/growth.tsv`, with one row per measurement: the time in minutes, the culture (`A` or `B`) and the OD600. Tables (**data frames**) are the topic of module 2. For now, use these lines to turn the table into the parallel vectors you know from module 1. Read them as "the `minutes` column, for the rows where the `replicate` column is `"A"`":
 
@@ -65,15 +81,16 @@ You may ask an assistant in tutor mode to question your reasoning or to explain 
 ## Task 4: rerun and commit (manual)
 
 1. Restart R (in Positron: **Session → Restart R**), then run the whole script from the top, or run `Rscript --vanilla scripts/curves.R` in a terminal in the project folder. Check that it recreates `growth.png` and prints the same times.
-2. Commit the script, the figure and the interpretation, with a message that says what you did:
+2. Commit the script, the figure and the interpretation, with a message that says what you did, and push the commit to hand in:
 
    ```bash
    git add scripts/curves.R growth.png interpretation.md
    git commit -m "Find threshold crossings and plot both cultures"
+   git push
    git log --oneline
    ```
 
-`git log --oneline` should show two commits: the starter commit and yours. Module 6 explains Git in detail; for now, a commit is a snapshot you can return to.
+`git log --oneline` should show at least two commits: the starter commit and yours. A **commit** is a snapshot of your files that you can return to; **pushing** copies your commits to the assignment repository, where the instructor can see them. Module 6 explains Git in detail. The instructor's feedback arrives as a commit in the same repository: run `git pull` to get it.
 
 ## Success criteria
 
@@ -81,7 +98,7 @@ You may ask an assistant in tutor mode to question your reasoning or to explain 
 - [ ] It prints, for each culture, the first time strictly above 0.20 and the time before it, and these match your predictions or you explain why they did not.
 - [ ] `growth.png` shows both cultures with labelled axes and units, a legend and the threshold line.
 - [ ] `interpretation.md` reports a crossing interval, not just a single time, and explains why the four time points of one culture are not independent replicates.
-- [ ] The work is committed in Git with a meaningful message.
+- [ ] The work is committed with a meaningful message and pushed before the deadline.
 
 ## Going further (optional)
 

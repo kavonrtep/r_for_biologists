@@ -39,6 +39,8 @@ website:
                 href: lessons/01-r-fundamentals/assignment.qmd
               - text: Summary
                 href: lessons/01-r-fundamentals/summary.qmd
+              - text: Slides
+                href: lessons/01-r-fundamentals/slides.qmd
           - lessons/02-data-structures.qmd
           - lessons/03-functions-testing.qmd
       - section: Data analysis

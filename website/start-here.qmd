@@ -9,17 +9,18 @@ This course teaches you to turn a biological question into an R analysis that yo
 ## Your first steps
 
 1. Read this page to the end.
-2. Try R in your browser. Open the [first browser exercises](exercises/growth-vectors.qmd). You do not need to install anything.
-3. Connect Positron to the course server by following the [setup guide](setup/index.qmd). You need the key file and passphrase that the instructor gives you. Allow about 20 minutes.
-4. Start [module 1](lessons/01-r-fundamentals.qmd).
-5. At the end of module 1, download the [growth starter project](projects/bacterial-growth.qmd), check that it runs, and make your first Git commit.
+2. [Create a GitHub account](setup/index.qmd#github) if you do not have one. You will need it from module 6.
+3. Try R in your browser. Open the [first browser exercises](exercises/growth-vectors.qmd). You do not need to install anything.
+4. Connect Positron to the course server by following the [setup guide](setup/index.qmd). You need the key file and passphrase that the instructor gives you. Allow about 20 minutes.
+5. Start [module 1](lessons/01-r-fundamentals.qmd).
+6. At the end of module 1, copy your first assignment repository on the server (shown in the first class), complete the assignment, and hand it in with `git push`.
 
 ## How the course is organised
 
 The course has three parts.
 
 - **Twelve core modules**, one per class session. They build on each other, so take them in order. They cover R fundamentals, data analysis, research computing, bioinformatics, and research software.
-- **A capstone project**, which you plan from module 8 onwards and defend in a separate final session.
+- **A capstone project**, which you plan from module 8 onwards and present and defend in a separate final session. It replaces most of the exam preparation: plan about 20 hours for it.
 - **Extension modules** for self-study after the core modules, or when your capstone needs them. They include RNA-seq analysis, phylogenetics, and genomic visualisation.
 
 The [course map](index.qmd#course-map) on the home page lists all modules.
@@ -36,6 +37,7 @@ Each module answers one biological question and is organised into the same parts
 | **Case study** | A worked biological analysis that applies the concepts to a realistic question and data set. |
 | **Assignment** | Homework, usually a step in a downloadable project that you run on your own computer. |
 | **Summary** | A short cheat sheet of the functions introduced and a checklist of what you should now be able to do. |
+| **Slides** | The slides used in class to discuss the module's concepts, with prediction questions. Useful for revision. |
 
 ::: {.callout-note}
 ## The course is being expanded
@@ -45,11 +47,13 @@ Module 1 already has this structure, and the other modules are being rewritten i
 
 ## Your week
 
+The course has 12–13 weekly 90-minute classes. Plan about **3 hours of your own work each week**, about 40 hours over the term, plus about **20 hours for the capstone project** and its presentation at the end.
+
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the module's Concepts guide and run its examples. Note what you do not understand. | 45–60 min |
-| **In class** | A short explanation of the difficult points, independent exercises, prediction and debugging, then a biological extension. We finish by checking results and discussing what they mean. | 90 min |
-| **After class** | Finish the practice exercises and the assignment. Commit your project to Git with a message that says what changed. | 1–2 hours |
+| **Before class** | Read the module's Concepts guide and run its examples. Note what you do not understand. | About 1 hour |
+| **In class** | Discussion of the difficult points with the slides, prediction and debugging, practice exercises, and the case study. We finish by checking results and discussing what they mean. | 90 min |
+| **After class** | Finish the practice exercises and the assignment. Commit your work with a message that says what changed, and push it to hand it in. | About 2 hours |
 
 ## What you are expected to do yourself
 
@@ -79,11 +83,11 @@ Early modules are mostly manual. Agent work increases from module 7, which expla
 ## Where you work
 
 - **In the browser.** Practice exercises, and the examples in rewritten Concepts guides, run R in your browser. Nothing is saved between visits, so copy anything you want to keep into a script.
-- **On the course server.** You open Positron on the computer in front of you, at the university or at home, and it connects to the course server, where R and your projects are. Projects are ZIP files that you download to the server, extract, and open in Positron. Each one contains its data, instructions and a setup check, and it does not depend on this website. You keep your work in Git. If you want R on your own computer as well, the setup guide explains how to install it.
+- **On the course server.** You open Positron on the computer in front of you, at the university or at home, and it connects to the course server, where R and your projects are. Each assignment has its own Git repository on the server, which you copy into your home folder with `git clone` and hand in with `git push`. Each project contains its data, instructions and a setup check, and does not depend on this website. From module 6 and for the capstone you will also use GitHub. If you want R on your own computer as well, the setup guide explains how to install it.
 
 ## Assessment
 
-The course assesses independent R programming without AI assistance, code review and debugging, an agent-assisted project, and a live project defense. Browser exercises give feedback but are not graded. The [assessment page](assessment/index.qmd) has practice tasks. Your instructor will confirm the weights and how to submit your work.
+The course assesses independent R programming without AI assistance, code review and debugging, an agent-assisted project, and a live project defense. Browser exercises give feedback but are not graded. The [assessment page](assessment/index.qmd) has practice tasks. You hand in assignments by pushing them to your assignment repositories on the course server, and the capstone through a GitHub repository. Your instructor will confirm the weights.
 
 ## Getting help
 

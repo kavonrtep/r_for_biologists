@@ -1,0 +1,396 @@
+---
+title: "R, objects and vectors"
+subtitle: "Module 1 · R for Biologists"
+description: "Class slides for module 1: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    footer: "[Module 1](../01-r-fundamentals.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: default
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+## Today's question
+
+**When did a bacterial culture first exceed a threshold optical density?**
+
+```{r}
+#| echo: false
+minutes <- c(0, 30, 60, 90)
+od <- c(0.10, 0.16, 0.25, 0.38)
+plot(minutes, od, type = "b", xlab = "Time (min)", ylab = "OD600", pch = 19)
+abline(h = 0.2, lty = 2)
+```
+
+. . .
+
+By the end: say *when* — and *how precisely the data can say so*.
+
+## Plan for today
+
+1. Connect to the server, clone the assignment repository (15 min)
+2. Key ideas: predict, then run (25 min)
+3. Practice exercises (15 min)
+4. Case study in pairs (25 min)
+5. Discussion: a crossing is an interval (10 min)
+
+::: {.notes}
+Students read the Concepts guide before class. Spend time on what surprised them, not on repeating the guide.
+:::
+
+# Where code runs
+
+## R and Positron
+
+- **R**: the language and the interpreter that evaluates it
+- **Positron**: the editor that starts R and shows what it does
+- The same code runs in a terminal, on a cluster, without Positron
+
+| Area | Use it for |
+|---|---|
+| Editor | Scripts (`.R` files): the record of your analysis. **Ctrl+Enter** runs a line |
+| Console | Where R runs: trying things out |
+| Terminal | Commands for the operating system: `ls`, `git`, `Rscript` |
+
+**Discuss:** why is code typed only in the console not an analysis?
+
+## The course server
+
+```
+your computer                         course server
+┌──────────────────┐   SSH          ┌──────────────────────────┐
+│ Positron window  │ ─────────────▶ │ R, packages, your files, │
+│ web browser      │                │ Git repositories         │
+└──────────────────┘                └──────────────────────────┘
+```
+
+- Same R and packages for everyone; your files follow you
+- A file on your laptop's desktop is **not** visible to R on the server
+
+# Expressions and objects
+
+## Predict
+
+```{r}
+#| eval: false
+2 + 3 * 4
+(2 + 3) * 4
+-2 ^ 2
+log(100)
+```
+
+. . .
+
+```{r}
+#| echo: false
+2 + 3 * 4
+(2 + 3) * 4
+-2 ^ 2
+log(100)
+```
+
+`log()` is the **natural** log. Use `log10()`, `log2()` or `log(x, base = )`.
+
+## Assignment copies a value
+
+```{r}
+dish_g <- 6
+loaded_g <- 14
+leaves_g <- loaded_g - dish_g
+dish_g <- 7
+```
+
+**Predict:** what is `leaves_g` now?
+
+. . .
+
+```{r}
+leaves_g
+```
+
+Not a spreadsheet formula. Rerun the script from the top after a change.
+
+## Names are case-sensitive
+
+```{r}
+#| error: true
+OD <- 0.25
+od
+```
+
+"Object not found": a typo, different capitals, or a line that was never run.
+
+Good names say what and in which unit: `dry_mass_g`, `interval_min`, `od600`
+
+# Types and coercion
+
+## Four types
+
+```{r}
+typeof(0.25); typeof(14L); typeof("0.25"); typeof(TRUE)
+```
+
+```{r}
+#| error: true
+"14" + 1
+```
+
+Quotes make text. Numbers read from a file as text are a common cause of this error.
+
+## Predict: what type?
+
+```{r}
+#| eval: false
+c(1, "a", TRUE)
+c(1.5, TRUE, FALSE)
+sum(c(TRUE, FALSE, TRUE, TRUE))
+```
+
+. . .
+
+```{r}
+#| echo: false
+c(1, "a", TRUE)
+c(1.5, TRUE, FALSE)
+sum(c(TRUE, FALSE, TRUE, TRUE))
+```
+
+logical → integer → double → character. `sum(cond)` **counts**, `mean(cond)` gives a **proportion**.
+
+## The warning you must not ignore
+
+```{r}
+as.numeric(c("0.25", "0,31", "n.d.", " 0.4 "))
+```
+
+**Discuss:** a column of 96 readings has three entries like these. What happens to the mean, and would you notice?
+
+# Vectors
+
+## Sequences and labels: predict
+
+```{r}
+#| eval: false
+seq(0, 120, by = 30)
+rep(c("WT", "dnaA"), times = 3)
+rep(c("WT", "dnaA"), each = 3)
+```
+
+. . .
+
+```{r}
+#| echo: false
+seq(0, 120, by = 30)
+rep(c("WT", "dnaA"), times = 3)
+rep(c("WT", "dnaA"), each = 3)
+```
+
+## Element by element, and recycling
+
+```{r}
+raw_od <- c(0.14, 0.20, 0.29, 0.42)
+raw_od - 0.04
+```
+
+**Predict:**
+
+```{r}
+#| eval: false
+c(1, 2, 3, 4) * c(1, 10)
+c(1, 2, 3, 4, 5) + c(1, 10)
+```
+
+. . .
+
+```{r}
+#| echo: false
+c(1, 2, 3, 4) * c(1, 10)
+c(1, 2, 3, 4, 5) + c(1, 10)
+```
+
+A recycling warning usually means two vectors that should match do not.
+
+# Indexing
+
+## Four ways to select
+
+```{r}
+minutes <- c(0, 30, 60, 90, 120)
+od      <- c(0.05, 0.09, 0.17, 0.29, 0.45)
+od[2]                 # position (starts at 1)
+od[-1]                # all except the first
+od[od > 0.2]          # condition
+c(WT = 43, dnaA = 61)["dnaA"]   # name
+```
+
+## Parallel vectors
+
+```{r}
+od > 0.2
+minutes[od > 0.2]
+minutes[which(od > 0.2)[1]]
+```
+
+A condition computed from `od` selects the matching `minutes`.
+
+**Discuss:** what must be true about the two vectors for this to be correct?
+
+## Predict: a colleague's claim
+
+```{r}
+#| eval: false
+minutes[od > 0.2][2]
+```
+
+They report "first above 0.2 at 120 minutes". Right?
+
+. . .
+
+```{r}
+#| echo: false
+minutes[od > 0.2][2]
+```
+
+`[2]` takes the **second** time above the threshold. Read brackets from the inside out.
+
+## Boundaries and membership
+
+```{r}
+od2 <- c(0.10, 0.20, 0.35)
+od2 > 0.20
+od2 >= 0.20
+```
+
+```{r}
+strain <- c("WT", "dnaA", "WT", "recA", "dnaA", "WT")
+strain %in% c("dnaA", "recA")
+strain == c("dnaA", "recA")   # wrong, and no warning here
+```
+
+# Missing values
+
+## NA propagates
+
+```{r}
+od <- c(0.05, 0.09, NA, 0.29, 0.45)
+mean(od)
+mean(od, na.rm = TRUE)
+sum(!is.na(od))
+```
+
+```{r}
+od == NA
+is.na(od)
+```
+
+## Predict: NA in an index
+
+```{r}
+#| eval: false
+minutes[od > 0.2]
+minutes[which(od > 0.2)]
+```
+
+. . .
+
+```{r}
+#| echo: false
+minutes[od > 0.2]
+minutes[which(od > 0.2)]
+```
+
+**Discuss:** the 60-minute reading is missing. When could the culture have crossed 0.2?
+
+# Functions, help, packages, errors
+
+## Function calls
+
+```{r}
+round(3.14159, digits = 2)
+args(seq)
+```
+
+Help page: **Usage** → **Arguments** → **Value** → **Examples** (scroll to the bottom first)
+
+`?seq` · `??"standard deviation"` · `example(mean)` · F1 in Positron
+
+## Packages: install once, load each session
+
+| Step | Command | How often |
+|---|---|---|
+| Install | `install.packages("ggplot2")`, `BiocManager::install("Biostrings")` | Once per environment (done on the server) |
+| Load | `library(ggplot2)` | Every session, at the top of the script |
+| Use one function | `dplyr::filter()` | Without loading |
+
+CRAN for general packages, **Bioconductor** for bioinformatics.
+
+## Errors, warnings, messages
+
+- **Error**: stops; nothing is created
+- **Warning**: the result exists and may be wrong
+- **Message**: information
+
+**What is wrong in each line?**
+
+```{r}
+#| eval: false
+Reading
+maen(c(1, 2, 3))
+od <- c(0.1, 0.2 0.3)
+"0.25" * 2
+```
+
+# A first plot
+
+## Two curves
+
+```{r}
+#| output-location: column
+minutes <- seq(0, 240, by = 30)
+wt   <- c(0.05, 0.05, 0.09, 0.17, 0.29,
+          0.45, 0.65, 0.83, 0.98)
+dnaA <- c(0.05, 0.05, 0.05, 0.08, 0.13,
+          0.19, 0.28, 0.39, 0.50)
+plot(minutes, wt, type = "b", ylim = c(0, 1),
+     xlab = "Time (min)",
+     ylab = "OD600 (blank-corrected)")
+lines(minutes, dnaA, type = "b",
+      col = "firebrick", pch = 2)
+abline(h = 0.2, lty = 2)
+legend("topleft", c("WT", "dnaA"),
+       col = c("black", "firebrick"),
+       pch = c(1, 2), lty = 1)
+```
+
+# Case study
+
+## When does the *dnaA* mutant reach OD 0.2?
+
+Work through the [case study](case-study.qmd) in pairs. Stop at each **Predict** prompt and agree on an answer first.
+
+Questions for the discussion afterwards:
+
+1. Why does subtracting the blank move the wild-type crossing by 30 minutes?
+2. What does the missing 180-minute reading change?
+3. Why is "the mutant is 90 minutes later" not the best answer?
+4. What do three wells of one experiment tell you, and what not?
+
+# Before next week
+
+## Assignment and preparation
+
+- Finish the [practice exercises](../../exercises/growth-vectors.qmd)
+- [Assignment](assignment.qmd): commit and **push** to hand in
+
+```bash
+git add scripts/curves.R growth.png interpretation.md
+git commit -m "Find threshold crossings and plot both cultures"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 2](../02-data-structures.qmd): data frames and reading files. Read its Concepts guide before class.

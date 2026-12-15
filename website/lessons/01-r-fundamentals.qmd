@@ -2,7 +2,7 @@
 title: "R, objects and vectors"
 lesson_id: r-fundamentals
 description: "How R evaluates code, how values are stored in vectors and selected by position, name and condition, and how to report when a culture crossed a threshold."
-minutes: 315
+minutes: 270
 module: true
 prerequisites: []
 objectives:
@@ -18,7 +18,7 @@ status: review
 
 **When did a bacterial culture first exceed a threshold optical density?** This module teaches the foundations of R through that question: how R evaluates what you type, how measurements are stored in vectors, and how to select the readings that meet a condition. By the end you will compare a wild-type strain with a replication mutant, and report not only *when* each crossed the threshold, but how precisely the data can say so.
 
-You need no previous programming experience. You can do the Concepts guide, the practice and the case study in your browser. For the assignment you need the [connection to the course server](../setup/index.qmd).
+You need no previous programming experience. You can do the Concepts guide, the practice and the case study in your browser. For the assignment you need the [connection to the course server](../setup/index.qmd), which we set up together in the first class.
 
 ## Parts of this module
 
@@ -31,22 +31,27 @@ Every idea in the module, explained with examples you can run and change. About 
 ::: {}
 **2 · [Practice](../exercises/growth-vectors.qmd)**
 
-Fifteen browser exercises with instant feedback: predict, fill in, write, debug and audit. About 45 min.
+Fifteen browser exercises with instant feedback: predict, fill in, write, debug and audit. About 45 min, partly in class.
 :::
 ::: {}
 **3 · [Case study](01-r-fundamentals/case-study.qmd)**
 
-When does a *dnaA* mutant start to grow? Blank correction, threshold crossings, a missing reading. About 30 min.
+When does a *dnaA* mutant start to grow? Blank correction, threshold crossings, a missing reading. Worked through in class.
 :::
 ::: {}
 **4 · [Assignment](01-r-fundamentals/assignment.qmd)**
 
-Compare two growth curves in a project on the server, save a figure, and make your first Git commits. About 90 min.
+Compare two growth curves in your assignment repository on the server, save a figure, and hand in with `git push`. About 90 min.
 :::
 ::: {}
 **5 · [Summary](01-r-fundamentals/summary.qmd)**
 
 Cheat sheet, common error messages, and a self-check list.
+:::
+::: {}
+**6 · [Slides](01-r-fundamentals/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
 :::
 :::
 
@@ -54,9 +59,9 @@ Cheat sheet, common error messages, and a self-check list.
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the [Concepts guide](01-r-fundamentals/concepts.qmd) and run its examples. Do the first three [practice exercises](../exercises/growth-vectors.qmd). Write down anything that surprised you. If you have received your server key, [set up the connection](../setup/index.qmd#connect). | 75 min |
-| **In class** | Questions from the Concepts guide (10 min). Connect to the server and work in a script: predict and debug short examples together (20 min). Practice exercises on your own (25 min). Case study steps 1–3 in pairs (20 min). Discussion: why is a crossing an interval, and what does the missing reading change? (15 min) | 90 min |
-| **After class** | Finish the practice exercises and the case study. Do the [assignment](01-r-fundamentals/assignment.qmd) and commit it. Check yourself with the [summary](01-r-fundamentals/summary.qmd). | 2.5 hours |
+| **Before class** | [Create a GitHub account](../setup/index.qmd#github) if you do not have one. Read the [Concepts guide](01-r-fundamentals/concepts.qmd) and run its examples. Write down anything that surprised you. If you have received your server key, [set up the connection](../setup/index.qmd#connect). | 60 min |
+| **In class** | Connect to the server, clone the assignment repository and open it in Positron (15 min). Discussion of the key ideas with the [slides](01-r-fundamentals/slides.qmd): predict and debug short examples (25 min). First practice exercises on your own (15 min). [Case study](01-r-fundamentals/case-study.qmd) in pairs (25 min). Discussion: why is a crossing an interval, and what does the missing reading change? (10 min) | 90 min |
+| **After class** | Finish the [practice exercises](../exercises/growth-vectors.qmd). Do the [assignment](01-r-fundamentals/assignment.qmd) and push it. Check yourself with the [summary](01-r-fundamentals/summary.qmd). | 2 hours |
 
 ## A first look
 
