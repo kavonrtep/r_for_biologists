@@ -1,13 +1,80 @@
-@media (max-width: 575.98px) {
-  main .table {
-    overflow-wrap: anywhere;
-  }
+/* Course design "Herbarium": leaf green, sage panels, marigold accent, Literata headings.
+   Loaded by every page (live-html pages name it in their own front matter). */
+@import url("https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Source+Sans+3:wght@400;600;700&display=swap");
 
-  main :not(pre) > code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
+:root {
+  --leaf: #1e4d33;
+  --leaf-2: #2f6b48;
+  --sage: #eef3ec;
+  --sage-2: #dfe8dc;
+  --marigold: #d9822b;
+  --ink: #1d2420;
+  --bs-body-font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  --bs-link-color: var(--leaf-2);
+  --bs-link-color-rgb: 47, 107, 72;
+  --bs-link-hover-color: var(--leaf);
 }
+
+body { color: var(--ink); font-size: 1.0625rem; }
+h1, h2, h3, h4, .title, .navbar-title {
+  font-family: "Literata", Georgia, serif;
+  font-weight: 650;
+  color: var(--leaf);
+  letter-spacing: -0.01em;
+}
+h2 { border-bottom: 1px solid var(--sage-2) !important; padding-bottom: 0.3rem; }
+
+/* Navigation */
+.navbar { background: var(--leaf) !important; }
+.navbar .navbar-title, .navbar .nav-link, .navbar .bi { color: #f3f7f1 !important; }
+.navbar .nav-link.active, .navbar .nav-link:hover { color: #ffd59c !important; }
+#quarto-sidebar { background: #f8faf7; }
+.sidebar-link.active, .sidebar-item-container .active {
+  color: var(--leaf) !important;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--marigold);
+  padding-left: 0.4rem;
+}
+.nav-footer { background: var(--leaf); color: var(--sage-2); }
+.nav-footer a { color: #ffd59c; }
+
+/* Title block and lesson context */
+#title-block-header {
+  background: var(--sage);
+  margin: 0 0 1.25rem;
+  padding: 1.25rem 1.25rem 0.9rem;
+  border-radius: 0.5rem;
+}
+#title-block-header .title { font-size: 2.4rem; }
+.subtitle { color: var(--leaf-2); font-weight: 600; }
+#lesson-context {
+  background: #fff;
+  border: 1px solid var(--sage-2);
+  border-left: 4px solid var(--marigold);
+  border-radius: 0.4rem;
+  padding: 0.75rem 1rem;
+}
+
+/* Callouts, tables and code */
+.callout {
+  border: 0 !important;
+  border-left: 4px solid var(--leaf-2) !important;
+  background: var(--sage) !important;
+  border-radius: 0.4rem !important;
+}
+.callout .callout-header { background: transparent !important; }
+.table thead th { background: var(--sage); color: var(--leaf); border-bottom: 2px solid var(--leaf-2); }
+div.sourceCode, pre.sourceCode {
+  background: #f6f8f4 !important;
+  border: 1px solid var(--sage-2);
+  border-radius: 0.4rem;
+}
+:not(pre) > code { color: #6b3d12; background: #fbf3ea; padding: 0.05em 0.3em; border-radius: 0.25em; }
+
+/* Quarto Live exercise editors */
+.exercise-editor { border-color: var(--sage-2) !important; border-radius: 0.5rem !important; overflow: hidden; }
+.exercise-editor .card-header { background: var(--sage) !important; color: var(--leaf); font-weight: 600; }
+.btn-primary { background: var(--leaf-2) !important; border-color: var(--leaf-2) !important; }
 
 /* Competency labels in Concepts guides: [Write]{.level-w} [Read]{.level-r} [Aware]{.level-a} */
 .level-w, .level-r, .level-a {
@@ -20,9 +87,9 @@
   vertical-align: middle;
   text-transform: uppercase;
 }
-.level-w { background: #1b6e3a; color: #fff; }
-.level-r { background: #1f5f99; color: #fff; }
-.level-a { background: #e9ecef; color: #343a40; border: 1px solid #adb5bd; }
+.level-w { background: var(--leaf); color: #fff; }
+.level-r { background: #3d6f8f; color: #fff; }
+.level-a { background: var(--sage); color: var(--leaf); border: 1px solid var(--sage-2); }
 
 /* Module part navigation on hub pages */
 .module-parts {
@@ -31,9 +98,12 @@
   gap: 0.75rem;
   margin: 1rem 0 1.5rem;
 }
-.module-parts > div {
-  border: 1px solid #dee2e6;
-  border-radius: 0.375rem;
-  padding: 0.75rem 1rem;
-}
+.module-parts > div { background: var(--sage); border-radius: 0.6rem; padding: 1rem 1.1rem; }
 .module-parts p { margin-bottom: 0.25rem; }
+.module-parts strong a { color: var(--leaf); font-family: "Literata", Georgia, serif; }
+
+@media (max-width: 575.98px) {
+  main .table { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+  #title-block-header .title { font-size: 2rem; }
+}

@@ -7,7 +7,7 @@ format:
     slide-number: true
     footer: "[Module 1](../01-r-fundamentals.qmd) · [Concepts guide](concepts.qmd)"
     code-line-numbers: false
-    theme: default
+    theme: [default, ../../slides.scss]
     width: 1280
     height: 760
 execute:
