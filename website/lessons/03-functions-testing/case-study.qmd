@@ -25,6 +25,13 @@ This case study turns a gene-by-sample count table into a list of salt-responsiv
 
 A colleague grew *Arabidopsis thaliana* seedlings in hydroponics and moved half of them to 150 mM NaCl for 6 hours. Root RNA from four control and four salt-treated pools was sequenced, and the reads were counted per gene. You receive a table with one row per gene and one column per sample. To keep the table small, it holds 300 genes. The counts are simulated for this course, but they have the properties of real counts.
 
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/salt_counts.csv")
+```
+
 > Which genes change their expression after salt treatment?
 
 There is a built-in check. Six of the genes are well-known markers of salt and drought stress: *RD29A*, *RD29B*, *P5CS1*, *RAB18*, *COR15A* and *KIN1*. They are induced by salt in essentially every published experiment. An analysis that does not find them all as "up" is wrong, however clean its code looks. Such known answers are called **positive controls**.

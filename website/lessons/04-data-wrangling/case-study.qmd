@@ -45,6 +45,15 @@ You receive three files:
 | `plants.csv` | one plant | `plant`, `tray`, `genotype`, `treatment` |
 | `genotypes.csv` | one genotype (supposedly) | `genotype`, `gene`, `locus`, `role`, `seed_lot` |
 
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/rosette_areas.csv")
+preview_csv("data/plants.csv")
+preview_csv("data/genotypes.csv")
+```
+
 The plan: check the keys, reshape the areas to one row per plant and date, join the plant and genotype information, summarise, and compare. After every step that can change the number of rows, there is a check of what that number must be.
 
 ## Step 1: read the tables and say what a row is
