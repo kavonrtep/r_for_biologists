@@ -228,29 +228,29 @@ Written in the full module contract on 16 December 2026 (B26) and waiting for th
 
 ### 06 · Projects, Git, the command line and reports (infrastructure module)
 
-Question thread: can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?
+Built 16 December 2026 ([review note](reviews/module-06.md)). Question thread: can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| Project layout: `data/raw`, `data/derived`, `R/`, `scripts/`, `results/`, `README` | W | ◐ | LP | |
-| The shell: what a terminal is; `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`; absolute vs relative paths; `~`; tab completion | W | — | — | Prerequisite for agents, Git and CLI scripts. |
-| Programs, arguments, standard output and error, exit codes; `PATH` | R | — | L08 | |
-| SSH: client and server, key pairs and passphrases, `authorized_keys`, `~/.ssh/config`, host fingerprints; creating your own key on each device; port forwarding to preview an app | R | — | — | Students replace the instructor-issued key with their own. Also used for GitHub in E4 and for HPC clusters. |
-| Git model: working tree, staging area, commit, history as snapshots; what a hash is | R | ◐ | LP | Explain with a diagram. |
-| Git commands: `status`, `add`, `commit`, `log`, `diff`, `restore`, `show` | W | ◐ | LP | |
-| Writing good commit messages; small commits | W | ◐ | LP | |
-| `.gitignore`; what not to commit (data, secrets, outputs) | W | — | — | |
-| Branches and merging (concept); remotes, `clone`, `push`, `pull` | R | — | — | Students have cloned, pushed and pulled assignment repositories since module 01; 06 explains the model behind it. Full workflow is in E4. |
-| GitHub: connecting an account with your own SSH key; a private repository shared with the instructor for the capstone | W | — | — | Students registered before module 01. |
-| Recovering from mistakes: undo a change, go back to a commit | R | — | — | |
-| Command-line R scripts: `Rscript`, shebang, `commandArgs()`, `optparse`, validating arguments, writing outputs, progress messages | W (`commandArgs`), R (`optparse`) | ◐ | L08 | |
-| Quarto: YAML header, Markdown, code chunks, chunk options, inline code, figures, tables (`kable`), rendering, caching | W | ◐ | L08 | |
-| Quarto from the command line; parameters | R | — | L08 | |
-| R library paths; where packages live; `sessionInfo()` | R | — | — | |
-| `renv`: init, snapshot, restore; what the lockfile does and does not pin | R | ◐ | — | |
-| Conda environments for R and system tools | A | ◐ | — | Matches the course setup. |
+| Project layout: `data/raw`, `data/derived`, `R/`, `scripts/`, `results/`, `README` | W | ✓ | LP | |
+| The shell: what a terminal is; `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`; absolute vs relative paths; `~`; tab completion | W | ✓ | — | Prerequisite for agents, Git and CLI scripts. |
+| Programs, arguments, standard output and error, exit codes; `PATH` | R | ✓ | L08 | |
+| SSH: client and server, key pairs and passphrases, `authorized_keys`, `~/.ssh/config`, host fingerprints; creating your own key on each device; port forwarding to preview an app | R | ✓ | — | Students replace the instructor-issued key with their own. Also used for GitHub in E4 and for HPC clusters. |
+| Git model: working tree, staging area, commit, history as snapshots; what a hash is | R | ✓ | LP | Explain with a diagram. |
+| Git commands: `status`, `add`, `commit`, `log`, `diff`, `restore`, `show` | W | ✓ | LP | |
+| Writing good commit messages; small commits | W | ✓ | LP | |
+| `.gitignore`; what not to commit (data, secrets, outputs) | W | ✓ | — | |
+| Branches and merging (concept); remotes, `clone`, `push`, `pull` | R | ✓ | — | Students have cloned, pushed and pulled assignment repositories since module 01; 06 explains the model behind it. Full workflow is in E4. |
+| GitHub: connecting an account with your own SSH key; a private repository shared with the instructor for the capstone | W | ✓ | — | Students registered before module 01. |
+| Recovering from mistakes: undo a change, go back to a commit | R | ✓ | — | |
+| Command-line R scripts: `Rscript`, shebang, `commandArgs()`, `optparse`, validating arguments, writing outputs, progress messages | W (`commandArgs`), R (`optparse`) | ✓ | L08 | |
+| Quarto: YAML header, Markdown, code chunks, chunk options, inline code, figures, tables (`kable`), rendering, caching | W | ✓ | L08 | |
+| Quarto from the command line; parameters | R | ✓ | L08 | |
+| R library paths; where packages live; `sessionInfo()` | R | ✓ | — | |
+| `renv`: init, snapshot, restore; what the lockfile does and does not pin | R | ✓ | — | |
+| Conda environments for R and system tools | A | ✓ | — | Matches the course setup. |
 | Clean-session reproducibility; no `setwd()`, no `rm(list = ls())`; avoid saving the workspace | W | ✓ | — | |
-| *Thread:* `AGENTS.md` and README as project context for people and agents | R | ◐ | LP | |
+| *Thread:* `AGENTS.md` and README as project context for people and agents | R | ✓ | LP | |
 
 ### 07 · Working with coding agents
 
