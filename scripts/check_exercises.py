@@ -21,7 +21,8 @@ grade <- function(id, label, setup, code, check) {
   out <- tryCatch({
     exprs <- parse(text = code)
     res <- NULL
-    for (e in exprs) res <- withVisible(eval(e, env))$value
+    # Printed output of the code is discarded: stdout carries the grading lines.
+    for (e in exprs) utils::capture.output(res <- withVisible(eval(e, env))$value)
     chk <- new.env(parent = globalenv())
     assign(".result", res, chk); assign(".envir_result", env, chk); assign(".user_code", code, chk)
     g <- eval(parse(text = check), chk)

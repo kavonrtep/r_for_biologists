@@ -1,0 +1,94 @@
+---
+title: "Projects, Git, the command line and reports"
+lesson_id: reproducible-projects
+description: "Organise an analysis as a project; work in the shell; run R scripts with command-line arguments; record and repair a project's history with Git; share it through remotes, SSH keys and GitHub; and write Quarto reports whose numbers are computed when they are rendered."
+minutes: 270
+module: true
+prerequisites:
+  - visualization
+objectives:
+  - Lay out a project with read-only raw data and folders that scripts rebuild, and write every path relative to the project folder.
+  - Move around in the shell, tell absolute from relative paths, and find the cause of a wrong path from the error message.
+  - Run R scripts with `Rscript --vanilla` from the project folder, read and check command-line arguments, and explain exit codes.
+  - Record a project's history with small Git commits, read diffs, ignore files that are rebuilt, and restore a damaged file.
+  - Explain clone, push, pull and branches, and connect to GitHub with your own SSH key.
+  - Write a Quarto report with chunk options, a table, a captioned figure and rounded inline numbers, render it from the terminal, and record the software with `sessionInfo()`.
+status: review
+---
+
+**Can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?** Modules 1 to 5 taught the analysis. This module is about everything around it: where the files live, how a script is started, how changes are recorded and undone, and how the numbers get into a report without being copied by hand. By the end you will take a messy folder, the kind that every lab has, and turn it into a project that anyone can rebuild from a fresh clone with the commands in its README.
+
+You need [module 5](05-visualization.qmd). This module works mostly in a **terminal**: in Positron, or in an SSH session on the [course server](../setup/index.qmd). The Concepts guide and the practice also run R in your browser.
+
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](06-reproducible-projects/concepts.qmd)**
+
+Project layout, the shell, paths, clean sessions, command-line scripts, Git from snapshots to recovery, remotes and SSH keys, Quarto reports, and recording the software. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/project-checks.qmd)**
+
+Eighteen browser exercises with instant feedback, from fixing a wrong path to predicting what a commit contains, plus terminal exercises. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](06-reproducible-projects/case-study.qmd)**
+
+Can a fresh copy rebuild the plant-visits report? Fix a wrong path, read a diff, restore a damaged raw file, ignore the outputs, and rebuild everything from the README. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](06-reproducible-projects/assignment.qmd)**
+
+Nitrogen and leaf chlorophyll in four wheat lines: from `analysis_FINAL_v2.R` to a project with command-line arguments, a Quarto report and a fresh-clone check. About 2 hours.
+:::
+::: {}
+**5 · [Summary](06-reproducible-projects/summary.qmd)**
+
+Cheat sheet, a checklist for a reproducible project, messages to recognise, and a self-check list.
+:::
+::: {}
+**6 · [Slides](06-reproducible-projects/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](06-reproducible-projects/concepts.qmd) and run its examples. Open a terminal and try `pwd`, `ls` and `cd` in your home folder. If you do not have a GitHub account yet, [create one](../setup/index.qmd#github). | 60 min |
+| **In class** | Clone the `06-nitrogen-spad` repository; questions about module 5 (10 min). Discussion of the key ideas with the [slides](06-reproducible-projects/slides.qmd): predict what each command does (30 min). [Practice exercises](../exercises/project-checks.qmd) on your own (15 min). [Case study](06-reproducible-projects/case-study.qmd) in pairs, in the terminal (25 min). Discussion: what must a README contain? (10 min) | 90 min |
+| **After class** | Finish the **core** [practice exercises](../exercises/project-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](06-reproducible-projects/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](06-reproducible-projects/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
+
+## A first look
+
+The module builds towards a script like this one: it takes its inputs from the command line, checks them, says what it did, and writes its outputs where the project's layout says, so that `Rscript --vanilla` can run it from a fresh clone.
+
+```r
+read_arguments <- function(args) {
+  if (length(args) == 0) args <- c("data/raw/heights.tsv", "results")
+  if (length(args) != 2) stop("Usage: Rscript scripts/change.R heights.tsv outdir", call. = FALSE)
+  if (!file.exists(args[1])) stop("Input not found: ", args[1], call. = FALSE)
+  list(heights = args[1], outdir = args[2])
+}
+
+# In a script: args <- read_arguments(commandArgs(trailingOnly = TRUE))
+heights_file <- tempfile(fileext = ".tsv")
+writeLines(c("plant\tday_0\tday_7", "P01\t5\t7", "P02\t6\t7", "P03\t8\t11"), heights_file)
+args <- read_arguments(c(heights_file, file.path(tempdir(), "results")))
+
+heights <- read.delim(args$heights)
+heights$change_cm <- heights$day_7 - heights$day_0
+dir.create(args$outdir, recursive = TRUE, showWarnings = FALSE)
+write.csv(heights, file.path(args$outdir, "change.csv"), row.names = FALSE)
+message("Wrote change.csv: ", nrow(heights), " plants, mean change ",
+        round(mean(heights$change_cm), 1), " cm")
+# Wrote change.csv: 3 plants, mean change 2 cm
+```
+
+## Where this leads
+
+[Module 7](../index.qmd#course-map) works with coding agents, and everything here becomes a safety net: commit before every agent session, read the agent's changes with `git diff`, restore what it broke, and give it a README and `AGENTS.md` as context. Module 8 analyses the plant-visit changes as paired data and reports them in a Quarto report like the one in the case study. The command-line script returns in the R packages module (11), where it becomes a package with tests, and the capstone project lives in a private GitHub repository that a fresh clone must be able to rebuild.

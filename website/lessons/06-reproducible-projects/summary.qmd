@@ -1,0 +1,127 @@
+---
+title: "Summary: projects, Git, the command line and reports"
+subtitle: "Module 6 · Summary"
+description: "Cheat sheet of the shell, Git, command-line R and Quarto from module 6, a checklist for a reproducible project, messages to recognise, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### The shell
+
+| Command | What it does | Level |
+|---|---|---|
+| `pwd`, `ls`, `ls -l`, `cd DIR`, `cd ..`, `cd ~` | Where am I, what is here, move around | [Write]{.level-w} |
+| `mkdir -p DIR`, `cp FROM TO`, `mv FROM TO`, `rm FILE`, `rm -r DIR` | Make, copy, move or rename, delete (no recycle bin) | [Write]{.level-w} |
+| **Tab**, **↑** | Complete names; recall earlier commands | [Write]{.level-w} |
+| `/home/jana/x` vs `data/raw/x`; `.`, `..`, `~` | Absolute and relative paths | [Write]{.level-w} |
+| `PROGRAM -o --option ARGUMENT`, `--help`, `man` | Anatomy of a command; built-in help | [Read]{.level-r} |
+| `>`, `2>`, `echo $?` | Redirect output and errors; exit status of the last command (0 = success) | [Read]{.level-r} |
+| `echo $PATH`, `which Rscript` | Where the shell looks for programs; which one it found | [Read]{.level-r} |
+| `chmod -w FILE`, `chmod +x FILE` | Make read-only; make executable | [Read]{.level-r} |
+
+### R in a project and on the command line
+
+| Code | What it does | Level |
+|---|---|---|
+| `getwd()`, `list.files("data", recursive = TRUE)`, `file.exists()` | Find out why a path fails | [Write]{.level-w} |
+| `file.path("data", "raw", "plots.csv")`, `basename()`, `dirname()` | Build and take apart paths | [Write]{.level-w} |
+| `Rscript --vanilla scripts/x.R` | Run a script in a fresh session, from the project folder | [Write]{.level-w} |
+| `args <- commandArgs(trailingOnly = TRUE)` | Arguments after the script name, as text | [Write]{.level-w} |
+| `stop("Usage: ...", call. = FALSE)`, `message()` | Clear error; progress to standard error | [Write]{.level-w} |
+| `dir.create(outdir, recursive = TRUE, showWarnings = FALSE)` | Make the output folder | [Write]{.level-w} |
+| `#!/usr/bin/env Rscript` | Shebang: run the file as a program after `chmod +x` | [Read]{.level-r} |
+| `optparse::make_option()`, `parse_args(..., positional_arguments = TRUE)` | Named options, defaults, `--help`, any number of files | [Read]{.level-r} |
+| `.libPaths()`, `packageVersion()`, `sessionInfo()` | Where packages live; which versions are used | [Read]{.level-r} |
+| `renv::init()`, `snapshot()`, `restore()` | Record and restore a project's package versions | [Read]{.level-r} |
+| `conda activate r-course`, `conda env export` | Use and record the course environment | [Aware]{.level-a} |
+
+### Git
+
+| Command | What it does | Level |
+|---|---|---|
+| `git init`, `git clone URL` | Start a repository; copy one with its history | [Write]{.level-w} |
+| `git status` (`--short`: `M` modified, `??` untracked) | What changed and what is staged | [Write]{.level-w} |
+| `git add FILE`, `git commit -m "Do one thing"` | Stage and record one logical change | [Write]{.level-w} |
+| `git diff`, `git diff --staged` | Read the change before you commit | [Write]{.level-w} |
+| `git log --oneline`, `git show HASH` | History; one commit | [Write]{.level-w} |
+| `git mv`, `git rm`, `git rm --cached` | Move, delete, stop tracking but keep the file | [Write]{.level-w} |
+| `git restore FILE` | Discard unstaged changes: back to the committed version | [Write]{.level-w} |
+| `.gitignore`: `results/`, `*.png`, `.RData` | Files Git should not track | [Write]{.level-w} |
+| `git push`, `git pull`, `git remote -v` | Exchange commits with a remote | [Read]{.level-r} |
+| `git restore --staged`, `git restore --source=HASH FILE`, `git revert HASH` | Unstage; bring back an old version; undo a commit with a new one | [Read]{.level-r} |
+| `git switch -c NAME`, merge, conflict | Branches (used in E4) | [Read]{.level-r} |
+| `ssh-keygen -t ed25519`, `~/.ssh/config`, `ssh -L 8000:localhost:8000` | Your own key pair; host shortcuts; port forwarding | [Read]{.level-r} |
+
+### Quarto
+
+| Syntax | What it does | Level |
+|---|---|---|
+| YAML header: `title`, `author`, `date`, `format: html`, `embed-resources: true` | Document settings | [Write]{.level-w} |
+| `## Heading`, `*italic*`, `**bold**`, `- item`, `[text](url)` | Markdown | [Write]{.level-w} |
+| ```` ```{r} ```` with `#| echo: false`, `#| include: false`, `#| eval: false` | Chunks and what they show | [Write]{.level-w} |
+| `#| label: fig-x`, `#| fig-cap:`, `@fig-x` | Captioned, numbered figures and cross-references | [Write]{.level-w} |
+| `` `r round(x, 1)` `` | Computed, rounded numbers in the text | [Write]{.level-w} |
+| `knitr::kable(d, digits =, col.names =)` | Formatted tables | [Write]{.level-w} |
+| `quarto render report.qmd`, `--to pdf`, `quarto preview` | Render from the terminal | [Write]{.level-w} |
+| `#| cache: true`, `#| layout-ncol: 2` | Reuse slow results; figures side by side | [Read]{.level-r} |
+| `params:` in YAML, `params$line`, `quarto render -P line:WL-101` | Parameterised reports | [Read]{.level-r} |
+
+## A checklist for a reproducible project
+
+- [ ] Raw data are in `data/raw/`, unchanged, and their origin is written in a README.
+- [ ] Every path in the code is relative to the project folder.
+- [ ] No `setwd()`, no `rm(list = ls())`, no saved workspace.
+- [ ] Each script runs with `Rscript --vanilla` from the project folder, and stops with a clear message when an input is missing.
+- [ ] The README lists the software and the exact commands, in order, that rebuild every result, with the numbers to expect.
+- [ ] Every number in the report is computed by inline code; the report ends with `sessionInfo()`.
+- [ ] Outputs, secrets and large data are not committed; `.gitignore` says so.
+- [ ] The history consists of small commits with messages that say what each does.
+- [ ] A fresh clone, following only the README, rebuilds everything.
+
+## Messages you should recognise
+
+| Message | What it usually means |
+|---|---|
+| `cannot open file 'data/x.csv': No such file or directory` | There is no file at that path *from the working directory*. Check `getwd()` and `list.files()`. |
+| `'data/x.tsv' does not exist in current working directory` | The same, from `readr`. |
+| `cannot change working directory` | A `setwd()` to a folder that exists only on someone else's computer. Remove it. |
+| `bash: cd: data: No such file or directory` | You are not where you think: `pwd`, `ls`. |
+| `Rscript: command not found` | The shell does not find R on `PATH`; activate the course environment. |
+| `Execution halted`, exit status 1 | The script stopped with an error; read the lines above it. |
+| `fatal: not a git repository` | You are outside the project folder, or `git init` was never run. |
+| `nothing added to commit but untracked files present` | You forgot `git add`. |
+| `Author identity unknown` | Set `git config --global user.name` and `user.email` once. |
+| `! [rejected] main -> main (fetch first)` | The remote has commits that you do not have: `git pull`, check, then push. |
+| `Permission denied (publickey)` | The server does not have your public key, or SSH offers the wrong key. |
+| `Error in ... : object 'x' not found` while rendering | The report uses an object that exists only in your console; create it in the `.qmd`. |
+
+## Can you…?
+
+- [ ] Lay out a project and say which folders can be deleted and rebuilt. ([Concepts](concepts.qmd#a-project-is-a-folder-with-rules))
+- [ ] Move around in the shell and tell absolute from relative paths. ([Concepts](concepts.qmd#the-shell-a-first-session))
+- [ ] Find the cause of a wrong relative path in R. ([Concepts](concepts.qmd#paths-in-r-and-the-working-directory), [Case study](case-study.qmd#step-2-run-the-readme-commands))
+- [ ] Explain why `rm(list = ls())` does not make a clean session, and test a script with `Rscript --vanilla`. ([Concepts](concepts.qmd#a-clean-session-every-time))
+- [ ] Explain arguments, standard output and error, exit codes and `PATH`. ([Concepts](concepts.qmd#programs-arguments-and-exit-codes))
+- [ ] Read and check command-line arguments in a script, and know when to use `optparse`. ([Concepts](concepts.qmd#r-scripts-on-the-command-line))
+- [ ] Explain the working tree, the staging area and a commit hash. ([Concepts](concepts.qmd#git-snapshots-of-a-project))
+- [ ] Use `status`, `add`, `commit`, `diff`, `log` and `restore`, and write a commit message that says what the commit does. ([Concepts](concepts.qmd#everyday-git-commands), [Case study](case-study.qmd#step-3-fix-the-path-and-read-the-diff))
+- [ ] Decide what to ignore, and stop tracking a committed output. ([Concepts](concepts.qmd#what-not-to-commit-.gitignore))
+- [ ] Recover a damaged file and an old version. ([Concepts](concepts.qmd#going-back-recovering-from-mistakes), [Case study](case-study.qmd#step-6-damage-a-raw-file-and-get-it-back))
+- [ ] Explain clone, push, pull and branches, and connect to GitHub with your own SSH key. ([Concepts](concepts.qmd#remotes-clone-push-and-pull-branches), [Concepts](concepts.qmd#ssh-keys-and-github))
+- [ ] Write a Quarto report with chunk options, rounded inline numbers, a captioned figure and a table, and render it from the terminal. ([Concepts](concepts.qmd#quarto-reports))
+- [ ] Say what `sessionInfo()`, Conda and `renv` record, and what they do not. ([Concepts](concepts.qmd#where-packages-live-library-paths-and-sessioninfo), [Concepts](concepts.qmd#renv-package-versions-for-one-project))
+- [ ] Prove that a project rebuilds from a fresh clone. ([Case study](case-study.qmd#step-8-the-real-test))
+
+## Further reading
+
+- *R for Data Science* (2nd edition), chapters [Workflow: scripts and projects](https://r4ds.hadley.nz/workflow-scripts) and [Quarto](https://r4ds.hadley.nz/quarto). Projects, paths and reports from the R side.
+- Bryan, [*Happy Git and GitHub for the useR*](https://happygitwithr.com) (free online). Git and GitHub for R users, with installation help and recovery recipes.
+- The Software Carpentry lessons [The Unix Shell](https://swcarpentry.github.io/shell-novice/) and [Version Control with Git](https://swcarpentry.github.io/git-novice/). Hands-on introductions written for researchers.
+- Wilson et al. (2017), [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510), *PLoS Computational Biology* 13: e1005510. Project layout, data management and version control in a few pages.
+- The [Quarto guide](https://quarto.org/docs/guide/) for documents, chunk options, cross-references and parameters, and the [renv website](https://rstudio.github.io/renv/).
+
+## Sources
+
+This module was rewritten for this course. It covers the topics of the original course's lecture *R Markdown, Quarto and command-line scripts* (document structure, chunk options, inline code, `kable`, caching, rendering from the terminal; `commandArgs()`, `optparse`, positional arguments, output files and progress messages) and the project, README and version-control parts of the original agentic-coding project ([original lectures](../../reference/original-lessons.qmd)). The original assignment, a command-line script for assembly statistics, continues in the [R packages module](../11-r-packages.qmd) (assembly workshop). The shell, Git recovery, `.gitignore`, SSH keys and `renv` are new. All data in this module are invented or simulated for teaching.

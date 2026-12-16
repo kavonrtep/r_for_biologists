@@ -118,7 +118,7 @@ After rendering your report, ask why pairing can change the standard deviation e
 
 ## Report the visit study
 
-Use the validated visit CSV and the figure from module 5. Match by plant before subtracting. With the provided table, an `NA` in either visit carries through to the plant's difference. Keep the incomplete plant in the table so the report can state how many plants contributed to the paired estimate. [Prepare the data](05-visualization.qmd#plot-the-same-plants-across-visits) · [Plot the visits](05-visualization.qmd#plot-the-same-plants-across-visits)
+Use the validated visit CSV and the figure from module 5. Match by plant before subtracting. With the provided table, an `NA` in either visit carries through to the plant's difference. Keep the incomplete plant in the table so the report can state how many plants contributed to the paired estimate. [Prepare the data](05-visualization.qmd#plot-the-same-plants-across-visits) · [Plot the visits](05-visualization.qmd#plot-the-same-plants-across-visits) · [The visit project of module 6](06-reproducible-projects/case-study.qmd), which rebuilds the table, the figure and a report from the raw files
 
 ```{.r}
 visits <- read.csv("plant-visits-long.csv", colClasses = c(plant = "character"))

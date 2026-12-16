@@ -1,0 +1,630 @@
+---
+title: "Concepts: projects, Git, the command line and reports"
+subtitle: "Module 6 · Concepts guide"
+description: "Organise an analysis as a project; use the shell and paths; run R scripts from the command line with arguments; record the history of a project with Git and recover from mistakes; share it through remotes, SSH keys and GitHub; write Quarto reports whose numbers are computed when they are rendered; and record the software an analysis needs."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages:
+    - knitr
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Modules 1 to 5 taught you to analyse data in R. This module is about everything around the analysis that decides whether anyone can trust it and run it again: where the files live, how a script is started, how changes are recorded, and how the numbers get into a report. The question behind every section is: *can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?* Allow about an hour.
+
+As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. Two kinds of code appear here. **R code boxes** run in your browser and share one R session, as in earlier modules. **Terminal commands** (in grey boxes starting with `$`) do not run in the browser: they are typed in a terminal, for example in Positron or in an SSH session on the course server. Try them there; the [case study](case-study.qmd) walks through them step by step.
+
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
+## A project is a folder with rules
+
+[Write]{.level-w}
+
+**What.** A *project* is one folder that holds everything an analysis needs: the data, the code, the results and a description. A common layout:
+
+```text
+nitrogen-trial/
+├── README.md          what this is and how to rerun it
+├── data/
+│   ├── raw/           files as they arrived; never edited
+│   └── derived/       tables made by scripts; can be deleted and rebuilt
+├── R/                 functions used by several scripts
+├── scripts/           scripts that run one step each
+├── results/           figures and tables made by scripts
+└── report.qmd         the report; its numbers are computed when it is rendered
+```
+
+**Why.** The layout answers three questions without anyone having to ask you: where the original data are, which files can be rebuilt, and what to run. Every path in the code is written *relative to the project folder* (`data/raw/plots.csv`), so the project works wherever it is copied.
+
+**The rule that matters most.** Files in `data/raw/` are **read-only**: a script reads them and writes its output somewhere else. If a script overwrites a raw file and has a bug, the original data are gone. On Linux you can enforce the rule with `chmod -w data/raw/*`, which removes the permission to write.
+
+**When it fails.** A folder called `analysis/` with `data.csv`, `data_new.csv`, `data_new_FINAL.csv`, `script.R`, `script_v2.R` and `plot.png` has no rules: nobody, including you in six months, knows which data file the plot came from. There is no single correct layout; the module 1–5 starters, an R package (module 11) and a Quarto website all look different. What matters is that the layout is written down in the README and the code follows it.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: you made a corrected copy of a raw file by hand, because one sample was mislabelled. Where should the correction live?
+
+In a script that reads the raw file, applies the correction with a comment explaining it, and writes the result to `data/derived/`. The raw file stays as it arrived, and the correction is visible, repeatable and reviewable, as in the module 2 case study.
+:::
+
+## The shell: a first session
+
+[Write]{.level-w}
+
+**What.** A *terminal* is a window where you type commands; the program that reads and runs them is the *shell* (on the course server and on most Linux and macOS computers, `bash`). The shell shows a *prompt*, here `$`, and waits. Every command works in a *current directory*, just like R's working directory.
+
+```sh
+$ pwd                      # print working directory: where am I?
+/home/jana
+$ ls                       # list the files here
+nitrogen-trial  notes.txt
+$ cd nitrogen-trial        # change directory
+$ ls -l data/raw           # list with details (size, date, permissions)
+-r--r--r-- 1 jana jana  2210 Jun 14 10:02 plots.csv
+-r--r--r-- 1 jana jana  1904 Jun 14 10:02 spad_readings.csv
+$ mkdir -p results         # make a directory (-p: also parents, no error if it exists)
+$ cp report.qmd report-backup.qmd     # copy
+$ mv report-backup.qmd old/           # move (or rename)
+$ rm old/report-backup.qmd            # remove: there is no recycle bin
+$ cd ..                    # one level up
+$ cd ~                     # your home directory (also just: cd)
+```
+
+**Paths.** An *absolute* path starts at the root of the file system with `/` (`/home/jana/nitrogen-trial/data/raw/plots.csv`) and means the same thing from anywhere. A *relative* path starts from the current directory (`data/raw/plots.csv`). `.` is the current directory, `..` the one above it, and `~` your home directory. Paths are case-sensitive on Linux: `Data/` and `data/` are different folders. Spaces in names have to be quoted (`cd "nitrogen trial"`), which is why project files are usually named without spaces.
+
+**Tab completion.** Type the first letters of a file or command and press **Tab**: the shell completes the name, or shows the possibilities if there are several. It saves typing and, more importantly, it prevents typos in paths. The **up arrow** brings back earlier commands.
+
+**When it fails.** `rm` deletes at once and for good; `rm -r folder` deletes a folder and everything in it. Run `ls` with the same arguments first to see what would be deleted. `cd: no such file or directory` means the path is wrong *from where you are*: run `pwd` and `ls`.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: you are in `/home/jana/nitrogen-trial/scripts`. What does the relative path `../data/raw/plots.csv` point to?
+
+`/home/jana/nitrogen-trial/data/raw/plots.csv`: `..` goes up from `scripts` to `nitrogen-trial`, and the rest of the path goes down from there.
+:::
+
+## Paths in R and the working directory
+
+[Write]{.level-w}
+
+R resolves a relative path from its *working directory*, which `getwd()` shows. When you run a script with `Rscript` in a terminal, the working directory is the directory the terminal was in; in Positron or RStudio it is usually the project folder you opened. The code below builds a small project in this browser session and reads a file from it.
+
+```{webr}
+dir.create("trial/data/raw", recursive = TRUE, showWarnings = FALSE)
+writeLines(c("plot,line,nitrogen", "F01,WL-317,60", "F02,WL-204,0"),
+           "trial/data/raw/plots.csv")
+list.files("trial", recursive = TRUE)
+```
+
+From the folder above the project, the file is at `trial/data/raw/plots.csv`. Scripts in a project are written to run *from the project folder*, so the same file is `data/raw/plots.csv`:
+
+```{webr}
+old <- setwd("trial")          # what Rscript sees when started in the project folder
+getwd()
+file.exists("data/raw/plots.csv")
+read.csv("data/raw/plots.csv")
+```
+
+**Predict:** the next box asks for `data/plots.csv`, a path that someone typed from memory. What happens?
+
+```{webr}
+#| error: true
+read.csv("data/plots.csv")
+```
+
+The message says *cannot open file 'data/plots.csv': No such file or directory*. It does not say that the file is missing; it says that there is no file *at that path, from this working directory*. Two questions find the cause: where am I (`getwd()`), and what is there (`list.files("data", recursive = TRUE)`)?
+
+```{webr}
+list.files("data", recursive = TRUE)
+file.path("data", "raw", "plots.csv")   # builds a path with the right separators
+setwd(old)
+```
+
+`file.path()` joins the parts of a path with `/`, which also works on Windows. `basename()` gives the file name and `dirname()` the folder of a path; `normalizePath()` turns a relative path into an absolute one, which is useful in an error message.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a script reads `data/raw/plots.csv`. It works when you run it from Positron, but `Rscript scripts/analysis.R` fails in the terminal. What is the first command to type?
+
+`pwd`. If the terminal is in `scripts/` or your home directory, the relative path does not lead to the file. Run the script from the project folder (`cd` there first), as the README says, instead of changing the path.
+:::
+
+## A clean session every time
+
+[Write]{.level-w}
+
+**What.** An analysis is reproducible only if it runs from a fresh R session, with nothing left over from earlier work. Three habits break this:
+
+| Habit | Why it breaks reproducibility | Instead |
+|---|---|---|
+| `setwd("C:/Users/jana/Documents/trial")` at the top of a script | The path exists on one computer only. | Open the project folder, or `cd` to it, and use relative paths. |
+| `rm(list = ls())` at the top of a script | It removes your objects but not the loaded packages, options or the working directory, so the session is *not* clean. It gives a false feeling of safety. | Restart R (**Ctrl+Shift+F10** in Positron and RStudio) or run the script with `Rscript --vanilla`. |
+| Saving the workspace (`save.image()`, or answering "yes" when R asks on exit) | The next session starts with objects whose origin nobody remembers; code that no longer exists seems to work. | Never save the workspace; rerun the script. Set your IDE to never save or restore `.RData`. |
+
+**How.** `Rscript --vanilla script.R` starts a new R process that does not read or save a workspace and does not run your personal start-up files, runs the script from top to bottom, and stops. If the script runs this way, from the project folder, it does not depend on anything that only exists in your interactive session. This is the test that the module 1–5 assignments asked for.
+
+**When it fails.** The most common surprise is an object you created by hand in the console that the script uses but never makes: in your session everything works, and in a fresh session the script fails with *object 'x' not found*. Restart often, and before you commit.
+
+## Programs, arguments and exit codes
+
+[Read]{.level-r}
+
+**What.** Every command in the shell is a program with *arguments*, separated by spaces:
+
+```sh
+$ ls -l data/raw
+#  ^  ^   ^
+#  |  |   argument: what to list
+#  |  option: how to list it (long format)
+#  program
+```
+
+Options usually start with `-` (short, `-l`) or `--` (long, `--help`). Most programs explain themselves with `--help` or `man ls`.
+
+A running program has two output channels: *standard output* for results and *standard error* for messages and errors. Both appear in the terminal, but they can be separated: `>` sends standard output to a file, and `2>` sends standard error.
+
+```sh
+$ Rscript scripts/spad_summary.R > summary.txt 2> log.txt
+```
+
+When a program ends, it returns an *exit status*: `0` means success, any other number means failure. The shell keeps the status of the last command in `$?`. R exits with status 1 when a script stops with an error, which is how other programs (Make, a pipeline manager, a test runner) know that a step failed.
+
+```sh
+$ Rscript -e 'stop("no input")'
+Error: no input
+Execution halted
+$ echo $?
+1
+```
+
+**PATH.** When you type `Rscript`, the shell looks for a program of that name in the folders listed in the environment variable `PATH`, in order. `which Rscript` shows which one it found. If two R installations exist, the order of `PATH` decides which one runs; activating a Conda environment works by putting its folder first.
+
+```sh
+$ echo $PATH
+/home/jana/miniforge3/envs/r-course/bin:/usr/local/bin:/usr/bin:/bin
+$ which Rscript
+/home/jana/miniforge3/envs/r-course/bin/Rscript
+```
+
+## R scripts on the command line
+
+[Write]{.level-w} (`commandArgs()`) · [Read]{.level-r} (`optparse`)
+
+**Why.** A script that always reads the same file is fine for one analysis. A script that takes its inputs and outputs from the command line can be run on the next data set, by a pipeline, or on a cluster without editing it.
+
+**How.** `commandArgs(trailingOnly = TRUE)` returns the arguments after the script name as a character vector. For
+
+```sh
+$ Rscript scripts/spad_summary.R data/raw/spad_readings.csv data/raw/plots.csv results
+```
+
+it returns `c("data/raw/spad_readings.csv", "data/raw/plots.csv", "results")`. Everything arrives as text: a number has to be converted with `as.numeric()`. In the browser there is no command line, so the box below writes the argument handling as a function that receives the vector a script would get. In a script, the first line would be `args <- commandArgs(trailingOnly = TRUE)`.
+
+```{webr}
+read_arguments <- function(args) {
+  if (length(args) == 0) {                      # defaults when run without arguments
+    args <- c("data/raw/spad_readings.csv", "data/raw/plots.csv", "results")
+  }
+  if (length(args) != 3) {
+    stop("Usage: Rscript scripts/spad_summary.R readings.csv plots.csv outdir",
+         call. = FALSE)
+  }
+  list(readings = args[1], plots = args[2], outdir = args[3])
+}
+str(read_arguments(character(0)))
+str(read_arguments(c("new/readings.csv", "new/plots.csv", "out")))
+```
+
+**Predict:** what does `read_arguments(c("readings.csv", "plots.csv"))` do?
+
+```{webr}
+#| error: true
+read_arguments(c("readings.csv", "plots.csv"))
+```
+
+A script should check its arguments at the start and stop with a message that says what was expected, as here. `call. = FALSE` leaves out the name of the function, which means nothing to the person running the script. Check also that input files exist (`file.exists()`) before reading them, and create the output folder with `dir.create(outdir, recursive = TRUE, showWarnings = FALSE)`.
+
+**Progress and results.** `message()` writes to standard error and `cat()` to standard output. Use `message()` for progress ("Read 180 readings; excluded 3"), so that the messages stay visible even when the results are redirected to a file.
+
+```{webr}
+message("Readings: 180; excluded (missing or zero): 3")
+cat("results/spad_summary.csv\n")
+```
+
+**Making a script executable.** On Linux and macOS, a first line `#!/usr/bin/env Rscript` (the *shebang*) tells the shell which program runs the file. After `chmod +x scripts/spad_summary.R` you can start it as `./scripts/spad_summary.R`. `Rscript scripts/spad_summary.R` works without either.
+
+**optparse.** For named options with defaults and an automatic `--help`, the `optparse` package is the usual choice:
+
+```{.r}
+library(optparse)
+options <- list(
+  make_option("--readings", default = "data/raw/spad_readings.csv",
+              help = "CSV of SPAD readings [default %default]"),
+  make_option("--outdir", default = "results", help = "Output folder [default %default]")
+)
+parsed <- parse_args(OptionParser(usage = "%prog [options] [extra files]",
+                                  option_list = options),
+                     positional_arguments = TRUE)
+parsed$options$outdir    # the value of --outdir
+parsed$args              # the positional arguments, e.g. several input files
+```
+
+With `positional_arguments = TRUE`, the arguments that are not options (for example all files matched by `data/*.csv`) arrive in `parsed$args`, so one script can process any number of files.
+
+| | `commandArgs()` | `optparse` |
+|---|---|---|
+| Installation | built into R | a package |
+| Named options (`--outdir results`) | no, by position | yes |
+| Defaults and `--help` | write them yourself | built in |
+| Best for | two or three fixed arguments | scripts other people use |
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a script does `n <- commandArgs(trailingOnly = TRUE)[1]` and later `seq_len(n)`. Run with argument `5`, it fails. Why?
+
+Command-line arguments are always text: `n` is `"5"`. Convert it with `as.integer()`, and check that the result is not `NA`, before using it.
+:::
+
+## Git: snapshots of a project
+
+[Read]{.level-r}
+
+**What.** Git records the history of a project as a series of *snapshots* called *commits*. Each commit stores the state of every tracked file, who made it, when, and a message saying why. You have used Git since module 1 to hand in assignments; this section explains what happens.
+
+Git keeps three versions of your files in mind:
+
+```{mermaid}
+flowchart LR
+  W["Working tree<br/>the files you edit"] -- "git add" --> S["Staging area<br/>what the next commit will contain"]
+  S -- "git commit" --> H["History<br/>commits, one after another"]
+  H -- "git restore file" --> W
+```
+
+- The **working tree** is the files on disk, as you see and edit them.
+- The **staging area** (also called the index) holds the changes chosen for the next commit. `git add file` puts the current state of a file there. You choose what goes into a commit, so that one commit can contain one logical change even if you edited several things.
+- The **history** is the chain of commits. Each commit points to the one before it.
+
+Every commit has a *hash*: a 40-character identifier such as `3f9c2e1a...`, computed from its contents, which you can shorten to the first 7 characters. If anything in a commit changed, its hash would change, so a hash identifies one exact state of the project. Writing "figure made with commit 3f9c2e1" in your notes says exactly which code made it.
+
+**Why.** With history you can see what changed and when, go back to a version that worked, and know exactly which code produced a result. It replaces `script_v2_FINAL.R`: there is one `script.R`, and the versions are in the history.
+
+## Everyday Git commands
+
+[Write]{.level-w}
+
+A typical session, in the project folder:
+
+```sh
+$ git init                         # once: start a repository in this folder
+$ git status                       # what changed? what is staged? (run it often)
+$ git add scripts/prepare.R        # stage one file
+$ git commit -m "Read the heights from data/raw"
+$ git log --oneline                # the history, one line per commit
+3f9c2e1 Read the heights from data/raw
+a41b07d Add the plant-visits project as received
+```
+
+| Command | What it does |
+|---|---|
+| `git status` | Lists changed, staged and untracked files, and says what you can do next. |
+| `git add FILE` | Stages the current state of `FILE` for the next commit. `git add .` stages everything in the current folder: check `git status` first. |
+| `git commit -m "message"` | Records the staged changes as a commit. |
+| `git log --oneline` | Shows the history; `git log -p FILE` shows the changes to one file. |
+| `git diff` | Shows unstaged changes, line by line: `-` lines removed, `+` lines added. |
+| `git diff --staged` | Shows what the next commit will contain. |
+| `git show HASH` | Shows one commit: its message and its changes. |
+| `git mv OLD NEW` | Moves or renames a tracked file, so that Git records the move. |
+| `git rm FILE` | Deletes a tracked file and stages the deletion. |
+| `git restore FILE` | Throws away unstaged changes to `FILE`: back to the last committed (or staged) state. |
+
+A diff for a one-line fix looks like this:
+
+```diff
+$ git diff
+--- a/scripts/prepare.R
++++ b/scripts/prepare.R
+@@ -10,3 +10,3 @@
+-heights <- read_tsv("data/heights.tsv", col_types = "cdd")
++heights <- read_tsv("data/raw/heights.tsv", col_types = "cdd")
+```
+
+Read the diff before every commit. It is the moment you notice a debugging line you forgot to remove, or a change you did not mean to make.
+
+**When it fails.** `nothing added to commit` means you forgot `git add`. `Author identity unknown` means Git does not know your name yet: set it once with `git config --global user.name "Your Name"` and `git config --global user.email you@example.org`. Git in a folder inside another repository, or in your home folder, tracks more than you intended: run `git status` and check the folder in its first line.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: you edited `prepare.R`, ran `git add scripts/prepare.R`, then edited it again. What will `git commit` record?
+
+The state at the time of `git add`. The second edit is still unstaged: `git status` lists the file both under "Changes to be committed" and under "Changes not staged for commit". Run `git add` again to include it.
+:::
+
+## Commit messages and small commits
+
+[Write]{.level-w}
+
+A commit should contain **one logical change**: "fix the path to the heights file", not "Monday's work". Small commits are easy to review, easy to describe, and easy to undo without losing other work.
+
+The message is written for someone reading the history later. Its first line, under about 60 characters, says *what the commit does*, as an instruction: "Read the heights from data/raw", "Average plants within each plot before comparing", "Ignore rendered reports". If the reason is not obvious, add a blank line and a few sentences on *why*.
+
+| Weak | Better |
+|---|---|
+| `update` | `Exclude zero SPAD readings before averaging` |
+| `fixed bug` | `Join plots by plot code, not by row order` |
+| `changes` | `Move raw data to data/raw` |
+| `final version!!` | `Add the summary table to the report` |
+
+Commit before you try something risky (and before every session with a coding agent, module 7), and after every step that works.
+
+## What not to commit: .gitignore
+
+[Write]{.level-w}
+
+**What.** Git tracks only the files you add. A file called `.gitignore` in the project folder lists patterns of files that Git should ignore: they no longer appear as "untracked" in `git status`, and `git add .` skips them.
+
+```text
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+# Rebuilt by the scripts
+data/derived/
+results/
+report.html
+report_files/
+```
+
+`*` matches any characters within a name (`*.png`), a trailing `/` matches a folder, and `#` starts a comment.
+
+**What to leave out.** Do not commit:
+
+- **outputs that the code rebuilds** (derived tables, figures, rendered reports): they go stale when the code changes, and a reader cannot tell whether they match it;
+- **secrets** (passwords, API keys, private SSH keys): anything committed stays in the history, even after you delete the file, and a pushed secret has to be treated as public;
+- **large or private data**: Git is made for text files of moderate size; large raw data belong in a data archive or a shared folder, with the README saying where.
+
+Small raw data, as in this course, can be committed, so that a clone contains everything needed to rerun the analysis.
+
+The R function `glob2rx()` translates such a pattern into a regular expression, which shows which file names a pattern matches:
+
+```{webr}
+files <- c("results/fig1.png", "report.html", "scripts/figure.R", "data/raw/plots.csv")
+grepl(glob2rx("*.png"), basename(files))
+grepl(glob2rx("*.R"), basename(files))
+```
+
+**When it fails.** `.gitignore` affects only untracked files. A file that is already committed stays tracked even if it matches a pattern. To stop tracking it but keep it on disk, run `git rm --cached FILE` and commit.
+
+## Going back: recovering from mistakes
+
+[Read]{.level-r}
+
+Most mistakes can be undone if the work was committed. From the least to the most drastic:
+
+| Situation | Command | Effect |
+|---|---|---|
+| You changed or damaged a file and have not staged it | `git restore FILE` | The file returns to its last committed state. Your unsaved change is lost. |
+| You staged a file you did not mean to | `git restore --staged FILE` | Unstages it; the file on disk keeps your changes. |
+| You want to see an old version of a file | `git show a41b07d:scripts/prepare.R` | Prints the file as it was in that commit. |
+| You want an old version back | `git restore --source=a41b07d FILE` | Replaces the file with that version; commit it if you keep it. |
+| A commit was wrong | `git revert HASH` | Makes a new commit that undoes it. The history stays honest. |
+| You want to look at the whole project at an old commit | `git switch --detach HASH`, then `git switch main` | Moves the working tree to that commit and back. |
+
+Avoid `git reset --hard` and anything with `--force` until you know exactly what they do: they can throw away commits and uncommitted work without asking. If you are unsure, copy the project folder before you experiment.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: you opened `data/raw/heights.tsv` in a spreadsheet, it changed the plant codes to dates, and you saved it. How do you get the original back?
+
+If the file is committed: `git restore data/raw/heights.tsv`. `git diff` first shows what the spreadsheet changed. This is one more reason to commit raw data that you are allowed to share, and to open them read-only.
+:::
+
+## Remotes, clone, push and pull; branches
+
+[Read]{.level-r}
+
+A repository can be copied. A *remote* is another copy that yours knows about, usually called `origin`: on the course server, your assignment repositories at `/srv/r-course/git/ACCOUNT/`; for your own projects, a repository on GitHub.
+
+| Command | What it does |
+|---|---|
+| `git clone URL` | Copies a repository, with its whole history, into a new folder and remembers it as `origin`. |
+| `git push` | Sends your new commits to the remote. |
+| `git pull` | Fetches commits from the remote and merges them into your copy. |
+| `git remote -v` | Shows the remotes and their addresses. |
+
+Only commits travel: uncommitted changes stay on your computer. If someone else pushed in the meantime (or you pushed from another computer), `git push` is *rejected*; run `git pull`, check that everything still works, and push again.
+
+A *branch* is a named line of commits. The main line is usually called `main`. You can start a branch (`git switch -c try-log-scale`), commit experiments on it, and either *merge* it into `main` when it works or delete it. If two branches changed the same lines, Git cannot decide and reports a *merge conflict*: it marks both versions in the file, and you choose. In this course you work on `main` only; branches and pull requests return in the collaboration extension (E4).
+
+## SSH keys and GitHub
+
+[Read]{.level-r} (SSH) · [Write]{.level-w} (GitHub)
+
+**SSH** connects you securely to another computer, such as the course server or a cluster, and is also how Git talks to GitHub. Instead of a password it uses a *key pair*: a **private key** that stays on your device (`~/.ssh/id_ed25519`) and a **public key** that you give to servers (`~/.ssh/id_ed25519.pub`). A server that has your public key in its file `~/.ssh/authorized_keys` lets in whoever holds the matching private key. A *passphrase* encrypts the private key, so that a stolen laptop does not open your accounts.
+
+```sh
+$ ssh-keygen -t ed25519 -C "jana laptop"     # make a key pair; choose a passphrase
+$ cat ~/.ssh/id_ed25519.pub                  # the public key: safe to share
+```
+
+- **One key per device.** Make a new key pair on each computer you use, and never copy a private key by email or chat. If a device is lost, you remove its public key and the others keep working. The key you received for the course server was made for you by the instructor; replace it with your own (the [setup page](../../setup/index.qmd#connect) shows how).
+- **Host fingerprints.** The first time you connect to a server, SSH shows its fingerprint and asks whether to trust it. Compare it with the one the server's administrator published; afterwards SSH warns you if the server's key ever changes.
+- **`~/.ssh/config`** saves typing: with an entry `Host course` giving the address, your account and the key file, `ssh course` is enough.
+- **Port forwarding** makes a program running on the server reachable from your browser: `ssh -L 8000:localhost:8000 course` forwards port 8000, which you use to preview a Shiny app in module 12.
+
+**GitHub** hosts Git repositories online. For the capstone you create a **private** repository there and invite the instructor. Add your public key under *Settings → SSH and GPG keys* and clone with the SSH address (`git@github.com:ACCOUNT/REPOSITORY.git`). Check with `ssh -T git@github.com`, which greets you by account name. Do not push data that you are not allowed to share, even to a private repository.
+
+## Quarto reports
+
+[Write]{.level-w}
+
+**What.** A Quarto document (`.qmd`) combines text written in Markdown with R code chunks. *Rendering* runs the code in a fresh R session and puts the results, tables and figures into a finished HTML, PDF or Word file. Because every number is computed when the report is rendered, the report cannot disagree with the data: change the data and render again. (Quarto is the successor of R Markdown, `.Rmd`, which works almost the same way.)
+
+A complete small report:
+
+````markdown
+---
+title: "Plant heights at two visits"
+author: "Jana Nováková"
+date: today
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: false
+---
+
+```{{r}}
+#| include: false
+library(dplyr)
+visits <- read.csv("data/derived/plant-visits-long.csv")
+```
+
+## Data
+
+The table has `r knitr::inline_expr("sum(!is.na(visits$cm))")` measured heights.
+
+```{{r}}
+#| label: fig-visits
+#| fig-cap: "Height of each plant on days 0 and 7."
+#| fig-width: 5
+#| fig-height: 3
+plot(cm ~ day, data = visits)
+```
+````
+
+Its parts:
+
+- **YAML header** between `---` lines: title, author, date, the output `format` and options for the whole document. `embed-resources: true` puts figures inside the HTML file, so one file can be emailed. `execute: echo: false` hides the code in every chunk (a report for colleagues); leave it out for a lab notebook that shows the code.
+- **Markdown text**: `## Heading`, `*italic*`, `**bold**`, lists starting with `-`, links `[text](url)`, and `` `code` ``.
+- **Code chunks** start with ```` ```{r} ````. Lines starting with `#|` are *chunk options*.
+- **Inline code** `` `r knitr::inline_expr("expression")` `` puts a computed value into a sentence.
+
+| Chunk option | Effect |
+|---|---|
+| `echo: false` | Run the code and show the result, but hide the code. |
+| `eval: false` | Show the code without running it. |
+| `include: false` | Run the code, show nothing (loading packages and data). |
+| `message: false`, `warning: false` | Hide messages or warnings (only once you have read them). |
+| `label: fig-visits` and `fig-cap:` | Name and caption a figure; write `@fig-visits` in the text to refer to it. |
+| `fig-width:`, `fig-height:` | Figure size in inches. |
+| `layout-ncol: 2` | Put the figures of one chunk side by side. |
+| `cache: true` | Reuse the results of a slow chunk until its code changes. |
+
+**Inline numbers.** An inline value prints with all its digits, so round it in the expression. Floating-point arithmetic also produces tails that you should never see in a report:
+
+```{webr}
+change <- 43.2 - 33.8
+change            # R prints 7 significant digits
+format(change, digits = 15)
+round(change, 1)  # what belongs in the sentence
+sprintf("%.1f cm", 2)
+```
+
+**Tables.** `knitr::kable()` turns a data frame into a formatted table in the report:
+
+```{webr}
+summary <- data.frame(line = c("WL-101", "WL-317"), nitrogen = c(0, 120),
+                      mean_spad = c(32.51, 42.33), plots = c(3, 3))
+knitr::kable(summary, digits = 1,
+             col.names = c("Line", "Nitrogen (kg N/ha)", "Mean SPAD", "Plots"))
+```
+
+**Rendering.** In Positron or RStudio, the **Render** (or **Preview**) button renders and shows the result; in a terminal, `quarto render report.qmd`. Rendering starts a fresh R session in the folder of the `.qmd` file, so the report is also a clean-session check: an object that exists only in your console makes the render fail. RStudio and Positron also offer a *visual editor* that shows the formatted text while you write; it saves the same `.qmd` file.
+
+**When it fails.** A render error names the chunk and line, as in *Error in `read.csv()`: cannot open file*. Fix it in the `.qmd` and render again. Paths in a report are relative to the folder of the `.qmd` file. With `cache: true`, a chunk that reads a file is not rerun when only the file changed; use caching for slow computations, not for reading data.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: the report says "the mean change was 2 cm", typed by hand. A colleague adds a plant to the data and renders it again. What goes wrong, and what is the fix?
+
+The table and figure update, but the sentence still says 2 cm. Compute the value inline: `` `r knitr::inline_expr("round(mean(change, na.rm = TRUE), 1)")` cm ``.
+:::
+
+## Quarto from the command line, and parameters
+
+[Read]{.level-r}
+
+```sh
+$ quarto render report.qmd                  # the format from the YAML header
+$ quarto render report.qmd --to pdf         # another format (PDF needs a LaTeX installation)
+$ quarto preview report.qmd                 # render, open, and rerender on every save
+```
+
+A report can declare **parameters** in its header, with default values, and use them as `params$name` in the code:
+
+````markdown
+---
+title: "SPAD of one line"
+params:
+  line: "WL-317"
+---
+
+```{{r}}
+one_line <- subset(summary, line == params$line)
+```
+````
+
+`quarto render report.qmd -P line:WL-101` renders the same report for another line, without editing it. A short shell loop then renders one report per line.
+
+## Where packages live: library paths and sessionInfo()
+
+[Read]{.level-r}
+
+Installed packages live in folders called *libraries*. `.libPaths()` lists the folders R searches, in order; `library(dplyr)` loads the first copy it finds. Two R installations, or the system R and a Conda R, have different libraries, which is why a package can be "installed" in one and missing in the other.
+
+```{webr}
+.libPaths()
+packageVersion("knitr")
+```
+
+`sessionInfo()` lists the R version, the operating system and the versions of the loaded packages. Put it at the end of a report, so that a reader knows which software produced it.
+
+```{webr}
+sessionInfo()
+```
+
+## Conda environments
+
+[Aware]{.level-a}
+
+The course server uses **Conda** environments. An environment is a folder with its own R, its own R packages and its own system tools (Quarto, samtools, BLAST), installed from versions that work together. `conda activate r-course` puts that folder first on your `PATH`; `conda env export > environment.yml` writes the list of what is installed, and `conda env create -f environment.yml` rebuilds the environment elsewhere. Conda is the boundary of the course software: everything the course needs is in it, and the [setup page](../../setup/index.qmd) uses the same file to install it on your own computer.
+
+## renv: package versions for one project
+
+[Read]{.level-r}
+
+**What.** `renv` gives one project its own package library and records the exact package versions in a file `renv.lock`.
+
+```{.r}
+renv::init()       # once: a project library and a first renv.lock
+# ... install or update packages, work ...
+renv::snapshot()   # record the current versions in renv.lock; commit it
+renv::restore()    # on another computer, or a year later: install those versions
+```
+
+**When to use it.** A clear case: you finish the analysis of a paper on your laptop, and a reviewer asks for a change eight months later. Meanwhile, `dplyr` and `ggplot2` have been updated, and the script prints warnings or a figure looks different. With `renv.lock` committed, `renv::restore()` installs the versions you used, and the figure is the same.
+
+**What it does not pin.** The lockfile records R packages and the R version used, but it does not install R itself or the system libraries that some packages need; for those, a Conda environment or a container is the next level. On the course server, the shared Conda environment already fixes the versions for everyone, so you do not need `renv` in the assignments.
+
+## README and AGENTS.md: context for people and agents
+
+[Read]{.level-r}
+
+A README answers two questions: **what is this**, and **how do I run it**. It has three readers: you in six months, who will have forgotten everything; a colleague who clones the project for the first time; and a coding agent (module 7), which reads it at the start of every session to learn what the project is. A good README names the data and where they came from, the folder layout, the software needed, and the exact commands, in order, that rebuild every result, with the numbers to expect.
+
+Projects worked on with coding agents often add `AGENTS.md` (some tools read `CLAUDE.md` instead): rules for the agent, such as "never modify files in `data/raw/`", "run scripts from the project folder", "use dplyr, not data.table", "run the tests before you commit". The module 1–5 starters each had one; read them to see what they tell an assistant.
+
+The test of both files is the same: clone the project into a new folder and follow the README literally. If you need anything that is not written there, add it.
+
+## Summary
+
+- Keep an analysis in one project folder with a written layout; raw data are read-only, and everything else is rebuilt by scripts.
+- In the shell, `pwd`, `ls` and `cd` tell you where you are; relative paths in R are resolved from the working directory.
+- Test every script with `Rscript --vanilla` from the project folder; no `setwd()`, no `rm(list = ls())`, no saved workspace.
+- `commandArgs(trailingOnly = TRUE)` gives the arguments as text; check them and stop with a clear message.
+- Git records snapshots: `status`, `add`, `commit`, `diff`, `log`, `restore`; small commits with messages that say what they do; `.gitignore` for files that are rebuilt and for secrets.
+- A Quarto report computes its numbers when it is rendered; round inline values, and end with `sessionInfo()`.
+
+Next: work through the [practice exercises](../../exercises/project-checks.qmd), then the [case study](case-study.qmd), which rebuilds a small project from a fresh copy in the terminal.

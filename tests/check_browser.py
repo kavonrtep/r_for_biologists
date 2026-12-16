@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import os
+import re
 import subprocess
 from zipfile import ZipFile
 from pathlib import Path
@@ -34,7 +35,7 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(8)
+    expect(project_rows).to_have_count(9)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
     expect(project_rows).to_have_count(2)
@@ -117,7 +118,9 @@ def check_narrow_layout(browser, base):
                  "lessons/02-data-structures.html", "lessons/02-data-structures/summary.html",
                  "lessons/03-functions-testing.html", "lessons/03-functions-testing/case-study.html",
                  "lessons/04-data-wrangling.html", "lessons/04-data-wrangling/case-study.html",
-                 "lessons/05-visualization.html", "lessons/05-visualization/case-study.html"):
+                 "lessons/05-visualization.html", "lessons/05-visualization/case-study.html",
+                 "lessons/06-reproducible-projects.html",
+                 "lessons/06-reproducible-projects/case-study.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -148,7 +151,7 @@ def check_browser(engine, base):
     page.on("requestfailed", lambda req: print(f"{engine.name}: {req.url} {req.failure}", flush=True))
     page.goto(base + "lessons/")
     rows = page.locator("tbody.list tr")
-    expect(rows).to_have_count(11)
+    expect(rows).to_have_count(12)
     expect(rows.first).to_contain_text("Module 1 practice: objects, vectors and indexing")
     page.goto(base)
     page.get_by_role("link", name="how the course works").click()
@@ -353,12 +356,52 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="Flowering time in four Arabidopsis lines").click()
-    downloaded = download_starter(page, base, "flowering-time-0.1.0.zip")
+    downloaded = download_starter(page, base, "flowering-time-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "flowering-time", check=True)
+
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(5).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/06-reproducible-projects.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 6")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "06-reproducible-projects", "Projects, Git, the command line and reports",
+                       "paths-in-r-and-the-working-directory", "data/raw/plots.csv")
+    # Slides do not add a history entry per slide: one Back returns to the module page.
+    page.locator(".module-parts").get_by_role("link", name="Slides").click()
+    page.wait_for_function("window.Reveal && Reveal.isReady()")
+    length = page.evaluate("history.length")
+    page.evaluate("for (let i = 0; i < 4; i++) Reveal.next()")
+    expect(page).to_have_url(re.compile(r"slides\.html#/."))
+    assert page.evaluate("history.length") == length
+    page.go_back()
+    expect(page).to_have_url(base + "lessons/06-reproducible-projects.html")
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/project-checks.html")
+    files = 'files <- c("fig1.png", "spad_by_nitrogen.png", "plots.csv", "figure.R")\n'
+    check_exercises(page, [
+        ("build-a-path-relative-to-the-project", 'path <- file.path("data", "plots.csv")\npath',
+         "You built data/plots.csv - the file is data/raw/plots.csv.",
+         'path <- file.path("data", "raw", "plots.csv")\npath',
+         "Correct: data/raw/plots.csv works on every computer that has the project."),
+        ("ignore-every-png", 'pattern <- "png"\n' + files + "grepl(glob2rx(pattern), files)",
+         "The pattern should match the two .png files and neither of the others.",
+         'pattern <- "*.png"\n' + files + "grepl(glob2rx(pattern), files)",
+         "Correct: *.png matches both figures and nothing else."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Nitrogen and leaf chlorophyll").click()
+    downloaded = download_starter(page, base, "nitrogen-spad-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "nitrogen-spad", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

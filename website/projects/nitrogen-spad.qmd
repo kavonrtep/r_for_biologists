@@ -1,0 +1,12 @@
+---
+title: Nitrogen and leaf chlorophyll in four wheat lines
+description: "Turn a messy analysis folder into a reproducible project: lay out the folders with Git, make the script run from a clean session with command-line arguments, decide what Git tracks, write a Quarto report with inline numbers, and prove that a fresh clone rebuilds everything."
+difficulty: Beginner
+catalogue_order: 6
+---
+
+**Beginner · 2 hours · Manual and tutor modes.** A colleague's folder holds the data of a nitrogen trial, a script that sets the working directory to their laptop, and an output with a row of missing values. Move the files into a project layout with `git mv`, make the script run with `Rscript --vanilla` from the project folder, average the plants within each plot before comparing nitrogen rates, take the input and output paths from the command line, ignore the files that can be rebuilt, write a Quarto report whose numbers are computed when it is rendered, and check the result in a fresh clone. The data are simulated. You need the skills from [module 6](../lessons/06-reproducible-projects.qmd).
+
+[Download the starter, version 0.1.0 (12.7 KB ZIP)](../downloads/nitrogen-spad-0.1.0.zip) · [SHA-256 checksum](../downloads/nitrogen-spad-0.1.0.zip.sha256)
+
+In the course this starter is already in your assignment repository `06-nitrogen-spad` on the course server; see the [module 6 assignment](../lessons/06-reproducible-projects/assignment.qmd). To work on your own computer, extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and then follow `TASKS.md`. It needs the packages `readr`, `dplyr`, `ggplot2`, `knitr` and `rmarkdown`, and the Quarto command-line tool.

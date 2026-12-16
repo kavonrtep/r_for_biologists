@@ -88,7 +88,7 @@ ggsave(file.path(tempdir(), "rosettes.pdf"), fig, width = 8.5, height = 6, units
 
 ## Where this leads
 
-[Module 6](../index.qmd#course-map) puts figures into reproducible projects and Quarto reports, where every figure is recreated from the data when the report is rendered. Module 8 adds the statistical tests behind the comparisons that this module shows; the case study's question, whether the small response of *ost1* is real, is answered there with the plants as replicates. Heatmaps of expression data return in module 8 and in the RNA-seq extension (E1), and interactive figures in the Shiny module (12).
+[Module 6](06-reproducible-projects.qmd) puts figures into reproducible projects and Quarto reports, where every figure is recreated from the data when the report is rendered. Module 8 adds the statistical tests behind the comparisons that this module shows; the case study's question, whether the small response of *ost1* is real, is answered there with the plants as replicates. Heatmaps of expression data return in module 8 and in the RNA-seq extension (E1), and interactive figures in the Shiny module (12).
 
 ## Extra practice: the visit data
 

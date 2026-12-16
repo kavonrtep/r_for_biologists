@@ -36,7 +36,7 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 
 | Module | Topic | Current material |
 |---|---|---|
-| 6 | Projects, Git, the command line and reports | Planned. Until then, see the [R workflow reference](reference/r-workflow.qmd) and the reporting part of [Report a paired effect](lessons/08-statistics-reporting.qmd) |
+| 6 | Projects, Git, the command line and reports | **Full module:** [Projects, Git, the command line and reports](lessons/06-reproducible-projects.qmd) |
 | 7 | Working with coding agents | Planned. Until then, see [Ask for help and verify changes](reference/review-assistance.qmd) |
 
 ### Statistics

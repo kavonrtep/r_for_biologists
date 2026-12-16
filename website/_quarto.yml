@@ -103,6 +103,23 @@ website:
                 href: lessons/05-visualization/summary.qmd
               - text: Slides
                 href: lessons/05-visualization/slides.qmd
+      - section: Research computing
+        contents:
+          - section: "Projects, Git, the command line and reports"
+            href: lessons/06-reproducible-projects.qmd
+            contents:
+              - text: Concepts
+                href: lessons/06-reproducible-projects/concepts.qmd
+              - text: Practice
+                href: exercises/project-checks.qmd
+              - text: Case study
+                href: lessons/06-reproducible-projects/case-study.qmd
+              - text: Assignment
+                href: lessons/06-reproducible-projects/assignment.qmd
+              - text: Summary
+                href: lessons/06-reproducible-projects/summary.qmd
+              - text: Slides
+                href: lessons/06-reproducible-projects/slides.qmd
       - section: Statistics
         contents:
           - auto: "lessons/*08-*.qmd"

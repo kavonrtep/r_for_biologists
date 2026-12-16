@@ -1,0 +1,284 @@
+---
+title: "Projects, Git, the command line and reports"
+subtitle: "Module 6 · R for Biologists"
+description: "Class slides for module 6: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Back to module 6](../06-reproducible-projects.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+```{r}
+#| include: false
+suppressPackageStartupMessages(library(ggplot2))
+theme_set(theme_grey(base_size = 16))
+heights <- read.delim("data/heights.tsv")
+habitat <- read.delim("data/habitat.tsv")
+heights$plant <- toupper(heights$plant)
+visits <- data.frame(plant = rep(heights$plant, 2), day = rep(c(0, 7), each = 5),
+                     cm = c(heights$day_0, heights$day_7))
+visits <- merge(visits, habitat, by = "plant")
+```
+
+## Today's question
+
+**Can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?**
+
+```{r}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 3.4
+observed <- visits[!is.na(visits$cm), ]
+paired <- observed[observed$plant %in% heights$plant[!is.na(heights$day_7)], ]
+ggplot(observed, aes(day, cm)) +
+  geom_line(data = paired, aes(group = plant), colour = "grey45") +
+  geom_point(size = 3) + facet_wrap(~ habitat) +
+  scale_x_continuous(breaks = c(0, 7)) +
+  labs(x = "Scheduled visit (day)", y = "Plant height (cm)")
+```
+
+. . .
+
+Five plants, two visits. Which files, commands and software made this figure?
+
+## Plan for today
+
+1. Clone the `06-nitrogen-spad` repository; questions on module 5 (10 min)
+2. Key ideas: the shell, paths, Git, reports; predict, then try (30 min)
+3. Practice exercises (15 min)
+4. Case study in pairs, in the terminal: rebuild the plant-visits report from a fresh copy (25 min)
+5. Discussion: what must a README contain? (10 min)
+
+# Projects and paths
+
+## A project is a folder with rules
+
+```text
+plant-visits/
+├── README.md        what this is and how to rerun it
+├── data/raw/        files as they arrived: never edited
+├── data/derived/    made by scripts: can be deleted
+├── scripts/         one step each, run from the project folder
+├── results/         figures made by scripts
+└── report.qmd       numbers computed when rendered
+```
+
+. . .
+
+- Every path is **relative to the project folder**: `data/raw/heights.tsv`
+- Anything that is not raw can be rebuilt by running the README's commands
+
+## Where am I?
+
+```sh
+$ pwd
+/home/jana/plant-visits/scripts
+$ Rscript --vanilla prepare.R
+```
+
+The script reads `data/raw/heights.tsv`. **Predict:** does it find it?
+
+. . .
+
+No: from `scripts/`, that path means `scripts/data/raw/heights.tsv`.
+
+```sh
+$ cd ..
+$ Rscript --vanilla scripts/prepare.R
+```
+
+Run scripts **from the project folder**, as the README says. Do not "fix" the path.
+
+## Reading the message
+
+```{r}
+#| eval: false
+read.csv("data/plots.csv")
+```
+
+```text
+cannot open file 'data/plots.csv': No such file or directory
+```
+
+. . .
+
+- Not "the file is missing": there is **no file at that path, from here**
+- Two questions: `getwd()` (where am I?) and `list.files("data", recursive = TRUE)` (what is there?)
+
+## A clean session
+
+| Habit | Problem |
+|---|---|
+| `setwd("C:/Users/jana/...")` | exists on one computer |
+| `rm(list = ls())` | packages and options stay: **not** clean |
+| saving `.RData` | objects without a known origin |
+
+. . .
+
+The test: `Rscript --vanilla scripts/x.R` from the project folder. A Quarto render is the same test.
+
+## Arguments arrive as text
+
+```sh
+$ Rscript scripts/spad_summary.R data/raw/spad_readings.csv data/raw/plots.csv results
+```
+
+```{r}
+#| eval: false
+args <- commandArgs(trailingOnly = TRUE)
+```
+
+. . .
+
+```{r}
+#| echo: false
+c("data/raw/spad_readings.csv", "data/raw/plots.csv", "results")
+```
+
+- Check the number and the files; `stop(..., call. = FALSE)` says what was expected
+- A failed script exits with status 1: `echo $?`. Pipelines rely on it
+
+# Git
+
+## Three places
+
+```text
+ working tree  ──git add──▶  staging area  ──git commit──▶  history
+ (your files)                (next commit)                 (snapshots, each with a hash)
+      ▲                                                        │
+      └──────────────────── git restore FILE ─────────────────┘
+```
+
+. . .
+
+**Predict:** you `git add prepare.R`, edit it again, and commit. What is in the commit?
+
+. . .
+
+The version at `git add`. The second edit is still unstaged: `git status` shows it.
+
+## A session
+
+```sh
+$ git status
+	modified:   scripts/prepare.R
+$ git diff
+-heights <- read_tsv("data/heights.tsv", col_types = "cdd")
++heights <- read_tsv("data/raw/heights.tsv", col_types = "cdd")
+$ git add scripts/prepare.R
+$ git commit -m "Read the heights from data/raw"
+$ git log --oneline
+6673ac5 Read the heights from data/raw
+f70ee87 Add the plant-visits project as received
+```
+
+Read the diff **before** every commit.
+
+## Which message?
+
+1. `update`
+2. `fixed bug`
+3. `Join plots by plot code, not by row order`
+4. `Monday`
+
+. . .
+
+One logical change per commit; the first line says **what the commit does**.
+
+## What does Git track?
+
+```text
+ M data/raw/heights.tsv
+?? results/
+?? report.html
+```
+
+. . .
+
+- `M` on a raw file: something changed it. `git diff`, then `git restore data/raw/heights.tsv`
+- `??` outputs: rebuilt by scripts, so put them in `.gitignore`
+- Never commit secrets: a pushed key stays in the history
+
+## One slip, no error
+
+P03's day-7 height typed as 1 instead of 11:
+
+```{r}
+#| echo: false
+change <- c(P01 = 2, P02 = 1, P03 = 3, P04 = 2)
+slip <- c(P01 = 2, P02 = 1, P03 = -7, P04 = 2)
+rbind(recorded = change, slip = slip)
+c(mean_recorded = mean(change), mean_slip = mean(slip))
+```
+
+. . .
+
+Every script runs without an error. Only the committed raw file shows that it changed.
+
+# Reports
+
+## Numbers computed when rendered
+
+````markdown
+The `r knitr::inline_expr("n_complete")` plants with both visits grew by
+`r knitr::inline_expr("round(mean(change, na.rm = TRUE), 1)")` cm.
+````
+
+. . .
+
+**Predict:** a colleague adds a sixth plant and renders again. What changes?
+
+. . .
+
+Table, figure **and** sentence. A typed "2 cm" would not.
+
+## Round what you print
+
+```{r}
+43.2 - 33.8
+format(43.2 - 33.8, digits = 15)
+```
+
+. . .
+
+`round(change, 1)` in the inline code. End the report with `sessionInfo()`.
+
+## Case study: a fresh copy
+
+Download the plant-visits project, `git init`, and follow the README literally.
+
+- Which command fails, and what does the message say?
+- What does `git diff` show after your fix?
+- Damage a raw file; how do you see it, and get it back?
+- Delete every output and rebuild: are the numbers the same?
+
+## Discussion
+
+A README has three readers: you in six months, a colleague, and a coding agent (module 7).
+
+. . .
+
+What must it contain so that **none of them** has to ask you anything?
+
+# Before next week
+
+## Assignment and preparation
+
+- Finish the core [practice exercises](../../exercises/project-checks.qmd)
+- [Assignment](assignment.qmd): turn a messy nitrogen-trial folder into a project that a fresh clone rebuilds
+
+```bash
+git mv analysis_FINAL_v2.R scripts/spad_summary.R
+git commit -m "Move the script to scripts/"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 7](../../index.qmd#course-map): working with coding agents. Commit before every agent session

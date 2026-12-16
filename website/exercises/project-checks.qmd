@@ -1,0 +1,627 @@
+---
+title: "Module 6 practice: projects, paths, Git and reports"
+exercise_id: project-checks
+lesson_id: reproducible-projects
+objectives:
+  - "Place files in a project layout and build paths relative to the project folder"
+  - "Find the cause of a wrong relative path"
+  - "Read and check command-line arguments in an R script"
+  - "Predict what Git records, and choose what to ignore and how to recover"
+  - "Put rounded computed numbers and formatted tables into a report"
+minutes: 45
+difficulty: introductory
+assistance_mode: manual
+runtime: browser
+status: ready
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages:
+    - knitr
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [module 6 Concepts guide](../lessons/06-reproducible-projects/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+
+The shell and Git do not run in the browser, so the exercises about them ask you to predict what a command does; the [local practice](#local-practice) at the end, and the case study, let you run them in a terminal.
+
+## Where does the file go?
+
+**Core** · *Write · project layout.* A script reads `data/raw/heights.tsv` and writes a reshaped table that the next script reads. In which folder of the project should the reshaped table be written: `"data/raw"`, `"data/derived"`, `"scripts"` or `"results"`?
+
+```{webr}
+#| exercise: layout_folder
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="layout_folder"}
+Raw files are never written by scripts. Which folder holds tables that a script makes and that can be deleted and rebuilt?
+:::
+
+```{webr}
+#| exercise: layout_folder
+#| check: true
+ok <- identical(sub("/$", "", trimws(.result)), "data/derived")
+list(correct = ok, message = if (ok) "Correct: tables made by scripts go to data/derived, and data/raw stays as it arrived." else "Not quite. Raw data are read-only; a table made by a script belongs where everything can be rebuilt.")
+```
+
+```{webr}
+#| exercise: layout_folder
+#| solution: true
+answer <- "data/derived"
+answer
+```
+
+## Build a path relative to the project
+
+**Core** · *Write · paths.* Use `file.path()` to build the path of `plots.csv` in the `raw` folder inside `data`, relative to the project folder.
+
+```{webr}
+#| exercise: build_path
+path <- file.path("______", "______", "plots.csv")
+path
+```
+
+::: {.hint exercise="build_path"}
+`file.path()` joins its arguments with `/`, from the outermost folder inwards.
+:::
+
+```{webr}
+#| exercise: build_path
+#| check: true
+ok <- identical(.result, "data/raw/plots.csv")
+list(correct = ok, message = if (ok) "Correct: data/raw/plots.csv works on every computer that has the project." else paste("You built", .result, "- the file is data/raw/plots.csv."))
+```
+
+```{webr}
+#| exercise: build_path
+#| solution: true
+path <- file.path("data", "raw", "plots.csv")
+path
+```
+
+## Go up one folder
+
+*Read · paths.* A script is run from the `scripts` folder of the project (not recommended, but it happens). Which relative path leads from there to `data/raw/plots.csv`?
+
+```{webr}
+#| exercise: up_one
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="up_one"}
+`..` means the folder above the current one.
+:::
+
+```{webr}
+#| exercise: up_one
+#| check: true
+ok <- identical(trimws(.result), "../data/raw/plots.csv")
+list(correct = ok, message = if (ok) "Correct: .. goes up from scripts to the project folder. Better still: run scripts from the project folder, so that one path works everywhere." else "Start with .. to leave the scripts folder, then go down into data/raw.")
+```
+
+```{webr}
+#| exercise: up_one
+#| solution: true
+answer <- "../data/raw/plots.csv"
+answer
+```
+
+## Fix the path that does not exist
+
+**Core** · *Write · paths.* The code builds a small project in a temporary folder and tries to read the plot table, but the path is wrong. Use `list.files()` output to find where the file really is, and fix the path so that `nrow(plots)` is 3.
+
+```{webr}
+#| exercise: fix_path
+proj <- file.path(tempdir(), "trial")
+dir.create(file.path(proj, "data", "raw"), recursive = TRUE, showWarnings = FALSE)
+writeLines(c("plot,line", "F01,WL-317", "F02,WL-204", "F03,WL-101"),
+           file.path(proj, "data", "raw", "plots.csv"))
+print(list.files(proj, recursive = TRUE))
+plots <- read.csv(file.path(proj, "data/plots.csv"))
+nrow(plots)
+```
+
+::: {.hint exercise="fix_path"}
+The error says that there is no file at that path. Compare the path you ask for with the one that `list.files()` printed.
+:::
+
+```{webr}
+#| exercise: fix_path
+#| check: true
+ok <- identical(as.integer(.result), 3L)
+list(correct = ok, message = if (ok) "Correct: the file is in data/raw. The message 'cannot open file' means there is no file at that path from here, not that the file is missing." else "Read the path that list.files() printed and use exactly that one.")
+```
+
+```{webr}
+#| exercise: fix_path
+#| solution: true
+proj <- file.path(tempdir(), "trial")
+dir.create(file.path(proj, "data", "raw"), recursive = TRUE, showWarnings = FALSE)
+writeLines(c("plot,line", "F01,WL-317", "F02,WL-204", "F03,WL-101"),
+           file.path(proj, "data", "raw", "plots.csv"))
+print(list.files(proj, recursive = TRUE))
+plots <- read.csv(file.path(proj, "data/raw/plots.csv"))
+nrow(plots)
+```
+
+## Which line keeps the session dirty?
+
+*Read · clean session.* Which of these lines gives the false impression of a clean session, because it removes your objects but not the loaded packages or options? Give its number.
+
+```{.r}
+1  library(dplyr)
+2  rm(list = ls())
+3  readings <- read.csv("data/raw/spad_readings.csv")
+4  message("Read ", nrow(readings), " readings")
+```
+
+```{webr}
+#| exercise: dirty_session
+answer <- ______
+answer
+```
+
+::: {.hint exercise="dirty_session"}
+Which line tries to start from nothing, but only deletes objects?
+:::
+
+```{webr}
+#| exercise: dirty_session
+#| check: true
+ok <- identical(as.integer(.result), 2L)
+list(correct = ok, message = if (ok) "Correct: rm(list = ls()) leaves packages, options and the working directory as they were. Restart R or use Rscript --vanilla instead." else "Look for the line that deletes objects.")
+```
+
+```{webr}
+#| exercise: dirty_session
+#| solution: true
+answer <- 2
+answer
+```
+
+## Refuse the wrong number of arguments
+
+**Core** · *Write · command-line scripts.* `read_arguments()` receives what `commandArgs(trailingOnly = TRUE)` would return. Complete it so that it stops unless there are exactly three arguments. The last line returns the output folder for three arguments.
+
+```{webr}
+#| exercise: arg_count
+read_arguments <- function(args) {
+  if (length(args) != ______) {
+    stop("Usage: Rscript spad_summary.R readings.csv plots.csv outdir", call. = FALSE)
+  }
+  list(readings = args[1], plots = args[2], outdir = args[3])
+}
+read_arguments(c("r.csv", "p.csv", "out"))$outdir
+```
+
+::: {.hint exercise="arg_count"}
+The script needs a readings file, a plots file and an output folder.
+:::
+
+```{webr}
+#| exercise: arg_count
+#| check: true
+f <- .envir_result$read_arguments
+ok <- is.function(f) &&
+  identical(f(c("a", "b", "c"))$outdir, "c") &&
+  inherits(try(f(c("a", "b")), silent = TRUE), "try-error") &&
+  inherits(try(f(c("a", "b", "c", "d")), silent = TRUE), "try-error")
+list(correct = ok, message = if (ok) "Correct: the script stops with a usage message for two or four arguments, and works with three." else "The function should accept exactly three arguments and stop for any other number.")
+```
+
+```{webr}
+#| exercise: arg_count
+#| solution: true
+read_arguments <- function(args) {
+  if (length(args) != 3) {
+    stop("Usage: Rscript spad_summary.R readings.csv plots.csv outdir", call. = FALSE)
+  }
+  list(readings = args[1], plots = args[2], outdir = args[3])
+}
+read_arguments(c("r.csv", "p.csv", "out"))$outdir
+```
+
+## Arguments arrive as text
+
+*Write · command-line scripts.* A script is run as `Rscript simulate.R 5`, and `args` is what it receives. Convert the first argument so that `seq_len()` makes five numbers.
+
+```{webr}
+#| exercise: arg_text
+args <- c("5")
+n <- ______(args[1])
+seq_len(n)
+```
+
+::: {.hint exercise="arg_text"}
+`as.integer()` converts text to a whole number.
+:::
+
+```{webr}
+#| exercise: arg_text
+#| check: true
+ok <- identical(.result, 1:5)
+list(correct = ok, message = if (ok) "Correct: every command-line argument is a character string until you convert it." else "seq_len() needs a number. Convert the text first.")
+```
+
+```{webr}
+#| exercise: arg_text
+#| solution: true
+args <- c("5")
+n <- as.integer(args[1])
+seq_len(n)
+```
+
+## Name the input files that do not exist
+
+*Write · command-line scripts.* Return the input files that do not exist, so that the script can name them in its error message. Only `inputs[1]` exists here.
+
+```{webr}
+#| exercise: missing_inputs
+first <- tempfile(fileext = ".csv")
+writeLines("plot,plant,spad", first)
+inputs <- c(first, "data/raw/plotz.csv")
+missing <- inputs[!______(inputs)]
+basename(missing)
+```
+
+::: {.hint exercise="missing_inputs"}
+Which function returns `TRUE` for each path that exists?
+:::
+
+```{webr}
+#| exercise: missing_inputs
+#| check: true
+ok <- identical(.result, "plotz.csv")
+list(correct = ok, message = if (ok) "Correct: stop('Input not found: ', ...) with this name tells the user exactly what to fix." else "Use file.exists() and keep the paths where it is FALSE.")
+```
+
+```{webr}
+#| exercise: missing_inputs
+#| solution: true
+first <- tempfile(fileext = ".csv")
+writeLines("plot,plant,spad", first)
+inputs <- c(first, "data/raw/plotz.csv")
+missing <- inputs[!file.exists(inputs)]
+basename(missing)
+```
+
+## Predict the exit status
+
+*Read · programs and exit codes.* A script stops with `stop("Input not found")`. Right after it, you type `echo $?` in the shell. What number does it print?
+
+```{webr}
+#| exercise: exit_status
+answer <- ______
+answer
+```
+
+::: {.hint exercise="exit_status"}
+0 means success. What does R return when a script fails?
+:::
+
+```{webr}
+#| exercise: exit_status
+#| check: true
+ok <- identical(as.integer(.result), 1L)
+list(correct = ok, message = if (ok) "Correct: Rscript exits with status 1 after an error, so a pipeline knows the step failed." else "A failed script returns a status other than 0. Which one does Rscript use?")
+```
+
+```{webr}
+#| exercise: exit_status
+#| solution: true
+answer <- 1
+answer
+```
+
+## What will the commit contain?
+
+**Core** · *Read · Git.* You fix a path in `prepare.R` (edit A) and run `git add scripts/prepare.R`. Then you add a comment to the same file (edit B), save it, and run `git commit -m "Read the heights from data/raw"`. Which edits does the commit contain: `"A"`, `"B"`, `"both"` or `"none"`?
+
+```{webr}
+#| exercise: staged_edit
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="staged_edit"}
+`git add` stages the file as it is at that moment. What happened after it?
+:::
+
+```{webr}
+#| exercise: staged_edit
+#| check: true
+ok <- identical(toupper(trimws(.result)), "A")
+list(correct = ok, message = if (ok) "Correct: the commit records what was staged. Edit B stays as an unstaged change; git status shows it." else "The commit contains the staging area, which was filled by git add before edit B.")
+```
+
+```{webr}
+#| exercise: staged_edit
+#| solution: true
+answer <- "A"
+answer
+```
+
+## Read git status
+
+*Read · Git.* `git status --short` prints the lines below. Which file is not tracked by Git at all? Give its path as printed.
+
+```text
+ M scripts/prepare.R
+M  report.qmd
+?? notes.md
+```
+
+```{webr}
+#| exercise: status_codes
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="status_codes"}
+`M` marks a modified tracked file (staged in the first column, unstaged in the second). Which code means untracked?
+:::
+
+```{webr}
+#| exercise: status_codes
+#| check: true
+ok <- identical(trimws(.result), "notes.md")
+list(correct = ok, message = if (ok) "Correct: ?? marks an untracked file; git add notes.md would start tracking it." else "Look for the line with ??.")
+```
+
+```{webr}
+#| exercise: status_codes
+#| solution: true
+answer <- "notes.md"
+answer
+```
+
+## Ignore every PNG
+
+**Core** · *Write · .gitignore.* Write a `.gitignore` pattern that matches every file name ending in `.png`. `glob2rx()` translates it into a regular expression, so that you can test it on the file names.
+
+```{webr}
+#| exercise: ignore_png
+pattern <- "______"
+files <- c("fig1.png", "spad_by_nitrogen.png", "plots.csv", "figure.R")
+grepl(glob2rx(pattern), files)
+```
+
+::: {.hint exercise="ignore_png"}
+`*` matches any characters in a name.
+:::
+
+```{webr}
+#| exercise: ignore_png
+#| check: true
+ok <- identical(.result, c(TRUE, TRUE, FALSE, FALSE))
+list(correct = ok, message = if (ok) "Correct: *.png matches both figures and nothing else." else "The pattern should match the two .png files and neither of the others.")
+```
+
+```{webr}
+#| exercise: ignore_png
+#| solution: true
+pattern <- "*.png"
+files <- c("fig1.png", "spad_by_nitrogen.png", "plots.csv", "figure.R")
+grepl(glob2rx(pattern), files)
+```
+
+## Choose the commit message
+
+*Read · commit messages.* Which message best describes a commit that removes failed SPAD readings recorded as 0 before averaging? Give its number.
+
+```{.r}
+1  "update"
+2  "Fixed it"
+3  "Exclude zero SPAD readings before averaging"
+4  "changes to spad_summary.R and notes.md, see notes"
+```
+
+```{webr}
+#| exercise: commit_message
+answer <- ______
+answer
+```
+
+::: {.hint exercise="commit_message"}
+A good first line says what the commit does, as an instruction, without needing to open it.
+:::
+
+```{webr}
+#| exercise: commit_message
+#| check: true
+ok <- identical(as.integer(.result), 3L)
+list(correct = ok, message = if (ok) "Correct: it says what the commit does, and someone reading git log can find it." else "Pick the message that would make sense in git log a year from now.")
+```
+
+```{webr}
+#| exercise: commit_message
+#| solution: true
+answer <- 3
+answer
+```
+
+## Undo a damaged file
+
+*Read · recovering.* A spreadsheet program has saved over `data/raw/heights.tsv`, which is committed; you have not staged anything. Which command brings back the committed version: `"git restore"`, `"git rm"`, `"git add"` or `"git commit"`? (The file name would follow it.)
+
+```{webr}
+#| exercise: restore_file
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="restore_file"}
+Which command throws away unstaged changes to a file?
+:::
+
+```{webr}
+#| exercise: restore_file
+#| check: true
+ok <- identical(trimws(.result), "git restore")
+list(correct = ok, message = if (ok) "Correct: git restore data/raw/heights.tsv returns the committed version. Run git diff first to see what changed." else "You want to discard the change in the working tree, not record or delete anything.")
+```
+
+```{webr}
+#| exercise: restore_file
+#| solution: true
+answer <- "git restore"
+answer
+```
+
+## Round a number for the text
+
+**Core** · *Write · inline numbers.* The change in mean SPAD of one line is computed by subtraction and prints with a floating-point tail in a report. Round it to one decimal place, as it should appear in a sentence.
+
+```{webr}
+#| exercise: round_inline
+change <- 43.2 - 33.8
+format(change, digits = 15)
+round(change, ______)
+```
+
+::: {.hint exercise="round_inline"}
+The second argument of `round()` is the number of decimal places.
+:::
+
+```{webr}
+#| exercise: round_inline
+#| check: true
+ok <- is.numeric(.result) && identical(format(.result, digits = 15), "9.4")
+list(correct = ok, message = if (ok) "Correct: in a report, write the inline value as round(change, 1) so that the sentence says 9.4." else "Round to one decimal place: the sentence should say 9.4.")
+```
+
+```{webr}
+#| exercise: round_inline
+#| solution: true
+change <- 43.2 - 33.8
+format(change, digits = 15)
+round(change, 1)
+```
+
+## Give the table readable column names
+
+**Core** · *Write · Quarto tables.* Format the summary with `knitr::kable()` so that the columns are called `Line`, `Nitrogen (kg N/ha)` and `Mean SPAD`.
+
+```{webr}
+#| exercise: kable_names
+summary <- data.frame(line = c("WL-101", "WL-317"), nitrogen = c(120, 120),
+                      mean_spad = c(42.5, 42.3))
+knitr::kable(summary, col.names = ______)
+```
+
+::: {.hint exercise="kable_names"}
+`col.names` takes a character vector with one name per column, in order: `c("Line", ...)`.
+:::
+
+```{webr}
+#| exercise: kable_names
+#| check: true
+text <- paste(.result, collapse = "\n")
+ok <- inherits(.result, "knitr_kable") && grepl("Nitrogen (kg N/ha)", text, fixed = TRUE) &&
+  grepl("Mean SPAD", text, fixed = TRUE) && grepl("Line", text, fixed = TRUE)
+list(correct = ok, message = if (ok) "Correct: a reader sees the units in the table head." else "Give col.names a vector of three names: Line, Nitrogen (kg N/ha) and Mean SPAD.")
+```
+
+```{webr}
+#| exercise: kable_names
+#| solution: true
+summary <- data.frame(line = c("WL-101", "WL-317"), nitrogen = c(120, 120),
+                      mean_spad = c(42.5, 42.3))
+knitr::kable(summary, col.names = c("Line", "Nitrogen (kg N/ha)", "Mean SPAD"))
+```
+
+## Choose the chunk option
+
+*Read · Quarto.* A chunk loads the packages and reads the data. It must run, but nothing of it, neither code nor messages, should appear in the report. Which chunk option, set to `false`, does that: `"echo"`, `"eval"` or `"include"`?
+
+```{webr}
+#| exercise: chunk_option
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="chunk_option"}
+`echo: false` still shows the output, and `eval: false` does not run the code.
+:::
+
+```{webr}
+#| exercise: chunk_option
+#| check: true
+ok <- identical(tolower(trimws(.result)), "include")
+list(correct = ok, message = if (ok) "Correct: include: false runs the chunk and shows nothing." else "The chunk has to run, and show neither code nor output.")
+```
+
+```{webr}
+#| exercise: chunk_option
+#| solution: true
+answer <- "include"
+answer
+```
+
+## Record the software
+
+*Read · library paths.* Which function, placed at the end of a report, lists the R version and the versions of the loaded packages? Give its name without brackets.
+
+```{webr}
+#| exercise: software_record
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="software_record"}
+Its name says that it describes the R session.
+:::
+
+```{webr}
+#| exercise: software_record
+#| check: true
+ok <- identical(sub("\\(\\)$", "", trimws(.result)), "sessionInfo")
+list(correct = ok, message = if (ok) "Correct: sessionInfo() records which software produced the report." else "Look in the Concepts guide under library paths.")
+```
+
+```{webr}
+#| exercise: software_record
+#| solution: true
+answer <- "sessionInfo"
+answer
+```
+
+## Investigate: how far does one typing slip travel?
+
+*Investigate · raw data. Not graded.* The code computes the change in height of the five plants of the case study. Change the day-7 height of P03 from 11 to 1, as a slip of the finger might, and run it again. Which numbers change? Would any check in the code stop it? Which check would you add, and what does this tell you about keeping raw files under version control?
+
+```{webr}
+heights <- data.frame(plant = c("P01", "P02", "P03", "P04", "P05"),
+                      day_0 = c(5, 6, 8, 4, 7),
+                      day_7 = c(7, 7, 11, 6, NA))
+heights$change <- heights$day_7 - heights$day_0
+heights
+c(complete = sum(!is.na(heights$change)),
+  mean_change_cm = mean(heights$change, na.rm = TRUE))
+```
+
+## Local practice
+
+These exercises need a terminal: on the course server, or in the terminal of Positron on your own computer.
+
+1. In your home folder, make a project `practice/` with `data/raw`, `scripts` and `results` (`mkdir -p`). Check it with `ls -R practice`.
+2. Write a two-line CSV into `data/raw/` with a text editor, and a script `scripts/count.R` that reads it and prints its number of rows. Run it from the project folder with `Rscript --vanilla scripts/count.R`, then from inside `scripts/`. Explain the difference.
+3. Make the script take the file name as an argument with `commandArgs(trailingOnly = TRUE)`. Run it with a file that does not exist, and check `echo $?`.
+4. Run `git init`, then `git status`, `git add`, `git commit` for the first version. Change the script, read `git diff`, and commit with a message that says what you changed.
+5. Damage the CSV, see it with `git status` and `git diff`, and restore it with `git restore`.
+6. Add `results/` to `.gitignore`; make the script write a file there and check that `git status` does not list it.
+7. Write a `report.qmd` with one inline number and render it with `quarto render report.qmd`.
+
+When you have finished, continue with the [case study](../lessons/06-reproducible-projects/case-study.qmd) or go back to the [module overview](../lessons/06-reproducible-projects.qmd).

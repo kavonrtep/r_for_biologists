@@ -1,0 +1,267 @@
+---
+title: "Case study: can a fresh copy rebuild the plant-visits report?"
+subtitle: "Module 6 · Case study"
+description: "Take a small project from a downloaded copy to a figure and a report with documented commands: put it under Git, find and fix a wrong relative path, read a diff, restore a damaged raw file, ignore the files that scripts rebuild, and prove that everything can be rebuilt from the README alone."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/heights.tsv
+  - data/habitat.tsv
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Earlier modules used the plant-visit data: five plants measured twice, a week apart. A colleague has turned that analysis into a small project with scripts and a report, and you want to check it before you build on it. The question of this case study is not biological: **can someone who has only the project folder rebuild the figure and the report, and are the numbers in the report right?** You will work in a terminal, and use the R boxes on this page to check the result. Allow about 30 minutes.
+
+## Get the project
+
+[Download the project, version 0.1.0 (ZIP)](../../downloads/plant-visits-0.1.0.zip). On the course server, download and extract it in a terminal:
+
+```sh
+$ cd ~
+$ curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/plant-visits-0.1.0.zip
+$ unzip plant-visits-0.1.0.zip
+$ cd plant-visits
+$ ls -F
+AGENTS.md  LICENSE.md  LICENSES/  README.md  TASKS.md  data/  report.qmd  scripts/
+```
+
+On your own computer, extract the ZIP and open a terminal in the folder (in Positron: **Terminal → New Terminal** after opening the folder). Check with `pwd` that you are in `plant-visits`.
+
+**Predict:** before opening anything, what do you expect to find in `data/`, and which file tells you what to run?
+
+## Step 1: read the README, then put the project under Git
+
+The README describes the layout and gives four commands, with the numbers to expect: 10 scheduled measurements, 9 measured heights, 4 plants with both visits, a mean change of 2 cm, and no change for P05. Those numbers are the test you will apply at the end.
+
+The raw data are two small tables:
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/heights.tsv", sep = "\t")
+preview_csv("data/habitat.tsv", sep = "\t")
+```
+
+Before changing anything, record the state you received, so that every later change is visible and reversible:
+
+```sh
+$ git init
+$ git add .
+$ git commit -m "Add the plant-visits project as received"
+$ git log --oneline
+f70ee87 Add the plant-visits project as received
+```
+
+Your hash will differ: it depends on the time and on your name.
+
+## Step 2: run the README commands
+
+The first command checks the files and packages:
+
+```sh
+$ Rscript --vanilla scripts/check_setup.R
+The project is complete: 5 plants with 2 scheduled visits each.
+```
+
+The second fails:
+
+```sh
+$ Rscript --vanilla scripts/prepare.R
+Error:
+! 'data/heights.tsv' does not exist in current working directory:
+  '/home/jana/plant-visits'.
+Backtrace:
+    ▆
+ 1. ├─readr::read_tsv("data/heights.tsv", col_types = "cdd")
+...
+Execution halted
+$ echo $?
+1
+```
+
+**Predict:** the setup check found the heights file. Why does `prepare.R` not find it? Read the message before you open the script: which path did it try, and from which working directory?
+
+The working directory is the project folder, as the README says, and the setup check found `data/raw/heights.tsv`. The script asks for `data/heights.tsv`: the colleague moved the raw files into `data/raw/` and updated only one of the two `read_tsv()` lines. On their computer the script still worked, because an old copy of `data/heights.tsv` was lying around. A fresh copy does not have it. This is exactly the kind of fault that only a fresh copy reveals. The exit status `1` means that a pipeline running this script would stop here, as it should.
+
+## Step 3: fix the path and read the diff
+
+Open `scripts/prepare.R`, change `"data/heights.tsv"` to `"data/raw/heights.tsv"`, save, and ask Git what changed:
+
+```sh
+$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   scripts/prepare.R
+$ git diff
+--- a/scripts/prepare.R
++++ b/scripts/prepare.R
+@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
+   library(stringr)
+ })
+
+-heights <- read_tsv("data/heights.tsv", col_types = "cdd")
++heights <- read_tsv("data/raw/heights.tsv", col_types = "cdd")
+ habitat <- read_tsv("data/raw/habitat.tsv", col_types = "cc")
+```
+
+One line removed (`-`), one added (`+`), and the unchanged lines around them for context. The diff confirms that you changed only what you meant to. Rerun the script, and commit the fix when it works:
+
+```sh
+$ Rscript --vanilla scripts/prepare.R
+Wrote data/derived/plant-visits-long.csv: 10 rows, 9 measured heights.
+$ git add scripts/prepare.R
+$ git commit -m "Read the heights from data/raw"
+```
+
+The message says what the commit does. Someone reading `git log` next year sees at once which commit to look at if the path question comes up again.
+
+## Step 4: check the derived table
+
+The script reported 10 rows and 9 measured heights. A message from a script is a claim; check it. The box below repeats the script's steps in base R on the same two raw files, and then checks the table row by row, not only the total.
+
+```{webr}
+heights <- read.delim("data/heights.tsv")
+habitat <- read.delim("data/habitat.tsv")
+heights$plant <- toupper(trimws(heights$plant))
+habitat$plant <- toupper(trimws(habitat$plant))
+visits <- data.frame(plant = rep(heights$plant, times = 2),
+                     day = rep(c(0, 7), each = nrow(heights)),
+                     cm = c(heights$day_0, heights$day_7))
+visits <- merge(visits, habitat, by = "plant", all.x = TRUE)
+visits <- visits[order(visits$plant, visits$day), ]
+stopifnot(nrow(visits) == 10, sum(!is.na(visits$cm)) == 9, !anyNA(visits$habitat))
+visits
+```
+
+**Predict:** for each plant, what is the change from day 0 to day 7? Which plant has none, and why?
+
+```{webr}
+change <- with(heights, setNames(day_7 - day_0, plant))
+change
+stopifnot(identical(as.numeric(change), c(2, 1, 3, 2, NA)),
+          sum(!is.na(change)) == 4, mean(change, na.rm = TRUE) == 2)
+```
+
+Each plant's change comes from its own two heights, matched by plant code; P05 has no change because its day-7 height is missing, and it stays in the table so that the report can say so. The mean of the four complete pairs is 2 cm. The course checks this same chain automatically every time the site is built, from the raw files to these five numbers.
+
+## Step 5: figure and report
+
+```sh
+$ Rscript --vanilla scripts/figure.R
+Wrote results/plant-visits.png: 9 points, 4 lines.
+$ quarto render report.qmd
+...
+Output created: report.html
+```
+
+Open `report.html` in a browser. Compare it with the checks above: the report says 9 measured heights out of 10, that P05 was not measured on day 7, and that the 4 plants with both visits grew by 2 cm on average. Open `report.qmd` and find where each number comes from: none of them is typed; each is an inline R expression such as `` `r knitr::inline_expr("sum(!is.na(visits$cm))")` ``. The report ends with `sessionInfo()`, so a reader knows which versions of R and the packages produced it.
+
+**Predict:** you add a sixth plant to `heights.tsv` and `habitat.tsv` and run the four commands again. Which parts of the report change by themselves? Which line of `report.qmd` would stop the render, and why is that a good thing? (Look for `stopifnot()`.)
+
+## Step 6: damage a raw file, and get it back
+
+Raw files get damaged in ordinary ways: a spreadsheet saves over them, or a search-and-replace goes too far. Simulate a typing slip: open `data/raw/heights.tsv` in a text editor, change the day-7 height of p03 from 11 to 1, and save. Then:
+
+```sh
+$ git status --short
+ M data/raw/heights.tsv
+?? data/derived/
+?? report.html
+?? results/
+$ git diff
+-p03	8	11
++p03	8	1
+```
+
+`M` means a tracked file was modified. `??` marks untracked files: Git does not know them. The diff shows the damage exactly.
+
+**What if you had not noticed?** P03's change would be −7 cm instead of +3, and the mean change of the four plants would drop from 2 cm to −0.5 cm: the plants would seem to shrink. The scripts would run without an error, because 1 cm is a valid height. Only the record of the original file reveals the problem.
+
+Restore the committed version:
+
+```sh
+$ git restore data/raw/heights.tsv
+$ git status --short
+?? data/derived/
+?? report.html
+?? results/
+```
+
+## Step 7: decide what Git tracks
+
+The three untracked entries are outputs: the scripts rebuild them in seconds. If you committed them, they would go stale the next time the code changed, and nobody could tell whether `results/plant-visits.png` matches the current `figure.R`. Add them to `.gitignore`:
+
+```text
+# Rebuilt by the scripts
+data/derived/
+results/
+report.html
+report_files/
+```
+
+```sh
+$ git status --short
+ M .gitignore
+$ git add .gitignore
+$ git commit -m "Ignore files that the scripts rebuild"
+```
+
+The outputs have disappeared from `git status`, and only the change to `.gitignore` remains.
+
+## Step 8: the real test
+
+Delete everything that the scripts made, and rebuild it with the README commands alone:
+
+```sh
+$ rm -r data/derived results report.html
+$ Rscript --vanilla scripts/prepare.R
+Wrote data/derived/plant-visits-long.csv: 10 rows, 9 measured heights.
+$ Rscript --vanilla scripts/figure.R
+Wrote results/plant-visits.png: 9 points, 4 lines.
+$ quarto render report.qmd
+$ git log --oneline
+cab1c53 Ignore files that the scripts rebuild
+6673ac5 Read the heights from data/raw
+f70ee87 Add the plant-visits project as received
+```
+
+The same numbers came back. The history shows the project as you received it and the two changes you made, each with a reason. The stronger test is a real fresh copy: `git clone` the repository into a new folder (`git clone ~/plant-visits /tmp/$USER-plant-visits`) and follow the README there, without anything from your working folder.
+
+## What to report
+
+Write this kind of note in a project's README or lab notes when you take over someone else's analysis:
+
+> I checked the plant-visits project from a fresh copy. One script read a raw file from an outdated path (`data/heights.tsv` instead of `data/raw/heights.tsv`); I fixed it in commit 6673ac5. Rendered outputs are no longer tracked. After the fix, the four README commands rebuild the derived table, the figure and the report from the raw files: 10 scheduled measurements, 9 measured heights, 4 plants with both visits and a mean change of 2 cm; P05 has no follow-up height. The data are invented for teaching.
+
+The paired analysis of these changes, with an estimate and its uncertainty, is in [module 8](../08-statistics-reporting.qmd).
+
+::: {.callout-tip collapse="true"}
+## Check yourself: the colleague's script worked on their computer. Why did it fail for you, and why is that useful?
+
+Their folder still contained an old `data/heights.tsv`, so the wrong path found a file. A fresh copy contains only what is committed, so it reveals any dependency on files that are not part of the project. That is why the test is a fresh clone, not the folder you work in.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why is `results/` ignored, but `data/raw/` committed?
+
+`results/` is rebuilt by the scripts, so committing it adds files that can silently disagree with the code. `data/raw/` cannot be rebuilt: it is the input. These raw files are small and may be shared, so committing them makes a clone complete and lets `git restore` repair damage.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what single command would you run before every commit, and why?
+
+`git diff` (or `git diff --staged` after `git add`). It shows exactly what the commit will record, which is where you catch an unintended change, such as a damaged raw file or a forgotten debugging line.
+:::
