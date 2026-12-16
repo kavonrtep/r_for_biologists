@@ -178,25 +178,27 @@ Written in the full module contract on 15 December 2026 (B24) and waiting for th
 
 Question thread: which plants were measured at which visit, and does joining to metadata change the row count?
 
+Written in the full module contract on 16 December 2026 (B25) and waiting for the instructor's review ([review note](reviews/module-04.md)). The legacy worked example on the Golub leukaemia array (call columns, control probes, reshaping signals and calls, joining annotation) becomes the model for the assignment, with simulated *Arabidopsis* cold-stress data; the case study is a new drought experiment with three tables. The legacy heatmaps and ggplot2 figures are left to module 05; this module uses simple base R plots of the data.
+
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| Tidy data principles; wide vs long | W | ◐ | L07 | |
-| The tidyverse as a set of packages; tibbles | R | — | L07 | |
-| Pipes: native `|>` vs `%>%`; reading a pipeline step by step | W | ◐ | L07 | |
-| `select` and helpers (`starts_with`, `contains`, `-`) | W | ◐ | L07 | |
-| `filter` with multiple conditions, `%in%`, NA behaviour | W | ◐ | L07 | |
-| `mutate`, `if_else`, `case_when` | W | ◐ | L07 | `case_when` is absent. |
-| `arrange`, `distinct`, `count`, `slice_*` | W | — | L07 | |
-| `group_by` + `summarise`; `.by`; grouped `mutate`; `ungroup` | W | ◐ | L07 | |
-| `across()` for several columns | R | ◐ | — | |
-| `pivot_longer`, `pivot_wider`; `separate_wider_*`, `unite` | W | ◐ | L07 | `pivot_wider` is absent. |
-| Joins: left, inner, full, anti; keys; cardinality and row-count audits; `relationship` argument | W | ✓ (left only) | L07, L06 | Add anti-join as a validation tool. |
-| Base `merge()` for comparison | A | — | L06 | |
-| stringr: detect, replace, extract, split, pad | W | ◐ | L07 | |
-| Regular expressions: `.`, anchors, classes, quantifiers, alternation, escaping, `\\d`, `\\w` | R | — | L07 | Absent. The legacy course has a full section. |
-| Dates with lubridate | R | — | L05 (Assignment) | |
-| Base R equivalents of each verb | R | — | L01, L02 | PRD 4.4 asks for translation exercises. |
-| Worked real-data pipeline (expression probes: filter, flag controls, summarise, reshape, join annotation) | R | — | L07 | Legacy `tidyverse_example` is a good model. |
+| Tidy data principles; wide vs long | W | ✓ | L07 | |
+| The tidyverse as a set of packages; tibbles | R | ✓ | L07 | |
+| Pipes: native `|>` vs `%>%`; reading a pipeline step by step | W | ✓ | L07 | |
+| `select` and helpers (`starts_with`, `contains`, `-`) | W | ✓ | L07 | |
+| `filter` with multiple conditions, `%in%`, NA behaviour | W | ✓ | L07 | |
+| `mutate`, `if_else`, `case_when` | W | ✓ | L07 | |
+| `arrange`, `distinct`, `count`, `slice_*` | W | ✓ | L07 | |
+| `group_by` + `summarise`; `.by`; grouped `mutate`; `ungroup` | W | ✓ | L07 | |
+| `across()` for several columns | R | ✓ | — | |
+| `pivot_longer`, `pivot_wider`; `separate_wider_*`, `unite` | W | ✓ | L07 | |
+| Joins: left, inner, full, anti; keys; cardinality and row-count audits; `relationship` argument | W | ✓ | L07, L06 | Anti-join as a validation tool in the Concepts guide, case study and assignment. |
+| Base `merge()` for comparison | A | ✓ | L06 | |
+| stringr: detect, replace, extract, split, pad | W | ✓ | L07 | |
+| Regular expressions: `.`, anchors, classes, quantifiers, alternation, escaping, `\\d`, `\\w` | R | ✓ | L07 | Every legacy regex example has a counterpart. |
+| Dates with lubridate | R | ✓ | L05 (Assignment) | |
+| Base R equivalents of each verb | R | ✓ | L01, L02 | Translation table and a practice exercise. |
+| Worked real-data pipeline (expression probes: filter, flag controls, summarise, reshape, join annotation) | R | ✓ | L07 | The assignment follows the legacy `tidyverse_example` pipeline on simulated data. |
 
 ### 05 · Scientific graphics
 
