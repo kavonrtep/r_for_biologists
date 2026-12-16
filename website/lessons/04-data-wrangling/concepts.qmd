@@ -79,7 +79,7 @@ plot(width_mm ~ day, data = growth, pch = 19,
      col = ifelse(growth$treatment == "drought", "darkorange", "steelblue"),
      xlab = "Day", ylab = "Rosette width (mm)")
 legend("topleft", legend = c("control", "drought"), pch = 19,
-       col = c("steelblue", "darkorange"), bty = "n", y.intersp = 1.6)
+       col = c("steelblue", "darkorange"), bty = "n", horiz = TRUE)
 ```
 
 Each point is one row of `growth`: one plant on one day. Drought plants (orange) fall behind from day 14. Wide is not wrong: it is a good layout for typing, and some functions (a correlation matrix, a heatmap) need it. Knowing both layouts, and moving between them, is the skill.

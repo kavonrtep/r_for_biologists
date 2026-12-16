@@ -183,7 +183,7 @@ for (g in levels(tidy$genotype)) {
   }
 }
 legend("topleft", legend = c("control", "drought"), lwd = 2,
-       col = c("steelblue", "darkorange"), bty = "n", y.intersp = 1.6)
+       col = c("steelblue", "darkorange"), bty = "n", horiz = TRUE)
 ```
 
 The plot already answers much of the question. Watered plants (blue) grow steadily in all four genotypes, though *aba2* is smaller even with water. Under drought (orange), wild-type plants keep growing slowly, while the mutants grow much more slowly after day 22. Lines that end early are the plants that died. All four panels share the same y-axis, so their heights can be compared directly.
