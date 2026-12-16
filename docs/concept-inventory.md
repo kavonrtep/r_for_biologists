@@ -204,25 +204,27 @@ Written in the full module contract on 16 December 2026 (B25) and waiting for th
 
 Question thread: what does each mark on a plot represent, and does the figure show the observations behind a mean?
 
+Written in the full module contract on 16 December 2026 (B26) and waiting for the instructor's review ([review note](reviews/module-05.md)). Legacy L04 (base graphics) and L05 (ggplot2) are merged into one module; the Concepts guide reuses the module 4 drought data and adds a seed-size data set. The legacy ChickWeight growth curves become rosette growth curves; the outbreak time series of the ggplot2 assignment becomes the date axis and cumulative flowering curve of the new flowering-time assignment; the case study (stomatal aperture, pseudoreplication) is new. The legacy gene-density exercise from a BED file is left to module 10 (genomic intervals).
+
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| Choosing a plot for a question and a data type | R | ✓ | L04, L05 | |
-| Base graphics: `plot` types, `points`, `lines`, `abline`, `legend`, `text` | W | ◐ | L04 | |
-| Base `hist`, `boxplot` (formula input), `stripchart`, `barplot` | W | — | L04 | |
-| Base layout and parameters: `par(mfrow)`, `layout`, `col`, `pch`, `cex`, `lty`, `log`, limits | R | — | L04 | |
+| Choosing a plot for a question and a data type | R | ✓ | L04, L05 | Table of questions and plot types; what one mark represents. |
+| Base graphics: `plot` types, `points`, `lines`, `abline`, `legend`, `text` | W | ✓ | L04 | Includes `type = "h"` (legacy ChIP-seq signal) and `type = "n"` with lines per plant (legacy ChickWeight). |
+| Base `hist`, `boxplot` (formula input), `stripchart`, `barplot` | W | ✓ | L04 | Bins changing the impression; strip chart over a box plot; bars only for counts. |
+| Base layout and parameters: `par(mfrow)`, `layout`, `col`, `pch`, `cex`, `lty`, `log`, limits | R | ✓ | L04 | Saving and restoring `par()`. |
 | Grammar of graphics: data, aesthetics, geoms, stats, scales, coordinates, facets, themes | W | ✓ | L05 | |
-| Mapped vs fixed aesthetics | W | ◐ | L05 | |
-| Geoms: point, line, col vs bar, boxplot, violin, histogram, density, jitter, smooth | W | ◐ | L05 | Most are absent. |
-| Statistical layers: `geom_smooth` methods, summary statistics, error bars | R | ◐ | L05 | |
-| Scales: continuous, log, colour (viridis, manual), dates | W | ◐ | L05 | |
+| Mapped vs fixed aesthetics | W | ✓ | L05 | The colour-that-is-not-blue error, an exercise and a slide. |
+| Geoms: point, line, col vs bar, boxplot, violin, histogram, density, jitter, smooth | W | ✓ | L05 | Lines need `group`; layers with their own `data`. |
+| Statistical layers: `geom_smooth` methods, summary statistics, error bars | R | ✓ | L05 | SD vs SE vs CI; `stat_summary(mean_se)`. |
+| Scales: continuous, log, colour (viridis, manual), dates | W | ✓ | L05 | Okabe–Ito and named manual colours; `scale_x_date()` in the assignment. |
 | Facets: `facet_wrap`, `facet_grid`; free scales | W | ✓ | L05 | |
-| Coordinates: `coord_flip`, `coord_cartesian` vs filtering limits | R | — | L05 | Limits that silently drop data are an audit case. |
-| Themes and labels: built-in themes, `theme()`, `labs()` | W | ◐ | L05 | |
-| Combining plots (patchwork or `grid.arrange`) | R | — | L05 | |
-| Export: `ggsave`, `png`/`pdf` devices, bitmap vs vector, size and resolution | W | ◐ | L04, L05 | |
-| Heatmaps (`pheatmap` or `geom_tile`) | R | — | L06, L07 | Needed in 08 and E1. |
-| Interactive plots (plotly) | A | — | L06 | |
-| Honest figures: showing observations and variability, misleading axes, colour accessibility | R | ✓ | — | |
+| Coordinates: `coord_flip`, `coord_cartesian` vs filtering limits | R | ✓ | L05 | Audit case in the Concepts guide, the case study, an exercise and a slide. |
+| Themes and labels: built-in themes, `theme()`, `labs()` | W | ✓ | L05 | |
+| Combining plots (patchwork or `grid.arrange`) | R | ✓ | L05 | patchwork taught; `grid.arrange()` named for older code. |
+| Export: `ggsave`, `png`/`pdf` devices, bitmap vs vector, size and resolution | W | ✓ | L04, L05 | Journal column widths; an exercise reads the saved PDF page size. |
+| Heatmaps (`pheatmap` or `geom_tile`) | R | ✓ | L06, L07 | `geom_tile()` in the Concepts guide; `pheatmap` named for modules 8 and E1. |
+| Interactive plots (plotly) | A | ✓ | L06 | |
+| Honest figures: showing observations and variability, misleading axes, colour accessibility | R | ✓ | — | Plus pseudoreplication and the right *n* (case study); censored observations (assignment). |
 
 ### 06 · Projects, Git, the command line and reports (infrastructure module)
 
