@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from course_qmd import exercises  # noqa: E402
+from course_qmd import exercises, front_matter  # noqa: E402
 
 RUNNER = r"""
 grade <- function(id, label, setup, code, check) {
@@ -31,10 +31,29 @@ grade <- function(id, label, setup, code, check) {
 """
 
 
+def page_packages(text):
+    """Packages that the page's webR runtime installs and attaches before any code runs."""
+    webr = front_matter(text)[0].get("webr") or {}
+    return list(webr.get("packages") or [])
+
+
+def run_page(text, calls):
+    """Grade one page's exercises in a fresh R session with the page's packages attached."""
+    attach = "".join(f"suppressPackageStartupMessages(library({json.dumps(p)}, character.only = TRUE))\n"
+                     for p in page_packages(text))
+    result = subprocess.run(["Rscript", "--vanilla", "-"], input=attach + RUNNER + "\n".join(calls),
+                            capture_output=True, text=True)
+    if result.returncode:
+        sys.exit(result.stderr)
+    return result.stdout.splitlines()
+
+
 def main(pages):
-    calls, problems = [], []
+    lines, problems = [], []
     for page in pages:
-        for eid, ex in exercises(Path(page).read_text()).items():
+        text = Path(page).read_text()
+        calls = []
+        for eid, ex in exercises(text).items():
             where = f"{page}:{ex['line']} {eid}"
             missing = [k for k in ("code", "check", "solution") if k not in ex]
             if missing:
@@ -44,12 +63,10 @@ def main(pages):
                 calls.append(f"grade({json.dumps(where)}, {json.dumps(label)}, "
                              f"{json.dumps(ex.get('setup', ''))}, {json.dumps(ex[label])}, "
                              f"{json.dumps(ex['check'])})")
-    result = subprocess.run(["Rscript", "--vanilla", "-"], input=RUNNER + "\n".join(calls),
-                            capture_output=True, text=True)
-    if result.returncode:
-        sys.exit(result.stderr)
+        if calls:
+            lines += run_page(text, calls)
     count = 0
-    for line in result.stdout.splitlines():
+    for line in lines:
         where, label, outcome = line.split("\t", 2)
         if label == "solution":
             count += 1
