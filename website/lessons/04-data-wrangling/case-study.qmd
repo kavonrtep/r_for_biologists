@@ -1,0 +1,284 @@
+---
+title: "Case study: does drought slow growth more in ABA mutants?"
+subtitle: "Module 4 · Case study"
+description: "Clean the plant identifiers of a field sheet, reshape it from wide to long, join it to plant and genotype tables with a row-count check at each step, summarise rosette growth per genotype and treatment, and plot the plants behind the means."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/rosette_areas.csv
+  - data/plants.csv
+  - data/genotypes.csv
+webr:
+  packages:
+    - readr
+    - dplyr
+    - tidyr
+    - stringr
+    - lubridate
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+This case study turns three small tables, the way they come from a greenhouse experiment, into one tidy table and a comparison of genotypes. Most of the work is not the comparison. It is making sure that every measurement is attached to the right plant, exactly once. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+
+## The question
+
+The plant hormone abscisic acid (ABA) helps plants survive drought: it closes stomata and slows water loss. A colleague grew 48 *Arabidopsis thaliana* plants of four genotypes: the wild type Col-0, two mutants that make little ABA (*aba2* and *nced3*), and a mutant that cannot respond to it properly (*ost1*, a protein kinase in the ABA signalling pathway). Half the plants of each genotype were watered normally; for the other half, watering stopped 16 days after sowing. An imaging station photographed every plant from above on five dates and measured the rosette area. The data are simulated for this course.
+
+> Does drought reduce rosette growth more in the ABA mutants than in the wild type?
+
+You receive three files:
+
+| File | One row is… | Columns |
+|---|---|---|
+| `rosette_areas.csv` | one plant, as typed from the imaging log | `plant`, one area column per imaging date, `notes` |
+| `plants.csv` | one plant | `plant`, `tray`, `genotype`, `treatment` |
+| `genotypes.csv` | one genotype (supposedly) | `genotype`, `gene`, `locus`, `role`, `seed_lot` |
+
+The plan: check the keys, reshape the areas to one row per plant and date, join the plant and genotype information, summarise, and compare. After every step that can change the number of rows, there is a check of what that number must be.
+
+## Step 1: read the tables and say what a row is
+
+```{webr}
+library(readr)
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(lubridate)
+
+areas     <- read_csv("data/rosette_areas.csv", show_col_types = FALSE)
+plants    <- read_csv("data/plants.csv", show_col_types = FALSE)
+genotypes <- read_csv("data/genotypes.csv", show_col_types = FALSE)
+areas
+```
+
+The area table is **wide**: one column per imaging date, with the date in the column name. `read_csv()` keeps those names unchanged; base `read.csv()` would have turned `area_2026-03-09` into `area_2026.03.09`.
+
+```{webr}
+plants |> count(genotype, treatment)
+genotypes
+```
+
+The design is balanced: six plants per genotype and treatment, 48 in total. **Predict:** look at `genotypes` carefully. It should have one row per genotype. Does it?
+
+## Step 2: do the keys match?
+
+`plant` is the key that connects the areas to the plant table. Before joining, ask which plants in each table have no partner in the other:
+
+```{webr}
+anti_join(areas, plants, by = "plant") |> select(plant)
+anti_join(plants, areas, by = "plant") |> select(plant)
+```
+
+Three plants in the imaging log have no entry in the plant table, and three plants in the plant table were never imaged. They are the same three plants: whoever typed the log wrote `p07` instead of `P07`. A `left_join()` would have given these plants `NA` for genotype and treatment, and they would have dropped out of every group or formed a group of their own.
+
+The fix belongs in the key column, and the check is rerun after it:
+
+```{webr}
+areas <- areas |> mutate(plant = str_to_upper(str_trim(plant)))
+stopifnot(nrow(anti_join(areas, plants, by = "plant")) == 0,
+          nrow(anti_join(plants, areas, by = "plant")) == 0,
+          !anyDuplicated(areas$plant), !anyDuplicated(plants$plant))
+```
+
+`str_trim()` does nothing here (`read_csv()` already removes spaces around values), but it costs nothing and protects the script if the next log is read differently. The last two conditions check that each plant appears once in each table: a duplicated plant after cleaning would mean that two different codes collapsed to the same one.
+
+## Step 3: reshape to one row per plant and date
+
+**Predict:** 48 plants were imaged on 5 dates. How many rows should the long table have?
+
+```{webr}
+long <- areas |>
+  pivot_longer(starts_with("area_"), names_to = "date", names_prefix = "area_",
+               values_to = "area_mm2") |>
+  mutate(date = ymd(date),
+         day = as.integer(date - ymd("2026-02-23")))
+stopifnot(nrow(long) == 48 * 5, !anyNA(long$date))
+long
+```
+
+`names_prefix` removes `area_` from the column names, `ymd()` turns the rest into dates, and subtracting the sowing date (23 February) gives the number of days after sowing: 14, 18, 22, 26 and 30. The `stopifnot()` also checks that every date was read; a typo in one column name would have become `NA`.
+
+## Step 4: join plant and genotype information
+
+The join with `plants` is **many-to-one**: each plant has five rows in `long` and must have exactly one in `plants`. Say so, and check the row count:
+
+```{webr}
+long <- long |> left_join(plants, by = "plant", relationship = "many-to-one")
+stopifnot(nrow(long) == 240)
+```
+
+Now the genotype table. **Predict:** what will `nrow()` print?
+
+```{webr}
+nrow(long |> left_join(genotypes, by = "genotype"))
+genotypes |> count(genotype) |> filter(n > 1)
+```
+
+300 rows instead of 240, and a warning about a many-to-many relationship. *nced3* is listed twice, once for each of two seed lots, so each of its 60 rows was duplicated. With `relationship = "many-to-one"` the join would have stopped instead. The plant table does not record which seed lot each plant came from, so the seed lot cannot be used; keep one row per genotype without it:
+
+```{webr}
+genotype_info <- genotypes |> distinct(genotype, gene, locus, role)
+stopifnot(!anyDuplicated(genotype_info$genotype))
+tidy <- long |>
+  left_join(genotype_info, by = "genotype", relationship = "many-to-one") |>
+  mutate(genotype  = factor(genotype, levels = c("Col-0", "aba2", "nced3", "ost1")),
+         treatment = factor(treatment, levels = c("control", "drought")))
+stopifnot(nrow(tidy) == 240, !anyNA(tidy$genotype))
+```
+
+The factor levels fix the order of genotypes in summaries and plots: wild type first, then the mutants. Without them, the order would be alphabetical, and would differ between computers (module 2). Write down the seed-lot question for your colleague: if the two *nced3* lots behaved differently, the analysis would need to know which plant came from which.
+
+## Step 5: notes and missing values
+
+**Predict:** how many of the 240 areas are missing, and why?
+
+```{webr}
+sum(is.na(tidy$area_mm2))
+tidy |>
+  filter(!is.na(notes)) |>
+  distinct(plant, genotype, treatment, notes)
+```
+
+Four areas are missing: two plants died under drought (and were not imaged afterwards), and one image was blurred. The handling damage on P04 did not prevent a measurement. `case_when()` turns the free-text notes into a status that can be counted:
+
+```{webr}
+tidy <- tidy |>
+  mutate(status = case_when(
+    str_detect(notes, "dead") ~ "died",
+    str_detect(notes, "blur") ~ "image problem",
+    .default = "ok"
+  ))
+tidy |> distinct(plant, status) |> count(status)
+```
+
+`str_detect()` returns `NA` for a missing note, and `case_when()` treats `NA` like `FALSE`, so plants without notes fall through to `.default`. The dead plants stay in the table: their areas before death are real measurements, and the summary will show how many plants contribute to each mean.
+
+## Step 6: look at the plants
+
+Before computing any mean, look at every plant. One panel per genotype, one line per plant:
+
+```{webr}
+#| fig-height: 5.5
+par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+for (g in levels(tidy$genotype)) {
+  one <- filter(tidy, genotype == g)
+  plot(area_mm2 ~ day, data = one, type = "n", main = g,
+       ylim = c(0, max(tidy$area_mm2, na.rm = TRUE)),
+       xlab = "Days after sowing", ylab = "Rosette area (mm²)")
+  for (p in unique(one$plant)) {
+    pl <- filter(one, plant == p)
+    lines(pl$day, pl$area_mm2, type = "b", pch = 19, cex = 0.6,
+          col = if (pl$treatment[1] == "drought") "darkorange" else "steelblue")
+  }
+}
+legend("topleft", legend = c("control", "drought"), lwd = 2,
+       col = c("steelblue", "darkorange"), bty = "n", y.intersp = 1.6)
+```
+
+The plot already answers much of the question. Watered plants (blue) grow steadily in all four genotypes, though *aba2* is smaller even with water. Under drought (orange), wild-type plants keep growing slowly, while the mutants grow much more slowly after day 22. Lines that end early are the plants that died. All four panels share the same y-axis, so their heights can be compared directly.
+
+## Step 7: summarise per genotype, treatment and day
+
+```{webr}
+growth_summary <- tidy |>
+  summarise(plants   = n(),
+            measured = sum(!is.na(area_mm2)),
+            mean_area = round(mean(area_mm2, na.rm = TRUE)),
+            .by = c(genotype, treatment, day)) |>
+  arrange(genotype, treatment, day)
+growth_summary |> filter(day %in% c(14, 30))
+```
+
+On day 14, before the drought started, the two treatment groups of each genotype have similar areas, as they should: the plants were assigned to treatments at random. The `measured` column shows where a mean rests on fewer plants: five for *aba2* and *nced3* under drought on day 30.
+
+## Step 8: compare drought with control
+
+To compare the treatments for each genotype, put them side by side with `pivot_wider()` and compute the relative reduction on the last day:
+
+```{webr}
+final <- growth_summary |>
+  filter(day == 30) |>
+  select(genotype, treatment, mean_area) |>
+  pivot_wider(names_from = treatment, values_from = mean_area) |>
+  mutate(reduction_pct = round(100 * (1 - drought / control)))
+final
+```
+
+```{webr}
+#| fig-height: 3.2
+barplot(final$reduction_pct, names.arg = final$genotype, col = "grey70",
+        ylim = c(0, 100), ylab = "Area reduction by drought (%)")
+abline(h = final$reduction_pct[1], lty = 2)
+```
+
+Drought reduced the final rosette area by 54% in the wild type and by 66–73% in the three mutants (dashed line: the wild type). A relative reduction is the right measure here, because *aba2* plants are smaller to begin with: an absolute difference in mm² would mix "smaller plant" with "more sensitive to drought". Whether these differences are larger than chance is a question for module 8.
+
+## Step 9: what would the uncorrected mistakes have changed?
+
+Two problems were fixed before the summary. Here is what each would have done if it had slipped through. First, the unfixed identifiers:
+
+```{webr}
+read_csv("data/rosette_areas.csv", show_col_types = FALSE) |>
+  left_join(plants, by = "plant") |>
+  count(genotype, treatment)
+```
+
+Three plants with no genotype form a group of their own, and three groups have five plants instead of six. Nothing stops the script: the means are still computed, from fewer plants, and the `NA` group is easy to overlook in a long table.
+
+Second, the duplicated genotype row:
+
+```{webr}
+long |>
+  left_join(genotypes, by = "genotype") |>
+  filter(day == 30) |>
+  summarise(plants = n(), mean_area = round(mean(area_mm2, na.rm = TRUE)),
+            .by = c(genotype, treatment))
+```
+
+The means are identical to the correct ones. Only the count betrays the problem: *nced3* now claims 12 plants per treatment instead of 6. A standard error or a test computed from this table would be wrong, while every number you might glance at looks right. This is why the row count after a join is checked, and not just the result.
+
+## Step 10: save the results
+
+```{webr}
+dir.create("results", showWarnings = FALSE)
+write_csv(select(tidy, -notes), "results/rosette_long.csv")
+write_csv(growth_summary, "results/rosette_summary.csv")
+list.files("results")
+```
+
+The long table, one row per plant and date with every piece of information attached, is the input for the figures in module 5 and the statistics in module 8.
+
+## What to report
+
+> Rosette area of 48 plants (four genotypes, six plants per genotype and treatment) was measured on five dates between 14 and 30 days after sowing; watering was stopped for half the plants after day 16. Three plant codes in the imaging log were corrected to match the plant list, and a duplicated genotype entry (two seed lots of *nced3*) was reduced to one row; all joins were checked to preserve 240 plant-by-date rows. Two drought-treated plants died (one *aba2*, one *nced3*) and one image was unusable; these four values are missing, and the number of plants behind each mean is reported. On day 30, drought reduced the mean rosette area by 54% in Col-0 and by 71% in *aba2*, 66% in *nced3* and 73% in *ost1*.
+
+## Check yourself
+
+::: {.callout-tip collapse="true"}
+## Why check `anti_join()` in both directions, and not only for the measurements?
+
+`anti_join(areas, plants)` finds measurements without plant information; `anti_join(plants, areas)` finds plants without measurements. Here both pointed to the same three plants. In general the second one finds plants that were never imaged, or were imaged under another code, which a left join from the areas would never show.
+:::
+
+::: {.callout-tip collapse="true"}
+## The duplicated `nced3` row did not change any mean. Why fix it at all?
+
+Because the number of observations was wrong: every *nced3* measurement counted twice. Any statistic that depends on the number of plants (a standard error, a confidence interval, a test) would have been computed from 12 apparent plants instead of 6, and would claim more certainty than the experiment provides.
+:::
+
+::: {.callout-tip collapse="true"}
+## Why does the plot in step 6 come before the summary in step 7?
+
+The plot shows every plant, so problems such as a plant that died, an outlier, or groups that already differ before treatment are visible. A mean hides all of these. Looking at the individual observations first tells you whether a summary is a fair description of them.
+:::

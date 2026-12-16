@@ -1,0 +1,623 @@
+---
+title: "Concepts: tidy data and the tidyverse"
+subtitle: "Module 4 · Concepts guide"
+description: "Tidy data, pipes and the dplyr verbs; grouped summaries; reshaping between wide and long tables; joins and the row-count audits that keep them honest; text with stringr and regular expressions; dates with lubridate."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - tidyr
+    - stringr
+    - lubridate
+  cell-options:
+    autorun: true
+    fig-width: 6
+    fig-height: 3.6
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Modules 2 and 3 used base R: square brackets to choose rows and columns, `aggregate()` and `tapply()` for group summaries, `merge()` to combine tables. This guide introduces the **tidyverse**, a family of packages that does the same jobs with a small set of verbs that read almost like a sentence: *take the plants, keep the drought ones, group them by genotype, and compute the mean width*. More importantly, it introduces **tidy data**, a way of laying out a table that makes those verbs, and plots, work without fighting the layout. Allow about an hour.
+
+As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session, and you can edit and rerun every box. The page loads four packages, so the first box takes a little longer than in earlier modules.
+
+```{webr}
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(lubridate)
+```
+
+`library(dplyr)` reports that it **masks** `filter()` and `lag()` from the `stats` package: two packages define a function with the same name, and the one loaded last wins. `library(lubridate)` masks a few base functions in the same way. Here that is what you want. If you ever need the other one, name its package: `stats::filter()`.
+
+## Tidy data: one row per observation
+
+[Write]{.level-w}
+
+Here is a small field sheet: eight *Arabidopsis* plants of two genotypes, half of them watered (control) and half under drought, with the rosette width in millimetres measured on days 7, 14 and 21. It is typed the way people usually type field sheets, one row per plant:
+
+```{webr}
+field <- tibble(
+  plant     = c("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"),
+  genotype  = rep(c("Col-0", "aba2"), each = 4),
+  treatment = rep(c("control", "drought"), times = 4),
+  d07 = c(12, 11, 13, 12,  9, 10, 10,  9),
+  d14 = c(25, 21, 27, 22, 19, 16, 20, 15),
+  d21 = c(41, 29, 44, 31, 33, 19, NA, 18)
+)
+field
+```
+
+This layout is called **wide**: the three measurements of a plant are spread across three columns. It is easy to type, but awkward to analyse. The day, which is a variable, is hidden in the column names. To compute the mean width per day, plot width against day, or add a fourth visit, you have to treat each column separately.
+
+A **tidy** table follows three rules:
+
+1. Each **variable** is a column (plant, genotype, treatment, day, width).
+2. Each **observation** is a row (one plant measured on one day).
+3. Each **value** is a cell.
+
+The tidy version of the field sheet is **long**: 8 plants × 3 days = 24 rows. You will learn how to make it with `pivot_longer()` later in this guide; for now, look at the result:
+
+```{webr}
+growth <- field |>
+  pivot_longer(c(d07, d14, d21), names_to = "day", names_prefix = "d",
+               names_transform = as.integer, values_to = "width_mm")
+growth
+```
+
+Now every question has the same shape. The width on each day is one column, so plotting it against the day is one line:
+
+```{webr}
+plot(width_mm ~ day, data = growth, pch = 19,
+     col = ifelse(growth$treatment == "drought", "darkorange", "steelblue"),
+     xlab = "Day", ylab = "Rosette width (mm)")
+legend("topleft", legend = c("control", "drought"), pch = 19,
+       col = c("steelblue", "darkorange"), bty = "n", y.intersp = 1.6)
+```
+
+Each point is one row of `growth`: one plant on one day. Drought plants (orange) fall behind from day 14. Wide is not wrong: it is a good layout for typing, and some functions (a correlation matrix, a heatmap) need it. Knowing both layouts, and moving between them, is the skill.
+
+**Before you analyse any table, say what one row is.** "One plant", "one plant on one day" and "one gene in one sample" lead to different counts, different keys and different joins. Most of this module comes back to that sentence.
+
+## The tidyverse and tibbles
+
+[Read]{.level-r}
+
+The **tidyverse** is a set of packages that share a design: functions take a data frame as their first argument and return a data frame, and column names are written without quotes. The ones you meet in this course:
+
+| Package | What it does | Module |
+|---|---|---|
+| `readr` | read and write text tables (`read_csv()`, `write_csv()`) | 2 |
+| `dplyr` | choose, change, summarise and join tables | 4 |
+| `tidyr` | reshape tables (`pivot_longer()`, `pivot_wider()`) | 4 |
+| `stringr` | work with text | 4 |
+| `lubridate` | work with dates | 4 |
+| `ggplot2` | plots | 5 |
+| `purrr` | apply functions to lists | extension E6 |
+
+`library(tidyverse)` loads the core packages at once. In scripts, loading only what you use makes the dependencies clearer.
+
+dplyr returns a **tibble**, the modern data frame you met in module 2. A tibble prints its size, the type of each column (`<chr>` text, `<dbl>` number, `<int>` integer, `<lgl>` logical, `<date>`) and only the first ten rows. It never changes column names and never turns text into factors. `field[, 1]` on a tibble stays a tibble, where a data frame would drop to a vector. If an older function complains, `as.data.frame()` converts it.
+
+## Pipes: `|>` and `%>%`
+
+[Write]{.level-w}
+
+The **pipe** `|>` takes the result on its left and passes it as the first argument of the function on its right. `x |> f(y)` means `f(x, y)`. Pipes let you write a sequence of steps in the order they happen, instead of nesting them inside out:
+
+```{webr}
+# nested: read from the inside out
+round(mean(field$d21, na.rm = TRUE), 1)
+
+# piped: read from left to right, "then ..."
+field$d21 |> mean(na.rm = TRUE) |> round(1)
+```
+
+A pipeline of table verbs reads like a recipe. Put one step per line, with the pipe at the end of the line:
+
+```{webr}
+field |>
+  filter(treatment == "drought") |>
+  select(plant, genotype, d21)
+```
+
+Read it aloud as "take `field`, *then* keep the drought plants, *then* keep three columns". To understand someone else's pipeline, run it one step at a time: select the first lines up to (not including) a pipe and run them, then add the next line. You will see what each step does to the table.
+
+`%>%` is the older pipe from the `magrittr` package, loaded with the tidyverse. You will see it in books, forums and older code; for the examples in this course it behaves like `|>`. `|>` is built into R since version 4.1 and needs no package, so this course uses it. (In RStudio and Positron, the shortcut Ctrl+Shift+M inserts a pipe.)
+
+## Choosing columns: `select()`
+
+[Write]{.level-w}
+
+`select()` keeps columns by name, in the order you give. A minus sign drops a column. **Helpers** choose columns by their names, which saves typing when a table has dozens of sample columns:
+
+```{webr}
+field |> select(plant, d21)
+field |> select(-genotype, -treatment)
+field |> select(plant, starts_with("d"))
+```
+
+| Helper | Chooses columns whose name… |
+|---|---|
+| `starts_with("d")` | starts with `d` |
+| `ends_with("_call")` | ends with `_call` |
+| `contains("salt")` | contains `salt` anywhere |
+| `matches("^d[0-9]+$")` | matches a regular expression (later in this guide) |
+| `everything()` | all remaining columns, e.g. `select(plant, everything())` to move `plant` first |
+| `where(is.numeric)` | for which the function returns `TRUE` |
+
+`rename(new = old)` changes a name and keeps every column. Helpers can surprise you: `starts_with("d")` would also catch a column called `date` or `dry_weight`. After a `select()` with helpers, look at the column names you got.
+
+## Choosing rows: `filter()`
+
+[Write]{.level-w}
+
+`filter()` keeps the rows for which a condition is `TRUE`. Several conditions separated by commas must all hold (like `&`); use `|` for "either":
+
+```{webr}
+field |> filter(genotype == "aba2", d14 >= 16)
+field |> filter(d21 > 40 | d07 < 10)
+field |> filter(plant %in% c("P2", "P5", "P9"))
+```
+
+`%in%` asks "is this value one of these?". P9 does not exist, and `%in%` does not complain: it just finds no row. `between(d14, 20, 25)` is a shorter way to write `d14 >= 20 & d14 <= 25`.
+
+**`filter()` drops rows where the condition is `NA`.** P7 has no width on day 21. Predict how many plants each line returns:
+
+```{webr}
+field |> filter(d21 > 30) |> nrow()
+field |> filter(!(d21 > 30)) |> nrow()
+```
+
+Four plants are above 30 mm and three are not: P7 is in neither result. `filter()` keeps only rows where the condition is `TRUE`, and `NA > 30` is `NA`. This is usually what you want, but it is silent. If missing values matter, ask for them explicitly: `filter(is.na(d21))` finds them, and `filter(d21 > 30 | is.na(d21))` keeps them.
+
+## New columns: `mutate()`, `if_else()` and `case_when()`
+
+[Write]{.level-w}
+
+`mutate()` adds columns, or replaces them, computed from other columns of the same row. A column created earlier in the same `mutate()` can be used right away:
+
+```{webr}
+field |>
+  mutate(gain = d21 - d07,
+         gain_pct = round(100 * gain / d07)) |>
+  select(plant, d07, d21, gain, gain_pct)
+```
+
+For a yes-or-no decision per row, use `if_else()`, the tidyverse version of module 3's `ifelse()`. It is stricter: both answers must have the same type, and you say what a missing value becomes:
+
+```{webr}
+field |>
+  mutate(size = if_else(d21 >= 30, "large", "small", missing = "not measured")) |>
+  select(plant, d21, size)
+```
+
+For more than two outcomes, `case_when()` replaces nested `if_else()`. Each line is `condition ~ value`. The conditions are checked **in order**, and the first one that is `TRUE` wins; `.default` is used when none is:
+
+```{webr}
+field |>
+  mutate(size = case_when(
+    is.na(d21) ~ "not measured",
+    d21 >= 40  ~ "large",
+    d21 >= 25  ~ "medium",
+    .default   = "small"
+  )) |>
+  select(plant, d21, size)
+```
+
+The order matters. If the line `d21 >= 25` came before `d21 >= 40`, every large plant would be called medium, because 41 is also at least 25. Put the most specific condition first, and check a value at each boundary, as in module 3.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what do `filter(field, d21 < 20)` and `mutate(field, small = d21 < 20)` return for P7, whose day-21 width is `NA`?
+
+`filter()` drops P7: the condition is `NA`, not `TRUE`. `mutate()` keeps every row, so P7 stays, with `small` equal to `NA`. Filtering changes the number of rows; mutating never does.
+:::
+
+## Sorting, counting and picking rows
+
+[Write]{.level-w}
+
+`arrange()` sorts rows by one or more columns; `desc()` reverses the order. `NA` always goes last:
+
+```{webr}
+field |> arrange(desc(d21)) |> select(plant, genotype, d21)
+```
+
+`count()` counts the rows for each combination of values. It is the quickest check of a design. `distinct()` keeps unique rows, or unique combinations of the columns you name:
+
+```{webr}
+field |> count(genotype, treatment)
+field |> distinct(genotype)
+```
+
+Two plants per combination: the design is balanced. Run `count()` after reading a table and after each join, and compare with what you expect.
+
+The `slice_*()` family picks rows by position or by value: `slice_head(n = 3)`, `slice_tail()`, `slice_max(d21, n = 2)` (the two largest), `slice_min()`, and `slice_sample(n = 2)` (random rows):
+
+```{webr}
+field |> slice_max(d21, n = 2) |> select(plant, d21)
+```
+
+## Group summaries: `group_by()` and `summarise()`
+
+[Write]{.level-w}
+
+`summarise()` collapses many rows into one, computing values such as a mean or a count. On its own it summarises the whole table. After `group_by()`, it computes one row **per group**. This is the tidyverse version of module 2's `aggregate()` and module 3's `tapply()`:
+
+```{webr}
+growth |>
+  group_by(genotype, treatment, day) |>
+  summarise(plants = n(),
+            measured = sum(!is.na(width_mm)),
+            mean_width = mean(width_mm, na.rm = TRUE),
+            .groups = "drop")
+```
+
+`n()` counts the rows in the group. Because P7 has no day-21 value, the aba2 control group on day 21 has two plants but only one measurement: its "mean" of 33 mm comes from a single plant. **Report the number behind each mean**, as here with `measured`, or you will not see when a mean rests on fewer observations than you think.
+
+`.groups = "drop"` removes the grouping from the result. Without it, the result stays grouped by all but the last grouping column, and dplyr prints a message to remind you. A forgotten grouping makes later steps compute within groups when you meant the whole table. Either drop it here or call `ungroup()`.
+
+A shorter form names the groups inside the verb with `.by`. The result is never grouped:
+
+```{webr}
+day21 <- growth |>
+  filter(day == 21) |>
+  summarise(mean_width = mean(width_mm, na.rm = TRUE), .by = c(genotype, treatment))
+day21
+```
+
+A summary table is small enough to plot directly. The dots in this chart are the four means; module 5 shows how to add the individual plants behind them:
+
+```{webr}
+#| fig-height: 2.8
+dotchart(day21$mean_width, labels = paste(day21$genotype, day21$treatment),
+         xlab = "Mean rosette width on day 21 (mm)", pch = 19)
+```
+
+`group_by()` also changes `mutate()`: functions such as `mean()`, `first()` or `rank()` then work within each group, and the table keeps all its rows. A **grouped mutate** answers questions like "how big is each plant relative to its own first measurement?":
+
+```{webr}
+growth |>
+  mutate(relative = width_mm / first(width_mm), .by = plant) |>
+  filter(plant %in% c("P1", "P2"))
+```
+
+`first(width_mm)` is the day-7 width *of the same plant*, because the computation runs plant by plant. Without `.by = plant`, it would be the first value of the whole table, P1's day-7 width, for every row. The table must be sorted by day within each plant for `first()` to mean day 7; `arrange(plant, day)` makes sure.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a grouped summary has one row per group. What determines how many rows a grouped `mutate()` returns?
+
+The number of rows in the input. `mutate()` never adds or removes rows, grouped or not; grouping only changes which rows a function such as `mean()` or `first()` sees. `summarise()` returns one row per group (or more, if a function returns several values).
+:::
+
+## The same function on several columns: `across()`
+
+[Read]{.level-r}
+
+To apply one function to several columns, `across()` takes a column selection (the same helpers as `select()`) and a function:
+
+```{webr}
+field |>
+  summarise(across(starts_with("d"), \(x) mean(x, na.rm = TRUE)), .by = genotype)
+```
+
+`\(x) mean(x, na.rm = TRUE)` is the short anonymous function from module 3. `across()` works in `mutate()` as well: `mutate(across(starts_with("d"), \(x) x / 10))` converts all three widths to centimetres. When you find yourself typing the same expression for several columns, it is often a sign that the data are wide; pivoting to long and grouping by day does the same job.
+
+## Reshaping: `pivot_longer()` and `pivot_wider()`
+
+[Write]{.level-w}
+
+`pivot_longer()` turns columns into rows. You tell it which columns to gather, the name of the new column that receives their **names**, and the name of the new column that receives their **values**:
+
+```{webr}
+field |>
+  pivot_longer(cols = c(d07, d14, d21), names_to = "day", values_to = "width_mm") |>
+  head(4)
+```
+
+The `day` column now holds the text `"d07"`, `"d14"`, `"d21"`. To use it as a number, remove the prefix and convert, either inside the pivot (`names_prefix = "d"`, `names_transform = as.integer`, as at the start of this guide) or afterwards with `mutate()`. **Check the row count:** a pivot of 8 rows with 3 gathered columns must give 24 rows, and it keeps the `NA` for P7 as a row. Add `values_drop_na = TRUE` only if a missing measurement should disappear.
+
+Long data make plots by group easy. Here each plant becomes one line, drawn with a loop over plants as in module 3:
+
+```{webr}
+plot(width_mm ~ day, data = growth, type = "n",
+     xlab = "Day", ylab = "Rosette width (mm)")
+for (p in unique(growth$plant)) {
+  one <- filter(growth, plant == p)
+  lines(one$day, one$width_mm, type = "b", pch = 19,
+        col = if (one$treatment[1] == "drought") "darkorange" else "steelblue")
+}
+```
+
+P7's line stops at day 14, its last measurement. Module 5 draws the same plot with `ggplot2` in one call.
+
+`pivot_wider()` does the opposite: it spreads the values of one column across new columns named after another column. A common use is putting two conditions side by side to compare them:
+
+```{webr}
+day21 |>
+  pivot_wider(names_from = treatment, values_from = mean_width) |>
+  mutate(reduction_pct = round(100 * (1 - drought / control)))
+```
+
+Drought reduced the day-21 width by 29% in Col-0 and by 44% in aba2, an ABA-deficient mutant. (On these invented numbers; and the aba2 control rests on one plant, as you saw.) `pivot_wider()` needs the remaining columns to identify each new row. If two rows would land in the same cell, it warns that "values are not uniquely identified" and creates list-columns: a sign that you forgot a key column, or that the data contain a duplicate.
+
+## Splitting and combining columns
+
+[Write]{.level-w}
+
+Sample names often pack several variables into one string, such as `"drought_d14_r2"`. `separate_wider_delim()` splits a column at a delimiter into named columns; `unite()` glues columns back together:
+
+```{webr}
+samples <- tibble(sample = c("control_d07_r1", "drought_d14_r2", "drought_d21_r1"))
+parts <- samples |>
+  separate_wider_delim(sample, delim = "_", names = c("treatment", "day", "rep"),
+                       cols_remove = FALSE)
+parts
+parts |> unite("short", treatment, rep, sep = "-")
+```
+
+If a value has more or fewer pieces than names, `separate_wider_delim()` stops with an error that names the problem rows, rather than guessing. That is a feature: a sample called `"drought_d14"` without a replicate is something you want to hear about. `separate_wider_position()` splits at fixed character positions, and `separate_wider_regex()` with a pattern.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a table has 40 genes in rows and 6 sample columns. How many rows does `pivot_longer()` on the 6 sample columns give, and what identifies each row afterwards?
+
+240 rows (40 × 6). Each row is identified by the pair gene and sample: neither alone is unique any more. Any later join or `pivot_wider()` has to use both.
+:::
+
+## Joins: combining tables by a key
+
+[Write]{.level-w}
+
+Measurements and the information about samples usually live in different tables. A **join** combines them by matching a **key**: a column, or set of columns, that identifies the same thing in both. Here a second table records which tray each plant stood in:
+
+```{webr}
+trays <- tibble(plant = c("P1", "P2", "P3", "P4", "P5", "P6", "P8", "P9"),
+                tray  = c("T1", "T1", "T1", "T2", "T2", "T2", "T3", "T3"))
+```
+
+P7 is missing from `trays`, and P9 is a plant that is not in `field`. The four common joins differ in what they do with such unmatched rows:
+
+```{webr}
+field |> select(plant, d21) |> left_join(trays, by = "plant")    # all rows of field
+field |> select(plant, d21) |> inner_join(trays, by = "plant")   # only plants in both
+```
+
+| Join | Keeps | Unmatched rows get |
+|---|---|---|
+| `left_join(x, y)` | every row of `x` | `NA` in the columns from `y` |
+| `inner_join(x, y)` | rows with a match in both | dropped |
+| `full_join(x, y)` | every row of either table | `NA` where the other is missing |
+| `right_join(x, y)` | every row of `y` | `NA` in the columns from `x` |
+| `anti_join(x, y)` | rows of `x` **without** a match in `y`; no columns added | (these are the result) |
+| `semi_join(x, y)` | rows of `x` **with** a match in `y`; no columns added | dropped |
+
+`left_join()` is the usual choice for adding information to measurements: no measurement disappears, and a missing match shows up as `NA`. `inner_join()` drops P7 silently; that is easy to miss in a large table.
+
+**`anti_join()` is a checking tool.** Before a join, ask which keys have no partner, in both directions:
+
+```{webr}
+anti_join(field, trays, by = "plant") |> select(plant)   # measured, but no tray
+anti_join(trays, field, by = "plant")                    # a tray entry, but not measured
+```
+
+An empty result means every key has a partner. Here you learn about P7 and P9 before they cause an `NA` or a missing row. If the key columns have different names, say so: `by = join_by(plant == plant_id)`.
+
+## When a join changes the row count
+
+[Write]{.level-w}
+
+A join's effect on the number of rows depends on the **cardinality** of the key: how many rows in each table share a key value. Adding plant information to the long `growth` table is **many-to-one**: each plant appears three times in `growth` and should appear once in the plant table. A many-to-one left join must return exactly as many rows as `growth` has.
+
+Now suppose the genotype table, which describes each genotype, was edited by two people, and one genotype was entered twice:
+
+```{webr}
+genotypes <- tibble(genotype = c("Col-0", "aba2", "aba2"),
+                    gene     = c(NA, "ABA2", "ABA2"),
+                    seed_lot = c("C25", "A24", "A25"))
+nrow(growth)
+joined <- growth |> left_join(genotypes, by = "genotype")
+nrow(joined)
+```
+
+24 rows went in, 36 came out, with a warning about a "many-to-many relationship". Every aba2 row matched both aba2 rows of `genotypes` and was **duplicated**. Predict what this does to a mean:
+
+```{webr}
+joined |>
+  filter(day == 21) |>
+  summarise(n = n(), mean_width = mean(width_mm, na.rm = TRUE), .by = c(genotype, treatment))
+```
+
+The means are unchanged, because every aba2 value was copied the same number of times, but each aba2 group now claims four plants instead of two. Any later standard error or test would be wrong, and nothing looks odd at a glance. Three habits catch this:
+
+1. **Check that keys are unique where they should be**, before joining: `count(genotypes, genotype) |> filter(n > 1)` finds the duplicate.
+2. **State the expected relationship.** With `relationship = "many-to-one"`, dplyr stops instead of warning:
+
+```{webr}
+#| error: true
+growth |> left_join(genotypes, by = "genotype", relationship = "many-to-one")
+```
+
+3. **Compare row counts** before and after every join, and write the expectation down: `stopifnot(nrow(joined) == nrow(growth))`.
+
+Once you know which row is wrong, fix the source table, or keep one row per key: here `distinct(genotypes, genotype, gene)` removes the seed lot, which the measurements do not record anyway.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: you `left_join()` a table of 300 measurements to a sample sheet and get 312 rows. What happened, and how do you find the cause?
+
+Some keys occur more than once in the sample sheet, so their measurements were duplicated (12 extra rows). `count(sample_sheet, key) |> filter(n > 1)` shows which keys. With `relationship = "many-to-one"` the join would have stopped and named the first offending row.
+:::
+
+## Base R `merge()`
+
+[Aware]{.level-a}
+
+Base R joins tables with `merge()`, which you met in module 2. `merge(x, y, by = "plant")` is an inner join; `all.x = TRUE` makes it a left join and `all = TRUE` a full join. It sorts the result by the key, and it has no `relationship` check. You will see it in older scripts and in the DESeq2 material of the extension module; the dplyr joins are clearer about what they keep.
+
+```{webr}
+merge(select(field, plant, d21), trays, by = "plant", all.x = TRUE)
+```
+
+## Text with stringr
+
+[Write]{.level-w}
+
+Identifiers, sample names and gene descriptions are text, and text is messy: different cases, stray spaces, information packed into one string. The **stringr** functions all start with `str_`, take the text as their first argument, and work on whole vectors:
+
+```{webr}
+ids <- c("p01", " P02", "P03 ", "p-04")
+str_trim(ids)                       # remove spaces at both ends
+str_to_upper(str_trim(ids))         # and make upper case
+str_remove(ids, "-")                # remove the first match
+str_replace(ids, "p", "P")          # replace the first match
+str_pad(1:3, width = 3, pad = "0")  # "001" "002" "003"
+str_c("P", str_pad(1:3, 2, pad = "0"))
+```
+
+Inconsistent identifiers are one of the most common reasons why a join finds no partner: to a computer, `"p01"`, `" P01"` and `"P01"` are three different plants. Clean the key columns of **both** tables the same way, then rerun the `anti_join()` checks. Before you change case, make sure case carries no meaning in those IDs.
+
+More stringr functions answer questions about text:
+
+```{webr}
+desc <- c("protein kinase family protein", "ribosomal protein L7",
+          "receptor-like protein kinase", "dehydrin COR47")
+str_detect(desc, "kinase")             # does it contain the pattern?
+str_count(desc, "protein")             # how many times?
+str_extract(desc, "COR[0-9]+")         # the matching part, or NA
+str_split("drought_d14_r2", "_")       # pieces (a list)
+str_sub("AT1G52340", 3, 3)             # characters 3 to 3: the chromosome
+str_length(desc)
+```
+
+`str_detect()` returns `TRUE` or `FALSE` and is made for `filter()`: `filter(genes, str_detect(description, "kinase"))` keeps the kinase genes. Note that the search is case sensitive: `"Kinase"` would not match. `str_detect(x, regex("kinase", ignore_case = TRUE))` ignores case.
+
+## Regular expressions
+
+[Read]{.level-r}
+
+The patterns in stringr are **regular expressions** (regex): a small language for describing text. A plain word matches itself, but some characters have special meanings:
+
+| Pattern | Matches | Example that matches |
+|---|---|---|
+| `.` | any one character | `"c.t"`: cat, cut, c9t |
+| `^` and `$` | start and end of the string | `"^AFFX"`: names starting with AFFX |
+| `[aeiou]`, `[0-9]`, `[A-Z]` | one character from a set or range | `"P[0-9]"` |
+| `[^0-9]` | one character **not** in the set | |
+| `\\d`, `\\w`, `\\s` | a digit, a word character (letter, digit, `_`), a space | `"\\d+"`: 12345 |
+| <code>a&#124;b</code> | either `a` or `b` | <code>"dead&#124;died"</code> |
+| `*`, `+`, `?` | the item before: 0 or more, 1 or more, 0 or 1 times | `"colou?r"`: color, colour |
+| `{3}`, `{2,}`, `{2,4}` | exactly 3, at least 2, 2 to 4 times | `"[ACGT]{6}"` |
+| `( )` | a group, for alternatives or for extracting a part | <code>"(cold&#124;heat)_"</code> |
+| `\\.` | a literal dot (escape a special character) | `"P0001\\.1"` |
+
+Try predicting each result before you run the box:
+
+```{webr}
+probes <- c("AFFX-BioB-5_at", "P0012_at", "AFFX-Actin-3_at", "P0105_at")
+str_detect(probes, "^AFFX")               # control probes
+str_detect(probes, "AFFX")                # same here; but would also match "xAFFX"
+str_extract(probes, "\\d+")               # first run of digits
+str_detect(c("color", "colour", "colr"), "colou?r")
+str_detect(c("AT1G52340", "AT6G12345", "at1g52340"), "^AT[1-5]G\\d{5}$")
+```
+
+The last pattern describes an *Arabidopsis* gene identifier: `AT`, a chromosome number from 1 to 5, `G`, and exactly five digits. It rejects chromosome 6, which does not exist, and the lower-case version.
+
+Why two backslashes? In a regex, `\d` means a digit. But in an R string, the backslash is itself an escape character, so to put one backslash into the pattern you type two: `"\\d"`. A literal dot is `"\\."`, because `"."` matches anything. Forgetting this is a classic bug: `str_detect("P0001x1", "P0001.1")` is `TRUE`.
+
+Regular expressions are powerful and easy to get subtly wrong. Test a pattern on a few examples that should match **and a few that should not**, exactly as you tested functions in module 3. An online tester such as [regex101](https://regex101.com) shows what each part matches. This is also a good use of an AI assistant: ask it to explain a pattern piece by piece, then test the pattern yourself.
+
+## Dates with lubridate
+
+[Read]{.level-r}
+
+Dates are numbers in disguise: R stores a date as the number of days since 1 January 1970, which is why you can subtract them. **lubridate** reads dates from text with functions named after the order of the parts: `ymd()` for year-month-day, `dmy()` for day-month-year, `mdy()` for month-day-year:
+
+```{webr}
+sown <- ymd("2026-02-23")
+imaged <- ymd(c("2026-03-09", "2026-03-13", "2026-03-17"))
+imaged - sown                      # time differences
+as.integer(imaged - sown)          # days after sowing, as numbers
+dmy("9.3.2026") == imaged[1]       # same date, written the European way
+wday(imaged, label = TRUE)         # day of the week
+month(imaged)
+```
+
+Converting dates to "days after sowing" (or hours after treatment) is how a time course becomes comparable between experiments started on different dates. A date that cannot be read becomes `NA` with a warning ("failed to parse"); check for `NA` after converting, as for any import. And never let a spreadsheet guess: Excel turns `1-3` into a date, and some gene names (*SEPT2*, *MARCH1*) into dates too.
+
+## Base R equivalents
+
+[Read]{.level-r}
+
+Everything in this module can be done in base R, and you will read base R code in papers, packages and older scripts. This table translates the verbs; the [practice](../../exercises/wrangling-checks.qmd) has translation exercises.
+
+| dplyr / tidyr | Base R |
+|---|---|
+| `filter(df, d21 > 30)` | `df[which(df$d21 > 30), ]` or `subset(df, d21 > 30)` |
+| `select(df, plant, d21)` | `df[, c("plant", "d21")]` |
+| `mutate(df, gain = d21 - d07)` | `df$gain <- df$d21 - df$d07` |
+| `arrange(df, desc(d21))` | `df[order(df$d21, decreasing = TRUE), ]` |
+| `count(df, genotype)` | `table(df$genotype)` |
+| `summarise(df, m = mean(x), .by = g)` | `aggregate(x ~ g, data = df, FUN = mean)` or `tapply(df$x, df$g, mean)` |
+| `left_join(x, y, by = "id")` | `merge(x, y, by = "id", all.x = TRUE)` |
+| `pivot_longer()` | `reshape(..., direction = "long")` or `stack()` |
+| `str_detect(x, "kin")` | `grepl("kin", x)` |
+| `str_replace(x, "a", "b")` | `sub("a", "b", x)`; `str_replace_all()` is `gsub()` |
+
+Note the `which()` in the first row: `df[df$d21 > 30, ]` would return a row of `NA`s for P7, while `filter()` and `subset()` drop it. Compare:
+
+```{webr}
+f <- as.data.frame(field)
+nrow(f[f$d21 > 30, ])          # 5: four plants and a row of NAs
+nrow(f[which(f$d21 > 30), ])   # 4
+nrow(filter(field, d21 > 30))  # 4
+```
+
+## A pipeline from file to results
+
+[Write]{.level-w}
+
+In a project, the steps of this guide become one script that reads raw files, checks them, transforms them and writes a result. A typical skeleton, with a check after each step that can change the number of rows:
+
+```r
+library(readr)
+library(dplyr)
+library(tidyr)
+
+field  <- read_csv("data/raw/field_sheet.csv")
+plants <- read_csv("data/raw/plants.csv")
+
+# keys: unique where they should be, and every measurement has a plant
+stopifnot(!anyDuplicated(plants$plant),
+          nrow(anti_join(field, plants, by = "plant")) == 0)
+
+growth <- field |>
+  pivot_longer(starts_with("d"), names_to = "day", names_prefix = "d",
+               names_transform = as.integer, values_to = "width_mm") |>
+  left_join(plants, by = "plant", relationship = "many-to-one")
+stopifnot(nrow(growth) == 3 * nrow(field))
+
+summary <- growth |>
+  summarise(measured = sum(!is.na(width_mm)),
+            mean_width = mean(width_mm, na.rm = TRUE),
+            .by = c(genotype, treatment, day))
+
+write_csv(growth, "results/growth_long.csv")
+write_csv(summary, "results/growth_summary.csv")
+```
+
+The raw files stay untouched in `data/raw/`; everything in `results/` can be recreated by running the script with `Rscript --vanilla`. Commit after each step that works, so that `git diff` shows one change at a time.
+
+When an AI assistant writes such a pipeline for you, it will usually produce plausible code that runs. What it cannot know is whether a key is duplicated in *your* files, or whether a join should keep unmatched rows. Ask it for the row count after each step, compare those counts with what the design says they must be, and keep the `stopifnot()` lines in the script.
+
+## What to do next
+
+- Try the [practice exercises](../../exercises/wrangling-checks.qmd).
+- Work through the [case study](case-study.qmd): does drought slow rosette growth more in ABA mutants? Reshape, clean and join three tables, with a row-count check at every step.
+- The [summary](summary.qmd) lists every verb on one page.
