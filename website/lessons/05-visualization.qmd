@@ -1,63 +1,98 @@
 ---
-title: Plot the observations behind a mean
+title: "Scientific graphics"
 lesson_id: visualization
-description: Plot individual measurements and distinguish biological replicates from
-  repeated observations.
-minutes: 30
+description: "Choose a plot for a question; draw it with base graphics and with ggplot2 (aesthetics, geoms, scales, facets, coordinates and themes); combine and save figures at print size; and show the observations and the real replicates behind every summary."
+minutes: 270
+module: true
 prerequisites:
-- data-wrangling
+  - data-wrangling
 objectives:
-  - Choose marks and axes that match the observation unit and the question.
-  - Plot individual observations and export a figure with a caption.
-  - Explain which interpretation changes when observations are repeated measurements.
-status: draft
+  - Choose a plot type from the question and from what one row of the data represents, and say what each mark represents.
+  - Draw points, lines, histograms, box plots with every observation, and bars with base graphics, and save them with `png()` and `dev.off()`.
+  - Build ggplot2 plots from data, aesthetics and geoms; tell mapped from fixed aesthetics; and group lines by subject.
+  - Change scales (log, dates, colour-blind-safe colours), split plots into facets, and zoom without removing data.
+  - Label axes with units, apply a theme, combine panels with patchwork and save a figure at print size with `ggsave()`.
+  - Check a figure for honesty, including error bars computed from the independent replicates.
+status: review
 ---
 
-A mean hides the number and spread of observations. Use a small set of synthetic measurements so every point can be checked against the source.
+**What does each mark on a plot represent, and does the figure show the observations behind a mean?** A figure is often the only part of an analysis that other people look at. This module shows how to draw figures in R in two ways: base graphics, which draws step by step, and ggplot2, which describes a plot as data mapped to visual properties. It also shows how to check a figure the way a reviewer would. By the end you will replace a bar chart with tiny error bars by a figure that shows every stoma, every plant and the honest uncertainty, saved at journal size.
 
-## Choose what one mark represents
+You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
-For each figure decide what a row represents, what a mark represents, and which variable belongs on each axis. A scatter plot gives each observation two numeric coordinates. A strip chart gives it a category and a numeric coordinate. A histogram groups one numeric variable into intervals and counts observations in each interval. A line adds a further claim: the points are ordered and it makes sense to follow their progression.
+## Parts of this module
 
-For one plant measured on three successive days, predict the shape before running this code. In base graphics, `plot()` establishes the axes and draws the first marks. `lines()` adds to the current plot and connects observations in the supplied order.
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](05-visualization/concepts.qmd)**
+
+Choosing a plot, base graphics, the grammar of graphics, geoms, statistical layers, scales, facets, coordinates, themes, combining and saving figures, heatmaps and honest figures, with examples you can run and change. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/graphics-checks.qmd)**
+
+Seventeen browser exercises with instant feedback, from setting histogram bins to zooming without losing data and saving at journal width. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](05-visualization/case-study.qmd)**
+
+Does ABA close the stomata of *ost1*? From a misleading bar chart to a figure of every stoma and plant, with error bars from the real replicates. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](05-visualization/assignment.qmd)**
+
+Flowering time in four *Arabidopsis* lines: base graphics and ggplot2, the plants that did not flower, a date axis, and a three-panel figure saved at 17 cm. About 2 hours.
+:::
+::: {}
+**5 · [Summary](05-visualization/summary.qmd)**
+
+Cheat sheet, a checklist for honest figures, messages to recognise, and a self-check list.
+:::
+::: {}
+**6 · [Slides](05-visualization/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](05-visualization/concepts.qmd) and run its examples. Find a figure in a paper from your field and write down what each mark represents and what *n* is. | 60 min |
+| **In class** | Clone the `05-flowering-time` repository; questions about module 4 (10 min). Discussion of the key ideas with the [slides](05-visualization/slides.qmd): predict what each plot will show (30 min). [Practice exercises](../exercises/graphics-checks.qmd) on your own (15 min). [Case study](05-visualization/case-study.qmd) in pairs (25 min). Discussion: what makes a figure honest? (10 min) | 90 min |
+| **After class** | Finish the practice exercises. Do the [assignment](05-visualization/assignment.qmd) and push it. Check yourself with the [summary](05-visualization/summary.qmd). | 2 hours |
+
+## A first look
+
+The module builds towards a few lines like these: a tidy table, the replicates summarised first, and a figure that shows every observation, saved at the size it will be printed.
 
 ```r
-day <- c(1, 2, 3)
-cm <- c(4, 7, 7)
-plot(day, cm, pch = 19, xlab = "Day", ylab = "Height (cm)")
-lines(day, cm)
+library(dplyr)
+library(ggplot2)
+
+plants <- tibble(plant = c("P1", "P2", "P3", "P4", "P5", "P6"),
+                 treatment = rep(c("control", "drought"), each = 3),
+                 area_mm2 = c(510, 470, 560, 240, 300, 210))
+means <- plants |> summarise(area_mm2 = mean(area_mm2), n = n(), .by = treatment)
+means
+# control: 513 mm², drought: 250 mm², 3 plants each
+
+fig <- ggplot(plants, aes(treatment, area_mm2)) +
+  geom_point(size = 2) +
+  geom_point(data = means, shape = 18, size = 5, colour = "darkred") +
+  labs(x = NULL, y = "Rosette area (mm²)") +
+  theme_bw()
+ggsave(file.path(tempdir(), "rosettes.pdf"), fig, width = 8.5, height = 6, units = "cm")
 ```
 
-What biological statement does the horizontal segment make? If those rows described three different plants sampled once each, which marks would you keep? For the six plants in the example below, the question concerns variation within a condition. Keep each plant visible, then use a summary to describe the centre.
+## Where this leads
 
-## Read a plot as data, mapping, and geometry
+[Module 6](06-statistics-reporting.qmd) puts figures into reproducible projects and Quarto reports, where every figure is recreated from the data when the report is rendered. Module 8 adds the statistical tests behind the comparisons that this module shows; the case study's question, whether the small response of *ost1* is real, is answered there with the plants as replicates. Heatmaps of expression data return in module 8 and in the RNA-seq extension (E1), and interactive figures in the Shiny module (12).
 
-In ggplot2 a **mapping** associates a variable with a visual property such as position or colour. A **geometry** specifies the marks used to display the mapped values. After creating `height` below, compare `ggplot2::ggplot(height, ggplot2::aes(x = group, y = cm)) + ggplot2::geom_point()` with the base strip chart. In `geom_point(colour = "navy")` every point has the same colour. In `geom_point(ggplot2::aes(colour = group))` colour carries information about the group. Which would add information if group were already on the x-axis?
+## Extra practice: the visit data
 
-## Worked example
-
-```r
-height <- data.frame(group = rep(c("shade", "sun"), each = 3),
-                     cm = c(4, 5, 6, 6, 9, 12))
-stripchart(cm ~ group, data = height, vertical = TRUE, pch = 19,
-           xlab = "Condition", ylab = "Plant height (cm)")
-aggregate(cm ~ group, height, mean)
-# shade: 5, sun: 9
-```
-
-## Manual practice
-
-Predict the point positions before plotting. With ggplot2 installed, map group to x and cm to y using aes(), then add geom_point(). Compare what both graphs show.
-
-## Review the reasoning
-
-Suppose the three values per condition were repeated measurements of one plant. Explain which visual elements still apply and which claim about between-plant variation fails.
-
-## Apply it
-
-In Positron, run the plot and inspect the **Plots** pane. Export the plot as `plant-heights.png`, reopen it, and count the six points. Write a caption giving the unit of height, the number of plants in each group, and which group has the larger spread. Check your caption against the observed ranges, 4–6 cm in shade and 6–12 cm in sun.
-
-Use the same plotting ideas to show both cultures and a horizontal cutoff on your growth figure. [Growth figure checkpoint](../projects/growth-report.qmd#plot-and-report-what-you-observed)
+The section below comes from the first draft of this lesson and is used by [lesson 6](06-statistics-reporting.qmd). It practises the same ideas on a very small data set: two visits of five plants, one line per plant.
 
 ## Plot the same plants across visits
 
@@ -106,4 +141,4 @@ The `data` argument on the line layer limits it to plants with both observations
 
 **Collaborator option.** After making your own plot, ask for a review of the mapping or caption. Give the expected number of marks and the observation unit. Or ask a peer to trace one line back to the two CSV rows. Accept a change only after checking that the revised figure still represents the same observations.
 
-Original lecture material · [Base graphics](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html) · [Graphics with ggplot2](https://kavonrtep.github.io/r_intro/05_ggplot2/notes/ggplot2_graphics.html)
+Use the same plotting ideas to show both cultures and a horizontal cutoff on your growth figure. [Growth figure checkpoint](../projects/growth-report.qmd#plot-and-report-what-you-observed)

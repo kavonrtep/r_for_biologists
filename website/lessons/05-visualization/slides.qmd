@@ -1,0 +1,275 @@
+---
+title: "Scientific graphics"
+subtitle: "Module 5 · R for Biologists"
+description: "Class slides for module 5: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    footer: "[Module 5](../05-visualization.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+```{r}
+#| include: false
+suppressPackageStartupMessages({
+  library(readr)
+  library(dplyr)
+  library(ggplot2)
+  library(patchwork)
+})
+theme_set(theme_grey(base_size = 16))
+rosette <- read_csv("data/rosette_long.csv", show_col_types = FALSE) |>
+  mutate(genotype  = factor(genotype, levels = c("Col-0", "aba2", "nced3", "ost1")),
+         treatment = factor(treatment, levels = c("control", "drought")))
+measured <- filter(rosette, !is.na(area_mm2))
+day30 <- filter(measured, day == 30)
+seeds <- read_csv("data/seeds.csv", show_col_types = FALSE) |>
+  mutate(accession = factor(accession, levels = c("Col-0", "Ler-1", "Cvi-0", "Sha")))
+stomata <- read_csv("data/stomata.csv", show_col_types = FALSE) |>
+  mutate(genotype  = factor(genotype, levels = c("Col-0", "ost1")),
+         treatment = factor(treatment, levels = c("mock", "ABA")))
+```
+
+## Today's question
+
+**What does each mark on a plot represent, and does the figure show the observations behind a mean?**
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.6
+s <- stomata |> summarise(mean = mean(aperture_um), se = sd(aperture_um) / sqrt(n()), .by = c(genotype, treatment))
+ggplot(s, aes(treatment, mean, fill = treatment)) + geom_col(width = 0.6) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
+  facet_wrap(~ genotype) + labs(x = NULL, y = "Aperture (µm)") + theme(legend.position = "none")
+```
+
+. . .
+
+Four bars, tiny error bars. How many **measurements**, and how many **plants**, are behind them?
+
+## Plan for today
+
+1. Clone the `05-flowering-time` repository; questions on module 4 (10 min)
+2. Key ideas: predict, then run (30 min)
+3. Practice exercises (15 min)
+4. Case study in pairs: does ABA close the stomata of *ost1*? (25 min)
+5. Discussion: what makes a figure honest? (10 min)
+
+::: {.notes}
+Students read the Concepts guide before class. Spend the time on predictions and on what each mark represents.
+:::
+
+# Two systems
+
+## Base graphics: a pen on paper
+
+```{r}
+#| fig-width: 5.5
+#| fig-height: 4
+#| output-location: column
+col0 <- filter(rosette, genotype == "Col-0",
+               treatment == "control")
+par(mar = c(4, 4, 1, 1))
+plot(area_mm2 ~ day, data = col0, pch = 19,
+     col = "steelblue", xlab = "Day",
+     ylab = "Area (mm²)")
+abline(h = 500, lty = 2)
+```
+
+- `plot()` opens a plot; `points()`, `lines()`, `abline()`, `legend()` add to it
+- Quick for exploring; every element placed by hand
+
+## ggplot2: a description
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.8
+ggplot(day30, aes(x = genotype, y = area_mm2, colour = treatment)) +
+  geom_point(position = position_dodge(width = 0.5), size = 2.5) +
+  labs(x = NULL, y = "Area on day 30 (mm²)")
+```
+
+**Data** + **aesthetics** (column → visual property) + **geoms** (marks), added with `+`
+
+## Predict: what colour are the points?
+
+```{r}
+#| eval: false
+ggplot(day30, aes(genotype, area_mm2)) +
+  geom_point(aes(colour = "blue"))
+```
+
+. . .
+
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 3
+ggplot(day30, aes(genotype, area_mm2)) + geom_point(aes(colour = "blue"))
+```
+
+Inside `aes()`, `"blue"` is **data**. Fixed values go outside: `geom_point(colour = "blue")`.
+
+# Marks
+
+## Predict: one line or six?
+
+```{r}
+#| eval: false
+ggplot(filter(measured, genotype == "Col-0", treatment == "control"),
+       aes(day, area_mm2)) +
+  geom_line()
+```
+
+. . .
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.2
+d <- filter(measured, genotype == "Col-0", treatment == "control")
+(ggplot(d, aes(day, area_mm2)) + geom_line() + ggtitle("no group")) +
+  (ggplot(d, aes(day, area_mm2, group = plant)) + geom_line() + ggtitle("group = plant"))
+```
+
+A line claims the points **belong together**. `group = plant` says which.
+
+## Every plant in four lines of code
+
+```{r}
+#| fig-width: 11
+#| fig-height: 3.8
+ggplot(measured, aes(day, area_mm2, group = plant, colour = treatment)) +
+  geom_line(alpha = 0.7) +
+  facet_wrap(~ genotype, nrow = 1) +
+  labs(x = "Days after sowing", y = "Area (mm²)", colour = NULL)
+```
+
+## What a box plot cannot show
+
+```{r}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.8
+ler <- filter(seeds, accession == "Ler-1")
+(ggplot(ler, aes(accession, seed_area_mm2)) + geom_boxplot() + labs(x = NULL, y = "Seed area (mm²)")) +
+  (ggplot(ler, aes(seed_area_mm2)) + geom_histogram(bins = 25) + labs(x = "Seed area (mm²)")) +
+  (ggplot(seeds, aes(accession, seed_area_mm2, colour = mother == "Ler-m3")) +
+     geom_jitter(width = 0.15, size = 0.7) +
+     scale_colour_manual(values = c("grey40", "#D55E00"), guide = "none") +
+     labs(x = NULL, y = NULL))
+```
+
+Ler-1 seeds: an ordinary box, two peaks, and **one mother plant** behind the large seeds.
+
+## Predict: zooming in {.smaller}
+
+```{r}
+#| eval: false
+base <- ggplot(day30, aes(genotype, area_mm2)) + geom_boxplot()
+base + coord_cartesian(ylim = c(100, 900))
+base + scale_y_continuous(limits = c(100, 900))
+```
+
+Do the two box plots differ?
+
+. . .
+
+```{r}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.4
+#| warning: false
+base <- ggplot(day30, aes(genotype, area_mm2)) + geom_boxplot() + labs(x = NULL, y = "Area (mm²)")
+(base + coord_cartesian(ylim = c(100, 900)) + ggtitle("coord_cartesian()")) +
+  (base + scale_y_continuous(limits = c(100, 900)) + ggtitle("scale limits: 13 plants removed"))
+```
+
+Scale limits **remove data** before the boxes are computed. Read the "Removed rows" warning.
+
+# Scales, facets, themes
+
+## One look, readable by everyone
+
+```{r}
+#| fig-width: 10
+#| fig-height: 3.6
+ggplot(day30, aes(genotype, area_mm2, colour = treatment)) +
+  geom_point(position = position_dodge(width = 0.5), size = 2.5) +
+  scale_colour_manual(values = c(control = "#0072B2", drought = "#E69F00")) +
+  labs(x = NULL, y = "Rosette area (mm²)", colour = NULL) +
+  theme_bw(base_size = 16) + theme(legend.position = "top")
+```
+
+Named colours: same group, same colour, in **every** figure. Units on every axis.
+
+## Combine and save
+
+```{r}
+#| eval: false
+fig <- (growth / final) +
+  plot_layout(guides = "collect") +
+  plot_annotation(tag_levels = "A")
+ggsave("results/figures/fig1.pdf", fig, width = 17, height = 12, units = "cm")
+ggsave("results/figures/fig1.png", fig, width = 17, height = 12, units = "cm", dpi = 300)
+```
+
+- Save from **code**, at **print size**: 8.5 cm one column, 17 cm full width
+- PDF (vector) for papers, PNG at 300 dpi for slides and the web; never JPEG for plots
+- Base graphics: `png(...)`, plot, `dev.off()`
+
+# Case study
+
+## Does ABA close the stomata of *ost1*?
+
+25 stomata on each of **4 plants** per genotype and treatment: 400 rows, 16 plants.
+
+```{r}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.6
+ggplot(stomata, aes(treatment, aperture_um, colour = plant)) +
+  geom_jitter(width = 0.2, alpha = 0.6, size = 1) + facet_wrap(~ genotype) +
+  labs(x = NULL, y = "Aperture (µm)") + theme(legend.position = "none")
+```
+
+In pairs: work through the [case study](case-study.qmd). Answer each **Predict** before you run.
+
+## Questions while you work
+
+- What is one row, and what is the independent replicate?
+- The error bar from 100 stomata is 0.06 µm. What will it be from 4 plant means?
+- The reviewer's zoom removes 73 stomata. Which numbers change?
+- What must the caption say so that a reader can check your claim?
+
+## Discussion
+
+- When is a bar chart the right choice?
+- Your figure shows plant means only. What do you lose, and is it still honest?
+- An assistant makes your figure beautiful. What do you check before you accept it?
+
+. . .
+
+Count the marks against the rows they should represent, and **name what each mark is**.
+
+# Before next week
+
+## Assignment and preparation
+
+- Finish the [practice exercises](../../exercises/graphics-checks.qmd)
+- [Assignment](assignment.qmd): flowering time in four *Arabidopsis* lines. Base graphics and ggplot2, the plants that did not flower, a date axis, and a three-panel figure at 17 cm
+
+```bash
+git add scripts/flowering.R notes.md results
+git commit -m "Plot flowering time"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 6](../06-statistics-reporting.qmd): reproducible projects and reports. Read its guide before class.

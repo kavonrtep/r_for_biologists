@@ -34,7 +34,7 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(7)
+    expect(project_rows).to_have_count(8)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
     expect(project_rows).to_have_count(2)
@@ -62,6 +62,10 @@ def check_catalogues(page, base):
     page.get_by_placeholder("Filter").press_sequentially("tidy tables, groups, pivots and joins")
     expect(exercise_rows).to_have_count(1)
     expect(exercise_rows.first).to_contain_text("Tidy data and the tidyverse")
+    page.get_by_placeholder("Filter").fill("")
+    page.get_by_placeholder("Filter").press_sequentially("base graphics and ggplot2")
+    expect(exercise_rows).to_have_count(1)
+    expect(exercise_rows.first).to_contain_text("Scientific graphics")
 
 
 def check_module_parts(page, base, module, title, section, output):
@@ -92,16 +96,16 @@ def download_starter(page, base, archive_name):
 
 
 def check_lesson_navigation(page, base):
-    page.goto(base + "lessons/05-visualization.html")
+    page.goto(base + "lessons/06-statistics-reporting.html")
     context = page.locator("#lesson-context")
-    expect(context).to_contain_text("Lesson 5")
+    expect(context).to_contain_text("Lesson 6")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
-    prerequisite = context.get_by_role("link", name="Tidy data and the tidyverse")
-    assert prerequisite.evaluate("(link) => link.href") == base + "lessons/04-data-wrangling.html"
+    prerequisite = context.get_by_role("link", name="Scientific graphics")
+    assert prerequisite.evaluate("(link) => link.href") == base + "lessons/05-visualization.html"
     expect(page.locator(".nav-page-previous a")).to_contain_text("Slides")
     page.locator(".nav-page-next a").click()
-    expect(page).to_have_url(base + "lessons/06-statistics-reporting.html")
-    expect(page.locator("#lesson-context")).to_contain_text("Lesson 6")
+    expect(page).to_have_url(base + "lessons/07-sequence-analysis.html")
+    expect(page.locator("#lesson-context")).to_contain_text("Lesson 7")
 
 
 def check_narrow_layout(browser, base):
@@ -110,7 +114,8 @@ def check_narrow_layout(browser, base):
                  "lessons/01-r-fundamentals.html", "lessons/01-r-fundamentals/summary.html",
                  "lessons/02-data-structures.html", "lessons/02-data-structures/summary.html",
                  "lessons/03-functions-testing.html", "lessons/03-functions-testing/case-study.html",
-                 "lessons/04-data-wrangling.html", "lessons/04-data-wrangling/case-study.html"):
+                 "lessons/04-data-wrangling.html", "lessons/04-data-wrangling/case-study.html",
+                 "lessons/05-visualization.html", "lessons/05-visualization/case-study.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -302,6 +307,56 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "cold-expression", check=True)
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(4).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/05-visualization.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 5")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "05-visualization", "Scientific graphics",
+                       "the-grammar-of-graphics", "236")
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/graphics-checks.html")
+    plants = ('d <- tibble(plant = c("P1", "P2", "P3", "P4"),\n'
+              '            genotype = c("Col-0", "Col-0", "aba2", "aba2"),\n'
+              '            area = c(520, 480, 310, 270))\n')
+    lines = ('d <- tibble(plant = rep(c("P1", "P2", "P3"), each = 3), day = rep(c(14, 21, 28), 3),\n'
+             '            area = c(150, 300, 520, 140, 260, 450, 160, 210, 290))\n')
+    boxes = ('d <- tibble(genotype = rep(c("Col-0", "aba2"), each = 6),\n'
+             '            area = c(420, 480, 510, 560, 640, 700, 150, 190, 240, 280, 310, 350))\n'
+             'ggplot(d, aes(genotype, area)) +\n  geom_boxplot() +\n')
+    stomata = ('set.seed(3)\n'
+               'stomata <- tibble(plant = rep(c("S1", "S2", "S3"), each = 10),\n'
+               '                  aperture = round(rnorm(30, rep(c(2.6, 3.1, 3.4), each = 10), 0.5), 2))\n'
+               'plant_means <- stomata |> summarise(aperture = mean(aperture), .by = plant)\n')
+    se = " |> summarise(mean = mean(aperture), se = sd(aperture) / sqrt(n()))"
+    check_exercises(page, [
+        ("map-the-columns-to-the-axes", plants + "ggplot(d, aes(x = genotype, y = genotype)) +\n  geom_point()",
+         "Map y to the column area, and keep geom_point().",
+         plants + "ggplot(d, aes(x = genotype, y = area)) +\n  geom_point()",
+         "Correct: four rows, four points."),
+        ("one-line-per-plant", lines + "ggplot(d, aes(day, area)) +\n  geom_line() +\n  geom_point()",
+         "Expect three lines. Add group = plant inside aes().",
+         lines + "ggplot(d, aes(day, area, group = plant)) +\n  geom_line() +\n  geom_point()",
+         "Correct: three lines, one for each plant."),
+        ("zoom-without-removing-data", boxes + "  scale_y_continuous(limits = c(200, 600))",
+         "The medians should be 260 and 535 mm², computed from every plant. Replace the scale limits with coord_cartesian().",
+         boxes + "  coord_cartesian(ylim = c(200, 600))",
+         "Correct: the medians are computed from all 12 plants."),
+        ("the-standard-error-from-the-real-replicates", stomata + "stomata" + se,
+         "The standard error should come from the three plant means, n = 3.",
+         stomata + "plant_means" + se,
+         "Correct: n is 3 plants, and the standard error is about three times larger than from 30 stomata."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Flowering time in four Arabidopsis lines").click()
+    downloaded = download_starter(page, base, "flowering-time-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "flowering-time", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

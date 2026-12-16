@@ -1,0 +1,128 @@
+---
+title: "Assignment: flowering time in four Arabidopsis lines"
+subtitle: "Module 5 · Assignment"
+description: "Plot when four lines flowered with base graphics and ggplot2, include the plants that had not flowered, show the greenhouse temperature on a date axis, and combine three panels into one figure saved at journal size."
+---
+
+In the [case study](case-study.qmd) you replaced a misleading bar chart with a figure that shows every stoma, every plant and the honest error bars. In this assignment you make a complete figure for a small paper from two raw tables: when four *Arabidopsis* lines flowered, how many leaves they had made by then, how many plants had not flowered when the experiment ended, and what the temperature was. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `05-flowering-time` on the course server. It contains the [Flowering time in four Arabidopsis lines](../../projects/flowering-time.qmd) starter. |
+| **Assistance** | Tasks 1–5 and 8: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Tasks 6 and 7: **collaborator** (an assistant may write the code for colours, themes, the layout and saving; you check that every panel still shows the same observations). |
+| **You hand in** | `scripts/flowering.R`, `notes.md`, `results/days_base.png`, `results/flowering_figure.pdf` and `results/flowering_figure.png`, committed and pushed before the deadline. |
+
+## The biology
+
+*Arabidopsis* flowers when a set of signals, day length, temperature, age, converge on a few genes. The florigen **FT** is made in the leaves in long days and moves to the shoot tip, where it starts flowering. The MADS-box protein **FLC** represses *FT*; it is kept high by **FRIGIDA** (*FRI*) and is only switched off by a long period of cold (vernalisation). Most laboratory accessions, including Col-0, carry a broken *FRI* and flower early without a winter.
+
+The four lines in this experiment:
+
+| Line | Genotype | Expected |
+|---|---|---|
+| Col-0 | no active *FRI* | early |
+| FRI | Col-0 with an active *FRI* introduced | very late without vernalisation |
+| FRI flc-3 | active *FRI*, but no *FLC* | early again |
+| ft-10 | no FT | late |
+
+Plants that flower late keep making rosette leaves for longer, so the number of rosette leaves at flowering is a second, developmental, measure of flowering time. The data are simulated for teaching.
+
+## Get the repository
+
+Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
+
+```bash
+git clone /srv/r-course/git/ACCOUNT/05-flowering-time.git ~/05-flowering-time
+```
+
+Open `~/05-flowering-time` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 96 plants and 123 days of temperatures."
+
+Write all code in `scripts/flowering.R` and your notes in `notes.md`. Do not edit the files in `data/raw/`. Every figure is written to `results/` by the script, never saved by hand from the Plots pane.
+
+## Task 1: read and check (manual)
+
+Read both files with `read_csv()`, and check that `sown`, `flowered` and `date` are read as dates (`class()`). Set the order of the genotypes to Col-0, FRI flc-3, ft-10, FRI, so that every figure shows the lines in that order. Add a column `days`: the number of days from sowing to flowering, `as.integer(flowered - sown)` ([dates in module 4](../04-data-wrangling/concepts.qmd#dates-with-lubridate)).
+
+Count the plants per genotype and status. In `notes.md`, write what one row of each file is, and how many plants flowered, did not flower and died. Check these totals with `stopifnot()`.
+
+## Task 2: base graphics (manual)
+
+For the plants that flowered:
+
+1. Draw a histogram of `days` with about 30 bins. Describe its shape in `notes.md`: how many groups do you see, and what might they be?
+2. Draw a box plot of `days` by genotype, with every plant on top as a jittered strip chart ([base graphics for groups](concepts.qmd#base-graphics-for-distributions-and-groups)). Give both axes a title.
+3. Save the box plot to `results/days_base.png` with `png("results/days_base.png", width = 1600, height = 1200, res = 200)`, the plotting code, and `dev.off()`.
+
+## Task 3: leaves and days (manual)
+
+With ggplot2, plot `leaves` against `days`, one point per plant, coloured by genotype, and add **one** straight trend line for all plants together with `geom_smooth(method = "lm")`.
+
+::: {.callout-tip collapse="true"}
+## Hint: one line or four?
+
+An aesthetic mapped in `ggplot()` applies to every layer, so `geom_smooth()` also splits the plants by colour and fits four lines. Map the colour in `geom_point()` only ([mapped and fixed aesthetics](concepts.qmd#mapped-and-fixed-aesthetics)).
+:::
+
+In `notes.md`: what does the relation mean biologically, and what is the slope, in leaves per extra day? Use `coef(lm(leaves ~ days, data = ...))`.
+
+## Task 4: the plants that did not flower (manual)
+
+Count how many plants of each genotype are in the box plot of task 2, and how many were alive at the end. A figure that leaves out the plants that had not flowered yet makes a late line look earlier and more uniform than it is.
+
+Make a figure that includes them: for each genotype, the **fraction of living plants that had flowered** by each date.
+
+1. Keep the plants that did not die.
+2. Count the plants that flowered on each date, per genotype (`count(genotype, flowered)` on the plants that flowered).
+3. Join the number of living plants per genotype, with a stated relationship.
+4. Sort by genotype and date, and compute `fraction = cumsum(n) / plants` within each genotype (`.by`).
+5. Plot `fraction` against the date with `geom_step()`, one line per genotype, and add a dashed vertical line on the last day of the experiment (`geom_vline()`).
+
+Note in `notes.md` the final fraction for each genotype, and the date by which half the plants of each line had flowered.
+
+## Task 5: temperature (manual)
+
+Plot the greenhouse temperature over the season in two ways:
+
+a. Make the table long with `pivot_longer()` so that `tmin`, `tmax` and `tmean` become one column of values and one column naming the measure; check the row count; and draw three coloured lines.
+
+b. Draw a grey band from `tmin` to `tmax` with `geom_ribbon(aes(ymin = tmin, ymax = tmax))`, with `tmean` as a black line on top.
+
+Label the date axis by month with `scale_x_date(date_breaks = "1 month", date_labels = "%b")`, and give the temperature axis its unit. In `notes.md`, say which version you would put in a paper, and why.
+
+## Task 6: one look for all panels (collaborator)
+
+Choose a colour-blind-safe palette, such as Okabe–Ito ([scales](concepts.qmd#scales-axes-colours-and-dates)), and use the same colour for each genotype in every panel, with `scale_colour_manual()` and a **named** vector. Apply one theme to all panels, and give every axis a title with its unit. You may ask an assistant to write this code; check that each genotype keeps its colour in both panels.
+
+## Task 7: combine and save (collaborator)
+
+Combine three panels into one figure with patchwork: the temperature band (task 5b) on top, the cumulative flowering (task 4) below it, and the leaves panel (task 3) at the bottom. Tag them A, B and C, and collect the legends.
+
+- Panels A and B share the calendar date as their x axis. Give both the same limits (for example `scale_x_date(limits = range(temperature$date))`) so that a date sits at the same position in both.
+- `plot_layout(guides = "collect")` merges only identical legends. If two legends for the genotypes remain, find out how they differ, and either make them identical or hide one.
+
+Save the figure with `ggsave()` to `results/flowering_figure.pdf` and `results/flowering_figure.png` (300 dpi), 17 cm wide and about 20 cm high. Open both files outside R and check that every label is readable at that size. As with every collaborator task: before accepting the code, count the steps in panel B and the points in panel C against the numbers of task 1.
+
+## Task 8: report (manual)
+
+In `notes.md`, write a figure caption that says what every mark in each panel is, and how many plants are behind it. Then, in 150–250 words:
+
+- when each line flowered, in days and in leaves;
+- how many plants had not flowered on 15 July, and what the box plot of task 2 hides about them;
+- whether the result fits what is known about *FRI*, *FLC* and *FT* (see the table above).
+
+Restart R, run `Rscript --vanilla scripts/flowering.R` in a terminal, and fix anything that fails. Commit `scripts/flowering.R`, `notes.md` and `results/`. Hand in with `git push`.
+
+## Success criteria
+
+- `Rscript --vanilla scripts/flowering.R` runs without errors in a fresh session and recreates the three files in `results/`.
+- The genotypes appear in the same order and with the same colours in every ggplot2 panel.
+- Panel B includes the plants that did not flower: its FRI line ends below 1.
+- No "Removed rows" warning is left unexplained in the output.
+- The caption names what each mark represents and the number of plants.
+- `notes.md` answers every question in tasks 1–5 and 8.
+
+## Going further
+
+- Plot `days` against tray with `facet_wrap(~ genotype)`. Did the position in the greenhouse matter?
+- Draw panel B in base R with `plot(..., type = "s")` and `lines()`, and compare the code you needed.
+- Survival analysis (the R package `survival`) is the statistical method for times to an event when some subjects have not had it yet: the plants that did not flower are "censored". Read the help page of `survfit()`; the curve of task 4 is the start of a Kaplan–Meier plot, upside down.

@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from course_qmd import exercises, front_matter  # noqa: E402
 
 RUNNER = r"""
+pdf(NULL)
 grade <- function(id, label, setup, code, check) {
   env <- new.env(parent = globalenv())
   if (nzchar(setup)) eval(parse(text = setup), env)

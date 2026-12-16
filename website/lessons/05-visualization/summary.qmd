@@ -1,0 +1,129 @@
+---
+title: "Summary: scientific graphics"
+subtitle: "Module 5 · Summary"
+description: "Cheat sheet of the base graphics and ggplot2 functions from module 5, a checklist for honest figures, messages to recognise, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### Choosing a plot
+
+| Question | Plot | Level |
+|---|---|---|
+| Distribution of one variable | histogram, density, strip chart | [Read]{.level-r} |
+| Do groups differ? | points with a box plot or violin | [Read]{.level-r} |
+| Change over time in the same subjects | one line per subject | [Read]{.level-r} |
+| Relation of two numeric variables | scatter plot, trend line | [Read]{.level-r} |
+| Counts per category | bars | [Read]{.level-r} |
+| A value over two categorical axes | heatmap | [Read]{.level-r} |
+
+### Base graphics
+
+| Code | What it does | Level |
+|---|---|---|
+| `plot(y ~ x, data = d)`, `plot(x, y)` | New plot with axes and points | [Write]{.level-w} |
+| `type = "p"`, `"l"`, `"b"`, `"h"`, `"n"` | Points, lines, both, vertical bars, nothing (axes only) | [Write]{.level-w} |
+| `points()`, `lines()`, `text()`, `abline(h =, v =, a =, b =)` | Add to the current plot | [Write]{.level-w} |
+| `legend("topright", legend =, col =, pch =, bty = "n")` | Add a legend | [Write]{.level-w} |
+| `col`, `pch`, `cex`, `lty`, `lwd`, `main`, `xlab`, `ylab`, `xlim`, `ylim`, `log = "y"` | Colour, symbol, size, line type and width, titles, axis range, log axis | [Write]{.level-w} |
+| `hist(x, breaks = )` | Histogram; try several bin numbers | [Write]{.level-w} |
+| `boxplot(y ~ g, data = d)` | Box plots by group | [Write]{.level-w} |
+| `stripchart(y ~ g, data = d, vertical = TRUE, method = "jitter", add = TRUE)` | Every value, on top of a box plot | [Write]{.level-w} |
+| `barplot(table(x))` | Bars from counts | [Write]{.level-w} |
+| `cols[d$group]` | One colour per row from a named colour vector | [Write]{.level-w} |
+| `old <- par(mfrow = c(1, 2), mar = ...)`; `par(old)` | Grid of plots and margins; restore afterwards | [Read]{.level-r} |
+| `layout(matrix(...))` | Grid with panels of different sizes | [Read]{.level-r} |
+
+### ggplot2
+
+| Code | What it does | Level |
+|---|---|---|
+| `ggplot(d, aes(x, y)) + geom_point()` | Data, aesthetics, one layer | [Write]{.level-w} |
+| `aes(colour = g)` / `geom_point(colour = "blue")` | Mapped (from a column, with legend) / fixed (one value) | [Write]{.level-w} |
+| `x`, `y`, `colour`, `fill`, `shape`, `size`, `alpha`, `linetype`, `group` | Common aesthetics | [Write]{.level-w} |
+| `geom_line(aes(group = id))` | One line per subject | [Write]{.level-w} |
+| `geom_jitter(width = )`, `position_dodge()`, `position_jitterdodge()` | Spread overlapping points | [Write]{.level-w} |
+| `geom_histogram(bins = )`, `geom_density()` | Distributions | [Write]{.level-w} |
+| `geom_boxplot()`, `geom_violin()` | Distributions per group | [Write]{.level-w} |
+| `geom_col()` / `geom_bar()` | Bars from a column / bars that count rows | [Write]{.level-w} |
+| `geom_point(data = other)` | A layer with its own data | [Write]{.level-w} |
+| `geom_smooth(method = "lm")`, `stat_summary(fun.data = mean_se)` | Trend line with confidence band; mean ± SE | [Read]{.level-r} |
+| `scale_y_log10()`, `scale_x_continuous(breaks = )`, `scale_x_date(date_breaks =, date_labels =)` | Position scales | [Write]{.level-w} |
+| `scale_colour_manual(values = c(a = "...", b = "..."))`, `scale_colour_viridis_d()` | Colour scales | [Write]{.level-w} |
+| `facet_wrap(~ g)`, `facet_grid(rows ~ cols)`, `scales = "free_y"` | Small multiples | [Write]{.level-w} |
+| `coord_cartesian(ylim = )` / `scale_y_continuous(limits = )` | Zoom keeping all data / remove data outside the limits | [Read]{.level-r} |
+| `coord_flip()` | Swap the axes | [Read]{.level-r} |
+| `labs(x =, y =, colour =, title =, caption =)` | Titles and legend titles | [Write]{.level-w} |
+| `theme_bw(base_size = )`, `theme(legend.position = "top")`, `element_blank()` | Appearance of everything that is not data | [Write]{.level-w} |
+| `geom_tile(aes(fill = v))`, `pheatmap::pheatmap()` | Heatmaps | [Read]{.level-r} |
+| `p1 + p2`, `p1 / p2`, `plot_layout(guides = "collect")`, `plot_annotation(tag_levels = "A")` | Combine plots with patchwork | [Read]{.level-r} |
+| `plotly::ggplotly(p)` | Interactive version for the web | [Aware]{.level-a} |
+
+### Saving
+
+| Code | What it does | Level |
+|---|---|---|
+| `ggsave("f.pdf", p, width = 8.5, height = 7, units = "cm")` | Vector file at print size | [Write]{.level-w} |
+| `ggsave("f.png", p, ..., dpi = 300)` | Bitmap at 300 dpi for print, about 150 for slides | [Write]{.level-w} |
+| `png("f.png", width =, height =, res =)` … `dev.off()` | Save base graphics; nothing is written until `dev.off()` | [Write]{.level-w} |
+
+## A checklist for honest figures
+
+| Check | Why |
+|---|---|
+| What does one mark represent? Is it written in the caption? | Readers cannot tell a stoma from a plant, or SD from SE, unless told. |
+| Are the observations visible behind every mean or box? | A mean hides spread, outliers and subgroups. |
+| Is *n* the number of independent replicates? | Repeated measurements of one subject make error bars too small (pseudoreplication). |
+| Do bars start at zero? | A bar's length is its message. |
+| Was the zoom done with `coord_cartesian()`? Any "Removed rows" warnings? | Scale limits remove data before summaries are computed. |
+| Do panels to be compared share their axes? | Free scales make different groups look alike. |
+| Are the colours readable with colour vision deficiency and the same for each group in every figure? | About 1 in 12 men cannot separate red and green. |
+| Is the figure saved from code, at its print size, with readable text? | It can then be recreated exactly when the data change. |
+
+## Messages you should recognise
+
+| Message | What it usually means |
+|---|---|
+| `Removed 2 rows containing missing values or values outside the scale range` | Rows with `NA`, or outside scale limits, were dropped. Check which and how many. |
+| `` `geom_smooth()` using method = 'loess' and formula = 'y ~ x' `` | Informational: give `method` and `formula` yourself to silence it. |
+| `` `stat_bin()` using `bins = 30`. Pick better value `binwidth`. `` | The histogram used the default 30 bins; choose them yourself. |
+| `` `stat_count()` must only have an x or y aesthetic `` | `geom_bar()` was given a y; use `geom_col()` for heights you already have. |
+| `` `geom_line()`: Each group consists of only one observation `` | With x a factor or character, each x value is its own group: add `group = 1` or `group = id`. |
+| `` Cannot use `+` with a single argument `` | A `+` at the start of a line instead of at the end of the previous one. |
+| `object 'area' not found` | A column name used outside `aes()`, or misspelled. |
+| `Discrete value supplied to a continuous scale` | The scale does not match the column type: a character column with `scale_x_continuous()`, for example. |
+| `figure margins too large` | The Plots pane is too small for base graphics; enlarge it or reduce `mar`. |
+
+## Can you…?
+
+- [ ] Choose a plot for a question, and say what one mark represents. ([Concepts](concepts.qmd#choosing-a-plot-for-the-question))
+- [ ] Draw points and lines with base graphics, and add lines, text and a legend. ([Concepts](concepts.qmd#base-graphics-points-lines-and-annotations))
+- [ ] Draw a histogram, a box plot with every point, and bars from counts. ([Concepts](concepts.qmd#base-graphics-for-distributions-and-groups))
+- [ ] Read code that uses `par()` and a log axis. ([Concepts](concepts.qmd#base-layout-and-graphical-parameters))
+- [ ] Build a ggplot2 plot from data, aesthetics and geoms. ([Concepts](concepts.qmd#the-grammar-of-graphics))
+- [ ] Tell a mapped from a fixed aesthetic, and fix the colour that is not blue. ([Concepts](concepts.qmd#mapped-and-fixed-aesthetics))
+- [ ] Choose geoms for a question, group lines by subject, and use `geom_col()` or `geom_bar()` correctly. ([Concepts](concepts.qmd#geoms-for-common-questions))
+- [ ] Explain what a smooth line and an error bar show, and which error bar a caption must name. ([Concepts](concepts.qmd#statistical-layers-smooth-lines-summaries-and-error-bars))
+- [ ] Change position and colour scales, including dates and colour-blind-safe palettes. ([Concepts](concepts.qmd#scales-axes-colours-and-dates))
+- [ ] Split a plot into facets, and say what free scales change. ([Concepts](concepts.qmd#facets-small-multiples))
+- [ ] Zoom without removing data. ([Concepts](concepts.qmd#coordinates-and-zooming))
+- [ ] Label axes with units and apply a theme. ([Concepts](concepts.qmd#labels-and-themes))
+- [ ] Combine plots with patchwork. ([Concepts](concepts.qmd#combining-plots))
+- [ ] Save a figure at a given size as PDF and PNG. ([Concepts](concepts.qmd#saving-figures))
+- [ ] Read a heatmap, and know when to use one. ([Concepts](concepts.qmd#heatmaps))
+- [ ] Check a figure for honesty, including the right *n*. ([Concepts](concepts.qmd#honest-figures), [Case study](case-study.qmd))
+
+## Further reading
+
+- *R for Data Science* (2nd edition), chapters [Data visualization](https://r4ds.hadley.nz/data-visualize), [Layers](https://r4ds.hadley.nz/layers), [Exploratory data analysis](https://r4ds.hadley.nz/eda) and [Communication](https://r4ds.hadley.nz/communication). The standard introduction to ggplot2.
+- Wickham, Navarro and Pedersen, [*ggplot2: Elegant Graphics for Data Analysis*](https://ggplot2-book.org) (3rd edition, free online). The full grammar, scales, themes and extensions.
+- Wilke, [*Fundamentals of Data Visualization*](https://clauswilke.com/dataviz/) (free online). How to choose and design a figure, independent of software.
+- Weissgerber et al. (2015), [Beyond bar and line graphs: time for a new data presentation paradigm](https://doi.org/10.1371/journal.pbio.1002128), *PLoS Biology* 13: e1002128. Why bar charts of means hide the data.
+- Lazic (2010), [The problem of pseudoreplication in neuroscientific studies](https://doi.org/10.1186/1471-2202-11-5), *BMC Neuroscience* 11: 5. The case study's problem, with examples from another field.
+- The [ggplot2](https://ggplot2.tidyverse.org) and [patchwork](https://patchwork.data-imaginist.com) websites, with reference pages and the ggplot2 cheat sheet.
+
+## Sources
+
+This module was rewritten for this course. It covers the topics of the original course's lectures *Base graphics* and *Graphics with ggplot2*, their exercises (growth curves of chicks on four diets; a ChIP-seq signal along a chromosome; gene density from a BED file) and the two accompanying assignments ([original lectures](../../reference/original-lessons.qmd)). The growth curves and the signal plot became the rosette examples and `type = "h"` in the Concepts guide; the outbreak time series of the ggplot2 assignment became the date axis and the cumulative flowering curve of this module's assignment. All data in this module are simulated for teaching.

@@ -13,7 +13,7 @@ listing:
   page-size: 100
 ---
 
-Work through the lessons in order. Open the lesson in each row and follow its examples. In modules 1 to 4, start with the Concepts guide linked from the module's overview page. Lessons 5–12 include practice directly in the lesson.
+Work through the lessons in order. Open the lesson in each row and follow its examples. In modules 1 to 5, start with the Concepts guide linked from the module's overview page. Lessons 6–12 include practice directly in the lesson.
 
 Modules 1 to 3 are full modules: an overview page with a Concepts guide, practice, a case study, an assignment, a summary and class slides. The other lessons are first drafts. They are being expanded in the same way, and the new course has a slightly different order, with new modules on projects and Git (module 6) and on coding agents (module 7). The [course map](../index.qmd#course-map) shows the new order and links each module to its current lesson. If you are new, read [how the course works](../start-here.qmd) first.
 

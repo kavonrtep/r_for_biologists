@@ -1,0 +1,653 @@
+---
+title: "Module 5 practice: base graphics and ggplot2"
+exercise_id: graphics-checks
+lesson_id: visualization
+objectives:
+  - "Choose a plot type from the question and what one row of the data represents"
+  - "Draw histograms, box plots and coloured points with base graphics"
+  - "Build a ggplot2 plot from data, aesthetics and geoms, and tell mapped from fixed aesthetics"
+  - "Group lines by subject, change scales and colours, and split a plot into facets"
+  - "Zoom without removing data, and compute error bars from the real replicates"
+  - "Label, combine and save a figure at a given size"
+minutes: 45
+difficulty: introductory
+assistance_mode: manual
+runtime: browser
+status: ready
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - patchwork
+  cell-options:
+    fig-width: 6
+    fig-height: 3.5
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [module 5 Concepts guide](../lessons/05-visualization/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. The plot appears, and a message tells you whether the result is correct. Hints appear below each exercise if you need them.
+
+The page loads `dplyr`, `ggplot2` and `patchwork` when it starts, which takes up to half a minute. Each exercise creates its own small table, so you can do them in any order. Before you run anything, predict what the plot will show. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
+
+## Choose a plot for the question
+
+*Read · choosing a plot.* Six plants were each photographed on five days, and you want to show how each plant grew. Which kind of plot fits: `"histogram"`, `"box plot"`, `"lines"` or `"bars"`?
+
+```{webr}
+#| exercise: plot_choice
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="plot_choice"}
+The same individuals are measured repeatedly, and the order of the days matters. Which mark says that two points belong together?
+:::
+
+```{webr}
+#| exercise: plot_choice
+#| check: true
+ok <- identical(tolower(trimws(.result)), "lines")
+list(correct = ok, message = if (ok) "Correct: one line per plant connects the measurements of the same individual in time order." else "Think about which mark connects repeated measurements of the same plant.")
+```
+
+```{webr}
+#| exercise: plot_choice
+#| solution: true
+answer <- "lines"
+answer
+```
+
+## Set the histogram bins
+
+*Write · base graphics.* Draw a histogram of seed areas with bins 0.01 mm² wide, from 0.06 to 0.16 mm². The code returns the number of bins.
+
+```{webr}
+#| exercise: hist_bins
+set.seed(1)
+seed_area <- round(rnorm(200, 0.11, 0.015), 4)
+h <- hist(seed_area, breaks = seq(0.06, 0.16, by = ______),
+          xlab = "Seed area (mm²)", main = "")
+length(h$counts)
+```
+
+::: {.hint exercise="hist_bins"}
+`seq(from, to, by = step)` makes the bin edges; the step is the width of one bin.
+:::
+
+```{webr}
+#| exercise: hist_bins
+#| check: true
+ok <- identical(as.integer(.result), 10L)
+list(correct = ok, message = if (ok) "Correct: ten bins of 0.01 mm² between 0.06 and 0.16." else "Expect 10 bins. The step in seq() is the width of each bin.")
+```
+
+```{webr}
+#| exercise: hist_bins
+#| solution: true
+set.seed(1)
+seed_area <- round(rnorm(200, 0.11, 0.015), 4)
+h <- hist(seed_area, breaks = seq(0.06, 0.16, by = 0.01),
+          xlab = "Seed area (mm²)", main = "")
+length(h$counts)
+```
+
+## A box plot from a formula
+
+*Write · base graphics.* Draw a box plot of `area` split by `genotype`. `boxplot()` returns the statistics it drew; the code shows the medians.
+
+```{webr}
+#| exercise: box_formula
+d <- data.frame(genotype = rep(c("Col-0", "aba2"), each = 5),
+                area = c(510, 480, 530, 495, 560, 300, 260, 340, 280, 310))
+d$genotype <- factor(d$genotype, levels = c("Col-0", "aba2"))
+b <- boxplot(______, data = d, ylab = "Rosette area (mm²)")
+b$stats[3, ]
+```
+
+::: {.hint exercise="box_formula"}
+A formula reads "y split by group": `y ~ group`.
+:::
+
+```{webr}
+#| exercise: box_formula
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(510, 300)))
+list(correct = ok, message = if (ok) "Correct: the medians are 510 and 300 mm²." else "Use the formula area ~ genotype; expect medians of 510 and 300.")
+```
+
+```{webr}
+#| exercise: box_formula
+#| solution: true
+d <- data.frame(genotype = rep(c("Col-0", "aba2"), each = 5),
+                area = c(510, 480, 530, 495, 560, 300, 260, 340, 280, 310))
+d$genotype <- factor(d$genotype, levels = c("Col-0", "aba2"))
+b <- boxplot(area ~ genotype, data = d, ylab = "Rosette area (mm²)")
+b$stats[3, ]
+```
+
+## One colour per row
+
+*Write · base graphics.* Give every point the colour of its treatment, by indexing the named colour vector with the treatment column.
+
+```{webr}
+#| exercise: colour_index
+d <- data.frame(day = c(14, 14, 21, 21), area = c(150, 140, 420, 260),
+                treatment = c("control", "drought", "control", "drought"))
+cols <- c(control = "steelblue", drought = "darkorange")
+point_cols <- cols[______]
+plot(area ~ day, data = d, pch = 19, col = point_cols)
+unname(point_cols)
+```
+
+::: {.hint exercise="colour_index"}
+Indexing a named vector with a character vector picks the elements by name, one for each row.
+:::
+
+```{webr}
+#| exercise: colour_index
+#| check: true
+ok <- identical(unname(.result), c("steelblue", "darkorange", "steelblue", "darkorange"))
+list(correct = ok, message = if (ok) "Correct: one colour per row, chosen by the treatment name." else "Expect four colours, alternating steelblue and darkorange. Index cols with d$treatment.")
+```
+
+```{webr}
+#| exercise: colour_index
+#| solution: true
+d <- data.frame(day = c(14, 14, 21, 21), area = c(150, 140, 420, 260),
+                treatment = c("control", "drought", "control", "drought"))
+cols <- c(control = "steelblue", drought = "darkorange")
+point_cols <- cols[d$treatment]
+plot(area ~ day, data = d, pch = 19, col = point_cols)
+unname(point_cols)
+```
+
+## Map the columns to the axes
+
+*Write · grammar of graphics.* Plot the area of each plant against its genotype, one point per plant.
+
+```{webr}
+#| exercise: first_ggplot
+d <- tibble(plant = c("P1", "P2", "P3", "P4"),
+            genotype = c("Col-0", "Col-0", "aba2", "aba2"),
+            area = c(520, 480, 310, 270))
+ggplot(d, aes(x = genotype, y = ______)) +
+  geom_point()
+```
+
+::: {.hint exercise="first_ggplot"}
+Inside `aes()`, give the name of the column that holds the measurement, without quotes.
+:::
+
+```{webr}
+#| exercise: first_ggplot
+#| check: true
+ok <- inherits(.result, "ggplot") && identical(rlang::as_label(.result$mapping$y), "area") &&
+  nrow(ggplot_build(.result)$data[[1]]) == 4
+list(correct = ok, message = if (ok) "Correct: four rows, four points." else "Map y to the column area, and keep geom_point().")
+```
+
+```{webr}
+#| exercise: first_ggplot
+#| solution: true
+d <- tibble(plant = c("P1", "P2", "P3", "P4"),
+            genotype = c("Col-0", "Col-0", "aba2", "aba2"),
+            area = c(520, 480, 310, 270))
+ggplot(d, aes(x = genotype, y = area)) +
+  geom_point()
+```
+
+## Fix the colour that is not blue
+
+*Write · mapped and fixed aesthetics.* The points should all be blue, but they are red and there is a legend saying "blue". Fix the code.
+
+```{webr}
+#| exercise: fixed_colour
+d <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2"), area = c(520, 480, 310, 270))
+ggplot(d, aes(genotype, area)) +
+  geom_point(aes(colour = "blue"), size = 3)
+```
+
+::: {.hint exercise="fixed_colour"}
+Inside `aes()`, `"blue"` is treated as data. A colour that is the same for every point goes outside `aes()`, directly in the geom.
+:::
+
+```{webr}
+#| exercise: fixed_colour
+#| check: true
+cols <- ggplot_build(.result)$data[[1]]$colour
+ok <- length(cols) == 4 && all(cols == "blue")
+list(correct = ok, message = if (ok) "Correct: a fixed colour goes outside aes(), and no legend appears." else "The points should be blue. Move colour = \"blue\" out of aes().")
+```
+
+```{webr}
+#| exercise: fixed_colour
+#| solution: true
+d <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2"), area = c(520, 480, 310, 270))
+ggplot(d, aes(genotype, area)) +
+  geom_point(colour = "blue", size = 3)
+```
+
+## One line per plant
+
+*Write · geoms.* Three plants were measured on three days. The plot draws one zigzag line through all of them. Make it draw one line per plant.
+
+```{webr}
+#| exercise: group_lines
+d <- tibble(plant = rep(c("P1", "P2", "P3"), each = 3), day = rep(c(14, 21, 28), 3),
+            area = c(150, 300, 520, 140, 260, 450, 160, 210, 290))
+ggplot(d, aes(day, area, ______)) +
+  geom_line() +
+  geom_point()
+```
+
+::: {.hint exercise="group_lines"}
+The `group` aesthetic decides which rows belong to the same line.
+:::
+
+```{webr}
+#| exercise: group_lines
+#| check: true
+built <- ggplot_build(.result)$data[[1]]
+ok <- length(unique(built$group)) == 3
+list(correct = ok, message = if (ok) "Correct: three lines, one for each plant." else "Expect three lines. Add group = plant inside aes().")
+```
+
+```{webr}
+#| exercise: group_lines
+#| solution: true
+d <- tibble(plant = rep(c("P1", "P2", "P3"), each = 3), day = rep(c(14, 21, 28), 3),
+            area = c(150, 300, 520, 140, 260, 450, 160, 210, 290))
+ggplot(d, aes(day, area, group = plant)) +
+  geom_line() +
+  geom_point()
+```
+
+## Show the points behind the boxes
+
+*Write · geoms.* Add a layer that shows every plant as a point, spread sideways so that the points do not overlap.
+
+```{webr}
+#| exercise: box_points
+set.seed(2)
+d <- tibble(genotype = rep(c("Col-0", "aba2"), each = 12),
+            area = round(c(rnorm(12, 500, 60), rnorm(12, 300, 60))))
+ggplot(d, aes(genotype, area)) +
+  geom_boxplot(outlier.shape = NA) +
+  ______(width = 0.15)
+```
+
+::: {.hint exercise="box_points"}
+`geom_jitter()` draws points shifted randomly sideways; `width` sets how far.
+:::
+
+```{webr}
+#| exercise: box_points
+#| check: true
+geoms <- vapply(.result$layers, function(l) class(l$geom)[1], character(1))
+ok <- identical(unname(geoms), c("GeomBoxplot", "GeomPoint")) && nrow(ggplot_build(.result)$data[[2]]) == 24
+list(correct = ok, message = if (ok) "Correct: 24 points on top of the two boxes." else "Add geom_jitter() as the second layer, after the box plot.")
+```
+
+```{webr}
+#| exercise: box_points
+#| solution: true
+set.seed(2)
+d <- tibble(genotype = rep(c("Col-0", "aba2"), each = 12),
+            area = round(c(rnorm(12, 500, 60), rnorm(12, 300, 60))))
+ggplot(d, aes(genotype, area)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15)
+```
+
+## Bars from counts you already have
+
+*Write · geoms.* The table already contains the counts. `geom_bar()` fails, because it wants to count the rows itself. Use the geom that takes the bar height from a column.
+
+```{webr}
+#| exercise: col_bars
+#| error: true
+counts <- tibble(status = c("ok", "died", "image problem"), n = c(45, 2, 1))
+ggplot(counts, aes(status, n)) +
+  geom_bar()
+```
+
+::: {.hint exercise="col_bars"}
+`geom_col()` uses the `y` column as the height of each bar.
+:::
+
+```{webr}
+#| exercise: col_bars
+#| check: true
+ok <- inherits(.result, "ggplot") && inherits(.result$layers[[1]]$stat, "StatIdentity") &&
+  isTRUE(all.equal(sort(ggplot_build(.result)$data[[1]]$y), c(1, 2, 45)))
+list(correct = ok, message = if (ok) "Correct: geom_col() draws the counts as they are." else "Replace geom_bar() with geom_col().")
+```
+
+```{webr}
+#| exercise: col_bars
+#| solution: true
+counts <- tibble(status = c("ok", "died", "image problem"), n = c(45, 2, 1))
+ggplot(counts, aes(status, n)) +
+  geom_col()
+```
+
+## A logarithmic axis
+
+*Write · scales.* Rosette area grows roughly exponentially. Put the y axis on a log scale, so that the growth curve becomes nearly straight.
+
+```{webr}
+#| exercise: log_axis
+d <- tibble(day = c(14, 18, 22, 26, 30), area = c(20, 45, 100, 220, 480))
+ggplot(d, aes(day, area)) +
+  geom_point() +
+  ______()
+```
+
+::: {.hint exercise="log_axis"}
+Scale functions are named `scale_<aesthetic>_<type>()`. The y axis on a base-10 log scale is `scale_y_log10()`.
+:::
+
+```{webr}
+#| exercise: log_axis
+#| check: true
+y <- ggplot_build(.result)$data[[1]]$y
+ok <- isTRUE(all.equal(y, log10(c(20, 45, 100, 220, 480))))
+list(correct = ok, message = if (ok) "Correct: on a log axis, equal steps mean equal ratios." else "Add scale_y_log10() to the plot.")
+```
+
+```{webr}
+#| exercise: log_axis
+#| solution: true
+d <- tibble(day = c(14, 18, 22, 26, 30), area = c(20, 45, 100, 220, 480))
+ggplot(d, aes(day, area)) +
+  geom_point() +
+  scale_y_log10()
+```
+
+## Colours tied to groups
+
+*Write · scales.* Give the control plants the colour `"#0072B2"` and the drought plants `"#E69F00"`, whatever the order of the rows.
+
+```{webr}
+#| exercise: manual_colours
+d <- tibble(treatment = c("drought", "control", "drought", "control"),
+            day = c(14, 14, 21, 21), area = c(140, 150, 260, 420))
+ggplot(d, aes(day, area, colour = treatment)) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = c(______))
+```
+
+::: {.hint exercise="manual_colours"}
+A named vector ties each colour to a group: `c(control = "...", drought = "...")`.
+:::
+
+```{webr}
+#| exercise: manual_colours
+#| check: true
+built <- ggplot_build(.result)$data[[1]]$colour
+ok <- identical(built, c("#E69F00", "#0072B2", "#E69F00", "#0072B2"))
+list(correct = ok, message = if (ok) "Correct: each treatment keeps its colour, whatever the row order." else "Expect control in #0072B2 and drought in #E69F00. Use a named vector.")
+```
+
+```{webr}
+#| exercise: manual_colours
+#| solution: true
+d <- tibble(treatment = c("drought", "control", "drought", "control"),
+            day = c(14, 14, 21, 21), area = c(140, 150, 260, 420))
+ggplot(d, aes(day, area, colour = treatment)) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = c(control = "#0072B2", drought = "#E69F00"))
+```
+
+## A grid of panels
+
+*Write · facets.* Split the plot into a grid with treatment in rows and genotype in columns.
+
+```{webr}
+#| exercise: facet_grid
+d <- expand.grid(day = c(14, 21, 28), genotype = c("Col-0", "aba2"),
+                 treatment = c("control", "drought"))
+d$area <- c(150, 300, 520, 130, 240, 400, 140, 230, 330, 110, 150, 180)
+ggplot(d, aes(day, area)) +
+  geom_line() +
+  ______
+```
+
+::: {.hint exercise="facet_grid"}
+`facet_grid(rows ~ columns)`.
+:::
+
+```{webr}
+#| exercise: facet_grid
+#| check: true
+layout <- ggplot_build(.result)$layout$layout
+ok <- inherits(.result$facet, "FacetGrid") && nrow(layout) == 4 &&
+  identical(as.character(unique(layout$treatment)), c("control", "drought"))
+list(correct = ok, message = if (ok) "Correct: four panels, treatments in rows and genotypes in columns." else "Use facet_grid(treatment ~ genotype).")
+```
+
+```{webr}
+#| exercise: facet_grid
+#| solution: true
+d <- expand.grid(day = c(14, 21, 28), genotype = c("Col-0", "aba2"),
+                 treatment = c("control", "drought"))
+d$area <- c(150, 300, 520, 130, 240, 400, 140, 230, 330, 110, 150, 180)
+ggplot(d, aes(day, area)) +
+  geom_line() +
+  facet_grid(treatment ~ genotype)
+```
+
+## Zoom without removing data
+
+*Read · coordinates.* This zoom removes the plants outside 200–600 mm² before the box plots are computed, and the medians change. Zoom so that every plant still counts.
+
+```{webr}
+#| exercise: zoom_keep
+d <- tibble(genotype = rep(c("Col-0", "aba2"), each = 6),
+            area = c(420, 480, 510, 560, 640, 700, 150, 190, 240, 280, 310, 350))
+ggplot(d, aes(genotype, area)) +
+  geom_boxplot() +
+  scale_y_continuous(limits = c(200, 600))
+```
+
+::: {.hint exercise="zoom_keep"}
+`coord_cartesian(ylim = ...)` zooms like a magnifying glass, after the box plots have been computed from all the data.
+:::
+
+```{webr}
+#| exercise: zoom_keep
+#| check: true
+middle <- sort(ggplot_build(.result)$data[[1]]$middle)
+ok <- isTRUE(all.equal(middle, c(260, 535)))
+list(correct = ok, message = if (ok) "Correct: the medians are computed from all 12 plants." else "The medians should be 260 and 535 mm², computed from every plant. Replace the scale limits with coord_cartesian().")
+```
+
+```{webr}
+#| exercise: zoom_keep
+#| solution: true
+d <- tibble(genotype = rep(c("Col-0", "aba2"), each = 6),
+            area = c(420, 480, 510, 560, 640, 700, 150, 190, 240, 280, 310, 350))
+ggplot(d, aes(genotype, area)) +
+  geom_boxplot() +
+  coord_cartesian(ylim = c(200, 600))
+```
+
+## The standard error from the real replicates
+
+*Read · honest figures.* Ten stomata were measured on each of three plants. The replicates are the plants: average the stomata of each plant first, then compute the standard error from the three plant means.
+
+```{webr}
+#| exercise: plant_se
+set.seed(3)
+stomata <- tibble(plant = rep(c("S1", "S2", "S3"), each = 10),
+                  aperture = round(rnorm(30, rep(c(2.6, 3.1, 3.4), each = 10), 0.5), 2))
+plant_means <- stomata |> summarise(aperture = mean(aperture), .by = plant)
+______ |> summarise(mean = mean(aperture), se = sd(aperture) / sqrt(n()))
+```
+
+::: {.hint exercise="plant_se"}
+Which table has one row per independent replicate, `stomata` (30 rows) or `plant_means` (3 rows)?
+:::
+
+```{webr}
+#| exercise: plant_se
+#| check: true
+set.seed(3)
+ap <- round(rnorm(30, rep(c(2.6, 3.1, 3.4), each = 10), 0.5), 2)
+means <- tapply(ap, rep(1:3, each = 10), mean)
+ok <- is.data.frame(.result) && isTRUE(all.equal(.result$se, sd(means) / sqrt(3)))
+list(correct = ok, message = if (ok) "Correct: n is 3 plants, and the standard error is about three times larger than from 30 stomata." else "The standard error should come from the three plant means, n = 3.")
+```
+
+```{webr}
+#| exercise: plant_se
+#| solution: true
+set.seed(3)
+stomata <- tibble(plant = rep(c("S1", "S2", "S3"), each = 10),
+                  aperture = round(rnorm(30, rep(c(2.6, 3.1, 3.4), each = 10), 0.5), 2))
+plant_means <- stomata |> summarise(aperture = mean(aperture), .by = plant)
+plant_means |> summarise(mean = mean(aperture), se = sd(aperture) / sqrt(n()))
+```
+
+## An axis title with its unit
+
+*Write · labels.* Give the y axis the title `"Rosette area (mm²)"` and remove the x axis title (`NULL`).
+
+```{webr}
+#| exercise: axis_units
+d <- tibble(genotype = c("Col-0", "aba2"), area = c(500, 300))
+ggplot(d, aes(genotype, area)) +
+  geom_point(size = 3) +
+  labs(x = NULL, y = ______)
+```
+
+::: {.hint exercise="axis_units"}
+The title is a text string in quotes. The ² can be typed or copied from the task.
+:::
+
+```{webr}
+#| exercise: axis_units
+#| check: true
+ok <- inherits(.result, "ggplot") && identical(.result$labels$y, "Rosette area (mm²)")
+list(correct = ok, message = if (ok) "Correct: every measured axis needs its unit." else "Set y = \"Rosette area (mm²)\" in labs().")
+```
+
+```{webr}
+#| exercise: axis_units
+#| solution: true
+d <- tibble(genotype = c("Col-0", "aba2"), area = c(500, 300))
+ggplot(d, aes(genotype, area)) +
+  geom_point(size = 3) +
+  labs(x = NULL, y = "Rosette area (mm²)")
+```
+
+## Two panels tagged A and B
+
+*Read · combining plots.* Put the two plots side by side and tag them A and B for the figure legend.
+
+```{webr}
+#| exercise: tag_panels
+#| fig-width: 7
+d <- tibble(day = c(14, 21, 28), area = c(150, 300, 520), leaves = c(6, 9, 13))
+p1 <- ggplot(d, aes(day, area)) + geom_line()
+p2 <- ggplot(d, aes(day, leaves)) + geom_line()
+(p1 + p2) + plot_annotation(tag_levels = "______")
+```
+
+::: {.hint exercise="tag_panels"}
+`tag_levels` takes the first tag: `"A"` for capital letters, `"a"` for small letters, `"1"` for numbers.
+:::
+
+```{webr}
+#| exercise: tag_panels
+#| check: true
+ok <- inherits(.result, "patchwork") && identical(.result$patches$annotation$tag_levels, "A")
+list(correct = ok, message = if (ok) "Correct: two panels tagged A and B." else "Use tag_levels = \"A\" for capital letters.")
+```
+
+```{webr}
+#| exercise: tag_panels
+#| solution: true
+d <- tibble(day = c(14, 21, 28), area = c(150, 300, 520), leaves = c(6, 9, 13))
+p1 <- ggplot(d, aes(day, area)) + geom_line()
+p2 <- ggplot(d, aes(day, leaves)) + geom_line()
+(p1 + p2) + plot_annotation(tag_levels = "A")
+```
+
+## Save at journal width
+
+*Write · saving.* Save the plot as a PDF 8.5 cm wide (one journal column) and 6 cm high. The code then reads the page size from the file, in points (1 cm is about 28.35 points; R rounds the page down to whole points).
+
+```{webr}
+#| exercise: save_width
+d <- tibble(genotype = c("Col-0", "aba2"), area = c(500, 300))
+p <- ggplot(d, aes(genotype, area)) + geom_point()
+path <- file.path(tempdir(), "column.pdf")
+ggsave(path, p, width = ______, height = 6, units = "cm")
+box <- grep("MediaBox", readLines(path, warn = FALSE), value = TRUE, useBytes = TRUE)[1]
+as.numeric(strsplit(sub(".*MediaBox \\[0 0 ([0-9.]+) ([0-9.]+)\\].*", "\\1 \\2", box), " ")[[1]])
+```
+
+::: {.hint exercise="save_width"}
+`width` is given in the `units` you choose, here centimetres.
+:::
+
+```{webr}
+#| exercise: save_width
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(240, 170)))
+list(correct = ok, message = if (ok) "Correct: 240 × 170 points is 8.5 × 6 cm." else "Expect a page of 240 × 170 points: width = 8.5 with units = \"cm\".")
+```
+
+```{webr}
+#| exercise: save_width
+#| solution: true
+d <- tibble(genotype = c("Col-0", "aba2"), area = c(500, 300))
+p <- ggplot(d, aes(genotype, area)) + geom_point()
+path <- file.path(tempdir(), "column.pdf")
+ggsave(path, p, width = 8.5, height = 6, units = "cm")
+box <- grep("MediaBox", readLines(path, warn = FALSE), value = TRUE, useBytes = TRUE)[1]
+as.numeric(strsplit(sub(".*MediaBox \\[0 0 ([0-9.]+) ([0-9.]+)\\].*", "\\1 \\2", box), " ")[[1]])
+```
+
+## Investigate: how many stomata per plant are enough?
+
+*Investigate · honest figures. Not graded.* The code simulates 4 plants, each with its own mean aperture, and measures `k` stomata on each. It compares the standard error computed from all stomata with the one computed from the plant means. Run it with `k = 5`, `25` and `100`. Which standard error keeps shrinking, and which one levels off? What does this mean for planning an experiment: more stomata, or more plants?
+
+```{webr}
+k <- 25
+set.seed(4)
+plant_mean <- rnorm(4, 3, 0.3)
+stomata <- tibble(plant = rep(1:4, each = k),
+                  aperture = rnorm(4 * k, rep(plant_mean, each = k), 0.6))
+c(se_stomata = sd(stomata$aperture) / sqrt(nrow(stomata)),
+  se_plants  = stomata |> summarise(m = mean(aperture), .by = plant) |>
+    pull(m) |> (\(m) sd(m) / sqrt(length(m)))())
+ggplot(stomata, aes(factor(plant), aperture)) + geom_jitter(width = 0.2, alpha = 0.5) +
+  labs(x = "Plant", y = "Aperture (µm)")
+```
+
+## Local practice
+
+If the browser runtime is unavailable, do these exercises in a fresh R console after `library(dplyr); library(ggplot2); library(patchwork)`. The inputs are the same as above.
+
+1. Decide which plot shows six plants photographed on five days (lines, one per plant).
+2. Draw a histogram with `breaks = seq(0.06, 0.16, by = 0.01)` (expect 10 bins); a box plot with `area ~ genotype` (expect medians 510 and 300); points coloured with `cols[d$treatment]`.
+3. With ggplot2, map `genotype` and `area` to x and y; move a fixed colour out of `aes()`; add `group = plant` for one line per plant; add `geom_jitter()` over a box plot; replace `geom_bar()` with `geom_col()` for counts you already have.
+4. Add `scale_y_log10()`; colour two treatments with a named `scale_colour_manual()`; split a plot with `facet_grid(treatment ~ genotype)` (expect 4 panels).
+5. Replace `scale_y_continuous(limits = ...)` with `coord_cartesian(ylim = ...)`, and check that the medians stay 260 and 535.
+6. Compute a standard error from three plant means instead of 30 stomata.
+7. Label the y axis with its unit, tag two plots A and B with patchwork, and save a PDF 8.5 × 6 cm (expect a page of 240 × 170 points).
+
+When you have finished, continue with the [case study](../lessons/05-visualization/case-study.qmd) or go back to the [module overview](../lessons/05-visualization.qmd).

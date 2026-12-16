@@ -88,7 +88,22 @@ website:
                 href: lessons/04-data-wrangling/summary.qmd
               - text: Slides
                 href: lessons/04-data-wrangling/slides.qmd
-          - auto: "lessons/*0[5-6]-*.qmd"
+          - section: "Scientific graphics"
+            href: lessons/05-visualization.qmd
+            contents:
+              - text: Concepts
+                href: lessons/05-visualization/concepts.qmd
+              - text: Practice
+                href: exercises/graphics-checks.qmd
+              - text: Case study
+                href: lessons/05-visualization/case-study.qmd
+              - text: Assignment
+                href: lessons/05-visualization/assignment.qmd
+              - text: Summary
+                href: lessons/05-visualization/summary.qmd
+              - text: Slides
+                href: lessons/05-visualization/slides.qmd
+          - auto: "lessons/*06-*.qmd"
       - section: Bioinformatics and scientific workflows
         contents:
           - auto: "lessons/*0[7-9]-*.qmd"
