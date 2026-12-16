@@ -17,3 +17,5 @@ dependencies:
   - r-patchwork
   - r-pheatmap
   - r-forcats
+  - r-optparse
+  - r-renv

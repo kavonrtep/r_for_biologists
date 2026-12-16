@@ -96,7 +96,7 @@ Choose a colour-blind-safe palette, such as Okabe–Ito ([scales](concepts.qmd#s
 
 ## Task 7: combine and save (collaborator)
 
-Combine three panels into one figure with patchwork: the temperature band (task 5b) on top, the cumulative flowering (task 4) below it, and the leaves panel (task 3) at the bottom. Tag them A, B and C, and collect the legends.
+Combine three panels into one figure with patchwork: the temperature band (task 5b) on top, the cumulative flowering (task 4) below it, and the leaves panel (task 3) at the bottom. Tag them A, B and C, and collect the legends. This task is **optional** if you have reached the stop point: then save the three panels as separate files with `ggsave()`, and note in `notes.md` that you did not combine them.
 
 - Panels A and B share the calendar date as their x axis. Give both the same limits (for example `scale_x_date(limits = range(temperature$date))`) so that a date sits at the same position in both.
 - `plot_layout(guides = "collect")` merges only identical legends. If two legends for the genotypes remain, find out how they differ, and either make them identical or hide one.
@@ -115,7 +115,7 @@ Restart R, run `Rscript --vanilla scripts/flowering.R` in a terminal, and fix an
 
 ## Success criteria
 
-- `Rscript --vanilla scripts/flowering.R` runs without errors in a fresh session and recreates the three files in `results/`.
+- `Rscript --vanilla scripts/flowering.R` runs without errors in a fresh session and recreates the files in `results/` (the combined figure, or the separate panels if you skipped task 7).
 - The genotypes appear in the same order and with the same colours in every ggplot2 panel.
 - Panel B includes the plants that did not flower: its FRI line ends below 1.
 - No "Removed rows" warning is left unexplained in the output.

@@ -44,7 +44,7 @@ projects:
       - data/raw/samples.csv
       - scripts/check_setup.R
   - id: flowering-time
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -54,6 +54,33 @@ projects:
       - data/raw/flowering.csv
       - data/raw/temperature.csv
       - scripts/check_setup.R
+  - id: nitrogen-spad
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - analysis_FINAL_v2.R
+      - spad_readings.csv
+      - plots.csv
+      - summary.csv
+      - scripts/check_setup.R
+  - id: plant-visits
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/raw/heights.tsv
+      - data/raw/habitat.tsv
+      - scripts/check_setup.R
+      - scripts/prepare.R
+      - scripts/figure.R
+      - report.qmd
   - id: assembly-qc
     version: 0.1.1
     files:

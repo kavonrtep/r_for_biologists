@@ -7,6 +7,6 @@ catalogue_order: 5
 
 **Beginner · 2 hours · Manual and collaborator modes.** Compute days to flowering from two dates, draw a histogram and a box plot with every plant in base R, plot leaf number against flowering time with ggplot2, show the fraction of plants that had flowered by each date so that the plants still vegetative at the end are not lost, plot the greenhouse temperature as a band on a date axis, and combine the panels with patchwork into one figure saved as PDF and PNG at 17 cm. The data are simulated. You need the skills from [module 5](../lessons/05-visualization.qmd).
 
-[Download the starter, version 0.1.0 (13.4 KB ZIP)](../downloads/flowering-time-0.1.0.zip) · [SHA-256 checksum](../downloads/flowering-time-0.1.0.zip.sha256)
+[Download the starter, version 0.1.1 (13.4 KB ZIP)](../downloads/flowering-time-0.1.1.zip) · [SHA-256 checksum](../downloads/flowering-time-0.1.1.zip.sha256)
 
 In the course this starter is already in your assignment repository `05-flowering-time` on the course server; see the [module 5 assignment](../lessons/05-visualization/assignment.qmd). To work on your own computer, extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. It needs the packages `readr`, `dplyr`, `tidyr`, `ggplot2` and `patchwork`.
