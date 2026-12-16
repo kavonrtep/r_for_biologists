@@ -1,0 +1,13 @@
+sample,rna_batch,rin
+control_6h_r1,B1,7.4
+control_6h_r2,B2,7.5
+control_6h_r3,B1,7.7
+control_24h_r1,B2,8
+control_24h_r2,B1,9
+control_24h_r3,B2,8.2
+cold_6h_r1,B1,8.5
+cold_6h_r2,B2,7.7
+cold_6h_r3,B1,7.8
+cold_24h_r1,B2,9.1
+cold_24h_r2,B1,4.6
+cold_24h_r3,B2,8.6

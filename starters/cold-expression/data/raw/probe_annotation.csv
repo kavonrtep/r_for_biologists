@@ -1,0 +1,396 @@
+probe_id,gene,description
+P0001_at,gene0001,glycosyl hydrolase
+P0002_at,gene0002,lipid transfer protein
+P0003_at,gene0003,MYB transcription factor
+P0004_at,gene0004,aquaporin
+P0005_at,gene0005,glycosyl hydrolase
+P0006_at,gene0006,lipid transfer protein
+P0007_at,gene0007,peroxidase
+P0008_at,gene0008,peroxidase
+P0009_at,gene0009,ribosomal protein S12
+P0010_at,gene0010,late embryogenesis abundant protein
+P0011_at,gene0011,glycosyl hydrolase
+P0012_at,gene0012,receptor-like protein kinase
+P0013_at,gene0013,MYB transcription factor
+P0014_at,gene0014,ribosomal protein S12
+P0015_at,gene0015,zinc finger transcription factor
+P0016_at,gene0016,zinc finger transcription factor
+P0017_at,gene0017,calcium-dependent protein kinase
+P0018_at,gene0018,aquaporin
+P0019_at,gene0019,receptor-like protein kinase
+P0020_at,gene0020,aquaporin
+P0021_at,gene0021,lipid transfer protein
+P0022_at,gene0022,zinc finger transcription factor
+P0023_at,gene0023,late embryogenesis abundant protein
+P0024_at,gene0024,peroxidase
+P0025_at,gene0025,ribosomal protein L7
+P0026_at,gene0026,glycosyl hydrolase
+P0027_at,gene0027,peroxidase
+P0028_at,gene0028,late embryogenesis abundant protein
+P0029_at,gene0029,ribosomal protein S12
+P0030_at,gene0030,late embryogenesis abundant protein
+P0031_at,gene0031,zinc finger transcription factor
+P0032_at,gene0032,receptor-like protein kinase
+P0033_at,gene0033,peroxidase
+P0034_at,gene0034,ribosomal protein L7
+P0035_at,gene0035,protein kinase family protein
+P0036_at,gene0036,protein kinase family protein
+P0037_at,gene0037,ribosomal protein S12
+P0038_at,gene0038,MYB transcription factor
+P0039_at,gene0039,protein kinase family protein
+P0040_at,gene0040,late embryogenesis abundant protein
+P0041_at,gene0041,peroxidase
+P0042_at,gene0042,zinc finger transcription factor
+P0043_at,gene0043,late embryogenesis abundant protein
+P0044_at,gene0044,MYB transcription factor
+P0045_at,gene0045,aquaporin
+P0046_at,gene0046,MYB transcription factor
+P0047_at,gene0047,heat shock protein
+P0048_at,gene0048,protein kinase family protein
+P0049_at,gene0049,late embryogenesis abundant protein
+P0050_at,gene0050,zinc finger transcription factor
+P0051_at,gene0051,glycosyl hydrolase
+P0052_at,gene0052,unknown protein
+P0053_at,gene0053,protein kinase family protein
+P0054_at,gene0054,aquaporin
+P0055_at,gene0055,MYB transcription factor
+P0056_at,gene0056,zinc finger transcription factor
+P0057_at,gene0057,glycosyl hydrolase
+P0058_at,gene0058,heat shock protein
+P0059_at,gene0059,lipid transfer protein
+P0060_at,gene0060,lipid transfer protein
+P0061_at,gene0061,MYB transcription factor
+P0062_at,gene0062,protein kinase family protein
+P0063_at,gene0063,peroxidase
+P0064_at,gene0064,heat shock protein
+P0065_at,gene0065,zinc finger transcription factor
+P0066_at,gene0066,aquaporin
+P0067_at,gene0067,heat shock protein
+P0068_at,gene0068,heat shock protein
+P0069_at,gene0069,unknown protein
+P0070_at,gene0070,late embryogenesis abundant protein
+P0071_at,gene0071,zinc finger transcription factor
+P0072_at,gene0072,calcium-dependent protein kinase
+P0073_at,gene0073,late embryogenesis abundant protein
+P0074_at,gene0074,zinc finger transcription factor
+P0075_at,gene0075,MYB transcription factor
+P0076_at,gene0076,zinc finger transcription factor
+P0077_at,gene0077,late embryogenesis abundant protein
+P0078_at,gene0078,protein kinase family protein
+P0079_at,gene0079,aquaporin
+P0080_at,gene0080,zinc finger transcription factor
+P0081_at,gene0081,calcium-dependent protein kinase
+P0082_at,gene0082,peroxidase
+P0083_at,gene0083,lipid transfer protein
+P0084_at,gene0084,ribosomal protein L7
+P0085_at,gene0085,calcium-dependent protein kinase
+P0086_at,gene0086,receptor-like protein kinase
+P0087_at,gene0087,calcium-dependent protein kinase
+P0088_at,gene0088,late embryogenesis abundant protein
+P0089_at,gene0089,calcium-dependent protein kinase
+P0090_at,gene0090,calcium-dependent protein kinase
+P0091_at,gene0091,ribosomal protein L7
+P0092_at,gene0092,zinc finger transcription factor
+P0093_at,gene0093,protein kinase family protein
+P0094_at,gene0094,heat shock protein
+P0095_at,gene0095,aquaporin
+P0096_at,gene0096,MYB transcription factor
+P0097_at,gene0097,unknown protein
+P0098_at,gene0098,lipid transfer protein
+P0099_at,gene0099,glycosyl hydrolase
+P0100_at,gene0100,lipid transfer protein
+P0101_at,COR15A,cold-regulated 15A
+P0102_at,COR47,dehydrin COR47
+P0103_at,KIN1,cold-induced KIN1
+P0104_at,RD29A,desiccation-responsive 29A
+P0105_at,CBF1,C-repeat binding factor 1
+P0106_at,CBF3,C-repeat binding factor 3
+P0107_at,gene0107,late embryogenesis abundant protein
+P0108_at,gene0108,receptor-like protein kinase
+P0109_at,gene0109,unknown protein
+P0110_at,gene0110,glycosyl hydrolase
+P0111_at,gene0111,zinc finger transcription factor
+P0112_at,gene0112,ribosomal protein S12
+P0113_at,gene0113,ribosomal protein S12
+P0114_at,gene0114,unknown protein
+P0115_at,gene0115,receptor-like protein kinase
+P0116_at,gene0116,MYB transcription factor
+P0117_at,gene0117,late embryogenesis abundant protein
+P0118_at,gene0118,MYB transcription factor
+P0119_at,gene0119,peroxidase
+P0120_at,gene0120,peroxidase
+P0121_at,gene0121,aquaporin
+P0122_at,gene0122,unknown protein
+P0123_at,gene0123,receptor-like protein kinase
+P0124_at,gene0124,ribosomal protein L7
+P0125_at,gene0125,aquaporin
+P0126_at,gene0126,aquaporin
+P0127_at,gene0127,MYB transcription factor
+P0128_at,gene0128,calcium-dependent protein kinase
+P0129_at,gene0129,calcium-dependent protein kinase
+P0130_at,gene0130,glycosyl hydrolase
+P0131_at,gene0131,unknown protein
+P0132_at,gene0132,protein kinase family protein
+P0133_at,gene0133,ribosomal protein S12
+P0134_at,gene0134,MYB transcription factor
+P0135_at,gene0135,heat shock protein
+P0136_at,gene0136,late embryogenesis abundant protein
+P0137_at,gene0137,receptor-like protein kinase
+P0138_at,gene0138,late embryogenesis abundant protein
+P0139_at,gene0139,calcium-dependent protein kinase
+P0140_at,gene0140,ribosomal protein L7
+P0141_at,gene0141,glycosyl hydrolase
+P0142_at,gene0142,receptor-like protein kinase
+P0143_at,gene0143,heat shock protein
+P0144_at,gene0144,peroxidase
+P0145_at,gene0145,protein kinase family protein
+P0146_at,gene0146,ribosomal protein S12
+P0147_at,gene0147,lipid transfer protein
+P0148_at,gene0148,ribosomal protein S12
+P0149_at,gene0149,protein kinase family protein
+P0150_at,gene0150,MYB transcription factor
+P0151_at,gene0151,lipid transfer protein
+P0152_at,gene0152,late embryogenesis abundant protein
+P0153_at,gene0153,ribosomal protein S12
+P0154_at,gene0154,heat shock protein
+P0155_at,gene0155,lipid transfer protein
+P0156_at,gene0156,receptor-like protein kinase
+P0157_at,gene0157,heat shock protein
+P0158_at,gene0158,receptor-like protein kinase
+P0159_at,gene0159,heat shock protein
+P0160_at,gene0160,lipid transfer protein
+P0161_at,gene0161,lipid transfer protein
+P0162_at,gene0162,MYB transcription factor
+P0163_at,gene0163,late embryogenesis abundant protein
+P0164_at,gene0164,ribosomal protein S12
+P0165_at,gene0165,glycosyl hydrolase
+P0166_at,gene0166,aquaporin
+P0167_at,gene0167,ribosomal protein L7
+P0168_at,gene0168,calcium-dependent protein kinase
+P0169_at,gene0169,receptor-like protein kinase
+P0170_at,gene0170,MYB transcription factor
+P0171_at,gene0171,glycosyl hydrolase
+P0172_at,gene0172,protein kinase family protein
+P0173_at,gene0173,calcium-dependent protein kinase
+P0174_at,gene0174,zinc finger transcription factor
+P0175_at,gene0175,MYB transcription factor
+P0176_at,gene0176,late embryogenesis abundant protein
+P0177_at,gene0177,protein kinase family protein
+P0178_at,gene0178,lipid transfer protein
+P0179_at,gene0179,calcium-dependent protein kinase
+P0180_at,gene0180,MYB transcription factor
+P0181_at,gene0181,heat shock protein
+P0182_at,gene0182,lipid transfer protein
+P0183_at,gene0183,zinc finger transcription factor
+P0184_at,gene0184,MYB transcription factor
+P0185_at,gene0185,heat shock protein
+P0186_at,gene0186,heat shock protein
+P0187_at,gene0187,ribosomal protein L7
+P0188_at,gene0188,glycosyl hydrolase
+P0189_at,gene0189,protein kinase family protein
+P0190_at,gene0190,peroxidase
+P0191_at,gene0191,heat shock protein
+P0192_at,gene0192,glycosyl hydrolase
+P0193_at,gene0193,zinc finger transcription factor
+P0194_at,gene0194,heat shock protein
+P0195_at,gene0195,heat shock protein
+P0196_at,gene0196,receptor-like protein kinase
+P0197_at,gene0197,peroxidase
+P0198_at,gene0198,heat shock protein
+P0199_at,gene0199,calcium-dependent protein kinase
+P0200_at,gene0200,aquaporin
+P0200_at,gene0391,aquaporin
+P0201_at,gene0201,receptor-like protein kinase
+P0202_at,gene0202,calcium-dependent protein kinase
+P0203_at,gene0203,MYB transcription factor
+P0204_at,gene0204,glycosyl hydrolase
+P0205_at,gene0205,ribosomal protein L7
+P0206_at,gene0206,protein kinase family protein
+P0207_at,gene0207,late embryogenesis abundant protein
+P0208_at,gene0208,lipid transfer protein
+P0209_at,gene0209,calcium-dependent protein kinase
+P0210_at,gene0210,ribosomal protein L7
+P0211_at,gene0211,unknown protein
+P0212_at,gene0212,lipid transfer protein
+P0213_at,gene0213,protein kinase family protein
+P0214_at,gene0214,aquaporin
+P0215_at,gene0215,heat shock protein
+P0216_at,gene0216,unknown protein
+P0217_at,gene0217,ribosomal protein S12
+P0218_at,gene0218,ribosomal protein L7
+P0219_at,gene0219,zinc finger transcription factor
+P0220_at,gene0220,lipid transfer protein
+P0221_at,gene0221,ribosomal protein L7
+P0222_at,gene0222,protein kinase family protein
+P0223_at,gene0223,ribosomal protein S12
+P0224_at,gene0224,lipid transfer protein
+P0225_at,gene0225,late embryogenesis abundant protein
+P0226_at,gene0226,late embryogenesis abundant protein
+P0227_at,gene0227,MYB transcription factor
+P0228_at,gene0228,receptor-like protein kinase
+P0229_at,gene0229,glycosyl hydrolase
+P0230_at,gene0230,aquaporin
+P0231_at,gene0231,zinc finger transcription factor
+P0232_at,gene0232,protein kinase family protein
+P0233_at,gene0233,unknown protein
+P0234_at,gene0234,MYB transcription factor
+P0235_at,gene0235,ribosomal protein L7
+P0236_at,gene0236,MYB transcription factor
+P0237_at,gene0237,MYB transcription factor
+P0238_at,gene0238,MYB transcription factor
+P0239_at,gene0239,MYB transcription factor
+P0240_at,gene0240,glycosyl hydrolase
+P0240_at,gene0392,glycosyl hydrolase
+P0241_at,gene0241,late embryogenesis abundant protein
+P0242_at,gene0242,heat shock protein
+P0243_at,gene0243,zinc finger transcription factor
+P0244_at,gene0244,MYB transcription factor
+P0245_at,gene0245,zinc finger transcription factor
+P0246_at,gene0246,MYB transcription factor
+P0247_at,gene0247,glycosyl hydrolase
+P0248_at,gene0248,calcium-dependent protein kinase
+P0249_at,gene0249,lipid transfer protein
+P0250_at,gene0250,lipid transfer protein
+P0251_at,gene0251,receptor-like protein kinase
+P0252_at,gene0252,peroxidase
+P0253_at,gene0253,calcium-dependent protein kinase
+P0254_at,gene0254,aquaporin
+P0255_at,gene0255,receptor-like protein kinase
+P0256_at,gene0256,heat shock protein
+P0257_at,gene0257,ribosomal protein L7
+P0258_at,gene0258,calcium-dependent protein kinase
+P0259_at,gene0259,protein kinase family protein
+P0260_at,gene0260,unknown protein
+P0261_at,gene0261,aquaporin
+P0262_at,gene0262,zinc finger transcription factor
+P0263_at,gene0263,receptor-like protein kinase
+P0264_at,gene0264,late embryogenesis abundant protein
+P0265_at,gene0265,lipid transfer protein
+P0266_at,gene0266,late embryogenesis abundant protein
+P0267_at,gene0267,ribosomal protein L7
+P0268_at,gene0268,MYB transcription factor
+P0269_at,gene0269,unknown protein
+P0270_at,gene0270,heat shock protein
+P0271_at,gene0271,unknown protein
+P0272_at,gene0272,receptor-like protein kinase
+P0273_at,gene0273,zinc finger transcription factor
+P0274_at,gene0274,peroxidase
+P0275_at,gene0275,ribosomal protein L7
+P0276_at,gene0276,glycosyl hydrolase
+P0277_at,gene0277,aquaporin
+P0278_at,gene0278,receptor-like protein kinase
+P0279_at,gene0279,heat shock protein
+P0280_at,gene0280,ribosomal protein S12
+P0281_at,gene0281,unknown protein
+P0282_at,gene0282,receptor-like protein kinase
+P0283_at,gene0283,MYB transcription factor
+P0284_at,gene0284,aquaporin
+P0285_at,gene0285,receptor-like protein kinase
+P0286_at,gene0286,ribosomal protein S12
+P0287_at,gene0287,unknown protein
+P0288_at,gene0288,ribosomal protein L7
+P0289_at,gene0289,heat shock protein
+P0290_at,gene0290,protein kinase family protein
+P0290_at,gene0393,protein kinase family protein
+P0291_at,gene0291,unknown protein
+P0292_at,gene0292,glycosyl hydrolase
+P0293_at,gene0293,protein kinase family protein
+P0294_at,gene0294,calcium-dependent protein kinase
+P0295_at,gene0295,late embryogenesis abundant protein
+P0296_at,gene0296,MYB transcription factor
+P0297_at,gene0297,zinc finger transcription factor
+P0298_at,gene0298,aquaporin
+P0299_at,gene0299,lipid transfer protein
+P0300_at,gene0300,calcium-dependent protein kinase
+P0301_at,gene0301,unknown protein
+P0302_at,gene0302,receptor-like protein kinase
+P0303_at,gene0303,late embryogenesis abundant protein
+P0304_at,gene0304,calcium-dependent protein kinase
+P0305_at,gene0305,calcium-dependent protein kinase
+P0306_at,gene0306,protein kinase family protein
+P0307_at,gene0307,ribosomal protein L7
+P0308_at,gene0308,peroxidase
+P0309_at,gene0309,unknown protein
+P0310_at,gene0310,aquaporin
+P0311_at,gene0311,heat shock protein
+P0312_at,gene0312,zinc finger transcription factor
+P0313_at,gene0313,unknown protein
+P0314_at,gene0314,ribosomal protein S12
+P0315_at,gene0315,ribosomal protein L7
+P0316_at,gene0316,peroxidase
+P0317_at,gene0317,receptor-like protein kinase
+P0318_at,gene0318,MYB transcription factor
+P0319_at,gene0319,lipid transfer protein
+P0320_at,gene0320,peroxidase
+P0321_at,gene0321,ribosomal protein S12
+P0322_at,gene0322,late embryogenesis abundant protein
+P0323_at,gene0323,aquaporin
+P0324_at,gene0324,MYB transcription factor
+P0325_at,gene0325,ribosomal protein L7
+P0326_at,gene0326,ribosomal protein L7
+P0327_at,gene0327,lipid transfer protein
+P0328_at,gene0328,ribosomal protein S12
+P0329_at,gene0329,protein kinase family protein
+P0330_at,gene0330,aquaporin
+P0330_at,gene0394,aquaporin
+P0331_at,gene0331,MYB transcription factor
+P0332_at,gene0332,lipid transfer protein
+P0333_at,gene0333,protein kinase family protein
+P0334_at,gene0334,ribosomal protein L7
+P0335_at,gene0335,unknown protein
+P0336_at,gene0336,glycosyl hydrolase
+P0337_at,gene0337,MYB transcription factor
+P0338_at,gene0338,zinc finger transcription factor
+P0339_at,gene0339,unknown protein
+P0340_at,gene0340,zinc finger transcription factor
+P0341_at,gene0341,zinc finger transcription factor
+P0342_at,gene0342,glycosyl hydrolase
+P0343_at,gene0343,calcium-dependent protein kinase
+P0344_at,gene0344,glycosyl hydrolase
+P0345_at,gene0345,MYB transcription factor
+P0346_at,gene0346,late embryogenesis abundant protein
+P0347_at,gene0347,zinc finger transcription factor
+P0348_at,gene0348,receptor-like protein kinase
+P0349_at,gene0349,ribosomal protein L7
+P0350_at,gene0350,ribosomal protein S12
+P0351_at,gene0351,late embryogenesis abundant protein
+P0352_at,gene0352,ribosomal protein L7
+P0353_at,gene0353,heat shock protein
+P0354_at,gene0354,late embryogenesis abundant protein
+P0355_at,gene0355,calcium-dependent protein kinase
+P0356_at,gene0356,receptor-like protein kinase
+P0357_at,gene0357,ribosomal protein L7
+P0358_at,gene0358,heat shock protein
+P0359_at,gene0359,late embryogenesis abundant protein
+P0360_at,gene0360,heat shock protein
+P0361_at,gene0361,ribosomal protein L7
+P0362_at,gene0362,receptor-like protein kinase
+P0363_at,gene0363,glycosyl hydrolase
+P0364_at,gene0364,receptor-like protein kinase
+P0365_at,gene0365,late embryogenesis abundant protein
+P0366_at,gene0366,protein kinase family protein
+P0367_at,gene0367,lipid transfer protein
+P0368_at,gene0368,lipid transfer protein
+P0369_at,gene0369,peroxidase
+P0370_at,gene0370,peroxidase
+P0371_at,gene0371,MYB transcription factor
+P0371_at,gene0395,MYB transcription factor
+P0372_at,gene0372,aquaporin
+P0373_at,gene0373,peroxidase
+P0374_at,gene0374,protein kinase family protein
+P0375_at,gene0375,protein kinase family protein
+P0376_at,gene0376,receptor-like protein kinase
+P0377_at,gene0377,zinc finger transcription factor
+P0378_at,gene0378,unknown protein
+P0379_at,gene0379,ribosomal protein S12
+P0380_at,gene0380,peroxidase
+P0381_at,gene0381,lipid transfer protein
+P0382_at,gene0382,aquaporin
+P0383_at,gene0383,unknown protein
+P0384_at,gene0384,receptor-like protein kinase
+P0385_at,gene0385,zinc finger transcription factor
+P0386_at,gene0386,calcium-dependent protein kinase
+P0387_at,gene0387,receptor-like protein kinase
+P0388_at,gene0388,aquaporin
+P0389_at,gene0389,receptor-like protein kinase
+P0390_at,gene0390,unknown protein

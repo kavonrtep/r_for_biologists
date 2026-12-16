@@ -31,6 +31,18 @@ projects:
       - data/README.md
       - data/raw/contig_7.fa
       - scripts/check_setup.R
+  - id: cold-expression
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/raw/cold_array.csv
+      - data/raw/probe_annotation.csv
+      - data/raw/samples.csv
+      - scripts/check_setup.R
   - id: assembly-qc
     version: 0.1.1
     files:
