@@ -5,7 +5,8 @@ description: "Class slides for module 1: key ideas and prediction questions for 
 format:
   revealjs:
     slide-number: true
-    footer: "[Module 1](../01-r-fundamentals.qmd) · [Concepts guide](concepts.qmd)"
+    history: false
+    footer: "[← Back to module 1](../01-r-fundamentals.qmd) · [Concepts guide](concepts.qmd)"
     code-line-numbers: false
     theme: [default, ../../slides.scss]
     width: 1280

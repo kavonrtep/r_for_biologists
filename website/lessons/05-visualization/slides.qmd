@@ -5,7 +5,8 @@ description: "Class slides for module 5: key ideas and prediction questions for 
 format:
   revealjs:
     slide-number: true
-    footer: "[Module 5](../05-visualization.qmd) · [Concepts guide](concepts.qmd)"
+    history: false
+    footer: "[← Back to module 5](../05-visualization.qmd) · [Concepts guide](concepts.qmd)"
     code-line-numbers: false
     theme: [default, ../../slides.scss]
     width: 1280
@@ -272,4 +273,4 @@ git push
 ```
 
 - Check yourself with the [summary](summary.qmd)
-- Next week, [module 6](../../index.qmd#course-map): reproducible projects and reports. Read its guide before class.
+- Next week, [module 6](../06-reproducible-projects.qmd): reproducible projects and reports. Read its guide before class.
