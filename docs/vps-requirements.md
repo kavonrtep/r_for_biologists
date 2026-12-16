@@ -57,13 +57,19 @@ Each assignment is handed in through a private Git repository per student on the
 
    This creates `/srv/r-course/git/<account>/01-growth.git` with the starter as its first commit. Existing repositories are left unchanged, so you can rerun it after adding a student.
 3. Students clone it in a server terminal: `git clone /srv/r-course/git/ACCOUNT/01-growth.git ~/01-growth`, work, commit and `git push`.
-4. After the deadline:
+4. At the deadline, record what each student has pushed. Commit times come from the student's computer and do not show when a push arrived, so the record made at the cutoff is the evidence. Run it by hand, or schedule it with `at`:
 
    ```bash
-   ./classroom/collect-assignment.sh 01-growth students.txt --deadline "2027-03-03 23:59" --export ~/marking/01-growth
+   echo './classroom/collect-assignment.sh 01-growth students.txt --record ~/marking/01-growth-cutoff.tsv' | at 23:59 2027-03-03
    ```
 
-   It lists, for each student, the number of commits since the starter, the last commit before the deadline and its message, marks later commits, and exports those files for marking.
+   Later, export exactly the recorded commits for marking, into a new directory each time so that no files from an earlier export remain:
+
+   ```bash
+   ./classroom/collect-assignment.sh 01-growth students.txt --accepted ~/marking/01-growth-cutoff.tsv --export ~/marking/01-growth-v1
+   ```
+
+   It lists, for each student, the number of commits since the starter and the recorded commit with its message, and marks students who pushed again after the cutoff. `--deadline "2027-03-03 23:59"` instead of `--accepted` selects commits by their own time; use it only as a rough check.
 5. Feedback: clone the student's repository, add `FEEDBACK.md` or comments, commit and push. Git refuses to work in a repository owned by another user unless you allow it once: `git config --global --add safe.directory '*'` (instructor accounts only).
 
 ## Test on any Linux computer
@@ -73,7 +79,7 @@ Any Linux computer with an SSH server can stand in for the classroom server, inc
 ```bash
 sudo apt install openssh-server zip
 sudo systemctl enable --now ssh        # check: PasswordAuthentication no in /etc/ssh/sshd_config
-sudo ./classroom/install-course-environments.sh --skip-system
+sudo ./classroom/install-course-environments.sh --skip-system --quarto 1.11.9   # or check: quarto --version
 echo rtest > /tmp/students.txt
 sudo ./classroom/create-student-accounts.sh --host localhost /tmp/students.txt /root/r-course-keys
 sudo cp /root/r-course-keys/rtest.zip ~ && sudo chown "$USER:" ~/rtest.zip

@@ -73,6 +73,9 @@ if [[ -n "$QUARTO" ]]; then
   apt-get install -y "$deb"
   rm -f "$deb"
 fi
+if ! command -v quarto >/dev/null; then
+  echo "note: the Quarto CLI is not installed; students cannot render reports. Rerun with --quarto VERSION." >&2
+fi
 
 # Shell start-up file for student accounts. Always define the conda shell function;
 # activate r-course only if no environment is active, so that a shell started from an
