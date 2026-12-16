@@ -21,7 +21,7 @@ This case study takes a realistic file from a colleague through every step of mo
 
 ## The question
 
-*SOS1* (*SALT OVERLY SENSITIVE 1*) encodes a sodium/proton antiporter in the plasma membrane that pumps sodium out of root cells. Plants without a functional *SOS1* accumulate sodium and are known to be hypersensitive to salt. A colleague grew wild-type *Arabidopsis thaliana* (Col-0) and an *sos1* mutant on agar plates with or without 100 mM NaCl, and measured the primary root length of each seedling after 7 days in ImageJ. Six seedlings per genotype and treatment.
+*SOS1* (*SALT OVERLY SENSITIVE 1*) encodes a sodium/proton antiporter in the plasma membrane that pumps sodium out of root cells. Plants without a functional *SOS1* accumulate sodium and are known to be hypersensitive to salt. A colleague grew wild-type *Arabidopsis thaliana* (Col-0) and an *sos1* mutant on agar plates with or without 100 mM NaCl, and measured the primary root length of each seedling after 7 days in ImageJ. Six seedlings were sown for each genotype and treatment.
 
 > Is root growth of *sos1* reduced more by salt than root growth of the wild type?
 
@@ -72,7 +72,15 @@ str(roots)
 table(roots$genotype, roots$treatment)
 ```
 
-Two problems are visible at once. There is a third genotype, `SOS1`, with one seedling, which is clearly a capitalisation variant of `sos1`. And Col-0 under NaCl has 7 seedlings instead of 6. Check the identifiers:
+Two problems are visible at once. There is a third genotype, `SOS1`, with one seedling. And Col-0 under NaCl has 7 seedlings instead of 6.
+
+Is `SOS1` just a typing variant of `sos1`? Not necessarily. In *Arabidopsis* nomenclature, upper-case italics name the wild-type gene and lower-case italics the mutant, so `SOS1` could also be someone's way of writing "wild type". Do not decide from the spelling; check a record of the design. Here the colleague's sowing plan lists samples 013–024 as *sos1*, and the seedling in question is sample 016, in the middle of that range:
+
+```{webr}
+roots[roots$genotype == "SOS1", ]
+```
+
+So it is an *sos1* seedling with a mistyped label. Now check the identifiers:
 
 ```{webr}
 roots$sample_id[duplicated(roots$sample_id)]
@@ -104,7 +112,7 @@ Each problem gets one line of code, with a comment saying why. The raw file stay
 ```{webr}
 # Trailing space in one ID ("014 ")
 roots$sample_id <- trimws(roots$sample_id)
-# Capitalisation variant of the mutant name
+# Sample 016 is sos1 according to the sowing plan (013-024); the label was mistyped
 roots$genotype[roots$genotype == "SOS1"] <- "sos1"
 # Sample 009 was entered twice with identical values
 roots <- roots[!duplicated(roots), ]
@@ -182,7 +190,7 @@ All four are *sos1* on salt. The missing values are sorted to the end.
 Each problem seems small. **Predict** which group mean each one would have changed, and in which direction, then check:
 
 ```{webr}
-# Without fixing the capitalisation: seedling 016 is not counted as sos1
+# Without fixing the label: seedling 016 is not counted as sos1
 round(mean(c(39.1, 43.0, 43.5, 43.0, 34.7)), 2)
 # Without removing the duplicate: seedling 009 counts twice
 round(mean(c(col_salt, 40.1), na.rm = TRUE), 2)
@@ -211,16 +219,16 @@ The CSV keeps the IDs because we stated `colClasses` when reading it back, but t
 
 ## What to report
 
-> Primary root length was measured for six seedlings per genotype and treatment; two seedlings (one Col-0 control, one *sos1* on NaCl) were not measured and are excluded from the means. On 100 mM NaCl, mean root length was 37.1 mm for Col-0 (n = 6) and 14.7 mm for *sos1* (n = 5), compared with 46.2 mm (n = 5) and 41.6 mm (n = 6) without salt. Relative root length under salt was 0.80 for Col-0 and 0.35 for *sos1*. Before analysis, one duplicated record (sample 009), one capitalisation variant of the genotype name and one identifier with a trailing space were corrected in code; the raw file is unchanged.
+> Six seedlings were sown per genotype and treatment; two (one Col-0 control, one *sos1* on NaCl) could not be measured and are excluded from the means. On 100 mM NaCl, mean root length was 37.1 mm for Col-0 (n = 6) and 14.7 mm for *sos1* (n = 5), compared with 46.2 mm (n = 5) and 41.6 mm (n = 6) without salt. Relative root length under salt was 0.80 for Col-0 and 0.35 for *sos1*. Before analysis, one duplicated record (sample 009), one mislabelled genotype (sample 016, corrected from the sowing plan) and one identifier with a trailing space were corrected in code; the raw file is unchanged.
 
-The last sentence belongs in your methods or lab notes. A reader can only trust a result whose cleaning steps are visible. Whether the difference between genotypes is larger than expected by chance needs a statistical model with an interaction term, which is the subject of module 8.
+The last sentence belongs in your methods or lab notes. One more point for the methods: seedlings on the same plate share its medium and conditions. If each genotype and treatment grew on a single plate, the plate, not the seedling, is the independent replicate, and six seedlings are not six replicates. Module 8 returns to this. A reader can only trust a result whose cleaning steps are visible. Whether the difference between genotypes is larger than expected by chance needs a statistical model with an interaction term, which is the subject of module 8.
 
 ## Check yourself
 
 ::: {.callout-tip collapse="true"}
 ## Which single check revealed two of the three identity problems?
 
-`table(roots$genotype, roots$treatment)`. The unexpected `SOS1` row showed the capitalisation problem, and the count of 7 showed the duplicate. Tabulating the design is one of the cheapest and most effective checks after any import.
+`table(roots$genotype, roots$treatment)`. The unexpected `SOS1` row showed the label problem, and the count of 7 showed the duplicate. Tabulating the design is one of the cheapest and most effective checks after any import.
 :::
 
 ::: {.callout-tip collapse="true"}

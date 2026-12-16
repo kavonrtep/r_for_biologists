@@ -41,7 +41,7 @@ The plan has four rules, and each becomes a function:
 1. **Normalise:** convert counts to counts per million (CPM), so that samples sequenced to different depths can be compared.
 2. **Filter:** keep a gene if it has **at least 10 reads in at least 3 samples**. Genes with almost no reads give unreliable tests.
 3. **Test:** for each gene, compare the four salt samples with the four control samples: a log2 change and a Welch t-test.
-4. **Classify:** call a gene "up" or "down" if p < 0.05 and the change is at least two-fold (log2 change of at least 1 in either direction); otherwise "unchanged".
+4. **Classify:** call a gene "up" or "down" if p < 0.05 and the change is at least two-fold (log2 change of at least 1 in either direction); otherwise "not called". "Not called" does not mean that the gene is unchanged: only that this experiment did not show a change by these rules.
 
 ## Step 1: read and check the table
 
@@ -73,7 +73,8 @@ The CPM calculation is the one from module 2. As a function, it can check its in
 
 ```{webr}
 cpm <- function(counts) {
-  stopifnot(is.matrix(counts), is.numeric(counts), all(counts >= 0))
+  stopifnot(is.matrix(counts), is.numeric(counts), all(counts >= 0),
+            all(colSums(counts) > 0))
   t(t(counts) / colSums(counts)) * 1e6
 }
 toy <- matrix(c(10, 90,
@@ -91,6 +92,13 @@ stopifnot(isTRUE(all.equal(colSums(cpm(counts)), rep(1e6, 8), check.attributes =
 ```
 
 The expected values came from arithmetic, not from running `cpm()`. That is what makes it a test. The second check is a property that must hold for any input.
+
+The input check also refuses a sample without any reads, for example a failed library. Its total is zero, and 0 / 0 is `NaN` for every gene of that sample, which would then flow silently into every mean:
+
+```{webr}
+#| error: true
+cpm(matrix(c(5, 3, 0, 0), nrow = 2))
+```
 
 ## Step 3: a filter rule tested at its boundary
 
@@ -167,7 +175,7 @@ The extra argument `group = group` after the function is passed on to `welch_p()
 classify <- function(lfc, p, min_lfc = 1, alpha = 0.05) {
   stopifnot(length(lfc) == length(p), !anyNA(lfc), !anyNA(p))
   ifelse(p < alpha & lfc >= min_lfc, "up",
-         ifelse(p < alpha & lfc <= -min_lfc, "down", "unchanged"))
+         ifelse(p < alpha & lfc <= -min_lfc, "down", "not called"))
 }
 ```
 
@@ -175,17 +183,17 @@ classify <- function(lfc, p, min_lfc = 1, alpha = 0.05) {
 
 ```{webr}
 stopifnot(identical(classify(c(1, -1, 0.99, 2), c(0.01, 0.01, 0.01, 0.05)),
-                    c("up", "down", "unchanged", "unchanged")))
+                    c("up", "down", "not called", "not called")))
 ```
 
 Each of the four is a boundary: exactly two-fold up, exactly two-fold down, just under two-fold, and exactly at p = 0.05 (not below it). Now classify all genes, with the levels in a fixed order:
 
 ```{webr}
 gene_class <- classify(lfc, p)
-table(factor(gene_class, levels = c("up", "down", "unchanged")))
+table(factor(gene_class, levels = c("up", "down", "not called")))
 ```
 
-20 genes are up, 12 down and 261 unchanged. The decisive check:
+20 genes are up, 12 down and 261 not called. The decisive check:
 
 ```{webr}
 markers <- c("RD29A", "RD29B", "P5CS1", "RAB18", "COR15A", "KIN1")
@@ -210,10 +218,18 @@ Remember *gene142*, the boundary gene? It is one of the 12 genes **down** after 
 log_raw <- log2(counts[keep, ] + 1)
 lfc_raw <- rowMeans(log_raw[, group == "salt"]) - rowMeans(log_raw[, group == "control"])
 p_raw <- apply(log_raw, 1, welch_p, group = group)
-table(factor(classify(lfc_raw, p_raw), levels = c("up", "down", "unchanged")))
+table(factor(classify(lfc_raw, p_raw), levels = c("up", "down", "not called")))
 ```
 
 86 genes "up" instead of 20. Because the salt libraries are twice as deep, every gene looks about two-fold higher in salt. Most of these "salt-induced" genes only reflect sequencing depth.
+
+**Predict:** would the positive control of step 5 have caught this mistake?
+
+```{webr}
+all(classify(lfc_raw, p_raw)[markers] == "up")
+```
+
+No. The six markers are still "up", because a mistake that pushes every gene upwards cannot make a true increase disappear. A positive control shows that real changes can be found; it cannot show that the other calls are right. A check that would have caught this is a **negative control**: genes that should not change, such as housekeeping genes, or simply the number of calls in each direction. 86 up against 6 down is a warning sign by itself.
 
 **Skipping the filter.** Without it, the three genes with no reads in any sample give no p-value:
 
@@ -226,7 +242,7 @@ lfc_all <- rowMeans(log_all[, group == "salt"]) - rowMeans(log_all[, group == "c
 classify(lfc_all, p_all)
 ```
 
-`classify()` stops, because its input check refuses missing p-values. Without that check, `NA < 0.05 & FALSE` is `FALSE`, and the three genes nobody detected would be reported as "unchanged", a claim the data cannot support. The input check turned a silent error into a loud one.
+`classify()` stops, because its input check refuses missing p-values. Without that check, `NA < 0.05 & FALSE` is `FALSE`, and the three genes nobody detected would be reported as "not called", mixed in with genes that were measured and tested. Nobody could tell them apart. The input check turned a silent error into a loud one.
 
 ## Step 7: how many of these could be chance?
 

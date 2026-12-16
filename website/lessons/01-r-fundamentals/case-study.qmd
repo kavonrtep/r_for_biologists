@@ -27,7 +27,7 @@ A colleague grew the wild type (WT) and the *dnaA* mutant at the restrictive tem
 
 > How much later than the wild type does the mutant reach an OD600 of 0.2?
 
-An OD threshold is a common, simple way to compare when cultures leave the lag phase. Here it also shows how easily a small analysis can go wrong. The data are invented for this course, but their shape, a blank, the sampling interval and one missing reading are typical of real plate-reader data.
+An OD threshold is a common, simple way to compare when cultures leave the lag phase. The time to reach it is a **proxy**: a convenient, comparable number, not the moment exponential growth begins. Here it also shows how easily a small analysis can go wrong. The data are invented for this course, but their shape, a blank, the sampling interval and one missing reading are typical of real plate-reader data.
 
 ## The data
 
@@ -99,7 +99,7 @@ minutes[wt_first - 1]
 wt[c(wt_first - 1, wt_first)]
 ```
 
-The wild type was at 0.17 at 90 minutes and at 0.29 at 120 minutes. It crossed 0.2 at some time **after 90 and no later than 120 minutes**. "120 minutes" is the first *observed* time above the threshold, not the crossing time.
+The wild type was at 0.17 at 90 minutes and at 0.29 at 120 minutes. It crossed 0.2 at some time **after 90 and no later than 120 minutes**. "120 minutes" is the first *observed* time above the threshold, not the crossing time. (The interval also assumes that the OD did not rise above 0.2 and fall back between two readings. For a growing culture that is reasonable, but it is an assumption.)
 
 Now the mutant. **Predict** what `minutes[dnaA > threshold]` returns, given the missing reading.
 
