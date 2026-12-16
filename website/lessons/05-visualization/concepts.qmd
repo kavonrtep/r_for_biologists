@@ -31,6 +31,8 @@ A figure is often the first, and sometimes the only, part of an analysis that ot
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session. This page loads `ggplot2`, which is large, so the first box can take half a minute; after that, plots appear in a second or two.
 
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
 Two data sets are used throughout. `rosette_long.csv` is the tidy table you made in the [module 4 case study](../04-data-wrangling/case-study.qmd): 48 *Arabidopsis* plants of four genotypes, watered or under drought, with the rosette area on five days. `seeds.csv` holds the area of 480 seeds of four accessions, 40 seeds from each of three mother plants per accession; the data are simulated.
 
 ```{webr}

@@ -27,7 +27,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 3 Concepts guide](../lessons/03-functions-testing/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
+These exercises practise the [module 3 Concepts guide](../lessons/03-functions-testing/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 Before you run anything, predict the result by hand. Most of these exercises are about a value at a boundary, and the point is to decide it before R does. Each exercise starts with its own objects, so you can do them in any order. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -101,7 +101,7 @@ if (any(readings > 0.2)) "at least one above" else "none above"
 
 ## One label per reading
 
-*Write · ifelse().* Label each reading `"above"` or `"below"` 0.2. Predict first: what should the missing reading become?
+**Core** · *Write · ifelse().* Label each reading `"above"` or `"below"` 0.2. Predict first: what should the missing reading become?
 
 ```{webr}
 #| exercise: label_each
@@ -183,6 +183,8 @@ sum(x > 2)
 
 ## Predict the count for a vector of length zero
 
+**Core** · *Write · boundary cases.* A vector of length zero has no readings at all. Predict how many of them are above 2, then complete the count.
+
 ```{webr}
 #| exercise: empty_input
 x <- numeric(0)
@@ -209,7 +211,7 @@ sum(x > 2)
 
 ## Fill a preallocated result in a loop
 
-*Write · for loops.* Store the ratio of each reading to the previous one. Work out the first ratio by hand before running.
+**Core** · *Write · for loops.* Store the ratio of each reading to the previous one. Work out the first ratio by hand before running.
 
 ```{webr}
 #| exercise: loop_ratio
@@ -319,7 +321,7 @@ generations
 
 ## Write a function
 
-*Write · functions.* Complete the body of `fold_change()` so that it returns treated divided by control.
+**Core** · *Write · functions.* Complete the body of `fold_change()` so that it returns treated divided by control.
 
 ```{webr}
 #| exercise: write_fold
@@ -352,7 +354,7 @@ fold_change(120, 40)
 
 ## Give an argument a default
 
-*Write · defaults.* Give `threshold` a default of 0.2, so that the call without it works.
+**Core** · *Write · defaults.* Give `threshold` a default of 0.2, so that the call without it works.
 
 ```{webr}
 #| exercise: default_threshold
@@ -385,7 +387,7 @@ above(c(0.1, 0.2, 0.3))
 
 ## Refuse the wrong input
 
-*Write · input checks.* Add a condition to `stopifnot()` so that `cpm()` stops when `counts` is not numeric. The check uses your function on numbers and on text.
+**Core** · *Write · input checks.* Add a condition to `stopifnot()` so that `cpm()` stops when `counts` is not numeric. The check uses your function on numbers and on text.
 
 ```{webr}
 #| exercise: check_input
@@ -453,7 +455,7 @@ answer
 
 ## Summarise each element of a list
 
-*Write · sapply().* The plates have different numbers of wells. Return the mean of each plate.
+**Core** · *Write · sapply().* The plates have different numbers of wells. Return the mean of each plate.
 
 ```{webr}
 #| exercise: plate_means
@@ -569,7 +571,7 @@ tapply(root_mm, genotype, mean)
 
 ## Find the test that can fail
 
-*Write · tests.* Somebody wrote the filter with `>` instead of `>=`. Choose an input vector `x` for which the two versions disagree, so that a test with this input would catch the mistake.
+**Core** · *Write · tests.* Somebody wrote the filter with `>` instead of `>=`. Choose an input vector `x` for which the two versions disagree, so that a test with this input would catch the mistake.
 
 ```{webr}
 #| exercise: failing_test

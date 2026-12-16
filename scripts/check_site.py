@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 BASE = "https://kavonrtep.github.io/r_for_biologists/"
-SECTIONS = {"lessons", "exercises", "projects", "reference", "setup", "assessment"}
+SECTIONS = {"lessons", "exercises", "projects", "reference", "setup", "assessment", "capstone"}
 ROOT_FILES = {"index.html", "start-here.html", "course.css", "listings.json", "search.json",
               "robots.txt", "sitemap.xml"}
 FIGURES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}

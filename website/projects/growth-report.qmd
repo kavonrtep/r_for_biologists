@@ -14,7 +14,7 @@ Use the same eight simulated optical density readings from your first growth pro
 | [3. Functions and testing](../lessons/03-functions-testing.qmd) | Write and test a threshold function on small cases. |
 | [4. Data wrangling](../lessons/04-data-wrangling.qmd) | Check culture–time keys and create one result row per culture. |
 | [5. Visualization](../lessons/05-visualization.qmd) | Draw each culture separately and mark the comparison cutoff. |
-| [6. Reporting](../lessons/06-statistics-reporting.qmd) | Render a clean report with the comparison and its limits. |
+| 6. Projects and reports (being written; until then the [draft reporting lesson](../lessons/08-statistics-reporting.qmd)) | Render a clean report with the comparison and its limits. |
 
 ## Inspect the observations and identify the key
 
@@ -108,4 +108,4 @@ abline(h = 0, lty = 2)
 
 ## Prepare a project defense
 
-Record the steps to rebuild the report in your README. Commit your tests, scripts, and report source. In the defense, ask your reviewer to choose a sampled OD value as a new cutoff. Predict the result before changing the cutoff and rerendering. [Practice defense](../lessons/12-agentic-projects.qmd#rehearse-the-defense-with-a-clean-copy)
+Record the steps to rebuild the report in your README. Commit your tests, scripts, and report source. In the defense, ask your reviewer to choose a sampled OD value as a new cutoff. Predict the result before changing the cutoff and rerendering. [Practice defense](../capstone/index.qmd#rehearse-the-defense-with-a-clean-copy)

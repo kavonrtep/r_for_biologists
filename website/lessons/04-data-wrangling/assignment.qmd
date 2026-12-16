@@ -11,6 +11,7 @@ In the [case study](case-study.qmd) you cleaned keys, reshaped a field sheet and
 | **Starter** | Your assignment repository `04-cold-expression` on the course server. It contains the [Cold response in an expression array](../../projects/cold-expression.qmd) starter. |
 | **Assistance** | Tasks 1–7 and 9: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Task 8: **collaborator** (an assistant may write the plotting code; you check that each plot shows what it claims). |
 | **You hand in** | `scripts/cold.R`, `notes.md`, `results/cold_response.csv` and `results/markers.png`, committed and pushed before the deadline. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## The biology
 

@@ -272,4 +272,4 @@ git push
 ```
 
 - Check yourself with the [summary](summary.qmd)
-- Next week, [module 6](../06-statistics-reporting.qmd): reproducible projects and reports. Read its guide before class.
+- Next week, [module 6](../../index.qmd#course-map): reproducible projects and reports. Read its guide before class.

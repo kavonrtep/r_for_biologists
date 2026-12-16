@@ -15,6 +15,8 @@ New to the course? Read **[how the course works](start-here.qmd)** first. It exp
 
 The course is being expanded. Each module will have a full Concepts guide, practice, a case study, and an assignment. Modules marked *first draft* currently have a single, shorter lesson page. The link in the last column opens the current material for that topic.
 
+**What is ready.** *Full module* means that the teaching content is written and checked; it is still being reviewed by the instructor, and the course has not yet been taught in this form. The course server and the hand-in repositories are being tested, and assessment weights and rules will be confirmed by the instructor before the course starts. Your instructor will tell you each week which module and assignment to do.
+
 ### Foundations
 
 | Module | Topic | Current material |
@@ -34,34 +36,34 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 
 | Module | Topic | Current material |
 |---|---|---|
-| 6 | Projects, Git, the command line and reports | Planned. Until then, see the [R workflow reference](reference/r-workflow.qmd) and the reporting part of [Report a paired effect](lessons/06-statistics-reporting.qmd) |
+| 6 | Projects, Git, the command line and reports | Planned. Until then, see the [R workflow reference](reference/r-workflow.qmd) and the reporting part of [Report a paired effect](lessons/08-statistics-reporting.qmd) |
 | 7 | Working with coding agents | Planned. Until then, see [Ask for help and verify changes](reference/review-assistance.qmd) |
 
 ### Statistics
 
 | Module | Topic | Current material |
 |---|---|---|
-| 8 | Statistics and exploratory multivariate analysis | First draft: [Report a paired effect](lessons/06-statistics-reporting.qmd) and [Audit a multivariate analysis](lessons/09-complex-analysis.qmd) |
+| 8 | Statistics and exploratory multivariate analysis | First draft: [Report a paired effect](lessons/08-statistics-reporting.qmd) and [Audit a multivariate analysis](lessons/08-statistics-several-variables.qmd) |
 
 ### Bioinformatics
 
 | Module | Topic | Current material |
 |---|---|---|
-| 9 | Bioconductor and biological sequences | First draft: [Audit sequence composition](lessons/07-sequence-analysis.qmd) |
-| 10 | Genomic intervals and annotation | First draft: [Trace an interval boundary](lessons/08-genomic-ranges.qmd) |
+| 9 | Bioconductor and biological sequences | First draft: [Audit sequence composition](lessons/09-sequence-analysis.qmd) |
+| 10 | Genomic intervals and annotation | First draft: [Trace an interval boundary](lessons/10-genomic-ranges.qmd) |
 
 ### Research software
 
 | Module | Topic | Current material |
 |---|---|---|
-| 11 | R packages | First draft: [Package assembly statistics](lessons/10-r-packages.qmd) |
-| 12 | Interactive applications with Shiny | First draft: [Connect a filter to assembly metrics](lessons/11-shiny.qmd) |
+| 11 | R packages | First draft: [Package assembly statistics](lessons/11-r-packages.qmd) |
+| 12 | Interactive applications with Shiny | First draft: [Connect a filter to assembly metrics](lessons/12-shiny.qmd) |
 
 ### Capstone
 
 | | Topic | Current material |
 |---|---|---|
-| Final session | Capstone project and defense | [Defend a reproducible analysis](lessons/12-agentic-projects.qmd) · [Capstone briefs](projects/capstones.qmd) |
+| Final session | Capstone project and defense | [Defend a reproducible analysis](capstone/index.qmd) · [Capstone briefs](projects/capstones.qmd) |
 
 ### Extension modules for self-study
 
@@ -69,7 +71,7 @@ Take these after the core modules, or earlier when your capstone needs them. The
 
 | Module | Topic |
 |---|---|
-| E1 | Differential expression with DESeq2. An optional example is already in [Audit a multivariate analysis](lessons/09-complex-analysis.qmd#audit-an-expression-count-workflow). |
+| E1 | Differential expression with DESeq2. An optional example is already in [Audit a multivariate analysis](lessons/08-statistics-several-variables.qmd#audit-an-expression-count-workflow). |
 | E2 | Phylogenetic trees with ape, treeio and ggtree |
 | E3 | Genome tracks and genomic visualisation |
 | E4 | Collaboration with GitHub: branches, pull requests, continuous integration |

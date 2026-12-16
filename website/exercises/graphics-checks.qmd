@@ -36,7 +36,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 5 Concepts guide](../lessons/05-visualization/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. The plot appears, and a message tells you whether the result is correct. Hints appear below each exercise if you need them.
+These exercises practise the [module 5 Concepts guide](../lessons/05-visualization/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. The plot appears, and a message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (9 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 The page loads `dplyr`, `ggplot2` and `patchwork` when it starts, which takes up to half a minute. Each exercise creates its own small table, so you can do them in any order. Before you run anything, predict what the plot will show. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -104,7 +104,7 @@ length(h$counts)
 
 ## A box plot from a formula
 
-*Write · base graphics.* Draw a box plot of `area` split by `genotype`. `boxplot()` returns the statistics it drew; the code shows the medians.
+**Core** · *Write · base graphics.* Draw a box plot of `area` split by `genotype`. `boxplot()` returns the statistics it drew; the code shows the medians.
 
 ```{webr}
 #| exercise: box_formula
@@ -174,7 +174,7 @@ unname(point_cols)
 
 ## Map the columns to the axes
 
-*Write · grammar of graphics.* Plot the area of each plant against its genotype, one point per plant.
+**Core** · *Write · grammar of graphics.* Plot the area of each plant against its genotype, one point per plant.
 
 ```{webr}
 #| exercise: first_ggplot
@@ -209,7 +209,7 @@ ggplot(d, aes(x = genotype, y = area)) +
 
 ## Fix the colour that is not blue
 
-*Write · mapped and fixed aesthetics.* The points should all be blue, but they are red and there is a legend saying "blue". Fix the code.
+**Core** · *Write · mapped and fixed aesthetics.* The points should all be blue, but they are red and there is a legend saying "blue". Fix the code.
 
 ```{webr}
 #| exercise: fixed_colour
@@ -240,7 +240,7 @@ ggplot(d, aes(genotype, area)) +
 
 ## One line per plant
 
-*Write · geoms.* Three plants were measured on three days. The plot draws one zigzag line through all of them. Make it draw one line per plant.
+**Core** · *Write · geoms.* Three plants were measured on three days. The plot draws one zigzag line through all of them. Make it draw one line per plant.
 
 ```{webr}
 #| exercise: group_lines
@@ -275,7 +275,7 @@ ggplot(d, aes(day, area, group = plant)) +
 
 ## Show the points behind the boxes
 
-*Write · geoms.* Add a layer that shows every plant as a point, spread sideways so that the points do not overlap.
+**Core** · *Write · geoms.* Add a layer that shows every plant as a point, spread sideways so that the points do not overlap.
 
 ```{webr}
 #| exercise: box_points
@@ -450,7 +450,7 @@ ggplot(d, aes(day, area)) +
 
 ## Zoom without removing data
 
-*Read · coordinates.* This zoom removes the plants outside 200–600 mm² before the box plots are computed, and the medians change. Zoom so that every plant still counts.
+**Core** · *Read · coordinates.* This zoom removes the plants outside 200–600 mm² before the box plots are computed, and the medians change. Zoom so that every plant still counts.
 
 ```{webr}
 #| exercise: zoom_keep
@@ -485,7 +485,7 @@ ggplot(d, aes(genotype, area)) +
 
 ## The standard error from the real replicates
 
-*Read · honest figures.* Ten stomata were measured on each of three plants. The replicates are the plants: average the stomata of each plant first, then compute the standard error from the three plant means.
+**Core** · *Read · honest figures.* Ten stomata were measured on each of three plants. The replicates are the plants: average the stomata of each plant first, then compute the standard error from the three plant means.
 
 ```{webr}
 #| exercise: plant_se
@@ -522,7 +522,7 @@ plant_means |> summarise(mean = mean(aperture), se = sd(aperture) / sqrt(n()))
 
 ## An axis title with its unit
 
-*Write · labels.* Give the y axis the title `"Rosette area (mm²)"` and remove the x axis title (`NULL`).
+**Core** · *Write · labels.* Give the y axis the title `"Rosette area (mm²)"` and remove the x axis title (`NULL`).
 
 ```{webr}
 #| exercise: axis_units
@@ -587,7 +587,7 @@ p2 <- ggplot(d, aes(day, leaves)) + geom_line()
 
 ## Save at journal width
 
-*Write · saving.* Save the plot as a PDF 8.5 cm wide (one journal column) and 6 cm high. The code then reads the page size from the file, in points (1 cm is about 28.35 points; R rounds the page down to whole points).
+**Core** · *Write · saving.* Save the plot as a PDF 8.5 cm wide (one journal column) and 6 cm high. The code then reads the page size from the file, in points (1 cm is about 28.35 points; R rounds the page down to whole points).
 
 ```{webr}
 #| exercise: save_width

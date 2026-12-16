@@ -61,7 +61,7 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 |---|---|---|
 | **Before class** | Read the [Concepts guide](05-visualization/concepts.qmd) and run its examples. Find a figure in a paper from your field and write down what each mark represents and what *n* is. | 60 min |
 | **In class** | Clone the `05-flowering-time` repository; questions about module 4 (10 min). Discussion of the key ideas with the [slides](05-visualization/slides.qmd): predict what each plot will show (30 min). [Practice exercises](../exercises/graphics-checks.qmd) on your own (15 min). [Case study](05-visualization/case-study.qmd) in pairs (25 min). Discussion: what makes a figure honest? (10 min) | 90 min |
-| **After class** | Finish the practice exercises. Do the [assignment](05-visualization/assignment.qmd) and push it. Check yourself with the [summary](05-visualization/summary.qmd). | 2 hours |
+| **After class** | Finish the **core** [practice exercises](../exercises/graphics-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](05-visualization/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](05-visualization/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## A first look
 
@@ -88,11 +88,11 @@ ggsave(file.path(tempdir(), "rosettes.pdf"), fig, width = 8.5, height = 6, units
 
 ## Where this leads
 
-[Module 6](06-statistics-reporting.qmd) puts figures into reproducible projects and Quarto reports, where every figure is recreated from the data when the report is rendered. Module 8 adds the statistical tests behind the comparisons that this module shows; the case study's question, whether the small response of *ost1* is real, is answered there with the plants as replicates. Heatmaps of expression data return in module 8 and in the RNA-seq extension (E1), and interactive figures in the Shiny module (12).
+[Module 6](../index.qmd#course-map) puts figures into reproducible projects and Quarto reports, where every figure is recreated from the data when the report is rendered. Module 8 adds the statistical tests behind the comparisons that this module shows; the case study's question, whether the small response of *ost1* is real, is answered there with the plants as replicates. Heatmaps of expression data return in module 8 and in the RNA-seq extension (E1), and interactive figures in the Shiny module (12).
 
 ## Extra practice: the visit data
 
-The section below comes from the first draft of this lesson and is used by [lesson 6](06-statistics-reporting.qmd). It practises the same ideas on a very small data set: two visits of five plants, one line per plant.
+The section below comes from the first draft of this lesson and is used by the [draft statistics lesson](08-statistics-reporting.qmd) of module 8. It practises the same ideas on a very small data set: two visits of five plants, one line per plant.
 
 ## Plot the same plants across visits
 
@@ -135,7 +135,7 @@ ggplot2::ggsave("plant-visits.png", plot = figure, width = 6, height = 3, dpi = 
 
 The `data` argument on the line layer limits it to plants with both observations. `group = plant` connects observations within a plant. Predict what a line grouped by habitat would connect and explain why it could be misleading. `scale_x_continuous()` chooses which tick marks to label. It leaves the observations at their recorded days.
 
-**Manual check.** Expect nine points and four connecting lines. In the shade panel at day 0, identify the single point at 7 cm with no line. Write a caption that states how many plants were followed, the two scheduled visits per plant, and the missing follow-up. Explain how that missing follow-up limits interpretation of a change in the habitat's mean. [Report individual changes](06-statistics-reporting.qmd#report-the-visit-study)
+**Manual check.** Expect nine points and four connecting lines. In the shade panel at day 0, identify the single point at 7 cm with no line. Write a caption that states how many plants were followed, the two scheduled visits per plant, and the missing follow-up. Explain how that missing follow-up limits interpretation of a change in the habitat's mean. [Report individual changes](08-statistics-reporting.qmd#report-the-visit-study)
 
 ![Heights on days 0 and 7, split into shade and sun panels. Each plant with both observations has a connecting line. The shade panel has one unpaired day-0 point at 7 cm.](../assets/plant-visits/plant-visits.png){#fig-plant-visits fig-alt="Five plants measured on days 0 and 7. Four lines join complete pairs, and the shade panel has one unpaired point at day 0."}
 

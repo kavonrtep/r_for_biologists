@@ -62,7 +62,7 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 |---|---|---|
 | **Before class** | Read the [Concepts guide](04-data-wrangling/concepts.qmd) and run its examples. Find a table from your own work and write down what one row represents. | 60 min |
 | **In class** | Clone the `04-cold-expression` repository; questions about module 3 (10 min). Discussion of the key ideas with the [slides](04-data-wrangling/slides.qmd): predict rows after filters, summaries and joins (30 min). [Practice exercises](../exercises/wrangling-checks.qmd) on your own (15 min). [Case study](04-data-wrangling/case-study.qmd) in pairs (25 min). Discussion: which checks belong in every script? (10 min) | 90 min |
-| **After class** | Finish the practice exercises. Do the [assignment](04-data-wrangling/assignment.qmd) and push it. Check yourself with the [summary](04-data-wrangling/summary.qmd). | 2 hours |
+| **After class** | Finish the **core** [practice exercises](../exercises/wrangling-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](04-data-wrangling/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](04-data-wrangling/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## A first look
 

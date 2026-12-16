@@ -21,7 +21,7 @@ This course teaches you to turn a biological question into an R analysis that yo
 The course has three parts.
 
 - **Twelve core modules**, one per class session. They build on each other, so take them in order. They cover R fundamentals, data analysis, research computing, bioinformatics, and research software.
-- **A capstone project**, which you plan from module 8 onwards and present and defend in a separate final session. It replaces most of the exam preparation: plan about 20 hours for it.
+- **A capstone project**: you choose a question and write a short specification in module 6, check one requirement with a coding agent in module 7, agree the scope with your instructor in module 8, and present and defend the project in a separate final session. It replaces most of the exam preparation: plan about 20 hours for it.
 - **Extension modules** for self-study after the core modules, or when your capstone needs them. They include RNA-seq analysis, phylogenetics, and genomic visualisation.
 
 The [course map](index.qmd#course-map) on the home page lists all modules.

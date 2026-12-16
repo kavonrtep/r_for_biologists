@@ -1,4 +1,6 @@
 ---
+aliases:
+  - 06-statistics-reporting.html
 title: Report a paired effect
 engine: markdown
 lesson_id: statistics-reporting
@@ -104,7 +106,7 @@ round(adjusted, 3)
 stopifnot(sum(p < 0.05) == 3, sum(adjusted < 0.05) == 2)
 ```
 
-**Manual check.** Identify the outcome that crosses the reporting threshold only before adjustment. Explain why keeping all four hypotheses in the calculation matters. For a finding you report, include the estimated effect and its units alongside the adjusted p-value. [Apply this to a count table in module 9](09-complex-analysis.qmd#audit-an-expression-count-workflow)
+**Manual check.** Identify the outcome that crosses the reporting threshold only before adjustment. Explain why keeping all four hypotheses in the calculation matters. For a finding you report, include the estimated effect and its units alongside the adjusted p-value. [Apply this to a count table in module 9](08-statistics-several-variables.qmd#audit-an-expression-count-workflow)
 
 ## Apply it
 

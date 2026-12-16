@@ -11,6 +11,7 @@ In this assignment you repeat the reasoning of the [case study](case-study.qmd) 
 | **Starter** | Your assignment repository `01-growth` on the course server. It contains the [Compare two growth curves](../../projects/bacterial-growth.qmd) starter. |
 | **Assistance** | Tasks 1, 2 and 4: **manual**. Task 3: **tutor** (an assistant may ask you questions or explain an error, but must not write the interpretation). |
 | **You hand in** | `scripts/curves.R`, `growth.png` and `interpretation.md`, committed and pushed to your assignment repository before the deadline. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## Set up your assignment repository
 

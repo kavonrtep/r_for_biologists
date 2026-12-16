@@ -1,4 +1,6 @@
 ---
+aliases:
+  - 08-genomic-ranges.html
 title: Trace an interval boundary
 lesson_id: genomic-ranges
 description: Convert a zero-based half-open interval to one-based closed coordinates.

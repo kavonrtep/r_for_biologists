@@ -28,6 +28,8 @@ Modules 2 and 3 used base R: square brackets to choose rows and columns, `aggreg
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session, and you can edit and rerun every box. The page loads four packages, so the first box takes a little longer than in earlier modules.
 
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
 ```{webr}
 library(dplyr)
 library(tidyr)

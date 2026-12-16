@@ -96,16 +96,18 @@ def download_starter(page, base, archive_name):
 
 
 def check_lesson_navigation(page, base):
-    page.goto(base + "lessons/06-statistics-reporting.html")
+    page.goto(base + "lessons/08-statistics-reporting.html")
     context = page.locator("#lesson-context")
-    expect(context).to_contain_text("Lesson 6")
+    expect(context).to_contain_text("Lesson 8")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
     prerequisite = context.get_by_role("link", name="Scientific graphics")
     assert prerequisite.evaluate("(link) => link.href") == base + "lessons/05-visualization.html"
     expect(page.locator(".nav-page-previous a")).to_contain_text("Slides")
     page.locator(".nav-page-next a").click()
-    expect(page).to_have_url(base + "lessons/07-sequence-analysis.html")
-    expect(page.locator("#lesson-context")).to_contain_text("Lesson 7")
+    expect(page).to_have_url(base + "lessons/08-statistics-several-variables.html")
+    expect(page.locator("#lesson-context")).to_contain_text("Lesson 8")
+    redirected = page.request.get(base + "lessons/07-sequence-analysis.html").text()
+    assert "09-sequence-analysis.html" in redirected
 
 
 def check_narrow_layout(browser, base):
@@ -123,11 +125,11 @@ def check_narrow_layout(browser, base):
 
 
 def check_workshop_download(page, base):
-    page.goto(base + "lessons/10-r-packages.html")
+    page.goto(base + "lessons/11-r-packages.html")
     with page.expect_download() as downloaded:
         page.get_by_role("link", name="assembly workshop", exact=True).click()
     archive = downloaded.value
-    filename = "assembly-workshop-0.1.0.zip"
+    filename = "assembly-workshop-0.1.1.zip"
     assert archive.suggested_filename == filename
     digest = hashlib.sha256(archive.path().read_bytes()).hexdigest()
     checksum = page.request.get(base + "downloads/" + filename + ".sha256")
@@ -146,7 +148,7 @@ def check_browser(engine, base):
     page.on("requestfailed", lambda req: print(f"{engine.name}: {req.url} {req.failure}", flush=True))
     page.goto(base + "lessons/")
     rows = page.locator("tbody.list tr")
-    expect(rows).to_have_count(12)
+    expect(rows).to_have_count(11)
     expect(rows.first).to_contain_text("Module 1 practice: objects, vectors and indexing")
     page.goto(base)
     page.get_by_role("link", name="how the course works").click()

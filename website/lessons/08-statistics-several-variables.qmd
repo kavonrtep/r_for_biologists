@@ -1,10 +1,12 @@
 ---
+aliases:
+  - 09-complex-analysis.html
 title: Audit a multivariate analysis
 lesson_id: complex-analysis
 description: Align sample IDs and inspect the influence of scaling on PCA.
 minutes: 30
 prerequisites:
-- genomic-ranges
+- statistics-reporting
 objectives:
   - Give a biological interpretation of a PCA score and a loading.
   - Predict what changes when a trait is rescaled.
@@ -79,7 +81,7 @@ Rscript --vanilla analyse.R data/counts.tsv data/samples.tsv results.csv
 
 **Manual check.** Start by predicting which condition belongs to L01. The first metadata row belongs to L04. Count columns and metadata rows have to describe samples in the same order. Open the script and locate the check for matching ID sets and the reordering step that comes before the model. The fitting step takes raw whole counts. It accounts for differences in library size and estimates the variation of counts across samples. [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
 
-In `c("condition", "sun", "shade")`, sun is the numerator. In the export, a positive log2 fold change means higher estimated counts in sun after normalization. Expect F001 to have a positive estimate, F004 a negative estimate, and the all-zero row F121 to have a missing adjusted p-value. Interpret the sign and magnitude and report the adjusted p-value alongside them. The estimates from this artificial input describe the simulation. [Multiple-testing example](06-statistics-reporting.qmd#adjust-a-family-of-tests-together)
+In `c("condition", "sun", "shade")`, sun is the numerator. In the export, a positive log2 fold change means higher estimated counts in sun after normalization. Expect F001 to have a positive estimate, F004 a negative estimate, and the all-zero row F121 to have a missing adjusted p-value. Interpret the sign and magnitude and report the adjusted p-value alongside them. The estimates from this artificial input describe the simulation. [Multiple-testing example](08-statistics-reporting.qmd#adjust-a-family-of-tests-together)
 
 **Collaborator option.** Write down what should happen when you shuffle the metadata rows or replace one ID with an unmatched ID. Then ask for a review of the validation code. You can also run the supplied checks yourself and explain which line catches each failure. For a second review, predict the directions of the two feature estimates after reversing the contrast. [Walkthrough and check script](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/plant-counts)
 

@@ -64,7 +64,7 @@ projects:
       - data/lengths.tsv
       - scripts/check_setup.R
   - id: assembly-workshop
-    version: 0.1.0
+    version: 0.1.1
     example_files:
       README.md: assembly-workshop.md
       check_setup.R: check-workshop.R

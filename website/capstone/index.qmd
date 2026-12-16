@@ -1,4 +1,6 @@
 ---
+aliases:
+  - ../lessons/12-agentic-projects.html
 title: Defend a reproducible analysis
 lesson_id: agentic-projects
 description: Demonstrate a tested result and explain how a changed assumption affects

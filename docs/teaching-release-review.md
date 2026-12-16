@@ -33,7 +33,7 @@ The weights below come from the PRD and are ready for instructor discussion. Use
 | Reproducibility and documentation | 15% | A new copy runs from the documented commands with the stated data and dependencies. |
 | Usefulness and presentation | 10% | Tables and figures are readable, labeled, and answer the biological question. |
 
-Try the rubric on the simulated paired plant example. A script that prints 2 cm but computes from wrongly paired rows earns credit for only the evidence it actually demonstrates. Ask the author to trace the two readings for one plant and show a test that would catch the mismatch. The worked paired example deliberately illustrates why the same mean can be obtained from incorrect pairing. [Paired effect lesson](../website/lessons/06-statistics-reporting.qmd)
+Try the rubric on the simulated paired plant example. A script that prints 2 cm but computes from wrongly paired rows earns credit for only the evidence it actually demonstrates. Ask the author to trace the two readings for one plant and show a test that would catch the mismatch. The worked paired example deliberately illustrates why the same mean can be obtained from incorrect pairing. [Paired effect lesson](../website/lessons/08-statistics-reporting.qmd)
 
 ## Record the release decisions
 

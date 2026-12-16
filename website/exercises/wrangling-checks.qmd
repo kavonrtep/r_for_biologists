@@ -34,7 +34,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 4 Concepts guide](../lessons/04-data-wrangling/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
+These exercises practise the [module 4 Concepts guide](../lessons/04-data-wrangling/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 The page loads `dplyr`, `tidyr`, `stringr` and `lubridate` when it starts, which takes a little while. Each exercise creates its own small table, so you can do them in any order. Before you run anything, predict how many rows the result will have. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -130,7 +130,7 @@ field |> filter(treatment == "drought", d14 >= 20)
 
 ## Predict the rows that filter keeps
 
-*Predict · filter and NA.* Five plants, one of them not measured on day 21. How many rows does `filter(field, d21 < 30)` return? Work it out by hand, then write the number.
+**Core** · *Predict · filter and NA.* Five plants, one of them not measured on day 21. How many rows does `filter(field, d21 < 30)` return? Work it out by hand, then write the number.
 
 ```{webr}
 #| exercise: filter_na
@@ -191,7 +191,7 @@ field |> filter(d21 > 30 | is.na(d21))
 
 ## Fix the order of case_when
 
-*Debug · case_when.* The size classes are wrong: P1 (41 mm) should be `"large"`, but the code calls it `"medium"`. Reorder the conditions so that every plant gets the right class.
+**Core** · *Debug · case_when.* The size classes are wrong: P1 (41 mm) should be `"large"`, but the code calls it `"medium"`. Reorder the conditions so that every plant gets the right class.
 
 ```{webr}
 #| exercise: case_order
@@ -263,7 +263,7 @@ plants |> count(genotype, treatment)
 
 ## A mean for each genotype
 
-*Write · group summaries.* Compute the mean day-14 width for each genotype.
+**Core** · *Write · group summaries.* Compute the mean day-14 width for each genotype.
 
 ```{webr}
 #| exercise: group_mean
@@ -291,7 +291,7 @@ field |> summarise(mean_d14 = mean(d14), .by = genotype)
 
 ## Count the measurements behind each mean
 
-*Write · group summaries and NA.* `n()` counts rows, including plants without a measurement. Count only the plants that were actually measured on day 21 in each genotype.
+**Core** · *Write · group summaries and NA.* `n()` counts rows, including plants without a measurement. Count only the plants that were actually measured on day 21 in each genotype.
 
 ```{webr}
 #| exercise: count_measured
@@ -353,7 +353,7 @@ growth |> mutate(relative = width / first(width), .by = plant) |> pull(relative)
 
 ## Make a wide table long
 
-*Write · pivot_longer.* Turn the three day columns into rows, with the column names in `day` and the values in `width`. Predict the number of rows first.
+**Core** · *Write · pivot_longer.* Turn the three day columns into rows, with the column names in `day` and the values in `width`. Predict the number of rows first.
 
 ```{webr}
 #| exercise: pivot_long
@@ -447,7 +447,7 @@ samples |> separate_wider_delim(sample, delim = "_", names = c("condition", "tim
 
 ## Find the plant without a tray
 
-*Write · anti_join.* Before joining, find the measured plants that have no entry in the tray table. Choose the join that returns exactly those rows.
+**Core** · *Write · anti_join.* Before joining, find the measured plants that have no entry in the tray table. Choose the join that returns exactly those rows.
 
 ```{webr}
 #| exercise: find_unmatched
@@ -477,7 +477,7 @@ anti_join(field, trays, by = "plant")
 
 ## Predict the rows after a join
 
-*Predict · join cardinality.* Each of three plants was measured twice. In the plant sheet, plant B was entered twice by mistake. How many rows does the left join return? Work it out by hand, then write the number.
+**Core** · *Predict · join cardinality.* Each of three plants was measured twice. In the plant sheet, plant B was entered twice by mistake. How many rows does the left join return? Work it out by hand, then write the number.
 
 ```{webr}
 #| exercise: join_rows
@@ -542,7 +542,7 @@ visits |> left_join(sheet_ok, by = "plant", relationship = "many-to-one") |> nro
 
 ## Clean inconsistent identifiers
 
-*Write · stringr.* The field log contains the same plant codes typed in different ways. Make them match the plant sheet, which uses `P01`, `P02` and `P03`.
+**Core** · *Write · stringr.* The field log contains the same plant codes typed in different ways. Make them match the plant sheet, which uses `P01`, `P02` and `P03`.
 
 ```{webr}
 #| exercise: clean_ids

@@ -1,10 +1,12 @@
 ---
+aliases:
+  - 07-sequence-analysis.html
 title: Audit sequence composition
 lesson_id: sequence-analysis
 description: Choose and check the denominator of a composition calculation.
 minutes: 30
 prerequisites:
-- statistics-reporting
+- complex-analysis
 objectives:
   - Count records, sequence positions, and known letters as separate quantities.
   - Compare GC fractions under two denominator choices.

@@ -43,7 +43,7 @@ For peer feedback, review the scientific interpretation, input checks, tests, co
 
 ## Practice feedback sheet
 
-Use this sheet during the [module 12 rehearsal](../lessons/12-agentic-projects.qmd#rehearse-the-defense-with-a-clean-copy). Record the evidence you saw and one specific revision the presenter could make.
+Use this sheet during the [capstone rehearsal](../capstone/index.qmd#rehearse-the-defense-with-a-clean-copy). Record the evidence you saw and one specific revision the presenter could make.
 
 | Ask the presenter | Evidence to record |
 |---|---|

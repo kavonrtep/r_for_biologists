@@ -103,13 +103,22 @@ website:
                 href: lessons/05-visualization/summary.qmd
               - text: Slides
                 href: lessons/05-visualization/slides.qmd
-          - auto: "lessons/*06-*.qmd"
-      - section: Bioinformatics and scientific workflows
+      - section: Statistics
         contents:
-          - auto: "lessons/*0[7-9]-*.qmd"
-      - section: Research software and capstones
+          - auto: "lessons/*08-*.qmd"
+      - section: Bioinformatics
         contents:
-          - auto: "lessons/*1[0-2]-*.qmd"
+          - auto: "lessons/*09-*.qmd"
+          - auto: "lessons/*10-*.qmd"
+      - section: Research software
+        contents:
+          - auto: "lessons/*1[1-2]-*.qmd"
+      - section: Capstone
+        contents:
+          - text: Capstone briefs
+            href: projects/capstones.qmd
+          - text: Project defense
+            href: capstone/index.qmd
   navbar:
     left:
       - start-here.qmd

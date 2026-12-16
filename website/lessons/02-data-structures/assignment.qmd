@@ -11,6 +11,7 @@ In this assignment you repeat the steps of the [case study](case-study.qmd) on y
 | **Starter** | Your assignment repository `02-germination` on the course server. It contains the [Seed germination on abscisic acid](../../projects/seed-germination.qmd) starter. |
 | **Assistance** | Tasks 1–5 and 7: **manual** (R help and the course pages are allowed). Task 6: **tutor** (an assistant may ask you questions or explain an error, but must not write the text). |
 | **You hand in** | `scripts/clean_germination.R`, `notes.md`, `data/derived/germination_clean.tsv`, `data/derived/germination_clean.rds` and `results/germination_day5.csv`, committed and pushed before the deadline. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## The experiment
 

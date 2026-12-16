@@ -23,6 +23,8 @@ Module 1 worked with single vectors. Real data have more shape: a table of sampl
 
 As in module 1, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}, the code boxes run R in your browser and share one session, and you can edit and rerun every box. The first box takes a little longer this time, because the page also loads the `readr` package.
 
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
 ## Choosing a structure
 
 [Read]{.level-r}

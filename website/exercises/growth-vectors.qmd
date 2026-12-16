@@ -28,7 +28,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 1 Concepts guide](../lessons/01-r-fundamentals/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
+These exercises practise the [module 1 Concepts guide](../lessons/01-r-fundamentals/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 Each exercise starts with its own fresh objects, so you can do them in any order, but they are arranged from simple to harder. When an exercise asks you to **predict**, decide on your answer before running anything. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -63,7 +63,7 @@ interval
 
 ## Subtract the blank
 
-*Write · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading.
+**Core** · *Write · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading.
 
 ```{webr}
 #| exercise: subtract_blank
@@ -91,7 +91,7 @@ od - 0.02
 
 ## Select observation times
 
-*Write · comparison and logical indexing.* Return the times at which the readings strictly exceed 0.20.
+**Core** · *Write · comparison and logical indexing.* Return the times at which the readings strictly exceed 0.20.
 
 ```{webr}
 #| exercise: select_times
@@ -121,7 +121,7 @@ minutes[od > 0.20]
 
 ## Predict the type
 
-*Write · coercion.* **Predict** the type of `c(1, "2", TRUE)` without running it. Replace the blank with your prediction as a quoted word, for example `"logical"`. Then check your reasoning by running `typeof(c(1, "2", TRUE))` in a separate line.
+**Core** · *Write · coercion.* **Predict** the type of `c(1, "2", TRUE)` without running it. Replace the blank with your prediction as a quoted word, for example `"logical"`. Then check your reasoning by running `typeof(c(1, "2", TRUE))` in a separate line.
 
 ```{webr}
 #| exercise: predict_type
@@ -149,7 +149,7 @@ prediction
 
 ## Build the sampling times
 
-*Write · sequences.* A plate reader measured every 30 minutes from 0 to 360 minutes. Create the vector of sampling times with `seq()`.
+**Core** · *Write · sequences.* A plate reader measured every 30 minutes from 0 to 360 minutes. Create the vector of sampling times with `seq()`.
 
 ```{webr}
 #| exercise: sampling_times
@@ -261,7 +261,7 @@ doubling_min["dnaA"]
 
 ## Count readings above a threshold
 
-*Write · logical values as numbers.* Return the **number** of readings strictly above 0.2. The answer should be a single number, not a vector of readings.
+**Core** · *Write · logical values as numbers.* Return the **number** of readings strictly above 0.2. The answer should be a single number, not a vector of readings.
 
 ```{webr}
 #| exercise: count_above
@@ -289,7 +289,7 @@ sum(od > 0.2)
 
 ## Average with a missing reading
 
-*Write · missing values.* One well dried out, so its reading is missing. Return the mean of the remaining readings.
+**Core** · *Write · missing values.* One well dried out, so its reading is missing. Return the mean of the remaining readings.
 
 ```{webr}
 #| exercise: mean_missing
@@ -343,7 +343,7 @@ seq(0, 1, length.out = 5)
 
 ## Fix the text readings
 
-*Write · debug and coercion.* The readings were read from a file as text. Run the code and read the error. Then fix the second line so that it returns the blank-corrected readings as numbers.
+**Core** · *Write · debug and coercion.* The readings were read from a file as text. Run the code and read the error. Then fix the second line so that it returns the blank-corrected readings as numbers.
 
 ```{webr}
 #| exercise: fix_text
@@ -399,7 +399,7 @@ mean(od)
 
 ## First observed time with a missing reading
 
-*Write · `which()` and missing values.* The 60-minute reading is missing. Return the first observed time at which the OD exceeds 0.2, as a single number.
+**Core** · *Write · `which()` and missing values.* The 60-minute reading is missing. Return the first observed time at which the OD exceeds 0.2, as a single number.
 
 ```{webr}
 #| exercise: first_crossing

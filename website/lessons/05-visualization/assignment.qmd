@@ -11,6 +11,7 @@ In the [case study](case-study.qmd) you replaced a misleading bar chart with a f
 | **Starter** | Your assignment repository `05-flowering-time` on the course server. It contains the [Flowering time in four Arabidopsis lines](../../projects/flowering-time.qmd) starter. |
 | **Assistance** | Tasks 1–5 and 8: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Tasks 6 and 7: **collaborator** (an assistant may write the code for colours, themes, the layout and saving; you check that every panel still shows the same observations). |
 | **You hand in** | `scripts/flowering.R`, `notes.md`, `results/days_base.png`, `results/flowering_figure.pdf` and `results/flowering_figure.png`, committed and pushed before the deadline. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## The biology
 

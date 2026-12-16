@@ -25,6 +25,8 @@ This guide explains every idea that module 1 uses. Read it before class, and com
 - [Read]{.level-r} explain what code does and predict its output;
 - [Aware]{.level-a} know what it is for and where to find out more.
 
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
 **The code boxes run R in your browser.** The first box on the page takes a few seconds to start R; after that, each box runs immediately. Every box is editable: change a number and press **Run code** (or **Ctrl+Enter**) to see what happens. All boxes on this page share one R session, so an object created in one box is available in the boxes below it. Nothing is saved when you leave the page. If you want to keep something, copy it into a script.
 
 When a section says **Predict**, write down what you expect before you run or change the code. Comparing your prediction with the result is the fastest way to find gaps in your understanding.

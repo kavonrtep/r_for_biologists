@@ -1,6 +1,6 @@
 # Assembly package and Shiny workshop
 
-Open this extracted folder as a new project in Positron. It contains the worked `assemblyQC` source package, the app that calls it, and two synthetic assemblies for the command-line comparison. All lengths are invented and in base pairs. Follow module 10 to add and test a new metric, then use your installed package in module 11.
+Open this extracted folder as a new project in Positron. It contains the worked `assemblyQC` source package, the app that calls it, and two synthetic assemblies for the command-line comparison. All lengths are invented and in base pairs. Follow module 11 to add and test a new metric, then use your installed package in module 12.
 
 From a terminal in this folder, run the base R setup check. For the package and Shiny tasks, create the software environment and activate it.
 
@@ -20,4 +20,4 @@ R CMD INSTALL assemblyQC_0.1.0.tar.gz
 
 Run `shiny::runApp(system.file("shiny", package = "assemblyQC"))` in the R console. With the default lengths and a minimum of 5 bp, the table should report 2 retained contigs and 18 total bases. The CSV should show the same values. To use the command line, open the README in the `assembly-comparison/` directory and follow its worked runs.
 
-[Module 10](https://kavonrtep.github.io/r_for_biologists/lessons/10-r-packages.html) · [Module 11](https://kavonrtep.github.io/r_for_biologists/lessons/11-shiny.html)
+[Module 11](https://kavonrtep.github.io/r_for_biologists/lessons/11-r-packages.html) · [Module 12](https://kavonrtep.github.io/r_for_biologists/lessons/12-shiny.html)

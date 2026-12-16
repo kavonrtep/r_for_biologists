@@ -11,6 +11,7 @@ In the [case study](case-study.qmd) every rule was a small function, tested on i
 | **Starter** | Your assignment repository `03-cpg-islands` on the course server. It contains the [CpG islands in a genomic contig](../../projects/cpg-islands.qmd) starter. |
 | **Assistance** | Tasks 1–5 and 7–9: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Task 6: **compare** (an assistant may write a second implementation; your tests decide whether it is right). |
 | **You hand in** | `scripts/cpg.R`, `notes.md`, `results/windows.csv` and `results/cpg_islands.csv`, committed and pushed before the deadline. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## The biology
 

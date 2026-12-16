@@ -5,7 +5,7 @@ difficulty: Advanced
 catalogue_order: 8
 ---
 
-Choose one question during module 6. Start with one independently checked result, then extend the analysis. The supplied datasets fit in a small project and can be used offline after setup.
+Choose one question and write a short specification during module 6; check one requirement in module 7, and agree the scope with your instructor in module 8. Start with one independently checked result, then extend the analysis. The supplied datasets fit in a small project and can be used offline after setup.
 
 ## Plan, build, and check your project
 
@@ -14,7 +14,7 @@ Choose one question during module 6. Start with one independently checked result
 | Write the specification | A README with the question, input source and units, the unit of observation, one expected result, and a failure case. State the software needed to run it. |
 | Check the first result | Calculate one answer by hand and turn it into a test before asking an agent for implementation help. Commit the test and document any decision the agent helped with. |
 | Reproduce the analysis | Give a peer a fresh copy. Ask them to run one documented command or sequence to produce your table and figure. Include a short interpretation and one limitation. |
-| Defend one choice | Pick an assumption from your brief. Predict what happens if it changes, then make and check the change yourself. [Practice defense](../lessons/12-agentic-projects.qmd#rehearse-the-defense-with-a-clean-copy) |
+| Defend one choice | Pick an assumption from your brief. Predict what happens if it changes, then make and check the change yourself. [Practice defense](../capstone/index.qmd#rehearse-the-defense-with-a-clean-copy) |
 
 ## Growth measurements
 
@@ -50,7 +50,7 @@ Choose one question during module 6. Start with one independently checked result
 
 **Question.** How does an off-by-one error in coordinate conversion change which annotations overlap an interval?
 
-**Inputs and outputs.** Use the invented sequence labels below. Save the two text blocks as separate TSV files, or enter them as R data frames. The starts and ends use the zero-based, end-excluded convention. Each record gives one interval on a named reference sequence. Use sequence names when comparing coordinates. The toy intervals are unstranded. [Coordinate conversion lesson](../lessons/08-genomic-ranges.qmd)
+**Inputs and outputs.** Use the invented sequence labels below. Save the two text blocks as separate TSV files, or enter them as R data frames. The starts and ends use the zero-based, end-excluded convention. Each record gives one interval on a named reference sequence. Use sequence names when comparing coordinates. The toy intervals are unstranded. [Coordinate conversion lesson](../lessons/10-genomic-ranges.qmd)
 
 Probe intervals
 

@@ -59,9 +59,10 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | [Create a GitHub account](../setup/index.qmd#github) if you do not have one, and [register for the course AI service](../setup/index.qmd#ai-service). Read the [Concepts guide](01-r-fundamentals/concepts.qmd) and run its examples. Write down anything that surprised you. If you have received your server key, [set up the connection](../setup/index.qmd#connect). | 60 min |
+| **Once, before the course** | Setup, not part of the study time: if you have received your server key, [set up the connection](../setup/index.qmd#connect). [Register for the course AI service](../setup/index.qmd#ai-service) now, because approval takes several days; you need it for tutor-mode tasks and from module 7. A [GitHub account](../setup/index.qmd#github) is needed only from module 6. | about 30 min |
+| **Before class** | Read the [Concepts guide](01-r-fundamentals/concepts.qmd) and run its examples. Write down anything that surprised you. | 60 min |
 | **In class** | Connect to the server, clone the assignment repository and open it in Positron (15 min). Discussion of the key ideas with the [slides](01-r-fundamentals/slides.qmd): predict and debug short examples (25 min). First practice exercises on your own (15 min). [Case study](01-r-fundamentals/case-study.qmd) in pairs (25 min). Discussion: why is a crossing an interval, and what does the missing reading change? (10 min) | 90 min |
-| **After class** | Finish the [practice exercises](../exercises/growth-vectors.qmd). Do the [assignment](01-r-fundamentals/assignment.qmd) and push it. Check yourself with the [summary](01-r-fundamentals/summary.qmd). | 2 hours |
+| **After class** | Finish the **core** [practice exercises](../exercises/growth-vectors.qmd) that you did not finish in class (about 15 min). Do the [assignment](01-r-fundamentals/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](01-r-fundamentals/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## A first look
 

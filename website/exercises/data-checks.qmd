@@ -27,13 +27,13 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 2 Concepts guide](../lessons/02-data-structures/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
+These exercises practise the [module 2 Concepts guide](../lessons/02-data-structures/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 Each exercise starts with its own objects, so you can do them in any order. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
 ## Choose the reference level
 
-*Write · factors.* Make `control` the first level, so that it becomes the reference.
+**Core** · *Write · factors.* Make `control` the first level, so that it becomes the reference.
 
 ```{webr}
 #| exercise: reference_level
@@ -89,7 +89,7 @@ as.numeric(as.character(temperature))
 
 ## Count the missing readings
 
-*Write · missing data.* Count how many readings are missing.
+**Core** · *Write · missing data.* Count how many readings are missing.
 
 ```{webr}
 #| exercise: missing_count
@@ -117,7 +117,7 @@ sum(is.na(od))
 
 ## Select a matrix cell
 
-*Write · matrices.* Return the read count of `geneB` in sample `salt_1`. 
+**Core** · *Write · matrices.* Return the read count of `geneB` in sample `salt_1`. 
 
 ```{webr}
 #| exercise: matrix_cell
@@ -209,7 +209,7 @@ experiment[["nacl_mM"]] * 2
 
 ## Select rows by a condition
 
-*Write · data frames.* Return the sample IDs of the plants with roots longer than 30 mm. 
+**Core** · *Write · data frames.* Return the sample IDs of the plants with roots longer than 30 mm. 
 
 ```{webr}
 #| exercise: rows_condition
@@ -269,7 +269,7 @@ plants[order(plants$root_mm), "sample_id"]
 
 ## Find a duplicated identifier
 
-*Write · identifiers and keys.* Return the identifier that occurs twice.
+**Core** · *Write · identifiers and keys.* Return the identifier that occurs twice.
 
 ```{webr}
 #| exercise: sample_keys
@@ -297,7 +297,7 @@ id[duplicated(id)]
 
 ## Find samples without a measurement
 
-*Write · identifiers and keys.* Return the sample IDs from the sheet that do not occur in the measurements. 
+**Core** · *Write · identifiers and keys.* Return the sample IDs from the sheet that do not occur in the measurements. 
 
 ```{webr}
 #| exercise: missing_samples
@@ -413,7 +413,7 @@ x$id[!is.na(x$od)]
 
 ## Keep the identifiers when importing
 
-*Write · importing.* Read the table so that `sample_id` keeps its leading zeros. 
+**Core** · *Write · importing.* Read the table so that `sample_id` keeps its leading zeros. 
 
 ```{webr}
 #| exercise: import_ids
@@ -443,7 +443,7 @@ d$sample_id
 
 ## Import a European CSV
 
-*Write · importing.* This export uses semicolons, decimal commas and `n.d.` for missing values. Complete the call so that `od` becomes the numbers 0.31 and `NA`. 
+**Core** · *Write · importing.* This export uses semicolons, decimal commas and `n.d.` for missing values. Complete the call so that `od` becomes the numbers 0.31 and `NA`. 
 
 ```{webr}
 #| exercise: import_settings
