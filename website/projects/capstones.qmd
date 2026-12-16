@@ -2,7 +2,7 @@
 title: Capstone project briefs
 description: Choose a scientific question, define acceptance checks, and prepare a project defense.
 difficulty: Advanced
-catalogue_order: 7
+catalogue_order: 8
 ---
 
 Choose one question during module 6. Start with one independently checked result, then extend the analysis. The supplied datasets fit in a small project and can be used offline after setup.

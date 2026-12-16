@@ -43,6 +43,17 @@ projects:
       - data/raw/probe_annotation.csv
       - data/raw/samples.csv
       - scripts/check_setup.R
+  - id: flowering-time
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/raw/flowering.csv
+      - data/raw/temperature.csv
+      - scripts/check_setup.R
   - id: assembly-qc
     version: 0.1.1
     files:
