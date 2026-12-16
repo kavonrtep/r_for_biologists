@@ -1,122 +1,95 @@
 ---
-title: Join measurements to sample metadata
+title: "Tidy data and the tidyverse"
 lesson_id: data-wrangling
-description: Check join cardinality and summarize replicates by condition.
-minutes: 30
+description: "Tidy data and pipes; choosing, changing and summarising with dplyr; reshaping with tidyr; joins checked by row counts; text with stringr and regular expressions; dates with lubridate."
+minutes: 270
+module: true
 prerequisites:
-- functions-testing
+  - functions-testing
 objectives:
-  - Identify the observation unit and key in each table before joining.
-  - Reshape a visit table while retaining the plant and day that identify each row.
-  - Check for missing matches and duplicated keys.
-  - Explain how a duplicated key changes a grouped summary.
-status: draft
+  - Say what one row of a table represents, and recognise wide and long layouts.
+  - Write a pipeline with `|>` that chooses rows and columns, adds columns with `if_else()` and `case_when()`, and sorts and counts rows.
+  - Summarise by group with `summarise()` and `.by`, reporting the number of observations behind each mean, and use a grouped `mutate()`.
+  - Reshape tables with `pivot_longer()` and `pivot_wider()`, and split packed values with `separate_wider_delim()`.
+  - Join tables with `left_join()`, `inner_join()` and `full_join()`, check keys with `anti_join()`, and predict and check the row count of every join.
+  - Clean identifiers with stringr, read regular expressions, and convert dates with lubridate.
+  - Translate the main verbs into base R.
+status: review
 ---
 
-Link each measurement to one sample record before comparing conditions. Duplicate keys on the metadata side multiply observations.
+**Which plants were measured at which visit, and does joining to metadata change the row count?** Real data arrive in several tables, laid out for typing rather than for analysis: a field sheet with one column per visit, a plant list, a table of genotypes. This module shows how to bring them into one **tidy** table with the tidyverse, and how to make sure that every measurement stays attached to the right plant, exactly once. By the end you will compare how drought affects four *Arabidopsis* genotypes, from three raw tables to a plot of every plant.
 
-## Rows have a meaning before tables have a key
+You need [module 3](03-functions-testing.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
-A row might represent one plant, one leaf, or one visit to a plant. Write down what it represents before you count rows. In a measurement table one plant can appear several times. In a table assigning a habitat to each plant, the plant ID should appear once. An ID shared by both tables is a **join key**. Matching keys connects the records even if a colleague sorts the tables differently.
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](04-data-wrangling/concepts.qmd)**
+
+Tidy data, pipes, the dplyr verbs, group summaries, pivots, joins and the row-count audit, stringr and regular expressions, dates, and base R equivalents, with examples you can run and change. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/wrangling-checks.qmd)**
+
+Twenty browser exercises with instant feedback, from rewriting nested calls as a pipeline to predicting the rows after a join. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](04-data-wrangling/case-study.qmd)**
+
+Does drought slow growth more in ABA mutants? Clean, reshape and join three tables of 48 plants, plot every plant, and compare genotypes. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](04-data-wrangling/assignment.qmd)**
+
+Cold response in an expression array: tidy signal and call columns, join the sample sheet and annotation, compute fold changes, and check the known cold markers. About 2 hours.
+:::
+::: {}
+**5 · [Summary](04-data-wrangling/summary.qmd)**
+
+Cheat sheet, the row-count audit, messages to recognise, and a self-check list.
+:::
+::: {}
+**6 · [Slides](04-data-wrangling/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](04-data-wrangling/concepts.qmd) and run its examples. Find a table from your own work and write down what one row represents. | 60 min |
+| **In class** | Clone the `04-cold-expression` repository; questions about module 3 (10 min). Discussion of the key ideas with the [slides](04-data-wrangling/slides.qmd): predict rows after filters, summaries and joins (30 min). [Practice exercises](../exercises/wrangling-checks.qmd) on your own (15 min). [Case study](04-data-wrangling/case-study.qmd) in pairs (25 min). Discussion: which checks belong in every script? (10 min) | 90 min |
+| **After class** | Finish the practice exercises. Do the [assignment](04-data-wrangling/assignment.qmd) and push it. Check yourself with the [summary](04-data-wrangling/summary.qmd). | 2 hours |
+
+## A first look
+
+The module builds towards a few lines like these: a wide field sheet made long, joined to plant information with a stated relationship, checked by its row count, and summarised with the number of plants behind each mean.
 
 ```r
-visits <- data.frame(plant = c("P2", "P1", "P2"), cm = c(7, 4, 9))
-plots <- data.frame(plant = c("P1", "P2"), habitat = c("bank", "ridge"))
-i <- match(visits$plant, plots$plant)
-i                          # 2 1 2
-plots$habitat[i]           # "ridge" "bank" "ridge"
+library(dplyr)
+library(tidyr)
+
+field <- tibble(plant = c("P1", "P2", "P3", "P4"),
+                d07 = c(12, 11, 9, 10), d21 = c(41, 29, 33, NA))
+plants <- tibble(plant = c("P1", "P2", "P3", "P4"),
+                 treatment = c("control", "drought", "control", "drought"))
+
+growth <- field |>
+  pivot_longer(c(d07, d21), names_to = "day", names_prefix = "d",
+               names_transform = as.integer, values_to = "width_mm") |>
+  left_join(plants, by = "plant", relationship = "many-to-one")
+stopifnot(nrow(growth) == 2 * nrow(field))   # 4 plants x 2 days
+
+growth |>
+  summarise(measured = sum(!is.na(width_mm)),
+            mean_width = mean(width_mm, na.rm = TRUE),
+            .by = c(treatment, day))
+# control on day 21: 2 plants, 37 mm; drought on day 21: 1 plant, 29 mm
 ```
 
-Cover the last line and assign each visit a habitat by hand. What would the first position in `i` contain if `P2` had no metadata? `match()` returns `NA` for an absent key and the first match for a duplicated key. Checking key completeness and uniqueness before joining makes those two failures visible.
+## Where this leads
 
-## From individual rows to a group summary
-
-Filtering keeps rows that meet a condition. Selecting keeps columns. Computing a new column preserves the observations, while summarising replaces many rows with one result per group. These operations answer different questions. For example, a count of visits measures sampling effort, whereas a count of distinct plant IDs measures the number of plants sampled.
-
-```r
-visits$habitat <- plots$habitat[i]
-visits[visits$cm > 6, c("plant", "cm")]
-aggregate(cm ~ habitat, data = visits, FUN = mean)
-# bank: 4 cm from one visit; ridge: 8 cm from two visits to P2
-```
-
-In tidyverse code the corresponding verbs are `filter()`, `select()`, `mutate()`, `group_by()`, and `summarise()`. The native R pipe `|>` passes a result to the next function as its first argument. With dplyr installed, try `visits |> dplyr::group_by(habitat) |> dplyr::summarise(mean_cm = mean(cm))`. Compare the ridge row with the arithmetic you can do from the original three visits.
-
-## Worked example
-
-```r
-reads <- data.frame(id = c("A", "B", "C"), od = c(0.1, 0.3, 0.4))
-samples <- data.frame(id = c("C", "A", "B"), group = c("light", "dark", "light"))
-stopifnot(!anyDuplicated(samples$id), all(reads$id %in% samples$id))
-joined <- merge(reads, samples, by = "id")
-aggregate(od ~ group, joined, mean)
-# dark: 0.10, light: 0.35
-```
-
-## Manual practice
-
-Reorder the metadata rows and rerun. Check that the summary is unchanged. With dplyr installed, try reads |> dplyr::left_join(samples, by = 'id', relationship = 'many-to-one').
-
-## Review the reasoning
-
-Predict what happens if the same metadata row for B appears twice. Leave `samples` intact and create a faulty copy:
-
-```r
-repeated <- rbind(samples, samples[samples$id == "B", ])
-expanded <- merge(reads, repeated, by = "id")
-table(expanded$id)
-# A B C
-# 1 2 1
-```
-
-Calculate the light-group mean from `expanded`. B's reading of 0.3 now enters twice, so the apparent mean falls from 0.35 to about 0.333. The experiment still contains two light samples. Explain why checking for duplicate IDs before the join catches an error that a plausible mean can hide.
-
-## Apply it
-
-Return to the validated `joined` table. Use `table(joined$group)` to check the counts. Export a CSV with one row per group, its count, and its mean. Check that the light row contains two samples and a mean of 0.35.
-
-## Reshape a table without losing visits
-
-A field sheet often puts visits in separate columns because it is easy to enter one row per plant. For a plot of height over time, each point needs a day and a height in the same row. **Wide** means the visits are spread across columns. **Long** means that each row is one plant on one scheduled visit. In the long table, both the plant ID and the day identify a row.
-
-Download both TSV files into the same folder and set that folder as the project root. They contain invented records for five plants. The two visit columns give height in centimetres on days 0 and 7. P05 has a scheduled day-7 visit with an unavailable height. A second table gives one habitat per plant. The field sheet used lower-case IDs and the habitat table used upper-case IDs for the same plants. [Height readings](../assets/plant-visits/heights.tsv){download="heights.tsv"} · [Habitat records](../assets/plant-visits/habitat.tsv){download="habitat.tsv"} · [Course environment](../setup/index.qmd#select-r-on-the-server)
-
-```{.r}
-wide <- read.delim("heights.tsv", colClasses = c(plant = "character"))
-habitat <- read.delim("habitat.tsv", colClasses = c(plant = "character"))
-
-normalize_id <- function(ids) stringr::str_to_upper(stringr::str_trim(ids))
-wide <- wide |> dplyr::mutate(plant = normalize_id(plant))
-habitat <- habitat |> dplyr::mutate(plant = normalize_id(plant))
-stopifnot(!anyNA(wide$plant), all(nzchar(wide$plant)), !anyDuplicated(wide$plant),
-          !anyNA(habitat$plant), all(nzchar(habitat$plant)), !anyDuplicated(habitat$plant))
-
-visits <- wide |>
-  tidyr::pivot_longer(c(day_0, day_7), names_to = "day", names_prefix = "day_",
-                      names_transform = list(day = as.integer), values_to = "cm")
-stopifnot(nrow(visits) == 2 * nrow(wide), !anyDuplicated(visits[c("plant", "day")]),
-          all(visits$plant %in% habitat$plant))
-visits <- visits |> dplyr::left_join(habitat, by = "plant", relationship = "many-to-one")
-```
-
-`names_to` names the visit column and `values_to` names the measurement column. Removing `day_` and converting the remaining text to an integer makes the day usable as an x-coordinate. Predict the two rows for P05 and check them in `visits`. Both scheduled visits should be present. The day-7 `cm` value should still be `NA`.
-
-In this dataset, normalizing the ID case follows the input specification. Before applying the same rule elsewhere, check whether case has meaning for those IDs. Duplicate checks after normalization can catch two source codes that collapse to the same value. In a many-to-one join, the left table can contain two visits to P05, and the right table must supply at most one habitat for that plant. The separate membership check also catches visits whose ID has no habitat match.
-
-## Count scheduled visits and observed heights
-
-`n()` counts rows in each group. Summing `!is.na(cm)` counts rows with a recorded height. Keep both counts as part of the summary so a mean with a changing denominator stays visible.
-
-```{.r}
-visit_summary <- visits |>
-  dplyr::group_by(habitat, day) |>
-  dplyr::summarise(scheduled = dplyr::n(), measured = sum(!is.na(cm)),
-                   mean_cm = if (any(!is.na(cm))) mean(cm, na.rm = TRUE) else NA_real_,
-                   .groups = "drop")
-visit_summary
-write.csv(visits, "plant-visits-long.csv", row.names = FALSE)
-```
-
-**Manual check.** Predict the scheduled count, measured count, and mean for the shade group at day 7. The result should be three visits, two observed heights, and a mean of 9 cm. Change one habitat ID in a copy to an unrecognized value and check which assertion catches it. Keep the validated `plant-visits-long.csv` for plotting in the next lesson. [Plot the visits](05-visualization.qmd#plot-the-same-plants-across-visits)
-
-Original lecture material · [Tidyverse verbs](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse.html) · [Worked table analysis](https://kavonrtep.github.io/r_intro/07_Tidyverse/notes/tidyverse_example.html)
+[Module 5](05-visualization.qmd) plots tidy tables with `ggplot2`, which expects exactly the long layout of this module: one row per observation, one column per variable. The row-count checks become routine in every later analysis, from the statistics of module 8 to the genomic intervals of module 10, where joins by overlapping coordinates replace joins by key. The extension module on functional programming (E6) continues with `purrr` and list-columns.

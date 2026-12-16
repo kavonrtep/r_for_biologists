@@ -88,4 +88,4 @@ Write `>` instead of `>=` and *gene142* disappears from the results without any 
 
 ## Where this leads
 
-[Module 4](04-data-wrangling.qmd) replaces `apply()` and `tapply()` with the tidyverse: grouped `summarise()`, `across()` and `map()` do the same jobs with a consistent syntax. The habits of this module carry through the rest of the course: functions with checked input, tests at the boundary, and scripts that run with `Rscript`. In module 11 your functions move into an R package with `testthat` tests.
+[Module 4](04-data-wrangling.qmd) replaces `tapply()` and many uses of `apply()` with the tidyverse: grouped `summarise()` and `across()` do the same jobs with a consistent syntax. The habits of this module carry through the rest of the course: functions with checked input, tests at the boundary, and scripts that run with `Rscript`. In module 11 your functions move into an R package with `testthat` tests.

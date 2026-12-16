@@ -1,0 +1,118 @@
+---
+title: "Assignment: cold response in an expression array"
+subtitle: "Module 4 · Assignment"
+description: "Tidy an array export with signal and call columns, join the sample sheet and probe annotation with row-count checks, compute fold changes, and check the result against known cold markers."
+---
+
+In the [case study](case-study.qmd) you cleaned keys, reshaped a field sheet and joined it to two tables, checking the number of rows after every step. In this assignment you do the same with a larger and messier table: an expression array export with 400 probes, two columns per sample, and sample information packed into the column names. At the end you will know which genes respond to cold, and whether the known cold markers agree. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `04-cold-expression` on the course server. It contains the [Cold response in an expression array](../../projects/cold-expression.qmd) starter. |
+| **Assistance** | Tasks 1–7 and 9: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Task 8: **collaborator** (an assistant may write the plotting code; you check that each plot shows what it claims). |
+| **You hand in** | `scripts/cold.R`, `notes.md`, `results/cold_response.csv` and `results/markers.png`, committed and pushed before the deadline. |
+
+## The biology
+
+When *Arabidopsis* plants are moved from 22 °C to 4 °C, they become more freezing tolerant within days, a process called cold acclimation. It starts with a fast wave of transcription: within an hour or two, the **CBF** transcription factors (C-repeat binding factors) are switched on. They bind to a DNA motif in the promoters of the **COR** genes (cold-regulated), such as *COR15A*, *COR47*, *KIN1* and *RD29A*, which then accumulate over the following day. So the expected pattern is: CBF genes up strongly early, COR genes up most strongly later.
+
+The experiment: plants kept at 22 °C or moved to 4 °C, harvested after 6 and 24 hours, three biological replicates each, measured on an expression array. The array reports a **signal** for each probe (a short DNA sequence that matches one gene) and a **detection call**: present, marginal or absent. The data are simulated for teaching, with the expected pattern built in.
+
+## Get the repository
+
+Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
+
+```bash
+git clone /srv/r-course/git/ACCOUNT/04-cold-expression.git ~/04-cold-expression
+```
+
+Open `~/04-cold-expression` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 400 probes in 12 samples."
+
+Write all code in `scripts/cold.R` and your notes in `notes.md`. Do not edit the files in `data/raw/`. After every step that can change the number of rows, check that number with `stopifnot()` against what the design says it must be.
+
+## Task 1: read and inspect (manual)
+
+Read the three files with `read_csv()`. In `notes.md`, write for each file what one row is, and how many rows and columns it has. Count the control probes: their names start with `AFFX`. Use `str_detect()` with a pattern anchored at the start of the string ([regular expressions](concepts.qmd#regular-expressions)).
+
+## Task 2: tidy the signals and calls (manual)
+
+Remove the control probes. Then make two long tables with `pivot_longer()`:
+
+- signals: `probe_id`, `sample`, `signal`, from the columns that do **not** end with `_call`;
+- calls: `probe_id`, `sample`, `call`, from the columns that do. Remove the `_call` suffix from the sample names (`str_remove()` with a pattern anchored at the end).
+
+Join the two tables by `probe_id` and `sample`, with `relationship = "one-to-one"`. Check the row count: 390 probes × 12 samples.
+
+::: {.callout-tip collapse="true"}
+## Hint: selecting the signal columns
+
+`select(probe_id, !ends_with("_call"))` keeps the probe column and every column whose name does not end with `_call`. In `pivot_longer()`, `cols = -probe_id` then gathers everything except the probe column.
+:::
+
+## Task 3: split the sample names and join the sample sheet (manual)
+
+Split `sample` into `condition`, `time` and `replicate` with `separate_wider_delim()`, keeping the original column (`cols_remove = FALSE`). Add a numeric column `time_h` from `time`. Check with `anti_join()` in both directions that every sample name has a partner in `samples.csv`, then join the sample sheet with `relationship = "many-to-one"`.
+
+One sample has degraded RNA (RIN below 7). Remove it, and write in `notes.md` which sample it was and how many rows remain.
+
+## Task 4: look at the calls (manual)
+
+Make a boxplot of the log2 signal by detection call:
+
+```r
+boxplot(log2(signal) ~ call, data = long)
+```
+
+In one or two sentences in `notes.md`: what do the calls mean in terms of signal? Why would a fold change between two "absent" values be unreliable?
+
+## Task 5: filter by detection (manual)
+
+Keep a probe if it is called `P` in at least 2 replicates of at least one condition and time. Count the `P` calls per probe, condition and time with a grouped `summarise()`, then summarise again per probe with `any(n_present >= 2)`. Keep the rows of the selected probes with `semi_join()`. How many probes remain?
+
+## Task 6: fold changes (manual)
+
+Add a column `log2_signal`. Compute the mean log2 signal per probe, condition and time, together with the number of replicates behind each mean (check: three everywhere, except two for cold at 24 hours). Then:
+
+1. `pivot_wider()` with `names_from = condition`, and compute `log2fc = cold - control`;
+2. `pivot_wider()` again, with `names_from = time_h` and `names_prefix = "lfc_"`, to get one row per probe with columns `lfc_6` and `lfc_24`;
+3. classify each probe with `case_when()`: `"up"` if `lfc_24` is at least 1 (a two-fold increase), `"down"` if it is at most -1, otherwise `"unchanged"`.
+
+Count the classes. Check that the table has one row per kept probe.
+
+## Task 7: join the annotation (manual)
+
+Some probes have two rows in `probe_annotation.csv`, because they match two similar genes. Find them with `count()`. A plain `left_join()` would duplicate these probes; with `relationship = "one-to-one"` it would stop.
+
+Decide how to keep exactly one row per probe, for example by combining the gene names into one string with `str_c(gene, collapse = ";")` in a summary grouped by probe. Justify your decision in `notes.md`: what does a fold change measured by such a probe tell you about each of its two genes? Join, and check that the number of rows has not changed.
+
+## Task 8: check the markers and plot them (collaborator)
+
+Show the six marker genes (*CBF1*, *CBF3*, *COR15A*, *COR47*, *KIN1*, *RD29A*) with their `lfc_6`, `lfc_24` and class. Then make a scatter plot of `lfc_24` against `lfc_6` for all kept probes, with the markers highlighted in another colour and labelled with `text()`, and dashed lines at ±1. Save it with `png("results/markers.png")` … `dev.off()`. You may ask an assistant to write the plotting code; check that every point it labels is the gene it claims to be.
+
+Finally, list the up-regulated genes whose description contains "kinase".
+
+## Task 9: report (manual)
+
+Write the final table, one row per probe with `probe_id`, `gene`, `description`, `lfc_6`, `lfc_24` and `response`, to `results/cold_response.csv` (create the folder with `dir.create("results", showWarnings = FALSE)`).
+
+In `notes.md`, in 150–250 words:
+
+- how many probes were up and down at 24 hours;
+- whether all six markers were up, and how the CBF genes differ from the COR genes between 6 and 24 hours, in the light of the biology above;
+- what would have changed if the degraded sample had been kept (rerun the analysis without the RIN filter and compare the class counts).
+
+Restart R, run `Rscript --vanilla scripts/cold.R` in a terminal, and fix anything that fails. Commit `scripts/cold.R`, `notes.md` and `results/`. Hand in with `git push`.
+
+## Success criteria
+
+- `Rscript --vanilla scripts/cold.R` runs without errors in a fresh session and recreates both files in `results/`.
+- The script checks the row count after every pivot, join and filter that can change it, with values derived from the design (390 probes, 12 samples), not copied from the output.
+- No control probe, and no row of the degraded sample, reaches the fold changes.
+- `results/cold_response.csv` has exactly one row per kept probe.
+- `notes.md` answers every question in tasks 1, 3, 4, 7 and 9, and the plot is labelled correctly.
+
+## Going further
+
+- Plot the six markers' mean log2 signal at 6 and 24 hours for control and cold, one small panel per gene with `par(mfrow = c(2, 3))`. Which plot shows the CBF-then-COR order more clearly, this one or the scatter plot?
+- Translate tasks 2 and 6 into base R (`reshape()` or indexing, `aggregate()`, `merge()`) and check with `all.equal()` that you get the same fold changes.
+- The thresholds (two-fold change, two present calls) are choices. Change each one and note how the number of up-regulated probes changes. Module 8 replaces the fold-change threshold with a statistical test.

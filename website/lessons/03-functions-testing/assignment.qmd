@@ -126,4 +126,4 @@ git push
 
 - Wrap tasks 4 and 7 in a function `find_islands(dna, window = 200, min_gc = 0.5, min_obs_exp = 0.6)` with tests, and compare the regions found with windows of 100 and 400 bases.
 - Calculate the observed/expected ratio of the **whole** contig. Is it above 0.6? Why does that not mean that the whole contig is an island?
-- Plot the profile with `plot(windows$start, windows$obs_exp, type = "l")` and mark the island edges with `abline(v = ...)`. Plotting is the topic of module 4.
+- Plot the profile with `plot(windows$start, windows$obs_exp, type = "l")` and mark the island edges with `abline(v = ...)`. Plotting is the topic of module 5.

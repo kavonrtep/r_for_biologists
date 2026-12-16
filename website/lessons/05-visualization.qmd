@@ -61,7 +61,24 @@ Use the same plotting ideas to show both cultures and a horizontal cutoff on you
 
 ## Plot the same plants across visits
 
-Use `plant-visits-long.csv` from the wrangling lesson. Each dot represents an observed height. Connect two dots only when they belong to the same plant. Faceting creates a panel for each habitat. Both panels use the same height scale so their positions can be compared directly. [Prepare the visit data](04-data-wrangling.qmd#reshape-a-table-without-losing-visits)
+Use `plant-visits-long.csv` from the wrangling lesson. Each dot represents an observed height. Connect two dots only when they belong to the same plant. Faceting creates a panel for each habitat. Both panels use the same height scale so their positions can be compared directly.
+
+Prepare the visit data first. Download both TSV files into the same folder: [height readings](../assets/plant-visits/heights.tsv){download="heights.tsv"} · [habitat records](../assets/plant-visits/habitat.tsv){download="habitat.tsv"}. They contain invented records for five plants, with heights on days 0 and 7 in wide format and lower-case plant IDs in the field sheet. The code reshapes and joins them as in [module 4](04-data-wrangling/concepts.qmd#reshaping-pivot_longer-and-pivot_wider).
+
+```{.r}
+library(dplyr)
+library(tidyr)
+wide <- readr::read_tsv("heights.tsv", col_types = "cdd") |>
+  mutate(plant = stringr::str_to_upper(stringr::str_trim(plant)))
+habitat <- readr::read_tsv("habitat.tsv", col_types = "cc") |>
+  mutate(plant = stringr::str_to_upper(stringr::str_trim(plant)))
+visits <- wide |>
+  pivot_longer(c(day_0, day_7), names_to = "day", names_prefix = "day_",
+               names_transform = as.integer, values_to = "cm") |>
+  left_join(habitat, by = "plant", relationship = "many-to-one")
+stopifnot(nrow(visits) == 2 * nrow(wide), !anyNA(visits$habitat))
+readr::write_csv(visits, "plant-visits-long.csv")
+```
 
 ```{.r}
 visits <- read.csv("plant-visits-long.csv", colClasses = c(plant = "character"))

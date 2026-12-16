@@ -1,0 +1,141 @@
+---
+title: "Summary: tidy data and the tidyverse"
+subtitle: "Module 4 · Summary"
+description: "Cheat sheet of the dplyr, tidyr, stringr and lubridate functions from module 4, the row-count audit for joins, messages to recognise, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### Tidy data and pipes
+
+| Code or idea | What it means | Level |
+|---|---|---|
+| tidy data | Each variable a column, each observation a row, each value a cell | [Write]{.level-w} |
+| wide / long | Measurements spread across columns / one row per measurement | [Write]{.level-w} |
+| <code>x &#124;&gt; f(y)</code> | `f(x, y)`: pass the result on the left as the first argument | [Write]{.level-w} |
+| `x %>% f(y)` | The older magrittr pipe; same idea | [Read]{.level-r} |
+| tibble | Data frame that prints its size and column types and never changes names | [Read]{.level-r} |
+
+### Rows and columns
+
+| Code | What it does | Level |
+|---|---|---|
+| `select(df, a, b)`, `select(df, -a)` | Keep or drop columns | [Write]{.level-w} |
+| `starts_with()`, `ends_with()`, `contains()`, `everything()`, `where(is.numeric)` | Choose columns by name or type | [Write]{.level-w} |
+| `rename(df, new = old)` | Rename a column | [Write]{.level-w} |
+| `filter(df, cond1, cond2)` | Keep rows where all conditions are `TRUE`; rows with `NA` are dropped | [Write]{.level-w} |
+| `x %in% c(...)`, `between(x, lo, hi)` | Is the value one of these / in this range? | [Write]{.level-w} |
+| `mutate(df, new = expr)` | Add or replace columns; never changes the number of rows | [Write]{.level-w} |
+| `if_else(cond, yes, no, missing = )` | Two outcomes per row; strict about types | [Write]{.level-w} |
+| `case_when(cond ~ value, ..., .default = )` | Several outcomes; first `TRUE` condition wins | [Write]{.level-w} |
+| `arrange(df, a, desc(b))` | Sort rows; `NA` last | [Write]{.level-w} |
+| `distinct(df, a, b)` | Unique rows or combinations | [Write]{.level-w} |
+| `count(df, a, b)` | Number of rows per combination | [Write]{.level-w} |
+| `slice_head()`, `slice_max(df, x, n = 3)`, `slice_sample()` | Pick rows by position or value | [Write]{.level-w} |
+| `pull(df, a)` | Extract one column as a vector | [Write]{.level-w} |
+
+### Groups
+
+| Code | What it does | Level |
+|---|---|---|
+| `summarise(df, m = mean(x), n = n(), .by = g)` | One row per group | [Write]{.level-w} |
+| <code>group_by(df, g) &#124;&gt; summarise(..., .groups = "drop")</code> | The same with explicit grouping, dropped afterwards | [Write]{.level-w} |
+| `sum(!is.na(x))` | Number of measured values in a group | [Write]{.level-w} |
+| `mutate(df, rel = x / first(x), .by = id)` | Grouped mutate: computed within each group, all rows kept | [Write]{.level-w} |
+| `ungroup(df)` | Remove grouping | [Write]{.level-w} |
+| `across(cols, fn)` | Apply one function to several columns | [Read]{.level-r} |
+
+### Reshaping and splitting
+
+| Code | What it does | Level |
+|---|---|---|
+| `pivot_longer(df, cols, names_to = , values_to = )` | Columns to rows; rows = rows × gathered columns | [Write]{.level-w} |
+| `names_prefix = "d"`, `names_transform = as.integer` | Clean the names while pivoting | [Write]{.level-w} |
+| `pivot_wider(df, names_from = , values_from = )` | Rows to columns; the other columns must identify each row | [Write]{.level-w} |
+| `separate_wider_delim(df, col, delim = "_", names = )` | Split one column into several | [Write]{.level-w} |
+| `unite(df, "new", a, b, sep = "-")` | Glue columns together | [Write]{.level-w} |
+
+### Joins
+
+| Code | What it does | Level |
+|---|---|---|
+| `left_join(x, y, by = "key")` | All rows of `x`; `NA` where `y` has no match | [Write]{.level-w} |
+| `inner_join()`, `full_join()`, `right_join()` | Only matched rows / all rows of both / all rows of `y` | [Write]{.level-w} |
+| `anti_join(x, y)` | Rows of `x` without a match: the key check | [Write]{.level-w} |
+| `semi_join(x, y)` | Rows of `x` with a match, no columns added | [Write]{.level-w} |
+| `relationship = "many-to-one"` | Stop if a key in `y` is duplicated | [Write]{.level-w} |
+| `by = join_by(a == b)` | Keys with different names | [Read]{.level-r} |
+| `merge(x, y, by = , all.x = TRUE)` | Base R join | [Aware]{.level-a} |
+
+### Text and dates
+
+| Code | What it does | Level |
+|---|---|---|
+| `str_trim()`, `str_to_upper()`, `str_to_lower()` | Clean spaces and case | [Write]{.level-w} |
+| `str_detect(x, pattern)` | `TRUE` if the pattern occurs; use in `filter()` | [Write]{.level-w} |
+| `str_replace()`, `str_replace_all()`, `str_remove()` | Change or remove matches | [Write]{.level-w} |
+| `str_extract()`, `str_split()`, `str_sub()`, `str_pad()`, `str_c()`, `str_length()` | Extract, split, cut, pad, join, measure | [Write]{.level-w} |
+| <code>^ $ . [ ] \\d \\w + * ? {n} &#124; ( )</code> | Regular expression building blocks | [Read]{.level-r} |
+| `"\\."` | A literal dot: escape with two backslashes in an R string | [Read]{.level-r} |
+| `ymd()`, `dmy()`, `as.integer(date2 - date1)` | Read dates; days between dates | [Read]{.level-r} |
+
+## The row-count audit
+
+Every join, pivot and filter can change the number of rows. Before you run one, write down what the number must be; afterwards, check it.
+
+| Step | Expected rows | If it differs |
+|---|---|---|
+| `pivot_longer()` of *k* columns | rows × *k* | wrong columns gathered, or `values_drop_na = TRUE` |
+| many-to-one `left_join()` | same as the left table | duplicated key on the right: <code>count(y, key) &#124;&gt; filter(n &gt; 1)</code> |
+| `inner_join()` | at most the left table | unmatched keys dropped: check with `anti_join()` |
+| `filter()` | fewer | check how many rows had `NA` in the condition |
+| `summarise(.by = g)` | number of groups | check `distinct(df, g)` |
+
+Put the checks into the script with `stopifnot(nrow(result) == ...)`, so they run every time.
+
+## Messages you should recognise
+
+| Message | What it usually means |
+|---|---|
+| `The following objects are masked from 'package:stats': filter, lag` | dplyr's `filter()` now hides `stats::filter()`. Expected. |
+| `` `summarise()` has grouped output by 'genotype' `` | The result is still grouped. Add `.groups = "drop"` or use `.by`. |
+| `Detected an unexpected many-to-many relationship` | A key is duplicated in both tables, or in the table you expected to be unique. Rows were duplicated. |
+| `Each row in x must match at most 1 row in y` | Your `relationship = "many-to-one"` check caught a duplicated key. |
+| `Values from ... are not uniquely identified; output will contain list-cols` | `pivot_wider()` found two values for one cell: a missing key column or a duplicate. |
+| `Expected 3 pieces. Missing pieces in 1 rows` | `separate_wider_delim()` met a value with fewer parts than names. |
+| `object 'd21' not found` | A misspelled column name, or a column dropped by an earlier step. |
+| `All formats failed to parse` | `ymd()` or `dmy()` could not read the date; check the order of its parts. |
+
+## Can you…?
+
+- [ ] Say what one row of a table represents, and recognise wide and long layouts. ([Concepts](concepts.qmd#tidy-data-one-row-per-observation))
+- [ ] Read a pipeline step by step, and rewrite nested calls as a pipeline. ([Concepts](concepts.qmd#pipes-and))
+- [ ] Choose columns with `select()` and its helpers. ([Concepts](concepts.qmd#choosing-columns-select))
+- [ ] Choose rows with `filter()`, and say what happens to rows with `NA`. ([Concepts](concepts.qmd#choosing-rows-filter))
+- [ ] Add columns with `mutate()`, `if_else()` and `case_when()`, with conditions in the right order. ([Concepts](concepts.qmd#new-columns-mutate-if_else-and-case_when))
+- [ ] Sort, count and pick rows. ([Concepts](concepts.qmd#sorting-counting-and-picking-rows))
+- [ ] Summarise by group and report the number of observations behind each mean; use a grouped `mutate()`. ([Concepts](concepts.qmd#group-summaries-group_by-and-summarise))
+- [ ] Read code that uses `across()`. ([Concepts](concepts.qmd#the-same-function-on-several-columns-across))
+- [ ] Reshape with `pivot_longer()` and `pivot_wider()`, and predict the number of rows. ([Concepts](concepts.qmd#reshaping-pivot_longer-and-pivot_wider))
+- [ ] Split packed values with `separate_wider_delim()`. ([Concepts](concepts.qmd#splitting-and-combining-columns))
+- [ ] Choose between left, inner, full and anti joins, and check keys with `anti_join()`. ([Concepts](concepts.qmd#joins-combining-tables-by-a-key))
+- [ ] Predict how a duplicated key changes a join, and catch it with `relationship`. ([Concepts](concepts.qmd#when-a-join-changes-the-row-count))
+- [ ] Clean identifiers and search text with stringr. ([Concepts](concepts.qmd#text-with-stringr))
+- [ ] Read a regular expression with anchors, classes and quantifiers. ([Concepts](concepts.qmd#regular-expressions))
+- [ ] Convert dates to days after an event. ([Concepts](concepts.qmd#dates-with-lubridate))
+- [ ] Translate the main verbs into base R. ([Concepts](concepts.qmd#base-r-equivalents))
+- [ ] Turn three raw tables into one checked tidy table, and plot the observations before summarising them. ([Case study](case-study.qmd))
+
+## Further reading
+
+- *R for Data Science* (2nd edition), chapters [Data transformation](https://r4ds.hadley.nz/data-transform), [Data tidying](https://r4ds.hadley.nz/data-tidy), [Joins](https://r4ds.hadley.nz/joins), [Strings](https://r4ds.hadley.nz/strings), [Regular expressions](https://r4ds.hadley.nz/regexps) and [Dates and times](https://r4ds.hadley.nz/datetimes). The standard introduction to everything in this module.
+- Wickham (2014), [Tidy data](https://doi.org/10.18637/jss.v059.i10), *Journal of Statistical Software* 59(10). The paper that defined the term.
+- Broman and Woo (2018), [Data organization in spreadsheets](https://doi.org/10.1080/00031305.2017.1375989), *The American Statistician* 72: 2–10. How to lay out the field sheets you will later read into R.
+- The [dplyr](https://dplyr.tidyverse.org), [tidyr](https://tidyr.tidyverse.org) and [stringr](https://stringr.tidyverse.org) websites, each with a one-page cheat sheet.
+- Thomashow (1999), [Plant cold acclimation: freezing tolerance genes and regulatory mechanisms](https://doi.org/10.1146/annurev.arplant.50.1.571), *Annual Review of Plant Physiology and Plant Molecular Biology* 50: 571–599. Background to the assignment.
+
+## Sources
+
+This module was rewritten for this course. It covers the topics of the original course's lecture *Data manipulation and cleaning with the tidyverse*, its worked example on a leukaemia expression data set and the accompanying assignment ([original lectures](../../reference/original-lessons.qmd)). The worked example's pipeline (remove call columns, flag control probes, reshape signals and calls, join annotation) is the model for this module's assignment. All data in this module are simulated for teaching.

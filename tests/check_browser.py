@@ -34,7 +34,7 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(6)
+    expect(project_rows).to_have_count(7)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
     expect(project_rows).to_have_count(2)
@@ -58,6 +58,10 @@ def check_catalogues(page, base):
     page.get_by_placeholder("Filter").press_sequentially("decisions, loops, functions and tests")
     expect(exercise_rows).to_have_count(1)
     expect(exercise_rows.first).to_contain_text("Control flow, functions, iteration and testing")
+    page.get_by_placeholder("Filter").fill("")
+    page.get_by_placeholder("Filter").press_sequentially("tidy tables, groups, pivots and joins")
+    expect(exercise_rows).to_have_count(1)
+    expect(exercise_rows.first).to_contain_text("Tidy data and the tidyverse")
 
 
 def check_module_parts(page, base, module, title, section, output):
@@ -88,16 +92,16 @@ def download_starter(page, base, archive_name):
 
 
 def check_lesson_navigation(page, base):
-    page.goto(base + "lessons/04-data-wrangling.html")
+    page.goto(base + "lessons/05-visualization.html")
     context = page.locator("#lesson-context")
-    expect(context).to_contain_text("Lesson 4")
+    expect(context).to_contain_text("Lesson 5")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
-    prerequisite = context.get_by_role("link", name="Control flow, functions, iteration and testing")
-    assert prerequisite.evaluate("(link) => link.href") == base + "lessons/03-functions-testing.html"
+    prerequisite = context.get_by_role("link", name="Tidy data and the tidyverse")
+    assert prerequisite.evaluate("(link) => link.href") == base + "lessons/04-data-wrangling.html"
     expect(page.locator(".nav-page-previous a")).to_contain_text("Slides")
     page.locator(".nav-page-next a").click()
-    expect(page).to_have_url(base + "lessons/05-visualization.html")
-    expect(page.locator("#lesson-context")).to_contain_text("Lesson 5")
+    expect(page).to_have_url(base + "lessons/06-statistics-reporting.html")
+    expect(page.locator("#lesson-context")).to_contain_text("Lesson 6")
 
 
 def check_narrow_layout(browser, base):
@@ -105,7 +109,8 @@ def check_narrow_layout(browser, base):
     for path in ("", "start-here.html", "projects/", "lessons/", "setup/", "reference/glossary.html",
                  "lessons/01-r-fundamentals.html", "lessons/01-r-fundamentals/summary.html",
                  "lessons/02-data-structures.html", "lessons/02-data-structures/summary.html",
-                 "lessons/03-functions-testing.html", "lessons/03-functions-testing/case-study.html"):
+                 "lessons/03-functions-testing.html", "lessons/03-functions-testing/case-study.html",
+                 "lessons/04-data-wrangling.html", "lessons/04-data-wrangling/case-study.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -254,6 +259,49 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "cpg-islands", check=True)
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(3).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/04-data-wrangling.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 4")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "04-data-wrangling", "Tidy data and the tidyverse",
+                       "tidy-data-one-row-per-observation", "A tibble: 8")
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/wrangling-checks.html")
+    na_field = 'field <- tibble(plant = c("P1", "P2", "P3", "P4", "P5"),\n                d21 = c(41, 29, NA, 19, 18))\n'
+    sizes = 'field <- tibble(plant = c("P1", "P2", "P3"), d21 = c(41, 29, 19))\nfield |>\n  mutate(size = case_when(\n'
+    visits = ('visits <- tibble(plant = c("A", "A", "B", "B", "C", "C"), day = c(7, 14, 7, 14, 7, 14))\n'
+              'sheet <- tibble(plant = c("A", "B", "B", "C"), genotype = c("Col-0", "aba2", "aba2", "Col-0"))\n')
+    trays = ('field <- tibble(plant = c("P1", "P2", "P3", "P4"), d21 = c(41, 29, 44, 31))\n'
+             'trays <- tibble(plant = c("P1", "P2", "P4", "P5"), tray = c("T1", "T1", "T2", "T2"))\n')
+    check_exercises(page, [
+        ("predict-the-rows-that-filter-keeps", na_field + "predicted <- 4\npredicted",
+         "NA < 30 is NA, not TRUE, so filter() drops that row.",
+         na_field + "predicted <- 3\npredicted",
+         "Correct: P2, P4 and P5. The missing value is dropped, because NA < 30 is not TRUE."),
+        ("fix-the-order-of-case_when",
+         sizes + '    d21 >= 25 ~ "medium",\n    d21 >= 40 ~ "large",\n    .default = "small"\n  )) |>\n  pull(size)',
+         "P1 should be large. Which condition does 41 meet first?",
+         sizes + '    d21 >= 40 ~ "large",\n    d21 >= 25 ~ "medium",\n    .default = "small"\n  )) |>\n  pull(size)',
+         "Correct: with the large class first, 41 mm no longer stops at the medium condition."),
+        ("predict-the-rows-after-a-join", visits + "predicted <- 6\npredicted",
+         "A join does not keep the row count when a key is duplicated. Count the matches of each visit.",
+         visits + "predicted <- 8\npredicted",
+         "Correct: 8 rows. Both visits of B were duplicated, and the join warns about a many-to-many relationship."),
+        ("find-the-plant-without-a-tray", trays + 'left_join(field, trays, by = "plant")',
+         "Expect one row, P3, and no tray column: anti_join() keeps the unmatched rows of the first table.",
+         trays + 'anti_join(field, trays, by = "plant")', "Correct: P3 was measured but has no tray."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Cold response in an expression array").click()
+    downloaded = download_starter(page, base, "cold-expression-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "cold-expression", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

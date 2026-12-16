@@ -73,7 +73,22 @@ website:
                 href: lessons/03-functions-testing/slides.qmd
       - section: Data analysis
         contents:
-          - auto: "lessons/*0[4-6]-*.qmd"
+          - section: "Tidy data and the tidyverse"
+            href: lessons/04-data-wrangling.qmd
+            contents:
+              - text: Concepts
+                href: lessons/04-data-wrangling/concepts.qmd
+              - text: Practice
+                href: exercises/wrangling-checks.qmd
+              - text: Case study
+                href: lessons/04-data-wrangling/case-study.qmd
+              - text: Assignment
+                href: lessons/04-data-wrangling/assignment.qmd
+              - text: Summary
+                href: lessons/04-data-wrangling/summary.qmd
+              - text: Slides
+                href: lessons/04-data-wrangling/slides.qmd
+          - auto: "lessons/*0[5-6]-*.qmd"
       - section: Bioinformatics and scientific workflows
         contents:
           - auto: "lessons/*0[7-9]-*.qmd"

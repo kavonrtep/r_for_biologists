@@ -492,7 +492,7 @@ tapply(root_mm, genotype, mean)
 mapply(function(n, total) n / total * 100, c(44, 49, 8), c(50, 50, 50))
 ```
 
-In module 4 you will meet the tidyverse equivalents, grouped `summarise()` and `across()` in dplyr and `map()` in purrr. They do the same jobs with a more consistent syntax and are the preferred style from then on. The idea, "apply one function to each element, row or group", is the same.
+In module 4 you will meet the tidyverse equivalents, grouped `summarise()` and `across()` in dplyr; `map()` from purrr follows in the extension module on functional programming. They do the same jobs with a more consistent syntax and are the preferred style from then on. The idea, "apply one function to each element, row or group", is the same.
 
 ## Applying functions to expression data
 

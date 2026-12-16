@@ -1,0 +1,288 @@
+---
+title: "Tidy data and the tidyverse"
+subtitle: "Module 4 · R for Biologists"
+description: "Class slides for module 4: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    footer: "[Module 4](../04-data-wrangling.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+```{r}
+#| include: false
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(stringr)
+})
+field <- tibble(
+  plant     = c("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"),
+  genotype  = rep(c("Col-0", "aba2"), each = 4),
+  treatment = rep(c("control", "drought"), times = 4),
+  d07 = c(12, 11, 13, 12,  9, 10, 10,  9),
+  d14 = c(25, 21, 27, 22, 19, 16, 20, 15),
+  d21 = c(41, 29, 44, 31, 33, 19, NA, 18)
+)
+```
+
+## Today's question
+
+**Which plants were measured at which visit, and does joining to metadata change the row count?**
+
+```{r}
+#| echo: false
+field
+```
+
+. . .
+
+What is **one row** of this table? By the end: one row per plant and day, joined to plant and genotype tables, with a check of the row count after every step.
+
+## Plan for today
+
+1. Clone the `04-cold-expression` repository; questions on module 3 (10 min)
+2. Key ideas: predict, then run (30 min)
+3. Practice exercises (15 min)
+4. Case study in pairs: does drought slow growth more in ABA mutants? (25 min)
+5. Discussion: which checks would you keep in every script? (10 min)
+
+::: {.notes}
+Students read the Concepts guide before class. Spend the time on the predictions, especially the row counts.
+:::
+
+# Tidy data
+
+## Wide and long
+
+```{r}
+growth <- field |>
+  pivot_longer(c(d07, d14, d21), names_to = "day", names_prefix = "d",
+               names_transform = as.integer, values_to = "width_mm")
+nrow(field); nrow(growth)
+```
+
+- **Tidy:** each variable a column, each observation a row
+- Long: 8 plants × 3 days = 24 rows, identified by **plant and day**
+
+## Long data plot easily
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.2
+#| echo: false
+par(mar = c(4, 4, 1, 1))
+plot(width_mm ~ day, data = growth, type = "n", xlab = "Day", ylab = "Rosette width (mm)")
+for (p in unique(growth$plant)) {
+  one <- filter(growth, plant == p)
+  lines(one$day, one$width_mm, type = "b", pch = 19,
+        col = if (one$treatment[1] == "drought") "darkorange" else "steelblue")
+}
+legend("topleft", c("control", "drought"), col = c("steelblue", "darkorange"), lwd = 2, bty = "n")
+```
+
+One line per plant. Why does one line stop at day 14?
+
+# Verbs
+
+## A pipeline reads like a recipe
+
+```{r}
+field |>
+  filter(treatment == "drought") |>
+  mutate(gain = d21 - d07) |>
+  select(plant, genotype, gain)
+```
+
+Take `field`, **then** keep drought plants, **then** add a column, **then** keep three columns.
+
+## Predict: `filter()` and `NA`
+
+```{r}
+#| eval: false
+field |> filter(d21 > 30) |> nrow()
+field |> filter(!(d21 > 30)) |> nrow()
+```
+
+. . .
+
+```{r}
+#| echo: false
+field |> filter(d21 > 30) |> nrow()
+field |> filter(!(d21 > 30)) |> nrow()
+```
+
+4 + 3 = 7, not 8. **P7 is in neither**: `filter()` keeps only rows where the condition is `TRUE`.
+
+## Predict: `case_when()` order
+
+```{r}
+#| eval: false
+field |>
+  mutate(size = case_when(d21 >= 25 ~ "medium",
+                          d21 >= 40 ~ "large",
+                          .default = "small")) |>
+  count(size)
+```
+
+. . .
+
+```{r}
+#| echo: false
+field |>
+  mutate(size = case_when(d21 >= 25 ~ "medium",
+                          d21 >= 40 ~ "large",
+                          .default = "small")) |>
+  count(size)
+```
+
+No "large" at all, and P7 is "small". First `TRUE` wins: put the specific condition first, and handle `NA` explicitly.
+
+# Groups
+
+## One row per group
+
+```{r}
+growth |>
+  filter(day == 21) |>
+  summarise(plants = n(), measured = sum(!is.na(width_mm)),
+            mean_width = mean(width_mm, na.rm = TRUE), .by = c(genotype, treatment))
+```
+
+**Report the number behind each mean.** The aba2 control "mean" is one plant.
+
+## Predict: grouped `mutate()`
+
+```{r}
+#| eval: false
+growth |>
+  mutate(relative = width_mm / first(width_mm), .by = plant) |>
+  filter(plant == "P2")
+```
+
+How many rows? What is `relative` on day 21?
+
+. . .
+
+```{r}
+#| echo: false
+growth |>
+  mutate(relative = width_mm / first(width_mm), .by = plant) |>
+  filter(plant == "P2")
+```
+
+`mutate()` keeps every row; `first()` is P2's own day-7 width.
+
+# Joins
+
+## Check the keys first
+
+```{r}
+trays <- tibble(plant = c("P1", "P2", "P3", "P4", "P5", "P6", "P8", "P9"),
+                tray  = c("T1", "T1", "T1", "T2", "T2", "T2", "T3", "T3"))
+anti_join(field, trays, by = "plant") |> pull(plant)
+anti_join(trays, field, by = "plant") |> pull(plant)
+```
+
+- `left_join()`: P7 gets `tray = NA`
+- `inner_join()`: P7 **disappears**, silently
+
+## Predict: a duplicated key {.smaller}
+
+```{r}
+genotypes <- tibble(genotype = c("Col-0", "aba2", "aba2"),
+                    seed_lot = c("C25", "A24", "A25"))
+```
+
+`growth` has 24 rows. How many after `left_join(growth, genotypes, by = "genotype")`?
+
+. . .
+
+```{r}
+#| warning: false
+joined <- left_join(growth, genotypes, by = "genotype")
+nrow(joined)
+joined |> filter(day == 21) |>
+  summarise(n = n(), mean = mean(width_mm, na.rm = TRUE), .by = genotype)
+```
+
+Means unchanged, **counts doubled**. `relationship = "many-to-one"` stops it.
+
+# Text
+
+## Keys that look the same
+
+```{r}
+ids <- c("p01", " P02", "P03 ")
+ids == "P01"
+str_to_upper(str_trim(ids))
+```
+
+```{r}
+probes <- c("AFFX-BioB-5_at", "P0012_at", "P0099_AFFX_at")
+str_detect(probes, "AFFX")
+str_detect(probes, "^AFFX")
+```
+
+Test a pattern on examples that should **and should not** match.
+
+# Case study
+
+## Does drought slow growth more in ABA mutants?
+
+48 plants, 4 genotypes, control and drought, rosette area on 5 dates.
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.4
+suppressPackageStartupMessages(library(readr))
+areas <- read_csv("data/rosette_areas.csv", show_col_types = FALSE) |>
+  mutate(plant = str_to_upper(plant)) |>
+  pivot_longer(starts_with("area_"), names_to = "date", names_prefix = "area_", values_to = "area") |>
+  mutate(day = as.integer(as.Date(date) - as.Date("2026-02-23"))) |>
+  left_join(read_csv("data/plants.csv", show_col_types = FALSE), by = "plant")
+par(mfrow = c(1, 4), mar = c(4, 4, 2, 0.5))
+for (g in c("Col-0", "aba2", "nced3", "ost1")) {
+  one <- filter(areas, genotype == g)
+  plot(area ~ day, data = one, type = "n", main = g, ylim = c(0, max(areas$area, na.rm = TRUE)),
+       xlab = "Day", ylab = if (g == "Col-0") "Rosette area (mm²)" else "")
+  for (p in unique(one$plant)) {
+    pl <- filter(one, plant == p)
+    lines(pl$day, pl$area, col = if (pl$treatment[1] == "drought") "darkorange" else "steelblue")
+  }
+}
+```
+
+Three plant codes that do not match, a genotype listed twice, two plants that died. Work in pairs through the [case study](case-study.qmd).
+
+## Discussion
+
+- The duplicated *nced3* row changed no mean. Why fix it?
+- Which three checks would you put into **every** script that joins tables?
+- An assistant writes your pipeline and it runs. What do you check before you trust it?
+
+. . .
+
+A plausible result is not evidence. **Row counts** are.
+
+# Before next week
+
+## Assignment and preparation
+
+- Finish the [practice exercises](../../exercises/wrangling-checks.qmd)
+- [Assignment](assignment.qmd): cold response in an expression array. Tidy 12 signal and 12 call columns, join samples and annotation, check the CBF and COR markers
+
+```bash
+git add scripts/cold.R notes.md results
+git commit -m "Find cold-responsive genes"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 5](../05-visualization.qmd): scientific graphics with ggplot2. Read its guide before class.

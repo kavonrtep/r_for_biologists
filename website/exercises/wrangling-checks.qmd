@@ -1,0 +1,680 @@
+---
+title: "Module 4 practice: tidy tables, groups, pivots and joins"
+exercise_id: wrangling-checks
+lesson_id: data-wrangling
+objectives:
+  - "Write a pipeline of dplyr verbs and predict what each step does to the rows"
+  - "Choose rows and columns, and add columns with if_else() and case_when()"
+  - "Summarise by group, reporting the number of observations behind each mean"
+  - "Reshape between wide and long tables and split packed column values"
+  - "Check join keys with anti_join() and predict the row count of a join"
+  - "Clean identifiers with stringr and match text with regular expressions"
+minutes: 45
+difficulty: introductory
+assistance_mode: manual
+runtime: browser
+status: ready
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - tidyr
+    - stringr
+    - lubridate
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [module 4 Concepts guide](../lessons/04-data-wrangling/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them.
+
+The page loads `dplyr`, `tidyr`, `stringr` and `lubridate` when it starts, which takes a little while. Each exercise creates its own small table, so you can do them in any order. Before you run anything, predict how many rows the result will have. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
+
+## Rewrite nested calls as a pipeline
+
+*Write · pipes.* The nested call `round(sqrt(mean(x)), 2)` is read from the inside out. Complete the pipeline so that it computes the same value, read from left to right.
+
+```{webr}
+#| exercise: pipe_rewrite
+x <- c(16, 25, 36, 49)
+x |> mean() |> ______ |> round(2)
+```
+
+::: {.hint exercise="pipe_rewrite"}
+Each step receives the result of the previous one as its first argument. Which function comes between `mean()` and `round()` in the nested version?
+:::
+
+```{webr}
+#| exercise: pipe_rewrite
+#| check: true
+ok <- isTRUE(all.equal(.result, round(sqrt(mean(c(16, 25, 36, 49))), 2)))
+list(correct = ok, message = if (ok) "Correct: the steps run in the order you read them." else "The result should be the square root of the mean, rounded to two decimals: 5.66.")
+```
+
+```{webr}
+#| exercise: pipe_rewrite
+#| solution: true
+x <- c(16, 25, 36, 49)
+x |> mean() |> sqrt() |> round(2)
+```
+
+## Choose columns with a helper
+
+*Write · select.* Keep the `plant` column and every measurement column, without typing their names one by one. All measurement columns start with `d`.
+
+```{webr}
+#| exercise: select_helpers
+field <- tibble(plant = c("P1", "P2"), genotype = c("Col-0", "aba2"),
+                d07 = c(12, 9), d14 = c(25, 19), d21 = c(41, 33))
+field |> select(plant, ______)
+```
+
+::: {.hint exercise="select_helpers"}
+`starts_with()` chooses columns by the beginning of their name.
+:::
+
+```{webr}
+#| exercise: select_helpers
+#| check: true
+ok <- is.data.frame(.result) && identical(names(.result), c("plant", "d07", "d14", "d21"))
+list(correct = ok, message = if (ok) "Correct: one helper chooses all three day columns." else "Expect the columns plant, d07, d14 and d21, in that order.")
+```
+
+```{webr}
+#| exercise: select_helpers
+#| solution: true
+field <- tibble(plant = c("P1", "P2"), genotype = c("Col-0", "aba2"),
+                d07 = c(12, 9), d14 = c(25, 19), d21 = c(41, 33))
+field |> select(plant, starts_with("d"))
+```
+
+## Keep rows that meet two conditions
+
+*Write · filter.* Keep the drought plants whose day-14 width is at least 20 mm.
+
+```{webr}
+#| exercise: filter_two
+field <- tibble(plant = c("P1", "P2", "P3", "P4"),
+                treatment = c("control", "drought", "drought", "drought"),
+                d14 = c(25, 21, 16, 20))
+field |> filter(treatment == "drought", ______)
+```
+
+::: {.hint exercise="filter_two"}
+Conditions separated by a comma must all be TRUE. "At least 20" includes 20.
+:::
+
+```{webr}
+#| exercise: filter_two
+#| check: true
+ok <- is.data.frame(.result) && identical(.result$plant, c("P2", "P4"))
+list(correct = ok, message = if (ok) "Correct: P2 and P4. P1 is a control plant and P3 is below 20 mm." else "Expect P2 and P4: P4 has exactly 20 mm, which counts as at least 20.")
+```
+
+```{webr}
+#| exercise: filter_two
+#| solution: true
+field <- tibble(plant = c("P1", "P2", "P3", "P4"),
+                treatment = c("control", "drought", "drought", "drought"),
+                d14 = c(25, 21, 16, 20))
+field |> filter(treatment == "drought", d14 >= 20)
+```
+
+## Predict the rows that filter keeps
+
+*Predict · filter and NA.* Five plants, one of them not measured on day 21. How many rows does `filter(field, d21 < 30)` return? Work it out by hand, then write the number.
+
+```{webr}
+#| exercise: filter_na
+field <- tibble(plant = c("P1", "P2", "P3", "P4", "P5"),
+                d21 = c(41, 29, NA, 19, 18))
+predicted <- ______
+predicted
+```
+
+::: {.hint exercise="filter_na"}
+NA < 30 is NA, not TRUE. Which rows does filter() keep?
+:::
+
+```{webr}
+#| exercise: filter_na
+#| check: true
+ok <- identical(as.numeric(.result), 3)
+msg <- if (ok) "Correct: P2, P4 and P5. The missing value is dropped, because NA < 30 is not TRUE." else if (identical(as.numeric(.result), 4)) "NA < 30 is NA, not TRUE, so filter() drops that row." else "Count the known values below 30."
+list(correct = ok, message = msg)
+```
+
+```{webr}
+#| exercise: filter_na
+#| solution: true
+field <- tibble(plant = c("P1", "P2", "P3", "P4", "P5"),
+                d21 = c(41, 29, NA, 19, 18))
+predicted <- 3
+predicted
+```
+
+## Keep the missing values on purpose
+
+*Write · filter and NA.* Keep the plants that are larger than 30 mm **or** were not measured, so that the missing plant is not lost silently.
+
+```{webr}
+#| exercise: keep_missing
+field <- tibble(plant = c("P1", "P2", "P3", "P4"), d21 = c(41, 29, NA, 33))
+field |> filter(d21 > 30 | ______)
+```
+
+::: {.hint exercise="keep_missing"}
+`is.na()` is TRUE for a missing value.
+:::
+
+```{webr}
+#| exercise: keep_missing
+#| check: true
+ok <- is.data.frame(.result) && identical(.result$plant, c("P1", "P3", "P4"))
+list(correct = ok, message = if (ok) "Correct: the unmeasured plant P3 is kept explicitly." else "Expect P1, P3 and P4: the two large plants and the unmeasured one.")
+```
+
+```{webr}
+#| exercise: keep_missing
+#| solution: true
+field <- tibble(plant = c("P1", "P2", "P3", "P4"), d21 = c(41, 29, NA, 33))
+field |> filter(d21 > 30 | is.na(d21))
+```
+
+## Fix the order of case_when
+
+*Debug · case_when.* The size classes are wrong: P1 (41 mm) should be `"large"`, but the code calls it `"medium"`. Reorder the conditions so that every plant gets the right class.
+
+```{webr}
+#| exercise: case_order
+field <- tibble(plant = c("P1", "P2", "P3"), d21 = c(41, 29, 19))
+field |>
+  mutate(size = case_when(
+    d21 >= 25 ~ "medium",
+    d21 >= 40 ~ "large",
+    .default = "small"
+  )) |>
+  pull(size)
+```
+
+::: {.hint exercise="case_order"}
+The first condition that is TRUE wins, and 41 is also at least 25. Put the most specific condition first.
+:::
+
+```{webr}
+#| exercise: case_order
+#| check: true
+ok <- identical(.result, c("large", "medium", "small"))
+list(correct = ok, message = if (ok) "Correct: with the large class first, 41 mm no longer stops at the medium condition." else "P1 should be large. Which condition does 41 meet first?")
+```
+
+```{webr}
+#| exercise: case_order
+#| solution: true
+field <- tibble(plant = c("P1", "P2", "P3"), d21 = c(41, 29, 19))
+field |>
+  mutate(size = case_when(
+    d21 >= 40 ~ "large",
+    d21 >= 25 ~ "medium",
+    .default = "small"
+  )) |>
+  pull(size)
+```
+
+## Count the design
+
+*Write · count.* Check the experimental design: count the plants for each combination of genotype and treatment.
+
+```{webr}
+#| exercise: count_design
+plants <- tibble(plant = paste0("P", 1:6),
+                 genotype = c("Col-0", "Col-0", "Col-0", "aba2", "aba2", "aba2"),
+                 treatment = c("control", "drought", "drought", "control", "control", "drought"))
+plants |> count(______)
+```
+
+::: {.hint exercise="count_design"}
+`count()` takes the columns whose combinations it should count, separated by commas.
+:::
+
+```{webr}
+#| exercise: count_design
+#| check: true
+ok <- is.data.frame(.result) && nrow(.result) == 4 && all(c("genotype", "treatment", "n") %in% names(.result)) && identical(sort(.result$n), c(1L, 1L, 2L, 2L))
+list(correct = ok, message = if (ok) "Correct: four combinations, and the design is unbalanced (1 or 2 plants each)." else "Count by both genotype and treatment: expect four rows.")
+```
+
+```{webr}
+#| exercise: count_design
+#| solution: true
+plants <- tibble(plant = paste0("P", 1:6),
+                 genotype = c("Col-0", "Col-0", "Col-0", "aba2", "aba2", "aba2"),
+                 treatment = c("control", "drought", "drought", "control", "control", "drought"))
+plants |> count(genotype, treatment)
+```
+
+## A mean for each genotype
+
+*Write · group summaries.* Compute the mean day-14 width for each genotype.
+
+```{webr}
+#| exercise: group_mean
+field <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2"), d14 = c(25, 21, 19, 16))
+field |> summarise(mean_d14 = ______, .by = genotype)
+```
+
+::: {.hint exercise="group_mean"}
+Inside summarise(), a function of a column is computed once per group.
+:::
+
+```{webr}
+#| exercise: group_mean
+#| check: true
+ok <- is.data.frame(.result) && nrow(.result) == 2 && isTRUE(all.equal(.result$mean_d14[match(c("Col-0", "aba2"), .result$genotype)], c(23, 17.5)))
+list(correct = ok, message = if (ok) "Correct: 23 mm for Col-0 and 17.5 mm for aba2." else "Expect one row per genotype: 23 for Col-0 and 17.5 for aba2.")
+```
+
+```{webr}
+#| exercise: group_mean
+#| solution: true
+field <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2"), d14 = c(25, 21, 19, 16))
+field |> summarise(mean_d14 = mean(d14), .by = genotype)
+```
+
+## Count the measurements behind each mean
+
+*Write · group summaries and NA.* `n()` counts rows, including plants without a measurement. Count only the plants that were actually measured on day 21 in each genotype.
+
+```{webr}
+#| exercise: count_measured
+field <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2", "aba2"),
+                d21 = c(41, 44, 33, NA, 19))
+field |> summarise(plants = n(), measured = sum(______), .by = genotype)
+```
+
+::: {.hint exercise="count_measured"}
+`sum()` of a logical vector counts the TRUE values. Which test is TRUE for a value that is present?
+:::
+
+```{webr}
+#| exercise: count_measured
+#| check: true
+ok <- is.data.frame(.result) && identical(as.integer(.result$measured[match(c("Col-0", "aba2"), .result$genotype)]), c(2L, 2L))
+list(correct = ok, message = if (ok) "Correct: aba2 has three plants, but only two measurements." else "Expect 2 measured plants in each genotype: aba2 has one NA.")
+```
+
+```{webr}
+#| exercise: count_measured
+#| solution: true
+field <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2", "aba2"),
+                d21 = c(41, 44, 33, NA, 19))
+field |> summarise(plants = n(), measured = sum(!is.na(d21)), .by = genotype)
+```
+
+## Size relative to each plant's first measurement
+
+*Write · grouped mutate.* Divide each width by the first width **of the same plant**. Name the grouping column.
+
+```{webr}
+#| exercise: grouped_mutate
+growth <- tibble(plant = c("P1", "P1", "P1", "P2", "P2", "P2"),
+                 day = c(7, 14, 21, 7, 14, 21),
+                 width = c(10, 20, 40, 8, 12, 16))
+growth |> mutate(relative = width / first(width), .by = ______) |> pull(relative)
+```
+
+::: {.hint exercise="grouped_mutate"}
+Without grouping, first(width) is the first value of the whole table, P1's 10, for every row.
+:::
+
+```{webr}
+#| exercise: grouped_mutate
+#| check: true
+ok <- isTRUE(all.equal(.result, c(1, 2, 4, 1, 1.5, 2)))
+list(correct = ok, message = if (ok) "Correct: P2 is compared with its own first width, 8 mm." else "Expect 1, 2, 4 for P1 and 1, 1.5, 2 for P2. Group by plant.")
+```
+
+```{webr}
+#| exercise: grouped_mutate
+#| solution: true
+growth <- tibble(plant = c("P1", "P1", "P1", "P2", "P2", "P2"),
+                 day = c(7, 14, 21, 7, 14, 21),
+                 width = c(10, 20, 40, 8, 12, 16))
+growth |> mutate(relative = width / first(width), .by = plant) |> pull(relative)
+```
+
+## Make a wide table long
+
+*Write · pivot_longer.* Turn the three day columns into rows, with the column names in `day` and the values in `width`. Predict the number of rows first.
+
+```{webr}
+#| exercise: pivot_long
+field <- tibble(plant = c("P1", "P2", "P3", "P4"),
+                d07 = c(12, 11, 13, 12), d14 = c(25, 21, 27, 22), d21 = c(41, 29, 44, 31))
+field |> pivot_longer(______, names_to = "day", values_to = "width")
+```
+
+::: {.hint exercise="pivot_long"}
+The first argument after the data says which columns to gather, for example with a helper.
+:::
+
+```{webr}
+#| exercise: pivot_long
+#| check: true
+ok <- is.data.frame(.result) && nrow(.result) == 12 && identical(names(.result), c("plant", "day", "width"))
+list(correct = ok, message = if (ok) "Correct: 4 plants × 3 days = 12 rows, each identified by plant and day." else "Expect 12 rows with the columns plant, day and width. Gather only the three day columns.")
+```
+
+```{webr}
+#| exercise: pivot_long
+#| solution: true
+field <- tibble(plant = c("P1", "P2", "P3", "P4"),
+                d07 = c(12, 11, 13, 12), d14 = c(25, 21, 27, 22), d21 = c(41, 29, 44, 31))
+field |> pivot_longer(starts_with("d"), names_to = "day", values_to = "width")
+```
+
+## Put two treatments side by side
+
+*Write · pivot_wider.* Spread the means so that each genotype has one row, with a `control` and a `drought` column, then compute the difference.
+
+```{webr}
+#| exercise: pivot_wide
+means <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2"),
+                treatment = c("control", "drought", "control", "drought"),
+                mean_width = c(42.5, 30, 33, 18.5))
+means |>
+  pivot_wider(names_from = ______, values_from = mean_width) |>
+  mutate(difference = control - drought)
+```
+
+::: {.hint exercise="pivot_wide"}
+The new column names come from the values of one column. Which column holds "control" and "drought"?
+:::
+
+```{webr}
+#| exercise: pivot_wide
+#| check: true
+ok <- is.data.frame(.result) && "difference" %in% names(.result) && isTRUE(all.equal(.result$difference[match(c("Col-0", "aba2"), .result$genotype)], c(12.5, 14.5)))
+list(correct = ok, message = if (ok) "Correct: one row per genotype, with drought 12.5 mm and 14.5 mm smaller." else "Take the new column names from treatment. Expect differences of 12.5 and 14.5.")
+```
+
+```{webr}
+#| exercise: pivot_wide
+#| solution: true
+means <- tibble(genotype = c("Col-0", "Col-0", "aba2", "aba2"),
+                treatment = c("control", "drought", "control", "drought"),
+                mean_width = c(42.5, 30, 33, 18.5))
+means |>
+  pivot_wider(names_from = treatment, values_from = mean_width) |>
+  mutate(difference = control - drought)
+```
+
+## Split a sample name into its parts
+
+*Write · separate_wider_delim.* The sample names pack condition, time and replicate into one string. Split them at the right character.
+
+```{webr}
+#| exercise: split_names
+samples <- tibble(sample = c("cold_6h_r1", "cold_24h_r2", "control_6h_r3"))
+samples |> separate_wider_delim(sample, delim = ______, names = c("condition", "time", "replicate"))
+```
+
+::: {.hint exercise="split_names"}
+The delimiter is the character that separates the parts, given as a string.
+:::
+
+```{webr}
+#| exercise: split_names
+#| check: true
+ok <- is.data.frame(.result) && identical(.result$time, c("6h", "24h", "6h")) && identical(.result$condition, c("cold", "cold", "control"))
+list(correct = ok, message = if (ok) "Correct: three columns, one variable each." else "Split at the underscore: expect condition, time and replicate columns.")
+```
+
+```{webr}
+#| exercise: split_names
+#| solution: true
+samples <- tibble(sample = c("cold_6h_r1", "cold_24h_r2", "control_6h_r3"))
+samples |> separate_wider_delim(sample, delim = "_", names = c("condition", "time", "replicate"))
+```
+
+## Find the plant without a tray
+
+*Write · anti_join.* Before joining, find the measured plants that have no entry in the tray table. Choose the join that returns exactly those rows.
+
+```{webr}
+#| exercise: find_unmatched
+field <- tibble(plant = c("P1", "P2", "P3", "P4"), d21 = c(41, 29, 44, 31))
+trays <- tibble(plant = c("P1", "P2", "P4", "P5"), tray = c("T1", "T1", "T2", "T2"))
+______(field, trays, by = "plant")
+```
+
+::: {.hint exercise="find_unmatched"}
+One join keeps the rows of the first table that have no match in the second.
+:::
+
+```{webr}
+#| exercise: find_unmatched
+#| check: true
+ok <- is.data.frame(.result) && identical(.result$plant, "P3") && !"tray" %in% names(.result)
+list(correct = ok, message = if (ok) "Correct: P3 was measured but has no tray." else "Expect one row, P3, and no tray column: anti_join() keeps the unmatched rows of the first table.")
+```
+
+```{webr}
+#| exercise: find_unmatched
+#| solution: true
+field <- tibble(plant = c("P1", "P2", "P3", "P4"), d21 = c(41, 29, 44, 31))
+trays <- tibble(plant = c("P1", "P2", "P4", "P5"), tray = c("T1", "T1", "T2", "T2"))
+anti_join(field, trays, by = "plant")
+```
+
+## Predict the rows after a join
+
+*Predict · join cardinality.* Each of three plants was measured twice. In the plant sheet, plant B was entered twice by mistake. How many rows does the left join return? Work it out by hand, then write the number.
+
+```{webr}
+#| exercise: join_rows
+visits <- tibble(plant = c("A", "A", "B", "B", "C", "C"), day = c(7, 14, 7, 14, 7, 14))
+sheet <- tibble(plant = c("A", "B", "B", "C"), genotype = c("Col-0", "aba2", "aba2", "Col-0"))
+predicted <- ______
+predicted
+```
+
+::: {.hint exercise="join_rows"}
+Each visit of B matches two rows of the sheet, so it appears twice in the result.
+:::
+
+```{webr}
+#| exercise: join_rows
+#| check: true
+ok <- identical(as.numeric(.result), 8)
+msg <- if (ok) "Correct: 8 rows. Both visits of B were duplicated, and the join warns about a many-to-many relationship." else if (identical(as.numeric(.result), 6)) "A join does not keep the row count when a key is duplicated. Count the matches of each visit." else "Count, for each visit, how many sheet rows have the same plant."
+list(correct = ok, message = msg)
+```
+
+```{webr}
+#| exercise: join_rows
+#| solution: true
+visits <- tibble(plant = c("A", "A", "B", "B", "C", "C"), day = c(7, 14, 7, 14, 7, 14))
+sheet <- tibble(plant = c("A", "B", "B", "C"), genotype = c("Col-0", "aba2", "aba2", "Col-0"))
+predicted <- 8
+predicted
+```
+
+## Remove the duplicated key
+
+*Write · distinct and joins.* Fix the sheet from the previous exercise so that each plant appears once, then join. The result must keep the six visits.
+
+```{webr}
+#| exercise: dedupe_key
+visits <- tibble(plant = c("A", "A", "B", "B", "C", "C"), day = c(7, 14, 7, 14, 7, 14))
+sheet <- tibble(plant = c("A", "B", "B", "C"), genotype = c("Col-0", "aba2", "aba2", "Col-0"))
+sheet_ok <- sheet |> ______
+visits |> left_join(sheet_ok, by = "plant", relationship = "many-to-one") |> nrow()
+```
+
+::: {.hint exercise="dedupe_key"}
+The two rows for B are identical. One verb keeps only unique rows.
+:::
+
+```{webr}
+#| exercise: dedupe_key
+#| check: true
+ok <- identical(as.integer(.result), 6L)
+list(correct = ok, message = if (ok) "Correct: six visits in, six rows out, and the relationship check passes." else "Expect 6 rows: remove the repeated row for B before joining.")
+```
+
+```{webr}
+#| exercise: dedupe_key
+#| solution: true
+visits <- tibble(plant = c("A", "A", "B", "B", "C", "C"), day = c(7, 14, 7, 14, 7, 14))
+sheet <- tibble(plant = c("A", "B", "B", "C"), genotype = c("Col-0", "aba2", "aba2", "Col-0"))
+sheet_ok <- sheet |> distinct()
+visits |> left_join(sheet_ok, by = "plant", relationship = "many-to-one") |> nrow()
+```
+
+## Clean inconsistent identifiers
+
+*Write · stringr.* The field log contains the same plant codes typed in different ways. Make them match the plant sheet, which uses `P01`, `P02` and `P03`.
+
+```{webr}
+#| exercise: clean_ids
+ids <- c("p01", " P02", "P03 ")
+str_to_upper(______)
+```
+
+::: {.hint exercise="clean_ids"}
+Two problems: lower case and spaces at the ends. One function removes the spaces.
+:::
+
+```{webr}
+#| exercise: clean_ids
+#| check: true
+ok <- identical(.result, c("P01", "P02", "P03"))
+list(correct = ok, message = if (ok) "Correct: the codes now match the plant sheet." else "Expect P01, P02 and P03, with no spaces. Remove the spaces with str_trim().")
+```
+
+```{webr}
+#| exercise: clean_ids
+#| solution: true
+ids <- c("p01", " P02", "P03 ")
+str_to_upper(str_trim(ids))
+```
+
+## Anchor a pattern
+
+*Write · regular expressions.* Flag the control probes, whose names **start** with `AFFX`. The third probe is a gene probe whose name merely contains `AFFX`, so it must not be flagged.
+
+```{webr}
+#| exercise: anchor_pattern
+probes <- c("AFFX-BioB-5_at", "P0012_at", "P0099_AFFX_at", "AFFX-Actin-3_at")
+str_detect(probes, "______")
+```
+
+::: {.hint exercise="anchor_pattern"}
+In a regular expression, ^ matches the start of the string.
+:::
+
+```{webr}
+#| exercise: anchor_pattern
+#| check: true
+ok <- identical(.result, c(TRUE, FALSE, FALSE, TRUE))
+list(correct = ok, message = if (ok) "Correct: the anchor excludes the gene probe that has AFFX in the middle." else "Expect TRUE, FALSE, FALSE, TRUE. Anchor the pattern at the start with ^.")
+```
+
+```{webr}
+#| exercise: anchor_pattern
+#| solution: true
+probes <- c("AFFX-BioB-5_at", "P0012_at", "P0099_AFFX_at", "AFFX-Actin-3_at")
+str_detect(probes, "^AFFX")
+```
+
+## Days after sowing
+
+*Write · dates.* The plants were sown on 23 February 2026. Convert the imaging dates to days after sowing, as whole numbers.
+
+```{webr}
+#| exercise: days_after
+imaged <- c("2026-03-09", "2026-03-13", "2026-03-25")
+as.integer(ymd(imaged) - ______)
+```
+
+::: {.hint exercise="days_after"}
+Subtract a date, not a string: read the sowing date with ymd() too.
+:::
+
+```{webr}
+#| exercise: days_after
+#| check: true
+ok <- identical(.result, c(14L, 18L, 30L))
+list(correct = ok, message = if (ok) "Correct: days 14, 18 and 30." else "Expect 14, 18 and 30. Subtract ymd(\"2026-02-23\").")
+```
+
+```{webr}
+#| exercise: days_after
+#| solution: true
+imaged <- c("2026-03-09", "2026-03-13", "2026-03-25")
+as.integer(ymd(imaged) - ymd("2026-02-23"))
+```
+
+## Translate a filter into base R
+
+*Write · base R equivalents.* Complete the base R version of `filter(field, d21 > 30)$plant`. It must not return a row of `NA`s for the unmeasured plant.
+
+```{webr}
+#| exercise: base_filter
+field <- data.frame(plant = c("P1", "P2", "P3", "P4"), d21 = c(41, 29, NA, 33))
+field[which(______), "plant"]
+```
+
+::: {.hint exercise="base_filter"}
+In base R a column is field$d21. which() turns the comparison into positions and drops the NA.
+:::
+
+```{webr}
+#| exercise: base_filter
+#| check: true
+ok <- identical(.result, c("P1", "P4"))
+list(correct = ok, message = if (ok) "Correct: the same plants as filter(), without an NA row." else "Expect P1 and P4. Compare field$d21 with 30 inside which().")
+```
+
+```{webr}
+#| exercise: base_filter
+#| solution: true
+field <- data.frame(plant = c("P1", "P2", "P3", "P4"), d21 = c(41, 29, NA, 33))
+field[which(field$d21 > 30), "plant"]
+```
+
+## Investigate: what does a duplicated key do to a summary?
+
+*Investigate · joins. Not graded.* Run the code. The join duplicates plant B. Which numbers in the summary change, and which do not? Then add `relationship = "many-to-one"` to the join and run it again. Finally, replace B's second genotype with `"Col-0"`: what happens to the group sizes now?
+
+```{webr}
+visits <- tibble(plant = c("A", "A", "B", "B", "C", "C"), width = c(10, 20, 9, 15, 11, 22))
+sheet <- tibble(plant = c("A", "B", "B", "C"), genotype = c("Col-0", "aba2", "aba2", "Col-0"))
+joined <- left_join(visits, sheet, by = "plant")
+joined |> summarise(rows = n(), mean_width = mean(width), .by = genotype)
+```
+
+## Local practice
+
+If the browser runtime is unavailable, do these exercises in a fresh R console after `library(dplyr); library(tidyr); library(stringr); library(lubridate)`. The inputs are the same as above.
+
+1. Rewrite `round(sqrt(mean(c(16, 25, 36, 49))), 2)` as a pipeline (expect 5.66).
+2. From a field table, keep `plant` and the columns starting with `d`; keep the drought plants with `d14 >= 20` (expect P2 and P4); predict how many rows `filter(d21 < 30)` keeps when one value is `NA` (expect 3 of 5).
+3. Classify widths 41, 29 and 19 as large, medium and small with `case_when()`, and check what happens when the medium condition comes first.
+4. Count plants by genotype and treatment; compute the mean `d14` per genotype (expect 23 and 17.5) and the number of measured plants per genotype.
+5. Compute each plant's width relative to its first measurement with `mutate(..., .by = plant)` (expect 1, 2, 4 and 1, 1.5, 2).
+6. Pivot a 4-plant table with three day columns to long (expect 12 rows), and pivot four means to one row per genotype (expect differences of 12.5 and 14.5).
+7. Split `"cold_24h_r2"` into condition, time and replicate.
+8. Find the unmatched plant with `anti_join()` (expect P3); predict the rows of a join with a duplicated key (expect 8), then fix the key with `distinct()` (expect 6).
+9. Clean `c("p01", " P02", "P03 ")`, flag names starting with `AFFX`, and convert three imaging dates to days after 23 February 2026 (expect 14, 18, 30).
+
+When you have finished, continue with the [case study](../lessons/04-data-wrangling/case-study.qmd) or go back to the [module overview](../lessons/04-data-wrangling.qmd).
