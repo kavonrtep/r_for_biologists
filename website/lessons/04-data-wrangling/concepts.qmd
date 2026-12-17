@@ -621,5 +621,5 @@ When an AI assistant writes such a pipeline for you, it will usually produce pla
 ## What to do next
 
 - Try the [practice exercises](../../exercises/wrangling-checks.qmd).
-- Work through the [case study](case-study.qmd): does drought slow rosette growth more in ABA mutants? Reshape, clean and join three tables, with a row-count check at every step.
+- Work through the [case study](case-study.qmd): which SNP goes with low expression of a gene? Reshape, clean and join three tables, with a row-count check at every step.
 - The [summary](summary.qmd) lists every verb on one page.

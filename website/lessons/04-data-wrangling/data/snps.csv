@@ -1,0 +1,7 @@
+"chrom","pos","ref","alt","gene","region"
+"Chr4",268809,"C","T","CYPT","promoter"
+"Chr4",269412,"G","A","CYPT","exon 2, synonymous"
+"Chr4",270105,"A","G","CYPT","3' UTR"
+"Chr4",270105,"A","G","asCYPT","antisense transcript"
+"Chr4",281330,"T","C","AT4G00650","intron"
+"Chr4",412004,"G","T","AT4G00990","intergenic"

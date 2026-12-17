@@ -50,7 +50,7 @@ What is **one row** of this table? By the end: one row per plant and day, joined
 1. Clone the `04-cold-expression` repository; questions on module 3 (10 min)
 2. Key ideas: predict, then run (30 min)
 3. Practice exercises (15 min)
-4. Case study in pairs: does drought slow growth more in ABA mutants? (25 min)
+4. Case study in pairs: which SNP goes with low expression of *CYPT*? (25 min)
 5. Discussion: which checks would you keep in every script? (10 min)
 
 ::: {.notes}
@@ -234,37 +234,36 @@ Test a pattern on examples that should **and should not** match.
 
 # Case study
 
-## Does drought slow growth more in ABA mutants?
+## Which SNP goes with low expression of *CYPT*?
 
-48 plants, 4 genotypes, control and drought, rosette area on 5 dates.
+48 accessions, 5 SNPs on chromosome 4, expression of one gene by qPCR.
 
 ```{r}
 #| echo: false
-#| fig-width: 10
+#| fig-width: 11
 #| fig-height: 3.4
 suppressPackageStartupMessages(library(readr))
-areas <- read_csv("data/rosette_areas.csv", show_col_types = FALSE) |>
-  mutate(plant = str_to_upper(plant)) |>
-  pivot_longer(starts_with("area_"), names_to = "date", names_prefix = "area_", values_to = "area") |>
-  mutate(day = as.integer(as.Date(date) - as.Date("2026-02-23"))) |>
-  left_join(read_csv("data/plants.csv", show_col_types = FALSE), by = "plant")
-par(mfrow = c(1, 4), mar = c(4, 4, 2, 0.5))
-for (g in c("Col-0", "aba2", "nced3", "ost1")) {
-  one <- filter(areas, genotype == g)
-  plot(area ~ day, data = one, type = "n", main = g, ylim = c(0, max(areas$area, na.rm = TRUE)),
-       xlab = "Day", ylab = if (g == "Col-0") "Rosette area (mm²)" else "")
-  for (p in unique(one$plant)) {
-    pl <- filter(one, plant == p)
-    lines(pl$day, pl$area, col = if (pl$treatment[1] == "drought") "darkorange" else "steelblue")
-  }
+snps <- read_csv("data/snps.csv", show_col_types = FALSE) |> distinct(chrom, pos, ref, alt)
+tidy <- read_csv("data/snp_calls.csv", show_col_types = FALSE) |>
+  mutate(accession = str_to_upper(accession)) |>
+  pivot_longer(starts_with("snp_"), names_to = c("chrom", "pos"), names_prefix = "snp_",
+               names_sep = "_", names_transform = list(pos = as.integer), values_to = "call") |>
+  left_join(read_csv("data/accessions.csv", show_col_types = FALSE), by = "accession") |>
+  left_join(snps, by = c("chrom", "pos")) |>
+  mutate(allele = factor(case_when(call == ref ~ "ref", call == alt ~ "alt"), levels = c("ref", "alt")))
+par(mfrow = c(1, 5), mar = c(4, 4, 2, 0.5))
+for (p in sort(unique(tidy$pos))) {
+  stripchart(cypt_log2 ~ allele, data = filter(tidy, pos == p, !is.na(allele)), vertical = TRUE,
+             method = "jitter", pch = 19, col = "grey30", main = p, ylim = range(tidy$cypt_log2),
+             ylab = if (p == min(tidy$pos)) "CYPT (log2)" else "")
 }
 ```
 
-Three plant codes that do not match, a genotype listed twice, two plants that died. Work in pairs through the [case study](case-study.qmd).
+Three accession codes that do not match, a SNP listed twice, failed and heterozygous calls. Work in pairs through the [case study](case-study.qmd).
 
 ## Discussion
 
-- The duplicated *nced3* row changed no mean. Why fix it?
+- The duplicated SNP row changed no mean. Why fix it?
 - Which three checks would you put into **every** script that joins tables?
 - An assistant writes your pipeline and it runs. What do you check before you trust it?
 

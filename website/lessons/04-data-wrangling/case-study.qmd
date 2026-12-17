@@ -1,7 +1,7 @@
 ---
-title: "Case study: does drought slow growth more in ABA mutants?"
+title: "Case study: which SNP goes with low expression of CYPT?"
 subtitle: "Module 4 · Case study"
-description: "Clean the plant identifiers of a field sheet, reshape it from wide to long, join it to plant and genotype tables with a row-count check at each step, summarise rosette growth per genotype and treatment, and plot the plants behind the means."
+description: "Clean the accession codes of a genotyping sheet, reshape it from wide to long, join it to accession and SNP annotation tables with a row-count check at each step, summarise expression per SNP and allele, and plot the accessions behind the means."
 format:
   live-html:
     theme: cosmo
@@ -11,16 +11,15 @@ format:
     code-overflow: wrap
 engine: knitr
 resources:
-  - data/rosette_areas.csv
-  - data/plants.csv
-  - data/genotypes.csv
+  - data/snp_calls.csv
+  - data/accessions.csv
+  - data/snps.csv
 webr:
   packages:
     - readr
     - dplyr
     - tidyr
     - stringr
-    - lubridate
   cell-options:
     autorun: true
     fig-width: 7
@@ -29,32 +28,32 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-This case study turns three small tables, the way they come from a greenhouse experiment, into one tidy table and a comparison of genotypes. Most of the work is not the comparison. It is making sure that every measurement is attached to the right plant, exactly once. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+This case study turns three small tables, the way they come from a genotyping lab and a genome browser, into one tidy table and a comparison of alleles. Most of the work is not the comparison. It is making sure that every genotype call is attached to the right accession and the right SNP, exactly once. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
 
 ## The question
 
-The plant hormone abscisic acid (ABA) helps plants survive drought: it closes stomata and slows water loss. A colleague grew 48 *Arabidopsis thaliana* plants of four genotypes: the wild type Col-0, two mutants that make little ABA (*aba2* and *nced3*), and a mutant that cannot respond to it properly (*ost1*, a protein kinase in the ABA signalling pathway). Half the plants of each genotype were watered normally; for the other half, watering stopped 16 days after sowing. An imaging station photographed every plant from above on five dates and measured the rosette area. The data are simulated for this course.
+Natural accessions of *Arabidopsis thaliana* differ in how strongly they express many genes, and part of that variation is caused by DNA variants near the gene itself. A colleague measured the expression of a cytochrome P450 gene, which we call *CYPT* here, by qPCR in 48 accessions (log2 expression relative to Col-0). To find which variant might be responsible, they genotyped every accession at five single-nucleotide polymorphisms (SNPs) on chromosome 4: three in and around *CYPT*, one in the neighbouring gene and one about 140 kb away. The data are simulated for this course.
 
-> Does drought reduce rosette growth more in the ABA mutants than in the wild type?
+> Which SNP separates the accessions with high and low expression of *CYPT* most clearly?
 
 You receive three files:
 
 | File | One row is… | Columns |
 |---|---|---|
-| `rosette_areas.csv` | one plant, as typed from the imaging log | `plant`, one area column per imaging date, `notes` |
-| `plants.csv` | one plant | `plant`, `tray`, `genotype`, `treatment` |
-| `genotypes.csv` | one genotype (supposedly) | `genotype`, `gene`, `locus`, `role`, `seed_lot` |
+| `snp_calls.csv` | one accession, as typed from the genotyping report | `accession`, one call column per SNP, `notes` |
+| `accessions.csv` | one accession | `accession`, `region`, `cypt_log2` |
+| `snps.csv` | one SNP (supposedly), exported from a genome browser | `chrom`, `pos`, `ref`, `alt`, `gene`, `region` |
 
 ```{r}
 #| echo: false
 #| output: asis
 source("../../_R/data_preview.R")
-preview_csv("data/rosette_areas.csv")
-preview_csv("data/plants.csv")
-preview_csv("data/genotypes.csv")
+preview_csv("data/snp_calls.csv")
+preview_csv("data/accessions.csv")
+preview_csv("data/snps.csv")
 ```
 
-The plan: check the keys, reshape the areas to one row per plant and date, join the plant and genotype information, summarise, and compare. After every step that can change the number of rows, there is a check of what that number must be.
+The plan: check the keys, reshape the calls to one row per accession and SNP, join the accession and SNP information, summarise, and compare. After every step that can change the number of rows, there is a check of what that number must be.
 
 ## Step 1: read the tables and say what a row is
 
@@ -63,231 +62,221 @@ library(readr)
 library(dplyr)
 library(tidyr)
 library(stringr)
-library(lubridate)
 
-areas     <- read_csv("data/rosette_areas.csv", show_col_types = FALSE)
-plants    <- read_csv("data/plants.csv", show_col_types = FALSE)
-genotypes <- read_csv("data/genotypes.csv", show_col_types = FALSE)
-areas
+calls      <- read_csv("data/snp_calls.csv", show_col_types = FALSE)
+accessions <- read_csv("data/accessions.csv", show_col_types = FALSE)
+snps       <- read_csv("data/snps.csv", show_col_types = FALSE)
+calls
 ```
 
-The area table is **wide**: one column per imaging date, with the date in the column name. `read_csv()` keeps those names unchanged; base `read.csv()` would have turned `area_2026-03-09` into `area_2026.03.09`.
+The call table is **wide**: one column per SNP, with the chromosome and the position in the column name, and one base per cell (the accessions are inbred, so each has two identical copies of each chromosome). `read_csv()` keeps those names unchanged.
 
 ```{webr}
-plants |> count(genotype, treatment)
-genotypes
+nrow(accessions)
+accessions |> count(region)
+snps
 ```
 
-The design is balanced: six plants per genotype and treatment, 48 in total. **Predict:** look at `genotypes` carefully. It should have one row per genotype. Does it?
+48 accessions from four regions. **Predict:** look at `snps` carefully. It should have one row per SNP, five in all. Does it?
 
 ## Step 2: do the keys match?
 
-`plant` is the key that connects the areas to the plant table. Before joining, ask which plants in each table have no partner in the other:
+`accession` is the key that connects the calls to the accession table. Before joining, ask which accessions in each table have no partner in the other:
 
 ```{webr}
-anti_join(areas, plants, by = "plant") |> select(plant)
-anti_join(plants, areas, by = "plant") |> select(plant)
+anti_join(calls, accessions, by = "accession") |> select(accession)
+anti_join(accessions, calls, by = "accession") |> select(accession)
 ```
 
-Three plants in the imaging log have no entry in the plant table, and three plants in the plant table were never imaged. They are the same three plants: whoever typed the log wrote `p07` instead of `P07`. A `left_join()` would have given these plants `NA` for genotype and treatment, and they would have dropped out of every group or formed a group of their own.
+Three accessions in the genotyping report have no entry in the accession table, and three accessions in the table were never genotyped. They are the same three accessions: whoever typed the report wrote `a07` instead of `A07`. A `left_join()` would have given these accessions `NA` for expression, and their calls would have dropped out of every comparison without a message.
 
 The fix belongs in the key column, and the check is rerun after it:
 
 ```{webr}
-areas <- areas |> mutate(plant = str_to_upper(str_trim(plant)))
-stopifnot(nrow(anti_join(areas, plants, by = "plant")) == 0,
-          nrow(anti_join(plants, areas, by = "plant")) == 0,
-          !anyDuplicated(areas$plant), !anyDuplicated(plants$plant))
+calls <- calls |> mutate(accession = str_to_upper(str_trim(accession)))
+stopifnot(nrow(anti_join(calls, accessions, by = "accession")) == 0,
+          nrow(anti_join(accessions, calls, by = "accession")) == 0,
+          !anyDuplicated(calls$accession), !anyDuplicated(accessions$accession))
 ```
 
-`str_trim()` does nothing here (`read_csv()` already removes spaces around values), but it costs nothing and protects the script if the next log is read differently. The last two conditions check that each plant appears once in each table: a duplicated plant after cleaning would mean that two different codes collapsed to the same one.
+`str_trim()` does nothing here (`read_csv()` already removes spaces around values), but it costs nothing and protects the script if the next report is read differently. The last two conditions check that each accession appears once in each table: a duplicated accession after cleaning would mean that two different codes collapsed to the same one.
 
-## Step 3: reshape to one row per plant and date
+## Step 3: reshape to one row per accession and SNP
 
-**Predict:** 48 plants were imaged on 5 dates. How many rows should the long table have?
+**Predict:** 48 accessions were genotyped at 5 SNPs. How many rows should the long table have?
 
 ```{webr}
-long <- areas |>
-  pivot_longer(starts_with("area_"), names_to = "date", names_prefix = "area_",
-               values_to = "area_mm2") |>
-  mutate(date = ymd(date),
-         day = as.integer(date - ymd("2026-02-23")))
-stopifnot(nrow(long) == 48 * 5, !anyNA(long$date))
+long <- calls |>
+  pivot_longer(starts_with("snp_"), names_to = c("chrom", "pos"),
+               names_prefix = "snp_", names_sep = "_",
+               names_transform = list(pos = as.integer), values_to = "call")
+stopifnot(nrow(long) == 48 * 5, !anyNA(long$pos))
 long
 ```
 
-`names_prefix` removes `area_` from the column names, `ymd()` turns the rest into dates, and subtracting the sowing date (23 February) gives the number of days after sowing: 14, 18, 22, 26 and 30. The `stopifnot()` also checks that every date was read; a typo in one column name would have become `NA`.
+`names_prefix` removes `snp_` from the column names, `names_sep = "_"` splits the rest into two new columns, `chrom` and `pos`, and `names_transform` turns the position into a number. The `stopifnot()` also checks that every position was read; a typo in one column name would have become `NA`.
 
-## Step 4: join plant and genotype information
+## Step 4: join accession and SNP information
 
-The join with `plants` is **many-to-one**: each plant has five rows in `long` and must have exactly one in `plants`. Say so, and check the row count:
+The join with `accessions` is **many-to-one**: each accession has five rows in `long` and must have exactly one in `accessions`. Say so, and check the row count:
 
 ```{webr}
-long <- long |> left_join(plants, by = "plant", relationship = "many-to-one")
+long <- long |> left_join(accessions, by = "accession", relationship = "many-to-one")
 stopifnot(nrow(long) == 240)
 ```
 
-Now the genotype table. **Predict:** what will `nrow()` print?
+Now the SNP table. A SNP is identified by its chromosome *and* its position, so the key has two columns: `by = c("chrom", "pos")`. **Predict:** what will `nrow()` print?
 
 ```{webr}
-nrow(long |> left_join(genotypes, by = "genotype"))
-genotypes |> count(genotype) |> filter(n > 1)
+nrow(long |> left_join(snps, by = c("chrom", "pos")))
+snps |> count(chrom, pos) |> filter(n > 1)
 ```
 
-300 rows instead of 240, and a warning about a many-to-many relationship. *nced3* is listed twice, once for each of two seed lots, so each of its 60 rows was duplicated. With `relationship = "many-to-one"` the join would have stopped instead. The plant table does not record which seed lot each plant came from, so the seed lot cannot be used; keep one row per genotype without it:
+288 rows instead of 240, and a warning about a many-to-many relationship. The SNP at position 270105 lies where two genes overlap: the 3′ end of *CYPT* and an antisense transcript read from the other strand. The genome browser exported one row per gene, so the SNP is listed twice, and each of its 48 rows was duplicated. With `relationship = "many-to-one"` the join would have stopped instead. This is common with genome annotation: one position can belong to several genes or transcripts. Both genes are real information, so keep them, in one row per SNP:
 
 ```{webr}
-genotype_info <- genotypes |> distinct(genotype, gene, locus, role)
-stopifnot(!anyDuplicated(genotype_info$genotype))
+snp_info <- snps |>
+  summarise(gene = paste(gene, collapse = "/"), region = paste(region, collapse = "; "),
+            .by = c(chrom, pos, ref, alt))
+stopifnot(!anyDuplicated(snp_info[c("chrom", "pos")]))
 tidy <- long |>
-  left_join(genotype_info, by = "genotype", relationship = "many-to-one") |>
-  mutate(genotype  = factor(genotype, levels = c("Col-0", "aba2", "nced3", "ost1")),
-         treatment = factor(treatment, levels = c("control", "drought")))
-stopifnot(nrow(tidy) == 240, !anyNA(tidy$genotype))
+  left_join(snp_info, by = c("chrom", "pos"), relationship = "many-to-one")
+stopifnot(nrow(tidy) == 240, !anyNA(tidy$ref))
+snp_info
 ```
 
-The factor levels fix the order of genotypes in summaries and plots: wild type first, then the mutants. Without them, the order would be alphabetical, and would differ between computers (module 2). Write down the seed-lot question for your colleague: if the two *nced3* lots behaved differently, the analysis would need to know which plant came from which.
+## Step 5: notes and missing calls
 
-## Step 5: notes and missing values
-
-**Predict:** how many of the 240 areas are missing, and why?
+**Predict:** how many of the 240 calls are missing, and why?
 
 ```{webr}
-sum(is.na(tidy$area_mm2))
+sum(is.na(tidy$call))
 tidy |>
   filter(!is.na(notes)) |>
-  distinct(plant, genotype, treatment, notes)
+  distinct(accession, notes)
 ```
 
-Four areas are missing: two plants died under drought (and were not imaged afterwards), and one image was blurred. The handling damage on P04 did not prevent a measurement. `case_when()` turns the free-text notes into a status that can be counted:
+Four calls are missing: three accessions had one or two failed calls, and the notes say which. One more call needs attention: accession A31 has `AG` at position 270105, both bases at once. An inbred accession should not be heterozygous, so the call is either a mixed seed stock or a genotyping artefact; the note says that the trace showed two peaks. Now the reason for joining `ref` and `alt` becomes clear: with them, `case_when()` can turn each call into an allele and a status:
 
 ```{webr}
 tidy <- tidy |>
-  mutate(status = case_when(
-    str_detect(notes, "dead") ~ "died",
-    str_detect(notes, "blur") ~ "image problem",
-    .default = "ok"
-  ))
-tidy |> distinct(plant, status) |> count(status)
+  mutate(allele = case_when(call == ref ~ "ref", call == alt ~ "alt", .default = NA),
+         status = case_when(is.na(call)   ~ "no call",
+                            is.na(allele) ~ "heterozygous",
+                            .default = "ok"))
+tidy |> count(status)
 ```
 
-`str_detect()` returns `NA` for a missing note, and `case_when()` treats `NA` like `FALSE`, so plants without notes fall through to `.default`. The dead plants stay in the table: their areas before death are real measurements, and the summary will show how many plants contribute to each mean.
+`call == ref` returns `NA` for a missing call, and `case_when()` treats `NA` like `FALSE`, so missing calls fall through to `.default` and become `NA` alleles. The heterozygous call matches neither base, so it also gets an `NA` allele and is left out of the comparisons below, while the status keeps a record of why.
 
-## Step 6: look at the plants
+## Step 6: look at the accessions
 
-Before computing any mean, look at every plant. One panel per genotype, one line per plant:
+Before computing any mean, look at every accession. One panel per SNP, one point per accession, the reference allele on the left:
 
 ```{webr}
-#| fig-height: 5.5
-par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
-for (g in levels(tidy$genotype)) {
-  one <- filter(tidy, genotype == g)
-  plot(area_mm2 ~ day, data = one, type = "n", main = g,
-       ylim = c(0, max(tidy$area_mm2, na.rm = TRUE)),
-       xlab = "Days after sowing", ylab = "Rosette area (mm²)")
-  for (p in unique(one$plant)) {
-    pl <- filter(one, plant == p)
-    lines(pl$day, pl$area_mm2, type = "b", pch = 19, cex = 0.6,
-          col = if (pl$treatment[1] == "drought") "darkorange" else "steelblue")
-  }
+#| fig-height: 3.4
+par(mfrow = c(1, 5), mar = c(4, 4, 2, 0.5))
+for (p in sort(unique(tidy$pos))) {
+  one <- filter(tidy, pos == p, !is.na(allele))
+  stripchart(cypt_log2 ~ factor(allele, levels = c("ref", "alt")), data = one,
+             vertical = TRUE, method = "jitter", pch = 19, col = "grey30",
+             main = p, ylim = range(tidy$cypt_log2), xlab = "",
+             ylab = if (p == min(tidy$pos)) "CYPT expression (log2)" else "")
 }
-legend("topleft", legend = c("control", "drought"), lwd = 2,
-       col = c("steelblue", "darkorange"), bty = "n", horiz = TRUE)
 ```
 
-The plot already answers much of the question. Watered plants (blue) grow steadily in all four genotypes, though *aba2* is smaller even with water. Under drought (orange), wild-type plants keep growing slowly, while the mutants grow much more slowly after day 22. Lines that end early are the plants that died. All four panels share the same y-axis, so their heights can be compared directly.
+The plot already answers much of the question. At position 268809, in the promoter of *CYPT*, the two alleles separate almost completely: accessions with the alternative allele express the gene much less. The separation weakens from SNP to SNP along the chromosome and disappears at 412004. All five panels share the same y-axis, so they can be compared directly.
 
-## Step 7: summarise per genotype, treatment and day
+## Step 7: summarise per SNP and allele
 
 ```{webr}
-growth_summary <- tidy |>
-  summarise(plants   = n(),
-            measured = sum(!is.na(area_mm2)),
-            mean_area = round(mean(area_mm2, na.rm = TRUE)),
-            .by = c(genotype, treatment, day)) |>
-  arrange(genotype, treatment, day)
-growth_summary |> filter(day %in% c(14, 30))
+allele_summary <- tidy |>
+  filter(!is.na(allele)) |>
+  summarise(accessions = n(),
+            mean_log2  = round(mean(cypt_log2), 2),
+            .by = c(pos, gene, allele)) |>
+  arrange(pos, desc(allele))
+allele_summary
 ```
 
-On day 14, before the drought started, the two treatment groups of each genotype have similar areas, as they should: the plants were assigned to treatments at random. The `measured` column shows where a mean rests on fewer plants: five for *aba2* and *nced3* under drought on day 30.
+Every SNP has between 17 and 30 accessions per allele, because each was called in 47 of the 48 accessions (a missing or heterozygous call drops one). The `accessions` column says on how many accessions each mean rests.
 
-## Step 8: compare drought with control
+## Step 8: compare the alleles
 
-To compare the treatments for each genotype, put them side by side with `pivot_wider()` and compute the relative reduction on the last day:
+To compare the alleles at each SNP, put them side by side with `pivot_wider()` and compute the difference. On a log2 scale, a difference of −1 means half the expression:
 
 ```{webr}
-final <- growth_summary |>
-  filter(day == 30) |>
-  select(genotype, treatment, mean_area) |>
-  pivot_wider(names_from = treatment, values_from = mean_area) |>
-  mutate(reduction_pct = round(100 * (1 - drought / control)))
-final
+difference <- allele_summary |>
+  select(pos, gene, allele, mean_log2) |>
+  pivot_wider(names_from = allele, values_from = mean_log2) |>
+  mutate(alt_minus_ref = alt - ref)
+difference
 ```
 
 ```{webr}
 #| fig-height: 3.2
-barplot(final$reduction_pct, names.arg = final$genotype, col = "grey70",
-        ylim = c(0, 100), ylab = "Area reduction by drought (%)")
-abline(h = final$reduction_pct[1], lty = 2)
+barplot(difference$alt_minus_ref, names.arg = difference$pos, col = "grey70",
+        ylim = c(-2.2, 0.4), ylab = "alt − ref (log2 expression)")
+abline(h = 0)
 ```
 
-Drought reduced the final rosette area by 54% in the wild type and by 66–73% in the three mutants (dashed line: the wild type). A relative reduction is the right measure here, because *aba2* plants are smaller to begin with: an absolute difference in mm² would mix "smaller plant" with "more sensitive to drought". Whether these differences are larger than chance is a question for module 8.
+Accessions carrying the alternative allele at the promoter SNP express *CYPT* 1.96 log2 units, about four times, less than those with the reference allele. The difference shrinks to −1.60, −1.34 and −0.84 at the SNPs further along, and is close to zero (0.12) at the distant SNP. This pattern is typical of **linkage disequilibrium**: nearby variants are inherited together, so they are associated with expression too, more weakly the further they are from the causal one. The data point to the promoter SNP, but association alone cannot prove that it causes the difference; that needs an experiment, such as a reporter construct with each allele. Whether the differences are larger than chance is a question for module 8.
 
 ## Step 9: what would the uncorrected mistakes have changed?
 
-Two problems were fixed before the summary. Here is what each would have done if it had slipped through. First, the unfixed identifiers:
+Two problems were fixed before the summary. Here is what each would have done if it had slipped through. First, the unfixed accession codes:
 
 ```{webr}
-read_csv("data/rosette_areas.csv", show_col_types = FALSE) |>
-  left_join(plants, by = "plant") |>
-  count(genotype, treatment)
+read_csv("data/snp_calls.csv", show_col_types = FALSE) |>
+  left_join(accessions, by = "accession") |>
+  summarise(genotyped = n(), with_expression = sum(!is.na(cypt_log2)))
 ```
 
-Three plants with no genotype form a group of their own, and three groups have five plants instead of six. Nothing stops the script: the means are still computed, from fewer plants, and the `NA` group is easy to overlook in a long table.
+Three accessions have no expression value, and would drop out of every mean. Nothing stops the script: the means are still computed, from 45 accessions instead of 48.
 
-Second, the duplicated genotype row:
+Second, the duplicated SNP row:
 
 ```{webr}
 long |>
-  left_join(genotypes, by = "genotype") |>
-  filter(day == 30) |>
-  summarise(plants = n(), mean_area = round(mean(area_mm2, na.rm = TRUE)),
-            .by = c(genotype, treatment))
+  left_join(snps, by = c("chrom", "pos")) |>
+  mutate(allele = case_when(call == ref ~ "ref", call == alt ~ "alt")) |>
+  filter(pos == 270105, !is.na(allele)) |>
+  summarise(accessions = n(), mean_log2 = round(mean(cypt_log2), 2), .by = allele)
 ```
 
-The means are identical to the correct ones. Only the count betrays the problem: *nced3* now claims 12 plants per treatment instead of 6. A standard error or a test computed from this table would be wrong, while every number you might glance at looks right. This is why the row count after a join is checked, and not just the result.
+The means are identical to the correct ones. Only the count betrays the problem: position 270105 now claims 60 accessions with the reference allele and 34 with the alternative, twice the real numbers. A standard error or a test computed from this table would be wrong, while every number you might glance at looks right. This is why the row count after a join is checked, and not just the result.
 
 ## Step 10: save the results
 
 ```{webr}
 dir.create("results", showWarnings = FALSE)
-write_csv(select(tidy, -notes), "results/rosette_long.csv")
-write_csv(growth_summary, "results/rosette_summary.csv")
+write_csv(select(tidy, -notes), "results/snp_long.csv")
+write_csv(allele_summary, "results/snp_allele_summary.csv")
 list.files("results")
 ```
 
-The long table, one row per plant and date with every piece of information attached, is the input for the figures in module 5 and the statistics in module 8.
+The long table, one row per accession and SNP with every piece of information attached, is the input for a figure or a statistical test of each SNP.
 
 ## What to report
 
-> Rosette area of 48 plants (four genotypes, six plants per genotype and treatment) was measured on five dates between 14 and 30 days after sowing; watering was stopped for half the plants after day 16. Three plant codes in the imaging log were corrected to match the plant list, and a duplicated genotype entry (two seed lots of *nced3*) was reduced to one row; all joins were checked to preserve 240 plant-by-date rows. Two drought-treated plants died (one *aba2*, one *nced3*) and one image was unusable; these four values are missing, and the number of plants behind each mean is reported. On day 30, drought reduced the mean rosette area by 54% in Col-0 and by 71% in *aba2*, 66% in *nced3* and 73% in *ost1*.
+> Expression of *CYPT* (qPCR, log2 relative to Col-0) was compared between the alleles of five SNPs on chromosome 4 in 48 accessions. Three accession codes in the genotyping report were corrected to match the accession list, and a SNP annotated to two overlapping genes (*CYPT* and an antisense transcript) was reduced to one row; all joins were checked to preserve 240 accession-by-SNP rows. Four calls failed and one heterozygous call was excluded; the number of accessions behind each mean is reported. The alternative allele of the promoter SNP at 268809 was associated with 1.96 log2 units lower expression; the association weakened with distance (−1.60 to −0.84 at the three SNPs within 13 kb) and was absent at a SNP 143 kb away (+0.12).
 
 ## Check yourself
 
 ::: {.callout-tip collapse="true"}
-## Why check `anti_join()` in both directions, and not only for the measurements?
+## Why check `anti_join()` in both directions, and not only for the calls?
 
-`anti_join(areas, plants)` finds measurements without plant information; `anti_join(plants, areas)` finds plants without measurements. Here both pointed to the same three plants. In general the second one finds plants that were never imaged, or were imaged under another code, which a left join from the areas would never show.
+`anti_join(calls, accessions)` finds calls without accession information; `anti_join(accessions, calls)` finds accessions without calls. Here both pointed to the same three accessions. In general the second one finds accessions that were never genotyped, or were genotyped under another code, which a left join from the calls would never show.
 :::
 
 ::: {.callout-tip collapse="true"}
-## The duplicated `nced3` row did not change any mean. Why fix it at all?
+## The duplicated SNP row did not change any mean. Why fix it at all?
 
-Because the number of observations was wrong: every *nced3* measurement counted twice. Any statistic that depends on the number of plants (a standard error, a confidence interval, a test) would have been computed from 12 apparent plants instead of 6, and would claim more certainty than the experiment provides.
+Because the number of observations was wrong: every call at that SNP counted twice. Any statistic that depends on the number of accessions (a standard error, a confidence interval, a test) would have been computed from twice as many apparent accessions, and would claim more certainty than the data provide.
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Why does the plot in step 6 come before the summary in step 7?
 
-The plot shows every plant, so problems such as a plant that died, an outlier, or groups that already differ before treatment are visible. A mean hides all of these. Looking at the individual observations first tells you whether a summary is a fair description of them.
+The plot shows every accession, so problems such as an outlier, a mislabelled accession, or alleles that overlap almost completely are visible. A mean hides all of these. Looking at the individual observations first tells you whether a summary is a fair description of them.
 :::

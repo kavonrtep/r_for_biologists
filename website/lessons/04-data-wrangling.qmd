@@ -37,7 +37,7 @@ Twenty browser exercises with instant feedback, from rewriting nested calls as a
 ::: {}
 **3 · [Case study](04-data-wrangling/case-study.qmd)**
 
-Does drought slow growth more in ABA mutants? Clean, reshape and join three tables of 48 plants, plot every plant, and compare genotypes. Worked through in class.
+Which SNP goes with low expression of a gene? Clean, reshape and join a genotyping report of 48 accessions with accession and SNP tables, plot every accession, and compare alleles. Worked through in class.
 :::
 ::: {}
 **4 · [Assignment](04-data-wrangling/assignment.qmd)**

@@ -178,7 +178,7 @@ Written in the full module contract on 15 December 2026 (B24) and waiting for th
 
 Question thread: which plants were measured at which visit, and does joining to metadata change the row count?
 
-Written in the full module contract on 16 December 2026 (B25) and waiting for the instructor's review ([review note](reviews/module-04.md)). The legacy worked example on the Golub leukaemia array (call columns, control probes, reshaping signals and calls, joining annotation) becomes the model for the assignment, with simulated *Arabidopsis* cold-stress data; the case study is a new drought experiment with three tables. The legacy heatmaps and ggplot2 figures are left to module 05; this module uses simple base R plots of the data.
+Written in the full module contract on 16 December 2026 (B25) and waiting for the instructor's review ([review note](reviews/module-04.md)); on 17 December 2026 the case study became SNP genotypes and expression in 48 accessions, replacing the drought experiment described below. The legacy worked example on the Golub leukaemia array (call columns, control probes, reshaping signals and calls, joining annotation) becomes the model for the assignment, with simulated *Arabidopsis* cold-stress data; the case study is a new drought experiment with three tables. The legacy heatmaps and ggplot2 figures are left to module 05; this module uses simple base R plots of the data.
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
