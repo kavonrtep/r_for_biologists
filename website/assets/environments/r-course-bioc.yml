@@ -32,3 +32,10 @@ dependencies:
   - r-ape
   - bioconductor-treeio
   - bioconductor-ggtree
+  # Single-cell RNA-seq (extension E10)
+  - r-matrix
+  - bioconductor-singlecellexperiment
+  - bioconductor-scuttle
+  - bioconductor-scran
+  - bioconductor-scater
+  - bioconductor-bluster

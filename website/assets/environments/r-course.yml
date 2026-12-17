@@ -20,6 +20,8 @@ dependencies:
   - r-patchwork
   - r-pheatmap
   - r-broom
+  # Sparse count matrices: the single-cell data (modules 8 and 12)
+  - r-matrix
   # Reports, scripts and reproducibility (module 6)
   - r-knitr
   - r-rmarkdown
