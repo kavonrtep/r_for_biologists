@@ -19,12 +19,12 @@ execute:
 #| include: false
 suppressPackageStartupMessages(library(ggplot2))
 theme_set(theme_grey(base_size = 16))
-heights <- read.delim("data/heights.tsv")
-habitat <- read.delim("data/habitat.tsv")
-heights$plant <- toupper(heights$plant)
-visits <- data.frame(plant = rep(heights$plant, 2), day = rep(c(0, 7), each = 5),
-                     cm = c(heights$day_0, heights$day_7))
-visits <- merge(visits, habitat, by = "plant")
+calls <- read.delim("data/calls.tsv")
+calls$sample <- toupper(calls$sample)
+variants <- calls[calls$qual >= 30 & calls$depth >= 10, ]
+variants$change <- ifelse((variants$ref == "G" & variants$alt == "A") |
+                          (variants$ref == "C" & variants$alt == "T"),
+                          "G:C to A:T (EMS)", "other")
 ```
 
 ## Today's question
@@ -35,25 +35,22 @@ visits <- merge(visits, habitat, by = "plant")
 #| echo: false
 #| fig-width: 9
 #| fig-height: 3.4
-observed <- visits[!is.na(visits$cm), ]
-paired <- observed[observed$plant %in% heights$plant[!is.na(heights$day_7)], ]
-ggplot(observed, aes(day, cm)) +
-  geom_line(data = paired, aes(group = plant), colour = "grey45") +
-  geom_point(size = 3) + facet_wrap(~ habitat) +
-  scale_x_continuous(breaks = c(0, 7)) +
-  labs(x = "Scheduled visit (day)", y = "Plant height (cm)")
+ggplot(variants, aes(sample, fill = change)) +
+  geom_bar(width = 0.6) +
+  scale_fill_manual(values = c("G:C to A:T (EMS)" = "#0072B2", other = "#E69F00")) +
+  labs(x = NULL, y = "Variants passing the filters", fill = NULL)
 ```
 
 . . .
 
-Five plants, two visits. Which files, commands and software made this figure?
+The parent and three EMS lines, 22 variants. Which files, commands and software made this figure?
 
 ## Plan for today
 
-1. Clone the `06-nitrogen-spad` repository; questions on module 5 (10 min)
+1. Clone the `06-plastid-ddpcr` repository; questions on module 5 (10 min)
 2. Key ideas: the shell, paths, Git, reports; predict, then try (30 min)
 3. Practice exercises (15 min)
-4. Case study in pairs, in the terminal: rebuild the plant-visits report from a fresh copy (25 min)
+4. Case study in pairs, in the terminal: rebuild the variant report from a fresh copy (25 min)
 5. Discussion: what must a README contain? (10 min)
 
 # Projects and paths
@@ -61,7 +58,7 @@ Five plants, two visits. Which files, commands and software made this figure?
 ## A project is a folder with rules
 
 ```text
-plant-visits/
+variant-report/
 ├── README.md        what this is and how to rerun it
 ├── data/raw/        files as they arrived: never edited
 ├── data/derived/    made by scripts: can be deleted
@@ -72,22 +69,22 @@ plant-visits/
 
 . . .
 
-- Every path is **relative to the project folder**: `data/raw/heights.tsv`
+- Every path is **relative to the project folder**: `data/raw/calls.tsv`
 - Anything that is not raw can be rebuilt by running the README's commands
 
 ## Where am I?
 
 ```sh
 $ pwd
-/home/jana/plant-visits/scripts
+/home/jana/variant-report/scripts
 $ Rscript --vanilla prepare.R
 ```
 
-The script reads `data/raw/heights.tsv`. **Predict:** does it find it?
+The script reads `data/raw/calls.tsv`. **Predict:** does it find it?
 
 . . .
 
-No: from `scripts/`, that path means `scripts/data/raw/heights.tsv`.
+No: from `scripts/`, that path means `scripts/data/raw/calls.tsv`.
 
 ```sh
 $ cd ..
@@ -100,11 +97,11 @@ Run scripts **from the project folder**, as the README says. Do not "fix" the pa
 
 ```{r}
 #| eval: false
-read.csv("data/plots.csv")
+read.csv("data/samples.csv")
 ```
 
 ```text
-cannot open file 'data/plots.csv': No such file or directory
+cannot open file 'data/samples.csv': No such file or directory
 ```
 
 . . .
@@ -127,7 +124,7 @@ The test: `Rscript --vanilla scripts/x.R` from the project folder. A Quarto rend
 ## Arguments arrive as text
 
 ```sh
-$ Rscript scripts/spad_summary.R data/raw/spad_readings.csv data/raw/plots.csv results
+$ Rscript scripts/copy_number.R data/raw/wells.csv data/raw/samples.csv results
 ```
 
 ```{r}
@@ -139,7 +136,7 @@ args <- commandArgs(trailingOnly = TRUE)
 
 ```{r}
 #| echo: false
-c("data/raw/spad_readings.csv", "data/raw/plots.csv", "results")
+c("data/raw/wells.csv", "data/raw/samples.csv", "results")
 ```
 
 - Check the number and the files; `stop(..., call. = FALSE)` says what was expected
@@ -170,13 +167,13 @@ The version at `git add`. The second edit is still unstaged: `git status` shows 
 $ git status
 	modified:   scripts/prepare.R
 $ git diff
--heights <- read_tsv("data/heights.tsv", col_types = "cdd")
-+heights <- read_tsv("data/raw/heights.tsv", col_types = "cdd")
+-calls <- read_tsv("data/calls.tsv", col_types = "cciccdd")
++calls <- read_tsv("data/raw/calls.tsv", col_types = "cciccdd")
 $ git add scripts/prepare.R
-$ git commit -m "Read the heights from data/raw"
+$ git commit -m "Read the variant calls from data/raw"
 $ git log --oneline
-6673ac5 Read the heights from data/raw
-f70ee87 Add the plant-visits project as received
+6673ac5 Read the variant calls from data/raw
+f70ee87 Add the variant-report project as received
 ```
 
 Read the diff **before** every commit.
@@ -185,7 +182,7 @@ Read the diff **before** every commit.
 
 1. `update`
 2. `fixed bug`
-3. `Join plots by plot code, not by row order`
+3. `Join samples by sample code, not by row order`
 4. `Monday`
 
 . . .
@@ -195,27 +192,27 @@ One logical change per commit; the first line says **what the commit does**.
 ## What does Git track?
 
 ```text
- M data/raw/heights.tsv
+ M data/raw/calls.tsv
 ?? results/
 ?? report.html
 ```
 
 . . .
 
-- `M` on a raw file: something changed it. `git diff`, then `git restore data/raw/heights.tsv`
+- `M` on a raw file: something changed it. `git diff`, then `git restore data/raw/calls.tsv`
 - `??` outputs: rebuilt by scripts, so put them in `.gitignore`
 - Never commit secrets: a pushed key stays in the history
 
 ## One slip, no error
 
-P03's day-7 height typed as 1 instead of 11:
+A find-and-replace turns every `m03` in `calls.tsv` into `m01`:
 
 ```{r}
 #| echo: false
-change <- c(P01 = 2, P02 = 1, P03 = 3, P04 = 2)
-slip <- c(P01 = 2, P02 = 1, P03 = -7, P04 = 2)
-rbind(recorded = change, slip = slip)
-c(mean_recorded = mean(change), mean_slip = mean(slip))
+recorded <- c(M01 = 7, M02 = 6, M03 = 8)
+slip <- c(M01 = 15, M02 = 6, M03 = 0)
+rbind(recorded = recorded, slip = slip)
+c(mean_recorded = mean(recorded), mean_slip = mean(slip[slip > 0]))
 ```
 
 . . .
@@ -227,17 +224,17 @@ Every script runs without an error. Only the committed raw file shows that it ch
 ## Numbers computed when rendered
 
 ````markdown
-The `r knitr::inline_expr("n_complete")` plants with both visits grew by
-`r knitr::inline_expr("round(mean(change, na.rm = TRUE), 1)")` cm.
+The `r knitr::inline_expr("n_lines")` sequenced EMS lines carry
+`r knitr::inline_expr("round(mean(per_line), 1)")` variants on average.
 ````
 
 . . .
 
-**Predict:** a colleague adds a sixth plant and renders again. What changes?
+**Predict:** a colleague adds the calls of a fifth line and renders again. What changes?
 
 . . .
 
-Table, figure **and** sentence. A typed "2 cm" would not.
+Table, figure **and** sentence. A typed "7 variants" would not.
 
 ## Round what you print
 
@@ -252,7 +249,7 @@ format(43.2 - 33.8, digits = 15)
 
 ## Case study: a fresh copy
 
-Download the plant-visits project, `git init`, and follow the README literally.
+Download the variant-report project, `git init`, and follow the README literally.
 
 - Which command fails, and what does the message say?
 - What does `git diff` show after your fix?
@@ -272,10 +269,10 @@ What must it contain so that **none of them** has to ask you anything?
 ## Assignment and preparation
 
 - Finish the core [practice exercises](../../exercises/project-checks.qmd)
-- [Assignment](assignment.qmd): turn a messy nitrogen-trial folder into a project that a fresh clone rebuilds
+- [Assignment](assignment.qmd): turn a messy ddPCR folder into a project that a fresh clone rebuilds
 
 ```bash
-git mv analysis_FINAL_v2.R scripts/spad_summary.R
+git mv analysis_FINAL_v2.R scripts/copy_number.R
 git commit -m "Move the script to scripts/"
 git push
 ```

@@ -228,7 +228,7 @@ Written in the full module contract on 16 December 2026 (B26) and waiting for th
 
 ### 06 · Projects, Git, the command line and reports (infrastructure module)
 
-Built 16 December 2026 ([review note](reviews/module-06.md)). Question thread: can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?
+Built 16 December 2026 ([review note](reviews/module-06.md)); on 17 December 2026 the case study became a variant-calling report of EMS lines and the assignment a ddPCR copy-number project, to fit the students' molecular biology and genomics specialisation. Question thread: can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|

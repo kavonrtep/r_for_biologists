@@ -54,7 +54,7 @@ projects:
       - data/raw/barcodes.csv
       - data/raw/run_log.csv
       - scripts/check_setup.R
-  - id: nitrogen-spad
+  - id: plastid-ddpcr
     version: 0.1.0
     files:
       - README.md
@@ -63,11 +63,11 @@ projects:
       - .gitignore
       - data/README.md
       - analysis_FINAL_v2.R
-      - spad_readings.csv
-      - plots.csv
+      - wells.csv
+      - samples.csv
       - summary.csv
       - scripts/check_setup.R
-  - id: plant-visits
+  - id: variant-report
     version: 0.1.0
     files:
       - README.md
@@ -75,8 +75,8 @@ projects:
       - AGENTS.md
       - .gitignore
       - data/README.md
-      - data/raw/heights.tsv
-      - data/raw/habitat.tsv
+      - data/raw/calls.tsv
+      - data/raw/samples.tsv
       - scripts/check_setup.R
       - scripts/prepare.R
       - scripts/figure.R

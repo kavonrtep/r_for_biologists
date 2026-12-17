@@ -1,0 +1,56 @@
+---
+title: "Variants in four EMS lines"
+author: "Your name"
+date: today
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: false
+---
+
+```{r}
+#| include: false
+library(readr)
+library(dplyr)
+library(stringr)
+options(knitr.kable.NA = "")
+variants <- read_csv("data/derived/variants.csv", col_types = "cciccddlcc")
+samples <- read_tsv("data/raw/samples.tsv", col_types = "ccc") |>
+  mutate(sample = str_to_upper(str_trim(sample)))
+per_sample <- variants |>
+  summarise(variants = n(), ems = sum(ems), .by = sample) |>
+  right_join(samples, by = "sample", relationship = "one-to-one") |>
+  arrange(sample) |>
+  select(sample, line, status, variants, ems)
+stopifnot(nrow(per_sample) == 5)
+mutants <- filter(variants, str_starts(sample, "M"))
+failed <- filter(per_sample, status != "sequenced")
+```
+
+## Data
+
+The parent (Col-0) and four lines from an EMS mutagenesis were sequenced, and variants were called against the reference genome (data invented for teaching). `r nrow(variants)` calls passed the filters (quality at least 30, at least 10 reads); `r paste(failed$sample, collapse = ", ")` has no data: `r failed$status`.
+
+```{r}
+#| label: fig-variants
+#| fig-cap: "Variants passing the filters in each sequenced sample, split into the G:C to A:T changes typical of EMS and other changes."
+knitr::include_graphics("results/variants.png")
+```
+
+## Variants per sample
+
+```{r}
+#| label: tbl-samples
+#| tbl-cap: "Variants passing the filters in each sample. Empty cells: not sequenced."
+knitr::kable(per_sample, col.names = c("Sample", "Line", "Status", "Variants", "EMS-type"))
+```
+
+The `r n_distinct(mutants$sample)` sequenced EMS lines carry `r mean(table(mutants$sample))` variants on average, and `r round(100 * mean(mutants$ems))`% of them are G:C to A:T changes.
+
+## Software
+
+```{r}
+#| echo: true
+sessionInfo()
+```

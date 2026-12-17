@@ -1,7 +1,7 @@
 ---
-title: "Case study: can a fresh copy rebuild the plant-visits report?"
+title: "Case study: can a fresh copy rebuild the variant report?"
 subtitle: "Module 6 · Case study"
-description: "Take a small project from a downloaded copy to a figure and a report with documented commands: put it under Git, find and fix a wrong relative path, read a diff, restore a damaged raw file, ignore the files that scripts rebuild, and prove that everything can be rebuilt from the README alone."
+description: "Take a small genomics project from a downloaded copy to a figure and a report with documented commands: put it under Git, find and fix a wrong relative path, read a diff, restore a damaged raw file, ignore the files that scripts rebuild, and prove that everything can be rebuilt from the README alone."
 format:
   live-html:
     theme: cosmo
@@ -11,8 +11,8 @@ format:
     code-overflow: wrap
 engine: knitr
 resources:
-  - data/heights.tsv
-  - data/habitat.tsv
+  - data/calls.tsv
+  - data/samples.tsv
 webr:
   cell-options:
     autorun: true
@@ -20,37 +20,37 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-Earlier modules used the plant-visit data: five plants measured twice, a week apart. A colleague has turned that analysis into a small project with scripts and a report, and you want to check it before you build on it. The question of this case study is not biological: **can someone who has only the project folder rebuild the figure and the report, and are the numbers in the report right?** You will work in a terminal, and use the R boxes on this page to check the result. Allow about 30 minutes.
+A colleague mutagenised *Arabidopsis* seeds with EMS (ethyl methanesulfonate), a chemical that changes G:C base pairs to A:T. They sequenced the genomes of the non-mutagenised parent and four mutant lines and called the variants against the reference genome. They have turned the analysis into a small project with scripts and a report, and you want to check it before you use it to choose lines for a screen. The question of this case study is not biological: **can someone who has only the project folder rebuild the figure and the report, and are the numbers in the report right?** You will work in a terminal, and use the R boxes on this page to check the result. Allow about 30 minutes.
 
 ## Get the project
 
-[Download the project, version 0.1.0 (ZIP)](../../downloads/plant-visits-0.1.0.zip). On the course server, download and extract it in a terminal:
+[Download the project, version 0.1.0 (ZIP)](../../downloads/variant-report-0.1.0.zip). On the course server, download and extract it in a terminal:
 
 ```sh
 $ cd ~
-$ curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/plant-visits-0.1.0.zip
-$ unzip plant-visits-0.1.0.zip
-$ cd plant-visits
+$ curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/variant-report-0.1.0.zip
+$ unzip variant-report-0.1.0.zip
+$ cd variant-report
 $ ls -F
 AGENTS.md  LICENSE.md  LICENSES/  README.md  TASKS.md  data/  report.qmd  scripts/
 ```
 
-On your own computer, extract the ZIP and open a terminal in the folder (in Positron: **Terminal → New Terminal** after opening the folder). Check with `pwd` that you are in `plant-visits`.
+On your own computer, extract the ZIP and open a terminal in the folder (in Positron: **Terminal → New Terminal** after opening the folder). Check with `pwd` that you are in `variant-report`.
 
 **Predict:** before opening anything, what do you expect to find in `data/`, and which file tells you what to run?
 
 ## Step 1: read the README, then put the project under Git
 
-The README describes the layout and gives four commands, with the numbers to expect: 10 scheduled measurements, 9 measured heights, 4 plants with both visits, a mean change of 2 cm, and no change for P05. Those numbers are the test you will apply at the end.
+The README describes the layout and gives four commands, with the numbers to expect: 28 variant calls, of which 22 pass the quality filters; 7 variants per EMS line on average, 95% of them G:C to A:T changes; and no data for line M04, whose sequencing library failed. Those numbers are the test you will apply at the end.
 
-The raw data are two small tables:
+The raw data are two small tables: the variant calls, one row per variant, and the sample sheet.
 
 ```{r}
 #| echo: false
 #| output: asis
 source("../../_R/data_preview.R")
-preview_csv("data/heights.tsv", sep = "\t")
-preview_csv("data/habitat.tsv", sep = "\t")
+preview_csv("data/calls.tsv", sep = "\t")
+preview_csv("data/samples.tsv", sep = "\t")
 ```
 
 Before changing anything, record the state you received, so that every later change is visible and reversible:
@@ -58,9 +58,9 @@ Before changing anything, record the state you received, so that every later cha
 ```sh
 $ git init
 $ git add .
-$ git commit -m "Add the plant-visits project as received"
+$ git commit -m "Add the variant-report project as received"
 $ git log --oneline
-f70ee87 Add the plant-visits project as received
+f70ee87 Add the variant-report project as received
 ```
 
 Your hash will differ: it depends on the time and on your name.
@@ -71,7 +71,7 @@ The first command checks the files and packages:
 
 ```sh
 $ Rscript --vanilla scripts/check_setup.R
-The project is complete: 5 plants with 2 scheduled visits each.
+The project is complete: 28 variant calls and 5 samples.
 ```
 
 The second fails:
@@ -79,24 +79,24 @@ The second fails:
 ```sh
 $ Rscript --vanilla scripts/prepare.R
 Error:
-! 'data/heights.tsv' does not exist in current working directory:
-  '/home/jana/plant-visits'.
+! 'data/calls.tsv' does not exist in current working directory:
+  '/home/jana/variant-report'.
 Backtrace:
     ▆
- 1. ├─readr::read_tsv("data/heights.tsv", col_types = "cdd")
+ 1. ├─readr::read_tsv("data/calls.tsv", col_types = "cciccdd")
 ...
 Execution halted
 $ echo $?
 1
 ```
 
-**Predict:** the setup check found the heights file. Why does `prepare.R` not find it? Read the message before you open the script: which path did it try, and from which working directory?
+**Predict:** the setup check found the calls file. Why does `prepare.R` not find it? Read the message before you open the script: which path did it try, and from which working directory?
 
-The working directory is the project folder, as the README says, and the setup check found `data/raw/heights.tsv`. The script asks for `data/heights.tsv`: the colleague moved the raw files into `data/raw/` and updated only one of the two `read_tsv()` lines. On their computer the script still worked, because an old copy of `data/heights.tsv` was lying around. A fresh copy does not have it. This is exactly the kind of fault that only a fresh copy reveals. The exit status `1` means that a pipeline running this script would stop here, as it should.
+The working directory is the project folder, as the README says, and the setup check found `data/raw/calls.tsv`. The script asks for `data/calls.tsv`: the colleague moved the raw files into `data/raw/` and updated only one of the two `read_tsv()` lines. On their computer the script still worked, because an old copy of `data/calls.tsv` was lying around. A fresh copy does not have it. This is exactly the kind of fault that only a fresh copy reveals. The exit status `1` means that a pipeline running this script would stop here, as it should.
 
 ## Step 3: fix the path and read the diff
 
-Open `scripts/prepare.R`, change `"data/heights.tsv"` to `"data/raw/heights.tsv"`, save, and ask Git what changed:
+Open `scripts/prepare.R`, change `"data/calls.tsv"` to `"data/raw/calls.tsv"`, save, and ask Git what changed:
 
 ```sh
 $ git status
@@ -108,92 +108,102 @@ Changes not staged for commit:
 $ git diff
 --- a/scripts/prepare.R
 +++ b/scripts/prepare.R
-@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
+@@ -7,7 +7,7 @@ suppressPackageStartupMessages({
    library(stringr)
  })
 
--heights <- read_tsv("data/heights.tsv", col_types = "cdd")
-+heights <- read_tsv("data/raw/heights.tsv", col_types = "cdd")
- habitat <- read_tsv("data/raw/habitat.tsv", col_types = "cc")
+-calls <- read_tsv("data/calls.tsv", col_types = "cciccdd")
++calls <- read_tsv("data/raw/calls.tsv", col_types = "cciccdd")
+ samples <- read_tsv("data/raw/samples.tsv", col_types = "ccc")
 ```
 
 One line removed (`-`), one added (`+`), and the unchanged lines around them for context. The diff confirms that you changed only what you meant to. Rerun the script, and commit the fix when it works:
 
 ```sh
 $ Rscript --vanilla scripts/prepare.R
-Wrote data/derived/plant-visits-long.csv: 10 rows, 9 measured heights.
+Wrote data/derived/variants.csv: 22 of 28 calls passed the filters.
 $ git add scripts/prepare.R
-$ git commit -m "Read the heights from data/raw"
+$ git commit -m "Read the variant calls from data/raw"
 ```
 
 The message says what the commit does. Someone reading `git log` next year sees at once which commit to look at if the path question comes up again.
 
 ## Step 4: check the derived table
 
-The script reported 10 rows and 9 measured heights. A message from a script is a claim; check it. The box below repeats the script's steps in base R on the same two raw files, and then checks the table row by row, not only the total.
+The script reported 22 of 28 calls. A message from a script is a claim; check it. The box below repeats the script's steps in base R on the same two raw files: keep calls with a quality of at least 30 and at least 10 reads, mark the G:C to A:T changes, and add the line from the sample sheet. Then it checks the result sample by sample, not only the total.
 
 ```{webr}
-heights <- read.delim("data/heights.tsv")
-habitat <- read.delim("data/habitat.tsv")
-heights$plant <- toupper(trimws(heights$plant))
-habitat$plant <- toupper(trimws(habitat$plant))
-visits <- data.frame(plant = rep(heights$plant, times = 2),
-                     day = rep(c(0, 7), each = nrow(heights)),
-                     cm = c(heights$day_0, heights$day_7))
-visits <- merge(visits, habitat, by = "plant", all.x = TRUE)
-visits <- visits[order(visits$plant, visits$day), ]
-stopifnot(nrow(visits) == 10, sum(!is.na(visits$cm)) == 9, !anyNA(visits$habitat))
-visits
+calls <- read.delim("data/calls.tsv")
+samples <- read.delim("data/samples.tsv")
+calls$sample <- toupper(trimws(calls$sample))
+samples$sample <- toupper(trimws(samples$sample))
+variants <- calls[calls$qual >= 30 & calls$depth >= 10, ]
+variants$ems <- (variants$ref == "G" & variants$alt == "A") |
+                (variants$ref == "C" & variants$alt == "T")
+variants <- merge(variants, samples, by = "sample", all.x = TRUE)
+stopifnot(nrow(variants) == 22, !anyNA(variants$line))
+head(variants)
 ```
 
-**Predict:** for each plant, what is the change from day 0 to day 7? Which plant has none, and why?
+The sample codes needed cleaning: the variant caller wrote them in lower case (`m01`), the sample sheet in upper case, and one code in the sheet has a trailing space (`"M02 "`). Without `toupper(trimws())`, the join would leave `line` empty, and `stopifnot()` would stop.
+
+**Predict:** how many variants does each sample carry, and how many of them are EMS-type? What will the table say about M04?
 
 ```{webr}
-change <- with(heights, setNames(day_7 - day_0, plant))
-change
-stopifnot(identical(as.numeric(change), c(2, 1, 3, 2, NA)),
-          sum(!is.na(change)) == 4, mean(change, na.rm = TRUE) == 2)
+per_sample <- merge(
+  data.frame(sample = names(table(variants$sample)),
+             variants = as.vector(table(variants$sample)),
+             ems = as.vector(tapply(variants$ems, variants$sample, sum))),
+  samples, by = "sample", all.y = TRUE)
+per_sample
+mutants <- variants[startsWith(variants$sample, "M"), ]
+stopifnot(identical(per_sample$variants, c(1L, 7L, 6L, 8L, NA)),
+          mean(table(mutants$sample)) == 7, round(100 * mean(mutants$ems)) == 95)
 ```
 
-Each plant's change comes from its own two heights, matched by plant code; P05 has no change because its day-7 height is missing, and it stays in the table so that the report can say so. The mean of the four complete pairs is 2 cm. The course checks this same chain automatically every time the site is built, from the raw files to these five numbers.
+The parent carries one variant, an A to G change: a difference between this Col-0 stock and the reference genome, present before mutagenesis. The three sequenced lines carry 6 to 8 variants each, 7 on average, and 20 of their 21 variants (95%) are G:C to A:T changes, the signature of EMS. M04 stays in the table with empty counts, so that the report can say why it has no data rather than quietly leaving it out. (A real EMS line carries hundreds of mutations; this project keeps only a small region of each genome so that the tables stay readable.) The course checks this same chain automatically every time the site is built, from the raw files to these numbers.
 
 ## Step 5: figure and report
 
 ```sh
 $ Rscript --vanilla scripts/figure.R
-Wrote results/plant-visits.png: 9 points, 4 lines.
+Wrote results/variants.png: 22 variants in 4 samples.
 $ quarto render report.qmd
 ...
 Output created: report.html
 ```
 
-Open `report.html` in a browser. Compare it with the checks above: the report says 9 measured heights out of 10, that P05 was not measured on day 7, and that the 4 plants with both visits grew by 2 cm on average. Open `report.qmd` and find where each number comes from: none of them is typed; each is an inline R expression such as `` `r knitr::inline_expr("sum(!is.na(visits$cm))")` ``. The report ends with `sessionInfo()`, so a reader knows which versions of R and the packages produced it.
+Open `report.html` in a browser. Compare it with the checks above: the report says that 22 calls passed the filters, that M04 has no data because its library failed, and that the 3 sequenced EMS lines carry 7 variants on average, 95% of them G:C to A:T. Open `report.qmd` and find where each number comes from: none of them is typed; each is an inline R expression such as `` `r knitr::inline_expr("nrow(variants)")` ``. The report ends with `sessionInfo()`, so a reader knows which versions of R and the packages produced it.
 
-**Predict:** you add a sixth plant to `heights.tsv` and `habitat.tsv` and run the four commands again. Which parts of the report change by themselves? Which line of `report.qmd` would stop the render, and why is that a good thing? (Look for `stopifnot()`.)
+**Predict:** the sequencing facility sends the calls of a fifth line, and you add them to `calls.tsv` and `samples.tsv` and run the four commands again. Which parts of the report change by themselves? Which line of `report.qmd` would stop the render, and why is that a good thing? (Look for `stopifnot()`.)
 
 ## Step 6: damage a raw file, and get it back
 
-Raw files get damaged in ordinary ways: a spreadsheet saves over them, or a search-and-replace goes too far. Simulate a typing slip: open `data/raw/heights.tsv` in a text editor, change the day-7 height of p03 from 11 to 1, and save. Then:
+Raw files get damaged in ordinary ways: a spreadsheet saves over them, or a search-and-replace goes too far. Simulate a find-and-replace that changed every call of sample m03 to m01:
 
 ```sh
+$ sed -i 's/^m03/m01/' data/raw/calls.tsv
 $ git status --short
- M data/raw/heights.tsv
+ M data/raw/calls.tsv
 ?? data/derived/
 ?? report.html
 ?? results/
+$ git diff --stat
+ data/raw/calls.tsv | 18 +++++++++---------
 $ git diff
--p03	8	11
-+p03	8	1
+-m03	Chr1	5517320	G	A	77	44
++m01	Chr1	5517320	G	A	77	44
+...
 ```
 
-`M` means a tracked file was modified. `??` marks untracked files: Git does not know them. The diff shows the damage exactly.
+`M` means a tracked file was modified. `??` marks untracked files: Git does not know them. `git diff --stat` shows that 9 lines changed, and the diff shows exactly how.
 
-**What if you had not noticed?** P03's change would be −7 cm instead of +3, and the mean change of the four plants would drop from 2 cm to −0.5 cm: the plants would seem to shrink. The scripts would run without an error, because 1 cm is a valid height. Only the record of the original file reveals the problem.
+**What if you had not noticed?** M01 would seem to carry 15 variants and M03 none, as if its library had failed too, and the mean per line would rise from 7 to 10.5. The scripts would run without an error, because `m01` is a valid sample code. Only the record of the original file reveals the problem.
 
 Restore the committed version:
 
 ```sh
-$ git restore data/raw/heights.tsv
+$ git restore data/raw/calls.tsv
 $ git status --short
 ?? data/derived/
 ?? report.html
@@ -202,7 +212,7 @@ $ git status --short
 
 ## Step 7: decide what Git tracks
 
-The three untracked entries are outputs: the scripts rebuild them in seconds. If you committed them, they would go stale the next time the code changed, and nobody could tell whether `results/plant-visits.png` matches the current `figure.R`. Add them to `.gitignore`:
+The three untracked entries are outputs: the scripts rebuild them in seconds. If you committed them, they would go stale the next time the code changed, and nobody could tell whether `results/variants.png` matches the current `figure.R`. Add them to `.gitignore`:
 
 ```text
 # Rebuilt by the scripts
@@ -228,36 +238,36 @@ Delete everything that the scripts made, and rebuild it with the README commands
 ```sh
 $ rm -r data/derived results report.html
 $ Rscript --vanilla scripts/prepare.R
-Wrote data/derived/plant-visits-long.csv: 10 rows, 9 measured heights.
+Wrote data/derived/variants.csv: 22 of 28 calls passed the filters.
 $ Rscript --vanilla scripts/figure.R
-Wrote results/plant-visits.png: 9 points, 4 lines.
+Wrote results/variants.png: 22 variants in 4 samples.
 $ quarto render report.qmd
 $ git log --oneline
 cab1c53 Ignore files that the scripts rebuild
-6673ac5 Read the heights from data/raw
-f70ee87 Add the plant-visits project as received
+6673ac5 Read the variant calls from data/raw
+f70ee87 Add the variant-report project as received
 ```
 
-The same numbers came back. The history shows the project as you received it and the two changes you made, each with a reason. The stronger test is a real fresh copy: `git clone` the repository into a new folder (`git clone ~/plant-visits /tmp/$USER-plant-visits`) and follow the README there, without anything from your working folder.
+The same numbers came back. The history shows the project as you received it and the two changes you made, each with a reason. The stronger test is a real fresh copy: `git clone` the repository into a new folder (`git clone ~/variant-report /tmp/$USER-variant-report`) and follow the README there, without anything from your working folder.
 
 ## What to report
 
 Write this kind of note in a project's README or lab notes when you take over someone else's analysis:
 
-> I checked the plant-visits project from a fresh copy. One script read a raw file from an outdated path (`data/heights.tsv` instead of `data/raw/heights.tsv`); I fixed it in commit 6673ac5. Rendered outputs are no longer tracked. After the fix, the four README commands rebuild the derived table, the figure and the report from the raw files: 10 scheduled measurements, 9 measured heights, 4 plants with both visits and a mean change of 2 cm; P05 has no follow-up height. The data are invented for teaching.
+> I checked the variant-report project from a fresh copy. One script read a raw file from an outdated path (`data/calls.tsv` instead of `data/raw/calls.tsv`); I fixed it in commit 6673ac5. Rendered outputs are no longer tracked. After the fix, the four README commands rebuild the filtered variant table, the figure and the report from the raw files: 22 of 28 calls pass the filters; the three sequenced EMS lines carry 7, 6 and 8 variants, 95% of them G:C to A:T; M04 has no data because its library failed. The data are invented for teaching.
 
-The paired analysis of these changes, with an estimate and its uncertainty, is in [module 8](../08-statistics-reporting.qmd).
+Genomic coordinates such as the positions in `calls.tsv` are the subject of [module 10](../10-genomic-ranges.qmd).
 
 ::: {.callout-tip collapse="true"}
 ## Check yourself: the colleague's script worked on their computer. Why did it fail for you, and why is that useful?
 
-Their folder still contained an old `data/heights.tsv`, so the wrong path found a file. A fresh copy contains only what is committed, so it reveals any dependency on files that are not part of the project. That is why the test is a fresh clone, not the folder you work in.
+Their folder still contained an old `data/calls.tsv`, so the wrong path found a file. A fresh copy contains only what is committed, so it reveals any dependency on files that are not part of the project. That is why the test is a fresh clone, not the folder you work in.
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Check yourself: why is `results/` ignored, but `data/raw/` committed?
 
-`results/` is rebuilt by the scripts, so committing it adds files that can silently disagree with the code. `data/raw/` cannot be rebuilt: it is the input. These raw files are small and may be shared, so committing them makes a clone complete and lets `git restore` repair damage.
+`results/` is rebuilt by the scripts, so committing it adds files that can silently disagree with the code. `data/raw/` cannot be rebuilt: it is the input. These raw files are small and may be shared, so committing them makes a clone complete and lets `git restore` repair damage. (Raw sequencing reads are far too large for Git; a project records where they are stored and how to get them, and commits only small tables such as these.)
 :::
 
 ::: {.callout-tip collapse="true"}

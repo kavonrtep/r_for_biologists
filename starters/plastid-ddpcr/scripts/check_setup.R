@@ -9,10 +9,10 @@ find_file <- function(name) {
   }
   found[1]
 }
-readings <- read.csv(find_file("spad_readings.csv"))
-plots <- read.csv(find_file("plots.csv"))
+wells <- read.csv(find_file("wells.csv"))
+samples <- read.csv(find_file("samples.csv"))
 for (pkg in c("readr", "dplyr", "ggplot2", "knitr", "rmarkdown")) {
   if (!requireNamespace(pkg, quietly = TRUE)) stop("Package ", pkg, " is not installed.")
 }
-stopifnot(nrow(readings) == 180, nrow(plots) == 36)
-cat("The data are present:", nrow(readings), "readings from", nrow(plots), "plots.\n")
+stopifnot(nrow(wells) == 144, nrow(samples) == 36)
+cat("The data are present:", nrow(wells), "wells from", nrow(samples), "samples.\n")

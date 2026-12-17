@@ -376,7 +376,7 @@ def check_browser(engine, base):
     expect(context).to_contain_text("Module 6")
     expect(context).not_to_contain_text("First draft")
     check_module_parts(page, base, "06-reproducible-projects", "Projects, Git, the command line and reports",
-                       "paths-in-r-and-the-working-directory", "data/raw/plots.csv")
+                       "paths-in-r-and-the-working-directory", "data/raw/samples.csv")
     # Slides do not add a history entry per slide: one Back returns to the module page.
     page.locator(".module-parts").get_by_role("link", name="Slides").click()
     page.wait_for_function("window.Reveal && Reveal.isReady()")
@@ -388,12 +388,12 @@ def check_browser(engine, base):
     expect(page).to_have_url(base + "lessons/06-reproducible-projects.html")
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/project-checks.html")
-    files = 'files <- c("fig1.png", "spad_by_nitrogen.png", "plots.csv", "figure.R")\n'
+    files = 'files <- c("fig1.png", "copies_by_age.png", "samples.csv", "figure.R")\n'
     check_exercises(page, [
-        ("build-a-path-relative-to-the-project", 'path <- file.path("data", "plots.csv")\npath',
-         "You built data/plots.csv - the file is data/raw/plots.csv.",
-         'path <- file.path("data", "raw", "plots.csv")\npath',
-         "Correct: data/raw/plots.csv works on every computer that has the project."),
+        ("build-a-path-relative-to-the-project", 'path <- file.path("data", "samples.csv")\npath',
+         "You built data/samples.csv - the file is data/raw/samples.csv.",
+         'path <- file.path("data", "raw", "samples.csv")\npath',
+         "Correct: data/raw/samples.csv works on every computer that has the project."),
         ("ignore-every-png", 'pattern <- "png"\n' + files + "grepl(glob2rx(pattern), files)",
          "The pattern should match the two .png files and neither of the others.",
          'pattern <- "*.png"\n' + files + "grepl(glob2rx(pattern), files)",
@@ -401,13 +401,13 @@ def check_browser(engine, base):
     ])
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
-    page.locator("main").get_by_role("link", name="Nitrogen and leaf chlorophyll").click()
-    downloaded = download_starter(page, base, "nitrogen-spad-0.1.0.zip")
+    page.locator("main").get_by_role("link", name="Plastid DNA copy number in ageing leaves").click()
+    downloaded = download_starter(page, base, "plastid-ddpcr-0.1.0.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
-                       cwd=Path(workspace) / "nitrogen-spad", check=True)
+                       cwd=Path(workspace) / "plastid-ddpcr", check=True)
 
     page.goto(base + "lessons/")
     page.locator("tbody.list tr").nth(6).get_by_role("link").first.click()

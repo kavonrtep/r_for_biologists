@@ -1,33 +1,35 @@
 ---
-title: "Assignment: nitrogen and leaf chlorophyll in four wheat lines"
+title: "Assignment: plastid DNA copy number in ageing leaves"
 subtitle: "Module 6 · Assignment"
-description: "Turn a messy analysis folder into a reproducible project: lay it out with git mv, make the script run from a clean session with command-line arguments, decide what Git tracks, write a Quarto report with computed numbers, and prove that a fresh clone rebuilds everything."
+description: "Turn a messy ddPCR analysis folder into a reproducible project: lay it out with git mv, make the script run from a clean session with command-line arguments, decide what Git tracks, write a Quarto report with computed numbers, and prove that a fresh clone rebuilds everything."
 ---
 
-In the [case study](case-study.qmd) you checked a project that was almost right. In this assignment you start from a folder that is typical of a real lab: the data of a field trial, a script called `analysis_FINAL_v2.R` that worked on its author's laptop, and an output file that nobody can trace. You turn it into a project that anyone can rebuild from a fresh clone with documented commands. The analysis itself is short; most of the work is in the terminal and in Git. Allow about 2 hours.
+In the [case study](case-study.qmd) you checked a project that was almost right. In this assignment you start from a folder that is typical of a real lab: the output of a droplet digital PCR experiment, a script called `analysis_FINAL_v2.R` that worked on its author's laptop, and an output file that nobody can trace. You turn it into a project that anyone can rebuild from a fresh clone with documented commands. The analysis itself is short; most of the work is in the terminal and in Git. Allow about 2 hours.
 
 | | |
 |---|---|
-| **Starter** | Your assignment repository `06-nitrogen-spad` on the course server. It contains the [Nitrogen and leaf chlorophyll](../../projects/nitrogen-spad.qmd) starter, committed as received. |
+| **Starter** | Your assignment repository `06-plastid-ddpcr` on the course server. It contains the [Plastid DNA copy number in ageing leaves](../../projects/plastid-ddpcr.qmd) starter, committed as received. |
 | **Assistance** | Tasks 1–5 and 7: **manual** (R help and the course pages are allowed; an assistant may explain an error message or a command, but not write code, commands or commit messages for you). Task 6: **tutor** (an assistant may explain Quarto syntax with its own examples; you write the report). |
-| **You hand in** | The restructured project with `scripts/spad_summary.R`, `report.qmd`, `README.md`, `.gitignore` and `notes.md`, in **at least six commits** with messages that say what each commit does, pushed before the deadline. Results and the rendered report are *not* committed. |
+| **You hand in** | The restructured project with `scripts/copy_number.R`, `report.qmd`, `README.md`, `.gitignore` and `notes.md`, in **at least six commits** with messages that say what each commit does, pushed before the deadline. Results and the rendered report are *not* committed. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
-## The trial
+## The experiment
 
-Nitrogen fertiliser increases the chlorophyll content of leaves, and a handheld SPAD meter estimates that content in a second, from the red and infrared light that a leaf transmits. Breeders use it to compare how lines respond to nitrogen. In this trial, four wheat lines were grown at 0, 60 and 120 kg N/ha, with three plots of each combination in a field of three blocks (36 plots). At flowering, the flag leaves of five plants per plot were measured. The nitrogen rate was applied to whole plots, so **the plot is the replicate**, not the plant ([honest replicates in module 5](../05-visualization/concepts.qmd)). Two failed readings were recorded as 0, and one is missing. The data are simulated for teaching.
+A leaf cell holds dozens of chloroplasts, and each chloroplast holds many copies of the plastid genome. The number of copies per cell is highest in young leaves and falls as the leaf ages. **Droplet digital PCR** (ddPCR) measures it directly: the DNA is split into about 15,000 droplets, each droplet either contains a template molecule and lights up after PCR or does not, and the fraction of positive droplets gives an absolute concentration in copies per µl. Measuring a plastid gene and a single-copy nuclear gene in the same DNA gives their ratio: **plastid genomes per nuclear genome**, no standard curve needed.
+
+In this experiment, four *Arabidopsis* accessions were grown together. Leaf 5 was harvested 14, 21 or 28 days after it emerged, from three plants for each accession and age (36 plants), and DNA was extracted from each leaf. Every DNA sample was measured in four ddPCR wells. The wells are technical replicates of one extraction, so **the plant is the replicate**, not the well ([honest replicates in module 5](../05-visualization/concepts.qmd)). Two wells failed and were recorded as 0, and one nuclear value is missing. The data are simulated for teaching.
 
 ## Get the repository
 
 Clone your repository on the course server (replace `ACCOUNT` with your account name) and look at it in a terminal:
 
 ```bash
-git clone /srv/r-course/git/ACCOUNT/06-nitrogen-spad.git ~/06-nitrogen-spad
-cd ~/06-nitrogen-spad
+git clone /srv/r-course/git/ACCOUNT/06-plastid-ddpcr.git ~/06-plastid-ddpcr
+cd ~/06-plastid-ddpcr
 Rscript --vanilla scripts/check_setup.R
 ```
 
-Look for "The data are present: 180 readings from 36 plots." Read `README.md`, `TASKS.md` and `data/README.md`. Work in the terminal of Positron or in an SSH session; edit files in Positron. Write your answers in `notes.md`.
+Look for "The data are present: 144 wells from 36 samples." Read `README.md`, `TASKS.md` and `data/README.md`. Work in the terminal of Positron or in an SSH session; edit files in Positron. Write your answers in `notes.md`.
 
 ## Task 1: look before you change anything (manual)
 
@@ -37,32 +39,32 @@ Run `pwd`, `ls -l`, `git status` and `git log --oneline`, and then the colleague
 Rscript --vanilla analysis_FINAL_v2.R
 ```
 
-In `notes.md`, copy the error message. Read the script and list three lines that would make it fail, or behave differently, on another computer or in a fresh session, with the reason for each ([a clean session every time](concepts.qmd#a-clean-session-every-time)). Open `summary.csv`: what is wrong with its last row, which line of the script produced it, and what does the column `n` count? Is that the right *n* for comparing nitrogen rates?
+In `notes.md`, copy the error message. Read the script and list three lines that would make it fail, or behave differently, on another computer or in a fresh session, with the reason for each ([a clean session every time](concepts.qmd#a-clean-session-every-time)). Open `summary.csv`: what is wrong with its last row, which line of the script produced it, and what does the column `n` count? Is that the right *n* for comparing leaf ages?
 
 ## Task 2: lay out the project (manual)
 
-Create `data/raw/`, `scripts/` and `results/` with `mkdir -p`. Move the two data files into `data/raw/` and the script to `scripts/spad_summary.R` with `git mv`, so that Git records them as moves and keeps their history. Remove the stale `summary.csv` with `git rm`. Run `git status` and read what it says will be committed before you commit ([everyday Git commands](concepts.qmd#everyday-git-commands)).
+Create `data/raw/`, `scripts/` and `results/` with `mkdir -p`. Move the two data files into `data/raw/` and the script to `scripts/copy_number.R` with `git mv`, so that Git records them as moves and keeps their history. Remove the stale `summary.csv` with `git rm`. Run `git status` and read what it says will be committed before you commit ([everyday Git commands](concepts.qmd#everyday-git-commands)).
 
 ## Task 3: make the script run from a clean session (manual)
 
-Edit `scripts/spad_summary.R` so that `Rscript --vanilla scripts/spad_summary.R`, run from the project folder, works and gives the right answer:
+Edit `scripts/copy_number.R` so that `Rscript --vanilla scripts/copy_number.R`, run from the project folder, works and gives the right answer:
 
 - no `setwd()`, `rm(list = ls())` or `save.image()`; every path relative to the project folder;
-- exclude the missing reading and the zeros so that no row of missing values appears, and report with `message()` how many readings were excluded (expect 3 of 180);
-- join the plot table by `plot` explicitly, and check with `stopifnot()` that the join keeps the number of readings ([joins in module 4](../04-data-wrangling/concepts.qmd));
-- average the five plants of each plot first; then, for each line and nitrogen rate, compute the mean of the plot means, their standard deviation and the number of plots. Check that there are 12 groups of 3 plots;
-- write `results/spad_summary.csv` and a figure `results/spad_by_nitrogen.png`, 17 cm wide with `ggsave()`, that shows every plot mean against the nitrogen rate, one panel per line.
+- exclude the well with a missing value and the failed wells so that no row of missing values appears, and report with `message()` how many wells were excluded (expect 3 of 144);
+- join the sample table by `sample` explicitly, and check with `stopifnot()` that the join keeps the number of wells ([joins in module 4](../04-data-wrangling/concepts.qmd));
+- compute the copy number of each well, `plastid / nuclear`; average the four wells of each sample first; then, for each accession and leaf age, compute the mean of the plant means, their standard deviation and the number of plants. Check that there are 12 groups of 3 plants;
+- write `results/copy_number.csv` and a figure `results/copies_by_age.png`, 17 cm wide with `ggsave()`, that shows every plant against the leaf age, one panel per accession.
 
-Before you commit, read your change with `git diff`. For WL-101 without nitrogen, the mean of the plot means is 32.5.
+Before you commit, read your change with `git diff`. For Col-0 at 14 days, the mean of the plant means is about 1090 plastid genomes per nuclear genome.
 
 ## Task 4: arguments from the command line (manual)
 
-Let the script take three arguments, the readings file, the plots file and the output folder, with `commandArgs(trailingOnly = TRUE)` ([R scripts on the command line](concepts.qmd#r-scripts-on-the-command-line)). Without arguments it uses the paths of task 3. With a wrong number of arguments, or an input file that does not exist, it stops with a message that says what was expected.
+Let the script take three arguments, the wells file, the samples file and the output folder, with `commandArgs(trailingOnly = TRUE)` ([R scripts on the command line](concepts.qmd#r-scripts-on-the-command-line)). Without arguments it uses the paths of task 3. With a wrong number of arguments, or an input file that does not exist, it stops with a message that says what was expected.
 
 Run it with a misspelt file name, then check the exit status:
 
 ```bash
-Rscript --vanilla scripts/spad_summary.R data/raw/spad_reading.csv data/raw/plots.csv results
+Rscript --vanilla scripts/copy_number.R data/raw/well.csv data/raw/samples.csv results
 echo $?
 ```
 
@@ -76,20 +78,20 @@ The results can be rebuilt from the data and the code. Add `results/`, `.RData`,
 
 Write `report.qmd` ([Quarto reports](concepts.qmd#quarto-reports)) with:
 
-- a title, and two or three sentences on the trial;
-- the table of `results/spad_summary.csv` with `knitr::kable()`, with readable column names;
+- a title, and two or three sentences on the experiment;
+- the table of `results/copy_number.csv` with `knitr::kable()`, with readable column names;
 - the figure, with a caption that says what each point is;
-- a paragraph whose numbers all come from inline R code: the numbers of readings, of excluded readings and of plots, and the change in mean SPAD from 0 to 120 kg N/ha in each line, rounded with `round()`. Which line responded least? (An unrounded change can print as `9.40000000000001`; why?)
+- a paragraph whose numbers all come from inline R code: the numbers of wells, of excluded wells and of plants, and the change in mean copy number from 14 to 28 days in each accession, rounded with `round()`. Which accession changed least? (An unrounded mean prints with many decimals, such as `1089.88368954531`; how many digits does the measurement justify?)
 - `sessionInfo()` at the end.
 
-Render it with `quarto render report.qmd` and read the result. The report describes the trial; whether the lines differ statistically is a question for module 8.
+Render it with `quarto render report.qmd` and read the result. The report describes the experiment; whether the accessions differ statistically is a question for module 8.
 
 ## Task 7: prove it works for someone else (manual)
 
 Write `README.md`: what the project is, the folder layout, the software needed, and the exact commands, in order, that rebuild the results and the report, with the numbers to expect. Commit and push. Then clone your own repository into a new folder and follow your README there, literally:
 
 ```bash
-git clone /srv/r-course/git/ACCOUNT/06-nitrogen-spad.git /tmp/ACCOUNT-check
+git clone /srv/r-course/git/ACCOUNT/06-plastid-ddpcr.git /tmp/ACCOUNT-check
 cd /tmp/ACCOUNT-check
 ```
 
@@ -97,16 +99,16 @@ Note in `notes.md` whether everything worked the first time, and what you had to
 
 ## Success criteria
 
-- In a fresh clone, the commands in `README.md` rebuild `results/spad_summary.csv`, the figure and `report.html` without errors.
-- The summary has 12 rows, each with 3 plots, and no row of missing values; the script reports 3 excluded readings.
+- In a fresh clone, the commands in `README.md` rebuild `results/copy_number.csv`, the figure and `report.html` without errors.
+- The summary has 12 rows, each with 3 plants, and no row of missing values; the script reports 3 excluded wells.
 - The script stops with a clear message, and exit status 1, when an input file does not exist.
-- `git log --oneline` shows at least six commits, each with a message that says what it does; `git log --follow scripts/spad_summary.R` reaches back to the original script.
+- `git log --oneline` shows at least six commits, each with a message that says what it does; `git log --follow scripts/copy_number.R` reaches back to the original script.
 - No generated file (results, `.RData`, the rendered report) is tracked.
 - Every number in the report's text is computed by inline code, and rounded.
 - `notes.md` answers the questions of tasks 1 and 4 and records the fresh-clone check of task 7.
 
 ## Going further
 
-- Rewrite the argument handling with `optparse`: options `--readings`, `--plots` and `--outdir`, with defaults and a `--help` message.
-- Give the report a parameter (`params: line: WL-317`) and render one report per line from the terminal: `quarto render report.qmd -P line:WL-101 -o report-WL-101.html`.
-- The plots lie in three blocks. Plot the plot means of one line against block: is there a field gradient? Module 8 shows how to include blocks in the analysis.
+- Rewrite the argument handling with `optparse`: options `--wells`, `--samples` and `--outdir`, with defaults and a `--help` message.
+- Give the report a parameter (`params: accession: Cvi-0`) and render one report per accession from the terminal: `quarto render report.qmd -P accession:Col-0 -o report-Col-0.html`.
+- The samples were run on three plates. Plot the plant means of one accession against plate: do the plates differ? Module 8 shows how to include such a factor in the analysis.

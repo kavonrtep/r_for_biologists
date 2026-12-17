@@ -35,3 +35,16 @@ in_copy("nanopore-run", function() {
   stopifnot(all.equal(as.vector(round(medians, 1)), c(18.9, 26.4, 50.0, 65.8)))
 })
 cat("Module 5 reference: 80 reached, 13 not reached, 3 failed; slope -1.78 h per kb; quick prep reaches 43.5%.\n")
+
+in_copy("plastid-ddpcr", function() {
+  dir.create("data/raw", recursive = TRUE)
+  file.rename(c("wells.csv", "samples.csv"), c("data/raw/wells.csv", "data/raw/samples.csv"))
+  suppressMessages(quietly(file.path(fixtures, "copy_number.R")))
+  cn <- read.csv("results/copy_number.csv")
+  stopifnot(nrow(cn) == 12, all(cn$plants == 3), file.exists("results/copies_by_age.png"),
+            round(cn$mean_copies[cn$accession == "Col-0" & cn$age_days == 14]) == 1090)
+  change <- sapply(split(cn, cn$accession), function(a)
+    round(a$mean_copies[a$age_days == 28] - a$mean_copies[a$age_days == 14]))
+  stopifnot(identical(unname(change[c("C24", "Col-0", "Cvi-0", "Ler-0")]), c(-681, -465, -59, -607)))
+})
+cat("Module 6 reference: 3 wells excluded; Col-0 at 14 days 1090 copies; change to 28 days -681, -465, -59 (Cvi-0), -607.\n")

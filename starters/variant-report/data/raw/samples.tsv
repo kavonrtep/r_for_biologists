@@ -1,0 +1,6 @@
+sample	line	status
+COL	Col-0 parent	sequenced
+M01	EMS line 1	sequenced
+M02 	EMS line 2	sequenced
+M03	EMS line 3	sequenced
+M04	EMS line 4	library failed

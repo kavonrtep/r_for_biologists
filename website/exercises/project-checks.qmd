@@ -36,7 +36,7 @@ The shell and Git do not run in the browser, so the exercises about them ask you
 
 ## Where does the file go?
 
-**Core** · *Write · project layout.* A script reads `data/raw/heights.tsv` and writes a reshaped table that the next script reads. In which folder of the project should the reshaped table be written: `"data/raw"`, `"data/derived"`, `"scripts"` or `"results"`?
+**Core** · *Write · project layout.* A script reads `data/raw/calls.tsv` and writes a filtered table that the next script reads. In which folder of the project should the reshaped table be written: `"data/raw"`, `"data/derived"`, `"scripts"` or `"results"`?
 
 ```{webr}
 #| exercise: layout_folder
@@ -64,11 +64,11 @@ answer
 
 ## Build a path relative to the project
 
-**Core** · *Write · paths.* Use `file.path()` to build the path of `plots.csv` in the `raw` folder inside `data`, relative to the project folder.
+**Core** · *Write · paths.* Use `file.path()` to build the path of `samples.csv` in the `raw` folder inside `data`, relative to the project folder.
 
 ```{webr}
 #| exercise: build_path
-path <- file.path("______", "______", "plots.csv")
+path <- file.path("______", "______", "samples.csv")
 path
 ```
 
@@ -79,20 +79,20 @@ path
 ```{webr}
 #| exercise: build_path
 #| check: true
-ok <- identical(.result, "data/raw/plots.csv")
-list(correct = ok, message = if (ok) "Correct: data/raw/plots.csv works on every computer that has the project." else paste("You built", .result, "- the file is data/raw/plots.csv."))
+ok <- identical(.result, "data/raw/samples.csv")
+list(correct = ok, message = if (ok) "Correct: data/raw/samples.csv works on every computer that has the project." else paste("You built", .result, "- the file is data/raw/samples.csv."))
 ```
 
 ```{webr}
 #| exercise: build_path
 #| solution: true
-path <- file.path("data", "raw", "plots.csv")
+path <- file.path("data", "raw", "samples.csv")
 path
 ```
 
 ## Go up one folder
 
-*Read · paths.* A script is run from the `scripts` folder of the project (not recommended, but it happens). Which relative path leads from there to `data/raw/plots.csv`?
+*Read · paths.* A script is run from the `scripts` folder of the project (not recommended, but it happens). Which relative path leads from there to `data/raw/samples.csv`?
 
 ```{webr}
 #| exercise: up_one
@@ -107,30 +107,30 @@ answer
 ```{webr}
 #| exercise: up_one
 #| check: true
-ok <- identical(trimws(.result), "../data/raw/plots.csv")
+ok <- identical(trimws(.result), "../data/raw/samples.csv")
 list(correct = ok, message = if (ok) "Correct: .. goes up from scripts to the project folder. Better still: run scripts from the project folder, so that one path works everywhere." else "Start with .. to leave the scripts folder, then go down into data/raw.")
 ```
 
 ```{webr}
 #| exercise: up_one
 #| solution: true
-answer <- "../data/raw/plots.csv"
+answer <- "../data/raw/samples.csv"
 answer
 ```
 
 ## Fix the path that does not exist
 
-**Core** · *Write · paths.* The code builds a small project in a temporary folder and tries to read the plot table, but the path is wrong. Use `list.files()` output to find where the file really is, and fix the path so that `nrow(plots)` is 3.
+**Core** · *Write · paths.* The code builds a small project in a temporary folder and tries to read the sample table, but the path is wrong. Use `list.files()` output to find where the file really is, and fix the path so that `nrow(plots)` is 3.
 
 ```{webr}
 #| exercise: fix_path
 proj <- file.path(tempdir(), "trial")
 dir.create(file.path(proj, "data", "raw"), recursive = TRUE, showWarnings = FALSE)
-writeLines(c("plot,line", "F01,WL-317", "F02,WL-204", "F03,WL-101"),
-           file.path(proj, "data", "raw", "plots.csv"))
+writeLines(c("sample,accession", "S01,C24", "S02,Col-0", "S03,Cvi-0"),
+           file.path(proj, "data", "raw", "samples.csv"))
 print(list.files(proj, recursive = TRUE))
-plots <- read.csv(file.path(proj, "data/plots.csv"))
-nrow(plots)
+samples <- read.csv(file.path(proj, "data/samples.csv"))
+nrow(samples)
 ```
 
 ::: {.hint exercise="fix_path"}
@@ -149,11 +149,11 @@ list(correct = ok, message = if (ok) "Correct: the file is in data/raw. The mess
 #| solution: true
 proj <- file.path(tempdir(), "trial")
 dir.create(file.path(proj, "data", "raw"), recursive = TRUE, showWarnings = FALSE)
-writeLines(c("plot,line", "F01,WL-317", "F02,WL-204", "F03,WL-101"),
-           file.path(proj, "data", "raw", "plots.csv"))
+writeLines(c("sample,accession", "S01,C24", "S02,Col-0", "S03,Cvi-0"),
+           file.path(proj, "data", "raw", "samples.csv"))
 print(list.files(proj, recursive = TRUE))
-plots <- read.csv(file.path(proj, "data/raw/plots.csv"))
-nrow(plots)
+samples <- read.csv(file.path(proj, "data/raw/samples.csv"))
+nrow(samples)
 ```
 
 ## Which line keeps the session dirty?
@@ -163,8 +163,8 @@ nrow(plots)
 ```{.r}
 1  library(dplyr)
 2  rm(list = ls())
-3  readings <- read.csv("data/raw/spad_readings.csv")
-4  message("Read ", nrow(readings), " readings")
+3  wells <- read.csv("data/raw/wells.csv")
+4  message("Read ", nrow(wells), " wells")
 ```
 
 ```{webr}
@@ -199,15 +199,15 @@ answer
 #| exercise: arg_count
 read_arguments <- function(args) {
   if (length(args) != ______) {
-    stop("Usage: Rscript spad_summary.R readings.csv plots.csv outdir", call. = FALSE)
+    stop("Usage: Rscript copy_number.R wells.csv samples.csv outdir", call. = FALSE)
   }
-  list(readings = args[1], plots = args[2], outdir = args[3])
+  list(wells = args[1], samples = args[2], outdir = args[3])
 }
-read_arguments(c("r.csv", "p.csv", "out"))$outdir
+read_arguments(c("w.csv", "s.csv", "out"))$outdir
 ```
 
 ::: {.hint exercise="arg_count"}
-The script needs a readings file, a plots file and an output folder.
+The script needs a wells file, a samples file and an output folder.
 :::
 
 ```{webr}
@@ -226,11 +226,11 @@ list(correct = ok, message = if (ok) "Correct: the script stops with a usage mes
 #| solution: true
 read_arguments <- function(args) {
   if (length(args) != 3) {
-    stop("Usage: Rscript spad_summary.R readings.csv plots.csv outdir", call. = FALSE)
+    stop("Usage: Rscript copy_number.R wells.csv samples.csv outdir", call. = FALSE)
   }
-  list(readings = args[1], plots = args[2], outdir = args[3])
+  list(wells = args[1], samples = args[2], outdir = args[3])
 }
-read_arguments(c("r.csv", "p.csv", "out"))$outdir
+read_arguments(c("w.csv", "s.csv", "out"))$outdir
 ```
 
 ## Arguments arrive as text
@@ -270,8 +270,8 @@ seq_len(n)
 ```{webr}
 #| exercise: missing_inputs
 first <- tempfile(fileext = ".csv")
-writeLines("plot,plant,spad", first)
-inputs <- c(first, "data/raw/plotz.csv")
+writeLines("well,sample,nuclear,plastid", first)
+inputs <- c(first, "data/raw/sampels.csv")
 missing <- inputs[!______(inputs)]
 basename(missing)
 ```
@@ -283,7 +283,7 @@ Which function returns `TRUE` for each path that exists?
 ```{webr}
 #| exercise: missing_inputs
 #| check: true
-ok <- identical(.result, "plotz.csv")
+ok <- identical(.result, "sampels.csv")
 list(correct = ok, message = if (ok) "Correct: stop('Input not found: ', ...) with this name tells the user exactly what to fix." else "Use file.exists() and keep the paths where it is FALSE.")
 ```
 
@@ -291,8 +291,8 @@ list(correct = ok, message = if (ok) "Correct: stop('Input not found: ', ...) wi
 #| exercise: missing_inputs
 #| solution: true
 first <- tempfile(fileext = ".csv")
-writeLines("plot,plant,spad", first)
-inputs <- c(first, "data/raw/plotz.csv")
+writeLines("well,sample,nuclear,plastid", first)
+inputs <- c(first, "data/raw/sampels.csv")
 missing <- inputs[!file.exists(inputs)]
 basename(missing)
 ```
@@ -327,7 +327,7 @@ answer
 
 ## What will the commit contain?
 
-**Core** · *Read · Git.* You fix a path in `prepare.R` (edit A) and run `git add scripts/prepare.R`. Then you add a comment to the same file (edit B), save it, and run `git commit -m "Read the heights from data/raw"`. Which edits does the commit contain: `"A"`, `"B"`, `"both"` or `"none"`?
+**Core** · *Read · Git.* You fix a path in `prepare.R` (edit A) and run `git add scripts/prepare.R`. Then you add a comment to the same file (edit B), save it, and run `git commit -m "Read the variant calls from data/raw"`. Which edits does the commit contain: `"A"`, `"B"`, `"both"` or `"none"`?
 
 ```{webr}
 #| exercise: staged_edit
@@ -394,7 +394,7 @@ answer
 ```{webr}
 #| exercise: ignore_png
 pattern <- "______"
-files <- c("fig1.png", "spad_by_nitrogen.png", "plots.csv", "figure.R")
+files <- c("fig1.png", "copies_by_age.png", "samples.csv", "figure.R")
 grepl(glob2rx(pattern), files)
 ```
 
@@ -413,19 +413,19 @@ list(correct = ok, message = if (ok) "Correct: *.png matches both figures and no
 #| exercise: ignore_png
 #| solution: true
 pattern <- "*.png"
-files <- c("fig1.png", "spad_by_nitrogen.png", "plots.csv", "figure.R")
+files <- c("fig1.png", "copies_by_age.png", "samples.csv", "figure.R")
 grepl(glob2rx(pattern), files)
 ```
 
 ## Choose the commit message
 
-*Read · commit messages.* Which message best describes a commit that removes failed SPAD readings recorded as 0 before averaging? Give its number.
+*Read · commit messages.* Which message best describes a commit that removes failed ddPCR wells recorded as 0 before averaging? Give its number.
 
 ```{.r}
 1  "update"
 2  "Fixed it"
-3  "Exclude zero SPAD readings before averaging"
-4  "changes to spad_summary.R and notes.md, see notes"
+3  "Exclude failed ddPCR wells before averaging"
+4  "changes to copy_number.R and notes.md, see notes"
 ```
 
 ```{webr}
@@ -454,7 +454,7 @@ answer
 
 ## Undo a damaged file
 
-*Read · recovering.* A spreadsheet program has saved over `data/raw/heights.tsv`, which is committed; you have not staged anything. Which command brings back the committed version: `"git restore"`, `"git rm"`, `"git add"` or `"git commit"`? (The file name would follow it.)
+*Read · recovering.* A spreadsheet program has saved over `data/raw/calls.tsv`, which is committed; you have not staged anything. Which command brings back the committed version: `"git restore"`, `"git rm"`, `"git add"` or `"git commit"`? (The file name would follow it.)
 
 ```{webr}
 #| exercise: restore_file
@@ -470,7 +470,7 @@ Which command throws away unstaged changes to a file?
 #| exercise: restore_file
 #| check: true
 ok <- identical(trimws(.result), "git restore")
-list(correct = ok, message = if (ok) "Correct: git restore data/raw/heights.tsv returns the committed version. Run git diff first to see what changed." else "You want to discard the change in the working tree, not record or delete anything.")
+list(correct = ok, message = if (ok) "Correct: git restore data/raw/calls.tsv returns the committed version. Run git diff first to see what changed." else "You want to discard the change in the working tree, not record or delete anything.")
 ```
 
 ```{webr}
@@ -482,7 +482,7 @@ answer
 
 ## Round a number for the text
 
-**Core** · *Write · inline numbers.* The change in mean SPAD of one line is computed by subtraction and prints with a floating-point tail in a report. Round it to one decimal place, as it should appear in a sentence.
+**Core** · *Write · inline numbers.* The GC content of two genomic regions, 43.2% and 33.8%, differs by a value that is computed by subtraction and prints with a floating-point tail in a report. Round it to one decimal place, as it should appear in a sentence.
 
 ```{webr}
 #| exercise: round_inline
@@ -512,12 +512,12 @@ round(change, 1)
 
 ## Give the table readable column names
 
-**Core** · *Write · Quarto tables.* Format the summary with `knitr::kable()` so that the columns are called `Line`, `Nitrogen (kg N/ha)` and `Mean SPAD`.
+**Core** · *Write · Quarto tables.* Format the summary with `knitr::kable()` so that the columns are called `Accession`, `Leaf age (days)` and `Copies per genome`.
 
 ```{webr}
 #| exercise: kable_names
-summary <- data.frame(line = c("WL-101", "WL-317"), nitrogen = c(120, 120),
-                      mean_spad = c(42.5, 42.3))
+summary <- data.frame(accession = c("Col-0", "Cvi-0"), age_days = c(28, 28),
+                      copies = c(624, 830))
 knitr::kable(summary, col.names = ______)
 ```
 
@@ -529,17 +529,17 @@ knitr::kable(summary, col.names = ______)
 #| exercise: kable_names
 #| check: true
 text <- paste(.result, collapse = "\n")
-ok <- inherits(.result, "knitr_kable") && grepl("Nitrogen (kg N/ha)", text, fixed = TRUE) &&
-  grepl("Mean SPAD", text, fixed = TRUE) && grepl("Line", text, fixed = TRUE)
-list(correct = ok, message = if (ok) "Correct: a reader sees the units in the table head." else "Give col.names a vector of three names: Line, Nitrogen (kg N/ha) and Mean SPAD.")
+ok <- inherits(.result, "knitr_kable") && grepl("Leaf age (days)", text, fixed = TRUE) &&
+  grepl("Copies per genome", text, fixed = TRUE) && grepl("Accession", text, fixed = TRUE)
+list(correct = ok, message = if (ok) "Correct: a reader sees the units in the table head." else "Give col.names a vector of three names: Accession, Leaf age (days) and Copies per genome.")
 ```
 
 ```{webr}
 #| exercise: kable_names
 #| solution: true
-summary <- data.frame(line = c("WL-101", "WL-317"), nitrogen = c(120, 120),
-                      mean_spad = c(42.5, 42.3))
-knitr::kable(summary, col.names = c("Line", "Nitrogen (kg N/ha)", "Mean SPAD"))
+summary <- data.frame(accession = c("Col-0", "Cvi-0"), age_days = c(28, 28),
+                      copies = c(624, 830))
+knitr::kable(summary, col.names = c("Accession", "Leaf age (days)", "Copies per genome"))
 ```
 
 ## Choose the chunk option
@@ -600,16 +600,17 @@ answer
 
 ## Investigate: how far does one typing slip travel?
 
-*Investigate · raw data. Not graded.* The code computes the change in height of the five plants of the case study. Change the day-7 height of P03 from 11 to 1, as a slip of the finger might, and run it again. Which numbers change? Would any check in the code stop it? Which check would you add, and what does this tell you about keeping raw files under version control?
+*Investigate · raw data. Not graded.* The code filters eight variant calls of line M03 from the case study, as `prepare.R` does. Change the depth of the first call from 44 to 4, as a slip of the finger might, and run it again. Then change it back and replace one `"m03"` by `"m01"`. Which numbers change? Would any check in the code stop it? Which check would you add, and what does this tell you about keeping raw files under version control?
 
 ```{webr}
-heights <- data.frame(plant = c("P01", "P02", "P03", "P04", "P05"),
-                      day_0 = c(5, 6, 8, 4, 7),
-                      day_7 = c(7, 7, 11, 6, NA))
-heights$change <- heights$day_7 - heights$day_0
-heights
-c(complete = sum(!is.na(heights$change)),
-  mean_change_cm = mean(heights$change, na.rm = TRUE))
+calls <- data.frame(sample = rep("m03", 8),
+                    ref = c("G", "C", "G", "C", "G", "C", "G", "C"),
+                    alt = c("A", "T", "A", "T", "A", "T", "A", "T"),
+                    qual = c(77, 62, 59, 71, 46, 68, 53, 65),
+                    depth = c(44, 30, 28, 39, 21, 35, 26, 32))
+passed <- calls[calls$qual >= 30 & calls$depth >= 10, ]
+table(passed$sample)
+c(passed = nrow(passed), ems_percent = 100 * mean(passed$ref %in% c("G", "C")))
 ```
 
 ## Local practice

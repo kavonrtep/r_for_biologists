@@ -14,14 +14,14 @@ step "Lint sources" python3 scripts/lint_content.py
 step "Validate metadata" python3 scripts/validate_content.py
 step "Verify exercises" python3 scripts/check_exercises.py
 step "Run R examples" python3 scripts/check_examples.py
-step "Plant chain" Rscript --vanilla scripts/check_plant_chain.R
+step "Variant chain" Rscript --vanilla scripts/check_variant_chain.R
 step "Agent cases" Rscript --vanilla scripts/check_agent_cases.R
 step "Assignment references" Rscript --vanilla scripts/check_assignment_refs.R
 [ "$level" = quick ] && { echo; echo "Quick checks passed."; exit 0; }
 
 [ -x .venv-test/bin/python ] || scripts/setup_test_env.sh
 step "Package starters" python3 scripts/build_projects.py --target pages
-step "Plant chain report" Rscript --vanilla scripts/check_plant_chain.R --render
+step "Variant chain report" Rscript --vanilla scripts/check_variant_chain.R --render
 render_site() {
   local log; log="$(mktemp)"
   quarto render website >"$log" 2>&1 || { tail -30 "$log"; return 1; }

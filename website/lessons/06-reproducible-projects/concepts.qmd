@@ -32,7 +32,7 @@ As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Awar
 **What.** A *project* is one folder that holds everything an analysis needs: the data, the code, the results and a description. A common layout:
 
 ```text
-nitrogen-trial/
+plastid-ddpcr/
 ├── README.md          what this is and how to rerun it
 ├── data/
 │   ├── raw/           files as they arrived; never edited
@@ -43,7 +43,7 @@ nitrogen-trial/
 └── report.qmd         the report; its numbers are computed when it is rendered
 ```
 
-**Why.** The layout answers three questions without anyone having to ask you: where the original data are, which files can be rebuilt, and what to run. Every path in the code is written *relative to the project folder* (`data/raw/plots.csv`), so the project works wherever it is copied.
+**Why.** The layout answers three questions without anyone having to ask you: where the original data are, which files can be rebuilt, and what to run. Every path in the code is written *relative to the project folder* (`data/raw/samples.csv`), so the project works wherever it is copied.
 
 **The rule that matters most.** Files in `data/raw/` are **read-only**: a script reads them and writes its output somewhere else. If a script overwrites a raw file and has a bug, the original data are gone. On Linux you can enforce the rule with `chmod -w data/raw/*`, which removes the permission to write.
 
@@ -65,11 +65,11 @@ In a script that reads the raw file, applies the correction with a comment expla
 $ pwd                      # print working directory: where am I?
 /home/jana
 $ ls                       # list the files here
-nitrogen-trial  notes.txt
-$ cd nitrogen-trial        # change directory
+plastid-ddpcr  notes.txt
+$ cd plastid-ddpcr        # change directory
 $ ls -l data/raw           # list with details (size, date, permissions)
--r--r--r-- 1 jana jana  2210 Jun 14 10:02 plots.csv
--r--r--r-- 1 jana jana  1904 Jun 14 10:02 spad_readings.csv
+-r--r--r-- 1 jana jana   704 Jun 14 10:02 samples.csv
+-r--r--r-- 1 jana jana  3412 Jun 14 10:02 wells.csv
 $ mkdir -p results         # make a directory (-p: also parents, no error if it exists)
 $ cp report.qmd report-backup.qmd     # copy
 $ mv report-backup.qmd old/           # move (or rename)
@@ -78,16 +78,16 @@ $ cd ..                    # one level up
 $ cd ~                     # your home directory (also just: cd)
 ```
 
-**Paths.** An *absolute* path starts at the root of the file system with `/` (`/home/jana/nitrogen-trial/data/raw/plots.csv`) and means the same thing from anywhere. A *relative* path starts from the current directory (`data/raw/plots.csv`). `.` is the current directory, `..` the one above it, and `~` your home directory. Paths are case-sensitive on Linux: `Data/` and `data/` are different folders. Spaces in names have to be quoted (`cd "nitrogen trial"`), which is why project files are usually named without spaces.
+**Paths.** An *absolute* path starts at the root of the file system with `/` (`/home/jana/plastid-ddpcr/data/raw/samples.csv`) and means the same thing from anywhere. A *relative* path starts from the current directory (`data/raw/samples.csv`). `.` is the current directory, `..` the one above it, and `~` your home directory. Paths are case-sensitive on Linux: `Data/` and `data/` are different folders. Spaces in names have to be quoted (`cd "ddPCR plastid"`), which is why project files are usually named without spaces.
 
 **Tab completion.** Type the first letters of a file or command and press **Tab**: the shell completes the name, or shows the possibilities if there are several. It saves typing and, more importantly, it prevents typos in paths. The **up arrow** brings back earlier commands.
 
 **When it fails.** `rm` deletes at once and for good; `rm -r folder` deletes a folder and everything in it. Run `ls` with the same arguments first to see what would be deleted. `cd: no such file or directory` means the path is wrong *from where you are*: run `pwd` and `ls`.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: you are in `/home/jana/nitrogen-trial/scripts`. What does the relative path `../data/raw/plots.csv` point to?
+## Check yourself: you are in `/home/jana/plastid-ddpcr/scripts`. What does the relative path `../data/raw/samples.csv` point to?
 
-`/home/jana/nitrogen-trial/data/raw/plots.csv`: `..` goes up from `scripts` to `nitrogen-trial`, and the rest of the path goes down from there.
+`/home/jana/plastid-ddpcr/data/raw/samples.csv`: `..` goes up from `scripts` to `plastid-ddpcr`, and the rest of the path goes down from there.
 :::
 
 ## Paths in R and the working directory
@@ -98,39 +98,39 @@ R resolves a relative path from its *working directory*, which `getwd()` shows. 
 
 ```{webr}
 dir.create("trial/data/raw", recursive = TRUE, showWarnings = FALSE)
-writeLines(c("plot,line,nitrogen", "F01,WL-317,60", "F02,WL-204,0"),
-           "trial/data/raw/plots.csv")
+writeLines(c("sample,plate,accession,age_days", "S01,P1,C24,21", "S02,P1,C24,14"),
+           "trial/data/raw/samples.csv")
 list.files("trial", recursive = TRUE)
 ```
 
-From the folder above the project, the file is at `trial/data/raw/plots.csv`. Scripts in a project are written to run *from the project folder*, so the same file is `data/raw/plots.csv`:
+From the folder above the project, the file is at `trial/data/raw/samples.csv`. Scripts in a project are written to run *from the project folder*, so the same file is `data/raw/samples.csv`:
 
 ```{webr}
 old <- setwd("trial")          # what Rscript sees when started in the project folder
 getwd()
-file.exists("data/raw/plots.csv")
-read.csv("data/raw/plots.csv")
+file.exists("data/raw/samples.csv")
+read.csv("data/raw/samples.csv")
 ```
 
-**Predict:** the next box asks for `data/plots.csv`, a path that someone typed from memory. What happens?
+**Predict:** the next box asks for `data/samples.csv`, a path that someone typed from memory. What happens?
 
 ```{webr}
 #| error: true
-read.csv("data/plots.csv")
+read.csv("data/samples.csv")
 ```
 
-The message says *cannot open file 'data/plots.csv': No such file or directory*. It does not say that the file is missing; it says that there is no file *at that path, from this working directory*. Two questions find the cause: where am I (`getwd()`), and what is there (`list.files("data", recursive = TRUE)`)?
+The message says *cannot open file 'data/samples.csv': No such file or directory*. It does not say that the file is missing; it says that there is no file *at that path, from this working directory*. Two questions find the cause: where am I (`getwd()`), and what is there (`list.files("data", recursive = TRUE)`)?
 
 ```{webr}
 list.files("data", recursive = TRUE)
-file.path("data", "raw", "plots.csv")   # builds a path with the right separators
+file.path("data", "raw", "samples.csv")   # builds a path with the right separators
 setwd(old)
 ```
 
 `file.path()` joins the parts of a path with `/`, which also works on Windows. `basename()` gives the file name and `dirname()` the folder of a path; `normalizePath()` turns a relative path into an absolute one, which is useful in an error message.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: a script reads `data/raw/plots.csv`. It works when you run it from Positron, but `Rscript scripts/analysis.R` fails in the terminal. What is the first command to type?
+## Check yourself: a script reads `data/raw/samples.csv`. It works when you run it from Positron, but `Rscript scripts/analysis.R` fails in the terminal. What is the first command to type?
 
 `pwd`. If the terminal is in `scripts/` or your home directory, the relative path does not lead to the file. Run the script from the project folder (`cd` there first), as the README says, instead of changing the path.
 :::
@@ -170,7 +170,7 @@ Options usually start with `-` (short, `-l`) or `--` (long, `--help`). Most prog
 A running program has two output channels: *standard output* for results and *standard error* for messages and errors. Both appear in the terminal, but they can be separated: `>` sends standard output to a file, and `2>` sends standard error.
 
 ```sh
-$ Rscript scripts/spad_summary.R > summary.txt 2> log.txt
+$ Rscript scripts/copy_number.R > summary.txt 2> log.txt
 ```
 
 When a program ends, it returns an *exit status*: `0` means success, any other number means failure. The shell keeps the status of the last command in `$?`. R exits with status 1 when a script stops with an error, which is how other programs (Make, a pipeline manager, a test runner) know that a step failed.
@@ -201,51 +201,51 @@ $ which Rscript
 **How.** `commandArgs(trailingOnly = TRUE)` returns the arguments after the script name as a character vector. For
 
 ```sh
-$ Rscript scripts/spad_summary.R data/raw/spad_readings.csv data/raw/plots.csv results
+$ Rscript scripts/copy_number.R data/raw/wells.csv data/raw/samples.csv results
 ```
 
-it returns `c("data/raw/spad_readings.csv", "data/raw/plots.csv", "results")`. Everything arrives as text: a number has to be converted with `as.numeric()`. In the browser there is no command line, so the box below writes the argument handling as a function that receives the vector a script would get. In a script, the first line would be `args <- commandArgs(trailingOnly = TRUE)`.
+it returns `c("data/raw/wells.csv", "data/raw/samples.csv", "results")`. Everything arrives as text: a number has to be converted with `as.numeric()`. In the browser there is no command line, so the box below writes the argument handling as a function that receives the vector a script would get. In a script, the first line would be `args <- commandArgs(trailingOnly = TRUE)`.
 
 ```{webr}
 read_arguments <- function(args) {
   if (length(args) == 0) {                      # defaults when run without arguments
-    args <- c("data/raw/spad_readings.csv", "data/raw/plots.csv", "results")
+    args <- c("data/raw/wells.csv", "data/raw/samples.csv", "results")
   }
   if (length(args) != 3) {
-    stop("Usage: Rscript scripts/spad_summary.R readings.csv plots.csv outdir",
+    stop("Usage: Rscript scripts/copy_number.R wells.csv samples.csv outdir",
          call. = FALSE)
   }
-  list(readings = args[1], plots = args[2], outdir = args[3])
+  list(wells = args[1], samples = args[2], outdir = args[3])
 }
 str(read_arguments(character(0)))
-str(read_arguments(c("new/readings.csv", "new/plots.csv", "out")))
+str(read_arguments(c("new/wells.csv", "new/samples.csv", "out")))
 ```
 
-**Predict:** what does `read_arguments(c("readings.csv", "plots.csv"))` do?
+**Predict:** what does `read_arguments(c("wells.csv", "samples.csv"))` do?
 
 ```{webr}
 #| error: true
-read_arguments(c("readings.csv", "plots.csv"))
+read_arguments(c("wells.csv", "samples.csv"))
 ```
 
 A script should check its arguments at the start and stop with a message that says what was expected, as here. `call. = FALSE` leaves out the name of the function, which means nothing to the person running the script. Check also that input files exist (`file.exists()`) before reading them, and create the output folder with `dir.create(outdir, recursive = TRUE, showWarnings = FALSE)`.
 
-**Progress and results.** `message()` writes to standard error and `cat()` to standard output. Use `message()` for progress ("Read 180 readings; excluded 3"), so that the messages stay visible even when the results are redirected to a file.
+**Progress and results.** `message()` writes to standard error and `cat()` to standard output. Use `message()` for progress ("Read 144 wells; excluded 3"), so that the messages stay visible even when the results are redirected to a file.
 
 ```{webr}
-message("Readings: 180; excluded (missing or zero): 3")
-cat("results/spad_summary.csv\n")
+message("Wells: 144; excluded (missing or failed): 3")
+cat("results/copy_number.csv\n")
 ```
 
-**Making a script executable.** On Linux and macOS, a first line `#!/usr/bin/env Rscript` (the *shebang*) tells the shell which program runs the file. After `chmod +x scripts/spad_summary.R` you can start it as `./scripts/spad_summary.R`. `Rscript scripts/spad_summary.R` works without either.
+**Making a script executable.** On Linux and macOS, a first line `#!/usr/bin/env Rscript` (the *shebang*) tells the shell which program runs the file. After `chmod +x scripts/copy_number.R` you can start it as `./scripts/copy_number.R`. `Rscript scripts/copy_number.R` works without either.
 
 **optparse.** For named options with defaults and an automatic `--help`, the `optparse` package is the usual choice:
 
 ```{.r}
 library(optparse)
 options <- list(
-  make_option("--readings", default = "data/raw/spad_readings.csv",
-              help = "CSV of SPAD readings [default %default]"),
+  make_option("--wells", default = "data/raw/wells.csv",
+              help = "CSV of ddPCR wells [default %default]"),
   make_option("--outdir", default = "results", help = "Output folder [default %default]")
 )
 parsed <- parse_args(OptionParser(usage = "%prog [options] [extra files]",
@@ -303,10 +303,10 @@ A typical session, in the project folder:
 $ git init                         # once: start a repository in this folder
 $ git status                       # what changed? what is staged? (run it often)
 $ git add scripts/prepare.R        # stage one file
-$ git commit -m "Read the heights from data/raw"
+$ git commit -m "Read the variant calls from data/raw"
 $ git log --oneline                # the history, one line per commit
-3f9c2e1 Read the heights from data/raw
-a41b07d Add the plant-visits project as received
+3f9c2e1 Read the variant calls from data/raw
+a41b07d Add the variant-report project as received
 ```
 
 | Command | What it does |
@@ -329,8 +329,8 @@ $ git diff
 --- a/scripts/prepare.R
 +++ b/scripts/prepare.R
 @@ -10,3 +10,3 @@
--heights <- read_tsv("data/heights.tsv", col_types = "cdd")
-+heights <- read_tsv("data/raw/heights.tsv", col_types = "cdd")
+-calls <- read_tsv("data/calls.tsv", col_types = "cciccdd")
++calls <- read_tsv("data/raw/calls.tsv", col_types = "cciccdd")
 ```
 
 Read the diff before every commit. It is the moment you notice a debugging line you forgot to remove, or a change you did not mean to make.
@@ -347,14 +347,14 @@ The state at the time of `git add`. The second edit is still unstaged: `git stat
 
 [Write]{.level-w}
 
-A commit should contain **one logical change**: "fix the path to the heights file", not "Monday's work". Small commits are easy to review, easy to describe, and easy to undo without losing other work.
+A commit should contain **one logical change**: "fix the path to the calls file", not "Monday's work". Small commits are easy to review, easy to describe, and easy to undo without losing other work.
 
-The message is written for someone reading the history later. Its first line, under about 60 characters, says *what the commit does*, as an instruction: "Read the heights from data/raw", "Average plants within each plot before comparing", "Ignore rendered reports". If the reason is not obvious, add a blank line and a few sentences on *why*.
+The message is written for someone reading the history later. Its first line, under about 60 characters, says *what the commit does*, as an instruction: "Read the variant calls from data/raw", "Average the wells of each plant before comparing", "Ignore rendered reports". If the reason is not obvious, add a blank line and a few sentences on *why*.
 
 | Weak | Better |
 |---|---|
-| `update` | `Exclude zero SPAD readings before averaging` |
-| `fixed bug` | `Join plots by plot code, not by row order` |
+| `update` | `Exclude failed ddPCR wells before averaging` |
+| `fixed bug` | `Join samples by sample code, not by row order` |
 | `changes` | `Move raw data to data/raw` |
 | `final version!!` | `Add the summary table to the report` |
 
@@ -391,7 +391,7 @@ Small raw data, as in this course, can be committed, so that a clone contains ev
 The R function `glob2rx()` translates such a pattern into a regular expression, which shows which file names a pattern matches:
 
 ```{webr}
-files <- c("results/fig1.png", "report.html", "scripts/figure.R", "data/raw/plots.csv")
+files <- c("results/fig1.png", "report.html", "scripts/figure.R", "data/raw/samples.csv")
 grepl(glob2rx("*.png"), basename(files))
 grepl(glob2rx("*.R"), basename(files))
 ```
@@ -416,9 +416,9 @@ Most mistakes can be undone if the work was committed. From the least to the mos
 Avoid `git reset --hard` and anything with `--force` until you know exactly what they do: they can throw away commits and uncommitted work without asking. If you are unsure, copy the project folder before you experiment.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: you opened `data/raw/heights.tsv` in a spreadsheet, it changed the plant codes to dates, and you saved it. How do you get the original back?
+## Check yourself: you opened `data/raw/genes.tsv` in a spreadsheet, it changed gene names such as SEPT2 and MARCH1 to dates, and you saved it. How do you get the original back?
 
-If the file is committed: `git restore data/raw/heights.tsv`. `git diff` first shows what the spreadsheet changed. This is one more reason to commit raw data that you are allowed to share, and to open them read-only.
+If the file is committed: `git restore data/raw/genes.tsv`. `git diff` first shows what the spreadsheet changed. This is one more reason to commit raw data that you are allowed to share, and to open them read-only.
 :::
 
 ## Remotes, clone, push and pull; branches
@@ -466,7 +466,7 @@ A complete small report:
 
 ````markdown
 ---
-title: "Plant heights at two visits"
+title: "Variants in four EMS lines"
 author: "Jana Nováková"
 date: today
 format:
@@ -479,19 +479,19 @@ execute:
 ```{{r}}
 #| include: false
 library(dplyr)
-visits <- read.csv("data/derived/plant-visits-long.csv")
+variants <- read.csv("data/derived/variants.csv")
 ```
 
 ## Data
 
-The table has `r knitr::inline_expr("sum(!is.na(visits$cm))")` measured heights.
+`r knitr::inline_expr("nrow(variants)")` variant calls passed the filters.
 
 ```{{r}}
-#| label: fig-visits
-#| fig-cap: "Height of each plant on days 0 and 7."
+#| label: fig-variants
+#| fig-cap: "Variants passing the filters in each sample."
 #| fig-width: 5
 #| fig-height: 3
-plot(cm ~ day, data = visits)
+barplot(table(variants$sample))
 ```
 ````
 
@@ -508,7 +508,7 @@ Its parts:
 | `eval: false` | Show the code without running it. |
 | `include: false` | Run the code, show nothing (loading packages and data). |
 | `message: false`, `warning: false` | Hide messages or warnings (only once you have read them). |
-| `label: fig-visits` and `fig-cap:` | Name and caption a figure; write `@fig-visits` in the text to refer to it. |
+| `label: fig-variants` and `fig-cap:` | Name and caption a figure; write `@fig-variants` in the text to refer to it. |
 | `fig-width:`, `fig-height:` | Figure size in inches. |
 | `layout-ncol: 2` | Put the figures of one chunk side by side. |
 | `cache: true` | Reuse the results of a slow chunk until its code changes. |
@@ -526,10 +526,10 @@ sprintf("%.1f cm", 2)
 **Tables.** `knitr::kable()` turns a data frame into a formatted table in the report:
 
 ```{webr}
-summary <- data.frame(line = c("WL-101", "WL-317"), nitrogen = c(0, 120),
-                      mean_spad = c(32.51, 42.33), plots = c(3, 3))
-knitr::kable(summary, digits = 1,
-             col.names = c("Line", "Nitrogen (kg N/ha)", "Mean SPAD", "Plots"))
+summary <- data.frame(accession = c("Col-0", "Col-0"), age_days = c(14, 28),
+                      mean_copies = c(1089.88, 624.46), plants = c(3, 3))
+knitr::kable(summary, digits = 0,
+             col.names = c("Accession", "Leaf age (days)", "Plastid genomes per nuclear genome", "Plants"))
 ```
 
 **Rendering.** In Positron or RStudio, the **Render** (or **Preview**) button renders and shows the result; in a terminal, `quarto render report.qmd`. Rendering starts a fresh R session in the folder of the `.qmd` file, so the report is also a clean-session check: an object that exists only in your console makes the render fail. RStudio and Positron also offer a *visual editor* that shows the formatted text while you write; it saves the same `.qmd` file.
@@ -537,9 +537,9 @@ knitr::kable(summary, digits = 1,
 **When it fails.** A render error names the chunk and line, as in *Error in `read.csv()`: cannot open file*. Fix it in the `.qmd` and render again. Paths in a report are relative to the folder of the `.qmd` file. With `cache: true`, a chunk that reads a file is not rerun when only the file changed; use caching for slow computations, not for reading data.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: the report says "the mean change was 2 cm", typed by hand. A colleague adds a plant to the data and renders it again. What goes wrong, and what is the fix?
+## Check yourself: the report says "the EMS lines carry 7 variants on average", typed by hand. A colleague adds the calls of a fifth line and renders it again. What goes wrong, and what is the fix?
 
-The table and figure update, but the sentence still says 2 cm. Compute the value inline: `` `r knitr::inline_expr("round(mean(change, na.rm = TRUE), 1)")` cm ``.
+The table and figure update, but the sentence still says 7. Compute the value inline: `` `r knitr::inline_expr("round(mean(table(mutants$sample)), 1)")` ``.
 :::
 
 ## Quarto from the command line, and parameters
@@ -556,17 +556,17 @@ A report can declare **parameters** in its header, with default values, and use 
 
 ````markdown
 ---
-title: "SPAD of one line"
+title: "Copy number in one accession"
 params:
-  line: "WL-317"
+  accession: "Cvi-0"
 ---
 
 ```{{r}}
-one_line <- subset(summary, line == params$line)
+one <- subset(summary, accession == params$accession)
 ```
 ````
 
-`quarto render report.qmd -P line:WL-101` renders the same report for another line, without editing it. A short shell loop then renders one report per line.
+`quarto render report.qmd -P accession:Col-0` renders the same report for another accession, without editing it. A short shell loop then renders one report per accession.
 
 ## Where packages live: library paths and sessionInfo()
 

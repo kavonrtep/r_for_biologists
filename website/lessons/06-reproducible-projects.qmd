@@ -36,12 +36,12 @@ Eighteen browser exercises with instant feedback, from fixing a wrong path to pr
 ::: {}
 **3 · [Case study](06-reproducible-projects/case-study.qmd)**
 
-Can a fresh copy rebuild the plant-visits report? Fix a wrong path, read a diff, restore a damaged raw file, ignore the outputs, and rebuild everything from the README. Worked through in class.
+Can a fresh copy rebuild the variant report of four EMS lines? Fix a wrong path, read a diff, restore a damaged raw file, ignore the outputs, and rebuild everything from the README. Worked through in class.
 :::
 ::: {}
 **4 · [Assignment](06-reproducible-projects/assignment.qmd)**
 
-Nitrogen and leaf chlorophyll in four wheat lines: from `analysis_FINAL_v2.R` to a project with command-line arguments, a Quarto report and a fresh-clone check. About 2 hours.
+Plastid DNA copy number in ageing leaves, measured by ddPCR: from `analysis_FINAL_v2.R` to a project with command-line arguments, a Quarto report and a fresh-clone check. About 2 hours.
 :::
 ::: {}
 **5 · [Summary](06-reproducible-projects/summary.qmd)**
@@ -60,7 +60,7 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 | When | What to do | Time |
 |---|---|---|
 | **Before class** | Read the [Concepts guide](06-reproducible-projects/concepts.qmd) and run its examples. Open a terminal and try `pwd`, `ls` and `cd` in your home folder. If you do not have a GitHub account yet, [create one](../setup/index.qmd#github). | 60 min |
-| **In class** | Clone the `06-nitrogen-spad` repository; questions about module 5 (10 min). Discussion of the key ideas with the [slides](06-reproducible-projects/slides.qmd): predict what each command does (30 min). [Practice exercises](../exercises/project-checks.qmd) on your own (15 min). [Case study](06-reproducible-projects/case-study.qmd) in pairs, in the terminal (25 min). Discussion: what must a README contain? (10 min) | 90 min |
+| **In class** | Clone the `06-plastid-ddpcr` repository; questions about module 5 (10 min). Discussion of the key ideas with the [slides](06-reproducible-projects/slides.qmd): predict what each command does (30 min). [Practice exercises](../exercises/project-checks.qmd) on your own (15 min). [Case study](06-reproducible-projects/case-study.qmd) in pairs, in the terminal (25 min). Discussion: what must a README contain? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/project-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](06-reproducible-projects/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](06-reproducible-projects/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## A first look
@@ -69,24 +69,26 @@ The module builds towards a script like this one: it takes its inputs from the c
 
 ```r
 read_arguments <- function(args) {
-  if (length(args) == 0) args <- c("data/raw/heights.tsv", "results")
-  if (length(args) != 2) stop("Usage: Rscript scripts/change.R heights.tsv outdir", call. = FALSE)
+  if (length(args) == 0) args <- c("data/raw/wells.csv", "results")
+  if (length(args) != 2) stop("Usage: Rscript scripts/copies.R wells.csv outdir", call. = FALSE)
   if (!file.exists(args[1])) stop("Input not found: ", args[1], call. = FALSE)
-  list(heights = args[1], outdir = args[2])
+  list(wells = args[1], outdir = args[2])
 }
 
 # In a script: args <- read_arguments(commandArgs(trailingOnly = TRUE))
-heights_file <- tempfile(fileext = ".tsv")
-writeLines(c("plant\tday_0\tday_7", "P01\t5\t7", "P02\t6\t7", "P03\t8\t11"), heights_file)
-args <- read_arguments(c(heights_file, file.path(tempdir(), "results")))
+wells_file <- tempfile(fileext = ".csv")
+writeLines(c("well,sample,nuclear,plastid", "A01,S01,140,154000",
+             "A02,S01,160,172800", "A03,S02,150,0"), wells_file)
+args <- read_arguments(c(wells_file, file.path(tempdir(), "results")))
 
-heights <- read.delim(args$heights)
-heights$change_cm <- heights$day_7 - heights$day_0
+wells <- read.csv(args$wells)
+wells <- wells[wells$nuclear > 0 & wells$plastid > 0, ]
+wells$copies <- wells$plastid / wells$nuclear
 dir.create(args$outdir, recursive = TRUE, showWarnings = FALSE)
-write.csv(heights, file.path(args$outdir, "change.csv"), row.names = FALSE)
-message("Wrote change.csv: ", nrow(heights), " plants, mean change ",
-        round(mean(heights$change_cm), 1), " cm")
-# Wrote change.csv: 3 plants, mean change 2 cm
+write.csv(wells, file.path(args$outdir, "copies.csv"), row.names = FALSE)
+message("Wrote copies.csv: ", nrow(wells), " wells, mean ",
+        round(mean(wells$copies)), " plastid genomes per nuclear genome")
+# Wrote copies.csv: 2 wells, mean 1090 plastid genomes per nuclear genome
 ```
 
 ## Where this leads
