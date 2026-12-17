@@ -254,24 +254,25 @@ Built 16 December 2026 ([review note](reviews/module-06.md)). Question thread: c
 
 ### 07 · Working with coding agents
 
-Question thread: how do you get a correct analysis from an agent and prove that it is correct?
+Built 17 December 2026 ([review note](reviews/module-07.md)). Question thread: how do you get a correct analysis from an agent and prove that it is correct?
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| What a coding agent is: language model, context window, tools, the agent loop | R | — | LP | Include a diagram of the loop. |
+| What a coding agent is: language model, context window, tools, the agent loop | R | ✓ | LP | Mermaid diagram of the loop in the Concepts guide and slides. |
 | Assistance modes and why the course uses them | R | ✓ | — | |
-| Specification-driven vs "vibe" coding; anatomy of a plan (question, inputs, outputs, steps, success criteria) | W | ◐ | LP | |
-| Decomposing work into small, checkable steps | W | ◐ | LP | |
-| Rules files (`AGENTS.md`): code style, data rules, workflow | W | ◐ | LP | |
-| Context management: what the agent can see; the attention curve and why long sessions degrade | R | — | LP | Legacy slides have figures. |
+| Specification-driven vs "vibe" coding; anatomy of a plan (question, inputs, outputs, steps, success criteria) | W | ✓ | LP | |
+| Decomposing work into small, checkable steps | W | ✓ | LP | |
+| Rules files (`AGENTS.md`): code style, data rules, workflow | W | ✓ | LP | |
+| Context management: what the agent can see; the attention curve and why long sessions degrade | R | ✓ | LP | Explained in words with a source (Liu et al. 2024); the legacy figures are not reused. |
 | Tests as the contract; writing expected values before the code | W | ✓ | LP | |
-| Reviewing agent output: reading diffs, running checks, hallucinated functions and arguments, silent logical errors | W | ◐ | LP | |
-| When to stop and replan | R | — | LP | |
-| Security: what an agent can do on your machine; prompt injection; secrets; permissions; sandboxing | R | — | LP (security slides) | Absent. |
-| Data privacy and what you may send to a model provider | R | — | — | |
-| Disclosing AI use; keeping a decision log | W | ◐ | — | |
-| Why learning R still matters with agents | R | ◐ | LP | |
-| Worked case: an end-to-end agent-assisted mini project with a planted error to catch | R | — | LP, LX | |
+| Reviewing agent output: reading diffs, running checks, hallucinated functions and arguments, silent logical errors | W | ✓ | LP | |
+| When to stop and replan | R | ✓ | LP | |
+| Security: what an agent can do on your machine; prompt injection; secrets; permissions; sandboxing | R | ✓ | LP (security slides) | With the course OpenCode permission rules. |
+| Data privacy and what you may send to a model provider | R | ✓ | — | |
+| Disclosing AI use; keeping a decision log | W | ✓ | — | |
+| Why learning R still matters with agents | R | ✓ | LP | |
+| Worked case: an end-to-end agent-assisted mini project with a planted error to catch | R | ✓ | LP, LX | qPCR case study (reconstructed session, three planted problems); CRISPR amplicon assignment with data traps and a prompt injection. |
+| Running OpenCode on the course server: starting in the project folder, Build and Plan agents, `@file`, `/undo`, `/new`, answering permission requests | W | ✓ | LP | Added 17 December 2026 with [decision 0005](decisions/0005-coding-agent.md). |
 
 ### 08 · Statistics and exploratory multivariate analysis
 

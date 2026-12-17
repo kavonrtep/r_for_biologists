@@ -41,8 +41,9 @@ Run these steps as root from a checkout of this repository.
    ```
 
    For each student it creates a locked-password account with a private home, an ed25519 key pair with a random passphrase, the `authorized_keys` entry, and Positron settings that list the two course R installations. It writes one ZIP per student and `passphrases.tsv`. Each ZIP contains the private key, `connection.txt`, the server's host key, the client setup scripts and a README. Run it again with new names to add students. Use `--force` to issue a new key for a student who lost theirs; the old key stops working and keys the student added themselves are kept.
-4. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
-5. **Check one account** before the class, from a Windows computer in the classroom and from a Linux computer, by following the student steps on the [setup page](../website/setup/index.qmd).
+4. **Coding agent.** Install one pinned version of OpenCode for all users (OpenCode 1.x; version 2 reads the same configuration), then the course configuration: `install -D -m 644 classroom/opencode/opencode.json /etc/opencode/opencode.json`. It defines the e-INFRA provider with CERIT's model aliases (`coder` by default), reads each student's key from `~/.e-infra-key`, and sets the permission rules that module 7 teaches: ask before edits and commands, allow read-only Git, refuse commits, pushes, recursive deletes and reading keys; the Plan agent cannot edit. Turn off automatic updates; recheck the model names in the [CERIT list](https://docs.cerit.io/en/docs/ai-as-a-service/llm-models) each term.
+5. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
+6. **Check one account** before the class, from a Windows computer in the classroom and from a Linux computer, by following the student steps on the [setup page](../website/setup/index.qmd).
 
 ## Assignment repositories
 
@@ -127,7 +128,7 @@ Record results in the [classroom pilot](student-environment-pilot.md).
 | Restore from a snapshot: new instance, floating IP moved, students reconnect without changing their setup | Not yet tested |
 | Student homes are not readable by other students | Not yet tested |
 | OpenCode (pinned version) with e-INFRA: key read from `~/.e-infra-key`, current model names, tool use (edit a file, run `Rscript`) works ([decision](decisions/0005-coding-agent.md)) | Not yet tested |
-| Course OpenCode permission config: asks before shell commands and file edits, refuses `git push`, refuses reading the key file | Not yet written |
+| Course OpenCode permission config (`classroom/opencode/opencode.json`): asks before shell commands and file edits, refuses `git push`, refuses reading the key file | Written 17 December 2026 and validated with `opencode debug config` and `opencode debug agent` (OpenCode 1.19.6, without a model); behaviour with a real model not yet tested |
 | Optional: `opencode acp` in Posit Assistant over Remote SSH; where Posit Assistant runs and stores credentials in a remote window | Not yet tested |
 
 ## Accept the server
