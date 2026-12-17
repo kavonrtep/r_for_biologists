@@ -32,8 +32,18 @@ function Pandoc(doc)
   else
     label = "Lesson " .. tonumber(number) .. " · about " .. estimate .. " min of reading and examples"
   end
-  local details = pandoc.Para({pandoc.Str(label)})
-  local blocks = pandoc.List({details})
+  local details = pandoc.Div({pandoc.Para({pandoc.Str(label)})}, pandoc.Attr("", {"lc-time"}))
+  local blocks = pandoc.List()
+  -- A module illustration in assets/modules/ with the page's own name is shown beside the context.
+  local stem = filename:gsub("%.qmd$", "")
+  local site = pandoc.path.join({pandoc.path.directory(quarto.doc.input_file), "..", "assets", "modules", stem .. ".svg"})
+  local picture = io.open(site, "r")
+  if picture then
+    picture:close()
+    blocks:insert(pandoc.Div({pandoc.Plain({pandoc.Image({}, "../assets/modules/" .. stem .. ".svg", "")})},
+      pandoc.Attr("", {"lc-illustration"})))
+  end
+  blocks:insert(details)
   -- Pages rewritten into the full module contract carry status "review" or "ready".
   if status == "draft" then
     local callout = quarto.Callout({
@@ -59,7 +69,7 @@ function Pandoc(doc)
       links:insert(pandoc.Link(target.title, target.href))
     end
     links:insert(pandoc.Str("."))
-    blocks:insert(pandoc.Para(links))
+    blocks:insert(pandoc.Div({pandoc.Para(links)}, pandoc.Attr("", {"lc-prereq"})))
   end
   blocks:insert(pandoc.Header(2, "Learning objectives", pandoc.Attr("learning-objectives")))
   local objectives = pandoc.List()

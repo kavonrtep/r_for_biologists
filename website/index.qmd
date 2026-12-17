@@ -21,43 +21,43 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 
 | Module | Topic | Current material |
 |---|---|---|
-| 1 | R, objects and vectors | **Full module:** [R, objects and vectors](lessons/01-r-fundamentals.qmd) |
-| 2 | Data structures, files and import | **Full module:** [Data structures, files and import](lessons/02-data-structures.qmd) |
-| 3 | Control flow, functions, iteration and testing | **Full module:** [Control flow, functions, iteration and testing](lessons/03-functions-testing.qmd) |
+| 1 | ![](assets/modules/01-r-fundamentals.svg){.map-illustration}R, objects and vectors | **Full module:** [R, objects and vectors](lessons/01-r-fundamentals.qmd) |
+| 2 | ![](assets/modules/02-data-structures.svg){.map-illustration}Data structures, files and import | **Full module:** [Data structures, files and import](lessons/02-data-structures.qmd) |
+| 3 | ![](assets/modules/03-functions-testing.svg){.map-illustration}Control flow, functions, iteration and testing | **Full module:** [Control flow, functions, iteration and testing](lessons/03-functions-testing.qmd) |
 
 ### Data analysis
 
 | Module | Topic | Current material |
 |---|---|---|
-| 4 | Tidy data and the tidyverse | **Full module:** [Tidy data and the tidyverse](lessons/04-data-wrangling.qmd) |
-| 5 | Scientific graphics | **Full module:** [Scientific graphics](lessons/05-visualization.qmd) |
+| 4 | ![](assets/modules/04-data-wrangling.svg){.map-illustration}Tidy data and the tidyverse | **Full module:** [Tidy data and the tidyverse](lessons/04-data-wrangling.qmd) |
+| 5 | ![](assets/modules/05-visualization.svg){.map-illustration}Scientific graphics | **Full module:** [Scientific graphics](lessons/05-visualization.qmd) |
 
 ### Research computing
 
 | Module | Topic | Current material |
 |---|---|---|
-| 6 | Projects, Git, the command line and reports | **Full module:** [Projects, Git, the command line and reports](lessons/06-reproducible-projects.qmd) |
-| 7 | Working with coding agents | **Full module:** [Working with coding agents](lessons/07-agentic-development.qmd) |
+| 6 | ![](assets/modules/06-reproducible-projects.svg){.map-illustration}Projects, Git, the command line and reports | **Full module:** [Projects, Git, the command line and reports](lessons/06-reproducible-projects.qmd) |
+| 7 | ![](assets/modules/07-agentic-development.svg){.map-illustration}Working with coding agents | **Full module:** [Working with coding agents](lessons/07-agentic-development.qmd) |
 
 ### Statistics
 
 | Module | Topic | Current material |
 |---|---|---|
-| 8 | Statistics and exploratory multivariate analysis | **Full module:** [Statistics and exploratory multivariate analysis](lessons/08-statistics-reporting.qmd) |
+| 8 | ![](assets/modules/08-statistics-reporting.svg){.map-illustration}Statistics and exploratory multivariate analysis | **Full module:** [Statistics and exploratory multivariate analysis](lessons/08-statistics-reporting.qmd) |
 
 ### Bioinformatics
 
 | Module | Topic | Current material |
 |---|---|---|
-| 9 | Bioconductor and biological sequences | First draft: [Audit sequence composition](lessons/09-sequence-analysis.qmd) |
-| 10 | Genomic intervals and annotation | First draft: [Trace an interval boundary](lessons/10-genomic-ranges.qmd) |
+| 9 | ![](assets/modules/09-sequence-analysis.svg){.map-illustration}Bioconductor and biological sequences | First draft: [Audit sequence composition](lessons/09-sequence-analysis.qmd) |
+| 10 | ![](assets/modules/10-genomic-ranges.svg){.map-illustration}Genomic intervals and annotation | First draft: [Trace an interval boundary](lessons/10-genomic-ranges.qmd) |
 
 ### Research software
 
 | Module | Topic | Current material |
 |---|---|---|
-| 11 | R packages | First draft: [Package assembly statistics](lessons/11-r-packages.qmd) |
-| 12 | Interactive applications with Shiny | First draft: [Connect a filter to assembly metrics](lessons/12-shiny.qmd) |
+| 11 | ![](assets/modules/11-r-packages.svg){.map-illustration}R packages | First draft: [Package assembly statistics](lessons/11-r-packages.qmd) |
+| 12 | ![](assets/modules/12-shiny.svg){.map-illustration}Interactive applications with Shiny | First draft: [Connect a filter to assembly metrics](lessons/12-shiny.qmd) |
 
 ### Capstone
 

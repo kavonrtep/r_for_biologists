@@ -102,8 +102,45 @@ div.sourceCode, pre.sourceCode {
 .module-parts p { margin-bottom: 0.25rem; }
 .module-parts strong a { color: var(--leaf); font-family: "Literata", Georgia, serif; }
 
+/* Icons and illustrations (SVG in assets/icons and assets/modules, drawn in the site colours) */
+.module-parts > div > p:first-child {
+  padding-left: 2.1rem;
+  background: left 0.05em / 1.5rem 1.5rem no-repeat;
+}
+.module-parts > div:nth-child(1) > p:first-child { background-image: url("assets/icons/concepts.svg"); }
+.module-parts > div:nth-child(2) > p:first-child { background-image: url("assets/icons/practice.svg"); }
+.module-parts > div:nth-child(3) > p:first-child { background-image: url("assets/icons/case-study.svg"); }
+.module-parts > div:nth-child(4) > p:first-child { background-image: url("assets/icons/assignment.svg"); }
+.module-parts > div:nth-child(5) > p:first-child { background-image: url("assets/icons/summary.svg"); }
+.module-parts > div:nth-child(6) > p:first-child { background-image: url("assets/icons/slides.svg"); }
+
+#lesson-context { display: flow-root; }
+.lc-illustration { float: right; width: 11rem; margin: 0 0 0.5rem 1rem; }
+.lc-illustration img { width: 100%; height: auto; }
+.lc-time p, .lc-prereq p {
+  padding-left: 1.7rem;
+  background: left 0.15em / 1.2rem 1.2rem no-repeat;
+}
+.lc-time p { background-image: url("assets/icons/time.svg"); }
+.lc-prereq p { background-image: url("assets/icons/prerequisites.svg"); }
+
+main a[href$=".zip"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.3em;
+  vertical-align: -0.15em;
+  background: url("assets/icons/download.svg") center / contain no-repeat;
+}
+
+.map-illustration { float: left; width: 4.5rem; height: auto; margin: 0.1rem 0.7rem 0.2rem 0; }
+.listing-illustration { width: 3.5rem; height: auto; display: block; margin-top: 0.25rem; }
+
 @media (max-width: 575.98px) {
   main .table { overflow-wrap: anywhere; }
   main :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
   #title-block-header .title { font-size: 2rem; }
+  .lc-illustration { width: 7rem; }
+  .map-illustration, .listing-illustration { display: none; }
 }
