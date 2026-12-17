@@ -1,129 +1,133 @@
 ---
-title: "Assignment: flowering time in four Arabidopsis lines"
+title: "Assignment: DNA extraction and a nanopore run"
 subtitle: "Module 5 · Assignment"
-description: "Plot when four lines flowered with base graphics and ggplot2, include the plants that had not flowered, show the greenhouse temperature on a date axis, and combine three panels into one figure saved at journal size."
+description: "Plot how quickly nanopore libraries from four DNA extraction methods reached 10× coverage with base graphics and ggplot2, include the libraries that never reached it, show the active pores on a time axis, and combine three panels into one figure saved at journal size."
 ---
 
-In the [case study](case-study.qmd) you replaced a misleading bar chart with a figure that shows every stoma, every plant and the honest error bars. In this assignment you make a complete figure for a small paper from two raw tables: when four *Arabidopsis* lines flowered, how many leaves they had made by then, how many plants had not flowered when the experiment ended, and what the temperature was. Allow about 2 hours.
+In the [case study](case-study.qmd) you replaced a misleading bar chart with a figure that shows every nucleus, every seedling and the honest error bars. In this assignment you make a complete figure for a small methods paper from two raw tables: how quickly the libraries of four DNA extraction methods reached 10× coverage in one nanopore run, how that relates to their read length, how many libraries never reached it, and how the flow cell behaved. Allow about 2 hours.
 
 | | |
 |---|---|
-| **Starter** | Your assignment repository `05-flowering-time` on the course server. It contains the [Flowering time in four Arabidopsis lines](../../projects/flowering-time.qmd) starter. |
+| **Starter** | Your assignment repository `05-nanopore-run` on the course server. It contains the [DNA extraction and a nanopore run](../../projects/nanopore-run.qmd) starter. |
 | **Assistance** | Tasks 1–5 and 8: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Tasks 6 and 7: **collaborator** (an assistant may write the code for colours, themes, the layout and saving; you check that every panel still shows the same observations). |
-| **You hand in** | `scripts/flowering.R`, `notes.md`, `results/days_base.png`, `results/flowering_figure.pdf` and `results/flowering_figure.png`, committed and pushed before the deadline. |
+| **You hand in** | `scripts/nanopore.R`, `notes.md`, `results/hours_base.png`, `results/run_figure.pdf` and `results/run_figure.png`, committed and pushed before the deadline. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
-## The biology
+## The experiment
 
-*Arabidopsis* flowers when a set of signals, day length, temperature, age, converge on a few genes. The florigen **FT** is made in the leaves in long days and moves to the shoot tip, where it starts flowering. The MADS-box protein **FLC** represses *FT*; it is kept high by **FRIGIDA** (*FRI*) and is only switched off by a long period of cold (vernalisation). Most laboratory accessions, including Col-0, carry a broken *FRI* and flower early without a winter.
+A nanopore sequencer reads single DNA molecules as they pass through protein pores in a membrane. Long molecules give long reads, which make genome assembly and the detection of large structural variants much easier. But plant DNA is hard to extract long and clean: polysaccharides and polyphenols co-purify with it and block the pores, and rough handling breaks the molecules.
 
-The four lines in this experiment:
+Leaf DNA of one *Arabidopsis* Col-0 plant population was extracted with four methods, 24 extractions each. Each extract became one barcoded library, and the 96 libraries were pooled and sequenced together on one flow cell for 72 hours. Because all libraries share the flow cell, how fast each barcode collects data depends on its own DNA: how long and how clean it is. The run software recorded when each barcode reached **10× coverage** of the genome (about 1.35 Gb of sequence), and how many pores were active during each hour. After 24 and 48 hours the flow cell was washed and reloaded, which frees blocked pores.
 
-| Line | Genotype | Expected |
+| Method | What it does | Expected |
 |---|---|---|
-| Col-0 | no active *FRI* | early |
-| FRI | Col-0 with an active *FRI* introduced | very late without vernalisation |
-| FRI flc-3 | active *FRI*, but no *FLC* | early again |
-| ft-10 | no FT | late |
+| CTAB + beads | CTAB extraction, then a clean-up with magnetic beads | long and clean: fast |
+| column | a silica column kit | clean, but shorter molecules |
+| CTAB | CTAB extraction alone | long, but impurities block pores: slow |
+| quick prep | a fast crude extraction | short and impure: many libraries may never reach 10× |
 
-Plants that flower late keep making rosette leaves for longer, so the number of rosette leaves at flowering is a second, developmental, measure of flowering time. The data are simulated for teaching.
+The data are simulated for teaching.
 
 ## Get the repository
 
 Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
 
 ```bash
-git clone /srv/r-course/git/ACCOUNT/05-flowering-time.git ~/05-flowering-time
+git clone /srv/r-course/git/ACCOUNT/05-nanopore-run.git ~/05-nanopore-run
 ```
 
-Open `~/05-flowering-time` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 96 plants and 123 days of temperatures."
+Open `~/05-nanopore-run` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 96 barcodes and 73 hours of pore counts."
 
-Write all code in `scripts/flowering.R` and your notes in `notes.md`. Do not edit the files in `data/raw/`. Every figure is written to `results/` by the script, never saved by hand from the Plots pane.
+Write all code in `scripts/nanopore.R` and your notes in `notes.md`. Do not edit the files in `data/raw/`. Every figure is written to `results/` by the script, never saved by hand from the Plots pane.
 
 ## Task 1: read and check (manual)
 
-Read both files with `read_csv()`, and check that `sown`, `flowered` and `date` are read as dates (`class()`). Set the order of the genotypes to Col-0, FRI flc-3, ft-10, FRI, so that every figure shows the lines in that order. Add a column `days`: the number of days from sowing to flowering, `as.integer(flowered - sown)` ([dates in module 4](../04-data-wrangling/concepts.qmd#dates-with-lubridate)).
+Read both files with `read_csv()`, and check that `started`, `reached` and `time` are read as date-times (`class()` gives `"POSIXct"`). Set the order of the methods to CTAB + beads, column, CTAB, quick prep, so that every figure shows them in that order. Add a column `hours`: the time from the start of the run to 10× coverage. Subtracting two date-times gives a time difference; `difftime()` lets you choose its unit, and `as.numeric()` turns it into a number ([dates in module 4](../04-data-wrangling/concepts.qmd#dates-with-lubridate)):
 
-Count the plants per genotype and status. In `notes.md`, write what one row of each file is, and how many plants flowered, did not flower and died. Check these totals with `stopifnot()`.
+```r
+hours = as.numeric(difftime(reached, started, units = "hours"))
+```
+
+Count the barcodes per method and status. In `notes.md`, write what one row of each file is, and how many libraries reached 10×, did not reach it and failed. Check these totals with `stopifnot()`.
 
 ## Task 2: base graphics (manual)
 
-For the plants that flowered:
+For the barcodes that reached 10×:
 
-1. Draw a histogram of `days` with about 30 bins. Describe its shape in `notes.md`: how many groups do you see, and what might they be?
-2. Draw a box plot of `days` by genotype, with every plant on top as a jittered strip chart ([base graphics for groups](concepts.qmd#base-graphics-for-distributions-and-groups)). Give both axes a title.
-3. Save the box plot to `results/days_base.png` with `png("results/days_base.png", width = 1600, height = 1200, res = 200)`, the plotting code, and `dev.off()`.
+1. Draw a histogram of `hours` with about 30 bins. Describe its shape in `notes.md`: how many groups do you see, and what might they be?
+2. Draw a box plot of `hours` by method, with every barcode on top as a jittered strip chart ([base graphics for groups](concepts.qmd#base-graphics-for-distributions-and-groups)). Give both axes a title.
+3. Save the box plot to `results/hours_base.png` with `png("results/hours_base.png", width = 1600, height = 1200, res = 200)`, the plotting code, and `dev.off()`.
 
-## Task 3: leaves and days (manual)
+## Task 3: read length and time (manual)
 
-With ggplot2, plot `leaves` against `days`, one point per plant, coloured by genotype, and add **one** straight trend line for all plants together with `geom_smooth(method = "lm")`.
+With ggplot2, plot `hours` against `n50_kb`, one point per barcode, coloured by method, and add **one** straight trend line for all barcodes together with `geom_smooth(method = "lm")`.
 
 ::: {.callout-tip collapse="true"}
 ## Hint: one line or four?
 
-An aesthetic mapped in `ggplot()` applies to every layer, so `geom_smooth()` also splits the plants by colour and fits four lines. Map the colour in `geom_point()` only ([mapped and fixed aesthetics](concepts.qmd#mapped-and-fixed-aesthetics)).
+An aesthetic mapped in `ggplot()` applies to every layer, so `geom_smooth()` also splits the barcodes by colour and fits four lines. Map the colour in `geom_point()` only ([mapped and fixed aesthetics](concepts.qmd#mapped-and-fixed-aesthetics)).
 :::
 
-In `notes.md`: what does the relation mean biologically, and what is the slope, in leaves per extra day? Use `coef(lm(leaves ~ days, data = ...))`.
+In `notes.md`: what does the relation mean, and what is the slope, in hours per extra kilobase of N50? Use `coef(lm(hours ~ n50_kb, data = ...))`. Does one line describe all four methods well, or do the methods differ in a way that read length alone does not explain?
 
-## Task 4: the plants that did not flower (manual)
+## Task 4: the libraries that did not reach 10× (manual)
 
-Count how many plants of each genotype are in the box plot of task 2, and how many were alive at the end. A figure that leaves out the plants that had not flowered yet makes a late line look earlier and more uniform than it is.
+Count how many barcodes of each method are in the box plot of task 2, and how many were sequenced (did not fail). A figure that leaves out the libraries that had not reached 10× when the run ended makes a slow method look faster and more uniform than it is.
 
-Make a figure that includes them: for each genotype, the **fraction of living plants that had flowered** by each date.
+Make a figure that includes them: for each method, the **fraction of sequenced libraries that had reached 10×** by each time.
 
-1. Keep the plants that did not die.
-2. Count the plants that flowered on each date, per genotype (`count(genotype, flowered)` on the plants that flowered).
-3. Join the number of living plants per genotype, with a stated relationship.
-4. Sort by genotype and date, and compute `fraction = cumsum(n) / plants` within each genotype (`.by`).
-5. Plot `fraction` against the date with `geom_step()`, one line per genotype, and add a dashed vertical line on the last day of the experiment (`geom_vline()`).
+1. Keep the barcodes that did not fail.
+2. Count the barcodes that reached 10× at each time, per method (`count(method, reached)` on the barcodes that reached it).
+3. Join the number of sequenced libraries per method, with a stated relationship.
+4. Sort by method and time, and compute `fraction = cumsum(n) / libraries` within each method (`.by`).
+5. Plot `fraction` against the time with `geom_step()`, one line per method, and add a dashed vertical line at the end of the run (`geom_vline()`).
 
-Note in `notes.md` the final fraction for each genotype, and the date by which half the plants of each line had flowered.
+Note in `notes.md` the final fraction for each method, and the time by which half the libraries of each method had reached 10×.
 
-## Task 5: temperature (manual)
+## Task 5: pores (manual)
 
-Plot the greenhouse temperature over the season in two ways:
+Plot the active pores over the run in two ways:
 
-a. Make the table long with `pivot_longer()` so that `tmin`, `tmax` and `tmean` become one column of values and one column naming the measure; check the row count; and draw three coloured lines.
+a. Make the table long with `pivot_longer()` so that `pores_min`, `pores_max` and `pores_mean` become one column of values and one column naming the measure; check the row count; and draw three coloured lines.
 
-b. Draw a grey band from `tmin` to `tmax` with `geom_ribbon(aes(ymin = tmin, ymax = tmax))`, with `tmean` as a black line on top.
+b. Draw a grey band from `pores_min` to `pores_max` with `geom_ribbon(aes(ymin = pores_min, ymax = pores_max))`, with `pores_mean` as a black line on top.
 
-Label the date axis by month with `scale_x_date(date_breaks = "1 month", date_labels = "%b")`, and give the temperature axis its unit. In `notes.md`, say which version you would put in a paper, and why.
+Label the time axis by day with `scale_x_datetime(date_breaks = "1 day", date_labels = "%d %b")`, and give the pore axis a title. In `notes.md`, say which version you would put in a paper, and why. What do the two jumps in the band show, and do you see them in the figure of task 4?
 
 ## Task 6: one look for all panels (collaborator)
 
-Choose a colour-blind-safe palette, such as Okabe–Ito ([scales](concepts.qmd#scales-axes-colours-and-dates)), and use the same colour for each genotype in every panel, with `scale_colour_manual()` and a **named** vector. Apply one theme to all panels, and give every axis a title with its unit. You may ask an assistant to write this code; check that each genotype keeps its colour in both panels.
+Choose a colour-blind-safe palette, such as Okabe–Ito ([scales](concepts.qmd#scales-axes-colours-and-dates)), and use the same colour for each method in every panel, with `scale_colour_manual()` and a **named** vector. Apply one theme to all panels, and give every axis a title with its unit. You may ask an assistant to write this code; check that each method keeps its colour in both panels.
 
 ## Task 7: combine and save (collaborator)
 
-Combine three panels into one figure with patchwork: the temperature band (task 5b) on top, the cumulative flowering (task 4) below it, and the leaves panel (task 3) at the bottom. Tag them A, B and C, and collect the legends. This task is **optional** if you have reached the stop point: then save the three panels as separate files with `ggsave()`, and note in `notes.md` that you did not combine them.
+Combine three panels into one figure with patchwork: the pore band (task 5b) on top, the cumulative fraction (task 4) below it, and the read-length panel (task 3) at the bottom. Tag them A, B and C, and collect the legends. This task is **optional** if you have reached the stop point: then save the three panels as separate files with `ggsave()`, and note in `notes.md` that you did not combine them.
 
-- Panels A and B share the calendar date as their x axis. Give both the same limits (for example `scale_x_date(limits = range(temperature$date))`) so that a date sits at the same position in both.
-- `plot_layout(guides = "collect")` merges only identical legends. If two legends for the genotypes remain, find out how they differ, and either make them identical or hide one.
+- Panels A and B share the run time as their x axis. Give both the same limits (for example `scale_x_datetime(limits = range(run_log$time))`) so that a time sits at the same position in both.
+- `plot_layout(guides = "collect")` merges only identical legends. If two legends for the methods remain, find out how they differ, and either make them identical or hide one.
 
-Save the figure with `ggsave()` to `results/flowering_figure.pdf` and `results/flowering_figure.png` (300 dpi), 17 cm wide and about 20 cm high. Open both files outside R and check that every label is readable at that size. As with every collaborator task: before accepting the code, count the steps in panel B and the points in panel C against the numbers of task 1.
+Save the figure with `ggsave()` to `results/run_figure.pdf` and `results/run_figure.png` (300 dpi), 17 cm wide and about 20 cm high. Open both files outside R and check that every label is readable at that size, including the time axis. As with every collaborator task: before accepting the code, count the steps in panel B and the points in panel C against the numbers of task 1.
 
 ## Task 8: report (manual)
 
-In `notes.md`, write a figure caption that says what every mark in each panel is, and how many plants are behind it. Then, in 150–250 words:
+In `notes.md`, write a figure caption that says what every mark in each panel is, and how many libraries are behind it. Then, in 150–250 words:
 
-- when each line flowered, in days and in leaves;
-- how many plants had not flowered on 15 July, and what the box plot of task 2 hides about them;
-- whether the result fits what is known about *FRI*, *FLC* and *FT* (see the table above).
+- how quickly the libraries of each method reached 10×, and how read length relates to that time;
+- how many libraries had not reached 10× when the run ended, and what the box plot of task 2 hides about them;
+- which method you would use for the next run, and whether the result fits the expectations in the table above.
 
-Restart R, run `Rscript --vanilla scripts/flowering.R` in a terminal, and fix anything that fails. Commit `scripts/flowering.R`, `notes.md` and `results/`. Hand in with `git push`.
+Restart R, run `Rscript --vanilla scripts/nanopore.R` in a terminal, and fix anything that fails. Commit `scripts/nanopore.R`, `notes.md` and `results/`. Hand in with `git push`.
 
 ## Success criteria
 
-- `Rscript --vanilla scripts/flowering.R` runs without errors in a fresh session and recreates the files in `results/` (the combined figure, or the separate panels if you skipped task 7).
-- The genotypes appear in the same order and with the same colours in every ggplot2 panel.
-- Panel B includes the plants that did not flower: its FRI line ends below 1.
+- `Rscript --vanilla scripts/nanopore.R` runs without errors in a fresh session and recreates the files in `results/` (the combined figure, or the separate panels if you skipped task 7).
+- The methods appear in the same order and with the same colours in every ggplot2 panel.
+- Panel B includes the libraries that did not reach 10×: its quick-prep line ends below 1.
 - No "Removed rows" warning is left unexplained in the output.
-- The caption names what each mark represents and the number of plants.
+- The caption names what each mark represents and the number of libraries.
 - `notes.md` answers every question in tasks 1–5 and 8.
 
 ## Going further
 
-- Plot `days` against tray with `facet_wrap(~ genotype)`. Did the position in the greenhouse matter?
+- Plot `hours` against the extraction batch with `facet_wrap(~ method)`. Did the batch matter?
 - Draw panel B in base R with `plot(..., type = "s")` and `lines()`, and compare the code you needed.
-- Survival analysis (the R package `survival`) is the statistical method for times to an event when some subjects have not had it yet: the plants that did not flower are "censored". Read the help page of `survfit()`; the curve of task 4 is the start of a Kaplan–Meier plot, upside down.
+- Survival analysis (the R package `survival`) is the statistical method for times to an event when some subjects have not had it yet: the libraries that did not reach 10× are "censored". Read the help page of `survfit()`; the curve of task 4 is the start of a Kaplan–Meier plot, upside down.

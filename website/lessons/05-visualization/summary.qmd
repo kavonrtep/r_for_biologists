@@ -50,7 +50,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `geom_col()` / `geom_bar()` | Bars from a column / bars that count rows | [Write]{.level-w} |
 | `geom_point(data = other)` | A layer with its own data | [Write]{.level-w} |
 | `geom_smooth(method = "lm")`, `stat_summary(fun.data = mean_se)` | Trend line with confidence band; mean ± SE | [Read]{.level-r} |
-| `scale_y_log10()`, `scale_x_continuous(breaks = )`, `scale_x_date(date_breaks =, date_labels =)` | Position scales | [Write]{.level-w} |
+| `scale_y_log10()`, `scale_x_continuous(breaks = )`, `scale_x_date()` and `scale_x_datetime()` with `date_breaks =`, `date_labels =` | Position scales | [Write]{.level-w} |
 | `scale_colour_manual(values = c(a = "...", b = "..."))`, `scale_colour_viridis_d()` | Colour scales | [Write]{.level-w} |
 | `facet_wrap(~ g)`, `facet_grid(rows ~ cols)`, `scales = "free_y"` | Small multiples | [Write]{.level-w} |
 | `coord_cartesian(ylim = )` / `scale_y_continuous(limits = )` | Zoom keeping all data / remove data outside the limits | [Read]{.level-r} |
@@ -73,7 +73,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 
 | Check | Why |
 |---|---|
-| What does one mark represent? Is it written in the caption? | Readers cannot tell a stoma from a plant, or SD from SE, unless told. |
+| What does one mark represent? Is it written in the caption? | Readers cannot tell a nucleus from a seedling, or SD from SE, unless told. |
 | Are the observations visible behind every mean or box? | A mean hides spread, outliers and subgroups. |
 | Is *n* the number of independent replicates? | Repeated measurements of one subject make error bars too small (pseudoreplication). |
 | Do bars start at zero? | A bar's length is its message. |
@@ -126,4 +126,4 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 
 ## Sources
 
-This module was rewritten for this course. It covers the topics of the original course's lectures *Base graphics* and *Graphics with ggplot2*, their exercises (growth curves of chicks on four diets; a ChIP-seq signal along a chromosome; gene density from a BED file) and the two accompanying assignments ([original lectures](../../reference/original-lessons.qmd)). The growth curves and the signal plot became the rosette examples and `type = "h"` in the Concepts guide; the outbreak time series of the ggplot2 assignment became the date axis and the cumulative flowering curve of this module's assignment. All data in this module are simulated for teaching.
+This module was rewritten for this course. It covers the topics of the original course's lectures *Base graphics* and *Graphics with ggplot2*, their exercises (growth curves of chicks on four diets; a ChIP-seq signal along a chromosome; gene density from a BED file) and the two accompanying assignments ([original lectures](../../reference/original-lessons.qmd)). The growth curves and the signal plot became the yeast growth curves and `type = "h"` in the Concepts guide; the outbreak time series of the ggplot2 assignment became the time axis and the cumulative curve of libraries reaching 10× coverage in this module's assignment. All data in this module are simulated for teaching.

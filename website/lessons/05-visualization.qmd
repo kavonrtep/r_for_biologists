@@ -16,7 +16,7 @@ objectives:
 status: review
 ---
 
-**What does each mark on a plot represent, and does the figure show the observations behind a mean?** A figure is often the only part of an analysis that other people look at. This module shows how to draw figures in R in two ways: base graphics, which draws step by step, and ggplot2, which describes a plot as data mapped to visual properties. It also shows how to check a figure the way a reviewer would. By the end you will replace a bar chart with tiny error bars by a figure that shows every stoma, every plant and the honest uncertainty, saved at journal size.
+**What does each mark on a plot represent, and does the figure show the observations behind a mean?** A figure is often the only part of an analysis that other people look at. This module shows how to draw figures in R in two ways: base graphics, which draws step by step, and ggplot2, which describes a plot as data mapped to visual properties. It also shows how to check a figure the way a reviewer would. By the end you will replace a bar chart with tiny error bars by a figure that shows every nucleus, every seedling and the honest uncertainty, saved at journal size.
 
 You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
@@ -36,12 +36,12 @@ Seventeen browser exercises with instant feedback, from setting histogram bins t
 ::: {}
 **3 · [Case study](05-visualization/case-study.qmd)**
 
-Does ABA close the stomata of *ost1*? From a misleading bar chart to a figure of every stoma and plant, with error bars from the real replicates. Worked through in class.
+Does the DNA-damage drug zeocin raise γH2AX in the *atm* mutant? From a misleading bar chart to a figure of every nucleus and seedling, with error bars from the real replicates. Worked through in class.
 :::
 ::: {}
 **4 · [Assignment](05-visualization/assignment.qmd)**
 
-Flowering time in four *Arabidopsis* lines: base graphics and ggplot2, the plants that did not flower, a date axis, and a three-panel figure saved at 17 cm. About 2 hours.
+DNA extraction and a nanopore run: base graphics and ggplot2, the libraries that never reached 10× coverage, a time axis, and a three-panel figure saved at 17 cm. About 2 hours.
 :::
 ::: {}
 **5 · [Summary](05-visualization/summary.qmd)**
@@ -60,7 +60,7 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 | When | What to do | Time |
 |---|---|---|
 | **Before class** | Read the [Concepts guide](05-visualization/concepts.qmd) and run its examples. Find a figure in a paper from your field and write down what each mark represents and what *n* is. | 60 min |
-| **In class** | Clone the `05-flowering-time` repository; questions about module 4 (10 min). Discussion of the key ideas with the [slides](05-visualization/slides.qmd): predict what each plot will show (30 min). [Practice exercises](../exercises/graphics-checks.qmd) on your own (15 min). [Case study](05-visualization/case-study.qmd) in pairs (25 min). Discussion: what makes a figure honest? (10 min) | 90 min |
+| **In class** | Clone the `05-nanopore-run` repository; questions about module 4 (10 min). Discussion of the key ideas with the [slides](05-visualization/slides.qmd): predict what each plot will show (30 min). [Practice exercises](../exercises/graphics-checks.qmd) on your own (15 min). [Case study](05-visualization/case-study.qmd) in pairs (25 min). Discussion: what makes a figure honest? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/graphics-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](05-visualization/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](05-visualization/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## A first look
@@ -71,24 +71,24 @@ The module builds towards a few lines like these: a tidy table, the replicates s
 library(dplyr)
 library(ggplot2)
 
-plants <- tibble(plant = c("P1", "P2", "P3", "P4", "P5", "P6"),
-                 treatment = rep(c("control", "drought"), each = 3),
-                 area_mm2 = c(510, 470, 560, 240, 300, 210))
-means <- plants |> summarise(area_mm2 = mean(area_mm2), n = n(), .by = treatment)
+cultures <- tibble(culture = c("C1", "C2", "C3", "C4", "C5", "C6"),
+                   treatment = rep(c("control", "MMS"), each = 3),
+                   od600 = c(5.6, 6.1, 5.4, 2.7, 3.2, 2.9))
+means <- cultures |> summarise(od600 = mean(od600), n = n(), .by = treatment)
 means
-# control: 513 mm², drought: 250 mm², 3 plants each
+# control: OD 5.70, MMS: OD 2.93, 3 cultures each
 
-fig <- ggplot(plants, aes(treatment, area_mm2)) +
+fig <- ggplot(cultures, aes(treatment, od600)) +
   geom_point(size = 2) +
   geom_point(data = means, shape = 18, size = 5, colour = "darkred") +
-  labs(x = NULL, y = "Rosette area (mm²)") +
+  labs(x = NULL, y = "OD600 after 12 h") +
   theme_bw()
-ggsave(file.path(tempdir(), "rosettes.pdf"), fig, width = 8.5, height = 6, units = "cm")
+ggsave(file.path(tempdir(), "growth.pdf"), fig, width = 8.5, height = 6, units = "cm")
 ```
 
 ## Where this leads
 
-[Module 6](06-reproducible-projects.qmd) puts figures into reproducible projects and Quarto reports, where every figure is recreated from the data when the report is rendered. Module 8 adds the statistical tests behind the comparisons that this module shows; the case study's question, whether the small response of *ost1* is real, is answered there with the plants as replicates. Heatmaps of expression data return in module 8 and in the RNA-seq extension (E1), and interactive figures in the Shiny module (12).
+[Module 6](06-reproducible-projects.qmd) puts figures into reproducible projects and Quarto reports, where every figure is recreated from the data when the report is rendered. Module 8 adds the statistical tests behind the comparisons that this module shows; the case study's question, whether the small response of *atm* is real, is answered there with the seedlings as replicates. Heatmaps of expression data return in module 8 and in the RNA-seq extension (E1), and interactive figures in the Shiny module (12).
 
 ## Extra practice: the visit data
 

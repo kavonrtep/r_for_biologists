@@ -24,3 +24,14 @@ in_copy("tdna-genotyping", function() {
   stopifnot(nrow(clean) == 12, sum(is.na(clean$wt)) == 1)
 })
 cat("Module 2 reference: ess1-1 and ess1-2 give no homozygotes; ess1-3 segregates 22.9 : 50 : 27.1.\n")
+
+in_copy("nanopore-run", function() {
+  env <- new.env()
+  invisible(capture.output(source(file.path(fixtures, "nanopore_run.R"), local = env)))
+  stopifnot(all(file.exists(c("results/hours_base.png", "results/run_figure.pdf", "results/run_figure.png"))),
+            isTRUE(all.equal(round(env$slope, 2), -1.78)),
+            all.equal(round(env$final$final[match(env$methods, env$final$method)], 3), c(1, 1, 1, 0.435)))
+  medians <- tapply(env$reached$hours, env$reached$method, median)[env$methods]
+  stopifnot(all.equal(as.vector(round(medians, 1)), c(18.9, 26.4, 50.0, 65.8)))
+})
+cat("Module 5 reference: 80 reached, 13 not reached, 3 failed; slope -1.78 h per kb; quick prep reaches 43.5%.\n")

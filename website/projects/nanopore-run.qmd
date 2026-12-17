@@ -1,0 +1,12 @@
+---
+title: DNA extraction and a nanopore run
+description: Plot how quickly 96 barcoded nanopore libraries reached 10× coverage with base graphics and ggplot2, include the libraries that never reached it, show the active pores on a time axis, and combine three panels into one figure saved at journal size.
+difficulty: Beginner
+catalogue_order: 5
+---
+
+**Beginner · 2 hours · Manual and collaborator modes.** Compute the hours from the start of a sequencing run to 10× coverage from two date-times, draw a histogram and a box plot with every library in base R, plot the time against read length with ggplot2, show the fraction of libraries that had reached 10× by each time so that the libraries still below it at the end are not lost, plot the active pores as a band on a time axis, and combine the panels with patchwork into one figure saved as PDF and PNG at 17 cm. The data are simulated. You need the skills from [module 5](../lessons/05-visualization.qmd).
+
+[Download the starter, version 0.1.0 (ZIP)](../downloads/nanopore-run-0.1.0.zip) · [SHA-256 checksum](../downloads/nanopore-run-0.1.0.zip.sha256)
+
+In the course this starter is already in your assignment repository `05-nanopore-run` on the course server; see the [module 5 assignment](../lessons/05-visualization/assignment.qmd). To work on your own computer, extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. It needs the packages `readr`, `dplyr`, `tidyr`, `ggplot2` and `patchwork`.

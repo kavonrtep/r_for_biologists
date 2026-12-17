@@ -204,7 +204,7 @@ Written in the full module contract on 16 December 2026 (B25) and waiting for th
 
 Question thread: what does each mark on a plot represent, and does the figure show the observations behind a mean?
 
-Written in the full module contract on 16 December 2026 (B26) and waiting for the instructor's review ([review note](reviews/module-05.md)). Legacy L04 (base graphics) and L05 (ggplot2) are merged into one module; the Concepts guide reuses the module 4 drought data and adds a seed-size data set. The legacy ChickWeight growth curves become rosette growth curves; the outbreak time series of the ggplot2 assignment becomes the date axis and cumulative flowering curve of the new flowering-time assignment; the case study (stomatal aperture, pseudoreplication) is new. The legacy gene-density exercise from a BED file is left to module 10 (genomic intervals).
+Written in the full module contract on 16 December 2026 (B26) and waiting for the instructor's review ([review note](reviews/module-05.md)). Legacy L04 (base graphics) and L05 (ggplot2) are merged into one module; since 17 December 2026 the Concepts guide uses yeast DNA-repair mutant growth curves and colony sizes. The legacy ChickWeight growth curves become yeast growth curves; the outbreak time series of the ggplot2 assignment becomes the time axis and the cumulative curve of libraries reaching 10× in the nanopore-run assignment; the case study (γH2AX in root nuclei, pseudoreplication) is new. The legacy gene-density exercise from a BED file is left to module 10 (genomic intervals).
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|

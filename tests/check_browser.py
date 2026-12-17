@@ -328,46 +328,46 @@ def check_browser(engine, base):
                        "the-grammar-of-graphics", "236")
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/graphics-checks.html")
-    plants = ('d <- tibble(plant = c("P1", "P2", "P3", "P4"),\n'
-              '            genotype = c("Col-0", "Col-0", "aba2", "aba2"),\n'
-              '            area = c(520, 480, 310, 270))\n')
-    lines = ('d <- tibble(plant = rep(c("P1", "P2", "P3"), each = 3), day = rep(c(14, 21, 28), 3),\n'
-             '            area = c(150, 300, 520, 140, 260, 450, 160, 210, 290))\n')
-    boxes = ('d <- tibble(genotype = rep(c("Col-0", "aba2"), each = 6),\n'
-             '            area = c(420, 480, 510, 560, 640, 700, 150, 190, 240, 280, 310, 350))\n'
-             'ggplot(d, aes(genotype, area)) +\n  geom_boxplot() +\n')
-    stomata = ('set.seed(3)\n'
-               'stomata <- tibble(plant = rep(c("S1", "S2", "S3"), each = 10),\n'
-               '                  aperture = round(rnorm(30, rep(c(2.6, 3.1, 3.4), each = 10), 0.5), 2))\n'
-               'plant_means <- stomata |> summarise(aperture = mean(aperture), .by = plant)\n')
-    se = " |> summarise(mean = mean(aperture), se = sd(aperture) / sqrt(n()))"
+    seedlings = ('d <- tibble(seedling = c("R1", "R2", "R3", "R4"),\n'
+                 '            genotype = c("Col-0", "Col-0", "atm", "atm"),\n'
+                 '            gh2ax = c(520, 480, 310, 270))\n')
+    lines = ('d <- tibble(culture = rep(c("C1", "C2", "C3"), each = 3), hour = rep(c(0, 6, 12), 3),\n'
+             '            od = c(0.10, 0.75, 5.6, 0.11, 0.62, 3.9, 0.09, 0.28, 0.85))\n')
+    boxes = ('d <- tibble(genotype = rep(c("Col-0", "atm"), each = 6),\n'
+             '            gh2ax = c(420, 480, 510, 560, 640, 700, 150, 190, 240, 280, 310, 350))\n'
+             'ggplot(d, aes(genotype, gh2ax)) +\n  geom_boxplot() +\n')
+    nuclei = ('set.seed(3)\n'
+              'nuclei <- tibble(seedling = rep(c("R1", "R2", "R3"), each = 10),\n'
+              '                 gh2ax = round(rnorm(30, rep(c(220, 260, 290), each = 10), 45), 1))\n'
+              'seedling_means <- nuclei |> summarise(gh2ax = mean(gh2ax), .by = seedling)\n')
+    se = " |> summarise(mean = mean(gh2ax), se = sd(gh2ax) / sqrt(n()))"
     check_exercises(page, [
-        ("map-the-columns-to-the-axes", plants + "ggplot(d, aes(x = genotype, y = genotype)) +\n  geom_point()",
-         "Map y to the column area, and keep geom_point().",
-         plants + "ggplot(d, aes(x = genotype, y = area)) +\n  geom_point()",
+        ("map-the-columns-to-the-axes", seedlings + "ggplot(d, aes(x = genotype, y = genotype)) +\n  geom_point()",
+         "Map y to the column gh2ax, and keep geom_point().",
+         seedlings + "ggplot(d, aes(x = genotype, y = gh2ax)) +\n  geom_point()",
          "Correct: four rows, four points."),
-        ("one-line-per-plant", lines + "ggplot(d, aes(day, area)) +\n  geom_line() +\n  geom_point()",
-         "Expect three lines. Add group = plant inside aes().",
-         lines + "ggplot(d, aes(day, area, group = plant)) +\n  geom_line() +\n  geom_point()",
-         "Correct: three lines, one for each plant."),
+        ("one-line-per-culture", lines + "ggplot(d, aes(hour, od)) +\n  geom_line() +\n  geom_point()",
+         "Expect three lines. Add group = culture inside aes().",
+         lines + "ggplot(d, aes(hour, od, group = culture)) +\n  geom_line() +\n  geom_point()",
+         "Correct: three lines, one for each culture."),
         ("zoom-without-removing-data", boxes + "  scale_y_continuous(limits = c(200, 600))",
-         "The medians should be 260 and 535 mm², computed from every plant. Replace the scale limits with coord_cartesian().",
+         "The medians should be 260 and 535 a.u., computed from every seedling. Replace the scale limits with coord_cartesian().",
          boxes + "  coord_cartesian(ylim = c(200, 600))",
-         "Correct: the medians are computed from all 12 plants."),
-        ("the-standard-error-from-the-real-replicates", stomata + "stomata" + se,
-         "The standard error should come from the three plant means, n = 3.",
-         stomata + "plant_means" + se,
-         "Correct: n is 3 plants, and the standard error is about three times larger than from 30 stomata."),
+         "Correct: the medians are computed from all 12 seedlings."),
+        ("the-standard-error-from-the-real-replicates", nuclei + "nuclei" + se,
+         "The standard error should come from the three seedling means, n = 3.",
+         nuclei + "seedling_means" + se,
+         "Correct: n is 3 seedlings, and the standard error is about twice as large as from 30 nuclei."),
     ])
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
-    page.locator("main").get_by_role("link", name="Flowering time in four Arabidopsis lines").click()
-    downloaded = download_starter(page, base, "flowering-time-0.1.1.zip")
+    page.locator("main").get_by_role("link", name="DNA extraction and a nanopore run").click()
+    downloaded = download_starter(page, base, "nanopore-run-0.1.0.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
-                       cwd=Path(workspace) / "flowering-time", check=True)
+                       cwd=Path(workspace) / "nanopore-run", check=True)
 
     page.goto(base + "lessons/")
     page.locator("tbody.list tr").nth(5).get_by_role("link").first.click()

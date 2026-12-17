@@ -11,8 +11,8 @@ format:
     code-overflow: wrap
 engine: knitr
 resources:
-  - data/rosette_long.csv
-  - data/seeds.csv
+  - data/cultures.csv
+  - data/colonies.csv
 webr:
   packages:
     - readr
@@ -33,7 +33,7 @@ As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Awar
 
 **If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
 
-Two data sets are used throughout. `rosette_long.csv` is the tidy table you made in the [module 4 case study](../04-data-wrangling/case-study.qmd): 48 *Arabidopsis* plants of four genotypes, watered or under drought, with the rosette area on five days. `seeds.csv` holds the area of 480 seeds of four accessions, 40 seeds from each of three mother plants per accession; the data are simulated.
+Two data sets are used throughout, both from yeast DNA-repair genetics. `cultures.csv` follows 48 cultures of budding yeast for 12 hours: the wild type (WT) and three mutants that cannot repair broken DNA properly (*rad51*, *rad52*, *mre11*), grown without (control) or with the DNA-damaging drug methyl methanesulfonate (MMS), six cultures each, with the optical density at 600 nm (OD₆₀₀, a measure of cell density) every 3 hours. `colonies.csv` holds the area of 480 colonies of the same four strains, 40 colonies from each of three independent isolates per strain. The data are simulated.
 
 ```{webr}
 library(readr)
@@ -41,13 +41,13 @@ library(dplyr)
 library(ggplot2)
 library(patchwork)
 
-rosette <- read_csv("data/rosette_long.csv", show_col_types = FALSE) |>
-  mutate(genotype  = factor(genotype, levels = c("Col-0", "aba2", "nced3", "ost1")),
-         treatment = factor(treatment, levels = c("control", "drought")))
-seeds <- read_csv("data/seeds.csv", show_col_types = FALSE) |>
-  mutate(accession = factor(accession, levels = c("Col-0", "Ler-1", "Cvi-0", "Sha")))
-nrow(rosette)
-nrow(seeds)
+cultures <- read_csv("data/cultures.csv", show_col_types = FALSE) |>
+  mutate(strain    = factor(strain, levels = c("WT", "rad51", "rad52", "mre11")),
+         treatment = factor(treatment, levels = c("control", "MMS")))
+colonies <- read_csv("data/colonies.csv", show_col_types = FALSE) |>
+  mutate(strain = factor(strain, levels = c("WT", "rad51", "rad52", "mre11")))
+nrow(cultures)
+nrow(colonies)
 ```
 
 Setting factor levels once, right after reading, fixes the order of groups in every plot that follows: wild type first, then the mutants.
@@ -67,21 +67,21 @@ Before choosing a plot type, answer two questions: **what is the question**, and
 | How many observations fall in each category? | counts | bar chart |
 | How does a value vary over two categorical axes? | a matrix of values | heatmap |
 
-Then decide what **one mark** represents. In a scatter plot, one point is one row. In a box plot, one box summarises many rows. A line between points claims that they belong together (the same plant on successive days) and that the order matters. A bar claims that its height is a quantity starting from zero. If a mark makes a claim that the data do not support, the figure misleads, however good it looks.
+Then decide what **one mark** represents. In a scatter plot, one point is one row. In a box plot, one box summarises many rows. A line between points claims that they belong together (the same culture at successive times) and that the order matters. A bar claims that its height is a quantity starting from zero. If a mark makes a claim that the data do not support, the figure misleads, however good it looks.
 
 ## Base graphics: points, lines and annotations
 
 [Write]{.level-w}
 
-Base graphics draws in two kinds of steps. A **high-level** function, such as `plot()`, opens a new plot with axes. **Low-level** functions add to the current plot: `points()`, `lines()`, `abline()`, `text()`, `legend()`. Here are the six watered Col-0 plants:
+Base graphics draws in two kinds of steps. A **high-level** function, such as `plot()`, opens a new plot with axes. **Low-level** functions add to the current plot: `points()`, `lines()`, `abline()`, `text()`, `legend()`. Here are the six wild-type cultures without MMS:
 
 ```{webr}
-col0 <- filter(rosette, genotype == "Col-0", treatment == "control")
-plot(area_mm2 ~ day, data = col0, pch = 19, col = "steelblue",
-     xlab = "Days after sowing", ylab = "Rosette area (mm²)",
-     main = "Col-0, watered")
-abline(h = 500, lty = 2, col = "grey40")
-text(15, 520, "500 mm²", adj = 0, cex = 0.8)
+wt <- filter(cultures, strain == "WT", treatment == "control")
+plot(od600 ~ hour, data = wt, pch = 19, col = "steelblue",
+     xlab = "Hours", ylab = "OD600",
+     main = "WT, control")
+abline(h = 1, lty = 2, col = "grey40")
+text(0, 1.3, "OD 1", adj = 0, cex = 0.8)
 ```
 
 `pch` sets the point symbol (19 is a filled circle), `col` the colour, `lty` the line type (2 is dashed), `cex` the size relative to the default, and `adj = 0` aligns text to the left. `abline()` draws a horizontal line with `h`, a vertical one with `v`, or a line with intercept and slope with `a` and `b`.
@@ -89,25 +89,25 @@ text(15, 520, "500 mm²", adj = 0, cex = 0.8)
 The `type` argument of `plot()` chooses the marks: `"p"` points, `"l"` lines, `"b"` both, `"h"` vertical bars from zero (useful for signals along a genome), and `"n"` nothing, which draws only the axes so that you can add marks yourself:
 
 ```{webr}
-plot(area_mm2 ~ day, data = col0, type = "n",
-     xlab = "Days after sowing", ylab = "Rosette area (mm²)")
-for (p in unique(col0$plant)) {
-  one <- filter(col0, plant == p)
-  lines(one$day, one$area_mm2, type = "b", pch = 19, col = "steelblue")
+plot(od600 ~ hour, data = wt, type = "n",
+     xlab = "Hours", ylab = "OD600")
+for (cu in unique(wt$culture)) {
+  one <- filter(wt, culture == cu)
+  lines(one$hour, one$od600, type = "b", pch = 19, col = "steelblue")
 }
 ```
 
-Each line is one plant, which is the right claim: these are repeated measurements of the same individuals. One plant has a gap at day 22, where its image was blurred: `lines()` does not connect across a missing value.
+Each line is one culture, which is the right claim: these are repeated measurements of the same flasks. One culture has a gap at hour 6, where the reading failed: `lines()` does not connect across a missing value.
 
 To compare groups on one plot, colour the points by group. Indexing a vector of colours with a factor gives one colour per row, because a factor is stored as numbers (module 2):
 
 ```{webr}
-day30 <- filter(rosette, day == 30)
-cols <- c(control = "steelblue", drought = "darkorange")
-plot(as.integer(day30$genotype) + ifelse(day30$treatment == "drought", 0.15, -0.15),
-     day30$area_mm2, pch = 19, col = cols[day30$treatment], xaxt = "n",
-     xlab = "", ylab = "Rosette area on day 30 (mm²)")
-axis(1, at = 1:4, labels = levels(day30$genotype))
+hour12 <- filter(cultures, hour == 12)
+cols <- c(control = "steelblue", MMS = "darkorange")
+plot(as.integer(hour12$strain) + ifelse(hour12$treatment == "MMS", 0.15, -0.15),
+     hour12$od600, pch = 19, col = cols[hour12$treatment], xaxt = "n",
+     xlab = "", ylab = "OD600 after 12 hours")
+axis(1, at = 1:4, labels = levels(hour12$strain))
 legend("topright", legend = names(cols), col = cols, pch = 19, bty = "n", horiz = TRUE)
 ```
 
@@ -121,8 +121,8 @@ Four base functions summarise distributions and groups. `hist()` cuts one numeri
 
 ```{webr}
 par(mfrow = c(1, 2))
-hist(seeds$seed_area_mm2, main = "Default bins", xlab = "Seed area (mm²)")
-hist(seeds$seed_area_mm2, breaks = 40, main = "40 bins", xlab = "Seed area (mm²)")
+hist(colonies$colony_area_mm2, main = "Default bins", xlab = "Colony area (mm²)")
+hist(colonies$colony_area_mm2, breaks = 40, main = "40 bins", xlab = "Colony area (mm²)")
 ```
 
 The number of bins changes the impression: with few bins the distribution looks smooth, with many it looks ragged. Try a few values of `breaks` before you trust a shape.
@@ -130,28 +130,28 @@ The number of bins changes the impression: with few bins the distribution looks 
 `boxplot()` and `stripchart()` take a **formula**, `y ~ group`: "plot `y`, split by `group`". A box plot shows the median (thick line), the quartiles (the box, which contains the middle half of the values), whiskers to the most extreme values within 1.5 box-lengths, and points beyond them. A strip chart shows every value; `method = "jitter"` spreads overlapping points sideways, and `add = TRUE` draws on top of the existing plot:
 
 ```{webr}
-boxplot(seed_area_mm2 ~ accession, data = seeds, outline = FALSE, col = "grey90",
-        xlab = "Accession", ylab = "Seed area (mm²)")
-stripchart(seed_area_mm2 ~ accession, data = seeds, vertical = TRUE, method = "jitter",
+boxplot(colony_area_mm2 ~ strain, data = colonies, outline = FALSE, col = "grey90",
+        xlab = "Strain", ylab = "Colony area (mm²)")
+stripchart(colony_area_mm2 ~ strain, data = colonies, vertical = TRUE, method = "jitter",
            jitter = 0.2, pch = 16, cex = 0.5, col = "#0072B280", add = TRUE)
 ```
 
-`outline = FALSE` hides the box plot's own outlier points, because the strip chart already shows every seed. `"#0072B280"` is a colour written as red, green, blue and **transparency** in hexadecimal; the `80` makes it half transparent, so dense regions look darker. Look at Ler-1: are its seeds one group, or two?
+`outline = FALSE` hides the box plot's own outlier points, because the strip chart already shows every colony. `"#0072B280"` is a colour written as red, green, blue and **transparency** in hexadecimal; the `80` makes it half transparent, so dense regions look darker. Look at *rad52*: are its colonies one group, or two?
 
 `barplot()` draws bars from given heights. Give it counts, for example from `table()`:
 
 ```{webr}
 #| fig-height: 3
-barplot(table(rosette$status[rosette$day == 14]), col = "grey70",
-        ylab = "Plants", main = "Plant status")
+barplot(table(cultures$status[cultures$hour == 0]), col = "grey70",
+        ylab = "Cultures", main = "Culture status")
 ```
 
-Use bars for counts and for quantities that start from zero. For measurements such as seed area, a bar showing only the mean hides every observation; the box plot with points above shows much more.
+Use bars for counts and for quantities that start from zero. For measurements such as colony area, a bar showing only the mean hides every observation; the box plot with points above shows much more.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: a box plot of Ler-1 seed areas looks unremarkable. Which plot would reveal that the seeds come from two groups of different size?
+## Check yourself: a box plot of *rad52* colony areas looks unremarkable. Which plot would reveal that the colonies come from two groups of different size?
 
-A histogram or density plot of Ler-1 alone, or a strip chart of all seeds, shows two peaks. A box plot reduces the data to five numbers and cannot show two peaks. Later in this guide, colouring the seeds by mother plant explains them.
+A histogram or density plot of *rad52* alone, or a strip chart of all colonies, shows two peaks. A box plot reduces the data to five numbers and cannot show two peaks. Later in this guide, colouring the colonies by isolate explains them.
 :::
 
 ## Base layout and graphical parameters
@@ -171,12 +171,12 @@ Arguments of individual plots: `col`, `pch`, `cex`, `lty`, `lwd` (line width), `
 
 ```{webr}
 old <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
-plot(area_mm2 ~ day, data = col0, pch = 19, main = "Linear axis")
-plot(area_mm2 ~ day, data = col0, pch = 19, log = "y", main = "Logarithmic axis")
+plot(od600 ~ hour, data = wt, pch = 19, main = "Linear axis")
+plot(od600 ~ hour, data = wt, pch = 19, log = "y", main = "Logarithmic axis")
 par(old)
 ```
 
-On the logarithmic axis the growth curve becomes nearly straight: the area grows by about the same *proportion* every day, which is exponential growth. A log axis shows proportional change; equal distances mean equal ratios.
+On the logarithmic axis the growth curve becomes a straight line: the density grows by about the same *proportion* every hour, because every cell divides at a steady rate. That is exponential growth. A log axis shows proportional change; equal distances mean equal ratios.
 
 ## The grammar of graphics
 
@@ -186,37 +186,37 @@ ggplot2 builds a plot from a few independent components, a "grammar of graphics"
 
 | Component | What it says | Example |
 |---|---|---|
-| **data** | the table to plot (tidy: one row per observation) | `ggplot(rosette, ...)` |
-| **aesthetics** | which column goes to which visual property | `aes(x = day, y = area_mm2, colour = treatment)` |
+| **data** | the table to plot (tidy: one row per observation) | `ggplot(cultures, ...)` |
+| **aesthetics** | which column goes to which visual property | `aes(x = hour, y = od600, colour = treatment)` |
 | **geoms** | which marks to draw | `geom_point()`, `geom_line()` |
 | **stats** | a computation before drawing | the counts of a histogram, a smooth line |
 | **scales** | how values become positions and colours | `scale_y_log10()` |
 | **coordinates** | the coordinate system | `coord_flip()` |
-| **facets** | small multiples, one panel per group | `facet_wrap(~ genotype)` |
+| **facets** | small multiples, one panel per group | `facet_wrap(~ strain)` |
 | **theme** | everything that is not data: fonts, background, legend position | `theme_bw()` |
 
 You start with `ggplot()`, give it the data and the aesthetics, and **add** layers with `+`.
 
-First, one decision about missing values. Four areas in `rosette` are `NA` (two plants died, one image was blurred). ggplot2 drops such rows with a warning, "Removed 2 rows containing missing values", in every plot that uses them. Warnings that appear every time stop being read, so remove the missing values once, explicitly, and count what remains:
+First, one decision about missing values. Four densities in `cultures` are `NA` (two cultures were contaminated and discarded early, and one reading failed). ggplot2 drops such rows with a warning, "Removed 2 rows containing missing values", in every plot that uses them. Warnings that appear every time stop being read, so remove the missing values once, explicitly, and count what remains:
 
 ```{webr}
-measured <- filter(rosette, !is.na(area_mm2))
-day30 <- filter(measured, day == 30)
-c(measured = nrow(measured), day30 = nrow(day30))
+measured <- filter(cultures, !is.na(od600))
+hour12 <- filter(measured, hour == 12)
+c(measured = nrow(measured), hour12 = nrow(hour12))
 ```
 
-236 measurements, and 46 plants on day 30. From now on, a "Removed rows" warning means something new. Build a plot step by step and look at each stage:
+236 measurements, and 46 cultures at 12 hours. From now on, a "Removed rows" warning means something new. Build a plot step by step and look at each stage:
 
 ```{webr}
-ggplot(day30, aes(x = genotype, y = area_mm2))
+ggplot(hour12, aes(x = strain, y = od600))
 ```
 
 The first call draws only the axes: ggplot2 knows what goes on x and y, but not how to draw it. Add a geom:
 
 ```{webr}
-ggplot(day30, aes(x = genotype, y = area_mm2, colour = treatment)) +
+ggplot(hour12, aes(x = strain, y = od600, colour = treatment)) +
   geom_point(position = position_dodge(width = 0.5)) +
-  labs(x = NULL, y = "Rosette area on day 30 (mm²)", colour = "Treatment")
+  labs(x = NULL, y = "OD600 after 12 hours", colour = "Treatment")
 ```
 
 Compare this with the base version above: the dodging, the axis and the legend come from the description, not from hand-placed elements.
@@ -230,9 +230,9 @@ The `+` must be at the end of a line, not at the start of the next one. A plot i
 Inside `aes()`, an aesthetic is **mapped**: its value comes from a column, and ggplot2 makes a legend. Outside `aes()`, inside a geom, it is **fixed**: one value for all marks.
 
 ```{webr}
-p1 <- ggplot(day30, aes(genotype, area_mm2)) +
+p1 <- ggplot(hour12, aes(strain, od600)) +
   geom_point(colour = "darkgreen", size = 2) + ggtitle("Fixed colour")
-p2 <- ggplot(day30, aes(genotype, area_mm2)) +
+p2 <- ggplot(hour12, aes(strain, od600)) +
   geom_point(aes(colour = treatment), size = 2) + ggtitle("Mapped colour")
 p1 + p2
 ```
@@ -241,7 +241,7 @@ A classic mistake is to put a fixed value inside `aes()`:
 
 ```{webr}
 #| fig-height: 3
-ggplot(day30, aes(genotype, area_mm2)) +
+ggplot(hour12, aes(strain, od600)) +
   geom_point(aes(colour = "blue"))
 ```
 
@@ -250,9 +250,9 @@ The points are salmon red, not blue, and the legend says "blue". Inside `aes()`,
 The common aesthetics are `x`, `y`, `colour` (points and lines), `fill` (areas: bars, boxes, violins), `shape`, `size`, `alpha` (transparency, 0 to 1), `linetype` and `group`. `group` decides which rows belong to one line, which brings us to geoms.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: what is the difference between `geom_point(aes(size = leaves))` and `geom_point(size = 3)`?
+## Check yourself: what is the difference between `geom_point(aes(size = reads))` and `geom_point(size = 3)`?
 
-The first maps point size to the column `leaves`: each point's size shows its value, and a legend explains the scale. The second makes every point the same size, 3. Mapping adds information; fixing only changes appearance.
+The first maps point size to the column `reads`: each point's size shows its value, and a legend explains the scale. The second makes every point the same size, 3. Mapping adds information; fixing only changes appearance.
 :::
 
 ## Geoms for common questions
@@ -279,52 +279,52 @@ Each geom draws one kind of mark:
 
 ```{webr}
 #| fig-height: 3.2
-col0_obs <- filter(measured, genotype == "Col-0", treatment == "control")
-ggplot(col0_obs, aes(day, area_mm2)) + geom_line()
+wt_obs <- filter(measured, strain == "WT", treatment == "control")
+ggplot(wt_obs, aes(hour, od600)) + geom_line()
 ```
 
-One zigzag line through all six plants: ggplot2 connected every row in order of `day`, because nothing said which rows belong together. `group = plant` gives one line per plant:
+One zigzag line through all six cultures: ggplot2 connected every row in order of `hour`, because nothing said which rows belong together. `group = culture` gives one line per culture:
 
 ```{webr}
-ggplot(measured, aes(day, area_mm2, group = plant, colour = treatment)) +
+ggplot(measured, aes(hour, od600, group = culture, colour = treatment)) +
   geom_line(alpha = 0.7) +
   geom_point(size = 0.8) +
-  facet_wrap(~ genotype, nrow = 1) +
-  labs(x = "Days after sowing", y = "Rosette area (mm²)", colour = NULL)
+  facet_wrap(~ strain, nrow = 1) +
+  labs(x = "Hours", y = "OD600", colour = NULL)
 ```
 
-This is the four-panel figure from the module 4 case study in four lines of code. Lines that end early are plants that died. (The blurred day-22 image is no longer a gap: with the `NA` row removed, the line joins day 18 to day 26.)
+Every culture of the experiment in four lines of code. Lines that end early are cultures that were discarded. (The failed reading at hour 6 is no longer a gap: with the `NA` row removed, the line joins hour 3 to hour 9.) MMS slows all strains, the repair mutants most.
 
-**Distributions.** A histogram, a density and a violin show the shape of a distribution; points show each observation. Here are the Ler-1 seeds:
+**Distributions.** A histogram, a density and a violin show the shape of a distribution; points show each observation. Here are the *rad52* colonies:
 
 ```{webr}
-ler <- filter(seeds, accession == "Ler-1")
-p_hist <- ggplot(ler, aes(seed_area_mm2)) + geom_histogram(bins = 25)
-p_dens <- ggplot(ler, aes(seed_area_mm2)) + geom_density(fill = "grey80")
-p_box  <- ggplot(ler, aes(accession, seed_area_mm2)) + geom_boxplot()
+r52 <- filter(colonies, strain == "rad52")
+p_hist <- ggplot(r52, aes(colony_area_mm2)) + geom_histogram(bins = 25)
+p_dens <- ggplot(r52, aes(colony_area_mm2)) + geom_density(fill = "grey80")
+p_box  <- ggplot(r52, aes(strain, colony_area_mm2)) + geom_boxplot()
 p_hist + p_dens + p_box
 ```
 
-Two peaks in the histogram and the density, nothing unusual in the box plot. Mapping the mother plant to colour explains the second peak:
+Two peaks in the histogram and the density, nothing unusual in the box plot. Mapping the isolate to colour explains the second peak:
 
 ```{webr}
-ggplot(seeds, aes(accession, seed_area_mm2)) +
+ggplot(colonies, aes(strain, colony_area_mm2)) +
   geom_violin(colour = "grey60") +
-  geom_jitter(aes(colour = mother == "Ler-m3"), width = 0.15, size = 0.8) +
+  geom_jitter(aes(colour = isolate == "rad52-3"), width = 0.15, size = 0.8) +
   scale_colour_manual(values = c(`FALSE` = "grey30", `TRUE` = "#D55E00"),
-                      labels = c("other mothers", "Ler-m3")) +
-  labs(x = NULL, y = "Seed area (mm²)", colour = NULL)
+                      labels = c("other isolates", "rad52-3")) +
+  labs(x = NULL, y = "Colony area (mm²)", colour = NULL)
 ```
 
-All the large Ler-1 seeds come from one mother plant. Whether that plant was different, or grew in a better position, is a question for the experimenter. The point is that a figure showing every seed raised the question, and a bar of the mean never would have.
+All the small *rad52* colonies come from one isolate. Small colonies are typical of *petite* yeast, which have lost their mitochondrial DNA and cannot respire, and mutants that repair DNA poorly lose it more often. Whether that is what happened to isolate rad52-3 is a question for the experimenter (petites cannot grow on glycerol, a quick test). The point is that a figure showing every colony raised the question, and a bar of the mean never would have.
 
 **Bars: `geom_col()` or `geom_bar()`.** `geom_col()` uses a column as the bar height; `geom_bar()` counts rows itself:
 
 ```{webr}
 #| fig-height: 3
-p_bar <- ggplot(filter(rosette, day == 30), aes(status)) + geom_bar()
-counts <- count(day30, genotype)
-p_col <- ggplot(counts, aes(genotype, n)) + geom_col()
+p_bar <- ggplot(filter(cultures, hour == 12), aes(status)) + geom_bar()
+counts <- count(hour12, strain)
+p_col <- ggplot(counts, aes(strain, n)) + geom_col()
 p_bar + p_col
 ```
 
@@ -336,23 +336,23 @@ Some layers compute before they draw. `geom_smooth()` fits a trend line and show
 
 ```{webr}
 #| fig-height: 3.4
-ggplot(filter(measured, treatment == "control"), aes(day, area_mm2)) +
+ggplot(filter(measured, treatment == "control"), aes(hour, od600)) +
   geom_point(alpha = 0.4) +
   geom_smooth(method = "loess", formula = y ~ x) +
   scale_y_log10() +
-  labs(x = "Days after sowing", y = "Rosette area (mm², log scale)")
+  labs(x = "Hours", y = "OD600 (log scale)")
 ```
 
 `stat_summary()` computes a summary per x value and draws it. With `fun.data = mean_se` it draws the mean and the mean ± one **standard error**:
 
 ```{webr}
 #| fig-height: 3.4
-ggplot(day30, aes(genotype, area_mm2, colour = treatment)) +
+ggplot(hour12, aes(strain, od600, colour = treatment)) +
   geom_point(position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.6),
              alpha = 0.5) +
   stat_summary(fun.data = mean_se, position = position_dodge(width = 0.6),
                size = 0.4) +
-  labs(x = NULL, y = "Rosette area on day 30 (mm²)", colour = NULL)
+  labs(x = NULL, y = "OD600 after 12 hours", colour = NULL)
 ```
 
 An error bar can show three different things, and readers cannot tell them apart unless the caption says which:
@@ -361,7 +361,7 @@ An error bar can show three different things, and readers cannot tell them apart
 - the **standard error** (SE = SD / √n): how precisely the mean is estimated; it shrinks as n grows;
 - a **95% confidence interval** (about ± 2 SE for moderate n): a range that, in repeated experiments, would contain the true mean 95% of the time.
 
-Always say in the caption which one you show, and what *n* is: the number of plants, not the number of measurements. Module 8 explains these quantities properly. Here, the points behind each summary let the reader judge the spread directly.
+Always say in the caption which one you show, and what *n* is: the number of independent cultures, not the number of measurements. Module 8 explains these quantities properly. Here, the points behind each summary let the reader judge the spread directly.
 
 ## Scales: axes, colours and dates
 
@@ -371,12 +371,12 @@ A **scale** controls how data values become positions, colours or sizes, and how
 
 ```{webr}
 #| fig-height: 3.4
-p <- ggplot(measured, aes(day, area_mm2, group = plant, colour = genotype)) +
+p <- ggplot(measured, aes(hour, od600, group = culture, colour = strain)) +
   geom_line(alpha = 0.6) +
   facet_wrap(~ treatment)
 p + scale_y_log10() +
-  scale_x_continuous(breaks = c(14, 18, 22, 26, 30)) +
-  labs(x = "Days after sowing", y = "Rosette area (mm²)")
+  scale_x_continuous(breaks = c(0, 3, 6, 9, 12)) +
+  labs(x = "Hours", y = "OD600")
 ```
 
 `scale_y_log10()` puts the y axis on a log scale (the tick labels still show the original values); `breaks` chooses where ticks go.
@@ -387,40 +387,42 @@ p + scale_y_log10() +
 #| fig-height: 3.4
 okabe <- unname(palette.colors(palette = "Okabe-Ito"))[2:5]
 p + scale_colour_manual(values = okabe) +
-  labs(x = "Days after sowing", y = "Rosette area (mm²)", colour = "Genotype")
+  labs(x = "Hours", y = "OD600", colour = "Strain")
 ```
 
-`scale_colour_manual(values = ...)` takes your own colours; with a named vector, `c(control = "steelblue", drought = "darkorange")`, each colour is tied to its group whatever the order. Never let red against green carry the only difference, and use the same colour for the same group in every figure of a paper.
+`scale_colour_manual(values = ...)` takes your own colours; with a named vector, `c(control = "steelblue", MMS = "darkorange")`, each colour is tied to its group whatever the order. Never let red against green carry the only difference, and use the same colour for the same group in every figure of a paper.
 
-**Dates.** A column of class `Date` gets a date axis automatically. `scale_x_date()` controls its breaks and labels, with the format codes you met with lubridate (`%d` day, `%b` month name, `%Y` year):
+**Dates and times.** A column of class `Date` gets a date axis automatically, and a date-time column (class `POSIXct`, which `read_csv()` makes from values such as `2026-03-09 08:00:00`) gets a time axis. `scale_x_date()` and `scale_x_datetime()` control the breaks and labels, with the format codes you met with lubridate (`%d` day, `%b` month name, `%Y` year, `%H:%M` hours and minutes):
 
 ```{webr}
 #| fig-height: 3
-ggplot(filter(measured, plant == "P01"), aes(date, area_mm2)) +
+ggplot(filter(measured, culture == "C01"), aes(time, od600)) +
   geom_line() + geom_point() +
-  scale_x_date(date_breaks = "1 week", date_labels = "%d %b") +
-  labs(x = NULL, y = "Rosette area (mm²)")
+  scale_x_datetime(date_breaks = "3 hours", date_labels = "%H:%M") +
+  labs(x = NULL, y = "OD600")
 ```
+
+For dates, the same works with `scale_x_date(date_breaks = "1 week", date_labels = "%d %b")`.
 
 ## Facets: small multiples
 
 [Write]{.level-w}
 
-**Facets** split a plot into panels, one per group, with the same axes. `facet_wrap(~ genotype)` wraps panels into rows; `facet_grid(treatment ~ genotype)` makes a grid with one variable in rows and one in columns:
+**Facets** split a plot into panels, one per group, with the same axes. `facet_wrap(~ strain)` wraps panels into rows; `facet_grid(treatment ~ strain)` makes a grid with one variable in rows and one in columns:
 
 ```{webr}
-ggplot(measured, aes(day, area_mm2, group = plant)) +
+ggplot(measured, aes(hour, od600, group = culture)) +
   geom_line(colour = "grey40") +
-  facet_grid(treatment ~ genotype) +
-  labs(x = "Days after sowing", y = "Rosette area (mm²)")
+  facet_grid(treatment ~ strain) +
+  labs(x = "Hours", y = "OD600")
 ```
 
-Shared axes make the panels comparable at a glance: the drought row is lower everywhere. `scales = "free_y"` gives each panel its own y axis. That helps when groups differ so much that some panels would be flat lines, but it removes the comparison: two panels that look alike may differ tenfold. Use free scales on purpose, and say so in the caption.
+Shared axes make the panels comparable at a glance: the MMS row is lower everywhere, and the mutants flatten most. `scales = "free_y"` gives each panel its own y axis. That helps when groups differ so much that some panels would be flat lines, but it removes the comparison: two panels that look alike may differ tenfold. Use free scales on purpose, and say so in the caption.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: you facet seed area by accession with `scales = "free_y"` in a histogram. What can a reader no longer compare directly?
+## Check yourself: you facet colony area by strain with `scales = "free_y"` in a histogram. What can a reader no longer compare directly?
 
-The heights of the bars between panels: each panel's count axis is scaled to its own maximum. (With `"free_x"`, the seed sizes themselves could no longer be compared by position.) The panels look similar even if the counts or sizes differ.
+The heights of the bars between panels: each panel's count axis is scaled to its own maximum. (With `"free_x"`, the colony sizes themselves could no longer be compared by position.) The panels look similar even if the counts or sizes differ.
 :::
 
 ## Coordinates and zooming
@@ -431,13 +433,13 @@ The heights of the bars between panels: each panel's count axis is scaled to its
 
 ```{webr}
 #| warning: true
-base <- ggplot(day30, aes(genotype, area_mm2)) + geom_boxplot()
-zoom_coord <- base + coord_cartesian(ylim = c(100, 900)) + ggtitle("coord_cartesian()")
-zoom_scale <- base + scale_y_continuous(limits = c(100, 900)) + ggtitle("scale limits")
+base <- ggplot(hour12, aes(strain, od600)) + geom_boxplot()
+zoom_coord <- base + coord_cartesian(ylim = c(0.3, 5)) + ggtitle("coord_cartesian()")
+zoom_scale <- base + scale_y_continuous(limits = c(0.3, 5)) + ggtitle("scale limits")
 zoom_coord + zoom_scale
 ```
 
-`coord_cartesian()` zooms like a magnifying glass: all data are still used, the boxes are the same, and some just extend beyond the frame. Setting **limits on the scale** removes the data outside the limits *before* any computation. The warning says that 13 of the 46 plants were removed, and the box plots on the right are computed from the remaining plants only: their medians and boxes have changed, and the largest watered plants have disappeared from the figure. Use `coord_cartesian()` to zoom. Treat a "Removed rows" warning as a signal to check, not as noise.
+`coord_cartesian()` zooms like a magnifying glass: all data are still used, the boxes are the same, and some just extend beyond the frame. Setting **limits on the scale** removes the data outside the limits *before* any computation. The warning says that 10 of the 46 cultures were removed, and the box plots on the right are computed from the remaining cultures only: their medians and boxes have changed, and the densest control cultures and the most sensitive MMS cultures have disappeared from the figure. Use `coord_cartesian()` to zoom. Treat a "Removed rows" warning as a signal to check, not as noise.
 
 ## Labels and themes
 
@@ -446,12 +448,12 @@ zoom_coord + zoom_scale
 `labs()` sets the axis titles, the legend titles, a title, a subtitle and a caption. Every axis that shows a measurement needs its **unit**. A **theme** controls everything that is not data. Start from a complete theme, then adjust single elements with `theme()`:
 
 ```{webr}
-ggplot(day30, aes(genotype, area_mm2, colour = treatment)) +
+ggplot(hour12, aes(strain, od600, colour = treatment)) +
   geom_point(position = position_dodge(width = 0.5), size = 2) +
-  scale_colour_manual(values = c(control = "#0072B2", drought = "#E69F00")) +
-  labs(x = NULL, y = "Rosette area (mm²)", colour = NULL,
-       title = "Drought reduces rosette area in all genotypes",
-       subtitle = "Day 30 after sowing; one point per plant") +
+  scale_colour_manual(values = c(control = "#0072B2", MMS = "#E69F00")) +
+  labs(x = NULL, y = "OD600", colour = NULL,
+       title = "MMS slows the growth of repair mutants most",
+       subtitle = "12 hours after inoculation; one point per culture") +
   theme_bw(base_size = 13) +
   theme(legend.position = "top", panel.grid.minor = element_blank())
 ```
@@ -466,12 +468,12 @@ The **patchwork** package combines ggplot2 plots with arithmetic: `p1 + p2` side
 
 ```{webr}
 #| fig-height: 5
-growth <- ggplot(measured, aes(day, area_mm2, group = plant, colour = treatment)) +
-  geom_line(alpha = 0.6) + facet_wrap(~ genotype, nrow = 1) +
-  labs(x = "Days after sowing", y = "Area (mm²)", colour = NULL)
-final <- ggplot(day30, aes(genotype, area_mm2, colour = treatment)) +
+growth <- ggplot(measured, aes(hour, od600, group = culture, colour = treatment)) +
+  geom_line(alpha = 0.6) + facet_wrap(~ strain, nrow = 1) + scale_y_log10() +
+  labs(x = "Hours", y = "OD600", colour = NULL)
+final <- ggplot(hour12, aes(strain, od600, colour = treatment)) +
   geom_point(position = position_dodge(width = 0.5)) +
-  labs(x = NULL, y = "Area on day 30 (mm²)", colour = NULL)
+  labs(x = NULL, y = "OD600 at 12 h", colour = NULL)
 (growth / final) + plot_layout(guides = "collect") + plot_annotation(tag_levels = "A")
 ```
 
@@ -486,8 +488,8 @@ Save figures from code, never by hand from the Plots pane: then the figure can b
 ```{webr}
 dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
 fig <- final + theme_bw()
-ggsave("results/figures/day30.png", fig, width = 12, height = 8, units = "cm", dpi = 300)
-ggsave("results/figures/day30.pdf", fig, width = 12, height = 8, units = "cm")
+ggsave("results/figures/hour12.png", fig, width = 12, height = 8, units = "cm", dpi = 300)
+ggsave("results/figures/hour12.pdf", fig, width = 12, height = 8, units = "cm")
 file.info(list.files("results/figures", full.names = TRUE))["size"]
 ```
 
@@ -499,10 +501,10 @@ There are two kinds of image files:
 Choose `width` and `height` as the size the figure will have in print, typically 8–9 cm for one journal column and 17–18 cm for the full page width, and then check that the text is readable. In base graphics, open a file **device** with `png()` or `pdf()`, draw, and close it with `dev.off()`; nothing is written until the device is closed. (`invisible()` hides the name of the device that `dev.off()` returns.)
 
 ```{webr}
-png("results/figures/seeds_base.png", width = 1200, height = 800, res = 200)
-boxplot(seed_area_mm2 ~ accession, data = seeds, ylab = "Seed area (mm²)")
+png("results/figures/colonies_base.png", width = 1200, height = 800, res = 200)
+boxplot(colony_area_mm2 ~ strain, data = colonies, ylab = "Colony area (mm²)")
 invisible(dev.off())
-file.exists("results/figures/seeds_base.png")
+file.exists("results/figures/colonies_base.png")
 ```
 
 ## Heatmaps
@@ -514,11 +516,11 @@ A heatmap shows a value for every combination of two categorical variables, as a
 ```{webr}
 #| fig-height: 3.4
 means <- measured |>
-  summarise(mean_area = mean(area_mm2), .by = c(genotype, treatment, day))
-ggplot(means, aes(factor(day), interaction(treatment, genotype, sep = " · "), fill = mean_area)) +
+  summarise(mean_od = mean(od600), .by = c(strain, treatment, hour))
+ggplot(means, aes(factor(hour), interaction(treatment, strain, sep = " · "), fill = log10(mean_od))) +
   geom_tile(colour = "white") +
-  scale_fill_viridis_c(name = "Mean area\n(mm²)") +
-  labs(x = "Days after sowing", y = NULL)
+  scale_fill_viridis_c(name = "Mean OD600\n(log10)") +
+  labs(x = "Hours", y = NULL)
 ```
 
 Colour is a weak channel for exact values: readers can see that one tile is darker than another, but not by how much. Heatmaps are for patterns over many rows and columns, such as thousands of genes in dozens of samples. For gene expression matrices, the `pheatmap` package also clusters rows and columns and scales each row; you will use it in module 8 and in the RNA-seq extension.
@@ -535,18 +537,18 @@ The `plotly` package turns a ggplot2 plot into an interactive web graphic with `
 
 A figure can be correct in every detail and still mislead. A few rules prevent most problems:
 
-- **Show the observations.** Plot the points behind a mean or a box whenever there are few enough to see (up to a few hundred). Readers can then judge the spread and spot outliers and odd groups, as with the Ler-1 seeds.
-- **Show the right n.** If you measured 25 stomata on each of 4 plants, the independent replicates are the 4 plants. A mean ± SE computed from 100 stomata looks much more precise than the experiment is. Plot the plant means, or show which point came from which plant. The [case study](case-study.qmd) works through exactly this.
+- **Show the observations.** Plot the points behind a mean or a box whenever there are few enough to see (up to a few hundred). Readers can then judge the spread and spot outliers and odd groups, as with the *rad52* colonies.
+- **Show the right n.** If you measured 25 nuclei in each of 4 seedlings, the independent replicates are the 4 seedlings. A mean ± SE computed from 100 nuclei looks much more precise than the experiment is. Plot the seedling means, or show which point came from which seedling. The [case study](case-study.qmd) works through exactly this.
 - **Bars start at zero.** A bar's length is its message. Cutting the axis at a higher value makes small differences look large. If zero is not meaningful, use points instead of bars.
 - **Zoom without removing data.** Use `coord_cartesian()`, not scale limits, and read the "Removed rows" warnings.
 - **Same scales for comparisons.** Panels to be compared share their axes; free scales are stated in the caption.
 - **Colours that everyone can read**, used consistently for the same groups.
-- **A caption that says what each mark is**: one point per plant, the error bars are SE with n = 4 plants, the line is a loess smooth.
+- **A caption that says what each mark is**: one point per seedling, the error bars are SE with n = 4 seedlings, the line is a loess smooth.
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: a bar chart shows two mean stomatal apertures, 2.9 and 3.2 µm, with a y axis from 2.8 to 3.3 µm. What is wrong, and what would you plot instead?
+## Check yourself: a bar chart shows two mean fluorescence intensities, 290 and 320 a.u., with a y axis from 280 to 330 a.u. What is wrong, and what would you plot instead?
 
-The bars no longer start at zero, so the second bar looks four times as tall as the first although the means differ by 10%. Plot the individual observations (or the plant means) as points with the mean marked, on an axis that does not need to start at zero, because the points do not encode length.
+The bars no longer start at zero, so the second bar looks four times as tall as the first although the means differ by 10%. Plot the individual observations (or the seedling means) as points with the mean marked, on an axis that does not need to start at zero, because the points do not encode length.
 :::
 
 ## Figures in a project
@@ -560,5 +562,5 @@ AI assistants are good at ggplot2 syntax: "make the legend horizontal", "use the
 ## What to do next
 
 - Try the [practice exercises](../../exercises/graphics-checks.qmd).
-- Work through the [case study](case-study.qmd): does ABA close stomata in a signalling mutant? From a misleading bar chart to an honest figure, saved at journal size.
+- Work through the [case study](case-study.qmd): does a DNA-damage drug raise γH2AX in a signalling mutant? From a misleading bar chart to an honest figure, saved at journal size.
 - The [summary](summary.qmd) lists every function on one page.

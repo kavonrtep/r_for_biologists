@@ -43,16 +43,16 @@ projects:
       - data/raw/probe_annotation.csv
       - data/raw/samples.csv
       - scripts/check_setup.R
-  - id: flowering-time
-    version: 0.1.1
+  - id: nanopore-run
+    version: 0.1.0
     files:
       - README.md
       - TASKS.md
       - AGENTS.md
       - .gitignore
       - data/README.md
-      - data/raw/flowering.csv
-      - data/raw/temperature.csv
+      - data/raw/barcodes.csv
+      - data/raw/run_log.csv
       - scripts/check_setup.R
   - id: nitrogen-spad
     version: 0.1.0

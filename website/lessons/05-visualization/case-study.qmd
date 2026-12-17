@@ -1,7 +1,7 @@
 ---
-title: "Case study: does ABA close the stomata of ost1?"
+title: "Case study: does atm block the DNA-damage signal?"
 subtitle: "Module 5 · Case study"
-description: "Start from the bar chart that is often drawn for such data, find what it hides, plot every observation and the real replicates, avoid the zoom that drops data, and save an honest figure at journal size."
+description: "Start from the bar chart that is often drawn for such data, find what it hides, plot every nucleus and the real replicates, avoid the zoom that drops data, and save an honest figure at journal size."
 format:
   live-html:
     theme: cosmo
@@ -11,7 +11,7 @@ format:
     code-overflow: wrap
 engine: knitr
 resources:
-  - data/stomata.csv
+  - data/nuclei.csv
 webr:
   packages:
     - readr
@@ -30,17 +30,17 @@ This case study starts with a figure that appears in many papers, a bar chart of
 
 ## The question
 
-Stomata are the pores on a leaf through which a plant takes up CO₂ and loses water. Under drought, the hormone abscisic acid (ABA) makes the two guard cells around each pore lose turgor, and the pore closes. The protein kinase OST1 is a central part of this signal: in the *ost1* mutant, ABA is expected to have little effect.
+When both strands of DNA break, the cell marks the chromatin around the break within minutes: the histone variant H2AX is phosphorylated, and the phosphorylated form, **γH2AX**, recruits the repair machinery. An antibody against γH2AX therefore makes DNA damage visible as fluorescence in the nucleus. In plants, as in animals, most of this phosphorylation is done by the protein kinase **ATM**: in the *atm* mutant, a double-strand break is expected to produce little γH2AX.
 
-A colleague floated leaf peels of Col-0 and *ost1* plants in buffer with or without 10 µM ABA (mock) for two hours, photographed them under a microscope, and measured the width of the pore of 25 stomata on each of **4 plants** per genotype and treatment: 400 stomata from 16 plants. The data are simulated for this course.
+A colleague grew Col-0 and *atm* seedlings for 5 days, transferred them for 2 hours to medium with or without (mock) 20 µg/mL zeocin, a drug that breaks DNA, and stained root-tip nuclei for γH2AX. On a confocal microscope they measured the mean γH2AX fluorescence of **25 nuclei** in each of **4 seedlings** per genotype and treatment: 400 nuclei from 16 seedlings, in arbitrary units (a.u.) of fluorescence. The data are simulated for this course.
 
-> Does ABA close the stomata of *ost1* as it does those of the wild type?
+> Does zeocin raise γH2AX in *atm* as it does in the wild type?
 
 ```{r}
 #| echo: false
 #| output: asis
 source("../../_R/data_preview.R")
-preview_csv("data/stomata.csv")
+preview_csv("data/nuclei.csv")
 ```
 
 ## Step 1: read and check the design
@@ -51,146 +51,146 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 
-stomata <- read_csv("data/stomata.csv", show_col_types = FALSE) |>
-  mutate(genotype  = factor(genotype, levels = c("Col-0", "ost1")),
-         treatment = factor(treatment, levels = c("mock", "ABA")))
-stomata |> count(genotype, treatment)
-stomata |> summarise(plants = n_distinct(plant), .by = c(genotype, treatment))
+nuclei <- read_csv("data/nuclei.csv", show_col_types = FALSE) |>
+  mutate(genotype  = factor(genotype, levels = c("Col-0", "atm")),
+         treatment = factor(treatment, levels = c("mock", "zeocin")))
+nuclei |> count(genotype, treatment)
+nuclei |> summarise(seedlings = n_distinct(seedling), .by = c(genotype, treatment))
 ```
 
-100 stomata per group, from 4 plants each. One row is **one stoma**. That sentence matters for everything below: the stomata of one plant are not independent of each other, because they share the plant's water status, age and growing position. The independent replicates of this experiment are the plants.
+100 nuclei per group, from 4 seedlings each. One row is **one nucleus**. That sentence matters for everything below: the nuclei of one root are not independent of each other, because they share the seedling's uptake of zeocin, its age, and the slide on which it was stained and imaged. The independent replicates of this experiment are the seedlings.
 
 ## Step 2: the figure as it is often drawn
 
-Here is the figure that many people would draw first: mean aperture per group, with an error bar of ± one standard error computed from all stomata.
+Here is the figure that many people would draw first: mean fluorescence per group, with an error bar of ± one standard error computed from all nuclei.
 
 ```{webr}
-summary_stomata <- stomata |>
-  summarise(mean = mean(aperture_um), se = sd(aperture_um) / sqrt(n()), n = n(),
+summary_nuclei <- nuclei |>
+  summarise(mean = mean(gh2ax_au), se = sd(gh2ax_au) / sqrt(n()), n = n(),
             .by = c(genotype, treatment))
-summary_stomata
+summary_nuclei
 
-ggplot(summary_stomata, aes(treatment, mean, fill = treatment)) +
+ggplot(summary_nuclei, aes(treatment, mean, fill = treatment)) +
   geom_col(width = 0.6) +
   geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
   facet_wrap(~ genotype) +
-  labs(x = NULL, y = "Stomatal aperture (µm)") +
+  labs(x = NULL, y = "γH2AX fluorescence (a.u.)") +
   theme(legend.position = "none")
 ```
 
 **Predict:** what does `n` say each error bar is based on, and is that the number of independent replicates?
 
-The error bars are tiny, about ± 0.06 µm, because they are computed from n = 100 stomata. *ost1* seems to close a little under ABA, with no overlap of the error bars. And every one of the 400 measurements is hidden behind four rectangles.
+The error bars are small, about ± 3 a.u. in three of the groups, because they are computed from n = 100 nuclei. *atm* seems to respond a little to zeocin, with no overlap of the error bars. And every one of the 400 measurements is hidden behind four rectangles.
 
 It can get worse. A common way to "make the difference visible" is to start the axis above zero:
 
 ```{webr}
 #| fig-height: 3.4
-ggplot(filter(summary_stomata, genotype == "ost1"), aes(treatment, mean)) +
+ggplot(filter(summary_nuclei, genotype == "atm"), aes(treatment, mean)) +
   geom_col(width = 0.6, fill = "grey60") +
   geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
-  coord_cartesian(ylim = c(2.5, 3.1)) +
-  labs(x = NULL, y = "Stomatal aperture (µm)", title = "ost1")
+  coord_cartesian(ylim = c(100, 120)) +
+  labs(x = NULL, y = "γH2AX fluorescence (a.u.)", title = "atm")
 ```
 
-Now the ABA bar is a third as tall as the mock bar, and *ost1* seems to respond strongly. The two means differ by about 11%. A bar's message is its length, and this axis makes the length meaningless.
+Now the zeocin bar is almost four times as tall as the mock bar, and *atm* seems to respond strongly. The two means differ by about 11%. A bar's message is its length, and this axis makes the length meaningless.
 
-## Step 3: show every stoma
+## Step 3: show every nucleus
 
 ```{webr}
-ggplot(stomata, aes(treatment, aperture_um)) +
+ggplot(nuclei, aes(treatment, gh2ax_au)) +
   geom_jitter(width = 0.2, alpha = 0.4, size = 1) +
   facet_wrap(~ genotype) +
-  labs(x = NULL, y = "Stomatal aperture (µm)")
+  labs(x = NULL, y = "γH2AX fluorescence (a.u.)")
 ```
 
-The spread is large: in every group, single stomata range over 2–3 µm. In Col-0 the two clouds barely overlap; in *ost1* they overlap almost completely. Now colour each stoma by its plant:
+The spread is large: in every group, single nuclei differ by a factor of three or more. In Col-0 the two clouds are clearly separated; in *atm* they overlap almost completely. Now colour each nucleus by its seedling:
 
 ```{webr}
-ggplot(stomata, aes(treatment, aperture_um, colour = plant)) +
+ggplot(nuclei, aes(treatment, gh2ax_au, colour = seedling)) +
   geom_jitter(width = 0.2, alpha = 0.6, size = 1) +
   facet_wrap(~ genotype) +
-  labs(x = NULL, y = "Stomatal aperture (µm)") +
+  labs(x = NULL, y = "γH2AX fluorescence (a.u.)") +
   theme(legend.position = "none")
 ```
 
-**Predict:** if the plants were all alike, how would the colours be arranged within each group?
+**Predict:** if the seedlings were all alike, how would the colours be arranged within each group?
 
-They would be mixed evenly. Instead, some colours sit higher and some lower: the stomata of one plant resemble each other. Plant S15, for example, an *ost1* plant on ABA, has stomata as open as the mock plants. This is the visual reason why stomata are not independent replicates.
+They would be mixed evenly. Instead, some colours sit higher and some lower: the nuclei of one seedling resemble each other. Seedling R14, for example, an *atm* seedling on zeocin, has nuclei as dim as those of the mock seedlings. This is the visual reason why nuclei are not independent replicates.
 
 ## Step 4: one value per replicate
 
-Average the stomata of each plant first. Then compute the group mean and its standard error from the 4 plant means:
+Average the nuclei of each seedling first. Then compute the group mean and its standard error from the 4 seedling means:
 
 ```{webr}
-plant_means <- stomata |>
-  summarise(aperture_um = mean(aperture_um), .by = c(plant, genotype, treatment))
-nrow(plant_means)
+seedling_means <- nuclei |>
+  summarise(gh2ax_au = mean(gh2ax_au), .by = c(seedling, genotype, treatment))
+nrow(seedling_means)
 
-honest <- plant_means |>
-  summarise(mean = mean(aperture_um), se = sd(aperture_um) / sqrt(n()), n = n(),
+honest <- seedling_means |>
+  summarise(mean = mean(gh2ax_au), se = sd(gh2ax_au) / sqrt(n()), n = n(),
             .by = c(genotype, treatment))
 honest
 ```
 
-The means are the same as before (every plant contributed the same number of stomata), but the standard errors are 2–3 times larger, between 0.13 and 0.19 µm, because n is now 4. That is how precisely this experiment estimates each mean. The first figure claimed far more precision than four plants per group can give. Treating repeated measurements as independent replicates is called **pseudoreplication**, and it is one of the most common errors in biological figures and statistics.
+The means are the same as before (every seedling contributed the same number of nuclei), but the standard errors are about twice as large, between 5.7 and 14.2 a.u., because n is now 4. That is how precisely this experiment estimates each mean. The first figure claimed far more precision than four seedlings per group can give. Treating repeated measurements as independent replicates is called **pseudoreplication**, and it is one of the most common errors in biological figures and statistics. Microscopy is especially prone to it: one image can contain hundreds of cells, all from one individual.
 
 ## Step 5: the honest figure
 
-One figure can show all three levels: each stoma (faint), each plant mean (the replicates), and the group mean ± SE computed from the plants:
+One figure can show all three levels: each nucleus (faint), each seedling mean (the replicates), and the group mean ± SE computed from the seedlings:
 
 ```{webr}
-cols <- c(mock = "#0072B2", ABA = "#E69F00")
-fig <- ggplot(stomata, aes(treatment, aperture_um, colour = treatment)) +
+cols <- c(mock = "#0072B2", zeocin = "#E69F00")
+fig <- ggplot(nuclei, aes(treatment, gh2ax_au, colour = treatment)) +
   geom_jitter(width = 0.25, alpha = 0.25, size = 0.8) +
-  geom_point(data = plant_means, size = 2.5, shape = 21, fill = "white", stroke = 1) +
+  geom_point(data = seedling_means, size = 2.5, shape = 21, fill = "white", stroke = 1) +
   geom_errorbar(data = honest, aes(y = mean, ymin = mean - se, ymax = mean + se),
                 width = 0.15, colour = "black") +
   geom_point(data = honest, aes(y = mean), size = 3, shape = 18, colour = "black") +
   facet_wrap(~ genotype) +
   scale_colour_manual(values = cols) +
-  labs(x = NULL, y = "Stomatal aperture (µm)") +
+  labs(x = NULL, y = "γH2AX fluorescence (a.u.)") +
   theme_bw(base_size = 11) +
   theme(legend.position = "none", panel.grid.major.x = element_blank())
 fig
 ```
 
-Each layer brings its own data: `geom_point(data = plant_means, ...)` draws from the 16-row table and the error bars from the 4-row summary, while the first layer uses all 400 stomata. The aesthetics in `ggplot()` (x = treatment, colour) are inherited by every layer; `aes(y = mean)` overrides y for the summary layers.
+Each layer brings its own data: `geom_point(data = seedling_means, ...)` draws from the 16-row table and the error bars from the 4-row summary, while the first layer uses all 400 nuclei. The aesthetics in `ggplot()` (x = treatment, colour) are inherited by every layer; `aes(y = mean)` overrides y for the summary layers.
 
-The figure answers the question at a glance: ABA closes Col-0 stomata clearly, from about 3.0 to 1.6 µm, with no overlap between the plants. *ost1* plants on ABA are slightly lower on average, but they overlap with the mock plants. The colours (blue and orange from the Okabe–Ito palette) remain distinguishable with the common forms of colour vision deficiency.
+The figure answers the question at a glance: zeocin raises γH2AX in Col-0 clearly, from about 100 to 260 a.u., with no overlap between the seedlings. *atm* seedlings on zeocin are slightly higher on average, but they overlap with the mock seedlings. The colours (blue and orange from the Okabe–Ito palette) remain distinguishable with the common forms of colour vision deficiency.
 
 ## Step 6: a zoom that changes the data
 
-A reviewer asks you to "focus on the relevant range, 1 to 3.5 µm". There are two ways to do it:
+A reviewer asks you to "focus on the relevant range, 50 to 250 a.u.". There are two ways to do it:
 
 ```{webr}
 #| warning: true
-nrow(filter(stomata, aperture_um < 1 | aperture_um > 3.5))
+nrow(filter(nuclei, gh2ax_au < 50 | gh2ax_au > 250))
 
-p_box <- ggplot(stomata, aes(treatment, aperture_um)) + geom_boxplot() + facet_wrap(~ genotype)
-p_box + scale_y_continuous(limits = c(1, 3.5)) + ggtitle("scale limits")
+p_box <- ggplot(nuclei, aes(treatment, gh2ax_au)) + geom_boxplot() + facet_wrap(~ genotype)
+p_box + scale_y_continuous(limits = c(50, 250)) + ggtitle("scale limits")
 ```
 
 **Predict:** the warning says that rows were removed. Are the box plots still those of the full data?
 
-No. Setting limits on the scale removed 73 of the 400 stomata *before* the box plots were computed: the medians have moved (the Col-0 mock median drops from 3.12 to 2.95 µm). The figure would show different data from the ones you analysed, and only the warning tells you. `coord_cartesian()` zooms without removing anything:
+No. Setting limits on the scale removed 52 of the 400 nuclei *before* the box plots were computed: the medians have moved (the Col-0 zeocin median drops from 247 to 205 a.u.). The figure would show different data from the ones you analysed, and only the warning tells you. `coord_cartesian()` zooms without removing anything:
 
 ```{webr}
-p_box + coord_cartesian(ylim = c(1, 3.5)) + ggtitle("coord_cartesian()")
+p_box + coord_cartesian(ylim = c(50, 250)) + ggtitle("coord_cartesian()")
 ```
 
 ## Step 7: the size of the effect
 
-The figure shows the answer; one number summarises it. Using the plant-based means, put the treatments side by side (module 4) and compute the relative closure:
+The figure shows the answer; one number summarises it. Using the seedling-based means, put the treatments side by side (module 4) and compute the relative increase:
 
 ```{webr}
 honest |>
   select(genotype, treatment, mean) |>
   pivot_wider(names_from = treatment, values_from = mean) |>
-  mutate(closure_pct = round(100 * (1 - ABA / mock)))
+  mutate(increase_pct = round(100 * (zeocin / mock - 1)))
 ```
 
-ABA closed the stomata by 47% in Col-0 and by 11% in *ost1*. Whether the small *ost1* response is real or chance, with four plants per group, is a question for a statistical test with the plants as replicates: module 8.
+Zeocin raised γH2AX by 161% in Col-0 and by 11% in *atm*. Whether the small *atm* response is real or chance, with four seedlings per group, is a question for a statistical test with the seedlings as replicates: module 8. (If it is real, a second kinase, ATR, is the usual suspect.)
 
 ## Step 8: save the figure at journal size
 
@@ -198,8 +198,8 @@ A single journal column is about 8.5 cm wide. Save the figure at that size, as a
 
 ```{webr}
 dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
-ggsave("results/figures/stomata.pdf", fig, width = 8.5, height = 7, units = "cm")
-ggsave("results/figures/stomata.png", fig, width = 8.5, height = 7, units = "cm", dpi = 300)
+ggsave("results/figures/gh2ax.pdf", fig, width = 8.5, height = 7, units = "cm")
+ggsave("results/figures/gh2ax.png", fig, width = 8.5, height = 7, units = "cm", dpi = 300)
 file.info(list.files("results/figures", full.names = TRUE))["size"]
 ```
 
@@ -207,26 +207,26 @@ At 8.5 cm, a base font size of 11 points stays readable. In your own project, op
 
 ## What to report
 
-> **Figure 1. ABA closes the stomata of Col-0 but has little effect on *ost1*.** Width of the stomatal pore after 2 h in buffer without (mock) or with 10 µM ABA. Small points: single stomata (25 per plant); open circles: plant means; black diamonds and bars: mean ± SE of the plant means (n = 4 plants per genotype and treatment). ABA reduced the mean aperture by 47% in Col-0 and by 11% in *ost1*.
+> **Figure 1. Zeocin raises γH2AX in Col-0 but has little effect in *atm*.** Mean γH2AX immunofluorescence of root-tip nuclei after 2 h without (mock) or with 20 µg/mL zeocin. Small points: single nuclei (25 per seedling); open circles: seedling means; black diamonds and bars: mean ± SE of the seedling means (n = 4 seedlings per genotype and treatment). Zeocin increased the mean signal by 161% in Col-0 and by 11% in *atm*.
 
-The caption says what every mark is and what n is. A reader can check the claim against the plants, and see how variable single stomata are.
+The caption says what every mark is and what n is. A reader can check the claim against the seedlings, and see how variable single nuclei are.
 
 ## Check yourself
 
 ::: {.callout-tip collapse="true"}
-## The standard error from 100 stomata was about 0.06 µm; from 4 plant means it was 0.13–0.19 µm. Which one belongs in the figure, and why?
+## The standard error from 100 nuclei was about 3 a.u. in most groups; from 4 seedling means it was 5.7–14.2 a.u. Which one belongs in the figure, and why?
 
-The one from the plant means. The standard error describes how precisely the mean is estimated from independent replicates. Stomata of one plant share that plant's condition, so 100 stomata from 4 plants carry much less independent information than 100 plants would. Using n = 100 claims a precision the experiment does not have.
+The one from the seedling means. The standard error describes how precisely the mean is estimated from independent replicates. Nuclei of one seedling share that seedling's treatment and staining, so 100 nuclei from 4 seedlings carry much less independent information than 100 seedlings would. Using n = 100 claims a precision the experiment does not have.
 :::
 
 ::: {.callout-tip collapse="true"}
-## Why does the honest figure keep the faint points of single stomata, when the replicates are the plants?
+## Why does the honest figure keep the faint points of single nuclei, when the replicates are the seedlings?
 
-They show the variability within plants, which matters biologically (stomata on one leaf respond differently) and practically (it tells a reader how many stomata are needed per plant). Plotting them faintly keeps them visible without competing with the plant means, which carry the comparison.
+They show the variability within seedlings, which matters biologically (cells in different phases of the cell cycle carry different amounts of damage) and practically (it tells a reader how many nuclei are needed per seedling). Plotting them faintly keeps them visible without competing with the seedling means, which carry the comparison.
 :::
 
 ::: {.callout-tip collapse="true"}
-## A colleague's figure shows only the 16 plant means, without single stomata. Is that honest?
+## A colleague's figure shows only the 16 seedling means, without single nuclei. Is that honest?
 
-Yes: every replicate is visible, and the comparison is correct. It hides the within-plant variability, which some readers would want to see, but it does not claim anything false. What would not be honest is a bar of the group mean with error bars computed from all stomata.
+Yes: every replicate is visible, and the comparison is correct. It hides the within-seedling variability, which some readers would want to see, but it does not claim anything false. What would not be honest is a bar of the group mean with error bars computed from all nuclei.
 :::
