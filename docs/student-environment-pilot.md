@@ -10,6 +10,23 @@ Record the OS, IDE and version, R version, Quarto version, and available agent f
 
 Record local walkthrough results now. Repeat the access and environment checks on the student VPS after provisioning.
 
+## Classroom server
+
+Created by the instructor in the university OpenStack web interface on 17 December 2026 and checked over SSH the same day:
+
+| Item | Value |
+|---|---|
+| Image | Debian-13-UEFI (public image; Debian 13.0 trixie, kernel 6.12.41 cloud) |
+| Size | 32 vCPU, 61 GiB RAM visible to the OS |
+| Disk | One 160 GB root disk (`/dev/sda1`, ext4, 150 GB free); homes and `/srv` on the root disk, so instance snapshots include them |
+| Login | Default user `debian` with the instructor's ed25519 key; passwordless `sudo` |
+| SSH | `PasswordAuthentication no`, `PubkeyAuthentication yes`, `KbdInteractiveAuthentication no`, `PermitRootLogin without-password`, `AllowTcpForwarding yes` |
+| Network | Reachable only through the university VPN. The IP address is in the instructor's notes, not in this public repository. Outgoing HTTPS works. |
+| Time | UTC, NTP synchronised |
+| State | Fresh image: 121 package upgrades pending; nothing in `/opt`; course software not installed yet |
+
+Open question: decision 0002 assumes students can reach SSH from home. With VPN-only access, students need the university VPN at home, and the setup page must say so.
+
 ## Reference-machine results
 
 Tested on Ubuntu 26.04.1 LTS with Conda R 4.5.3, Git 2.53.0, and Quarto 1.11.9 from Positron. This run used the terminal and the 0.1.1 growth ZIP.
