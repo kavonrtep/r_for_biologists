@@ -1,0 +1,753 @@
+---
+title: "Concepts: statistics and exploratory multivariate analysis"
+subtitle: "Module 8 · Concepts guide"
+description: "Decide what the independent unit of an experiment is; describe a sample; understand variability, standard errors and confidence intervals by simulation; run and interpret t-tests, rank tests and tests for counts; fit linear models with factors and check them; correct for many tests at once; and explore a matrix of many genes with distances, clustering, heatmaps, PCA and MDS."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/root_slice.csv
+webr:
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Every experiment in molecular biology ends with numbers that vary: Ct values from replicate plants, luminescence from seedlings, counts of reads in thousands of genes. Statistics answers two questions about such numbers. **Is a difference larger than the variation between replicates?** And **how large is it, and how sure are we?** The first half of this guide covers both for one measurement at a time. The second half moves to data with thousands of measurements per sample, as in RNA-seq, and to the tools for exploring them: distances, clustering, heatmaps and principal component analysis (PCA). Allow about an hour.
+
+As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session and use only base R, so they start quickly.
+
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
+This guide does not teach statistics from first principles; it teaches you to use the common methods correctly in R and to recognise when they are being misused. Where a method has assumptions, the guide says what they are and how to check them.
+
+## The experimental unit
+
+[Read]{.level-r}
+
+**What.** The **experimental unit** is the smallest thing to which a treatment is applied independently: a plant, a pot, a culture, a mouse. The **observational unit** is what you measure, and it can be smaller: three qPCR wells from one RNA sample, 25 nuclei from one seedling, 5,000 cells from one root. Repeated measurements of the same unit are **technical replicates**; they tell you how precise the measurement is. Independent units are **biological replicates**; they tell you how much the biology varies, and only they can show that a treatment has an effect.
+
+**Why.** Statistical tests assume that each value is independent. Wells from the same RNA sample are not: they share the plant's genotype, its growth position and its RNA extraction. If you give a test 24 wells from 8 plants, it believes it has 24 independent pieces of evidence and reports a p-value that is far too small. This mistake has a name, **pseudoreplication**, and you met it in module 5 with nuclei and seedlings.
+
+Here is a qPCR experiment: 4 control and 4 heat-treated plants, one RNA sample per plant, measured in 3 technical wells each. The values are ΔCt (target minus reference gene), so a lower ΔCt means more transcript. The data are simulated.
+
+```{webr}
+set.seed(7)
+plant_effect <- rnorm(8, mean = 0, sd = 0.5)
+qpcr <- data.frame(
+  plant = rep(sprintf("P%d", 1:8), each = 3),
+  treatment = rep(c("control", "heat"), each = 12)
+)
+qpcr$dct <- round(6 + ifelse(qpcr$treatment == "heat", -0.5, 0) +
+                  plant_effect[as.integer(factor(qpcr$plant))] + rnorm(24, 0, 0.12), 2)
+head(qpcr, 6)
+```
+
+**Predict:** a t-test on all 24 wells, and a t-test on the 8 plant means. Which gives the smaller p-value?
+
+```{webr}
+t.test(dct ~ treatment, data = qpcr)$p.value          # 24 wells as if independent
+
+plant_means <- aggregate(dct ~ plant + treatment, data = qpcr, FUN = mean)
+plant_means
+t.test(dct ~ treatment, data = plant_means)$p.value   # 8 plants: the real replicates
+```
+
+The well-level test says the heat effect is very unlikely to be chance (p ≈ 0.006); the plant-level test says the evidence is weak (p ≈ 0.16). Only the second answers the biological question, because heat was applied to plants, not to wells. Averaging technical replicates first is the simplest correct analysis. (Mixed models, which keep every well and model the plant as a source of variation, are beyond this course.)
+
+**When it fails.** Two more design problems cannot be repaired by any test:
+
+- **Confounding.** If all control plants were sown on Monday and all heat plants on Tuesday, a difference could be heat or the sowing day; the data cannot tell them apart. The same happens when all controls are sequenced in one library batch and all treated samples in another. Randomise, or spread every condition over every batch.
+- **Pairing ignored or invented.** If two leaves of the same plant receive different treatments, the plant is a pair and the analysis must use it (next sections). If samples were not paired, matching them by row order invents a pairing that does not exist.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: you image 30 nuclei in each of 3 mutant and 3 wild-type seedlings. What is n for comparing the genotypes?
+
+Three per genotype: the seedling is the experimental unit. Summarise each seedling (for example the mean of its 30 nuclei) and compare the 6 seedling values. The 30 nuclei make each seedling's value more precise; they do not add replicates.
+:::
+
+## Describing a sample
+
+[Write]{.level-w}
+
+**What.** Before testing anything, describe what you have. The **centre** of a sample is usually given by the mean (`mean()`) or the median (`median()`), and its **spread** by the standard deviation (`sd()`), the interquartile range (`IQR()`) or the range. `summary()` and `quantile()` give several of these at once.
+
+```{webr}
+dct_control <- plant_means$dct[plant_means$treatment == "control"]
+mean(dct_control)
+median(dct_control)
+sd(dct_control)
+summary(plant_means$dct)
+quantile(plant_means$dct, probs = c(0.1, 0.9))
+```
+
+**Why both centre and spread.** A mean of 6 with a standard deviation of 0.1 and a mean of 6 with a standard deviation of 2 describe very different experiments. Reports should always give the spread and the number of units next to a mean.
+
+**When the mean misleads.** Means and standard deviations describe symmetric data well. Many biological measurements are **skewed**: a few very large values pull the mean up. Counts of DNA-damage foci per nucleus are a typical example. Here are γH2AX foci in 15 nuclei of a wild type and of the repair mutant *mre11*:
+
+```{webr}
+set.seed(2)
+foci <- data.frame(
+  genotype = factor(rep(c("WT", "mre11"), each = 15), levels = c("WT", "mre11")),
+  count = c(rpois(15, 2), rnbinom(15, mu = 6, size = 1.2))
+)
+tapply(foci$count, foci$genotype, sort)
+mre11 <- foci$count[foci$genotype == "mre11"]
+c(mean = mean(mre11), sd = sd(mre11), median = median(mre11))
+quantile(mre11, c(0.25, 0.75))
+mean(mre11) - 2 * sd(mre11)
+```
+
+In the mutant, most nuclei have fewer than 10 foci and a few have many more: the values are **skewed** to the right. The usual description "mean ± 2 standard deviations" would include about −6 foci, which cannot exist. Here the mean and median happen to be similar, but a single extreme nucleus can pull a mean far away from the typical value, while the median does not move. For skewed data, report the median and quartiles, or analyse the values on a log scale.
+
+**Look before you summarise.** A plot shows what the numbers hide: two groups mixed together, an outlier, a floor at zero. Use the plots from module 5: a histogram for one sample, a strip chart or box plot for groups.
+
+```{webr}
+#| fig-height: 3.5
+par(mfrow = c(1, 2))
+hist(foci$count[foci$genotype == "mre11"], breaks = 10, main = "mre11", xlab = "Foci per nucleus")
+stripchart(count ~ genotype, data = foci, vertical = TRUE, method = "jitter", pch = 16,
+           ylab = "Foci per nucleus")
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: two samples have the same mean and the same standard deviation. Can they still look completely different?
+
+Yes. One could be symmetric and the other have a single extreme value; one could have two clusters. Summary numbers are compressed descriptions. That is why a plot of the observations comes first.
+:::
+
+## Simulation: experiments on the computer
+
+[Read]{.level-r}
+
+**What.** R can draw random numbers from a known distribution: `rnorm(n, mean, sd)` for the normal distribution, `rpois()` for counts, `runif()` for uniform values, and `sample()` to shuffle or draw from a vector. `set.seed()` fixes the starting point of the random number generator, so the same "random" numbers come out every time; this is how the examples above are reproducible.
+
+```{webr}
+set.seed(1)
+rnorm(3, mean = 10, sd = 2)
+set.seed(1)
+rnorm(3, mean = 10, sd = 2)     # the same three numbers
+sample(c("A", "B", "C", "D"))   # a random order
+```
+
+**Why.** A simulation is an experiment in which **you know the truth**. You decide the real effect, generate data many times, and watch what a method does. That is the most reliable way to understand what a p-value, a confidence interval or a correction for many tests means, and to check whether a method you have never used behaves as you expect. The next sections use it repeatedly.
+
+`replicate(n, expression)` evaluates an expression `n` times and collects the results. Here, 1,000 experiments each draw 4 plants from a population with mean 6 and standard deviation 0.5, and record the sample mean:
+
+```{webr}
+set.seed(3)
+means_n4 <- replicate(1000, mean(rnorm(4, mean = 6, sd = 0.5)))
+means_n16 <- replicate(1000, mean(rnorm(16, mean = 6, sd = 0.5)))
+c(sd_of_means_n4 = sd(means_n4), sd_of_means_n16 = sd(means_n16))
+```
+
+**When it fails.** A simulation only tells you about the situation you simulated. If real data are skewed and you simulate normal data, the simulation answers a different question. Keep simulations close to the data you have.
+
+## Standard error and confidence intervals
+
+[Read]{.level-r}
+
+**What.** The simulation above shows that sample means vary from experiment to experiment, less so with larger samples. The standard deviation of the sample mean has its own name, the **standard error** (SE), and it can be estimated from one sample: SE = sd / √n. Four times as many plants halve the standard error, which is what the simulation found (about 0.25 with 4 plants, 0.125 with 16).
+
+```{webr}
+se <- function(x) sd(x) / sqrt(length(x))
+se(dct_control)
+```
+
+A **95% confidence interval** (CI) is a range computed from the data by a method that, in 95% of experiments, contains the true value. For a mean it is roughly mean ± 2 SE; exactly, `t.test()` computes it with the t distribution:
+
+```{webr}
+t.test(dct_control)$conf.int
+```
+
+**What 95% means.** It is a property of the method, not of one interval. A simulation makes this concrete: draw 1,000 samples from a population whose mean you know to be 6, compute a CI from each, and count how many contain 6.
+
+```{webr}
+set.seed(4)
+covers <- replicate(1000, {
+  ci <- t.test(rnorm(4, mean = 6, sd = 0.5))$conf.int
+  ci[1] < 6 && 6 < ci[2]
+})
+mean(covers)
+```
+
+About 95% of the intervals contain the truth; about 5% miss it, and from one interval you cannot tell which kind you have.
+
+**SD or SE?** The standard deviation describes the **spread of the observations**; the standard error describes the **uncertainty of the mean**. Error bars must say which they show. A figure with SE bars computed from technical wells, as in module 5, shrinks the uncertainty twice over: by pretending the wells are replicates and by using SE.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a paper reports "mean ± SE, n = 3". You want to know how variable individual plants were. What do you compute?
+
+Multiply the SE by √3 to get the standard deviation: sd = SE × √n. With n = 3, a small SE bar can hide a large spread between plants.
+:::
+
+## Hypothesis tests and p-values
+
+[Write]{.level-w}
+
+**What.** A hypothesis test asks: **if there were no real difference, how surprising would data like mine be?** The "no difference" scenario is the **null hypothesis**. The **p-value** is the probability, under the null hypothesis, of a result at least as extreme as the one observed. A small p-value says the data would be unusual if there were no effect; it does not say how large the effect is, and it is not the probability that the null hypothesis is true.
+
+The **two-sample t-test** compares two means. `t.test()` reports the test statistic, the p-value, a confidence interval for the difference and the two means:
+
+```{webr}
+t.test(dct ~ treatment, data = plant_means)
+```
+
+By default R runs **Welch's t-test**, which does not assume that the two groups have the same variance; keep that default. The direction of the difference follows the order of the groups: here control minus heat.
+
+**How p-values behave.** Simulate experiments in which the null hypothesis is true (both groups from the same population) and look at the p-values:
+
+```{webr}
+#| fig-height: 3.5
+set.seed(5)
+p_null <- replicate(2000, t.test(rnorm(10, 6, 0.5), rnorm(10, 6, 0.5))$p.value)
+mean(p_null < 0.05)
+hist(p_null, breaks = 20, main = "p-values when there is no effect", xlab = "p-value")
+```
+
+When there is no effect, p-values are spread evenly between 0 and 1, and about 5% of them fall below 0.05 by chance. That 5% is the **false-positive rate** you accept by using the threshold 0.05. Remember the flat histogram: it returns in the section on many tests.
+
+**Assumptions of the t-test.** Independent experimental units (the first section of this guide); values roughly normal within each group, or samples large enough that the mean is approximately normal. With 3 to 5 replicates you cannot check normality from the data; rely on what you know about the measurement (log-scale values such as ΔCt are usually close to normal; counts and ratios are not).
+
+**When it fails.** Testing until something is significant: running several tests, or adding replicates one at a time and stopping as soon as p < 0.05, raises the false-positive rate far above 5%. Decide the analysis before you see the result.
+
+## Paired and unpaired designs
+
+[Write]{.level-w}
+
+**What.** In a **paired** design every value in one group has a partner in the other: two leaves of the same plant, before and after treatment, a mutant and the wild type grown in the same pot. The **paired t-test** analyses the differences within pairs. Because each plant is compared with itself, the variation between plants drops out.
+
+Here one leaf of each of 6 plants was infiltrated with flg22, a bacterial peptide that triggers immune signalling, and the other with water (mock). *FRK1* is a marker gene induced by flg22; the values are ΔCt, so induction makes ΔCt smaller.
+
+```{webr}
+set.seed(21)
+base <- rnorm(6, 7, 1.2)
+frk1 <- data.frame(plant = sprintf("P%d", 1:6),
+                   mock  = round(base + rnorm(6, 0, 0.25), 2),
+                   flg22 = round(base - 0.8 + rnorm(6, 0, 0.25), 2))
+frk1
+frk1$flg22 - frk1$mock     # the change within each plant
+```
+
+**Predict:** the plants differ a lot from each other (ΔCt from about 5 to 9), but the change within each plant is consistent. Which test sees the effect?
+
+```{webr}
+t.test(frk1$flg22, frk1$mock)$p.value                 # unpaired: ignores the plants
+t.test(frk1$flg22, frk1$mock, paired = TRUE)$p.value  # paired: uses them
+```
+
+The paired test is much more sensitive here, because the plant-to-plant variation is large and is removed. The paired t-test is exactly a one-sample t-test of the differences: `t.test(frk1$flg22 - frk1$mock)` gives the same result.
+
+**When it fails.** A paired test needs the pairs to be correct. If the two columns come from two files sorted differently, `paired = TRUE` pairs the wrong plants and the result is meaningless, with no error message. Match by identifier first (module 4), then check:
+
+```{webr}
+mock_file  <- data.frame(plant = c("P3", "P1", "P2", "P6", "P4", "P5"), dct = frk1$mock[c(3, 1, 2, 6, 4, 5)])
+flg22_file <- frk1[, c("plant", "flg22")]
+paired <- merge(mock_file, flg22_file, by = "plant")
+stopifnot(nrow(paired) == 6, !anyDuplicated(paired$plant))
+t.test(paired$flg22, paired$dct, paired = TRUE)$p.value
+```
+
+Do not invent pairs: two independent groups of plants are not paired just because both have six rows.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: wild-type and mutant seedlings were grown on the same 5 plates, one of each per plate. Paired or unpaired?
+
+Paired, by plate: plates differ in medium, light and position, and each plate contributes one wild-type and one mutant value. Pair by the plate identifier, not by row order.
+:::
+
+## Rank tests and tests for counts
+
+[Write]{.level-w}
+
+**What.** Not every comparison is of two roughly normal means.
+
+- **`wilcox.test()`** (the Wilcoxon rank-sum or Mann–Whitney test, and the signed-rank test with `paired = TRUE`) compares two groups using only the **order** of the values. A single extreme value counts as "largest", whatever its size, so the test is robust to skew and outliers. It answers a slightly different question: does one group tend to have larger values?
+- **`chisq.test()`** compares observed **counts** with counts expected under a hypothesis, or tests whether two categorical variables are associated.
+- **`fisher.test()`** tests association in a 2 × 2 table of counts, exactly, and is preferred when some counts are small (an expected count below 5).
+
+For the skewed foci counts:
+
+```{webr}
+wilcox.test(count ~ genotype, data = foci, exact = FALSE)
+```
+
+`exact = FALSE` uses an approximation that handles tied values (many nuclei share the same count) without a warning.
+
+A heterozygous T-DNA insertion line should give offspring in the ratio 1 : 2 : 1 (wild type : heterozygous : homozygous), as in module 2. Of 100 seedlings, 31, 52 and 17 fall into the three classes. Is that consistent with 1 : 2 : 1?
+
+```{webr}
+chisq.test(c(wt = 31, het = 52, hom = 17), p = c(0.25, 0.5, 0.25))
+```
+
+The deficit of homozygotes (17 rather than 25) is not strong evidence against 1 : 2 : 1 with 100 seedlings (p ≈ 0.13). Absence of evidence is not evidence of absence: a real, mild lethality of homozygotes would need many more seedlings to detect.
+
+Two guide RNAs were tested in 20 plants each; the table counts plants with an edit:
+
+```{webr}
+edited <- matrix(c(14, 5, 6, 15), nrow = 2,
+                 dimnames = list(guide = c("g1", "g2"), outcome = c("edited", "unedited")))
+edited
+fisher.test(edited)
+```
+
+Fisher's test reports an **odds ratio** (here, the odds of editing with g1 divided by the odds with g2) with its confidence interval, a measure of effect size.
+
+**When it fails.** `chisq.test()` on a 2 × 2 table with small counts warns "Chi-squared approximation may be incorrect"; use `fisher.test()`. Both tests assume each count is an independent unit: 20 plants, not 20 leaves from 5 plants.
+
+## Effect size versus p-value
+
+[Read]{.level-r}
+
+**What.** The **effect size** is how large a difference is, in units that mean something: a difference in ΔCt, a fold change, a percentage, an odds ratio. The p-value mixes the effect size with the sample size and the variability. A tiny effect becomes "significant" with enough replicates; a large effect is "not significant" with too few.
+
+```{webr}
+set.seed(6)
+small_effect_big_n <- t.test(rnorm(2000, 6.00, 0.5), rnorm(2000, 6.05, 0.5))
+big_effect_small_n <- t.test(rnorm(3, 6, 0.5), rnorm(3, 7, 0.5))
+c(p_small_effect = small_effect_big_n$p.value, p_big_effect = big_effect_small_n$p.value)
+```
+
+A difference of 0.05 ΔCt (about 3% in expression) is unlikely to matter biologically, yet with 2,000 replicates per group it gives a smaller p-value than a whole cycle with 3 replicates.
+
+**How to report.** Give the effect with its confidence interval, then the test: "Heat lowered ΔCt by 0.73 cycles (95% CI −0.42 to 1.89; Welch t-test, p = 0.16; n = 4 plants per group)." The interval shows what the data are compatible with. A ΔCt change of −0.42 to 1.89 cycles means anything from a 25% decrease to a 3.7-fold increase in expression (2^−0.42 ≈ 0.75, 2^1.89 ≈ 3.7). "Not significant" is not "no effect": this experiment is too small to tell.
+
+## The formula interface
+
+[Write]{.level-w}
+
+**What.** Many R functions accept a **formula**, written with a tilde: `response ~ predictors`. Read `dct ~ treatment` as "`dct` described by `treatment`". The `data` argument says where the columns are, so you write column names without `$`.
+
+```{webr}
+t.test(dct ~ treatment, data = plant_means)$estimate
+aggregate(dct ~ treatment, data = plant_means, FUN = mean)
+boxplot(dct ~ treatment, data = plant_means)
+```
+
+The same formula works in `t.test()`, `wilcox.test()`, `aggregate()`, `boxplot()`, `stripchart()`, `plot()` and `lm()`. On the right-hand side, `+` adds a predictor, `:` an interaction, and `*` both: `y ~ a * b` means `y ~ a + b + a:b`.
+
+**When it fails.** A formula t-test needs a grouping variable with exactly two groups. With three treatments, `t.test(y ~ treatment)` stops with "grouping factor must have exactly 2 levels"; use a linear model instead (next section), or subset the data first.
+
+```{webr}
+#| error: true
+three <- data.frame(y = c(1, 2, 3, 4, 5, 6), treatment = rep(c("mock", "ABA", "NaCl"), each = 2))
+t.test(y ~ treatment, data = three)
+```
+
+## Linear models
+
+[Read]{.level-r}
+
+**What.** A **linear model** describes a response as a sum of effects: `lm(response ~ predictors, data)`. With one two-level factor, it is the equal-variance t-test. Its strength is that it extends to several factors, to numeric predictors, and to **interactions**: effects that depend on each other.
+
+Module 2's luciferase reporter makes a good example: an ABA-responsive promoter drives luciferase in Col-0 and in the ABA-insensitive mutant *abi1-1*; seedlings were treated with mock or ABA; the response is log₂ luminescence, 6 seedlings per group (simulated).
+
+```{webr}
+set.seed(41)
+luc <- expand.grid(seedling = 1:6, treatment = c("mock", "ABA"), genotype = c("Col-0", "abi1-1"))
+mu <- 10 + ifelse(luc$genotype == "abi1-1", 0.3, 0) +
+  ifelse(luc$treatment == "ABA", ifelse(luc$genotype == "Col-0", 3, 0.6), 0)
+luc$log2_lum <- round(mu + rnorm(nrow(luc), 0, 0.5), 2)
+luc$genotype <- factor(luc$genotype, levels = c("Col-0", "abi1-1"))
+luc$treatment <- factor(luc$treatment, levels = c("mock", "ABA"))
+aggregate(log2_lum ~ treatment + genotype, data = luc, FUN = mean)
+```
+
+**Predict** the shape of the answer: ABA should raise the reporter in Col-0 and much less in *abi1-1*. That "much less" is an interaction.
+
+```{webr}
+fit <- lm(log2_lum ~ genotype * treatment, data = luc)
+summary(fit)$coefficients
+```
+
+**Reading the coefficients.** For factors, R chooses a **reference level** (the first level) and reports every other level as a difference from it:
+
+| Coefficient | Meaning here |
+|---|---|
+| `(Intercept)` | Mean of the reference group: Col-0, mock |
+| `genotypeabi1-1` | *abi1-1* minus Col-0, under mock |
+| `treatmentABA` | ABA minus mock, in Col-0 |
+| `genotypeabi1-1:treatmentABA` | How much smaller (or larger) the ABA effect is in *abi1-1* than in Col-0 |
+
+The ABA effect in Col-0 is about 2.8 log₂ units (about sevenfold); in *abi1-1* it is about 2.8 − 2.2 = 0.6. The interaction term tests exactly the biological question: does the mutation change the response to ABA?
+
+**Reference levels.** Which level is the reference decides what the coefficients mean. Set it on purpose with `factor(levels = ...)` or `relevel()`; never rely on the default, which is alphabetical and, in webR and on some systems, puts capital letters before lower case.
+
+```{webr}
+luc$genotype2 <- relevel(luc$genotype, ref = "abi1-1")
+coef(lm(log2_lum ~ genotype2 * treatment, data = luc))
+```
+
+The model is the same, only the coefficients describe it from *abi1-1*'s point of view.
+
+**`anova()`** gives one test per term, which is easier to read when a factor has more than two levels:
+
+```{webr}
+anova(fit)
+```
+
+**Why log₂.** Luminescence, expression and fold changes are multiplicative: ABA multiplies the signal. On a log scale, multiplication becomes addition, which is what a linear model assumes, and a coefficient of 1 means a doubling. The next section shows what happens without the log.
+
+## Checking a model
+
+[Read]{.level-r}
+
+**What.** A linear model assumes that the **residuals** (observed minus fitted values) are independent, have roughly the same spread in every group, and are roughly normal. Two plots check this. `plot(fit, which = 1)` shows residuals against fitted values: look for an even band around zero. `plot(fit, which = 2)` is a normal quantile–quantile (Q–Q) plot: points should lie near the line.
+
+Fit the same model to luminescence on the original scale:
+
+```{webr}
+#| fig-height: 3.5
+luc$lum <- 2^luc$log2_lum
+fit_raw <- lm(lum ~ genotype * treatment, data = luc)
+par(mfrow = c(1, 2))
+plot(fit_raw, which = 1, main = "Raw luminescence")
+plot(fit, which = 1, main = "log2 luminescence")
+```
+
+On the raw scale the residuals fan out: the group with the largest mean (Col-0 with ABA) also varies most. That violates the equal-spread assumption, typical for multiplicative data. On the log scale the band is even.
+
+**Influential points.** One wrong value can drive a model. `cooks.distance(fit)` measures how much each observation changes the fitted values; values much larger than the rest deserve a look at the raw data (a pipetting error? a mislabelled well?). Do not delete a point because it is inconvenient; delete it only for a documented reason, and report it.
+
+```{webr}
+round(sort(cooks.distance(fit), decreasing = TRUE)[1:3], 2)
+```
+
+## Correlation and its limits
+
+[Read]{.level-r}
+
+**What.** The **correlation coefficient** measures how closely two numeric variables follow a straight line, from −1 to 1. `cor(x, y)` gives Pearson's coefficient; `cor(x, y, method = "spearman")` uses ranks and measures any monotonic relationship, and is less sensitive to extreme values. `cor.test()` adds a p-value and a confidence interval.
+
+The rest of this guide uses real single-cell RNA-seq data: 160 cells from the root tip of *Arabidopsis*, 40 from each of four cell types (root cap, epidermis, cortex and endodermis), with the counts of 40 genes. They come from a published atlas (Oliva and Lister, 2025, [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0); the course took a small subset.
+
+```{webr}
+cells <- read.csv("data/root_slice.csv")
+dim(cells)
+cells[1:3, 1:8]
+table(cells$lineage)
+```
+
+Each row is a cell. `lineage` is the cell type assigned by the atlas authors, `total_counts` is the number of RNA molecules (UMIs) detected in the cell over all genes, and the other columns are counts per gene. *MYB36* and *CASP1* both work in the endodermis, where they build the Casparian strip, a barrier in the cell wall.
+
+```{webr}
+x <- as.matrix(cells[, -(1:3)])
+lx <- log1p(x / cells$total_counts * 1e4)    # explained in the next section
+cor(lx[, "MYB36"], lx[, "CASP1"])
+cor(lx[, "MYB36"], lx[, "CASP1"], method = "spearman")
+endo <- cells$lineage == "endodermis"
+cor(lx[endo, "MYB36"], lx[endo, "CASP1"])
+```
+
+Across all cells the two genes are positively correlated, because both are on in endodermis and off elsewhere. **Within** the endodermis the correlation is negative (about −0.4). The overall correlation reflects cell type, not a direct link between the two genes. A correlation across groups can be entirely due to the groups, and can even have the opposite sign from the correlation within each group.
+
+**When it fails.**
+
+- **Correlation is not causation.** Two genes can correlate because one regulates the other, because a third factor drives both (cell type, time of day, library size), or by chance.
+- **One point can make a correlation.** A single extreme cell can create or destroy a Pearson correlation. Plot first; consider Spearman.
+- **Correlation is not agreement.** Two qPCR assays that always differ by 2 cycles correlate perfectly but disagree.
+
+```{webr}
+#| fig-height: 3.5
+set.seed(8)
+a <- c(rnorm(19), 6); b <- c(rnorm(19), 6)
+c(pearson = cor(a, b), spearman = cor(a, b, method = "spearman"))
+plot(a, b, pch = 16, main = "One point makes the correlation")
+```
+
+## Many tests at once
+
+[Write]{.level-w}
+
+**What.** An RNA-seq experiment tests thousands of genes. If each test has a 5% false-positive rate, 20,000 tests of genes with no change give about 1,000 "significant" results by chance alone. A **multiple testing correction** adjusts the p-values for the number of tests. `p.adjust(p, method)` does it:
+
+- `"bonferroni"` multiplies each p-value by the number of tests. It controls the **family-wise error rate**, the chance of even one false positive. It is strict and loses many true effects.
+- `"BH"` (Benjamini–Hochberg) controls the **false discovery rate** (FDR): among the genes you call significant, the expected proportion of false positives. An FDR of 5% means that about 1 in 20 of your list is expected to be wrong. This is the standard for genomics.
+
+Simulate an experiment you can check: 2,000 genes, 6 control and 6 treated samples, and a real change in the first 100 genes only.
+
+```{webr}
+set.seed(1)
+expr <- matrix(rnorm(2000 * 12, mean = 8, sd = 1), nrow = 2000)
+expr[1:100, 7:12] <- expr[1:100, 7:12] + 3
+truly_changed <- seq_len(2000) <= 100
+p <- apply(expr, 1, function(y) t.test(y[7:12], y[1:6])$p.value)
+c(raw = sum(p < 0.05),
+  false_raw = sum(p < 0.05 & !truly_changed))
+```
+
+The raw threshold catches all 100 real changes but adds about 80 false ones: almost half the list is wrong. Now correct:
+
+```{webr}
+for (method in c("bonferroni", "BH")) {
+  called <- p.adjust(p, method = method) < 0.05
+  cat(method, ": called", sum(called), ", of which false", sum(called & !truly_changed), "\n")
+}
+```
+
+Bonferroni makes no false calls but finds few genes; BH finds most of the real changes with a small number of false ones, close to the promised 5%.
+
+**The p-value histogram.** Before correcting, plot all p-values. Genes without a change give the flat background you saw earlier; real changes add a peak near zero.
+
+```{webr}
+#| fig-height: 3.5
+hist(p, breaks = 20, main = "2,000 genes, 100 changed", xlab = "p-value")
+```
+
+A peak near zero on a flat background is the healthy shape. A histogram that rises towards 1, or has a peak in the middle, signals a problem with the test or the data (for example, an unmodelled batch, or a wrong test for the data type).
+
+**When it fails.** Correct over **all** the tests you ran, not over the ones you chose to show. Filtering genes *after* looking at the p-values, or reporting raw p-values for a list of thousands of genes, makes the list unreliable.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: 400 genes pass an FDR of 5%. How many of them do you expect to be false positives, and do you know which?
+
+About 20 (5% of 400), and no: the FDR describes the list, not individual genes. Validate important genes independently, for example by qPCR in new biological replicates.
+:::
+
+## Expression matrices and normalisation
+
+[Read]{.level-r}
+
+**What.** In a gene expression matrix, each sample (or cell) has a value for every gene. Most multivariate methods need a numeric matrix with one row per observation and one column per variable; this is `x` above, 160 cells by 40 genes. Before comparing cells, two problems must be fixed.
+
+**Library size.** Cells (and RNA-seq samples) differ in how many molecules were captured. A cell with twice the total counts has roughly twice the counts in every gene, without any biological difference. **Normalisation** divides each cell's counts by its total and multiplies by a common number, here 10,000:
+
+```{webr}
+summary(cells$total_counts)
+normalised <- x / cells$total_counts * 1e4   # counts per 10,000
+```
+
+Dividing a matrix by a vector divides **each row** by the matching element only because the vector has one value per row and R recycles it down the columns. Check such operations on a small case: `matrix(1:4, 2) / c(1, 10)` divides row 1 by 1 and row 2 by 10.
+
+**Mean–variance relationship.** Counts that are higher also vary more. On the original scale, a few highly expressed genes would dominate every distance. The usual fix is a log transformation; `log1p(v)` computes log(1 + v), which keeps zeros at zero:
+
+```{webr}
+#| fig-height: 3.5
+par(mfrow = c(1, 2))
+plot(colMeans(normalised), apply(normalised, 2, var), log = "xy", pch = 16,
+     xlab = "Mean", ylab = "Variance", main = "Normalised counts")
+plot(colMeans(lx), apply(lx, 2, var), pch = 16,
+     xlab = "Mean", ylab = "Variance", main = "log1p of normalised counts")
+```
+
+On the left, variance rises steeply with the mean. On the right, the dependence is much weaker. For bulk RNA-seq, DESeq2's variance-stabilising transformation (extension E1) does the same job more carefully; for single cells, log of normalised counts is the standard first step.
+
+**When it fails.** Analysing raw counts mixes biology with capture efficiency. You will see this in PCA below: without normalisation, the main pattern can be "how many molecules were caught" rather than "what kind of cell is this".
+
+## Distances
+
+[Read]{.level-r}
+
+**What.** A **distance** turns two rows of numbers into one number: how different two cells are over all genes. `dist(m)` computes the distances between all pairs of rows of a matrix. The default is the **Euclidean distance**, the straight-line distance: the square root of the sum of squared differences.
+
+```{webr}
+toy <- rbind(cellA = c(gene1 = 1, gene2 = 5), cellB = c(4, 1), cellC = c(1, 6))
+dist(toy)
+sqrt((1 - 4)^2 + (5 - 1)^2)   # cellA to cellB by hand
+```
+
+Other measures answer other questions: `method = "manhattan"` sums absolute differences; **correlation distance**, `as.dist(1 - cor(t(m)))`, treats two cells as similar when their genes go up and down together, whatever their overall level.
+
+**Scaling changes distances.** A gene measured on a larger scale contributes more to a Euclidean distance. `scale()` centres each column (subtracts its mean) and divides it by its standard deviation, so that every gene contributes equally. Whether that is right depends on the question: scaling gives a gene with tiny, noisy variation the same weight as a strong marker.
+
+```{webr}
+d_cells <- dist(lx)
+d_scaled <- dist(scale(lx))
+cor(as.vector(d_cells), as.vector(d_scaled))
+```
+
+The two sets of distances are related but not the same; every clustering and PCA below depends on such choices.
+
+**When it fails.** `scale()` cannot rescale a column with zero standard deviation (a gene that is zero in every cell); the column becomes `NaN`, and later steps fail. Remove constant columns first.
+
+## Hierarchical clustering and heatmaps
+
+[Read]{.level-r}
+
+**What.** **Hierarchical clustering** (`hclust()`) starts with every observation on its own and repeatedly joins the two closest groups, until one group remains. The result is a tree, a **dendrogram**: the height at which two branches join is the distance between them. `cutree(tree, k)` cuts the tree into `k` clusters.
+
+The **linkage** decides what "distance between groups" means: `"complete"` uses the farthest pair, `"average"` the average pair, and `"ward.D2"` joins the groups whose merge increases the within-group variance least, which tends to give compact clusters of similar size.
+
+```{webr}
+#| fig-height: 4
+tree <- hclust(dist(lx), method = "ward.D2")
+plot(tree, labels = FALSE, main = "Ward linkage", xlab = "", sub = "")
+ward4 <- cutree(tree, k = 4)
+table(cluster = ward4, cell_type = cells$lineage)
+```
+
+**Predict** before running: will average linkage find the same four groups?
+
+```{webr}
+average4 <- cutree(hclust(dist(lx), method = "average"), k = 4)
+table(cluster = average4, cell_type = cells$lineage)
+```
+
+With Ward linkage, each cluster is mostly one cell type. With average linkage, the epidermis is spread over two clusters, mixed with root cap and with cortex, and the endodermis is split in two. Neither tree is "the truth"; they are different summaries of the same distances. Clustering always produces clusters, even from random numbers, so a cluster needs biological support before it means anything: here, the cell types that the atlas authors assigned with other information.
+
+**Heatmaps.** A heatmap shows a matrix as colours, with rows and columns reordered by clustering, so that similar cells and similar genes are side by side. Base R's `heatmap()` clusters both and draws the dendrograms; `scale = "column"` shows each gene relative to its own mean:
+
+```{webr}
+#| fig-height: 6
+markers <- c("SMB", "BRN1", "COBL9", "EXPA7", "GL2", "WER", "MYB36", "CASP1", "SCR", "WOX5")
+cell_colour <- c(rootcap = "#E69F00", epidermis = "#009E73", cortex = "#56B4E9", endodermis = "#CC79A7")
+heatmap(lx[, markers], scale = "column", labRow = NA,
+        RowSideColors = cell_colour[cells$lineage], col = hcl.colors(30, "Blues 3", rev = TRUE))
+```
+
+The coloured bar on the left shows the cell type of each row. Blocks of colour that line up with the bar are cell-type markers: *SMB* and *BRN1* in the root cap, *COBL9* and *EXPA7* in the epidermis (root hairs), *MYB36* and *CASP1* in the endodermis. The **pheatmap** package (in the course environment) draws nicer heatmaps with annotations and legends; **heatmaply** draws interactive ones [Aware]{.level-a}.
+
+**When it fails.** The colours depend on scaling. Without `scale = "column"`, the most highly expressed gene dominates the colour range; with it, a gene that is barely expressed anywhere can look as striking as a strong marker. Say in the legend what the colours show.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a heatmap of 20 random genes in your samples shows two clear clusters. Is this evidence for two groups?
+
+Not on its own: hierarchical clustering always returns a tree, and cutting it always returns clusters. Check whether the clusters match something known (treatment, genotype, batch, cell type) and whether they reappear with other genes or methods.
+:::
+
+## k-means clustering
+
+[Read]{.level-r}
+
+**What.** **k-means** (`kmeans(m, centers = k)`) splits the observations into `k` groups so that each observation is closer to its group's centre than to any other centre. You choose `k`. The algorithm starts from random centres, so set a seed, and use `nstart` to try several starts and keep the best.
+
+```{webr}
+set.seed(10)
+km <- kmeans(lx, centers = 4, nstart = 25)
+table(cluster = km$cluster, cell_type = cells$lineage)
+km$size
+```
+
+The cluster **numbers** are arbitrary: cluster 1 in one run can be cluster 3 in the next. Compare clusterings with a table like the one above, never by the numbers alone.
+
+**When it fails.** k-means assumes roughly round clusters of similar size and always returns exactly `k` groups. With the wrong `k`, it splits or merges real groups without complaint.
+
+## Principal component analysis
+
+[Read]{.level-r}
+
+**What.** **PCA** finds new axes through a cloud of points in many dimensions. The first principal component (PC1) is the direction along which the observations vary most; PC2 is the direction of largest remaining variation at right angles to PC1, and so on. Plotting PC1 against PC2 shows as much of the structure of a 40-gene (or 20,000-gene) dataset as two axes can.
+
+`prcomp(m)` takes a matrix with observations in rows. Its result contains:
+
+| Part | What it is |
+|---|---|
+| `x` | **Scores**: the coordinates of each observation (cell) on each PC |
+| `rotation` | **Loadings**: the weight of each variable (gene) in each PC |
+| `sdev` | The standard deviation along each PC; `sdev^2 / sum(sdev^2)` is the proportion of variance explained |
+
+```{webr}
+pca <- prcomp(lx, center = TRUE, scale. = TRUE)
+variance_explained <- pca$sdev^2 / sum(pca$sdev^2)
+round(100 * variance_explained[1:5], 1)
+```
+
+```{webr}
+#| fig-height: 4.5
+plot(pca$x[, 1], pca$x[, 2], col = cell_colour[cells$lineage], pch = 16,
+     xlab = sprintf("PC1 (%.0f%%)", 100 * variance_explained[1]),
+     ylab = sprintf("PC2 (%.0f%%)", 100 * variance_explained[2]))
+legend("topright", legend = names(cell_colour), col = cell_colour, pch = 16, bty = "n")
+```
+
+The axis labels give the variance explained, which every PCA plot should show. PC1 separates the root cap from the endodermis, with epidermis and cortex in between, and PC2 separates the cortex from the endodermis and root cap. Which genes drive PC1? The loadings say:
+
+```{webr}
+loadings_pc1 <- sort(pca$rotation[, "PC1"])
+head(loadings_pc1, 4)   # most negative
+tail(loadings_pc1, 4)   # most positive
+```
+
+Genes with large loadings of the same sign go up together along the PC; cells with large positive scores have high values of the positively loaded genes. The sign of a PC is arbitrary: another computer may flip it, so interpret "root cap at one end, endodermis at the other", not "root cap is positive".
+
+**Centring and scaling.** `prcomp()` always centres by default. `scale. = TRUE` also gives every gene variance 1, which stops highly variable genes from dominating; without it, PCA follows the genes with the largest variance on the log scale. Both are legitimate; say which you used.
+
+**When it fails.**
+
+- **Raw counts.** Without normalisation, PC1 often follows library size:
+
+```{webr}
+pca_raw <- prcomp(x)
+cor(pca_raw$x[, 1], cells$total_counts)
+pca_norm <- prcomp(lx)
+cor(pca_norm$x[, 1], cells$total_counts)
+```
+
+- **Constant genes with scaling.** A gene with zero variance cannot be scaled; `prcomp()` stops with "cannot rescale a constant/zero column to unit variance". Remove such genes first.
+
+```{webr}
+#| error: true
+with_empty_gene <- cbind(lx, empty = 0)
+prcomp(with_empty_gene, scale. = TRUE)
+```
+
+- **Overinterpretation.** PCA shows the largest sources of variation, whatever they are. If PC1 separates two library batches, the strongest signal in the data is technical. Colour the PCA by every known variable (batch, date, sex, RNA quality), not only by the one you hope to see. The case study is built on this.
+
+**MDS.** **Multidimensional scaling** (`cmdscale(d, k = 2)`) starts from a distance matrix rather than from the data, and places the observations in `k` dimensions so that their distances match `d` as closely as possible. Classical MDS on Euclidean distances gives exactly the PCA scores (up to sign); with other distances (correlation, or the distances between RNA-seq samples computed by edgeR or DESeq2) it is a different, useful view.
+
+```{webr}
+mds <- cmdscale(dist(lx), k = 2)
+abs(cor(mds[, 1], pca_norm$x[, 1]))
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: PC1 explains 60% of the variance and separates your samples by RNA extraction date, not by treatment. What does it mean, and what do you do?
+
+The strongest variation in the data is technical. Check whether extraction date is confounded with treatment (were all controls extracted on one day?). If it is not, include the date as a factor in the statistical model (a linear model with `~ date + treatment`); if it is, the treatment effect cannot be separated from the date, and the experiment needs a better design.
+:::
+
+## Tidy model output with broom
+
+[Aware]{.level-a}
+
+`summary()` prints results for people. To use them in code, the **broom** package (in the course environment) turns model and test results into data frames: `tidy()` gives one row per coefficient or test, `glance()` one row per model.
+
+```r
+library(broom)
+tidy(fit)                      # term, estimate, std.error, statistic, p.value
+tidy(t.test(dct ~ treatment, data = plant_means))
+```
+
+This is convenient when you fit the same model to many genes and want a table of results to filter, sort and correct with `p.adjust()`.
+
+## Reporting statistics
+
+[Write]{.level-w}
+
+**What.** A statistical result in a report has five parts: the **effect** in meaningful units, its **uncertainty** (a confidence interval), the **test** used, the **p-value**, and the **number of experimental units**, named as such. Add the multiple testing correction when there were many tests.
+
+In a Quarto report (module 6), compute every number in a chunk and put it into the text with inline code, so that the sentence changes when the data change:
+
+````markdown
+```{r}
+tt <- t.test(dct ~ treatment, data = plant_means)
+diff <- unname(tt$estimate[1] - tt$estimate[2])
+```
+
+Heat lowered ΔCt by `r round(diff, 2)` cycles
+(95% CI `r round(tt$conf.int[1], 2)` to `r round(tt$conf.int[2], 2)`;
+Welch t-test, p = `r signif(tt$p.value, 2)`; n = 4 plants per treatment,
+each the mean of 3 technical wells).
+````
+
+Write p-values with two significant digits (p = 0.0063) and very small ones as an inequality (p < 0.001); never "p = 0.000". Give the direction of the difference in words. State what *n* counts.
+
+**When it fails.** Copying numbers from the console into the text breaks as soon as the data change. A sentence that says "significant" without the effect and its interval tells the reader almost nothing.
+
+## Statistics with an assistant
+
+AI assistants and coding agents produce statistical code quickly and often choose a test that runs without errors but answers the wrong question: an unpaired test for paired plants, 24 wells as 24 replicates, raw p-values for 20,000 genes, PCA on raw counts. These mistakes give plausible numbers. When an assistant writes an analysis for you, check four things yourself: **what is the experimental unit**, **is there pairing or blocking** (plates, batches, days), **how many tests were run and how they were corrected**, and **does the reported effect have units and an interval**.
+
+## What to do next
+
+- Try the [practice exercises](../../exercises/statistics-checks.qmd).
+- Work through the [case study](case-study.qmd): which genes respond to heat in an RNA-seq experiment, when the samples were prepared in two batches?
+- The [summary](summary.qmd) lists every function on one page.

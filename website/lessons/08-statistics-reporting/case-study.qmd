@@ -1,0 +1,238 @@
+---
+title: "Case study: which genes respond to heat?"
+subtitle: "Module 8 · Case study"
+description: "Align an expression table with its sample sheet, find in a PCA that the strongest signal is the library batch, test one gene and then 2,000 with and without the batch in the model, correct for multiple testing, and report the result."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/expression.csv
+  - data/samples.csv
+webr:
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+This case study takes an RNA-seq experiment from the expression table to a list of heat-responsive genes. On the way, a PCA shows that the strongest pattern in the data is not the treatment, and the statistical model has to account for it. The code boxes share one R session and use only base R; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+
+## The question
+
+When the temperature rises, plants switch on a **heat-shock response** within minutes: heat-shock transcription factors (HSFs) activate genes for chaperones such as HSP101 and HSP70, which protect proteins from unfolding. A colleague grew *Arabidopsis* seedlings for 10 days, exposed half of them to 38 °C for 1 hour (heat) and kept the rest at 22 °C (control), and sequenced RNA from 12 pools of seedlings: 6 control and 6 heat. The libraries were prepared on two days, **batch A** and **batch B**, because the kit had only six reactions.
+
+The table has the expression of 2,000 genes as log₂ counts per million (log₂ CPM): the counts were already normalised for library size and log-transformed, so a difference of 1 means a doubling. Twelve known heat-response genes carry their names in `symbol`; the others have only an identifier. The data are simulated for this course.
+
+> Which genes change in expression after heat, and by how much?
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/samples.csv")
+preview_csv("data/expression.csv")
+```
+
+## Step 1: match the table to the sample sheet
+
+```{webr}
+samples <- read.csv("data/samples.csv")
+expr <- read.csv("data/expression.csv", check.names = FALSE, na.strings = "")
+samples
+dim(expr)
+names(expr)
+```
+
+`check.names = FALSE` keeps the column names exactly as written, and `na.strings = ""` reads the empty `symbol` cells of unnamed genes as missing (`NA`) rather than as empty text. The expression table has two annotation columns and one column per sample.
+
+**Predict:** are the sample columns in the same order as the rows of `samples`?
+
+```{webr}
+m <- as.matrix(expr[, -(1:2)])
+rownames(m) <- expr$gene_id
+identical(colnames(m), samples$sample)
+colnames(m)
+```
+
+They are not: the sequencing facility ordered the columns by sequencing lane. Every analysis below combines `m` with the treatment and batch in `samples`, and would silently give each column the wrong label. Reorder the columns by name and check:
+
+```{webr}
+stopifnot(setequal(colnames(m), samples$sample), !anyDuplicated(samples$sample))
+m <- m[, samples$sample]
+stopifnot(identical(colnames(m), samples$sample))
+samples$treatment <- factor(samples$treatment, levels = c("control", "heat"))
+samples$batch <- factor(samples$batch, levels = c("A", "B"))
+table(samples$treatment, samples$batch)
+```
+
+The table shows the design. Batch A has 4 control and 2 heat samples; batch B has 2 control and 4 heat. Treatment and batch are **partly confounded**: they are not identical, but knowing the batch tells you something about the treatment.
+
+## Step 2: look at the samples
+
+Before any test, check that the samples look comparable. A box plot of each column shows the distribution of all 2,000 genes in one sample:
+
+```{webr}
+boxplot(m, las = 2, ylab = "log2 CPM", col = ifelse(samples$treatment == "heat", "#D55E00", "grey80"))
+```
+
+The medians and spreads are similar in all 12 samples, as expected after normalisation. No sample stands out as failed.
+
+## Step 3: a PCA, coloured by treatment
+
+PCA summarises the 2,000 genes in a few axes. Here the samples are the observations, so they must be the rows: `t(m)` transposes the matrix. The values are already on a log scale and in the same units, so the genes are centred but not scaled.
+
+```{webr}
+pca <- prcomp(t(m))
+ve <- pca$sdev^2 / sum(pca$sdev^2)
+round(100 * ve[1:4], 1)
+```
+
+**Predict:** the experiment is about heat. Will PC1, the axis with the most variation, separate heat from control?
+
+```{webr}
+#| fig-height: 4.5
+treatment_colour <- c(control = "grey50", heat = "#D55E00")
+plot(pca$x[, 1], pca$x[, 2], pch = 16, cex = 1.5, col = treatment_colour[samples$treatment],
+     xlab = sprintf("PC1 (%.0f%%)", 100 * ve[1]), ylab = sprintf("PC2 (%.0f%%)", 100 * ve[2]))
+text(pca$x[, 1], pca$x[, 2], samples$sample, pos = 3, cex = 0.7)
+legend("topleft", legend = names(treatment_colour), col = treatment_colour, pch = 16, bty = "n")
+```
+
+Most heat samples are on the right of PC1, so it is tempting to call PC1 "the heat response". Look again: two control samples (S07, S08) are also on the right, and two heat samples (S05, S06) are on the left. Heat separates the samples much better along PC2.
+
+## Step 4: colour by everything you know
+
+A PCA should be coloured by every variable in the sample sheet, not only by the one the experiment is about.
+
+```{webr}
+#| fig-height: 4.5
+batch_pch <- c(A = 1, B = 16)
+plot(pca$x[, 1], pca$x[, 2], cex = 1.5, lwd = 2,
+     col = treatment_colour[samples$treatment], pch = batch_pch[samples$batch],
+     xlab = sprintf("PC1 (%.0f%%)", 100 * ve[1]), ylab = sprintf("PC2 (%.0f%%)", 100 * ve[2]))
+legend("topleft", legend = c("control", "heat", "batch A", "batch B"),
+       col = c(treatment_colour, "black", "black"), pch = c(16, 16, 1, 16), bty = "n")
+c(PC1_batch = cor(pca$x[, 1], samples$batch == "B"),
+  PC1_heat  = cor(pca$x[, 1], samples$treatment == "heat"),
+  PC2_heat  = cor(pca$x[, 2], samples$treatment == "heat"))
+```
+
+PC1 is the **library batch**: open circles (batch A) on the left, filled circles (batch B) on the right, with a correlation close to 1. PC1 correlates with heat only because batch B has more heat samples. Heat is PC2. The strongest signal in this experiment, about 43% of the variance, is technical: the two library preparations differ in hundreds of genes (in real data, often genes with extreme GC content or length).
+
+This does not ruin the experiment, because each batch contains both treatments. It does mean that the batch must be part of the statistical model.
+
+## Step 5: one gene first
+
+Start with a gene whose answer you can anticipate: *HSP101*, a classic heat-induced chaperone.
+
+```{webr}
+hsp101 <- m[expr$symbol[match(rownames(m), expr$gene_id)] %in% "HSP101", ]
+data.frame(samples[, c("sample", "treatment", "batch")], log2_cpm = hsp101)
+```
+
+A t-test compares heat with control and ignores the batch. A linear model with `batch + treatment` estimates the heat effect **within** batches:
+
+```{webr}
+tt <- t.test(hsp101[samples$treatment == "heat"], hsp101[samples$treatment == "control"])
+fit <- lm(hsp101 ~ batch + treatment, data = samples)
+rbind(
+  t_test = c(effect = unname(tt$estimate[1] - tt$estimate[2]), lower = tt$conf.int[1], upper = tt$conf.int[2]),
+  lm_with_batch = c(coef(fit)["treatmentheat"], confint(fit)["treatmentheat", ])
+)
+```
+
+Both find a large induction, about 5.8 log₂ units, more than 50-fold, with similar confidence intervals. For *HSP101* the heat effect is so large that the batch hardly matters. For genes with smaller changes it does, as the next step shows.
+
+## Step 6: all 2,000 genes
+
+The same two analyses for every gene. `apply(m, 1, f)` calls `f` on each row of `m`; each function returns one p-value. The linear models take a few seconds.
+
+```{webr}
+heat <- samples$treatment == "heat"
+p_t <- apply(m, 1, function(y) t.test(y[heat], y[!heat])$p.value)
+p_lm <- apply(m, 1, function(y) {
+  summary(lm(y ~ batch + treatment, data = samples))$coefficients["treatmentheat", "Pr(>|t|)"]
+})
+effect <- apply(m, 1, function(y) coef(lm(y ~ batch + treatment, data = samples))["treatmentheat"])
+c(t_raw = sum(p_t < 0.05), lm_raw = sum(p_lm < 0.05))
+```
+
+**Predict:** if no gene responded to heat, how many of 2,000 genes would have p < 0.05 by chance? (About 100.) So the raw counts above include many false positives. Look at the p-values before correcting:
+
+```{webr}
+#| fig-height: 3.5
+par(mfrow = c(1, 2))
+hist(p_t, breaks = 20, main = "t-test", xlab = "p-value")
+hist(p_lm, breaks = 20, main = "lm with batch", xlab = "p-value")
+```
+
+Both histograms have the healthy shape: a flat background from genes without a change, and a peak near zero from genes that respond. The peak is taller in the model with the batch. Now correct for the 2,000 tests:
+
+```{webr}
+results <- data.frame(gene_id = rownames(m),
+                      symbol = expr$symbol[match(rownames(m), expr$gene_id)],
+                      effect = effect, p_t = p_t, p_lm = p_lm,
+                      fdr_t = p.adjust(p_t, "BH"), fdr_lm = p.adjust(p_lm, "BH"))
+c(t_bonferroni  = sum(p.adjust(p_t, "bonferroni") < 0.05),
+  lm_bonferroni = sum(p.adjust(p_lm, "bonferroni") < 0.05),
+  t_fdr5  = sum(results$fdr_t < 0.05),
+  lm_fdr5 = sum(results$fdr_lm < 0.05))
+```
+
+At a false discovery rate of 5%, the t-tests find 105 genes and the model with the batch 131. Bonferroni, which guards against even one false positive, keeps only 36 and 49. The batch did not create false heat genes here; it **hid** real ones, by adding variation that the t-test treats as noise. (Because the data are simulated, we know which genes truly respond: each list contains about 5 false positives, so the extra 26 genes of the model are real responders.)
+
+```{webr}
+stopifnot(nrow(results) == 2000, !anyDuplicated(results$gene_id))
+known <- results[!is.na(results$symbol), c("symbol", "effect", "fdr_t", "fdr_lm")]
+known$effect <- round(known$effect, 2)
+known[order(known$fdr_lm), ]
+```
+
+All 12 known heat-response genes are strongly induced and pass the FDR threshold in both analyses. They are the positive control: if they had not been found, the analysis or the labels would be suspect.
+
+## What if the columns had not been matched?
+
+Run the model again with the columns in the order of the file, so that each sample gets someone else's treatment and batch:
+
+```{webr}
+m_file_order <- as.matrix(expr[, -(1:2)])
+p_wrong <- apply(m_file_order, 1, function(y) {
+  summary(lm(y ~ batch + treatment, data = samples))$coefficients["treatmentheat", "Pr(>|t|)"]
+})
+c(fdr5_wrong_labels = sum(p.adjust(p_wrong, "BH") < 0.05))
+```
+
+With the wrong labels, not a single gene passes the threshold, and nothing produces an error. In other experiments, wrong labels can just as easily produce a convincing list of wrong genes. The `stopifnot()` in step 1 is the only thing that guards against this.
+
+## What to report
+
+> Of 2,000 genes, 131 changed in expression after 1 h at 38 °C (Benjamini–Hochberg FDR < 5%; linear model of log₂ CPM with library batch and treatment; n = 6 pools per treatment, prepared in two batches). The libraries differed strongly by preparation batch (PC1, 43% of the variance), so batch was included in the model. All 12 known heat-response genes were induced, for example *HSP101* by 5.8 log₂ units (95% CI 5.3 to 6.3), about 55-fold.
+
+The paragraph gives the number of tests, the correction, the model, the experimental units, the technical problem and how it was handled, and one effect with its interval. In a Quarto report, every number in it would come from inline code.
+
+## Check yourself
+
+::: {.callout-tip collapse="true"}
+## Why did the PCA use `t(m)`, and why were the genes not scaled?
+
+`prcomp()` treats rows as observations. The question was how the 12 samples relate to each other, so the samples must be rows, and `m` has genes in rows. The values are all log₂ CPM, in the same units, and genes that vary more carry more information about the samples; scaling would give the same weight to genes that hardly vary at all.
+:::
+
+::: {.callout-tip collapse="true"}
+## If all 6 control samples had been in batch A and all 6 heat samples in batch B, what could you conclude?
+
+Nothing about heat on its own: every difference between the treatments would also be a difference between the batches, and `lm(y ~ batch + treatment)` could not estimate both (R would report `NA` for one coefficient). The only fix is in the design: put both treatments in every batch.
+:::
+
+::: {.callout-tip collapse="true"}
+## The t-tests find 105 genes at FDR 5% and the model with the batch 131. Does that prove that the model is right?
+
+No. More discoveries are not proof of a better analysis; a wrong analysis can also find more. The model is right because of the design: the batch is a known technical factor that affects many genes, so leaving it out adds noise. The PCA showed that batch matters, and the known heat genes behave as expected under both analyses.
+:::

@@ -1,0 +1,13 @@
+"sample","treatment","batch","rin"
+"S01","control","A",9.1
+"S02","control","A",8.8
+"S03","control","A",9.3
+"S04","control","A",9
+"S05","heat","A",8.9
+"S06","heat","A",9.2
+"S07","control","B",8.7
+"S08","control","B",9
+"S09","heat","B",8.6
+"S10","heat","B",9.1
+"S11","heat","B",8.8
+"S12","heat","B",8.9

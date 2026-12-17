@@ -1,0 +1,606 @@
+---
+title: "Module 8 practice: statistics and many variables"
+exercise_id: statistics-checks
+lesson_id: statistics-reporting
+objectives:
+  - "Identify the experimental unit and summarise technical replicates before testing"
+  - "Run and read t-tests, paired tests, rank tests and tests for counts"
+  - "Read the coefficients of a linear model with factors and set the reference level"
+  - "Correct many p-values for multiple testing"
+  - "Normalise an expression matrix, compute distances, and read a PCA"
+minutes: 45
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: ready
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [module 8 Concepts guide](../lessons/08-statistics-reporting/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise creates its own small data set, so you can do them in any order. The data are simulated.
+
+## How many replicates?
+
+**Core** · *Read · the experimental unit.* You imaged 30 nuclei in each of 3 wild-type and 3 mutant seedlings, and want to compare the genotypes. What is *n* per genotype for the test?
+
+```{webr}
+#| exercise: unit_n
+n_per_genotype <- ______
+n_per_genotype
+```
+
+::: {.hint exercise="unit_n"}
+The genotype was applied to whole seedlings. Nuclei of one seedling are technical replicates of that seedling.
+:::
+
+```{webr}
+#| exercise: unit_n
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 3))
+list(correct = ok, message = if (ok) "Correct: 3 seedlings per genotype. Summarise each seedling first, then compare the 6 seedling values." else "Not quite. Which thing received the genotype independently: the nucleus or the seedling?")
+```
+
+```{webr}
+#| exercise: unit_n
+#| solution: true
+n_per_genotype <- 3
+n_per_genotype
+```
+
+## One value per plant
+
+**Core** · *Write · technical replicates.* Each plant was measured in three qPCR wells. Average the wells of each plant with `aggregate()`, so that the result has one row per plant.
+
+```{webr}
+#| exercise: plant_means
+qpcr <- data.frame(plant = rep(c("P1", "P2", "P3", "P4"), each = 3),
+                   treatment = rep(c("control", "heat"), each = 6),
+                   dct = c(6.1, 6.3, 6.2, 5.4, 5.5, 5.3, 4.9, 5.0, 5.1, 5.6, 5.8, 5.7))
+plant_means <- aggregate(dct ~ ______, data = qpcr, FUN = mean)
+plant_means
+```
+
+::: {.hint exercise="plant_means"}
+Keep both the plant and the treatment on the right-hand side of the formula: `dct ~ plant + treatment`.
+:::
+
+```{webr}
+#| exercise: plant_means
+#| check: true
+r <- .result
+ok <- is.data.frame(r) && nrow(r) == 4 && all(c("plant", "treatment", "dct") %in% names(r)) &&
+  isTRUE(all.equal(sort(round(r$dct, 2)), c(5.0, 5.4, 5.7, 6.2)))
+list(correct = ok, message = if (ok) "Correct: 4 rows, one per plant, with the treatment kept. These are the values to test." else "Expect 4 rows with columns plant, treatment and dct. Use dct ~ plant + treatment.")
+```
+
+```{webr}
+#| exercise: plant_means
+#| solution: true
+qpcr <- data.frame(plant = rep(c("P1", "P2", "P3", "P4"), each = 3),
+                   treatment = rep(c("control", "heat"), each = 6),
+                   dct = c(6.1, 6.3, 6.2, 5.4, 5.5, 5.3, 4.9, 5.0, 5.1, 5.6, 5.8, 5.7))
+plant_means <- aggregate(dct ~ plant + treatment, data = qpcr, FUN = mean)
+plant_means
+```
+
+## Describe a skewed sample
+
+*Write · descriptive statistics.* Foci per nucleus are skewed. Return the median and the interquartile range of `foci`, in that order.
+
+```{webr}
+#| exercise: describe_skewed
+foci <- c(0, 1, 1, 2, 2, 3, 3, 3, 4, 5, 6, 8, 11, 19, 27)
+c(median = ______, iqr = ______)
+```
+
+::: {.hint exercise="describe_skewed"}
+`median()` and `IQR()`, each applied to `foci`.
+:::
+
+```{webr}
+#| exercise: describe_skewed
+#| check: true
+ok <- isTRUE(all.equal(unname(as.numeric(.result)), c(3, 5)))
+list(correct = ok, message = if (ok) "Correct: median 3 foci, interquartile range 5. The mean (6.3) is pulled up by the two largest values." else "Expect the median 3 and the IQR 5: use median(foci) and IQR(foci).")
+```
+
+```{webr}
+#| exercise: describe_skewed
+#| solution: true
+foci <- c(0, 1, 1, 2, 2, 3, 3, 3, 4, 5, 6, 8, 11, 19, 27)
+c(median = median(foci), iqr = IQR(foci))
+```
+
+## The standard error
+
+**Core** · *Write · standard error.* Compute the standard error of the mean of these five plant values: the standard deviation divided by the square root of the number of values.
+
+```{webr}
+#| exercise: se_by_hand
+dct <- c(5.8, 6.4, 6.1, 5.5, 6.7)
+se <- ______
+round(se, 3)
+```
+
+::: {.hint exercise="se_by_hand"}
+`sd(dct) / sqrt(length(dct))`.
+:::
+
+```{webr}
+#| exercise: se_by_hand
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), round(sd(c(5.8, 6.4, 6.1, 5.5, 6.7)) / sqrt(5), 3)))
+list(correct = ok, message = if (ok) "Correct: about 0.21 cycles. Four times as many plants would halve it." else "Divide the standard deviation by the square root of n, not by n.")
+```
+
+```{webr}
+#| exercise: se_by_hand
+#| solution: true
+dct <- c(5.8, 6.4, 6.1, 5.5, 6.7)
+se <- sd(dct) / sqrt(length(dct))
+round(se, 3)
+```
+
+## What does a 95% interval promise?
+
+*Read · confidence intervals.* Which statement about a 95% confidence interval for a mean is correct? Give the letter.
+
+- a: there is a 95% probability that the true mean lies in this interval
+- b: 95% of the observations lie in the interval
+- c: the method produces intervals that contain the true mean in 95% of experiments
+- d: if p < 0.05, the interval contains the true mean
+
+```{webr}
+#| exercise: ci_meaning
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="ci_meaning"}
+The Concepts guide checked this by simulation: it counted how many of 1,000 intervals contained the true value.
+:::
+
+```{webr}
+#| exercise: ci_meaning
+#| check: true
+ok <- identical(tolower(trimws(.result)), "c")
+list(correct = ok, message = if (ok) "Correct: 95% describes the method over many experiments. One interval either contains the truth or not, and you cannot tell which." else "Not quite. Statement b describes the spread of observations, not a confidence interval; think about what the simulation counted.")
+```
+
+```{webr}
+#| exercise: ci_meaning
+#| solution: true
+answer <- "c"
+answer
+```
+
+## A t-test from a formula
+
+**Core** · *Write · t-test.* Test whether `dct` differs between the treatments with a Welch t-test, using the formula interface. The code returns the p-value.
+
+```{webr}
+#| exercise: welch_test
+plants <- data.frame(treatment = rep(c("control", "heat"), each = 5),
+                     dct = c(6.2, 5.9, 6.6, 6.0, 6.4, 5.1, 5.6, 5.3, 4.9, 5.5))
+res <- t.test(______, data = plants)
+round(res$p.value, 5)
+```
+
+::: {.hint exercise="welch_test"}
+Response on the left, groups on the right: `dct ~ treatment`.
+:::
+
+```{webr}
+#| exercise: welch_test
+#| check: true
+plants <- data.frame(treatment = rep(c("control", "heat"), each = 5),
+                     dct = c(6.2, 5.9, 6.6, 6.0, 6.4, 5.1, 5.6, 5.3, 4.9, 5.5))
+ok <- isTRUE(all.equal(as.numeric(.result), round(t.test(dct ~ treatment, data = plants)$p.value, 5)))
+list(correct = ok, message = if (ok) "Correct: p is well below 0.001. Report the difference (about 0.9 cycles) and its interval as well." else "Use t.test(dct ~ treatment, data = plants).")
+```
+
+```{webr}
+#| exercise: welch_test
+#| solution: true
+plants <- data.frame(treatment = rep(c("control", "heat"), each = 5),
+                     dct = c(6.2, 5.9, 6.6, 6.0, 6.4, 5.1, 5.6, 5.3, 4.9, 5.5))
+res <- t.test(dct ~ treatment, data = plants)
+round(res$p.value, 5)
+```
+
+## Two leaves of the same plant
+
+**Core** · *Write · paired test.* One leaf of each plant got flg22 and the other water. The test below ignores the pairing. Fix it so that it compares the leaves within plants.
+
+```{webr}
+#| exercise: paired_test
+frk1 <- data.frame(plant = paste0("P", 1:6),
+                   mock = c(7.6, 7.4, 9.1, 5.5, 9.1, 7.7),
+                   flg22 = c(7.0, 6.9, 8.4, 5.1, 9.0, 7.0))
+res <- t.test(frk1$flg22, frk1$mock)
+round(res$p.value, 4)
+```
+
+::: {.hint exercise="paired_test"}
+`t.test()` has an argument that makes it analyse the differences within pairs.
+:::
+
+```{webr}
+#| exercise: paired_test
+#| check: true
+mock <- c(7.6, 7.4, 9.1, 5.5, 9.1, 7.7); flg22 <- c(7.0, 6.9, 8.4, 5.1, 9.0, 7.0)
+ok <- isTRUE(all.equal(as.numeric(.result), round(t.test(flg22, mock, paired = TRUE)$p.value, 4)))
+list(correct = ok, message = if (ok) "Correct: paired, p is about 0.003; unpaired it was about 0.5. The plants differ a lot, but every plant responds." else "Add paired = TRUE to the t.test() call.")
+```
+
+```{webr}
+#| exercise: paired_test
+#| solution: true
+frk1 <- data.frame(plant = paste0("P", 1:6),
+                   mock = c(7.6, 7.4, 9.1, 5.5, 9.1, 7.7),
+                   flg22 = c(7.0, 6.9, 8.4, 5.1, 9.0, 7.0))
+res <- t.test(frk1$flg22, frk1$mock, paired = TRUE)
+round(res$p.value, 4)
+```
+
+## Pair by plant, not by row
+
+*Write · pairing.* The mock values came from a file sorted differently. Merge the two tables by `plant` before the paired test.
+
+```{webr}
+#| exercise: pair_by_id
+mock <- data.frame(plant = c("P3", "P1", "P2"), mock = c(9.1, 7.6, 7.4))
+flg22 <- data.frame(plant = c("P1", "P2", "P3"), flg22 = c(7.0, 6.9, 8.4))
+both <- merge(______)
+both$flg22 - both$mock
+```
+
+::: {.hint exercise="pair_by_id"}
+`merge(mock, flg22, by = "plant")`.
+:::
+
+```{webr}
+#| exercise: pair_by_id
+#| check: true
+ok <- isTRUE(all.equal(round(as.numeric(.result), 1), c(-0.6, -0.5, -0.7)))
+list(correct = ok, message = if (ok) "Correct: every plant goes down by 0.5 to 0.7 cycles. Subtracting by row would have compared different plants." else "Merge by plant; the differences should be -0.6, -0.5 and -0.7.")
+```
+
+```{webr}
+#| exercise: pair_by_id
+#| solution: true
+mock <- data.frame(plant = c("P3", "P1", "P2"), mock = c(9.1, 7.6, 7.4))
+flg22 <- data.frame(plant = c("P1", "P2", "P3"), flg22 = c(7.0, 6.9, 8.4))
+both <- merge(mock, flg22, by = "plant")
+both$flg22 - both$mock
+```
+
+## A segregation ratio
+
+*Write · tests for counts.* The offspring of a heterozygous plant are 18 wild type, 61 heterozygous and 21 homozygous. Test them against the ratio 1 : 2 : 1 with `chisq.test()`.
+
+```{webr}
+#| exercise: chisq_ratio
+offspring <- c(wt = 18, het = 61, hom = 21)
+res <- chisq.test(offspring, p = ______)
+round(res$p.value, 3)
+```
+
+::: {.hint exercise="chisq_ratio"}
+The expected proportions must add up to 1: `c(0.25, 0.5, 0.25)`.
+:::
+
+```{webr}
+#| exercise: chisq_ratio
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), round(chisq.test(c(18, 61, 21), p = c(0.25, 0.5, 0.25))$p.value, 3)))
+list(correct = ok, message = if (ok) "Correct: p is about 0.08. Slightly more heterozygotes than expected, but not strong evidence against 1 : 2 : 1." else "Give p = c(0.25, 0.5, 0.25).")
+```
+
+```{webr}
+#| exercise: chisq_ratio
+#| solution: true
+offspring <- c(wt = 18, het = 61, hom = 21)
+res <- chisq.test(offspring, p = c(0.25, 0.5, 0.25))
+round(res$p.value, 3)
+```
+
+## Small counts in a 2 × 2 table
+
+*Write · Fisher's test.* Two guides were tested in few plants. Use the test that is exact for small counts, and return its p-value.
+
+```{webr}
+#| exercise: fisher_small
+edited <- matrix(c(7, 1, 2, 6), nrow = 2,
+                 dimnames = list(guide = c("g1", "g2"), outcome = c("edited", "unedited")))
+res <- ______(edited)
+round(res$p.value, 3)
+```
+
+::: {.hint exercise="fisher_small"}
+With expected counts below 5, `chisq.test()` warns; use `fisher.test()`.
+:::
+
+```{webr}
+#| exercise: fisher_small
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), round(fisher.test(matrix(c(7, 1, 2, 6), 2))$p.value, 3)))
+list(correct = ok, message = if (ok) "Correct: Fisher's exact test, p is about 0.04, with a wide interval for the odds ratio because the counts are small." else "Use fisher.test(edited).")
+```
+
+```{webr}
+#| exercise: fisher_small
+#| solution: true
+edited <- matrix(c(7, 1, 2, 6), nrow = 2,
+                 dimnames = list(guide = c("g1", "g2"), outcome = c("edited", "unedited")))
+res <- fisher.test(edited)
+round(res$p.value, 3)
+```
+
+## Choose the reference level
+
+**Core** · *Write · factors in a linear model.* R put the mutant first, so the intercept describes *abi1-1*. Set the levels so that Col-0 is the reference, and the coefficient `genotypeabi1-1` is the mutant minus the wild type.
+
+```{webr}
+#| exercise: reference_level
+d <- data.frame(genotype = rep(c("abi1-1", "Col-0"), each = 4),
+                log2_lum = c(10.5, 10.2, 10.8, 10.4, 10.1, 9.9, 10.3, 10.0))
+d$genotype <- factor(d$genotype, levels = ______)
+round(coef(lm(log2_lum ~ genotype, data = d)), 3)
+```
+
+::: {.hint exercise="reference_level"}
+The first level is the reference: `c("Col-0", "abi1-1")`.
+:::
+
+```{webr}
+#| exercise: reference_level
+#| check: true
+ok <- identical(names(.result), c("(Intercept)", "genotypeabi1-1")) &&
+  isTRUE(all.equal(unname(as.numeric(.result)), c(10.075, 0.4)))
+list(correct = ok, message = if (ok) "Correct: the intercept is the Col-0 mean, 10.075, and abi1-1 is 0.4 log2 units higher." else "Put Col-0 first in levels; expect coefficients (Intercept) and genotypeabi1-1.")
+```
+
+```{webr}
+#| exercise: reference_level
+#| solution: true
+d <- data.frame(genotype = rep(c("abi1-1", "Col-0"), each = 4),
+                log2_lum = c(10.5, 10.2, 10.8, 10.4, 10.1, 9.9, 10.3, 10.0))
+d$genotype <- factor(d$genotype, levels = c("Col-0", "abi1-1"))
+round(coef(lm(log2_lum ~ genotype, data = d)), 3)
+```
+
+## Which coefficient answers the question?
+
+*Read · interactions.* A model `lm(log2_lum ~ genotype * treatment)` with Col-0 and mock as the reference levels has the coefficients below. Which one tests whether the mutation changes the response to ABA? Give its name exactly.
+
+- `(Intercept)`
+- `genotypeabi1-1`
+- `treatmentABA`
+- `genotypeabi1-1:treatmentABA`
+
+```{webr}
+#| exercise: interaction_coef
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="interaction_coef"}
+`treatmentABA` is the ABA effect in the reference genotype. Which term says how different that effect is in the mutant?
+:::
+
+```{webr}
+#| exercise: interaction_coef
+#| check: true
+ok <- identical(gsub(" ", "", .result), "genotypeabi1-1:treatmentABA")
+list(correct = ok, message = if (ok) "Correct: the interaction is the difference between the ABA effect in abi1-1 and in Col-0." else "Not quite. The question is about a difference between two effects: that is an interaction term, written with a colon.")
+```
+
+```{webr}
+#| exercise: interaction_coef
+#| solution: true
+answer <- "genotypeabi1-1:treatmentABA"
+answer
+```
+
+## How many by chance?
+
+*Read · multiple testing.* You test 10,000 genes, none of which really changes, at p < 0.05 without correction. About how many genes do you expect to call significant?
+
+```{webr}
+#| exercise: expected_false
+expected <- ______
+expected
+```
+
+::: {.hint exercise="expected_false"}
+When there is no effect, p-values are uniform: 5% of them fall below 0.05.
+:::
+
+```{webr}
+#| exercise: expected_false
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 500))
+list(correct = ok, message = if (ok) "Correct: about 500 false positives, and a list of 500 genes that all look real." else "Multiply the number of tests by 0.05.")
+```
+
+```{webr}
+#| exercise: expected_false
+#| solution: true
+expected <- 10000 * 0.05
+expected
+```
+
+## Correct the p-values
+
+**Core** · *Write · false discovery rate.* Adjust the p-values of 2,000 genes with the Benjamini–Hochberg method and count the genes with an adjusted p-value below 0.05.
+
+```{webr}
+#| exercise: adjust_bh
+set.seed(1)
+p <- c(runif(1900), rbeta(100, 0.5, 60))   # 1,900 genes without change, 100 with
+fdr <- p.adjust(p, method = ______)
+sum(fdr < 0.05)
+```
+
+::: {.hint exercise="adjust_bh"}
+The method name is a string: `"BH"`.
+:::
+
+```{webr}
+#| exercise: adjust_bh
+#| check: true
+set.seed(1)
+p <- c(runif(1900), rbeta(100, 0.5, 60))
+ok <- isTRUE(all.equal(as.numeric(.result), sum(p.adjust(p, "BH") < 0.05)))
+list(correct = ok, message = if (ok) paste0("Correct: ", .result, " genes at an FDR of 5%. Raw p < 0.05 would have called ", sum(p < 0.05), ".") else "Use p.adjust(p, method = \"BH\").")
+```
+
+```{webr}
+#| exercise: adjust_bh
+#| solution: true
+set.seed(1)
+p <- c(runif(1900), rbeta(100, 0.5, 60))
+fdr <- p.adjust(p, method = "BH")
+sum(fdr < 0.05)
+```
+
+## Normalise for library size
+
+**Core** · *Write · normalisation.* Three cells (rows) have counts for two genes. Divide each cell's counts by its library size, multiply by 10,000 and take `log1p()`.
+
+```{webr}
+#| exercise: normalise_cells
+counts <- matrix(c(2, 4, 1, 8, 16, 4), nrow = 3, dimnames = list(c("c1", "c2", "c3"), c("geneA", "geneB")))
+library_size <- c(1000, 2000, 500)
+normalised <- log1p(______)
+round(normalised, 2)
+```
+
+::: {.hint exercise="normalise_cells"}
+`counts / library_size * 1e4`: dividing a matrix by a vector of length 3 divides each row by its own value.
+:::
+
+```{webr}
+#| exercise: normalise_cells
+#| check: true
+counts <- matrix(c(2, 4, 1, 8, 16, 4), nrow = 3); lib <- c(1000, 2000, 500)
+ok <- is.matrix(.result) && isTRUE(all.equal(unname(.result), round(log1p(counts / lib * 1e4), 2)))
+list(correct = ok, message = if (ok) "Correct: all three cells now have the same values. Their raw counts differed only because of library size." else "Divide counts by library_size, multiply by 1e4, then log1p().")
+```
+
+```{webr}
+#| exercise: normalise_cells
+#| solution: true
+counts <- matrix(c(2, 4, 1, 8, 16, 4), nrow = 3, dimnames = list(c("c1", "c2", "c3"), c("geneA", "geneB")))
+library_size <- c(1000, 2000, 500)
+normalised <- log1p(counts / library_size * 1e4)
+round(normalised, 2)
+```
+
+## A gene that never varies
+
+*Debug · PCA.* This PCA stops with "cannot rescale a constant/zero column to unit variance". Keep only the genes (columns) whose variance is above zero, so that it runs.
+
+```{webr}
+#| exercise: constant_gene
+set.seed(3)
+m <- cbind(matrix(rnorm(40), nrow = 10), empty = 0)
+keep <- ______
+pca <- prcomp(m[, keep], scale. = TRUE)
+ncol(pca$rotation)
+```
+
+::: {.hint exercise="constant_gene"}
+`apply(m, 2, var) > 0` is `TRUE` for every column that varies.
+:::
+
+```{webr}
+#| exercise: constant_gene
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 4))
+list(correct = ok, message = if (ok) "Correct: the empty gene is removed and 4 genes remain." else "Compute the variance of each column with apply(m, 2, var) and keep those above zero.")
+```
+
+```{webr}
+#| exercise: constant_gene
+#| solution: true
+set.seed(3)
+m <- cbind(matrix(rnorm(40), nrow = 10), empty = 0)
+keep <- apply(m, 2, var) > 0
+pca <- prcomp(m[, keep], scale. = TRUE)
+ncol(pca$rotation)
+```
+
+## Variance explained
+
+**Core** · *Write · PCA.* Compute the percentage of variance explained by each principal component from `pca$sdev`, and return the value for PC1.
+
+```{webr}
+#| exercise: variance_explained
+set.seed(4)
+group <- rep(c(0, 3), each = 10)
+m <- cbind(g1 = group + rnorm(20), g2 = group + rnorm(20), g3 = rnorm(20), g4 = rnorm(20))
+pca <- prcomp(m, scale. = TRUE)
+percent <- ______
+round(percent[1], 1)
+```
+
+::: {.hint exercise="variance_explained"}
+The variance along each PC is `sdev^2`; divide by its sum and multiply by 100.
+:::
+
+```{webr}
+#| exercise: variance_explained
+#| check: true
+set.seed(4)
+group <- rep(c(0, 3), each = 10)
+m <- cbind(g1 = group + rnorm(20), g2 = group + rnorm(20), g3 = rnorm(20), g4 = rnorm(20))
+s <- prcomp(m, scale. = TRUE)$sdev
+ok <- isTRUE(all.equal(as.numeric(.result), round(100 * s[1]^2 / sum(s^2), 1)))
+list(correct = ok, message = if (ok) "Correct: PC1 carries the two genes that differ between the groups." else "Use 100 * pca$sdev^2 / sum(pca$sdev^2).")
+```
+
+```{webr}
+#| exercise: variance_explained
+#| solution: true
+set.seed(4)
+group <- rep(c(0, 3), each = 10)
+m <- cbind(g1 = group + rnorm(20), g2 = group + rnorm(20), g3 = rnorm(20), g4 = rnorm(20))
+pca <- prcomp(m, scale. = TRUE)
+percent <- 100 * pca$sdev^2 / sum(pca$sdev^2)
+round(percent[1], 1)
+```
+
+## Investigate: when does the batch matter?
+
+Not graded. The case study included the library batch in the model. Here, 6 control and 6 heat samples are spread over two batches, and the batch adds 1 log₂ unit to every gene in batch B. Change the design (`batch`) so that all controls are in batch A and all heat samples in batch B, and run again. What happens to the heat estimate, and what does `lm()` report for one of the coefficients? What does that tell you about the experiment?
+
+```{webr}
+set.seed(5)
+treatment <- factor(rep(c("control", "heat"), each = 6), levels = c("control", "heat"))
+batch <- factor(c("A", "A", "A", "B", "B", "B", "A", "A", "A", "B", "B", "B"))
+y <- 5 + 0.8 * (treatment == "heat") + 1 * (batch == "B") + rnorm(12, 0, 0.3)
+coef(summary(lm(y ~ batch + treatment)))
+```
+
+## Local practice
+
+These need R on the course server, in a terminal or in Positron.
+
+1. In a Quarto document, simulate the qPCR experiment of the Concepts guide with 4, 8 and 16 plants per treatment, and report the confidence interval of the heat effect for each, with inline code.
+2. Fit `lm(log2_lum ~ genotype * treatment)` to the reporter data of the Concepts guide and look at `plot(fit)`, all four plots. Then fit it to `2^log2_lum` and compare.
+3. With the root-cell slice from the Concepts guide, cluster the cells with `hclust()` using complete, average and Ward linkage, cut each tree into 4 clusters, and compare the three clusterings with the cell types in tables.
+4. With **pheatmap**, draw the marker heatmap of the Concepts guide with a row annotation for the cell type (`annotation_row`).
+
+When you have finished, continue with the [case study](../lessons/08-statistics-reporting/case-study.qmd) or go back to the [module overview](../lessons/08-statistics-reporting.qmd).
