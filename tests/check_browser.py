@@ -213,7 +213,7 @@ def check_browser(engine, base):
     expect(context).to_contain_text("Module 2")
     expect(context).not_to_contain_text("First draft")
     check_module_parts(page, base, "02-data-structures", "Data structures, files and import",
-                       "factors-categories-with-levels", "Levels: control NaCl")
+                       "factors-categories-with-levels", "Levels: ABA control")
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/data-checks.html")
     check_exercises(page, [
@@ -232,13 +232,13 @@ def check_browser(engine, base):
     ])
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
-    page.locator("main").get_by_role("link", name="Seed germination on abscisic acid").click()
-    downloaded = download_starter(page, base, "seed-germination-0.1.0.zip")
+    page.locator("main").get_by_role("link", name="Genotyping T-DNA mutant families").click()
+    downloaded = download_starter(page, base, "tdna-genotyping-0.1.0.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
-                       cwd=Path(workspace) / "seed-germination", check=True)
+                       cwd=Path(workspace) / "tdna-genotyping", check=True)
     page.goto(base + "lessons/")
     page.locator("tbody.list tr").nth(2).get_by_role("link").first.click()
     expect(page).to_have_url(base + "lessons/03-functions-testing.html")

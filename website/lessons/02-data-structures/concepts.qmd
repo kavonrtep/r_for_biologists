@@ -48,13 +48,19 @@ The question to ask is: **does every value have the same type, and does the data
 A **factor** stores categorical data: values that come from a fixed set of possibilities, called **levels**. Genotype, treatment, tissue and sex are typical.
 
 ```{webr}
-treatment <- factor(c("control", "NaCl", "NaCl", "control", "NaCl"))
+treatment <- factor(c("control", "ABA", "ABA", "control", "ABA"))
 treatment
 levels(treatment)
 table(treatment)
 ```
 
-Why not keep them as text? Because a factor knows the complete set of categories and their **order**, and statistical and plotting functions use both. By default the levels are sorted alphabetically, but "alphabetical" depends on the computer's language settings (its **locale**). R in this browser puts capital letters first, so it lists `NaCl` before `control`. R on the course server ignores case and lists `control` first. The same code can therefore give a different reference level on different computers. Set the levels explicitly whenever the order means something:
+Why not keep them as text? Because a factor knows the complete set of categories and their **order**, and statistical and plotting functions use both. By default the levels are sorted alphabetically, which put `ABA` before `control` above. Worse, "alphabetical" depends on the computer's language settings (its **locale**). R in this browser puts capital letters first, so it sorts `c("abi1-1", "Ler")` as `Ler`, `abi1-1`; R on the course server ignores case and lists `abi1-1` first:
+
+```{webr}
+levels(factor(c("abi1-1", "Ler")))
+```
+
+The same code can therefore give a different reference level on different computers. Set the levels explicitly whenever the order means something:
 
 ```{webr}
 dose <- factor(c("low", "high", "medium", "low"),
@@ -65,7 +71,7 @@ table(dose)
 
 ### The reference level
 
-The **first** level is the **reference level**. Statistical models compare every other group with it, and plots draw it first. For an experiment, the reference is usually the control or the wild type. Alphabetical order rarely gives you that: `"Col-0"` comes before `"sos1"`, which happens to be right, but `"mutant"` comes before `"wild type"`, which is not. Choose the reference deliberately with `levels =` when you create the factor, or later with `relevel()`:
+The **first** level is the **reference level**. Statistical models compare every other group with it, and plots draw it first. For an experiment, the reference is usually the control or the wild type. Alphabetical order rarely gives you that: `"ABA"` comes before `"control"`, and `"mutant"` comes before `"wild type"`. Choose the reference deliberately with `levels =` when you create the factor, or later with `relevel()`:
 
 ```{webr}
 genotype <- factor(c("wild type", "mutant", "wild type"))
@@ -81,15 +87,15 @@ This matters in module 8 (statistical models) and in RNA-seq analysis, where the
 A value that is not one of the levels becomes `NA`, with no warning. This catches typos, but only if you look:
 
 ```{webr}
-factor(c("control", "Nacl", "NaCl"), levels = c("control", "NaCl"))
+factor(c("control", "aba", "ABA"), levels = c("control", "ABA"))
 ```
 
 When you remove rows, a factor keeps its full list of levels, including ones that no longer occur. `droplevels()` removes unused levels:
 
 ```{webr}
-salt_only <- treatment[treatment == "NaCl"]
-table(salt_only)
-table(droplevels(salt_only))
+aba_only <- treatment[treatment == "ABA"]
+table(aba_only)
+table(droplevels(aba_only))
 ```
 
 ### The factor-to-number trap
@@ -120,7 +126,7 @@ A **matrix** is a vector with two dimensions: rows and columns. All values have 
 counts <- matrix(c(120, 98, 0, 15,  340, 410, 2, 9,  55, 61, 1, 30),
                  nrow = 4,
                  dimnames = list(c("geneA", "geneB", "geneC", "geneD"),
-                                 c("ctrl_1", "ctrl_2", "salt_1")))
+                                 c("ctrl_1", "ctrl_2", "aba_1")))
 counts
 dim(counts)
 nrow(counts)
@@ -142,7 +148,7 @@ A matrix takes two indices separated by a comma: rows first, then columns. Leave
 
 ```{webr}
 counts[2, 3]
-counts["geneB", "salt_1"]
+counts["geneB", "aba_1"]
 counts[2, ]
 counts[, "ctrl_1"]
 counts[counts[, "ctrl_1"] > 50, ]
@@ -195,9 +201,9 @@ A **list** holds elements of any type and length, including other lists. Use a l
 
 ```{webr}
 experiment <- list(
-  name = "salt stress, plate 3",
-  genotypes = c("Col-0", "sos1"),
-  nacl_mM = 100,
+  name = "ABA induction, preparation 3",
+  genotypes = c("Ler", "abi1-1"),
+  aba_uM = 10,
   counts = counts
 )
 str(experiment)
@@ -209,23 +215,23 @@ str(experiment)
 
 This is the most confusing part of lists, so read it slowly. Think of a list as a train and its elements as carriages.
 
-- `experiment["nacl_mM"]` with **single** brackets returns a **smaller train**: a list containing that carriage.
-- `experiment[["nacl_mM"]]` with **double** brackets returns **what is inside** the carriage: the number itself.
-- `experiment$nacl_mM` is a shortcut for `[["nacl_mM"]]`.
+- `experiment["aba_uM"]` with **single** brackets returns a **smaller train**: a list containing that carriage.
+- `experiment[["aba_uM"]]` with **double** brackets returns **what is inside** the carriage: the number itself.
+- `experiment$aba_uM` is a shortcut for `[["aba_uM"]]`.
 
 ```{webr}
-experiment["nacl_mM"]
-experiment[["nacl_mM"]]
-experiment$nacl_mM
-experiment[["nacl_mM"]] * 2
+experiment["aba_uM"]
+experiment[["aba_uM"]]
+experiment$aba_uM
+experiment[["aba_uM"]] * 2
 ```
 
 ```{webr}
 #| error: true
-experiment["nacl_mM"] * 2
+experiment["aba_uM"] * 2
 ```
 
-The error says that you cannot multiply a list. Single brackets kept the list wrapper; you need the content. Single brackets are useful for selecting several elements at once, as in `experiment[c("name", "nacl_mM")]`.
+The error says that you cannot multiply a list. Single brackets kept the list wrapper; you need the content. Single brackets are useful for selecting several elements at once, as in `experiment[c("name", "aba_uM")]`.
 
 Elements can be indexed in sequence, from the outside in:
 
@@ -238,7 +244,7 @@ Add or replace an element by assigning to it; remove one by assigning `NULL`:
 
 ```{webr}
 experiment$date <- "2026-03-14"
-experiment$nacl_mM <- NULL
+experiment$aba_uM <- NULL
 names(experiment)
 ```
 
@@ -251,15 +257,15 @@ Many R functions return their results as lists. The result of a statistical test
 A **data frame** is the structure for tables: each **column** is a vector with its own type, all columns have the same length, and each **row** is one observation. Technically it is a list of equal-length vectors, which is why both list and matrix tools work on it.
 
 ```{webr}
-plants <- data.frame(
-  sample_id = c("007", "008", "009", "010"),
-  genotype  = c("Col-0", "Col-0", "sos1", "sos1"),
-  root_mm   = c(38.3, 32.7, 6.5, 19.6)
+luc <- data.frame(
+  sample_id = c("007", "008", "019", "020"),
+  genotype  = c("Ler", "Ler", "abi1-1", "abi1-1"),
+  luc_ren   = c(4.12, 3.64, 0.52, 0.61)
 )
-plants
-str(plants)
-dim(plants)
-names(plants)
+luc
+str(luc)
+dim(luc)
+names(luc)
 ```
 
 ### Columns
@@ -267,17 +273,17 @@ names(plants)
 `$` extracts one column as a vector. Everything you learned about vectors in module 1 then applies.
 
 ```{webr}
-plants$root_mm
-mean(plants$root_mm)
-plants$genotype == "sos1"
+luc$luc_ren
+mean(luc$luc_ren)
+luc$genotype == "abi1-1"
 ```
 
 Add a column by assigning to a new name. The value is recycled if it has length one, or must have one value per row:
 
 ```{webr}
-plants$treatment <- "NaCl"
-plants$root_cm <- plants$root_mm / 10
-plants
+luc$treatment <- "ABA"
+luc$log2_ratio <- log2(luc$luc_ren)
+luc
 ```
 
 ### Rows and columns with `[row, column]`
@@ -285,19 +291,19 @@ plants
 Like a matrix, a data frame takes `[rows, columns]`. Rows are usually selected with a logical condition, and columns by name:
 
 ```{webr}
-plants[2, ]
-plants[, c("sample_id", "root_mm")]
-plants[plants$root_mm > 30, ]
-plants[plants$genotype == "sos1", "root_mm"]
+luc[2, ]
+luc[, c("sample_id", "luc_ren")]
+luc[luc$luc_ren > 1, ]
+luc[luc$genotype == "abi1-1", "luc_ren"]
 ```
 
-Read the third line aloud: "the rows of `plants` where `plants$root_mm` is greater than 30, all columns". The comma matters. `plants[plants$root_mm > 30]` without it would try to select *columns* and fail or do something unexpected. And you must write `plants$root_mm` inside the brackets, not just `root_mm`, because R does not know that `root_mm` is a column of `plants`.
+Read the third line aloud: "the rows of `luc` where `luc$luc_ren` is greater than 1, all columns". The comma matters. `luc[luc$luc_ren > 1]` without it would try to select *columns* and fail or do something unexpected. And you must write `luc$luc_ren` inside the brackets, not just `luc_ren`, because R does not know that `luc_ren` is a column of `luc`.
 
 `subset()` does the same with less typing, because it looks up column names inside the data frame:
 
 ```{webr}
-subset(plants, genotype == "sos1" & root_mm > 10)
-subset(plants, root_mm > 30, select = c(sample_id, root_mm))
+subset(luc, genotype == "abi1-1" & luc_ren > 0.55)
+subset(luc, luc_ren > 1, select = c(sample_id, luc_ren))
 ```
 
 `subset()` is convenient for interactive work. In module 4 you will meet `dplyr::filter()`, which works the same way and is used in most modern R code.
@@ -307,14 +313,14 @@ subset(plants, root_mm > 30, select = c(sample_id, root_mm))
 Combine a logical condition with assignment to fix selected values, exactly as with vectors:
 
 ```{webr}
-plants$genotype[plants$sample_id == "010"] <- "Col-0"
-plants
+luc$genotype[luc$sample_id == "020"] <- "Ler"
+luc
 ```
 
 ::: {.callout-tip collapse="true"}
-## Check yourself: what is the difference between `plants[, "root_mm"]`, `plants["root_mm"]` and `plants[["root_mm"]]`?
+## Check yourself: what is the difference between `luc[, "luc_ren"]`, `luc["luc_ren"]` and `luc[["luc_ren"]]`?
 
-`plants[, "root_mm"]` and `plants[["root_mm"]]` (and `plants$root_mm`) return the column as a **vector**. `plants["root_mm"]`, without a comma, uses list-style single brackets and returns a **data frame** with one column. Functions such as `mean()` need the vector.
+`luc[, "luc_ren"]` and `luc[["luc_ren"]]` (and `luc$luc_ren`) return the column as a **vector**. `luc["luc_ren"]`, without a comma, uses list-style single brackets and returns a **data frame** with one column. Functions such as `mean()` need the vector.
 :::
 
 ## Inspecting a table
@@ -333,16 +339,16 @@ Before you analyse a table, look at it. These functions answer the first questio
 | Which values occur, and how often? | `unique()`, `table()` |
 
 ```{webr}
-summary(plants)
-unique(plants$genotype)
-table(plants$genotype)
-length(unique(plants$sample_id)) == nrow(plants)
+summary(luc)
+unique(luc$genotype)
+table(luc$genotype)
+length(unique(luc$sample_id)) == nrow(luc)
 ```
 
 The last line checks that every sample ID occurs exactly once. `table()` with two columns counts combinations, which shows at a glance whether an experimental design is balanced:
 
 ```{webr}
-table(plants$genotype, plants$treatment)
+table(luc$genotype, luc$treatment)
 ```
 
 In Positron, the Variables pane shows the same information, and clicking a data frame opens it in the **Data Explorer**, where you can sort and filter it without changing it. Use it to look; use code to change.
@@ -354,16 +360,16 @@ In Positron, the Variables pane shows the same information, and clicking a data 
 `sort()` returns the sorted values. `order()` returns the **positions** that would sort them, which is what you need to reorder the rows of a table: use `order()` as a row index.
 
 ```{webr}
-sort(plants$root_mm)
-order(plants$root_mm)
-plants[order(plants$root_mm), ]
-plants[order(plants$root_mm, decreasing = TRUE), ]
+sort(luc$luc_ren)
+order(luc$luc_ren)
+luc[order(luc$luc_ren), ]
+luc[order(luc$luc_ren, decreasing = TRUE), ]
 ```
 
 To sort by several columns, give them all to `order()`: the second breaks ties in the first.
 
 ```{webr}
-plants[order(plants$genotype, -plants$root_mm), ]
+luc[order(luc$genotype, -luc$luc_ren), ]
 ```
 
 The minus sign sorts that numeric column in decreasing order, while `genotype` stays increasing. `rev()` reverses any vector.
@@ -377,17 +383,17 @@ Sample names, gene IDs and labels are text, and you will often need to build, co
 ```{webr}
 paste("plate", 3, "well", "B7")
 paste0("sample_", 1:3)
-paste(c("Col-0", "sos1"), collapse = " vs ")
+paste(c("Ler", "abi1-1"), collapse = " vs ")
 ```
 
 `paste()` joins with a space (change it with `sep =`); `paste0()` joins with nothing. `collapse` joins the elements of one vector into a single string.
 
 ```{webr}
-id <- c("007", " 008", "009 ", "Col-0")
+id <- c("007", " 008", "009 ", "Ler")
 nchar(id)
 trimws(id)
-toupper("sos1")
-tolower("Col-0")
+toupper("abi1-1")
+tolower("Ler")
 substr("AT1G01010", 1, 3)
 ```
 
@@ -397,7 +403,7 @@ substr("AT1G01010", 1, 3)
 
 ```{webr}
 sprintf("%03d", c(7, 8, 12))
-sprintf("%.1f mm", 38.333)
+sprintf("%.1f-fold", 10.517)
 ```
 
 Module 4 introduces the `stringr` package for more complex text work, such as finding patterns.
@@ -408,8 +414,8 @@ Module 4 introduces the `stringr` package for more complex text work, such as fi
 
 To read a file, R needs to know where it is. A **path** describes the location:
 
-- An **absolute path** starts from the root of the file system: `/home/jnovak/02-roots/data/raw/roots.csv`. It works only on that computer, for that user.
-- A **relative path** starts from the **working directory**: `data/raw/roots.csv`. It works on any computer, as long as the working directory is the project folder.
+- An **absolute path** starts from the root of the file system: `/home/jnovak/02-reporter/data/raw/luciferase.csv`. It works only on that computer, for that user.
+- A **relative path** starts from the **working directory**: `data/raw/luciferase.csv`. It works on any computer, as long as the working directory is the project folder.
 
 `getwd()` shows the working directory. When you open a project folder in Positron, R starts there. That is the **project-root convention** used throughout this course: open the project folder, and write every path relative to it.
 
@@ -425,7 +431,7 @@ In this browser, the working directory is a temporary folder. On the server it i
 Two habits prevent most "cannot open file" errors:
 
 1. **Never put `setwd()` in a script.** It contains an absolute path that will not exist on anyone else's computer, including yours on another machine. Open the project folder instead.
-2. **When a file cannot be found, check before you change anything:** `getwd()`, then `list.files()`, then `file.exists("data/raw/roots.csv")`. The usual causes are a different working directory, a typo, or a different capitalisation (on Linux, `Data` and `data` are different folders).
+2. **When a file cannot be found, check before you change anything:** `getwd()`, then `list.files()`, then `file.exists("data/raw/luciferase.csv")`. The usual causes are a different working directory, a typo, or a different capitalisation (on Linux, `Data` and `data` are different folders).
 
 On Windows, paths are written with backslashes (`C:\Users\...`), but R accepts forward slashes everywhere. Always use `/` in R code.
 
@@ -434,7 +440,7 @@ On Windows, paths are written with backslashes (`C:\Users\...`), but R accepts f
 [Read]{.level-r} A project keeps its files in a predictable layout:
 
 ```
-02-roots/
+02-reporter/
 ├── data/
 │   ├── raw/        files as you received them: never edit these
 │   └── derived/    cleaned tables written by your scripts
@@ -459,19 +465,19 @@ Most data arrive as **delimited text files**: one row per line, with a character
 
 The same extension can hide different conventions. Spreadsheet programs set to Czech, German or French write "CSV" files with semicolons and decimal commas, because the comma is already the decimal mark. Before you import any file, **look at its first lines**. `readLines()` shows them exactly as they are, without interpreting anything.
 
-Let's create a small file the way an image-analysis colleague might have exported it, and look at it:
+Let's create a small file the way a colleague might have exported it from a luminometer, and look at it:
 
 ```{webr}
 writeLines(c(
-  "# Root length 7 days after transfer, 100 mM NaCl",
-  "# root_mm in millimetres; n.d. = not determined",
-  "sample_id;genotype;treatment;root_mm",
-  "001;Col-0;control;49,8",
-  "002;Col-0;control;n.d.",
-  "007;Col-0;NaCl;38,3",
-  "019;sos1;NaCl;6,5"
-), "data/raw/roots_small.csv")
-readLines("data/raw/roots_small.csv")
+  "# RD29B::LUC in protoplasts, 6 h after 10 uM ABA",
+  "# luc_ren = firefly / Renilla luminescence; n.d. = not determined",
+  "sample_id;genotype;treatment;luc_ren",
+  "001;Ler;control;0,42",
+  "002;Ler;control;n.d.",
+  "007;Ler;ABA;4,12",
+  "019;abi1-1;ABA;0,52"
+), "data/raw/luciferase_small.csv")
+readLines("data/raw/luciferase_small.csv")
 ```
 
 Answer these questions from the raw lines before importing: What separates the fields? Is there a header line with column names? Are there lines to skip, such as comments? What is the decimal mark? How are missing values written? Which columns must stay text even though they look like numbers? Here the answers are: semicolons; yes; two comment lines starting with `#`; a comma; `n.d.`; and `sample_id`, because of its leading zeros.
@@ -506,15 +512,15 @@ The arguments you will use most:
 Here is the file read with every setting stated:
 
 ```{webr}
-roots <- read.table("data/raw/roots_small.csv",
-                    sep = ";", dec = ",", header = TRUE,
-                    comment.char = "#", na.strings = "n.d.",
-                    colClasses = c(sample_id = "character"))
-roots
-str(roots)
+reporter <- read.table("data/raw/luciferase_small.csv",
+                       sep = ";", dec = ",", header = TRUE,
+                       comment.char = "#", na.strings = "n.d.",
+                       colClasses = c(sample_id = "character"))
+reporter
+str(reporter)
 ```
 
-`sample_id` kept its leading zeros, `root_mm` is numeric, and the `n.d.` became `NA`.
+`sample_id` kept its leading zeros, `luc_ren` is numeric, and the `n.d.` became `NA`.
 
 ### What goes wrong with the wrong settings
 
@@ -523,31 +529,31 @@ Wrong settings rarely give a clear error. More often you get a table that looks 
 **The wrong function.** `read.csv()` expects commas and a full stop as the decimal mark:
 
 ```{webr}
-read.csv("data/raw/roots_small.csv")
+read.csv("data/raw/luciferase_small.csv")
 ```
 
-No error, but nonsense. The first comment line contains a comma, so R took it as a header with two column names. Every data line became a single text field up to the first comma, and the decimal commas split each root length into two columns: `49,8` became `49` and `8`. A table whose column names look like sentences, or whose values look cut in half, means a wrong separator, a wrong decimal mark or unskipped header lines.
+No error, but nonsense. The first comment line contains a comma, so R took it as a header with two column names. Every data line became a single text field up to the first comma, and the decimal commas split each ratio into two columns: `0,42` became `0` and `42`. A table whose column names look like sentences, or whose values look cut in half, means a wrong separator, a wrong decimal mark or unskipped header lines.
 
 **Forgetting the comment lines** with the right function gives an error instead. "More columns than column names" (or "duplicate row.names") almost always means a wrong separator, a wrong header, or comment lines at the top. Add `comment.char = "#"` (or `skip = 2`):
 
 ```{webr}
 #| error: true
-read.csv2("data/raw/roots_small.csv")
+read.csv2("data/raw/luciferase_small.csv")
 ```
 
 **Forgetting `na.strings`.** The file now reads without an error, but look at the types:
 
 ```{webr}
-bad <- read.csv2("data/raw/roots_small.csv", comment.char = "#")
+bad <- read.csv2("data/raw/luciferase_small.csv", comment.char = "#")
 str(bad)
 ```
 
-One `n.d.` turned the whole `root_mm` column into text, so `mean(bad$root_mm)` would fail. And without `colClasses`, `sample_id` became a number: `"001"` is now `1`, and the leading zeros are gone for good. A downstream file that refers to sample `"001"` will no longer match.
+One `n.d.` turned the whole `luc_ren` column into text, so `mean(bad$luc_ren)` would fail. And without `colClasses`, `sample_id` became a number: `"001"` is now `1`, and the leading zeros are gone for good. A downstream file that refers to sample `"001"` will no longer match.
 
-**The wrong decimal mark.** With `sep = ";"` but without `dec = ","`, the values `49,8` cannot be read as numbers either:
+**The wrong decimal mark.** With `sep = ";"` but without `dec = ","`, the values `0,42` cannot be read as numbers either:
 
 ```{webr}
-str(read.table("data/raw/roots_small.csv", sep = ";", header = TRUE,
+str(read.table("data/raw/luciferase_small.csv", sep = ";", header = TRUE,
                comment.char = "#", na.strings = "n.d."))
 ```
 
@@ -587,17 +593,17 @@ The `readr` package, part of the tidyverse, provides an alternative family of re
 
 ```{webr}
 library(readr)
-roots_tbl <- read_csv2("data/raw/roots_small.csv", comment = "#",
-                       na = c("", "NA", "n.d."),
-                       col_types = cols(sample_id = col_character()))
-roots_tbl
+reporter_tbl <- read_csv2("data/raw/luciferase_small.csv", comment = "#",
+                          na = c("", "NA", "n.d."),
+                          col_types = cols(sample_id = col_character()))
+reporter_tbl
 ```
 
 Note the different argument names: `comment`, `na` and `col_types` instead of `comment.char`, `na.strings` and `colClasses`. You can specify each column's type with a **column specification**, as here, or let `readr` guess and then check. When values do not fit the type, `readr` keeps going, sets them to `NA` and records them; `problems()` lists them:
 
 ```{webr}
-odd <- read_csv2("data/raw/roots_small.csv", comment = "#",
-                 col_types = cols(root_mm = col_double()))
+odd <- read_csv2("data/raw/luciferase_small.csv", comment = "#",
+                 col_types = cols(luc_ren = col_double()))
 problems(odd)
 ```
 
@@ -622,10 +628,10 @@ Module 1 showed how `NA` behaves in a vector. In a table, the questions are wher
 ```{webr}
 plates <- data.frame(
   sample_id = c("001", "002", "003", "004", "005"),
-  genotype  = c("Col-0", "Col-0", NA, "sos1", "sos1"),
-  root_mm   = c(49.8, NA, 46.3, 6.5, NA)
+  genotype  = c("Ler", "Ler", NA, "abi1-1", "abi1-1"),
+  luc_ren   = c(0.42, NA, 0.45, 0.52, NA)
 )
-is.na(plates$root_mm)
+is.na(plates$luc_ren)
 colSums(is.na(plates))
 complete.cases(plates)
 plates[!complete.cases(plates), ]
@@ -636,16 +642,16 @@ plates[!complete.cases(plates), ]
 You then have three choices, and the right one depends on the question, not on the code:
 
 - **Keep the row and ignore the value** in the calculations that need it, with `na.rm = TRUE`. The sample still counts where its other values are known.
-- **Remove the rows** with `plates[complete.cases(plates), ]` or `na.omit(plates)`. Simple, but it removes a row even if the missing value is in a column you do not use, and it can bias results if values are missing for a reason, for example if the seedlings with the shortest roots died before measurement.
+- **Remove the rows** with `plates[complete.cases(plates), ]` or `na.omit(plates)`. Simple, but it removes a row even if the missing value is in a column you do not use, and it can bias results if values are missing for a reason, for example if the samples with the weakest signal were the ones whose cells died.
 - **Fix the cause.** Sometimes "missing" is an import problem (an unrecognised code such as `n.d.` or `-`) rather than a real gap.
 
 ```{webr}
 nrow(plates)
 nrow(na.omit(plates))
-nrow(plates[!is.na(plates$root_mm), ])
+nrow(plates[!is.na(plates$luc_ren), ])
 ```
 
-Removing all incomplete rows leaves 2 of 5 samples; removing only rows without a root length leaves 3, because sample 003 has a root length and only lacks a genotype. Whatever you decide, report how many observations each result is based on.
+Removing all incomplete rows leaves 2 of 5 samples; removing only rows without a ratio leaves 3, because sample 003 has a ratio and only lacks a genotype. Whatever you decide, report how many observations each result is based on.
 
 ## Identifiers and keys
 
@@ -654,7 +660,7 @@ Removing all incomplete rows leaves 2 of 5 samples; removing only rows without a
 A **key** is a column that identifies each row, such as a sample ID. Every later step, from joining tables to labelling a figure, depends on it being correct. Keys go wrong in four typical ways:
 
 ```{webr}
-ids <- c("001", "002", "002", "4", " 005", "Col-0_006")
+ids <- c("001", "002", "002", "4", " 005", "Ler_006")
 duplicated(ids)
 ids[duplicated(ids)]
 anyDuplicated(ids) > 0
@@ -663,7 +669,7 @@ anyDuplicated(ids) > 0
 1. **Duplicates.** `duplicated()` marks every repeat after the first occurrence. A duplicated sample ID may be a data entry error (the same row entered twice) or two different samples given the same name; you must find out which. `duplicated(df)` on a whole data frame marks rows that are identical in every column.
 2. **Lost leading zeros**: `"4"` instead of `"004"`, usually from a numeric import. Prevent it with `colClasses`, repair it with `sprintf("%03d", ...)` once you know the intended format.
 3. **Whitespace**: `" 005"` looks like `"005"` when printed in a table but does not match it. `trimws()` removes it.
-4. **Case and spelling**: `"SOS1"` and `"sos1"`, or `"Col-0"` and `"Col0"`, are different values to R.
+4. **Case and spelling**: `"ABI1"` and `"abi1-1"`, or `"Col-0"` and `"Col0"`, are different values to R.
 
 `%in%` and `setdiff()` check two sets of keys against each other, for example the samples in a measurement file against the sample sheet:
 
@@ -687,21 +693,21 @@ setdiff(sheet, trimws(measured))
 
 ```{webr}
 dir.create("data/derived", showWarnings = FALSE)
-roots$genotype <- factor(roots$genotype, levels = c("Col-0", "sos1"))
-write.csv(roots, "data/derived/roots_clean.csv", row.names = FALSE)
-write.table(roots, "data/derived/roots_clean.tsv", sep = "\t",
+reporter$genotype <- factor(reporter$genotype, levels = c("Ler", "abi1-1"))
+write.csv(reporter, "data/derived/luciferase_clean.csv", row.names = FALSE)
+write.table(reporter, "data/derived/luciferase_clean.tsv", sep = "\t",
             row.names = FALSE, quote = FALSE)
-readLines("data/derived/roots_clean.tsv")
+readLines("data/derived/luciferase_clean.tsv")
 ```
 
 Always open a written file, or read it back, to check that it looks as intended. `readr::write_csv()` and `write_tsv()` do the same and never write row names.
 
 ### What survives a round trip?
 
-**Predict:** after writing `roots` to CSV and reading it back with `read.csv()`, what type are `sample_id` and `genotype`?
+**Predict:** after writing `reporter` to CSV and reading it back with `read.csv()`, what type are `sample_id` and `genotype`?
 
 ```{webr}
-back <- read.csv("data/derived/roots_clean.csv")
+back <- read.csv("data/derived/luciferase_clean.csv")
 str(back)
 ```
 
@@ -712,9 +718,9 @@ The text file kept the characters `001`, but `read.csv()` guessed that they are 
 `saveRDS()` writes one R object to a file in R's own format, and `readRDS()` reads it back exactly as it was, including types, factor levels and attributes:
 
 ```{webr}
-saveRDS(roots, "data/derived/roots_clean.rds")
-same <- readRDS("data/derived/roots_clean.rds")
-identical(same, roots)
+saveRDS(reporter, "data/derived/luciferase_clean.rds")
+same <- readRDS("data/derived/luciferase_clean.rds")
+identical(same, reporter)
 ```
 
 Use RDS for intermediate results that only R will read, such as a cleaned table passed from one script to the next. Use CSV or TSV for anything a person or another program needs to read, and for data you share or archive. RDS files are not human-readable and may not be readable by other software.
@@ -722,5 +728,5 @@ Use RDS for intermediate results that only R will read, such as a cleaned table 
 ## What to do next
 
 - Try the [practice exercises](../../exercises/data-checks.qmd).
-- Work through the [case study](case-study.qmd), which imports, checks and cleans a messy root-length file from start to finish.
+- Work through the [case study](case-study.qmd), which imports, checks and cleans a messy luciferase export from start to finish.
 - The [summary](summary.qmd) lists every function on one page.

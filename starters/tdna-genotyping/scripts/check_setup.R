@@ -1,5 +1,5 @@
 # Check that the project is complete before you start.
-files <- c("data/raw/plate_layout.tsv", "data/raw/germination_counts.csv")
+files <- c("data/raw/families.tsv", "data/raw/pcr_scores.csv")
 missing <- files[!file.exists(files)]
 if (length(missing) > 0) {
   stop("Missing: ", paste(missing, collapse = ", "),

@@ -37,7 +37,7 @@ Each exercise starts with its own objects, so you can do them in any order. If t
 
 ```{webr}
 #| exercise: reference_level
-treatment <- factor(c("NaCl", "control", "NaCl"), levels = ______)
+treatment <- factor(c("ABA", "control", "ABA"), levels = ______)
 levels(treatment)
 ```
 
@@ -48,14 +48,14 @@ Give `levels =` a character vector with both levels, in the order you want.
 ```{webr}
 #| exercise: reference_level
 #| check: true
-ok <- identical(as.character(.result), c("control", "NaCl"))
+ok <- identical(as.character(.result), c("control", "ABA"))
 list(correct = ok, message = if (ok) "control is now the reference level." else "The result should be the two levels, with control first.")
 ```
 
 ```{webr}
 #| exercise: reference_level
 #| solution: true
-treatment <- factor(c("NaCl", "control", "NaCl"), levels = c("control", "NaCl"))
+treatment <- factor(c("ABA", "control", "ABA"), levels = c("control", "ABA"))
 levels(treatment)
 ```
 
@@ -117,13 +117,13 @@ sum(is.na(od))
 
 ## Select a matrix cell
 
-**Core** · *Write · matrices.* Return the read count of `geneB` in sample `salt_1`. 
+**Core** · *Write · matrices.* Return the read count of `geneB` in sample `aba_1`. 
 
 ```{webr}
 #| exercise: matrix_cell
 counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
                  dimnames = list(c("geneA", "geneB", "geneC"),
-                                 c("ctrl_1", "ctrl_2", "salt_1")))
+                                 c("ctrl_1", "ctrl_2", "aba_1")))
 counts[______]
 ```
 
@@ -135,7 +135,7 @@ A matrix takes `[row, column]`. You can use the names in quotes.
 #| exercise: matrix_cell
 #| check: true
 ok <- isTRUE(all.equal(unname(.result), 61))
-list(correct = ok, message = if (ok) "geneB has 61 reads in salt_1." else "Rows first, then columns: the result should be a single number.")
+list(correct = ok, message = if (ok) "geneB has 61 reads in aba_1." else "Rows first, then columns: the result should be a single number.")
 ```
 
 ```{webr}
@@ -143,8 +143,8 @@ list(correct = ok, message = if (ok) "geneB has 61 reads in salt_1." else "Rows 
 #| solution: true
 counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
                  dimnames = list(c("geneA", "geneB", "geneC"),
-                                 c("ctrl_1", "ctrl_2", "salt_1")))
-counts["geneB", "salt_1"]
+                                 c("ctrl_1", "ctrl_2", "aba_1")))
+counts["geneB", "aba_1"]
 ```
 
 ## Total reads per sample
@@ -155,7 +155,7 @@ counts["geneB", "salt_1"]
 #| exercise: library_size
 counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
                  dimnames = list(c("geneA", "geneB", "geneC"),
-                                 c("ctrl_1", "ctrl_2", "salt_1")))
+                                 c("ctrl_1", "ctrl_2", "aba_1")))
 ______
 ```
 
@@ -175,18 +175,18 @@ list(correct = ok, message = if (ok) "One total per sample: 218, 752 and 117." e
 #| solution: true
 counts <- matrix(c(120, 98, 0, 340, 410, 2, 55, 61, 1), nrow = 3,
                  dimnames = list(c("geneA", "geneB", "geneC"),
-                                 c("ctrl_1", "ctrl_2", "salt_1")))
+                                 c("ctrl_1", "ctrl_2", "aba_1")))
 colSums(counts)
 ```
 
 ## Repair the list error
 
-*Write · lists.* This code fails with *non-numeric argument to binary operator*. Change the brackets so that it returns 200. 
+*Write · lists.* This code fails with *non-numeric argument to binary operator*. Change the brackets so that it returns 20. 
 
 ```{webr}
 #| exercise: list_element
-experiment <- list(name = "plate 3", nacl_mM = 100)
-experiment["nacl_mM"] * 2
+experiment <- list(name = "preparation 3", aba_uM = 10)
+experiment["aba_uM"] * 2
 ```
 
 ::: {.hint exercise="list_element"}
@@ -196,75 +196,75 @@ Single brackets return a smaller list. Use `[[ ]]` or `$` to get the value insid
 ```{webr}
 #| exercise: list_element
 #| check: true
-ok <- isTRUE(all.equal(.result, 200))
-list(correct = ok, message = if (ok) "[[ ]] and $ return the content of the element." else "Return the number 200, not a list.")
+ok <- isTRUE(all.equal(.result, 20))
+list(correct = ok, message = if (ok) "[[ ]] and $ return the content of the element." else "Return the number 20, not a list.")
 ```
 
 ```{webr}
 #| exercise: list_element
 #| solution: true
-experiment <- list(name = "plate 3", nacl_mM = 100)
-experiment[["nacl_mM"]] * 2
+experiment <- list(name = "preparation 3", aba_uM = 10)
+experiment[["aba_uM"]] * 2
 ```
 
 ## Select rows by a condition
 
-**Core** · *Write · data frames.* Return the sample IDs of the plants with roots longer than 30 mm. 
+**Core** · *Write · data frames.* Return the sample IDs of the transfections with a firefly/Renilla ratio above 1. 
 
 ```{webr}
 #| exercise: rows_condition
-plants <- data.frame(sample_id = c("007", "008", "019", "020"),
-                     root_mm = c(38.3, 32.7, 6.5, 19.6))
-plants[______, "sample_id"]
+luc <- data.frame(sample_id = c("007", "008", "019", "020"),
+                  luc_ren = c(4.12, 3.64, 0.52, 0.61))
+luc[______, "sample_id"]
 ```
 
 ::: {.hint exercise="rows_condition"}
-Inside the brackets, write the full column name: `plants$root_mm > 30`.
+Inside the brackets, write the full column name: `luc$luc_ren > 1`.
 :::
 
 ```{webr}
 #| exercise: rows_condition
 #| check: true
 ok <- identical(.result, c("007", "008"))
-list(correct = ok, message = if (ok) "Samples 007 and 008 have roots longer than 30 mm." else "Expect the two IDs 007 and 008.")
+list(correct = ok, message = if (ok) "Samples 007 and 008 have a ratio above 1." else "Expect the two IDs 007 and 008.")
 ```
 
 ```{webr}
 #| exercise: rows_condition
 #| solution: true
-plants <- data.frame(sample_id = c("007", "008", "019", "020"),
-                     root_mm = c(38.3, 32.7, 6.5, 19.6))
-plants[plants$root_mm > 30, "sample_id"]
+luc <- data.frame(sample_id = c("007", "008", "019", "020"),
+                  luc_ren = c(4.12, 3.64, 0.52, 0.61))
+luc[luc$luc_ren > 1, "sample_id"]
 ```
 
 ## Sort a table
 
-*Write · sorting.* Return the sample IDs ordered from the shortest to the longest root. 
+*Write · sorting.* Return the sample IDs ordered from the lowest to the highest ratio. 
 
 ```{webr}
 #| exercise: order_rows
-plants <- data.frame(sample_id = c("007", "008", "019", "020"),
-                     root_mm = c(38.3, 32.7, 6.5, 19.6))
-plants[order(______), "sample_id"]
+luc <- data.frame(sample_id = c("007", "008", "019", "020"),
+                  luc_ren = c(4.12, 3.64, 0.52, 0.61))
+luc[order(______), "sample_id"]
 ```
 
 ::: {.hint exercise="order_rows"}
-`order()` needs the column you sort by: `plants$root_mm`.
+`order()` needs the column you sort by: `luc$luc_ren`.
 :::
 
 ```{webr}
 #| exercise: order_rows
 #| check: true
 ok <- identical(.result, c("019", "020", "008", "007"))
-list(correct = ok, message = if (ok) "order() returned the row positions from shortest to longest." else "Expect 019, 020, 008, 007.")
+list(correct = ok, message = if (ok) "order() returned the row positions from lowest to highest." else "Expect 019, 020, 008, 007.")
 ```
 
 ```{webr}
 #| exercise: order_rows
 #| solution: true
-plants <- data.frame(sample_id = c("007", "008", "019", "020"),
-                     root_mm = c(38.3, 32.7, 6.5, 19.6))
-plants[order(plants$root_mm), "sample_id"]
+luc <- data.frame(sample_id = c("007", "008", "019", "020"),
+                  luc_ren = c(4.12, 3.64, 0.52, 0.61))
+luc[order(luc$luc_ren), "sample_id"]
 ```
 
 ## Find a duplicated identifier
@@ -480,8 +480,8 @@ d$od
 ```{webr}
 #| exercise: na_per_column
 plates <- data.frame(sample_id = c("001", "002", "003"),
-                     genotype = c("Col-0", NA, "sos1"),
-                     root_mm = c(49.8, NA, NA))
+                     genotype = c("Ler", NA, "abi1-1"),
+                     luc_ren = c(0.42, NA, NA))
 ______
 ```
 
@@ -500,8 +500,8 @@ list(correct = ok, message = if (ok) "0, 1 and 2 missing values." else "Return o
 #| exercise: na_per_column
 #| solution: true
 plates <- data.frame(sample_id = c("001", "002", "003"),
-                     genotype = c("Col-0", NA, "sos1"),
-                     root_mm = c(49.8, NA, NA))
+                     genotype = c("Ler", NA, "abi1-1"),
+                     luc_ren = c(0.42, NA, NA))
 colSums(is.na(plates))
 ```
 
@@ -511,7 +511,7 @@ colSums(is.na(plates))
 
 ```{webr}
 d <- data.frame(sample_id = c("001", "002"),
-                genotype = factor(c("sos1", "Col-0"), levels = c("Col-0", "sos1")))
+                genotype = factor(c("abi1-1", "Ler"), levels = c("Ler", "abi1-1")))
 write.csv(d, "d.csv", row.names = FALSE)
 back <- read.csv("d.csv")
 str(d)
@@ -522,11 +522,11 @@ str(back)
 
 If the browser runtime is unavailable, do these exercises in a fresh R console. The inputs are the same as above.
 
-1. Create `factor(c("NaCl", "control", "NaCl"))` with `control` as the first level. Convert `factor(c("30", "37", "42", "37"))` to the numbers 30 37 42 37.
+1. Create `factor(c("ABA", "control", "ABA"))` with `control` as the first level. Convert `factor(c("30", "37", "42", "37"))` to the numbers 30 37 42 37.
 2. Count the missing values in `c(0.1, NA, 0.3)` (expect 1), and in each column of the `plates` table above (expect 0, 1, 2).
-3. Build the `counts` matrix above. Select geneB in salt_1 (expect 61) and compute the column totals (expect 218, 752, 117).
-4. Fix `list(name = "plate 3", nacl_mM = 100)["nacl_mM"] * 2` so that it returns 200.
-5. With the `plants` table above, select the IDs with roots longer than 30 mm (expect 007, 008), and sort the IDs from shortest to longest root (expect 019, 020, 008, 007).
+3. Build the `counts` matrix above. Select geneB in aba_1 (expect 61) and compute the column totals (expect 218, 752, 117).
+4. Fix `list(name = "preparation 3", aba_uM = 10)["aba_uM"] * 2` so that it returns 20.
+5. With the `luc` table above, select the IDs with a ratio above 1 (expect 007, 008), and sort the IDs from lowest to highest ratio (expect 019, 020, 008, 007).
 6. Find the duplicate in `c("A", "B", "A")`, the sheet IDs missing from the measurements (expect 003, 004), rebuild `"001" "007" "012"` from `c(1, 7, 12)`, and clean `c("001", "002 ", " 003")`.
 7. Read `"sample_id,od\n001,0.31\n002,0.28"` with `read.csv(text = ...)` keeping the zeros, and `"id;od\nA;0,31\nB;n.d."` with `read.table(text = ...)` so that `od` is numeric.
 

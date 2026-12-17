@@ -17,7 +17,7 @@ objectives:
 status: review
 ---
 
-**Do sample identities survive import, cleaning and export?** Real data arrive as files written by instruments, spreadsheets and colleagues, and each file has its own conventions. This module teaches the structures R uses for tables and other collections, and how to bring a file into R without losing or changing anything on the way. By the end you will clean a messy root-length file from a salt-stress experiment, and answer the biological question with every sample still accounted for.
+**Do sample identities survive import, cleaning and export?** Real data arrive as files written by instruments, spreadsheets and colleagues, and each file has its own conventions. This module teaches the structures R uses for tables and other collections, and how to bring a file into R without losing or changing anything on the way. By the end you will clean a messy luciferase reporter export, and answer the biological question with every sample still accounted for.
 
 You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
@@ -37,12 +37,12 @@ Sixteen browser exercises with instant feedback, from reference levels to import
 ::: {}
 **3 · [Case study](02-data-structures/case-study.qmd)**
 
-Is the *sos1* mutant more sensitive to salt? A raw file with comments, decimal commas, a duplicate and two broken identifiers. Worked through in class.
+Does *abi1-1* block the induction of a reporter gene by ABA? A luminometer export with comments, decimal commas, a duplicate and two broken identifiers. Worked through in class.
 :::
 ::: {}
 **4 · [Assignment](02-data-structures/assignment.qmd)**
 
-Seed germination on abscisic acid: two raw files that must agree. Clean, combine, summarise in a matrix and hand in with `git push`. About 90 min.
+PCR genotyping of T-DNA mutant families: two raw files that must agree. Clean, combine, summarise in a matrix and hand in with `git push`. About 90 min.
 :::
 ::: {}
 **5 · [Summary](02-data-structures/summary.qmd)**
@@ -61,7 +61,7 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 | When | What to do | Time |
 |---|---|---|
 | **Before class** | Read the [Concepts guide](02-data-structures/concepts.qmd) and run its examples. Note one import problem you have met in your own work, or one thing that surprised you. | 60 min |
-| **In class** | Clone the `02-germination` repository; questions about module 1 (10 min). Discussion of the key ideas with the [slides](02-data-structures/slides.qmd): predict the result of wrong import settings and broken keys (30 min). Practice exercises on your own (15 min). [Case study](02-data-structures/case-study.qmd) in pairs (25 min). Discussion: what must a cleaning script report? (10 min) | 90 min |
+| **In class** | Clone the `02-genotyping` repository; questions about module 1 (10 min). Discussion of the key ideas with the [slides](02-data-structures/slides.qmd): predict the result of wrong import settings and broken keys (30 min). Practice exercises on your own (15 min). [Case study](02-data-structures/case-study.qmd) in pairs (25 min). Discussion: what must a cleaning script report? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/data-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](02-data-structures/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](02-data-structures/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## A first look
@@ -69,21 +69,21 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 The module builds towards a few lines like these. By the end of the Concepts guide you will be able to say what every argument protects against:
 
 ```r
-raw <- "sample_id;genotype;root_mm
-001;Col-0;49,8
-002;Col-0;n.d.
-019;sos1;6,5"
-roots <- read.table(text = raw, sep = ";", dec = ",", header = TRUE,
-                    na.strings = "n.d.",
-                    colClasses = c(sample_id = "character"))
-str(roots)
+raw <- "sample_id;genotype;luc_ren
+001;Ler;0,42
+002;Ler;n.d.
+019;abi1-1;0,52"
+reporter <- read.table(text = raw, sep = ";", dec = ",", header = TRUE,
+                       na.strings = "n.d.",
+                       colClasses = c(sample_id = "character"))
+str(reporter)
 # 'data.frame':	3 obs. of  3 variables:
 #  $ sample_id: chr  "001" "002" "019"
-#  $ genotype : chr  "Col-0" "Col-0" "sos1"
-#  $ root_mm  : num  49.8 NA 6.5
+#  $ genotype : chr  "Ler" "Ler" "abi1-1"
+#  $ luc_ren  : num  0.42 NA 0.52
 ```
 
-Leave out `colClasses` and sample `001` becomes the number 1. Leave out `na.strings` and the root lengths become text. Neither gives an error. The [case study](02-data-structures/case-study.qmd) shows how to catch such problems, and what they would have changed.
+Leave out `colClasses` and sample `001` becomes the number 1. Leave out `na.strings` and the ratios become text. Neither gives an error. The [case study](02-data-structures/case-study.qmd) shows how to catch such problems, and what they would have changed.
 
 ## Where this leads
 

@@ -97,7 +97,7 @@ After every import: `str()`. A numeric column shown as `chr` contains a value th
 | `001` became `1` | The ID column was read as numbers; use `colClasses` |
 | `non-numeric argument to binary operator` on a list | Single brackets returned a list; use `[[ ]]` or `$` |
 | `undefined columns selected` | A misspelled column name, or a missing comma in `df[rows, ]` |
-| `object 'root_mm' not found` inside `df[...]` | Write `df$root_mm`, not `root_mm`, inside the brackets |
+| `object 'luc_ren' not found` inside `df[...]` | Write `df$luc_ren`, not `luc_ren`, inside the brackets |
 | `arguments imply differing number of rows` | `data.frame()` columns of different lengths |
 | A factor converted to `1 2 3 2` | `as.numeric()` on a factor gives level codes; convert to text first |
 | An extra column `X` after reading your own CSV | It was written with row names; use `row.names = FALSE` |

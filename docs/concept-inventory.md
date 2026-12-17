@@ -125,7 +125,7 @@ Written in the full module contract and approved by the instructor on 15 Decembe
 
 Question thread: do sample identities survive import, cleaning and export?
 
-Written in the full module contract on 15 December 2026 (B23) and waiting for the instructor's review ([review note](reviews/module-02.md)). Covers the factors, lists, matrices and data frames from legacy L01. Legacy base-plot examples are reduced to one box plot; base graphics are taught in module 05.
+Written in the full module contract on 15 December 2026 (B23) and waiting for the instructor's review ([review note](reviews/module-02.md)). Covers the factors, lists, matrices and data frames from legacy L01. Legacy base-plot examples are reduced to one box plot; base graphics are taught in module 05. On 17 December 2026 the examples were changed to molecular biology (luciferase reporter case study, T-DNA genotyping assignment), keeping every teaching problem.
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|

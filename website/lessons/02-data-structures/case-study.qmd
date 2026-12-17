@@ -1,7 +1,7 @@
 ---
-title: "Case study: is the sos1 mutant more sensitive to salt?"
+title: "Case study: does abi1-1 block ABA induction of a reporter gene?"
 subtitle: "Module 2 · Case study"
-description: "Import a semicolon-separated root-length file with comments, decimal commas and missing values; find and fix duplicated, mistyped and padded sample identities; compare relative root growth; export the cleaned table."
+description: "Import a semicolon-separated luciferase export with comments, decimal commas and missing values; find and fix duplicated, mistyped and padded sample identities; compare the fold induction by ABA; export the cleaned table."
 format:
   live-html:
     theme: cosmo
@@ -21,11 +21,13 @@ This case study takes a realistic file from a colleague through every step of mo
 
 ## The question
 
-*SOS1* (*SALT OVERLY SENSITIVE 1*) encodes a sodium/proton antiporter in the plasma membrane that pumps sodium out of root cells. Plants without a functional *SOS1* accumulate sodium and are known to be hypersensitive to salt. A colleague grew wild-type *Arabidopsis thaliana* (Col-0) and an *sos1* mutant on agar plates with or without 100 mM NaCl, and measured the primary root length of each seedling after 7 days in ImageJ. Six seedlings were sown for each genotype and treatment.
+The plant hormone abscisic acid (ABA) switches on hundreds of genes when water is short. One of them, *RD29B*, is activated through ABA-responsive elements (ABREs) in its promoter, so the *RD29B* promoter fused to firefly luciferase (*LUC*) is a standard reporter of ABA signalling. *ABI1* (*ABA INSENSITIVE 1*) encodes a protein phosphatase that holds the pathway off; the dominant **abi1-1** mutation makes it insensitive to ABA, so the pathway stays off even when ABA is present.
 
-> Is root growth of *sos1* reduced more by salt than root growth of the wild type?
+A colleague isolated mesophyll protoplasts from wild-type *Arabidopsis* of the Landsberg *erecta* accession (**Ler**, the background in which *abi1-1* was found) and from *abi1-1*, transfected them with the *RD29B::LUC* reporter and a *35S::REN* control plasmid (Renilla luciferase, expressed at a constant level), and treated them for 6 hours with 10 µM ABA or a mock solution. Each sample is one transfection; six were made for each genotype and treatment. The luminometer export gives the ratio of firefly to Renilla light, `luc_ren`, which corrects for differences in transfection efficiency and cell number.
 
-Because the two genotypes may differ in root length even without salt, the fair comparison is **relative root length**: the mean under salt divided by the mean under control conditions, for each genotype. The data are invented for this course, but every problem in the file is one you will meet in real exports.
+> Does *abi1-1* block the induction of *RD29B* by ABA?
+
+The two genotypes may differ in reporter activity even without ABA, so the fair comparison is the **fold induction**: the mean ratio with ABA divided by the mean ratio without, for each genotype. The data are invented for this course, but every problem in the file is one you will meet in real exports.
 
 ## Step 1: look at the raw file
 
@@ -34,64 +36,64 @@ The first box creates the file in a project-style folder, exactly as it arrived.
 ```{webr}
 dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
 writeLines(c(
-  "# Root length 7 days after transfer to plates with or without 100 mM NaCl",
-  "# Measured in ImageJ; root_mm in millimetres; n.d. = not determined",
-  "sample_id;genotype;treatment;root_mm",
-  "001;Col-0;control;49,8", "002;Col-0;control;43,0", "003;Col-0;control;46,3",
-  "004;Col-0;control;47,2", "005;Col-0;control;n.d.", "006;Col-0;control;44,6",
-  "007;Col-0;NaCl;38,3", "008;Col-0;NaCl;32,7", "009;Col-0;NaCl;40,1",
-  "009;Col-0;NaCl;40,1", "010;Col-0;NaCl;32,8", "011;Col-0;NaCl;37,6",
-  "012;Col-0;NaCl;41,0", "013;sos1;control;39,1", "014 ;sos1;control;43,0",
-  "015;sos1;control;43,5", "016;SOS1;control;46,2", "017;sos1;control;43,0",
-  "018;sos1;control;34,7", "019;sos1;NaCl;6,5", "020;sos1;NaCl;19,6",
-  "021;sos1;NaCl;13,9", "022;sos1;NaCl;", "023;sos1;NaCl;14,4",
-  "024;sos1;NaCl;19,3"), "data/raw/root_lengths.csv")
-readLines("data/raw/root_lengths.csv", n = 6)
-length(readLines("data/raw/root_lengths.csv"))
+  "# RD29B promoter-luciferase in protoplasts, 6 h after 10 uM ABA or mock",
+  "# luc_ren = firefly / Renilla luminescence; n.d. = not determined",
+  "sample_id;genotype;treatment;luc_ren",
+  "001;Ler;control;0,42", "002;Ler;control;0,38", "003;Ler;control;0,45",
+  "004;Ler;control;0,40", "005;Ler;control;n.d.", "006;Ler;control;0,36",
+  "007;Ler;ABA;4,12", "008;Ler;ABA;3,64", "009;Ler;ABA;4,58",
+  "009;Ler;ABA;4,58", "010;Ler;ABA;3,95", "011;Ler;ABA;4,31",
+  "012;Ler;ABA;4,77", "013;abi1-1;control;0,35", "014 ;abi1-1;control;0,41",
+  "015;abi1-1;control;0,39", "016;ABI1;control;0,44", "017;abi1-1;control;0,37",
+  "018;abi1-1;control;0,33", "019;abi1-1;ABA;0,52", "020;abi1-1;ABA;0,61",
+  "021;abi1-1;ABA;0,58", "022;abi1-1;ABA;", "023;abi1-1;ABA;0,66",
+  "024;abi1-1;ABA;0,55"), "data/raw/luciferase.csv")
+readLines("data/raw/luciferase.csv", n = 6)
+length(readLines("data/raw/luciferase.csv"))
 ```
 
-From these lines: semicolons separate the fields; there is a header after **two comment lines**; decimals use a **comma**; missing values are written `n.d.`; and `sample_id` has leading zeros, so it must stay text. The file has 28 lines: 2 comments, 1 header, and therefore 25 data rows. The design (2 genotypes × 2 treatments × 6 seedlings) predicts 24. Keep that discrepancy in mind.
+From these lines: semicolons separate the fields; there is a header after **two comment lines**; decimals use a **comma**; missing values are written `n.d.`; and `sample_id` has leading zeros, so it must stay text. The file has 28 lines: 2 comments, 1 header, and therefore 25 data rows. The design (2 genotypes × 2 treatments × 6 transfections) predicts 24. Keep that discrepancy in mind.
 
 ## Step 2: import with every setting stated
 
 ```{webr}
-roots <- read.table("data/raw/root_lengths.csv",
-                    sep = ";", dec = ",", header = TRUE,
-                    comment.char = "#", na.strings = c("n.d.", ""),
-                    colClasses = c(sample_id = "character"))
-str(roots)
+reporter <- read.table("data/raw/luciferase.csv",
+                       sep = ";", dec = ",", header = TRUE,
+                       comment.char = "#", na.strings = c("n.d.", ""),
+                       colClasses = c(sample_id = "character"))
+str(reporter)
 ```
 
-`root_mm` is numeric, so every value except the missing ones was read as a number, and `sample_id` kept its zeros. `na.strings` includes `""` for the empty field of sample 022.
+`luc_ren` is numeric, so every value except the missing ones was read as a number, and `sample_id` kept its zeros. `na.strings` includes `""` for the empty field of sample 022.
 
 ## Step 3: check before you trust
 
-**Predict:** if the design is balanced, what should `table(roots$genotype, roots$treatment)` show?
+**Predict:** if the design is balanced, what should `table(reporter$genotype, reporter$treatment)` show?
 
 ```{webr}
-table(roots$genotype, roots$treatment)
+table(reporter$genotype, reporter$treatment)
 ```
 
-Two problems are visible at once. There is a third genotype, `SOS1`, with one seedling. And Col-0 under NaCl has 7 seedlings instead of 6.
+Two problems are visible at once. There is a third genotype, `ABI1`, with one sample. And Ler with ABA has 7 samples instead of 6.
 
-Is `SOS1` just a typing variant of `sos1`? Not necessarily. In *Arabidopsis* nomenclature, upper-case italics name the wild-type gene and lower-case italics the mutant, so `SOS1` could also be someone's way of writing "wild type". Do not decide from the spelling; check a record of the design. Here the colleague's sowing plan lists samples 013–024 as *sos1*, and the seedling in question is sample 016, in the middle of that range:
+Is `ABI1` just a typing variant of `abi1-1`? Not necessarily. In *Arabidopsis* nomenclature, upper-case italics name the wild-type gene and lower-case italics a mutant allele, so `ABI1` could also be someone's way of writing "wild type". Do not decide from the spelling; check a record of the design. Here the colleague's transfection plan lists samples 013–024 as *abi1-1* protoplasts, and the sample in question is 016, in the middle of that range:
 
 ```{webr}
-roots[roots$genotype == "SOS1", ]
+reporter[reporter$genotype == "ABI1", ]
 ```
 
-So it is an *sos1* seedling with a mistyped label. Now check the identifiers:
+So it is an *abi1-1* sample with a mistyped label. Now check the identifiers:
 
 ```{webr}
-roots$sample_id[duplicated(roots$sample_id)]
-roots[roots$sample_id == "009", ]
+reporter$sample_id[duplicated(reporter$sample_id)]
+reporter[reporter$sample_id == "009", ]
 ```
 
-Sample 009 appears twice with identical values: the same row entered twice, not two different seedlings. Now **predict** whether sample `"014"` can be found:
+Sample 009 appears twice with identical values: the same row entered twice, not two different transfections. Now **predict** whether sample `"014"` can be found:
 
 ```{webr}
-"014" %in% roots$sample_id
-roots$sample_id[nchar(roots$sample_id) != 3]
+"014" %in% reporter$sample_id
+reporter$sample_id[nchar(reporter$sample_id) != 3]
 ```
 
 It cannot. Its ID has a trailing space, `"014 "`, invisible in a printed table. A sample sheet or a second measurement file would not match it.
@@ -99,11 +101,11 @@ It cannot. Its ID has a trailing space, `"014 "`, invisible in a printed table. 
 Finally, the missing values:
 
 ```{webr}
-colSums(is.na(roots))
-roots[!complete.cases(roots), ]
+colSums(is.na(reporter))
+reporter[!complete.cases(reporter), ]
 ```
 
-Two seedlings have no root length: 005 (`n.d.` in the file) and 022 (empty field). Nothing else is missing.
+Two samples have no ratio: 005 (`n.d.` in the file) and 022 (empty field). Nothing else is missing.
 
 ## Step 4: clean in code, never in the raw file
 
@@ -111,92 +113,92 @@ Each problem gets one line of code, with a comment saying why. The raw file stay
 
 ```{webr}
 # Trailing space in one ID ("014 ")
-roots$sample_id <- trimws(roots$sample_id)
-# Sample 016 is sos1 according to the sowing plan (013-024); the label was mistyped
-roots$genotype[roots$genotype == "SOS1"] <- "sos1"
+reporter$sample_id <- trimws(reporter$sample_id)
+# Sample 016 is abi1-1 according to the transfection plan (013-024); the label was mistyped
+reporter$genotype[reporter$genotype == "ABI1"] <- "abi1-1"
 # Sample 009 was entered twice with identical values
-roots <- roots[!duplicated(roots), ]
+reporter <- reporter[!duplicated(reporter), ]
 # Categories with the wild type and the control as reference levels
-roots$genotype  <- factor(roots$genotype,  levels = c("Col-0", "sos1"))
-roots$treatment <- factor(roots$treatment, levels = c("control", "NaCl"))
+reporter$genotype  <- factor(reporter$genotype,  levels = c("Ler", "abi1-1"))
+reporter$treatment <- factor(reporter$treatment, levels = c("control", "ABA"))
 ```
 
 Then check again. A cleaning step is only finished when a check confirms it:
 
 ```{webr}
-nrow(roots)
-anyDuplicated(roots$sample_id)
-table(roots$genotype, roots$treatment)
-stopifnot(nrow(roots) == 24, !anyDuplicated(roots$sample_id),
-          all(nchar(roots$sample_id) == 3))
+nrow(reporter)
+anyDuplicated(reporter$sample_id)
+table(reporter$genotype, reporter$treatment)
+stopifnot(nrow(reporter) == 24, !anyDuplicated(reporter$sample_id),
+          all(nchar(reporter$sample_id) == 3))
 ```
 
-24 seedlings, unique three-character IDs, 6 per group. `stopifnot()` stops with an error if any condition is false; at the end of a cleaning script it documents what the cleaned data guarantee. `anyDuplicated()` returns 0 when there are no duplicates, which counts as `FALSE`.
+24 samples, unique three-character IDs, 6 per group. `stopifnot()` stops with an error if any condition is false; at the end of a cleaning script it documents what the cleaned data guarantee. `anyDuplicated()` returns 0 when there are no duplicates, which counts as `FALSE`.
 
-**About the missing values.** Removing the two seedlings with `na.omit()` would be harmless here, because nothing else in their rows is used. But we keep them and use `na.rm = TRUE`, so that the table still shows all 24 seedlings that were planted, and we report the number of measured seedlings per group. Whether the missing roots matter is a biological question: if seedlings died *because* of salt, dropping them would make the salt effect look smaller than it is. The file says only "not determined", so we note it as a limitation.
+**About the missing values.** Removing the two samples with `na.omit()` would be harmless here, because nothing else in their rows is used. But we keep them and use `na.rm = TRUE`, so that the table still shows all 24 transfections that were made, and we report the number of measured samples per group. Whether the missing values matter is a question about the experiment: if a sample was "not determined" because the Renilla signal was too weak, for example because the cells died, dropping it is reasonable; if values above the luminometer's range were also written `n.d.`, dropping them would hide the strongest responses. The file says only "not determined", so we note it as a limitation.
 
 ## Step 5: look at the data
 
-A box plot shows the distribution of root lengths in each group. `root_mm ~ genotype + treatment` means "root length, split by genotype and treatment" (module 5 covers plotting properly).
+A box plot shows the distribution of ratios in each group. `luc_ren ~ genotype + treatment` means "the ratio, split by genotype and treatment" (module 5 covers plotting properly).
 
 ```{webr}
-boxplot(root_mm ~ genotype + treatment, data = roots,
-        ylab = "Primary root length (mm)", xlab = "",
+boxplot(luc_ren ~ genotype + treatment, data = reporter,
+        ylab = "Firefly / Renilla luminescence", xlab = "",
         col = c("grey90", "tan"))
 ```
 
-Without salt the two genotypes look similar. With salt, both are shorter, but *sos1* much more so.
+Without ABA the two genotypes look similar. With ABA, the reporter is strongly induced in Ler and only slightly in *abi1-1*.
 
 ## Step 6: answer the question
 
-Compute the mean and the number of measured seedlings for each group, using the logical indexing from module 1 on the columns of the data frame:
+Compute the mean and the number of measured samples for each group, using the logical indexing from module 1 on the columns of the data frame:
 
 ```{webr}
-col_ctrl  <- roots$root_mm[roots$genotype == "Col-0" & roots$treatment == "control"]
-col_salt  <- roots$root_mm[roots$genotype == "Col-0" & roots$treatment == "NaCl"]
-sos_ctrl  <- roots$root_mm[roots$genotype == "sos1"  & roots$treatment == "control"]
-sos_salt  <- roots$root_mm[roots$genotype == "sos1"  & roots$treatment == "NaCl"]
+ler_ctrl <- reporter$luc_ren[reporter$genotype == "Ler"    & reporter$treatment == "control"]
+ler_aba  <- reporter$luc_ren[reporter$genotype == "Ler"    & reporter$treatment == "ABA"]
+abi_ctrl <- reporter$luc_ren[reporter$genotype == "abi1-1" & reporter$treatment == "control"]
+abi_aba  <- reporter$luc_ren[reporter$genotype == "abi1-1" & reporter$treatment == "ABA"]
 
-means <- c(col_ctrl = mean(col_ctrl, na.rm = TRUE), col_salt = mean(col_salt, na.rm = TRUE),
-           sos_ctrl = mean(sos_ctrl, na.rm = TRUE), sos_salt = mean(sos_salt, na.rm = TRUE))
-n <- c(col_ctrl = sum(!is.na(col_ctrl)), col_salt = sum(!is.na(col_salt)),
-       sos_ctrl = sum(!is.na(sos_ctrl)), sos_salt = sum(!is.na(sos_salt)))
-round(means, 1)
+means <- c(ler_ctrl = mean(ler_ctrl, na.rm = TRUE), ler_aba = mean(ler_aba, na.rm = TRUE),
+           abi_ctrl = mean(abi_ctrl, na.rm = TRUE), abi_aba = mean(abi_aba, na.rm = TRUE))
+n <- c(ler_ctrl = sum(!is.na(ler_ctrl)), ler_aba = sum(!is.na(ler_aba)),
+       abi_ctrl = sum(!is.na(abi_ctrl)), abi_aba = sum(!is.na(abi_aba)))
+round(means, 2)
 n
 ```
 
 Writing the same line four times is tedious and error-prone. Module 3 replaces it with a function, and module 4 with a single grouped summary. The result is the same.
 
-**Predict** the relative root length for each genotype from the means above, then check:
+**Predict** the fold induction for each genotype from the means above, then check:
 
 ```{webr}
-relative <- c(Col0 = means[["col_salt"]] / means[["col_ctrl"]],
-              sos1 = means[["sos_salt"]] / means[["sos_ctrl"]])
-round(relative, 2)
+induction <- c(Ler  = means[["ler_aba"]] / means[["ler_ctrl"]],
+               abi1 = means[["abi_aba"]] / means[["abi_ctrl"]])
+round(induction, 1)
 ```
 
-Under 100 mM NaCl, wild-type roots reached 80% of their control length, *sos1* roots only 35%. Salt reduced root growth in both genotypes, and much more strongly in the mutant, as expected for a plant that cannot export sodium from its roots.
+ABA induced the reporter about 10.5-fold in wild-type protoplasts, but only 1.5-fold in *abi1-1*. The mutation almost completely blocks the response, as expected for a phosphatase that keeps the pathway switched off.
 
-`order()` shows which individual seedlings had the shortest roots:
+`order()` shows which individual samples had the highest ratios:
 
 ```{webr}
-head(roots[order(roots$root_mm), ], 4)
+head(reporter[order(reporter$luc_ren, decreasing = TRUE), ], 4)
 ```
 
-All four are *sos1* on salt. The missing values are sorted to the end.
+All four are Ler with ABA. The missing values are sorted to the end.
 
 ## Step 7: what would the uncorrected problems have changed?
 
 Each problem seems small. **Predict** which group mean each one would have changed, and in which direction, then check:
 
 ```{webr}
-# Without fixing the label: seedling 016 is not counted as sos1
-round(mean(c(39.1, 43.0, 43.5, 43.0, 34.7)), 2)
-# Without removing the duplicate: seedling 009 counts twice
-round(mean(c(col_salt, 40.1), na.rm = TRUE), 2)
+# Without fixing the label: sample 016 is not counted as abi1-1
+round(mean(c(0.35, 0.41, 0.39, 0.37, 0.33)), 3)
+# Without removing the duplicate: sample 009 counts twice
+round(mean(c(ler_aba, 4.58), na.rm = TRUE), 3)
 ```
 
-The *sos1* control mean would drop from 41.58 to 40.66 mm, and the Col-0 salt mean would rise from 37.08 to 37.51 mm, with n wrongly reported as 7. Neither changes the conclusion here, but both are silent: no error, no warning. In a larger data set, or with a smaller effect, the same mistakes change results. The trailing space would have no effect on these means, but sample 014 would disappear the moment this table is joined with any other, for example the seed-batch sheet.
+The *abi1-1* control mean would drop from 0.382 to 0.370, and the Ler ABA mean would rise from 4.228 to 4.279, with n wrongly reported as 7. Neither changes the conclusion here, but both are silent: no error, no warning. In a larger data set, or with a smaller effect, the same mistakes change results. The trailing space would have no effect on these means, but sample 014 would disappear the moment this table is joined with any other, for example the sheet of plasmid batches.
 
 ## Step 8: write the cleaned data
 
@@ -204,37 +206,37 @@ Write the cleaned table to `data/derived/`, both as a text file for people and o
 
 ```{webr}
 dir.create("data/derived", showWarnings = FALSE)
-write.csv(roots, "data/derived/root_lengths_clean.csv", row.names = FALSE)
-saveRDS(roots, "data/derived/root_lengths_clean.rds")
+write.csv(reporter, "data/derived/luciferase_clean.csv", row.names = FALSE)
+saveRDS(reporter, "data/derived/luciferase_clean.rds")
 
-from_csv <- read.csv("data/derived/root_lengths_clean.csv",
+from_csv <- read.csv("data/derived/luciferase_clean.csv",
                      colClasses = c(sample_id = "character"))
-from_rds <- readRDS("data/derived/root_lengths_clean.rds")
-identical(from_csv$sample_id, roots$sample_id)
+from_rds <- readRDS("data/derived/luciferase_clean.rds")
+identical(from_csv$sample_id, reporter$sample_id)
 class(from_csv$genotype)
-identical(from_rds, roots)
+identical(from_rds, reporter)
 ```
 
 The CSV keeps the IDs because we stated `colClasses` when reading it back, but the factors came back as plain text: their levels and order must be set again by whoever reads the file. The RDS file returns exactly the object we saved.
 
 ## What to report
 
-> Six seedlings were sown per genotype and treatment; two (one Col-0 control, one *sos1* on NaCl) could not be measured and are excluded from the means. On 100 mM NaCl, mean root length was 37.1 mm for Col-0 (n = 6) and 14.7 mm for *sos1* (n = 5), compared with 46.2 mm (n = 5) and 41.6 mm (n = 6) without salt. Relative root length under salt was 0.80 for Col-0 and 0.35 for *sos1*. Before analysis, one duplicated record (sample 009), one mislabelled genotype (sample 016, corrected from the sowing plan) and one identifier with a trailing space were corrected in code; the raw file is unchanged.
+> Six transfections were made per genotype and treatment; two (one Ler control, one *abi1-1* with ABA) gave no usable ratio and are excluded from the means. With 10 µM ABA, the mean firefly/Renilla ratio was 4.23 for Ler (n = 6) and 0.58 for *abi1-1* (n = 5), compared with 0.40 (n = 5) and 0.38 (n = 6) without ABA. ABA therefore induced the *RD29B* reporter 10.5-fold in Ler and 1.5-fold in *abi1-1*. Before analysis, one duplicated record (sample 009), one mislabelled genotype (sample 016, corrected from the transfection plan) and one identifier with a trailing space were corrected in code; the raw file is unchanged.
 
-The last sentence belongs in your methods or lab notes. One more point for the methods: seedlings on the same plate share its medium and conditions. If each genotype and treatment grew on a single plate, the plate, not the seedling, is the independent replicate, and six seedlings are not six replicates. Module 8 returns to this. A reader can only trust a result whose cleaning steps are visible. Whether the difference between genotypes is larger than expected by chance needs a statistical model with an interaction term, which is the subject of module 8.
+The last sentence belongs in your methods or lab notes. One more point for the methods: transfections made from the same protoplast preparation share its cells and its quality. If all six transfections of a genotype came from one preparation, the preparation, not the transfection, is the independent replicate, and six transfections are not six replicates. Module 8 returns to this. A reader can only trust a result whose cleaning steps are visible. Whether the difference between genotypes is larger than expected by chance needs a statistical model with an interaction term, which is the subject of module 8.
 
 ## Check yourself
 
 ::: {.callout-tip collapse="true"}
 ## Which single check revealed two of the three identity problems?
 
-`table(roots$genotype, roots$treatment)`. The unexpected `SOS1` row showed the label problem, and the count of 7 showed the duplicate. Tabulating the design is one of the cheapest and most effective checks after any import.
+`table(reporter$genotype, reporter$treatment)`. The unexpected `ABI1` row showed the label problem, and the count of 7 showed the duplicate. Tabulating the design is one of the cheapest and most effective checks after any import.
 :::
 
 ::: {.callout-tip collapse="true"}
-## Why was `duplicated(roots)` safe for removing the duplicate, but `duplicated(roots$sample_id)` would not be?
+## Why was `duplicated(reporter)` safe for removing the duplicate, but `duplicated(reporter$sample_id)` would not be?
 
-`duplicated(roots)` marks a row only if **every** column is identical to an earlier row, so it removes true double entries. `duplicated(roots$sample_id)` marks any repeated ID, even if the two rows have different measurements. Those would be two different seedlings given the same ID, or a corrected re-measurement, and you would need to find out which before removing anything.
+`duplicated(reporter)` marks a row only if **every** column is identical to an earlier row, so it removes true double entries. `duplicated(reporter$sample_id)` marks any repeated ID, even if the two rows have different measurements. Those would be two different transfections given the same ID, or a repeated measurement, and you would need to find out which before removing anything.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -243,4 +245,4 @@ The last sentence belongs in your methods or lab notes. One more point for the m
 The fixes would be invisible and unrepeatable. Nobody, including you in six months, could tell what was changed, and if the colleague sends an updated file, you would have to repeat the edits by hand. Saving from a spreadsheet can also change the file itself, for example the delimiter, the decimal mark or the IDs.
 :::
 
-Next, do the [assignment](assignment.qmd), which applies the same steps to a seed germination screen.
+Next, do the [assignment](assignment.qmd), which applies the same steps to PCR genotyping of T-DNA mutant families.

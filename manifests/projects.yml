@@ -10,7 +10,7 @@ projects:
       - data/growth.tsv
       - scripts/check_setup.R
       - scripts/explore.R
-  - id: seed-germination
+  - id: tdna-genotyping
     version: 0.1.0
     files:
       - README.md
@@ -18,8 +18,8 @@ projects:
       - AGENTS.md
       - .gitignore
       - data/README.md
-      - data/raw/plate_layout.tsv
-      - data/raw/germination_counts.csv
+      - data/raw/families.tsv
+      - data/raw/pcr_scores.csv
       - scripts/check_setup.R
   - id: cpg-islands
     version: 0.1.0
