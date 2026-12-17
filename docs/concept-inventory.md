@@ -76,6 +76,7 @@ The course has a **core track** of 12 taught modules and an **extension track** 
 | E7 | `how-r-works` | Environments, scoping, S3 and S4 classes, lazy evaluation | L09 (S4) |
 | E8 | `large-data` | Large tables with Arrow, DuckDB or data.table; profiling | new |
 | E9 | `advanced-shiny` | Modules, testing and Shinylive deployment | new |
+| E10 | `single-cell` | Single-cell RNA-seq with SingleCellExperiment, scater and scran | new |
 
 The instructor approved this order on 14 December 2026. The capstone defense is a separate session after module 12. Extension modules E1, E2 and E4 are written first.
 
@@ -278,6 +279,8 @@ Built 17 December 2026 ([review note](reviews/module-07.md)). Question thread: h
 
 Question thread: is the observed difference larger than replicate-to-replicate variation, and how should it be reported?
 
+Planned on 17 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules-8-12.md)): molecular examples (qPCR, the module 2 reporter, per-gene tests on an expression matrix) and a real single-cell RNA-seq subset as the multivariate case (normalisation, scaling, PCA, distances, clustering, marker heatmaps).
+
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
 | Experimental design: unit of observation, biological vs technical replicates, pairing, confounding | R | ✓ | L06 | |
@@ -361,6 +364,8 @@ Question thread: how do you turn tested assembly-statistics functions into somet
 
 Question thread: how does a filter in the interface change the assembly statistics, and how do you know the number shown is right?
 
+Planned on 17 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules-8-12.md)): the app becomes a single-cell explorer built on the module 8 data (gene choice, expression on the cluster map and per cluster, filters, download); the question thread will change with it.
+
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
 | App structure: UI, server, `shinyApp`; running locally | W | ◐ | — | |
@@ -397,6 +402,7 @@ Extension modules follow the same contract as core modules, but they are self-pa
 | E4 `git-collaboration` | GitHub, SSH keys, remotes, branches, merge conflicts, pull requests, code review, issues, GitHub Actions for tests | — |
 | E5 `workflows` | Dependency graphs, targets, caching and invalidation; when a pipeline tool (Snakemake, Nextflow) is better | — |
 | E6 `functional-programming` | purrr `map` family, anonymous functions, list-columns, nested data, safely and possibly | L03 |
+| E10 `single-cell` | `SingleCellExperiment` structure (assays, `colData`, `rowData`, reduced dimensions); QC metrics (library size, detected genes, mitochondrial or plastid fraction, doublets); normalisation and log counts; highly variable genes; PCA; graph-based clustering; UMAP and t-SNE (aware: what distances do not mean); marker genes and cell-type annotation; pseudobulk differential expression and why cells are not replicates | new |
 | E7 `how-r-works` | Environments and scoping in depth, copy-on-modify, S3 classes and generics, S4 classes, lazy evaluation, tidy evaluation basics | L09 |
 | E8 `large-data` | Memory, profiling, data.table vs dplyr, Arrow and DuckDB for larger-than-memory data | — |
 | E9 `advanced-shiny` | Shiny modules, `bindCache`, testing with shinytest2, Shinylive export | — |
