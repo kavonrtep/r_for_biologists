@@ -727,14 +727,14 @@ This is convenient when you fit the same model to many genes and want a table of
 In a Quarto report (module 6), compute every number in a chunk and put it into the text with inline code, so that the sentence changes when the data change:
 
 ````markdown
-```{r}
+```{{r}}
 tt <- t.test(dct ~ treatment, data = plant_means)
 diff <- unname(tt$estimate[1] - tt$estimate[2])
 ```
 
-Heat lowered ΔCt by `r round(diff, 2)` cycles
-(95% CI `r round(tt$conf.int[1], 2)` to `r round(tt$conf.int[2], 2)`;
-Welch t-test, p = `r signif(tt$p.value, 2)`; n = 4 plants per treatment,
+Heat lowered ΔCt by `r knitr::inline_expr("round(diff, 2)")` cycles
+(95% CI `r knitr::inline_expr("round(tt$conf.int[1], 2)")` to `r knitr::inline_expr("round(tt$conf.int[2], 2)")`;
+Welch t-test, p = `r knitr::inline_expr("signif(tt$p.value, 2)")`; n = 4 plants per treatment,
 each the mean of 3 technical wells).
 ````
 

@@ -135,7 +135,7 @@ ggplot2::ggsave("plant-visits.png", plot = figure, width = 6, height = 3, dpi = 
 
 The `data` argument on the line layer limits it to plants with both observations. `group = plant` connects observations within a plant. Predict what a line grouped by habitat would connect and explain why it could be misleading. `scale_x_continuous()` chooses which tick marks to label. It leaves the observations at their recorded days.
 
-**Manual check.** Expect nine points and four connecting lines. In the shade panel at day 0, identify the single point at 7 cm with no line. Write a caption that states how many plants were followed, the two scheduled visits per plant, and the missing follow-up. Explain how that missing follow-up limits interpretation of a change in the habitat's mean. [Report individual changes](08-statistics-reporting.qmd#report-the-visit-study)
+**Manual check.** Expect nine points and four connecting lines. In the shade panel at day 0, identify the single point at 7 cm with no line. Write a caption that states how many plants were followed, the two scheduled visits per plant, and the missing follow-up. Explain how that missing follow-up limits interpretation of a change in the habitat's mean.
 
 ![Heights on days 0 and 7, split into shade and sun panels. Each plant with both observations has a connecting line. The shade panel has one unpaired day-0 point at 7 cm.](../assets/plant-visits/plant-visits.png){#fig-plant-visits fig-alt="Five plants measured on days 0 and 7. Four lines join complete pairs, and the shade panel has one unpaired point at day 0."}
 

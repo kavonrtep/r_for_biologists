@@ -283,11 +283,15 @@ Clustering always returns clusters. They need biological support.
 ```{r}
 #| echo: false
 #| fig-width: 10
-#| fig-height: 5
+#| fig-height: 4.2
 markers <- c("SMB", "BRN1", "COBL9", "EXPA7", "GL2", "WER", "MYB36", "CASP1", "SCR", "WOX5")
-heatmap(lx[, markers], scale = "column", labRow = NA, RowSideColors = cell_colour[cells$lineage],
-        col = hcl.colors(30, "Blues 3", rev = TRUE), margins = c(6, 2))
+types <- c("rootcap", "epidermis", "cortex", "endodermis")
+means <- t(sapply(types, function(t) colMeans(lx[cells$lineage == t, markers])))
+heatmap(means, scale = "column", Rowv = NA, col = hcl.colors(30, "Blues 3", rev = TRUE),
+        margins = c(6, 9), cexRow = 1.5, cexCol = 1.4)
 ```
+
+Mean normalised expression per cell type, scaled per gene. Single cells are sparse: most cells have 0 reads of most markers, so average or cluster before you look.
 
 ## Reading a PCA
 
