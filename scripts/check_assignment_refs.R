@@ -48,3 +48,19 @@ in_copy("plastid-ddpcr", function() {
   stopifnot(identical(unname(change[c("C24", "Col-0", "Cvi-0", "Ler-0")]), c(-681, -465, -59, -607)))
 })
 cat("Module 6 reference: 3 wells excluded; Col-0 at 14 days 1090 copies; change to 28 days -681, -465, -59 (Cvi-0), -607.\n")
+
+in_copy("root-cells", function() {
+  env <- new.env()
+  invisible(capture.output(sys.source(file.path(fixtures, "root_cells.R"), envir = env)))
+  with(env, {
+    stopifnot(sum(removed_by_lineage) == 109, ncol(counts) == 1871,
+              isTRUE(all.equal(round(100 * variance_explained[1:2], 1), c(15.5, 9.5))),
+              length(marker_ids) == 18, all(marker_tests$fdr < 0.05),
+              all(file.exists(c("results/clusters.csv", "results/marker_tests.csv", "results/pca_clusters.png"))))
+    # Clean clusters: root cap, endodermis, phloem and xylem.
+    stopifnot(agreement["1", "rootcap"] == 185, agreement["4", "endodermis"] == 197,
+              agreement["8", "phloem"] == 134, agreement["9", "xylem"] == 82)
+  })
+})
+cat("Module 8 reference: 109 cells removed at 5% mitochondrial; 1871 kept; PC1 15.5%, PC2 9.5%; 18 markers pass FDR 5%.\n")
+

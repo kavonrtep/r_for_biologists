@@ -67,6 +67,18 @@ projects:
       - samples.csv
       - summary.csv
       - scripts/check_setup.R
+  - id: root-cells
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/root_counts.rds
+      - data/root_cells.csv
+      - data/root_genes.csv
+      - scripts/check_setup.R
   - id: variant-report
     version: 0.1.0
     files:

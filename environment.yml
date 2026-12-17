@@ -16,6 +16,8 @@ dependencies:
   - r-ggplot2
   - r-patchwork
   - r-pheatmap
+  - r-matrix
+  - r-broom
   - r-forcats
   - r-optparse
   - r-renv
