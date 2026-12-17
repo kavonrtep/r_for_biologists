@@ -1,143 +1,97 @@
 ---
 aliases:
   - 06-statistics-reporting.html
-title: Report a paired effect
-engine: markdown
+  - 08-statistics-several-variables.html
+  - 09-complex-analysis.html
+title: "Statistics and exploratory multivariate analysis"
 lesson_id: statistics-reporting
-description: Calculate a paired effect and document the unit of replication.
-minutes: 30
+description: "Decide what the experimental unit is; describe data; understand standard errors, confidence intervals and p-values by simulation; run t-tests, paired tests, rank tests and tests for counts; fit linear models with factors and check them; correct thousands of tests with the false discovery rate; and explore expression data with normalisation, distances, clustering, heatmaps and PCA."
+minutes: 270
+module: true
 prerequisites:
-- visualization
+  - visualization
+  - agentic-development
 objectives:
-  - Match plant measurements by identifier and calculate a mean within-plant change.
-  - Render a Quarto report whose table and interpretation use the same calculation.
-  - Distinguish the unit of replication from the number of measurements.
-  - Check how a plant influences an effect estimate and interpret adjusted p-values.
-status: draft
+  - Identify the experimental unit, average technical replicates, and recognise pairing, blocking and confounding.
+  - Describe a sample, and explain standard errors, confidence intervals and p-values with simulations.
+  - Choose and run a t-test, a paired test, a rank test or a test for counts, and report the effect with its interval.
+  - Read the coefficients of a linear model with two factors and an interaction, set the reference level, and check the residuals.
+  - Correct thousands of tests with the false discovery rate and read a p-value histogram.
+  - Normalise an expression matrix, cluster it, draw a heatmap, and read a PCA, including one that shows a batch effect.
+status: review
 ---
 
-Four plants were measured twice. Heights are in centimetres. Use the same plant as its own baseline and report the mean change across plants.
+**Is a difference larger than the variation between replicates, how large is it, and what is the strongest pattern in data with thousands of genes?** Every experiment ends with numbers that vary: Ct values from replicate plants, luminescence from seedlings, reads in 20,000 genes, molecules in thousands of single cells. This module gives you the statistics to compare groups honestly and the multivariate tools to explore expression data. Its examples come from qPCR, reporter assays, RNA-seq and real single-cell RNA-seq of the *Arabidopsis* root tip.
 
-## Decide what the estimate describes
+You need [module 5](05-visualization.qmd) for plots and [module 7](07-agentic-development.qmd) for the agent work in the assignment. The Concepts guide, the practice and the case study run R in your browser; the assignment runs on the course server.
 
-Imagine recording two heights for each plant a week apart. You have eight measurements on four plants. To estimate typical growth, calculate the change **within each plant**, then average the four changes. The independent unit in this example is a plant. Reporting eight independent plants would exaggerate the amount of information collected. In a paired design the identity of the partner matters even when the arithmetic gives a plausible mean.
+## Parts of this module
 
-```r
-change_cm <- c(A = 2, B = 1, C = 3, D = 2)
-c(plants = length(change_cm), mean_cm = mean(change_cm),
-  smallest_cm = min(change_cm), largest_cm = max(change_cm))
-# plants 4, mean 2 cm, range 1 to 3 cm
-```
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](08-statistics-reporting/concepts.qmd)**
 
-The mean describes the centre of the changes. The range describes the observed variation between plants. If you also measured a fifth plant that shrank, which quantity could reveal that some plants shrank even if the average stayed positive? Now consider how you would recover these four changes from two files with different row orders.
+The experimental unit, description, simulation, standard errors and intervals, tests, paired designs, counts, linear models and diagnostics, correlation, many tests, normalisation, distances, clustering, heatmaps, PCA and reporting. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/statistics-checks.qmd)**
 
-## Build the report from the calculation
+Seventeen browser exercises with instant feedback, from counting the replicates to reading a PCA, plus local tasks. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](08-statistics-reporting/case-study.qmd)**
 
-A Quarto document stores narrative, executable code, and rendering settings in a `.qmd` file. The YAML header selects the output format. An R chunk runs during rendering and contributes its output to the document. For a minimal report, save the following as `change.qmd` and render it from Positron. Change the third value from 3 to 7, predict the new mean, and render again. Both the table and sentence should use the revised data.
+Which genes respond to heat? An RNA-seq experiment whose libraries were made in two batches: the PCA shows the batch first, and a model that includes it finds more heat genes. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](08-statistics-reporting/assignment.qmd)**
 
-````markdown
----
-title: "Height change across four plants"
-format: html
----
+Cell types in the root tip: real single-cell data. You check the data and write the tests, OpenCode implements the clustering, and you name the clusters from marker genes. About 2 hours.
+:::
+::: {}
+**5 · [Summary](08-statistics-reporting/summary.qmd)**
 
-```{r}
-change_cm <- c(A = 2, B = 1, C = 3, D = 2)
-knitr::kable(data.frame(plant = names(change_cm), change_cm = unname(change_cm)))
-```
+Cheat sheet, a checklist for every statistical result, messages to recognise, and a self-check list.
+:::
+::: {}
+**6 · [Slides](08-statistics-reporting/slides.qmd)**
 
-The mean change was `r mean(change_cm)` cm across `r length(change_cm)` plants.
-````
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
 
-Use the worked example next to replace the four precomputed differences with changes calculated from the original observations. That makes the pairing decision visible to a reader.
+## Your week
 
-## Worked example
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](08-statistics-reporting/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
+| **In class** | Clone the `08-root-cells` repository and run its setup check; questions on module 7 (10 min). Key ideas with the [slides](08-statistics-reporting/slides.qmd): predict, then discuss (35 min). [Practice exercises](../exercises/statistics-checks.qmd) on your own (15 min). [Case study](08-statistics-reporting/case-study.qmd) in pairs (20 min). Discussion: what would you check in an agent's statistics? (10 min) | 90 min |
+| **After class** | Finish the **core** [practice exercises](../exercises/statistics-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](08-statistics-reporting/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](08-statistics-reporting/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
-```r
-before <- c(A = 5, B = 6, C = 8, D = 4)
-after <- c(C = 11, D = 6, A = 7, B = 7)
-stopifnot(!anyDuplicated(names(before)), !anyDuplicated(names(after)),
-          setequal(names(before), names(after)))
-delta <- unname(after[names(before)] - before)
-stopifnot(identical(delta, c(2, 1, 3, 2)))
-mean(delta)
-# [1] 2
-```
+## A first look
 
-## Manual practice
-
-Predict the change for plant C before running the example. Then try subtracting the two vectors in file order with `unname(after) - unname(before)`. Calculate the mean and standard deviation both ways. Both means should be 2 cm. Which individual changes are wrong when labels are ignored? Explain why the two means still agree.
-
-## Review the reasoning
-
-Inspect a proposed claim that the treatment caused the change. List a design detail you would need to distinguish treatment from a time effect.
-
-## Check how much one plant influences the estimate
-
-For the four matched differences above, the model `delta ~ 1` fits a single mean. A **residual** is the observed change minus the fitted mean. Inspect residuals by plant ID so you can trace an unusual value back to its measurements.
+The first question of every analysis: what is *n*? Four control and four heat-treated plants were each measured in three qPCR wells. The same data give two very different p-values, depending on what is treated as a replicate.
 
 ```r
-model <- lm(delta ~ 1)
-fit_check <- data.frame(plant = names(before), change_cm = delta,
-                        fitted_cm = fitted(model), residual_cm = residuals(model))
-fit_check
-# Fitted change: 2 cm for every plant. Residuals for A to D: 0, -1, 1, 0 cm.
-stopifnot(isTRUE(all.equal(unname(residuals(model)), c(0, -1, 1, 0))))
+set.seed(7)
+plant_effect <- rnorm(8, mean = 0, sd = 0.5)
+qpcr <- data.frame(plant = rep(sprintf("P%d", 1:8), each = 3),
+                   treatment = rep(c("control", "heat"), each = 12))
+qpcr$dct <- round(6 + ifelse(qpcr$treatment == "heat", -0.5, 0) +
+                  plant_effect[as.integer(factor(qpcr$plant))] + rnorm(24, 0, 0.12), 2)
 
-sensitivity <- delta
-sensitivity[4] <- 10
-c(all_plants = mean(sensitivity), without_D = mean(sensitivity[-4]))
-# 4 cm from all four plants and 2 cm from the first three.
+# 24 wells, as if each were an independent plant:
+t.test(dct ~ treatment, data = qpcr)$p.value
+# [1] 0.005628795
+
+# 8 plants, each the mean of its 3 wells: the real replicates.
+plant_means <- aggregate(dct ~ plant + treatment, data = qpcr, FUN = mean)
+t.test(dct ~ treatment, data = plant_means)$p.value
+# [1] 0.1588409
 ```
 
-The 10 cm difference represents a deliberately altered measurement for a sensitivity check. In a real study, check the source record and units before deciding how to handle an unusual value. Report how much the result depends on it. If two plants share a pot and the pot receives the treatment, the design must account for the pot. Looking at residuals alone cannot establish that the plants were sampled independently.
+Heat was applied to plants, not to wells, so only the second test answers the question, and it says the evidence is weak.
 
-Use `t.test(delta)$conf.int` to inspect the 95% confidence interval for the mean difference under the one-sample t model. The estimate is 2 cm. The interval is approximately 0.70 to 3.30 cm. The model assumes independent differences and normally distributed differences for exact small-sample inference. Four observations give little evidence about that distribution. In the simulated visit report, describe the observed change and its variability and explain what design would support a treatment comparison.
+## Where this leads
 
-## Adjust a family of tests together
-
-If you test several predefined outcomes in the same study, read their p-values together. These four invented p-values are for a planned comparison of height, leaf width, leaf count, and mass. In settings where its assumptions hold, the Benjamini–Hochberg method targets the expected proportion of false discoveries among the findings called significant. [R documentation for p.adjust](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html)
-
-```r
-p <- c(height = 0.005, leaf_width = 0.020, leaf_count = 0.040, mass = 0.200)
-adjusted <- p.adjust(p, method = "BH")
-round(adjusted, 3)
-# height 0.020, leaf_width 0.040, leaf_count 0.053, mass 0.200
-stopifnot(sum(p < 0.05) == 3, sum(adjusted < 0.05) == 2)
-```
-
-**Manual check.** Identify the outcome that crosses the reporting threshold only before adjustment. Explain why keeping all four hypotheses in the calculation matters. For a finding you report, include the estimated effect and its units alongside the adjusted p-value. [Apply this to a count table in module 9](08-statistics-several-variables.qmd#audit-an-expression-count-workflow)
-
-## Apply it
-
-Write a Quarto report with one small table, the estimate and units, the number of independent plants, and a limitation. Include plant IDs and both heights so a reader can reproduce each difference. Render it in a clean session. For a project with dependencies, capture versions using renv.
-
-### Tutor option
-
-After rendering your report, ask why pairing can change the standard deviation even when the mean is unchanged. For an independent check, sort the before and after values by plant ID yourself, then compare the four differences with the report table. Keep your conclusion in your own words.
-
-## Report the visit study
-
-Use the validated visit CSV and the figure from module 5. Match by plant before subtracting. With the provided table, an `NA` in either visit carries through to the plant's difference. Keep the incomplete plant in the table so the report can state how many plants contributed to the paired estimate. [Prepare the data](05-visualization.qmd#plot-the-same-plants-across-visits) · [Plot the visits](05-visualization.qmd#plot-the-same-plants-across-visits) · [The visit project of module 6](06-reproducible-projects/case-study.qmd), which rebuilds the table, the figure and a report from the raw files
-
-```{.r}
-visits <- read.csv("plant-visits-long.csv", colClasses = c(plant = "character"))
-stopifnot(!anyDuplicated(visits[c("plant", "day")]))
-baseline <- subset(visits, day == 0, select = c(plant, cm))
-followup <- subset(visits, day == 7, select = c(plant, cm))
-pairs <- merge(baseline, followup, by = "plant", suffixes = c("_day0", "_day7"), all = TRUE)
-pairs$change_cm <- pairs$cm_day7 - pairs$cm_day0
-pairs
-c(plants = nrow(pairs), complete = sum(!is.na(pairs$change_cm)),
-  mean_change_cm = mean(pairs$change_cm, na.rm = TRUE))
-```
-
-**Manual check.** Predict the difference for one plant and confirm it using its two recorded heights. Find the plant with no calculated change. The mean paired change is 2 cm across four complete plants out of five. Compare it with the difference of the two visits’ available-case means. Write down who contributes to each mean before deciding which result answers the paired question.
-
-In your Quarto report, use the code above to reproduce the five-row table. Include the figure and mention that P05 lacks a follow-up height. Report the mean change in centimetres, the number of complete plants, and one limitation. Explain why this observational example with invented data cannot isolate a habitat effect. Convert your report into a clean-session check by rendering it again from a terminal in the project directory.
-
-## Start a capstone specification
-
-Choose a question you can answer with a small data set and a result you can verify by hand. Record the input source, the unit of observation, the desired output, one failure case, and the command a reviewer will run. If you choose the growth data, draft a report that compares two threshold rules and plans a check of one culture by hand. [Growth report](../projects/growth-report.qmd) · [Capstone briefs](../projects/capstones.qmd)
-
-Original lecture material · [Quarto reporting](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/rmarkdown_quarto.html) · [Sample alignment in an expression analysis](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html)
+[Module 9](09-sequence-analysis.qmd) starts the Bioconductor modules with biological sequences. The tests and corrections of this module return in every genomic analysis: the RNA-seq extension (E1) replaces the t-tests of the case study with DESeq2's count model, and the single-cell extension (E10) analyses the root cells of the assignment with Bioconductor's tools, which separate the cell types of the stele. In the Shiny module (12) you build an explorer for the same root cells. Every capstone project that compares groups needs this module's checklist.

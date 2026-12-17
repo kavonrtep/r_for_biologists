@@ -43,7 +43,7 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 
 | Module | Topic | Current material |
 |---|---|---|
-| 8 | Statistics and exploratory multivariate analysis | First draft: [Report a paired effect](lessons/08-statistics-reporting.qmd) and [Audit a multivariate analysis](lessons/08-statistics-several-variables.qmd) |
+| 8 | Statistics and exploratory multivariate analysis | **Full module:** [Statistics and exploratory multivariate analysis](lessons/08-statistics-reporting.qmd) |
 
 ### Bioinformatics
 
@@ -71,7 +71,7 @@ Take these after the core modules, or earlier when your capstone needs them. The
 
 | Module | Topic |
 |---|---|
-| E1 | Differential expression with DESeq2. An optional example is already in [Audit a multivariate analysis](lessons/08-statistics-several-variables.qmd#audit-an-expression-count-workflow). |
+| E1 | Differential expression with DESeq2. A small worked example is already in the [course repository](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/plant-counts). |
 | E2 | Phylogenetic trees with ape, treeio and ggtree |
 | E3 | Genome tracks and genomic visualisation |
 | E4 | Collaboration with GitHub: branches, pull requests, continuous integration |
@@ -80,6 +80,7 @@ Take these after the core modules, or earlier when your capstone needs them. The
 | E7 | How R works: environments, classes, evaluation |
 | E8 | Working with large data |
 | E9 | Advanced Shiny |
+| E10 | Single-cell RNA-seq with Bioconductor |
 
 ## Projects you will build
 

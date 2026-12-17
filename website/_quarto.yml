@@ -137,7 +137,21 @@ website:
                 href: lessons/07-agentic-development/slides.qmd
       - section: Statistics
         contents:
-          - auto: "lessons/*08-*.qmd"
+          - section: "Statistics and exploratory multivariate analysis"
+            href: lessons/08-statistics-reporting.qmd
+            contents:
+              - text: Concepts
+                href: lessons/08-statistics-reporting/concepts.qmd
+              - text: Practice
+                href: exercises/statistics-checks.qmd
+              - text: Case study
+                href: lessons/08-statistics-reporting/case-study.qmd
+              - text: Assignment
+                href: lessons/08-statistics-reporting/assignment.qmd
+              - text: Summary
+                href: lessons/08-statistics-reporting/summary.qmd
+              - text: Slides
+                href: lessons/08-statistics-reporting/slides.qmd
       - section: Bioinformatics
         contents:
           - auto: "lessons/*09-*.qmd"

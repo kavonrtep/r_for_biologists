@@ -1,0 +1,344 @@
+---
+title: "Statistics and exploratory multivariate analysis"
+subtitle: "Module 8 · R for Biologists"
+description: "Class slides for module 8: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Back to module 8](../08-statistics-reporting.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+```{r}
+#| include: false
+set.seed(7)
+plant_effect <- rnorm(8, mean = 0, sd = 0.5)
+qpcr <- data.frame(plant = rep(sprintf("P%d", 1:8), each = 3),
+                   treatment = rep(c("control", "heat"), each = 12))
+qpcr$dct <- round(6 + ifelse(qpcr$treatment == "heat", -0.5, 0) +
+                  plant_effect[as.integer(factor(qpcr$plant))] + rnorm(24, 0, 0.12), 2)
+plant_means <- aggregate(dct ~ plant + treatment, data = qpcr, FUN = mean)
+set.seed(21)
+base <- rnorm(6, 7, 1.2)
+frk1 <- data.frame(plant = sprintf("P%d", 1:6), mock = round(base + rnorm(6, 0, 0.25), 2),
+                   flg22 = round(base - 0.8 + rnorm(6, 0, 0.25), 2))
+set.seed(41)
+luc <- expand.grid(seedling = 1:6, treatment = c("mock", "ABA"), genotype = c("Col-0", "abi1-1"))
+mu <- 10 + ifelse(luc$genotype == "abi1-1", 0.3, 0) +
+  ifelse(luc$treatment == "ABA", ifelse(luc$genotype == "Col-0", 3, 0.6), 0)
+luc$log2_lum <- round(mu + rnorm(nrow(luc), 0, 0.5), 2)
+luc$genotype <- factor(luc$genotype, levels = c("Col-0", "abi1-1"))
+luc$treatment <- factor(luc$treatment, levels = c("mock", "ABA"))
+cells <- read.csv("data/root_slice.csv")
+x <- as.matrix(cells[, -(1:3)])
+lx <- log1p(x / cells$total_counts * 1e4)
+cell_colour <- c(rootcap = "#E69F00", epidermis = "#009E73", cortex = "#56B4E9", endodermis = "#CC79A7")
+samples <- read.csv("data/samples.csv")
+expr <- read.csv("data/expression.csv", check.names = FALSE, na.strings = "")
+m <- as.matrix(expr[, -(1:2)]); rownames(m) <- expr$gene_id
+m <- m[, samples$sample]
+```
+
+## Today's question
+
+**Is a difference larger than the variation between replicates, how large is it, and what is the strongest pattern in thousands of genes?**
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.4
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+stripchart(dct ~ treatment, data = qpcr, vertical = TRUE, method = "jitter", pch = 16,
+           col = "#0072B280", main = "24 qPCR wells", ylab = "ΔCt")
+pca <- prcomp(t(m))
+plot(pca$x[, 1:2], pch = 16, col = ifelse(samples$treatment == "heat", "#D55E00", "grey50"),
+     main = "12 RNA-seq samples, 2,000 genes")
+```
+
+. . .
+
+Left: is heat significant? Right: is PC1 the heat response?
+
+## Plan for today
+
+1. Clone the `08-root-cells` repository; questions on module 7 (10 min)
+2. Key ideas: predict, then run (35 min)
+3. Practice exercises (15 min)
+4. Case study in pairs: which genes respond to heat? (20 min)
+5. Discussion: what would you check in an agent's statistics? (10 min)
+
+::: {.notes}
+Students read the Concepts guide before class. Spend the time on predictions: the unit, pairing, the coefficients, the p-value histogram, the coloured PCA.
+:::
+
+# One measurement at a time
+
+## What is *n*?
+
+4 control and 4 heat plants, 3 qPCR wells per plant.
+
+```{r}
+#| eval: false
+t.test(dct ~ treatment, data = qpcr)$p.value         # 24 wells
+t.test(dct ~ treatment, data = plant_means)$p.value  # 8 plants
+```
+
+. . .
+
+```{r}
+#| echo: false
+c(wells = t.test(dct ~ treatment, data = qpcr)$p.value,
+  plants = t.test(dct ~ treatment, data = plant_means)$p.value)
+```
+
+Heat was given to **plants**. Wells are technical replicates: average them first.
+
+## Paired or not?
+
+One leaf of each plant with flg22, the other with water. *FRK1* ΔCt:
+
+```{r}
+#| echo: false
+frk1
+```
+
+```{r}
+#| eval: false
+t.test(frk1$flg22, frk1$mock)$p.value
+t.test(frk1$flg22, frk1$mock, paired = TRUE)$p.value
+```
+
+. . .
+
+```{r}
+#| echo: false
+c(unpaired = t.test(frk1$flg22, frk1$mock)$p.value,
+  paired = t.test(frk1$flg22, frk1$mock, paired = TRUE)$p.value)
+```
+
+Plants differ by 4 cycles; every plant responds. **Pair by identifier**, never by row.
+
+## What a p-value is
+
+```{r}
+#| fig-width: 10
+#| fig-height: 3.2
+set.seed(5)
+p_null <- replicate(2000, t.test(rnorm(10), rnorm(10))$p.value)
+hist(p_null, breaks = 20, main = "No effect: 2,000 experiments", xlab = "p-value")
+```
+
+. . .
+
+Flat. 5% below 0.05 **by chance**. A p-value is not the probability that the effect is real, and not its size.
+
+## Effect, interval, test, *n*
+
+> Heat lowered ΔCt by 0.73 cycles (95% CI −0.42 to 1.89; Welch t-test, p = 0.16; n = 4 plants per treatment).
+
+- The interval: from a 25% decrease to a 3.7-fold increase
+- "Not significant" ≠ "no effect"
+- 2,000 replicates make a 3% change "significant"
+
+## Counts and ranks
+
+```{r}
+chisq.test(c(wt = 31, het = 52, hom = 17), p = c(0.25, 0.5, 0.25))$p.value
+fisher.test(matrix(c(14, 5, 6, 15), 2))$p.value
+```
+
+- Ratios of counts: `chisq.test()`; small counts in 2 × 2: `fisher.test()`
+- Skewed values, outliers: `wilcox.test()`
+- Each count is one independent unit
+
+## A linear model with an interaction {.smaller}
+
+Reporter in Col-0 and *abi1-1*, mock or ABA, log₂ luminescence:
+
+```{r}
+#| eval: false
+coef(lm(log2_lum ~ genotype * treatment, data = luc))
+```
+
+. . .
+
+```{r}
+#| echo: false
+round(coef(lm(log2_lum ~ genotype * treatment, data = luc)), 2)
+```
+
+- Intercept: Col-0, mock (the **reference levels**)
+- `treatmentABA`: the ABA effect in Col-0
+- `genotypeabi1-1:treatmentABA`: how much smaller the ABA effect is in the mutant. **That is the question.**
+
+## Why log₂?
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.4
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+fit <- lm(log2_lum ~ genotype * treatment, data = luc)
+fit_raw <- lm(2^log2_lum ~ genotype * treatment, data = luc)
+plot(fitted(fit_raw), resid(fit_raw), pch = 16, main = "Raw luminescence", xlab = "Fitted", ylab = "Residual")
+abline(h = 0, lty = 2)
+plot(fitted(fit), resid(fit), pch = 16, main = "log2 luminescence", xlab = "Fitted", ylab = "Residual")
+abline(h = 0, lty = 2)
+```
+
+Multiplicative data fan out. On the log scale the spread is even, and a coefficient of 1 is a doubling.
+
+# Many genes at once
+
+## 2,000 tests
+
+2,000 genes, 6 vs 6 samples, 100 genes really changed.
+
+```{r}
+#| echo: false
+set.seed(1)
+e <- matrix(rnorm(2000 * 12, 8, 1), nrow = 2000)
+e[1:100, 7:12] <- e[1:100, 7:12] + 3
+truth <- seq_len(2000) <= 100
+p <- apply(e, 1, function(y) t.test(y[7:12], y[1:6])$p.value)
+```
+
+```{r}
+#| eval: false
+sum(p < 0.05)
+sum(p.adjust(p, "bonferroni") < 0.05)
+sum(p.adjust(p, "BH") < 0.05)
+```
+
+. . .
+
+```{r}
+#| echo: false
+data.frame(threshold = c("raw p < 0.05", "Bonferroni", "BH (FDR 5%)"),
+           called = c(sum(p < 0.05), sum(p.adjust(p, "bonferroni") < 0.05), sum(p.adjust(p, "BH") < 0.05)),
+           false = c(sum(p < 0.05 & !truth), sum(p.adjust(p, "bonferroni") < 0.05 & !truth),
+                     sum(p.adjust(p, "BH") < 0.05 & !truth)))
+```
+
+## Normalise first
+
+160 root cells, 40 genes. Does PC1 show cell types or capture?
+
+```{r}
+#| eval: false
+cor(prcomp(x)$x[, 1], cells$total_counts)    # raw counts
+cor(prcomp(lx)$x[, 1], cells$total_counts)   # log1p(counts / total * 1e4)
+```
+
+. . .
+
+```{r}
+#| echo: false
+c(raw = cor(prcomp(x)$x[, 1], cells$total_counts), normalised = cor(prcomp(lx)$x[, 1], cells$total_counts))
+```
+
+## Clustering: choices matter
+
+```{r}
+#| echo: false
+ward <- cutree(hclust(dist(lx), "ward.D2"), 4)
+average <- cutree(hclust(dist(lx), "average"), 4)
+```
+
+```{r}
+#| eval: false
+table(cutree(hclust(dist(lx), "ward.D2"), 4), cells$lineage)
+table(cutree(hclust(dist(lx), "average"), 4), cells$lineage)
+```
+
+. . .
+
+::: {.columns}
+::: {.column width="50%"}
+Ward
+```{r}
+#| echo: false
+table(ward, cells$lineage)
+```
+:::
+::: {.column width="50%"}
+Average
+```{r}
+#| echo: false
+table(average, cells$lineage)
+```
+:::
+:::
+
+Clustering always returns clusters. They need biological support.
+
+## A marker heatmap
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 5
+markers <- c("SMB", "BRN1", "COBL9", "EXPA7", "GL2", "WER", "MYB36", "CASP1", "SCR", "WOX5")
+heatmap(lx[, markers], scale = "column", labRow = NA, RowSideColors = cell_colour[cells$lineage],
+        col = hcl.colors(30, "Blues 3", rev = TRUE), margins = c(6, 2))
+```
+
+## Reading a PCA
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 4.2
+pca_cells <- prcomp(lx, scale. = TRUE)
+ve <- pca_cells$sdev^2 / sum(pca_cells$sdev^2)
+plot(pca_cells$x[, 1:2], col = cell_colour[cells$lineage], pch = 16,
+     xlab = sprintf("PC1 (%.0f%%)", 100 * ve[1]), ylab = sprintf("PC2 (%.0f%%)", 100 * ve[2]))
+legend("topright", names(cell_colour), col = cell_colour, pch = 16, bty = "n")
+```
+
+- **Scores** (`$x`): where each cell is. **Loadings** (`$rotation`): which genes make the axis
+- Always show the variance explained. The sign of a PC is arbitrary
+
+# Case study
+
+## Which genes respond to heat? {.smaller}
+
+12 RNA-seq samples, 6 control and 6 heat, libraries made in **two batches**, 2,000 genes.
+
+- Step 1: are the columns in the order of the sample sheet?
+- Step 3: PC1 explains 43%. Is it heat?
+- Step 4: colour by batch. Now what is PC1?
+- Step 6: t-tests find 105 genes at FDR 5%. Predict: more or fewer with `lm(y ~ batch + treatment)`?
+- What if the columns had not been matched?
+
+# Discussion and next week
+
+## Discussion
+
+- An agent's analysis gives p < 10⁻⁸ for qPCR on 3 plants. What do you look at first?
+- Your PCA separates samples by extraction date. What do you do?
+- Can 1,800 cells from one root show that a marker differs between two genotypes?
+
+. . .
+
+Unit, pairing, number of tests, effect with an interval: **check them in every analysis, especially one you did not write.**
+
+## Assignment and preparation
+
+- Finish the **core** [practice exercises](../../exercises/statistics-checks.qmd)
+- [Assignment](assignment.qmd): cell types in the root tip. Real single-cell data; OpenCode clusters, you review and name the clusters from markers
+
+```bash
+git add R tests scripts report.qmd README.md notes.md
+git commit -m "Cluster root cells and name the clusters"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 9](../09-sequence-analysis.qmd): Bioconductor and biological sequences. Read its guide before class.

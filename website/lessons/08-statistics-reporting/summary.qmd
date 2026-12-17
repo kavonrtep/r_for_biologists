@@ -1,0 +1,120 @@
+---
+title: "Summary: statistics and exploratory multivariate analysis"
+subtitle: "Module 8 · Summary"
+description: "Cheat sheet of the statistical and multivariate functions from module 8, a checklist for every statistical result, messages to recognise, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### Design and description
+
+| Code or idea | What it does | Level |
+|---|---|---|
+| Experimental unit, biological vs technical replicate | The unit that received the treatment independently is *n*; technical replicates are averaged first | [Read]{.level-r} |
+| Pairing, blocking, confounding | Use pairs and blocks in the analysis; confounded factors cannot be separated | [Read]{.level-r} |
+| `aggregate(y ~ unit + group, data = d, FUN = mean)` | One value per experimental unit | [Write]{.level-w} |
+| `mean()`, `median()`, `sd()`, `IQR()`, `quantile()`, `summary()` | Centre and spread | [Write]{.level-w} |
+| `sd(x) / sqrt(length(x))` | Standard error of the mean | [Write]{.level-w} |
+| `set.seed()`, `rnorm()`, `rpois()`, `sample()`, `replicate()` | Simulate data with a known truth | [Read]{.level-r} |
+
+### Tests
+
+| Code | What it does | Level |
+|---|---|---|
+| `t.test(y ~ group, data = d)` | Welch two-sample t-test; difference, CI, p-value | [Write]{.level-w} |
+| `t.test(x, y, paired = TRUE)` | Paired t-test (a one-sample test of the differences) | [Write]{.level-w} |
+| `t.test(x)$conf.int` | Confidence interval of a mean | [Write]{.level-w} |
+| `wilcox.test(y ~ group, data = d, exact = FALSE)` | Rank test, robust to skew and outliers | [Write]{.level-w} |
+| `chisq.test(counts, p = c(0.25, 0.5, 0.25))` | Observed counts against expected proportions | [Write]{.level-w} |
+| `fisher.test(table_2x2)` | Exact test of a 2 × 2 table; odds ratio and CI | [Write]{.level-w} |
+| `cor(x, y)`, `cor(x, y, method = "spearman")`, `cor.test()` | Pearson and rank correlation | [Read]{.level-r} |
+| `p.adjust(p, method = "BH")`, `"bonferroni"` | False discovery rate; family-wise error rate | [Write]{.level-w} |
+| `hist(p)` | p-value histogram: flat background, peak near 0 | [Write]{.level-w} |
+
+### Linear models
+
+| Code | What it does | Level |
+|---|---|---|
+| `y ~ a`, `y ~ a + b`, `y ~ a * b` (= `a + b + a:b`) | Formula: response described by predictors, with interaction | [Write]{.level-w} |
+| `fit <- lm(y ~ genotype * treatment, data = d)` | Fit a linear model | [Read]{.level-r} |
+| `summary(fit)$coefficients`, `coef(fit)`, `confint(fit)` | Estimates as differences from the reference level, with tests and intervals | [Read]{.level-r} |
+| `factor(x, levels = c("Col-0", "abi1-1"))`, `relevel(f, ref = )` | Choose the reference level | [Write]{.level-w} |
+| `anova(fit)` | One test per term | [Read]{.level-r} |
+| `plot(fit, which = 1)`, `which = 2`, `cooks.distance(fit)` | Residuals vs fitted, Q–Q plot, influential points | [Read]{.level-r} |
+| `broom::tidy(fit)`, `glance()` | Model results as a data frame | [Aware]{.level-a} |
+
+### Many variables
+
+| Code | What it does | Level |
+|---|---|---|
+| `log1p(counts / library_size * 1e4)` | Normalise cells (rows) for library size and log-transform | [Read]{.level-r} |
+| `scale(m)` | Centre and scale each column | [Read]{.level-r} |
+| `dist(m)`, `as.dist(1 - cor(t(m)))` | Euclidean and correlation distances between rows | [Read]{.level-r} |
+| `hclust(d, method = "ward.D2")`, `cutree(tree, k)` | Hierarchical clustering; cut into clusters | [Read]{.level-r} |
+| `kmeans(m, centers = k, nstart = 25)` | k-means clustering (set a seed) | [Read]{.level-r} |
+| `heatmap(m, scale = "column")`, `pheatmap::pheatmap()` | Clustered heatmap | [Read]{.level-r} |
+| `table(cluster, known_label)` | Compare a clustering with known groups | [Read]{.level-r} |
+| `prcomp(m, scale. = TRUE)`; `$x`, `$rotation`, `$sdev` | PCA: scores, loadings, standard deviations | [Read]{.level-r} |
+| `pca$sdev^2 / sum(pca$sdev^2)` | Proportion of variance explained | [Read]{.level-r} |
+| `cmdscale(d, k = 2)` | Classical multidimensional scaling | [Read]{.level-r} |
+
+## A checklist for every statistical result
+
+1. **What is the experimental unit?** *n* counts units that received the treatment independently. Technical replicates are averaged first.
+2. **Is there pairing or blocking?** Same plant, same plate, same batch, same day: use it in the analysis, matched by identifier, not by row order.
+3. **Is anything confounded with the treatment?** Batch, date, position. Colour the PCA by every known variable.
+4. **Does the test fit the data?** Log scale for multiplicative data; rank tests for skewed values; Fisher for small counts; residual plots for linear models.
+5. **How many tests were run?** Correct all of them, and look at the p-value histogram first.
+6. **Is the effect reported with units and an interval?** Effect, confidence interval, test, p-value, *n*, correction.
+7. **Do the numbers in the text come from code?** Inline R in Quarto, rounded with `round()` or `signif()`.
+
+## Messages you should recognise
+
+| Message or symptom | Likely cause |
+|---|---|
+| `grouping factor must have exactly 2 levels` | `t.test(y ~ g)` with more than two groups; use `lm()` or subset |
+| `Chi-squared approximation may be incorrect` | Expected counts below 5; use `fisher.test()` |
+| `cannot compute exact p-value with ties` | Tied values in `wilcox.test()`; add `exact = FALSE` |
+| `cannot rescale a constant/zero column to unit variance` | A gene that never varies, with `prcomp(scale. = TRUE)`; remove constant columns |
+| A coefficient is `NA` in `lm()` | Two predictors carry the same information (fully confounded) |
+| A p-value far smaller than the biology suggests | Technical replicates counted as biological ones |
+| A p-value histogram that rises towards 1 or has a hump | A wrong test, an unmodelled batch, or wrong labels |
+| PC1 follows library size | Counts not normalised |
+| PC1 separates batches or dates | A strong technical effect; include it in the model, check for confounding |
+| Results change completely after re-sorting a file | Samples matched by position instead of by identifier |
+
+## Can you…?
+
+- [ ] Name the experimental unit of an experiment, and average technical replicates before testing. ([Concepts](concepts.qmd#the-experimental-unit))
+- [ ] Describe a sample with centre and spread, and choose median and quartiles for skewed data. ([Concepts](concepts.qmd#describing-a-sample))
+- [ ] Use a simulation to check what a method does. ([Concepts](concepts.qmd#simulation-experiments-on-the-computer))
+- [ ] Tell a standard deviation from a standard error, and say what a 95% interval promises. ([Concepts](concepts.qmd#standard-error-and-confidence-intervals))
+- [ ] Run a t-test and say what its p-value means and does not mean. ([Concepts](concepts.qmd#hypothesis-tests-and-p-values))
+- [ ] Recognise a paired design, and pair by identifier. ([Concepts](concepts.qmd#paired-and-unpaired-designs))
+- [ ] Choose a rank test or a test for counts. ([Concepts](concepts.qmd#rank-tests-and-tests-for-counts))
+- [ ] Report an effect with its interval rather than a p-value alone. ([Concepts](concepts.qmd#effect-size-versus-p-value))
+- [ ] Write formulas for tests, plots and models. ([Concepts](concepts.qmd#the-formula-interface))
+- [ ] Read the coefficients of a linear model with two factors and an interaction, and set the reference level. ([Concepts](concepts.qmd#linear-models))
+- [ ] Check a model with residual plots. ([Concepts](concepts.qmd#checking-a-model))
+- [ ] Explain why a correlation across groups can mislead. ([Concepts](concepts.qmd#correlation-and-its-limits))
+- [ ] Correct thousands of p-values with the false discovery rate, and read a p-value histogram. ([Concepts](concepts.qmd#many-tests-at-once))
+- [ ] Normalise an expression matrix for library size and log-transform it. ([Concepts](concepts.qmd#expression-matrices-and-normalisation))
+- [ ] Compute distances, cluster, and draw a heatmap, and say how the choices change the result. ([Concepts](concepts.qmd#distances), [clustering](concepts.qmd#hierarchical-clustering-and-heatmaps))
+- [ ] Run a PCA, read scores, loadings and variance explained, and find a batch effect in it. ([Concepts](concepts.qmd#principal-component-analysis), [Case study](case-study.qmd))
+- [ ] Write a statistical result in a Quarto report with inline numbers. ([Concepts](concepts.qmd#reporting-statistics))
+
+## Further reading
+
+- Holmes and Huber, [*Modern Statistics for Modern Biology*](https://www.huber.embl.de/msmb/) (free online). Testing, multiple testing, clustering and PCA with biological data in R; chapters 6, 5 and 7.
+- Whitlock and Schluter, *The Analysis of Biological Data* (3rd edition). A clear introduction to design, tests and linear models for biologists.
+- Lazic (2010), [The problem of pseudoreplication in neuroscientific studies](https://doi.org/10.1186/1471-2202-11-5), *BMC Neuroscience* 11: 5. Why the experimental unit matters.
+- Leek et al. (2010), [Tackling the widespread and critical impact of batch effects in high-throughput data](https://doi.org/10.1038/nrg2825), *Nature Reviews Genetics* 11: 733–739. The case study's problem in real data.
+- Noble (2009), [How does multiple testing correction work?](https://doi.org/10.1038/nbt1209-1135), *Nature Biotechnology* 27: 1135–1137. Bonferroni and FDR in two pages.
+- Lever, Krzywinski and Altman (2017), [Principal component analysis](https://doi.org/10.1038/nmeth.4346), *Nature Methods* 14: 641–642. One of the short *Points of Significance* columns, which also cover tests, intervals and clustering.
+- The [Orchestrating Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/release/OSCA/) book, for the full single-cell workflow (extension E10).
+
+## Sources
+
+This module was rewritten for this course. It covers the exploratory parts of the original course's lecture *Differential expression with DESeq2* (aligning samples with their annotation, transformations that stabilise variance, PCA, MDS, sample distances, heatmaps and adjusted p-values), and adds the statistics that the original course left implicit ([original lectures](../../reference/original-lessons.qmd)). The count model and the DESeq2 workflow itself are in extension E1. The qPCR, reporter, foci, segregation and heat-stress data are simulated for teaching. The root-cell data in the Concepts guide and the assignment are a subset of Oliva and Lister (2025), [*Single-cell atlas of the Arabidopsis root tip*](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0; how the subset was made is recorded in the course repository (`data-raw/root-atlas/`).

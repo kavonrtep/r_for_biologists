@@ -103,14 +103,15 @@ def download_starter(page, base, archive_name):
 def check_lesson_navigation(page, base):
     page.goto(base + "lessons/08-statistics-reporting.html")
     context = page.locator("#lesson-context")
-    expect(context).to_contain_text("Lesson 8")
+    expect(context).to_contain_text("Module 8")
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
     prerequisite = context.get_by_role("link", name="Scientific graphics")
     assert prerequisite.evaluate("(link) => link.href") == base + "lessons/05-visualization.html"
     expect(page.locator(".nav-page-previous a")).to_contain_text("Slides")
     page.locator(".nav-page-next a").click()
-    expect(page).to_have_url(base + "lessons/08-statistics-several-variables.html")
-    expect(page.locator("#lesson-context")).to_contain_text("Lesson 8")
+    expect(page).to_have_url(base + "lessons/08-statistics-reporting/concepts.html")
+    for old in ("08-statistics-several-variables.html", "09-complex-analysis.html"):
+        assert "08-statistics-reporting.html" in page.request.get(base + "lessons/" + old).text()
     redirected = page.request.get(base + "lessons/07-sequence-analysis.html").text()
     assert "09-sequence-analysis.html" in redirected
 
@@ -126,7 +127,9 @@ def check_narrow_layout(browser, base):
                  "lessons/06-reproducible-projects.html",
                  "lessons/06-reproducible-projects/case-study.html",
                  "lessons/07-agentic-development.html",
-                 "lessons/07-agentic-development/case-study.html"):
+                 "lessons/07-agentic-development/case-study.html",
+                 "lessons/08-statistics-reporting.html",
+                 "lessons/08-statistics-reporting/case-study.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -443,6 +446,45 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "crispr-editing", check=True)
+
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(7).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/08-statistics-reporting.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 8")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "08-statistics-reporting", "Statistics and exploratory multivariate analysis",
+                       "the-experimental-unit", "0.1588409")
+    page.locator(".module-parts").get_by_role("link", name="Case study").click()
+    expect(page.locator("section#step-3-a-pca-coloured-by-treatment")).to_contain_text(
+        "42.9", timeout=120_000)
+    page.go_back()
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/statistics-checks.html")
+    levels_code = (
+        'd <- data.frame(genotype = rep(c("abi1-1", "Col-0"), each = 4),\n'
+        '                log2_lum = c(10.5, 10.2, 10.8, 10.4, 10.1, 9.9, 10.3, 10.0))\n'
+        'd$genotype <- factor(d$genotype, levels = LEVELS)\n'
+        'round(coef(lm(log2_lum ~ genotype, data = d)), 3)')
+    check_exercises(page, [
+        ("how-many-replicates", "n_per_genotype <- 90\nn_per_genotype",
+         "Not quite. Which thing received the genotype independently: the nucleus or the seedling?",
+         "n_per_genotype <- 3\nn_per_genotype",
+         "Correct: 3 seedlings per genotype. Summarise each seedling first, then compare the 6 seedling values."),
+        ("choose-the-reference-level", levels_code.replace("LEVELS", 'c("abi1-1", "Col-0")'),
+         "Put Col-0 first in levels; expect coefficients (Intercept) and genotypeabi1-1.",
+         levels_code.replace("LEVELS", 'c("Col-0", "abi1-1")'),
+         "Correct: the intercept is the Col-0 mean, 10.075, and abi1-1 is 0.4 log2 units higher."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Cell types in the Arabidopsis root tip").click()
+    downloaded = download_starter(page, base, "root-cells-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "root-cells", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

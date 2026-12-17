@@ -92,7 +92,7 @@ ggsave(file.path(tempdir(), "growth.pdf"), fig, width = 8.5, height = 6, units =
 
 ## Extra practice: the visit data
 
-The section below comes from the first draft of this lesson and is used by the [draft statistics lesson](08-statistics-reporting.qmd) of module 8. It practises the same ideas on a very small data set: two visits of five plants, one line per plant.
+The section below comes from the first draft of this lesson. It practises the same ideas on a very small data set: two visits of five plants, one line per plant.
 
 ## Plot the same plants across visits
 

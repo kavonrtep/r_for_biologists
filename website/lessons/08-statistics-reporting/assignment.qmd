@@ -1,0 +1,108 @@
+---
+title: "Assignment: cell types in the Arabidopsis root tip"
+subtitle: "Module 8 · Assignment"
+description: "Cluster real single-cell RNA-seq data: align the cell table with the count matrix, remove damaged cells, write a test for normalisation, let a coding agent implement PCA and clustering under review, name the clusters from marker genes, test the markers with a false discovery rate, and say what cells from one sample can show."
+---
+
+In the [case study](case-study.qmd) the samples were the observations and PCA showed a batch. In this assignment the observations are **single cells**: 1,980 cells from one *Arabidopsis* root tip, each with counts for 1,583 genes. The data are real, from a published root atlas. Your question is the first one asked of any single-cell experiment: **which cells belong together, and what cell types are they?** You plan and test, OpenCode implements the clustering, and you decide what the clusters mean. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `08-root-cells` on the course server. It contains the [Cell types in the Arabidopsis root tip](../../projects/root-cells.qmd) starter, committed as received. |
+| **Assistance** | Tasks 1, 2, 4 and 7: **manual** (the course pages and R help are allowed). Task 3: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 5: **collaborator** (an assistant may write the test function; you decide what is tested and explain the result). Task 6: **tutor** (an assistant may explain Quarto syntax; you write the report). |
+| **You hand in** | `R/normalise.R`, `tests/test_normalise.R`, `scripts/cluster_cells.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
+
+## The data
+
+A root tip is a small organ with a clear layout. From the outside in: the **root cap** at the tip, the **epidermis** (with hair and non-hair cells), the **cortex**, the **endodermis**, which seals the inner tissues with the Casparian strip, and the **stele** in the centre, with pericycle, procambium, xylem and phloem. Each cell type switches on its own genes, so cells of one type should have similar expression profiles.
+
+In single-cell RNA-seq, the root tips are digested into single cells (protoplasts), each cell is captured in a droplet with a barcode, and its messenger RNA molecules are counted. The authors of the atlas assigned each cell a lineage and a cell type by comparing it with a reference atlas; you will see whether a simple clustering finds the same groups.
+
+The course took 220 random cells from each of the authors' nine lineages and 1,583 genes: the most variable genes, 19 known markers and the mitochondrial genes. The source and the licence are in `data/README.md`. Three things matter for the analysis:
+
+- The rows of `root_cells.csv` are **not** in the order of the matrix columns. Every analysis that combines them must match cells by `cell_id`.
+- The library size of a cell is `total_counts`, counted over all 22,179 genes. The column sums of the matrix cover only the selected genes.
+- All cells come from **one sample**. They tell you about the cell types in this root tip; they are not biological replicates of a treatment.
+
+## Get the repository
+
+```bash
+git clone /srv/r-course/git/ACCOUNT/08-root-cells.git ~/08-root-cells
+cd ~/08-root-cells
+Rscript --vanilla scripts/check_setup.R
+```
+
+Look for "The data are present: 1583 genes, 1980 cells." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. In R, load the counts with `library(Matrix)` and `readRDS("data/root_counts.rds")`.
+
+## Task 1: look at the data (manual)
+
+Load the three files. Check with `identical()` whether `cells$cell_id` is in the order of `colnames(counts)`, and if not, reorder the cell table with `match()` and check again ([matching before pairing](concepts.qmd#paired-and-unpaired-designs)).
+
+Plot a histogram of `log10(cells$total_counts)` and of `cells$pct_mito` ([describing a sample](concepts.qmd#describing-a-sample)). Damaged cells lose cytoplasmic RNA but keep the RNA in their mitochondria, so a high mitochondrial fraction marks cells you should remove. Choose a cutoff, and write it and your reason in `notes.md`. Count the cells removed, by lineage, with `table()`. With a cutoff of 5%, 109 cells are removed, most of them from the root cap, the procambium and the cortex.
+
+## Task 2: plan and tests (manual)
+
+In `notes.md`, write the analysis as small steps, each with something you can check: align, filter, normalise, choose genes, PCA, cluster, compare with the authors' labels ([expression matrices and normalisation](concepts.qmd#expression-matrices-and-normalisation)).
+
+Work one value by hand: a cell with `total_counts` = 4000 has 2 molecules of a gene. Its normalised value is `log1p(2 / 4000 * 10000)`. Then write `tests/test_normalise.R`, which sources `R/normalise.R` and checks a function `normalise_log(counts, library_size)` on a matrix of 2 genes × 2 cells, genes in rows, with two different library sizes and answers you computed by hand. The test fails now, because the function does not exist.
+
+Add at least two rules of your own to `AGENTS.md`, for example about where the library size comes from, or which genes may be used for clustering.
+
+## Task 3: normalise and cluster (agent)
+
+Start `opencode` in the project folder. First ask for `R/normalise.R` only, and run your test with `Rscript tests/test_normalise.R`.
+
+Then ask for `scripts/cluster_cells.R`, one step at a time, following your plan:
+
+1. align the cell table to the matrix by `cell_id`, with a `stopifnot()` check;
+2. remove the cells above your cutoff;
+3. normalise with `normalise_log()` and `total_counts`;
+4. keep the 500 most variable nuclear genes (variance of the normalised values, without mitochondrial genes);
+5. PCA of the cells with `prcomp(scale. = TRUE)` ([principal component analysis](concepts.qmd#principal-component-analysis));
+6. Ward clustering, `hclust(method = "ward.D2")`, of the distances between cells on the first 15 principal components, cut into 9 clusters with `cutree()` ([hierarchical clustering](concepts.qmd#hierarchical-clustering-and-heatmaps));
+7. write `results/clusters.csv` (cell, cluster, lineage, PC1, PC2) and `results/pca_clusters.png`, with the variance explained on the axes.
+
+Review every diff before you accept it. Check in particular:
+
+- Are the cells matched by identifier, or only by position?
+- Which library size is used? Search the code for `colSums`.
+- Are mitochondrial genes excluded from the variable genes?
+- Does the script run from a clean session with `Rscript --vanilla scripts/cluster_cells.R`?
+
+With a cutoff of 5%, you keep 1,871 cells, and PC1 and PC2 explain 15.5% and 9.5% of the variance. If your numbers differ, find out why before you go on. In `notes.md`, log your requests, what the agent did, what you checked and what you rejected.
+
+## Task 4: which cluster is which? (manual)
+
+Make the table of clusters against the authors' `lineage`. Then compute the mean normalised expression of each known marker in each cluster: a matrix with markers in rows and clusters in columns. Show it with `heatmap()`, scaled by row. Name each cluster from its markers (the marker list is in `data/README.md`), and compare your names with the table.
+
+In `notes.md`, answer: which lineages does the clustering separate cleanly? Which does it mix, and do the markers explain why? With the settings above, the root cap, the endodermis, the phloem and the xylem each form their own cluster; the epidermis and the cortex, and the cell types of the stele, are mixed.
+
+## Task 5: test the markers (collaborator)
+
+For each known marker that is detected in the kept cells, compare its normalised expression in the cluster where its mean is highest with all other cells, using `wilcox.test(exact = FALSE)` ([rank tests](concepts.qmd#rank-tests-and-tests-for-counts)), and correct the p-values over the markers with `p.adjust(method = "BH")` ([many tests at once](concepts.qmd#many-tests-at-once)). An assistant may write the function; you decide the comparison and check one marker by hand. Write `results/marker_tests.csv`.
+
+Answer in `notes.md`: why are the p-values so small? What is *n* in each test? The cells come from one sample of pooled root tips: what can these tests show, and what can they not show? What would you need to claim that a marker differs between two genotypes?
+
+## Task 6: report (tutor)
+
+Write `report.qmd`: the question; the data, with their source and licence; your quality-control decision; the PCA figure coloured by cluster; the table of clusters against lineages; the marker heatmap; and a paragraph whose numbers come from inline code: the cells kept and removed, the variance explained by PC1 and PC2, and the clusters you could name ([reporting statistics](concepts.qmd#reporting-statistics)). Render it with `quarto render report.qmd`.
+
+## Task 7: wrap up (manual)
+
+In `README.md`, add the commands that rebuild everything, in order, with the numbers to expect, and an **AI-use statement**: which tool and model you used, for which tasks, and how you checked the results. Commit and push.
+
+## Success criteria
+
+- `Rscript tests/test_normalise.R` passes, and its expected values were computed by hand.
+- `Rscript --vanilla scripts/cluster_cells.R` runs from a fresh clone and writes both results; cells are matched by `cell_id` and normalised with `total_counts`.
+- Every cluster has a name or an explanation of why it cannot be named, supported by markers.
+- `notes.md` explains the quality-control cutoff, the review of the agent's work, and what *n* is in the marker tests.
+- The report's numbers come from code, and the README rebuilds everything.
+
+## Going further
+
+- Repeat the clustering with average linkage and with `kmeans(centers = 9, nstart = 25)`. Compare the three clusterings with each other and with the authors' labels.
+- Plot the cells on the authors' UMAP coordinates (`umap_1`, `umap_2`), coloured by your clusters. Where do the mixed clusters lie? UMAP is a non-linear map made for viewing: distances between clusters on it do not mean much.
+- Change the number of variable genes (200, 1000) or of principal components (5, 30). Which conclusions change?
+- Extension module E10 analyses the same data with Bioconductor's single-cell tools, which separate the stele cell types.
