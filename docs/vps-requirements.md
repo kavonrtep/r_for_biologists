@@ -22,7 +22,7 @@ The university OpenStack does not allow API access, so the instance is created b
 2. **Flavour:** 32 vCPU, 64 GiB RAM.
 3. **Disk:** at least 80 GB. Prefer a root disk large enough for everything. If homes and repositories go on a separate volume, remember that instance snapshots do not include attached volumes (see [Backup](#backup)).
 4. **Key pair:** the instructor's public SSH key, for the first login as the image's default user (`debian` or `ubuntu`).
-5. **Security group:** allow incoming TCP 22 from anywhere (students also connect from home; the server accepts keys only). No other incoming ports: Shiny previews use SSH port forwarding.
+5. **Security group:** allow incoming TCP 22 (the server accepts keys only). No other incoming ports: Shiny previews use SSH port forwarding. The course server is reachable only from the university network; students connect from home through the university VPN (decided 17 December 2026; instructions on the [university IT wiki](https://wiki.jcu.cz/)).
 6. **Floating IP:** associate one, and ask for a DNS name if the university provides it. Use this name for `--host` when creating the student bundles.
 7. Log in with `ssh debian@SERVER-NAME`, clone this repository, and continue with [Prepare the server](#prepare-the-server).
 

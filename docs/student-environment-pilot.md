@@ -25,7 +25,7 @@ Created by the instructor in the university OpenStack web interface on 17 Decemb
 | Time | UTC, NTP synchronised |
 | State | Fresh image: 121 package upgrades pending; nothing in `/opt`; course software not installed yet |
 
-Open question: decision 0002 assumes students can reach SSH from home. With VPN-only access, students need the university VPN at home, and the setup page must say so.
+Students connect from home through the university VPN (confirmed by the instructor on 17 December 2026); the [setup page](../website/setup/index.qmd#connect) asks them to turn it on first.
 
 ## Reference-machine results
 

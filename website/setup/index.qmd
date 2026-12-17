@@ -14,7 +14,7 @@ In this course you write and run R on the **course server**, a Linux computer th
 | Your computer (university or home) | Positron's window, and your web browser for the course pages and browser exercises |
 | The course server | R and all packages, your project folders, Git, Quarto reports |
 
-This has three advantages. Everyone uses the same R and packages, so nothing needs installing. Your projects are in the same place whether you work at the university or at home. And it works on slow connections, because only text and small images travel over the network.
+This has three advantages. Everyone uses the same R and packages, so nothing needs installing. Your projects are in the same place whether you work at the university or at home (through the university VPN). And it works on slow connections, because only text and small images travel over the network.
 
 Positron connects with **SSH** (*Secure Shell*), the standard way to work on a remote computer. The server does not accept passwords. Instead, you prove who you are with a **key**: a pair of files, one private and one public. The instructor has put your public key on the server, and you receive the private key. You will learn how SSH and keys work in module 6, and then create keys of your own.
 
@@ -37,6 +37,10 @@ The instructor gives you two things, separately:
 
 Anyone who has the key file and its passphrase can log in as you. Do not send the key to anyone, do not put it in a Git repository or a shared folder, and do not write the passphrase next to it. If you think someone else has it, tell the instructor, who will replace it.
 :::
+
+### Connect to the university VPN first
+
+The course server is reachable only from the university network. On a university computer you are already on it. **From home or any other network, turn on the university VPN before you connect**, and keep it on while you work. How to install and sign in to the VPN is described on the [university IT wiki](https://wiki.jcu.cz/). Install it and test it before your first session from home.
 
 ### Store the key folder
 
@@ -208,7 +212,7 @@ unzip bacterial-growth-0.1.1.zip
 | Problem | What to check |
 |---|---|
 | `setup-ssh.ps1 cannot be loaded because running scripts is disabled` | Type the whole command shown above, including `-ExecutionPolicy Bypass`. If it still fails, ask the instructor. |
-| `ssh: connect to host … port 22: Connection timed out` | The network blocks SSH, or the server is down. Try another network, for example the university network. |
+| `ssh: connect to host … port 22: Connection timed out` | Outside the university, check that the university VPN is on. If it is, the network may block SSH or the server may be down; try another network or ask the instructor. |
 | `Permission denied (publickey)` | The key does not match your account. Rerun the setup script from your own key folder. If it still fails, ask the instructor. |
 | `WARNING: UNPROTECTED PRIVATE KEY FILE!` | Rerun the setup script; it restricts the key's permissions. Do not point SSH at the key on the network drive. |
 | `REMOTE HOST IDENTIFICATION HAS CHANGED` | Stop and tell the instructor. Do not delete the warning's line from `known_hosts`. |

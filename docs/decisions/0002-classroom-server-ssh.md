@@ -30,3 +30,7 @@ University IT is asked to install Positron system-wide on the classroom computer
 - Each Positron version installs its own server component in the student's home. Ask students to keep the same Positron version during the term.
 - Any Linux computer with an SSH server can stand in for the classroom server, for testing or as a fallback; the server guide describes this.
 - Supersedes the remote-desktop setup. The VPS sizing in the server guide still applies.
+
+## Update, 17 December 2026
+
+The classroom server is reachable only from the university network. Students connect from home through the university VPN; the setup page says so.
