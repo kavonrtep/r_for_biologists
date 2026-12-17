@@ -126,6 +126,9 @@ Record results in the [classroom pilot](student-environment-pilot.md).
 | Per-user CPU and memory limits (systemd user slices), sized from the load test, so that one student's session cannot exhaust the server | Not yet configured; to be added to the server scripts |
 | Restore from a snapshot: new instance, floating IP moved, students reconnect without changing their setup | Not yet tested |
 | Student homes are not readable by other students | Not yet tested |
+| OpenCode (pinned version) with e-INFRA: key read from `~/.e-infra-key`, current model names, tool use (edit a file, run `Rscript`) works ([decision](decisions/0005-coding-agent.md)) | Not yet tested |
+| Course OpenCode permission config: asks before shell commands and file edits, refuses `git push`, refuses reading the key file | Not yet written |
+| Optional: `opencode acp` in Posit Assistant over Remote SSH; where Posit Assistant runs and stores credentials in a remote window | Not yet tested |
 
 ## Accept the server
 

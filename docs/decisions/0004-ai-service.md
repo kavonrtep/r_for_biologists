@@ -22,7 +22,7 @@ Students register at the start of the course, together with GitHub, and run two 
 
 ## Open points for module 07
 
-- Which agent the course uses on the server, and its configuration. CERIT documents Claude Code (`ANTHROPIC_BASE_URL=https://llm.ai.e-infra.cz/`, model aliases `agentic`, `thinker`, `mini`), Codex and OpenCode. Positron integration is not documented by CERIT.
+- Which agent the course uses on the server, and its configuration. *Decided 17 December 2026: OpenCode in the server terminal ([decision 0005](0005-coding-agent.md)).* CERIT documents Claude Code (`ANTHROPIC_BASE_URL=https://llm.ai.e-infra.cz/`, model aliases `agentic`, `thinker`, `mini`), Codex and OpenCode. Positron integration is not documented by CERIT.
 - How agents read the key without it appearing in project files or Git.
 - Limits: four parallel requests per account (HTTP 429 beyond that); model names and aliases change, so course pages link to the live [model list](https://docs.cerit.io/en/docs/ai-as-a-service/llm-models) rather than pinning versions.
 - Data rules for students: no sensitive or unpublished third-party data; chat uploads cannot be deleted by the user.
