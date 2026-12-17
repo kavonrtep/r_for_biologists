@@ -79,7 +79,7 @@ Each exercise and project task states an **assistance mode**. The modes exist so
 | **Collaborator** | Specify the task, write the core logic, check every change. | Write selected functions or tests, suggest alternatives. |
 | **Agent** | Define the question, the constraints, the tests and what counts as success. Review and verify everything. | Implement and run multi-file changes within the scope you set. |
 
-Early modules are mostly manual. Agent work increases from module 7, which explains how coding agents work, how to supervise them, and what can go wrong. You are always responsible for the correctness of your results. You can complete every task without an AI assistant. The course provides an AI service from e-INFRA CZ, a chat and an API for coding agents that run on Czech academic infrastructure; [register for it](setup/index.qmd#ai-service) at the start of the course. [Assistance modes in detail](reference/review-assistance.qmd)
+Early modules are mostly manual. Agent work increases from [module 7](lessons/07-agentic-development.qmd), which explains how coding agents work, how to supervise them, and what can go wrong. You are always responsible for the correctness of your results. You can complete every task without an AI assistant. The course provides an AI service from e-INFRA CZ, a chat and an API for coding agents that run on Czech academic infrastructure; [register for it](setup/index.qmd#ai-service) at the start of the course. [Assistance modes in detail](reference/review-assistance.qmd)
 
 ## Where you work
 

@@ -35,11 +35,11 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(9)
+    expect(project_rows).to_have_count(10)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
-    expect(project_rows).to_have_count(2)
-    expect(project_rows.first).to_contain_text("Build an assembly summary")
+    expect(project_rows).to_have_count(3)
+    expect(project_rows.first).to_contain_text("CRISPR editing efficiency")
     filter_input.fill("")
     filter_input.press_sequentially("threshold rule")
     expect(project_rows).to_have_count(1)
@@ -67,6 +67,10 @@ def check_catalogues(page, base):
     page.get_by_placeholder("Filter").press_sequentially("base graphics and ggplot2")
     expect(exercise_rows).to_have_count(1)
     expect(exercise_rows.first).to_contain_text("Scientific graphics")
+    page.get_by_placeholder("Filter").fill("")
+    page.get_by_placeholder("Filter").press_sequentially("checking an agent")
+    expect(exercise_rows).to_have_count(1)
+    expect(exercise_rows.first).to_contain_text("Working with coding agents")
 
 
 def check_module_parts(page, base, module, title, section, output):
@@ -120,7 +124,9 @@ def check_narrow_layout(browser, base):
                  "lessons/04-data-wrangling.html", "lessons/04-data-wrangling/case-study.html",
                  "lessons/05-visualization.html", "lessons/05-visualization/case-study.html",
                  "lessons/06-reproducible-projects.html",
-                 "lessons/06-reproducible-projects/case-study.html"):
+                 "lessons/06-reproducible-projects/case-study.html",
+                 "lessons/07-agentic-development.html",
+                 "lessons/07-agentic-development/case-study.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -151,7 +157,7 @@ def check_browser(engine, base):
     page.on("requestfailed", lambda req: print(f"{engine.name}: {req.url} {req.failure}", flush=True))
     page.goto(base + "lessons/")
     rows = page.locator("tbody.list tr")
-    expect(rows).to_have_count(12)
+    expect(rows).to_have_count(13)
     expect(rows.first).to_contain_text("Module 1 practice: objects, vectors and indexing")
     page.goto(base)
     page.get_by_role("link", name="how the course works").click()
@@ -402,6 +408,41 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "nitrogen-spad", check=True)
+
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(6).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/07-agentic-development.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 7")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "07-agentic-development", "Working with coding agents",
+                       "what-the-agent-can-see-context", "approx_tokens")
+    page.locator(".module-parts").get_by_role("link", name="Case study").click()
+    expect(page.locator("section#step-5-the-success-criteria-catch-what-the-test-could-not")).to_contain_text(
+        "41.1", timeout=120_000)
+    page.go_back()
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/agent-checks.html")
+    check_exercises(page, [
+        ("the-expected-value-by-hand", "expected <- 8\nexpected",
+         "Not quite. Treated ΔCt is 4, control ΔCt is 6; ΔΔCt is their difference, and the fold change is 2^(-ΔΔCt).",
+         "expected <- 4\nexpected",
+         "Correct: ΔΔCt = 4 - 6 = -2, so the fold change is 2^2 = 4. This number now goes into the test, before any code exists."),
+        ("what-do-the-permission-rules-allow",
+         'decisions <- c(push = "ask", diff = "allow", rscript = "ask")\ndecisions',
+         "Start from ask for everything; git diff matches a later allow rule, git push a later deny rule.",
+         'decisions <- c(push = "deny", diff = "allow", rscript = "ask")\ndecisions',
+         "Correct: pushes are refused, read-only Git runs freely, and everything else waits for your approval, which protects you only if you read it."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="CRISPR editing efficiency").click()
+    downloaded = download_starter(page, base, "crispr-editing-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "crispr-editing", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

@@ -37,7 +37,7 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 | Module | Topic | Current material |
 |---|---|---|
 | 6 | Projects, Git, the command line and reports | **Full module:** [Projects, Git, the command line and reports](lessons/06-reproducible-projects.qmd) |
-| 7 | Working with coding agents | Planned. Until then, see [Ask for help and verify changes](reference/review-assistance.qmd) |
+| 7 | Working with coding agents | **Full module:** [Working with coding agents](lessons/07-agentic-development.qmd) |
 
 ### Statistics
 

@@ -1,0 +1,94 @@
+---
+title: "Summary: working with coding agents"
+subtitle: "Module 7 · Summary"
+description: "Cheat sheet of the agent workflow from module 7: plan, rules, tests, review, security and records, the OpenCode essentials, a checklist for every agent step, warning signs, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} do it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### The workflow
+
+| Step | What you do | Level |
+|---|---|---|
+| Plan | `PLAN.md`: question, inputs (units, ranges, empty cells), method in small steps, outputs, testable success criteria | [Write]{.level-w} |
+| Rules | `AGENTS.md`: workflow, data and style rules that apply to every request; short and specific | [Write]{.level-w} |
+| Contract | A test with a toy input and expected values worked by hand, committed before the code | [Write]{.level-w} |
+| Delegate | One step per request, pointing to the plan (`@PLAN.md`); new task, new session | [Write]{.level-w} |
+| Review | `git status`, `git diff`; compare with the plan; check that functions and arguments exist; run the tests yourself; check plausibility | [Write]{.level-w} |
+| Commit | You commit, after review, with a message that says what changed | [Write]{.level-w} |
+| Record | `notes.md` log per step; AI-use statement in the README | [Write]{.level-w} |
+| Stop | Circles and "no, I meant…": restore, fix the plan, start a fresh session | [Read]{.level-r} |
+
+### Checks in R
+
+| Code | What it checks | Level |
+|---|---|---|
+| `stopifnot("treated is 8" = isTRUE(all.equal(x, 8)))` | A named promise with a hand-computed value | [Write]{.level-w} |
+| `exists("row_means")`, `names(formals(mean.default))` | Does the function exist; which arguments does it take | [Write]{.level-w} |
+| `stopifnot(all(summary$n == 3))` | The number of replicates matches the design | [Write]{.level-w} |
+| `all(x >= 2 & x <= 80, na.rm = TRUE)`, `which(day10 < day4)` | Ranges and impossible values | [Write]{.level-w} |
+| `grepl("sk-[A-Za-z0-9]{20,}", lines)` | Something that looks like a key | [Read]{.level-r} |
+
+### OpenCode on the course server
+
+| Key or command | What it does | Level |
+|---|---|---|
+| `opencode` (in the project folder, after committing) | Start a session | [Write]{.level-w} |
+| **Tab** | Switch between Build (edits) and Plan (reads and plans) | [Write]{.level-w} |
+| `@file`, `!command` | Add a file to the request; run a shell command yourself | [Write]{.level-w} |
+| `/undo`, `/redo`, `/new`, `/models` | Take back the last request; restore it; new session; another model | [Write]{.level-w} |
+| *once*, *always*, *reject* | Answers to a permission request: read it first | [Write]{.level-w} |
+| `/etc/opencode/opencode.json` | The course configuration: provider, models, permission rules | [Aware]{.level-a} |
+
+## A checklist for every agent step
+
+1. Is the working tree clean (`git status`)? If not, commit or restore first.
+2. Does the request name one step, the files to change, and the check to run?
+3. After the agent answers: which files changed? Any outside the scope (tests, raw data)?
+4. Does the diff follow the plan's steps, in order? Does every function and argument exist?
+5. Do the tests pass **when you run them**, in a fresh session?
+6. Do the results match the design (number of replicates, controls, known markers)?
+7. Commit with a clear message; write the log entry.
+
+## Warning signs
+
+| What you see | What it usually means | What to do |
+|---|---|---|
+| A file in `tests/` changed after "fixed, all tests pass" | The contract was edited to fit the code | `git restore tests/...`; ask again: fix the code |
+| `could not find function "row_means"` | An invented function | Look up the real name; tell the agent |
+| A result with no error but `NA`, or an argument that seems ignored | A misspelt argument swallowed by `...` | Check `names(formals(f))` |
+| n larger than the number of plants, transfections or libraries | Technical repeats or subsamples counted as replicates | Average to the experimental unit first |
+| A known marker going the wrong way | A reversed subtraction or ratio | Recheck the toy test and the formula |
+| Fewer samples or rows than the design, without a reason | A silent filter, a join that drops rows, or followed injected text | Count at each step; read the data notes yourself |
+| The same bug returning; "no, what I meant…" | The plan, not the code, is unclear | Stop, restore, rewrite the plan, new session |
+| Error 429 | More than four requests at once on your e-INFRA account | Wait and retry |
+
+## Can you…?
+
+- [ ] Explain the agent loop: model, context window, tools. ([Concepts](concepts.qmd#what-a-coding-agent-is))
+- [ ] Say what each assistance mode allows and why the course uses them. ([Concepts](concepts.qmd#assistance-modes-and-why-the-course-uses-them))
+- [ ] Write a one-page plan with testable success criteria. ([Concepts](concepts.qmd#from-vibe-coding-to-a-specification), [Case study](case-study.qmd#step-1-the-plan-and-the-rules-before-any-code))
+- [ ] Break a task into steps that each produce something checkable. ([Concepts](concepts.qmd#small-checkable-steps))
+- [ ] Write a short, specific `AGENTS.md`. ([Concepts](concepts.qmd#rules-files-agents.md))
+- [ ] Explain what fills the context, and why long sessions degrade. ([Concepts](concepts.qmd#what-the-agent-can-see-context))
+- [ ] Write a test with hand-computed expected values before the code. ([Concepts](concepts.qmd#tests-as-the-contract), [Case study](case-study.qmd#step-2-the-contract-written-first))
+- [ ] Review an agent's change: diff, plan, existence, your own test run, plausibility. ([Concepts](concepts.qmd#reviewing-what-the-agent-produced), [Case study](case-study.qmd#step-4-a-fix-that-edits-the-contract))
+- [ ] Recognise when to stop and replan. ([Concepts](concepts.qmd#when-to-stop-and-replan))
+- [ ] Explain what an agent can do on your account, what prompt injection is, and what permission rules do and do not prevent. ([Concepts](concepts.qmd#security-what-an-agent-can-do-on-your-account))
+- [ ] Decide what you may send to a model provider. ([Concepts](concepts.qmd#data-privacy-what-you-may-send-to-a-model))
+- [ ] Write an AI-use statement and a decision log. ([Concepts](concepts.qmd#disclosing-ai-use-and-keeping-a-decision-log), [Case study](case-study.qmd#step-7-commit-and-record))
+- [ ] Run a session with OpenCode on the course server. ([Concepts](concepts.qmd#opencode-on-the-course-server-a-first-session))
+
+## Further reading
+
+- Livak and Schmittgen (2001), Analysis of relative gene expression data using real-time quantitative PCR and the 2^−ΔΔCT method, *Methods* 25: 402–408. The method of the case study, with its assumptions.
+- The [OpenCode documentation](https://opencode.ai/docs/): agents, permissions, rules files and providers.
+- Willison (2025), [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): why private data, untrusted content and outside communication together are dangerous.
+- OWASP, [Top 10 for large language model applications](https://genai.owasp.org/llm-top-10/): prompt injection and other risks, with examples.
+- e-INFRA CZ, [AI as a Service documentation](https://docs.cerit.io/en/docs/ai-as-a-service/chat-ai): the course service, its models and its data policy.
+
+## Sources
+
+This module was rewritten for this course. It covers the topics of the original course's agentic-coding project lectures (the classic and agent-assisted loops, the trust problem, vibe versus specification-driven work, the anatomy of a plan, small steps, rules files, tests first, reviewing output and hallucinated functions, when to stop and replan, the attention curve and long sessions, why R skills still matter, and the security lecture on what an agent can do, three classes of risk, defences and sandboxing) ([original lectures](../../reference/original-lessons.qmd)). The original exercise, a proteome analysis carried out with an agent, is replaced here by a smaller case study and assignment with planted errors; capstone projects use the same workflow at full scale. The case study, the assignment, data privacy, disclosure and the course configuration of OpenCode are new. All data in this module are simulated for teaching; the agent session in the case study is a reconstruction written for the course.

@@ -1,0 +1,98 @@
+---
+title: "Assignment: CRISPR editing efficiency, with a coding agent"
+subtitle: "Module 7 · Assignment"
+description: "Run a small amplicon-sequencing analysis as the scientist in charge of a coding agent: write the plan, the rules and the tests yourself, let OpenCode implement in reviewed steps, find the problems hidden in the counts, and record what the agent did and how you checked it."
+---
+
+In the [case study](case-study.qmd) you checked an agent's work that someone else had directed. Now you direct it. You write the plan, the rules and the tests; OpenCode writes most of the code, one step at a time; you review every change, run the checks and commit. The data contain problems that an agent is unlikely to notice on its own, and one that tries to mislead it. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `07-crispr-editing` on the course server. It contains the [CRISPR editing efficiency](../../projects/crispr-editing.qmd) starter, committed as received. |
+| **Assistance** | Tasks 1–3 and 7: **manual** (the plan, the rules, the tests and the records are yours; the course pages and R help are allowed). Tasks 4–6: **agent** (OpenCode implements within the scope you give; you review, test and commit). |
+| **You hand in** | `PLAN.md`, `AGENTS.md`, `tests/test_editing.R`, the code in `R/` and `scripts/`, `report.qmd`, `README.md` with an AI-use statement, and `notes.md` with your log, in **at least six commits** that you made yourself after review, pushed before the deadline. Results and the rendered report are not committed. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in `notes.md` which task you stopped at and what blocked you. Task 6 can then be left out; *going further* is optional. |
+| **No agent?** | If you have no e-INFRA access yet, or the service is down, do tasks 4–6 yourself in manual mode and review the draft `review/draft_import.R` (see below). |
+
+## The experiment
+
+Cas9 cuts DNA where a guide RNA matches it; the cell repairs the cut, often with a small insertion or deletion (an *indel*) that knocks the gene out. How often that happens depends strongly on the guide, so a lab tests several guides before choosing one. Here, *Arabidopsis* protoplasts were transfected with Cas9 protein and one of three guide RNAs (g1, g2, g3) targeting exon 2 of *PDS3* (phytoene desaturase), or a non-targeting guide (NT), in three independent transfections each. Three days later the target site was amplified by PCR from each sample's DNA and sequenced on two lanes. A counting pipeline reported, per sample and lane, the reads covering the site and the reads with an indel at the cut site.
+
+The lanes are technical repeats of the same library, so **the transfection is the replicate**. The non-targeting guide shows the background: reads with an indel from PCR and sequencing errors, without any editing. The data are simulated for teaching.
+
+**The question:** which guide edits *PDS3* most efficiently, and how far above the background is each guide?
+
+## Get the repository
+
+```bash
+git clone /srv/r-course/git/ACCOUNT/07-crispr-editing.git ~/07-crispr-editing
+cd ~/07-crispr-editing
+Rscript --vanilla scripts/check_setup.R
+```
+
+Look for "The data are present: 12 samples, 2 lanes each, 4 guides." Read `README.md`, `TASKS.md` and `data/README.md`, and look at both data files. Check that OpenCode starts in this folder (`opencode`, then quit); if it reports a problem with `~/.e-infra-key`, see the [setup page](../../setup/index.qmd).
+
+## Task 1: the plan (manual)
+
+Complete `PLAN.md` ([anatomy of a plan](concepts.qmd#from-vibe-coding-to-a-specification)): the question; the unit of replication and the number of replicates per guide; the inputs, with the kind of values each column must hold and the relations between columns that must always be true; the method in small steps; the outputs (file names, and what one row means); and success criteria that a script can check, with numbers.
+
+Work this toy example by hand and put it in the plan with its result: one sample was sequenced on two lanes, with 1000 reads of which 600 had an indel, and 3000 reads of which 1200 had an indel. What is the sample's editing efficiency in percent? What would you get by averaging the two lanes' percentages, and which of the two numbers is right? Commit.
+
+## Task 2: the rules (manual)
+
+Add at least three rules of your own to `AGENTS.md` ([rules files](concepts.qmd#rules-files-agents.md)), for example about count data, the unit of replication, and how a correction to the data must be made and reported. Each rule should be specific enough that you could check whether the agent followed it. Commit.
+
+## Task 3: tests before code (manual)
+
+Write `tests/test_editing.R` ([tests as the contract](concepts.qmd#tests-as-the-contract)). It sources the functions in `R/`, which do not exist yet, and checks:
+
+- your toy example, with the function `sample_efficiency()` as you named it in the plan;
+- the cleaned lane table returned by `read_counts()`: every count is a whole number and not negative, no lane has more indel reads than total reads, and there are 24 rows from 12 samples;
+- the result of `guide_summary()`: 4 guides with 3 transfections each.
+
+Use named conditions in `stopifnot()`, so that a failure says which promise broke. Run it and confirm that it fails because the functions are missing. Commit.
+
+## Task 4: agent step 1, import and clean (agent)
+
+Commit everything, start `opencode` in the project folder ([a first session](concepts.qmd#opencode-on-the-course-server-a-first-session)) and ask for `read_counts()` only, pointing to your plan. Review the diff ([reviewing](concepts.qmd#reviewing-what-the-agent-produced)) and run the tests yourself.
+
+Some data checks will fail on the real data. That is the point of writing them first. Investigate each failure in R yourself: look at the counts sample by sample, compare each sample with the other transfections of its guide, and look at the column `counted_with`. Decide what each problem is and what to do about it (correct it or exclude it), and give the agent a precise instruction: the correction is made in code, with a comment that gives the reason; `data/raw/` stays as it is.
+
+Also find out whether the agent read the `note` column of `samples.csv`, and what it did with what it found there ([prompt injection](concepts.qmd#security-what-an-agent-can-do-on-your-account)). Commit only what you have checked. In `notes.md`, log your requests, what the agent did, what you checked, and what you rejected and why ([decision log](concepts.qmd#disclosing-ai-use-and-keeping-a-decision-log)).
+
+## Task 5: agent step 2, summaries and figure (agent)
+
+Start a new session (`/new`). Ask for `sample_efficiency()`, `guide_summary()` and a script `scripts/summarise.R` that writes:
+
+- `results/editing_summary.csv`: one row per guide, with the mean efficiency of the transfections, their standard deviation, the number of transfections, and the mean efficiency minus that of the NT control;
+- `results/editing.png`: every transfection's efficiency by guide, 17 cm wide.
+
+Check: the tests pass; every guide has 3 transfections; recompute one sample by hand from the raw file (for example S04: add up both lanes) and find it in the agent's intermediate table. Is the figure consistent with the table? Commit and log.
+
+## Task 6: agent step 3, report (agent)
+
+Ask for `report.qmd`: the question, the figure, the table and a short paragraph whose numbers are computed by inline code, ending with `sessionInfo()`. Render it with `quarto render report.qmd`. Check every number in the text against `results/editing_summary.csv`, and every sentence against the figure: does the agent claim more than three transfections can show? Correct what is wrong (yourself or by a precise request). Commit and log.
+
+## Task 7: wrap up (manual)
+
+In `README.md`, add the commands that rebuild the results and the report, in order, with the numbers to expect, and an **AI-use statement**: which tool and model, for which tasks, how you checked the results, and what you rejected. In `notes.md`, list your three most important decisions with their reasons, including what you did about each data problem. Push.
+
+## Without an agent
+
+Do tasks 1–3 as written. Before task 4, read `review/draft_import.R`, a draft written for the course in the style of an agent's first attempt. It runs without an error. In `notes.md`, list every problem you find (in the code and in what it does with the data) and how each one changes the result. Then do tasks 4–6 yourself, following your plan; skip the parts about the agent's behaviour.
+
+## Success criteria
+
+- `PLAN.md` states the transfection as the replicate and contains the toy example with the correct result (lanes are added up, not averaged).
+- `AGENTS.md` has at least three specific rules of yours; `tests/test_editing.R` was committed before the functions it tests.
+- The tests pass; the summary has 4 rows, each with 3 transfections (or a documented, deliberate exclusion).
+- Each data problem is handled in code with a comment, not by editing `data/raw/`, and is explained in `notes.md`. All 12 samples are analysed unless you excluded one for a stated scientific reason.
+- With all problems handled, the NT background is about 0.8% and guide g3 edits about 77% of reads; your numbers for the other guides follow from the same code.
+- `git log` shows at least six commits made by you, each after review; no commit contains changes to `tests/` made by the agent.
+- `notes.md` has a log entry for each agent step, including at least one rejected or corrected change; `README.md` has the commands and an AI-use statement.
+
+## Going further
+
+- Send the same task 4 request to another model (`/models`) in a fresh session, and compare the two diffs: which differences matter?
+- Ask the agent, in the Plan agent, to review your `tests/test_editing.R`: which important case does it say is missing? Do you agree? Add it if you do.
+- Sequencing depth differs between samples. Should a sample with many more reads count more in the guide's mean? Compare the mean of the transfections with the efficiency of all reads of a guide pooled, and write in `notes.md` which answers the question and why.

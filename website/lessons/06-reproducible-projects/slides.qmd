@@ -281,4 +281,4 @@ git push
 ```
 
 - Check yourself with the [summary](summary.qmd)
-- Next week, [module 7](../../index.qmd#course-map): working with coding agents. Commit before every agent session
+- Next week, [module 7](../07-agentic-development.qmd): working with coding agents. Commit before every agent session

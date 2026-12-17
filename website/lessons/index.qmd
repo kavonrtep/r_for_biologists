@@ -13,8 +13,8 @@ listing:
   page-size: 100
 ---
 
-Work through the lessons in order. Open the lesson in each row and follow its examples. In modules 1 to 6, start with the Concepts guide linked from the module's overview page. The later lessons are first drafts with practice directly in the lesson.
+Work through the lessons in order. Open the lesson in each row and follow its examples. In modules 1 to 7, start with the Concepts guide linked from the module's overview page. The later lessons are first drafts with practice directly in the lesson.
 
-Modules 1 to 6 are full modules: an overview page with a Concepts guide, practice, a case study, an assignment, a summary and class slides. The later lessons are first drafts and are being expanded in the same way. Each lesson is numbered by the module it belongs to; module 7 (coding agents) is still being written, and module 8 has two draft lessons. The [course map](../index.qmd#course-map) shows every module and its current material. The capstone project has its own pages: the [briefs](../projects/capstones.qmd) and the [project defense](../capstone/index.qmd). If you are new, read [how the course works](../start-here.qmd) first.
+Modules 1 to 7 are full modules: an overview page with a Concepts guide, practice, a case study, an assignment, a summary and class slides. The later lessons are first drafts and are being expanded in the same way. Each lesson is numbered by the module it belongs to; module 8 has two draft lessons. The [course map](../index.qmd#course-map) shows every module and its current material. The capstone project has its own pages: the [briefs](../projects/capstones.qmd) and the [project defense](../capstone/index.qmd). If you are new, read [how the course works](../start-here.qmd) first.
 
 For more detail on each topic, see the [original course lectures by module](../reference/original-lessons.qmd).

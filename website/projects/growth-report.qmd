@@ -3,7 +3,7 @@ title: From growth curves to a reproducible report
 engine: markdown
 description: Test a threshold rule and render a Quarto report from the growth starter.
 difficulty: Intermediate
-catalogue_order: 8
+catalogue_order: 9
 ---
 
 Use the same eight simulated optical density readings from your first growth project. Your question is whether changing the threshold rule changes the first qualifying observation for either culture. Work in the extracted project directory with R and Quarto. Keep `data/growth.tsv` as supplied. [Download the growth starter](bacterial-growth.qmd)

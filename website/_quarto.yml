@@ -120,6 +120,21 @@ website:
                 href: lessons/06-reproducible-projects/summary.qmd
               - text: Slides
                 href: lessons/06-reproducible-projects/slides.qmd
+          - section: "Working with coding agents"
+            href: lessons/07-agentic-development.qmd
+            contents:
+              - text: Concepts
+                href: lessons/07-agentic-development/concepts.qmd
+              - text: Practice
+                href: exercises/agent-checks.qmd
+              - text: Case study
+                href: lessons/07-agentic-development/case-study.qmd
+              - text: Assignment
+                href: lessons/07-agentic-development/assignment.qmd
+              - text: Summary
+                href: lessons/07-agentic-development/summary.qmd
+              - text: Slides
+                href: lessons/07-agentic-development/slides.qmd
       - section: Statistics
         contents:
           - auto: "lessons/*08-*.qmd"
