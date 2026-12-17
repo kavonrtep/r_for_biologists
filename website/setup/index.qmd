@@ -40,7 +40,7 @@ Anyone who has the key file and its passphrase can log in as you. Do not send th
 
 ### Connect to the university VPN first
 
-The course server is reachable only from the university network. On a university computer you are already on it. **From home or any other network, turn on the university VPN before you connect**, and keep it on while you work. How to install and sign in to the VPN is described on the [university IT wiki](https://wiki.jcu.cz/). Install it and test it before your first session from home.
+The course server is reachable only from the university network. On a university computer you are already on it. **From home or any other network, turn on the university VPN before you connect**, and keep it on while you work. How to install and sign in to the VPN is described on the [university IT wiki](https://wiki.jcu.cz/VPN). Install it and test it before your first session from home.
 
 ### Store the key folder
 
@@ -219,6 +219,7 @@ unzip bacterial-growth-0.1.1.zip
 | The passphrase is not accepted | Check for typing mistakes; the passphrase is case-sensitive and nothing is shown while you type. |
 | Positron keeps trying to connect | Close the remote window and connect again. If it fails twice, run `ssh r-course` in a local terminal to see the error message. |
 | The terminal reports `Rscript: command not found` | Run `conda activate r-course` in that terminal. |
+| `opencode` stops with `bad file reference` and `.e-infra-key does not exist` | Your API key file is missing on the server. Save it as described in [Register for the course AI service](#ai-service). |
 | A package loads in the terminal but not in Positron, or the reverse | Run `R.home()` and `.libPaths()` in both sessions. If they differ, select the `r-course` interpreter in Positron. [More on library paths](../reference/r-workflow.qmd) |
 | A file cannot be found | Run `getwd()`. Open the project folder itself in Positron, not a folder above it. |
 

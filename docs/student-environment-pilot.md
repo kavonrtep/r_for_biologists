@@ -45,8 +45,9 @@ Done by Claude Code over SSH as `debian`, following [Prepare the server](vps-req
 | Positron settings list both course R installations | Passed |
 | Growth starter: `Rscript scripts/check_setup.R` | Passed: "Setup passed. Eight observations are ready." |
 | Shiny app on port 8765 reached through `ssh -L` | Passed |
+| OpenCode 1.19.6 in `/opt/opencode`, linked from `/usr/local/bin` (SHA-256 checked); course config in `/etc/opencode/opencode.json` | Passed: as `rtest01`, `opencode debug config` shows model `e-infra/coder`, sharing and autoupdate off, edits ask, commits, pushes, `rm -rf`, `sudo` and key reads denied; the Plan agent cannot edit. Without `~/.e-infra-key` it refuses to start ("bad file reference"). |
 
-Not checked yet: a Positron Remote SSH session from a Windows classroom computer and from a home computer through the VPN; OpenCode with an e-INFRA key; assignment repositories; several students at once; per-user CPU and memory limits.
+Not checked yet: a Positron Remote SSH session from a Windows classroom computer and from a home computer through the VPN; OpenCode with a real e-INFRA key; assignment repositories; several students at once; per-user CPU and memory limits.
 
 ## Reference-machine results
 
