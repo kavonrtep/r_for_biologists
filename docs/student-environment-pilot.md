@@ -23,9 +23,30 @@ Created by the instructor in the university OpenStack web interface on 17 Decemb
 | SSH | `PasswordAuthentication no`, `PubkeyAuthentication yes`, `KbdInteractiveAuthentication no`, `PermitRootLogin without-password`, `AllowTcpForwarding yes` |
 | Network | Reachable only through the university VPN. The IP address is in the instructor's notes, not in this public repository. Outgoing HTTPS works. |
 | Time | UTC, NTP synchronised |
-| State | Fresh image: 121 package upgrades pending; nothing in `/opt`; course software not installed yet |
+| State | Upgraded and rebooted (kernel 6.12.122); course software installed; test account `rtest01` |
 
 Students connect from home through the university VPN (confirmed by the instructor on 17 December 2026); the [setup page](../website/setup/index.qmd#connect) asks them to turn it on first.
+
+### Setup and checks, 17 December 2026
+
+Done by Claude Code over SSH as `debian`, following [Prepare the server](vps-requirements.md#prepare-the-server). The repository is cloned in `/root/r_for_biologists`.
+
+| Step | Result |
+|---|---|
+| `apt full-upgrade` (121 packages), new kernel, reboot | Passed |
+| `install-course-environments.sh --quarto 1.11.9` | Passed in 1 min 23 s: Miniforge in `/opt/miniforge`, `r-course` (R 4.5.3) and `r-course-bioc`, Quarto 1.11.9. Rerun after adding Matrix and the single-cell packages to the environment files: 26 s. 4.7 GB of disk used in total. |
+| `create-student-accounts.sh` for `rtest01` | Passed: home mode 700, key bundle and passphrase in `/root/r-course-keys` (root only) |
+| Student setup script `setup-ssh.sh` (run on Linux with a temporary home) | Passed: key installed, `r-course` entry written |
+| `ssh r-course` with the passphrase and the bundle's host key (`StrictHostKeyChecking yes`) | Passed |
+| Terminal starts with `r-course`; ggplot2, testthat and Matrix load | Passed |
+| `conda activate r-course-bioc`; Biostrings and scran load | Passed |
+| Quarto renders an R document as the student | Passed |
+| Other homes and `/root` are not readable | Passed |
+| Positron settings list both course R installations | Passed |
+| Growth starter: `Rscript scripts/check_setup.R` | Passed: "Setup passed. Eight observations are ready." |
+| Shiny app on port 8765 reached through `ssh -L` | Passed |
+
+Not checked yet: a Positron Remote SSH session from a Windows classroom computer and from a home computer through the VPN; OpenCode with an e-INFRA key; assignment repositories; several students at once; per-user CPU and memory limits.
 
 ## Reference-machine results
 
