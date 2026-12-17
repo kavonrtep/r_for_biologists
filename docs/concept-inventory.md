@@ -279,25 +279,26 @@ Built 17 December 2026 ([review note](reviews/module-07.md)). Question thread: h
 
 Question thread: is the observed difference larger than replicate-to-replicate variation, and how should it be reported?
 
-Planned on 17 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules-8-12.md)): molecular examples (qPCR, the module 2 reporter, per-gene tests on an expression matrix) and a real single-cell RNA-seq subset as the multivariate case (normalisation, scaling, PCA, distances, clustering, marker heatmaps).
+Built on 17 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules-8-12.md), [review](reviews/module-08.md)): simulated qPCR, reporter, foci and segregation examples in the Concepts guide; a 160-cell slice of the real root-tip single-cell subset for normalisation, distances, clustering, heatmaps and PCA; a simulated heat-stress RNA-seq case study with a partly confounded library batch; and the full root-tip subset in the assignment. The two first-draft lessons were merged into one hub. Their extras moved: the DESeq2 count example (`examples/plant-counts`) belongs to E1, the tree-tip metadata example to E2, and the command-line PCA script (`examples/field-traits`) repeats module 6; the folders stay in the repository. k-means was added (R).
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| Experimental design: unit of observation, biological vs technical replicates, pairing, confounding | R | ✓ | L06 | |
-| Descriptive statistics and distributions; checking with plots | W | ◐ | — | |
-| Sampling variability, standard error, confidence intervals | R | ◐ | — | |
-| Hypothesis tests in R: `t.test` (paired and unpaired), `wilcox.test`, `chisq.test`/`fisher.test` | W | ◐ | — | |
+| Experimental design: unit of observation, biological vs technical replicates, pairing, confounding | R | ✓ | L06 | qPCR wells vs plants; batch in the case study |
+| Descriptive statistics and distributions; checking with plots | W | ✓ | — | |
+| Sampling variability, standard error, confidence intervals | R | ✓ | — | Coverage simulated |
+| Hypothesis tests in R: `t.test` (paired and unpaired), `wilcox.test`, `chisq.test`/`fisher.test` | W | ✓ | — | |
 | Effect sizes vs p-values | R | ✓ | — | |
-| Formula interface (`y ~ x`) | W | ◐ | — | |
-| Linear models: `lm`, `summary`, coefficients, factors and reference levels, `anova` | R | ◐ | — | |
+| Formula interface (`y ~ x`) | W | ✓ | — | |
+| Linear models: `lm`, `summary`, coefficients, factors and reference levels, `anova` | R | ✓ | — | Reporter genotype × treatment |
 | Model diagnostics: residual plots, assumptions, influential points | R | ✓ | — | |
-| Correlation and its limits | R | — | — | |
-| Multiple testing: family-wise error vs FDR; `p.adjust` | W | ✓ | L06 | |
-| Simulation to understand a method (`set.seed`, `rnorm`, `sample`) | R | — | — | |
-| Distance matrices, hierarchical clustering, heatmaps | R | — | L06, L07 | |
-| PCA: centring, scaling, `prcomp`, scores vs loadings, variance explained; MDS | R | ◐ | L06 | |
-| Tidy model output (`broom`) | A | — | — | |
+| Correlation and its limits | R | ✓ | — | MYB36 and CASP1 across and within cell types |
+| Multiple testing: family-wise error vs FDR; `p.adjust` | W | ✓ | L06 | p-value histograms |
+| Simulation to understand a method (`set.seed`, `rnorm`, `sample`) | R | ✓ | — | |
+| Distance matrices, hierarchical clustering, heatmaps | R | ✓ | L06, L07 | Ward vs average linkage; k-means |
+| PCA: centring, scaling, `prcomp`, scores vs loadings, variance explained; MDS | R | ✓ | L06 | Batch effect on PC1 in the case study |
+| Tidy model output (`broom`) | A | ✓ | — | |
 | Reporting statistics in a Quarto report | W | ✓ | L08 | |
+| Normalisation for library size and log transformation of expression data (mean–variance relationship) | R | ✓ | L06 | Added: legacy VST motivation; DESeq2's VST itself is in E1 |
 
 ### 09 · Bioconductor and biological sequences
 
