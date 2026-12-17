@@ -32,7 +32,7 @@ Reference results. Case study: 10 scheduled measurements, 9 heights, changes P01
 
 ## Questions for the reviewer
 
-1. **Terminal versus browser.** Shell and Git cannot run in webR, so the practice uses prediction questions and the case study runs in a terminal. Is the in-class case study (25 min in pairs) realistic for students who have never used a terminal?
+1. **Terminal versus browser.** Shell and Git cannot run in webR, so the practice uses prediction questions and the case study runs in a terminal. Is the in-class case study (25 min in pairs) realistic for students who have never used a terminal? *Answered 2026-12-17:* yes; students have already had an introduction to the command line and bash, so 25 minutes is fine and the timing stays.
 2. **Case-study download.** Students download the ZIP with `curl` from the published site and run `git init` themselves. Alternatively the instructor could provide a server repository to clone; which do you prefer?
 3. **Assignment size.** Seven tasks in 2 hours, most of them short. Should task 4 (arguments) or task 6 (report) become optional at the stop point?
 4. **SSH keys.** The guide tells students to replace the instructor-issued key with their own; the setup page needs a matching step when the server is tested.
