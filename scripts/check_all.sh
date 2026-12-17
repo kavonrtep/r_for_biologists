@@ -15,6 +15,7 @@ step "Validate metadata" python3 scripts/validate_content.py
 step "Verify exercises" python3 scripts/check_exercises.py
 step "Run R examples" python3 scripts/check_examples.py
 step "Plant chain" Rscript --vanilla scripts/check_plant_chain.R
+step "Agent cases" Rscript --vanilla scripts/check_agent_cases.R
 [ "$level" = quick ] && { echo; echo "Quick checks passed."; exit 0; }
 
 [ -x .venv-test/bin/python ] || scripts/setup_test_env.sh

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "autoupdate": false,
+  "provider": {
+    "e-infra": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "e-INFRA CZ",
+      "options": {
+        "baseURL": "https://llm.ai.e-infra.cz/v1",
+        "apiKey": "{file:~/.e-infra-key}"
+      },
+      "models": {
+        "coder": { "name": "coder" },
+        "agentic": { "name": "agentic" },
+        "thinker": { "name": "thinker" },
+        "mini": { "name": "mini" }
+      }
+    }
+  },
+  "model": "e-infra/coder",
+  "small_model": "e-infra/mini",
+  "permission": {
+    "edit": "ask",
+    "webfetch": "ask",
+    "external_directory": "ask",
+    "read": {
+      "*": "allow",
+      "*.e-infra-key": "deny",
+      "*/.ssh/*": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git show*": "allow",
+      "ls*": "allow",
+      "pwd": "allow",
+      "git commit*": "deny",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+      "rm -rf*": "deny",
+      "sudo*": "deny",
+      "*e-infra-key*": "deny",
+      "*.ssh*": "deny"
+    }
+  },
+  "agent": {
+    "plan": { "permission": { "edit": "deny" } }
+  },
+  "tools": { "websearch": false }
+}

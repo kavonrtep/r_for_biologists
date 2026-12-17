@@ -81,6 +81,32 @@ projects:
       - scripts/prepare.R
       - scripts/figure.R
       - report.qmd
+  - id: qpcr-drought
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - PLAN.md
+      - .gitignore
+      - data/README.md
+      - data/raw/qpcr_wells.csv
+      - data/raw/samples.csv
+      - tests/test_fold_change.R
+      - scripts/check_setup.R
+  - id: crispr-editing
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - PLAN.md
+      - .gitignore
+      - data/README.md
+      - data/raw/amplicon_counts.csv
+      - data/raw/samples.csv
+      - review/draft_import.R
+      - scripts/check_setup.R
   - id: assembly-qc
     version: 0.1.1
     files:
