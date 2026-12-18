@@ -2,11 +2,15 @@
 # Set up a fresh classroom server from this repository, in one run.
 #
 # Usage (as root, from a checkout of the course repository in /srv/r-course/course):
-#   ./classroom/provision-server.sh
+#   ./classroom/provision-server.sh [--system-only]
+#
+# --system-only runs steps 1-3 only, for system changes on a running server without
+# rebuilding the R environments.
 #
 # Steps, each safe to repeat:
 #   1. apt: upgrade all packages; install git, curl, ca-certificates, unzip, zip and at
-#      (at schedules the deadline record of collect-assignment.sh);
+#      (at schedules the deadline record of collect-assignment.sh); remove Docker, which
+#      the course does not use (it was found on the first server, origin unknown);
 #   2. checks that SSH accepts keys only and allows TCP forwarding (changes nothing);
 #   3. creates the staff group r-course-staff and /srv/r-course/git for hand-ins;
 #   4. installs Miniforge, the two course R environments exactly as recorded in
@@ -17,6 +21,9 @@
 set -euo pipefail
 
 QUARTO=1.11.9
+UNUSED="docker.io docker-cli docker-compose docker-buildx containerd runc tini criu"
+SYSTEM_ONLY=0
+[[ "${1:-}" == "--system-only" ]] && SYSTEM_ONLY=1
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 [[ $EUID -eq 0 ]] || { echo "run as root" >&2; exit 1; }
 step() { echo; echo "== $*"; }
@@ -26,6 +33,14 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get -y -qq -o Dpkg::Options::=--force-confold full-upgrade
 apt-get install -y -qq git curl ca-certificates unzip zip at
+installed=$(dpkg-query -W -f='${binary:Package} ${db:Status-Status}\n' $UNUSED 2>/dev/null | awk '$2=="installed"{print $1}')
+if [[ -n "$installed" ]]; then
+  echo "removing unused packages: $installed"
+  apt-get purge -y -qq $installed
+  apt-get autoremove -y -qq --purge
+  rm -rf /var/lib/docker /var/lib/containerd
+  if getent group docker >/dev/null; then groupdel docker; fi
+fi
 
 step "2. SSH settings"
 sshd -T | grep -E '^(passwordauthentication|pubkeyauthentication|allowtcpforwarding) '
@@ -35,6 +50,11 @@ sshd -T | grep -qx 'allowtcpforwarding yes' || echo "WARNING: Positron needs All
 step "3. Staff group and hand-in directory"
 getent group r-course-staff >/dev/null || groupadd r-course-staff
 install -d -m 755 /srv/r-course /srv/r-course/git
+
+if [[ $SYSTEM_ONLY -eq 1 ]]; then
+  [[ -f /var/run/reboot-required ]] && echo "A reboot is required: systemctl reboot"
+  exit 0
+fi
 
 step "4. Course environments and Quarto"
 "$HERE/install-course-environments.sh" --locked --quarto "$QUARTO" --skip-system
