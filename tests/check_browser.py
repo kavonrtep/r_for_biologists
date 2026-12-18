@@ -131,6 +131,7 @@ def check_narrow_layout(browser, base):
                  "lessons/08-statistics-reporting.html",
                  "lessons/08-statistics-reporting/case-study.html",
                  "lessons/09-sequence-analysis.html",
+                 "lessons/10-genomic-ranges.html",
                  "lessons/09-sequence-analysis/summary.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
@@ -529,6 +530,51 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "guide-design", check=True)
+
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(9).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/10-genomic-ranges.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 10")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "10-genomic-ranges", "Genomic intervals and annotation",
+                       "a-granges-holds-the-chromosome-the-interval-and-the-strand",
+                       "GRanges object with 3 ranges", timeout=300_000)
+    page.locator(".module-parts").get_by_role("link", name="Case study").click()
+    expect(page.locator("section#step-3-the-two-files-do-not-agree-on-chromosome-names"))\
+        .to_contain_text("151", timeout=300_000)
+    page.go_back()
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/interval-checks.html")
+    bed = "bed_start <- 999\nbed_end <- 2400\ngr_start <- bed_start + 1\n"
+    tail = "c(start = gr_start, width = bp)"
+    genes = (
+        'library(GenomicRanges)\ngenes <- GRanges("Chr1", IRanges(c(1000, 5000), c(2000, 6000)),\n'
+        '                 strand = c("+", "-"))\n')
+    starts = "\nstarts <- start(tss)\nstarts"
+    check_exercises(page, [
+        ("from-bed-to-one-based",
+         bed + "bp <- bed_end - bed_start + 1\n" + tail,
+         "Not quite: the start is 1000 and the width is 1401. Add one to the start only, "
+         "and take the width straight from the file.",
+         bed + "bp <- bed_end - bed_start\n" + tail,
+         "Correct: start 1000, width 1401. The end stays at 2400."),
+        ("the-first-base-of-a-gene",
+         genes + 'tss <- resize(genes, width = 1, fix = "end")' + starts,
+         "Not quite: the answer is 1000 and 6000. Use resize(genes, 1, fix = 'start'), "
+         "which is strand-aware; start(genes) is not.",
+         genes + 'tss <- resize(genes, width = 1, fix = "start")' + starts,
+         "Correct: 1000 and 6000. For the minus-strand gene the start is the right-hand end."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Annotate the EMS variants").click()
+    downloaded = download_starter(page, base, "variant-annotation-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "variant-annotation", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

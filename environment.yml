@@ -21,6 +21,8 @@ dependencies:
   - r-broom
   # Module 9 (sequences): the reference solutions and examples use Biostrings
   - bioconductor-biostrings
+  # Module 10 (intervals): the examples and reference solution use GenomicRanges
+  - bioconductor-genomicranges
   - r-forcats
   - r-optparse
   - r-renv

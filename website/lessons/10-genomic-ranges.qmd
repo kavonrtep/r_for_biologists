@@ -1,99 +1,93 @@
 ---
 aliases:
   - 08-genomic-ranges.html
-title: Trace an interval boundary
+title: "Genomic intervals and annotation"
 lesson_id: genomic-ranges
-description: Convert a zero-based half-open interval to one-based closed coordinates.
-minutes: 30
+description: "Work with genomic intervals in R: the two coordinate conventions, GRanges with chromosome, strand and metadata, intra-range operations such as resize, flank and promoters, inter-range operations such as reduce and coverage, overlaps and Hits objects, nearest features, seqinfo and trim, GRangesList, and reading BED and GFF files."
+minutes: 270
+module: true
 prerequisites:
-- sequence-analysis
+  - sequence-analysis
 objectives:
-  - Convert zero-based, end-excluded intervals to one-based, closed ranges.
-  - Check interval widths and predict which pairs overlap.
-  - Explain the role of the reference sequence name and how strand is treated.
-status: draft
+  - Convert between zero-based half-open and one-based closed coordinates, and check the conversion with a width.
+  - Build GRanges objects from tables and files, and reach their parts with accessors rather than $ or @.
+  - Use strand-aware intra-range operations to find transcription start sites, promoters and flanks.
+  - Summarise a set of intervals with reduce, disjoin, gaps and coverage, and count covered bases once.
+  - Read a Hits object correctly, and choose between findOverlaps, countOverlaps, overlapsAny and subsetByOverlaps.
+  - Find nearest features and distances, and set seqinfo so that out-of-bound intervals can be trimmed.
+  - Read BED and GFF3 files, reconcile sequence-name styles, and say which convention each file uses.
+status: review
 ---
 
-Before counting overlaps, trace one example by hand. A BED interval starting at 0 and ending at 3 covers three positions. Its one-based closed representation spans 1 through 3.
+**Which peaks are in promoters — and does the answer depend on how you wrote the coordinates down?** An interval is three things, not two: a chromosome, a stretch of positions, and often a direction. Lose any one of them and the analysis still runs. This module teaches the objects that carry all three, the operations that respect them, and the two faults — a convention off by one, a strand ignored — that turn a correct pipeline into a plausible wrong answer.
 
-## A coordinate needs a reference and a convention
+You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `subseq()`, and [module 7](07-agentic-development.qmd) for the agent work in the assignment. The Concepts guide, the practice and the case study run GenomicRanges in your browser; the assignment runs on the course server, where you must activate the Bioconductor environment with `conda activate r-course-bioc`.
 
-A genomic interval identifies a stretch of a named reference sequence. To interpret it, you need the reference sequence name, the coordinate convention, and sometimes the strand. In a BED interval, counting starts at zero and the end boundary is excluded. In a `GRanges` interval, positions start at one and both endpoints are included. Draw five cells and label their outer boundaries 0 through 5. Then write base numbers 1 through 5 inside the cells.
+## Parts of this module
 
-| Description | BED boundaries | Base numbers inside the interval | Width |
-|---|---|---|---|
-| First three bases | [0, 3) | 1, 2, 3 | 3 |
-| Last two bases | [3, 5) | 4, 5 | 2 |
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](10-genomic-ranges/concepts.qmd)**
 
-Following the cells explains the conversion. The left boundary 0 sits immediately before base 1. The right boundary 3 sits immediately after base 3. That is why only the start needs an offset in the worked example.
+The two coordinate conventions, `IRanges` and `GRanges`, accessors and metadata, intra-range operations and the strand, inter-range operations and coverage, overlaps and `Hits`, nearest features, `seqinfo` and `trim`, `GRangesList`, set operations, reading BED and GFF, extracting sequence, drawing intervals, finding help. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/interval-checks.qmd)**
 
-## Distinguish an overlap hit from its width
+Sixteen browser exercises with instant feedback, from a BED conversion to a promoter window and a `Hits` object, plus an investigate task with two planted faults and local tasks. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](10-genomic-ranges/case-study.qmd)**
 
-An overlap query asks which *pairs of intervals* share at least one base. Intersection width answers how many bases one such pair shares. Before calling a library, check a small case by enumerating the covered positions on the same toy chromosome.
+Does this transcription factor bind at promoters? Two files that disagree about chromosome names, 200 peaks to convert, and a strand-blind rule that changes the answer from 67.5% to 40.5%. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](10-genomic-ranges/assignment.qmd)**
+
+Annotate the EMS variants of the module 6 screen against a draft assembly: region, codon change, splice sites, the EMS signature, and a verdict on three candidate genes. About 2 hours.
+:::
+::: {}
+**5 · [Summary](10-genomic-ranges/summary.qmd)**
+
+Cheat sheet, a checklist for any interval analysis, messages to recognise, and a self-check list.
+:::
+::: {}
+**6 · [Slides](10-genomic-ranges/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](10-genomic-ranges/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
+| **In class** | Clone the `10-variant-annotation` repository and run its setup check; questions on module 9 (10 min). Key ideas with the [slides](10-genomic-ranges/slides.qmd): predict, then discuss (35 min). [Practice exercises](../exercises/interval-checks.qmd) on your own (15 min). [Case study](10-genomic-ranges/case-study.qmd) in pairs (20 min). Discussion: a colleague reports 83% of peaks in promoters — what do you ask to see? (10 min) | 90 min |
+| **After class** | Finish the **core** [practice exercises](../exercises/interval-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](10-genomic-ranges/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](10-genomic-ranges/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
+
+## A first look
+
+One gene on the minus strand, and its promoter found two ways. Both lines run.
 
 ```r
-query_bases <- 2:5
-subject_bases <- 4:7
-shared <- intersect(query_bases, subject_bases)
-shared                     # positions 4 and 5
-length(shared)             # one pair overlaps by two bases
+library(GenomicRanges)
+
+gene <- GRanges("Chr1", IRanges(5071, 8457), strand = "-", gene_id = "TG1G00020")
+
+promoters(gene, upstream = 2000, downstream = 200)
+# GRanges object with 1 range and 1 metadata column:
+#       seqnames    ranges strand |     gene_id
+#   [1]     Chr1 8258-10457      - | TG1G00020
+
+GRanges("Chr1", IRanges(start(gene) - 2000, start(gene) + 199), strand = "-")
+# GRanges object with 1 range and 0 metadata columns:
+#       seqnames    ranges strand
+#   [1]     Chr1 3071-5270      -
 ```
 
-Listing every base works as a hand check. For larger sets, `GRanges` keeps the sequence name, range, strand, and optional metadata together. A hit from `findOverlaps()` identifies a query row and a subject row. Two intervals with identical numeric endpoints on different chromosomes occupy different places. Predict what their hit count should be before running the package example.
+The gene is transcribed from 8457 leftwards, so its promoter is the region above 8457. The second answer sits below the gene, pointing the wrong way, overlapping whatever is to its left. Neither line warns you. In the case study the difference between these two rules is 54 peaks out of 200.
 
-## Worked example
+## Where this leads
 
-```r
-bed_start <- c(0L, 3L)
-bed_end <- c(3L, 5L)
-first <- bed_start + 1L
-last <- bed_end
-stopifnot(identical(last - first + 1L, bed_end - bed_start))
-last[1] >= first[2]
-# [1] FALSE
-```
-
-## Manual practice
-
-Write down the two sets of covered bases. Move the second BED start from 3 to 2, keeping its end at 5. Convert the revised interval, list the positions again, and circle the shared position. Check that the converted width equals the BED end minus the BED start in both cases.
-
-## Review the reasoning
-
-A colleague converts both ends by adding one. Compare the resulting widths with the BED widths and identify which endpoint introduced the error.
-
-## Apply it
-
-With GenomicRanges installed, build two GRanges on a toy chromosome using the converted coordinates. Compare the first interval against the second as separate query and subject objects with `findOverlaps(query, subject, ignore.strand = TRUE)`. Predict the number of hits before and after the edit. For each hit, also report the number of bases shared. Record why strand was ignored for these invented intervals.
-
-Use the [Bioconductor environment and checked examples](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/bioinformatics) to reproduce the package calculation offline after setup.
-
-### Collaborator option
-
-Before requesting a code review, write the expected widths for adjacent intervals and intervals sharing one base. Ask the reviewer to locate where a conversion that adds 1 to both ends would fail. You can carry out the same review by listing the covered bases yourself and comparing them with the package output.
-
-## Export interval IDs alongside each overlap
-
-`GRanges` is an S4 class. Its accessors, such as `seqnames()`, `strand()`, and `width()`, expose specific parts of each record. Store annotations such as an interval ID as metadata with `mcols()`. The hit object stores query and subject row indices. Use those indices to retrieve IDs so your results still identify the intervals after sorting. [GenomicRanges introduction](https://bioconductor.org/packages/release/bioc/vignettes/GenomicRanges/inst/doc/GenomicRangesIntroduction.html)
-
-```{.r}
-query <- GenomicRanges::GRanges("toy1", IRanges::IRanges(1, 3), id = "Q")
-subjects <- GenomicRanges::GRanges(c("toy1", "toy1", "toy2"),
-                                  IRanges::IRanges(c(4, 3, 1), c(5, 5, 3)),
-                                  id = c("adjacent", "shared", "other_reference"))
-hits <- GenomicRanges::findOverlaps(query, subjects, ignore.strand = TRUE)
-query_rows <- S4Vectors::queryHits(hits)
-subject_rows <- S4Vectors::subjectHits(hits)
-span <- IRanges::pintersect(GenomicRanges::ranges(query)[query_rows],
-                           GenomicRanges::ranges(subjects)[subject_rows])
-data.frame(query_id = S4Vectors::mcols(query)$id[query_rows],
-           subject_id = S4Vectors::mcols(subjects)$id[subject_rows],
-           shared_bp = BiocGenerics::width(span))
-#   query_id subject_id shared_bp
-# 1        Q     shared         1
-```
-
-**Manual check.** Explain why the two subjects sharing a number with Q do not both produce hits. Give Q the `+` strand and `shared` the `-` strand using the strand accessor. Predict the result when you set `ignore.strand = FALSE`. Confirm this with your drawing before comparing the package output. Keep the coordinate convention and strand policy in your methods note.
-
-Original lecture material · [GenomicRanges lecture](https://kavonrtep.github.io/r_intro/10_GenomicRanges/notes/GenomicRanges.html)
-
-For an extension with several queries and an unmatched interval, try the [capstone interval audit](../projects/capstones.qmd#audit-genomic-interval-annotations).
+[Module 11](11-r-packages.qmd) turns the functions you have been rewriting into an installable, tested package. Module 12 puts an analysis behind a Shiny interface. Everything in Bioconductor that counts reads, calls peaks, annotates variants or summarises coverage is built on the objects in this module, so the extension modules on RNA-seq and single-cell analysis assume them — and so does any capstone that compares one set of genomic positions with another.

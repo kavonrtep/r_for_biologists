@@ -1,0 +1,13 @@
+# Tasks
+
+The full wording, with what each step is for and how much help to use, is on the course website: *Module 10 · Assignment*. This is the short version.
+
+1. **Look at the files first.** Count the genes, the exons and the calls. Check that every call's reference base matches the assembly, and that every gene's coding sequence starts with ATG and ends with a stop. Write down what you found. **Manual.**
+2. **Place one variant by hand.** Take the first coding variant in `m01`, find its gene and exons in `annotation.gff3` with a text editor, and work out the codon and the amino-acid change on paper. Keep the working: it is the test for task 3. **Manual.**
+3. **Build the annotation.** With an assistant, write `R/annotate.R` with a function that takes the calls and the annotation and returns, for each variant, its gene, its region (coding, UTR, intron, promoter, intergenic) and its distance to the nearest gene. Add your own rules to `AGENTS.md` first. **Agent-assisted.**
+4. **Test it against your hand-worked case.** Write `tests/test-annotate.R` with `stopifnot()`, including the variant from task 2 and at least one minus-strand gene. **Manual.**
+5. **Work out the protein consequence** of every coding variant: codon number, reference and alternative amino acid, and whether the change is synonymous, missense or a gained stop. **Agent-assisted, with your test from task 4 extended first.**
+6. **Check the EMS signature.** Count how many calls are `G>A` or `C>T`, by sample. Explain what the exceptions are. **Manual.**
+7. **Give a verdict on the three candidate genes** in `data/raw/candidates.csv`: what the variant does, how confident you are, and what you would do next for each. **Manual.**
+8. **Write `report.qmd`** with the counts, one figure and the verdicts, and make the README's commands rebuild everything from `data/raw/`. **Tutor-assisted.**
+9. **Wrap up.** Commit, push to the course server, and note in the README anything you would do differently. **Manual.**

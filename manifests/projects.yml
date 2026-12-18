@@ -92,6 +92,19 @@ projects:
       - data/raw/background_genome.fa
       - data/raw/guides_tested.csv
       - scripts/check_setup.R
+  - id: variant-annotation
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/raw/genome.fa
+      - data/raw/annotation.gff3
+      - data/raw/calls.tsv
+      - data/raw/candidates.csv
+      - scripts/check_setup.R
   - id: variant-report
     version: 0.1.0
     files:

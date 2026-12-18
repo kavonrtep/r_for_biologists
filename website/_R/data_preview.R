@@ -61,3 +61,43 @@ preview_fasta <- function(path, n_lines = 6) {
   cat(":::\n\n")
   cat(sprintf("[Download %s](%s){download=\"%s\"}\n\n:::\n\n", name, path, name))
 }
+
+# Collapsed preview of a tab-separated file that carries no header line, such as
+# BED or GFF3. Comment lines (## and #) are shown above the table:
+#   preview_delim("data/peaks.bed", c("chrom", "chromStart", "chromEnd", "name", "score", "strand"))
+preview_delim <- function(path, col_names, n = 6, sep = "\t") {
+  lines <- readLines(path, warn = FALSE)
+  comments <- lines[startsWith(lines, "#")]
+  body <- lines[!startsWith(lines, "#")]
+  body <- body[nzchar(body)]
+  data <- utils::read.table(text = body, sep = sep, header = FALSE, quote = "",
+                            colClasses = "character", na.strings = character(),
+                            check.names = FALSE, comment.char = "")
+  names(data) <- col_names
+  shown <- utils::head(data, n)
+  escape <- function(x) {
+    x <- gsub("&", "&amp;", x, fixed = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    gsub(">", "&gt;", x, fixed = TRUE)
+  }
+  header <- paste0("<th>", escape(names(shown)), "</th>", collapse = "")
+  rows <- apply(shown, 1, function(r) paste0("<tr>", paste0("<td>", escape(r), "</td>", collapse = ""), "</tr>"))
+  more <- nrow(data) - nrow(shown)
+  name <- basename(path)
+  cat(sprintf('\n::: {.callout-note .data-preview collapse="true"}\n## Preview of `%s`: %d rows, %d columns\n\n', name, nrow(data), ncol(data)))
+  cat("::: {.panel-tabset}\n\n### Table\n\n")
+  cat('```{=html}\n<div class="table-responsive"><table class="table table-sm">\n',
+      "<thead><tr>", header, "</tr></thead>\n<tbody>\n", paste(rows, collapse = "\n"),
+      "\n</tbody></table></div>\n```\n\n", sep = "")
+  cat(sprintf("The first %d rows of %d. The file has no header line: the names above are the ones the format defines.\n\n", nrow(shown), nrow(data)))
+  cat("### As text\n\n")
+  cat("```\n", paste(utils::head(lines, n + length(comments)), collapse = "\n"),
+      if (more > 0) "\n...", "\n```\n\n", sep = "")
+  if (length(comments)) {
+    cat(sprintf("The %d lines starting with `#` are comments; `read.delim()` skips them when you ask it to.\n\n", length(comments)))
+  } else {
+    cat("Columns are separated by tabs, and there is no header line to skip.\n\n")
+  }
+  cat(":::\n\n")
+  cat(sprintf("[Download %s](%s){download=\"%s\"}\n\n:::\n\n", name, path, name))
+}

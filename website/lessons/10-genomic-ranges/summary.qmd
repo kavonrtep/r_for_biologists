@@ -1,0 +1,154 @@
+---
+title: "Summary: genomic intervals and annotation"
+subtitle: "Module 10 · Summary"
+description: "Cheat sheet for GenomicRanges: coordinate conventions, constructors and accessors, intra-range and inter-range operations, overlaps and nearest-feature queries, seqinfo, file formats, the messages you will see and what they mean."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## The two conventions
+
+| | BED, BAM, BigWig | GFF, GTF, VCF, SAM, Bioconductor |
+|---|---|---|
+| First base is | 0 | 1 |
+| End is | excluded | included |
+| Width is | `end - start` | `end - start + 1` |
+| Convert to GRanges | `start + 1`, end unchanged | unchanged |
+
+[Write]{.level-w} The check that catches a wrong conversion: `width(gr)` must equal `chromEnd - chromStart` from the file.
+
+## Building and looking inside
+
+| Code | What it gives | Level |
+|---|---|---|
+| `IRanges(start, end)` | intervals without a chromosome | [Write]{.level-w} |
+| `IRanges(start, width =)` | the same, given a width | [Write]{.level-w} |
+| `GRanges(seqnames, ranges, strand, ...)` | intervals with chromosome, strand and metadata | [Write]{.level-w} |
+| `makeGRangesFromDataFrame(df, starts.in.df.are.0based = TRUE)` | from a table, with the conversion | [Read]{.level-r} |
+| `start(x)`, `end(x)`, `width(x)` | the coordinates | [Write]{.level-w} |
+| `seqnames(x)`, `strand(x)` | chromosome and strand, as `Rle` | [Write]{.level-w} |
+| `mcols(x)`, `x$column` | the metadata columns | [Write]{.level-w} |
+| `x[i]`, `sort(x)`, `length(x)` | subset, sort, count | [Write]{.level-w} |
+| `seqinfo(x)`, `seqlevels(x)`, `seqlengths(x)` | what R knows about the chromosomes | [Read]{.level-r} |
+
+`x$start` is `NULL`: `start` is part of the range, not a metadata column. `x[i, ]` is an error: a `GRanges` has one dimension.
+
+## One interval at a time
+
+| Code | What it does | Level |
+|---|---|---|
+| `shift(x, n)` | move every interval | [Write]{.level-w} |
+| `resize(x, w, fix = "start")` | set the width, keeping the transcription start | [Write]{.level-w} |
+| `resize(x, 1, fix = "start")` | the transcription start site | [Write]{.level-w} |
+| `flank(x, n)` | the `n` bases upstream; `start = FALSE` for downstream | [Write]{.level-w} |
+| `promoters(x, upstream, downstream)` | the window around each TSS | [Write]{.level-w} |
+| `narrow(x, start =, end =)` | cut each interval relative to its own ends | [Read]{.level-r} |
+| `restrict(x, start, end)` | clip to a window | [Read]{.level-r} |
+| `trim(x)` | clip to the chromosome lengths in `seqinfo` | [Write]{.level-w} |
+
+All of these are strand-aware except `shift()`, `narrow()` and `restrict()`. For an interval whose strand is `*` they behave as if it were `+`.
+
+## All the intervals together
+
+| Code | What it does | Level |
+|---|---|---|
+| `reduce(x)` | merge overlapping and touching intervals | [Read]{.level-r} |
+| `sum(width(reduce(x)))` | bases covered, counted once | [Write]{.level-w} |
+| `disjoin(x)` | cut at every boundary | [Read]{.level-r} |
+| `gaps(x)` | the stretches between | [Read]{.level-r} |
+| `coverage(x)` | depth at each base, as an `Rle` | [Read]{.level-r} |
+| `range(x)` | the span from first start to last end | [Read]{.level-r} |
+| `union(a, b)`, `intersect(a, b)`, `setdiff(a, b)` | set operations on covered bases | [Read]{.level-r} |
+
+Set operations are not element-wise. For pairs, use `pintersect()` and `psetdiff()` on objects of the same length.
+
+## Comparing two sets
+
+| Code | What it gives | Level |
+|---|---|---|
+| `findOverlaps(q, s)` | a `Hits` object: one row per overlapping *pair* | [Write]{.level-w} |
+| `queryHits(h)`, `subjectHits(h)` | the two columns, as integers to index with | [Write]{.level-w} |
+| `countOverlaps(q, s)` | how many subjects each query hits | [Write]{.level-w} |
+| `overlapsAny(q, s)` | `TRUE`/`FALSE` per query, in order | [Write]{.level-w} |
+| `subsetByOverlaps(q, s)` | the queries with at least one hit | [Write]{.level-w} |
+| `width(pintersect(q[qh], s[sh]))` | how many bases each pair shares | [Read]{.level-r} |
+| `type = "within"`, `minoverlap = n` | stricter definitions of an overlap | [Read]{.level-r} |
+| `nearest(q, s)`, `distance(q, s)` | the closest feature and how far | [Read]{.level-r} |
+| `precede(q, s)`, `follow(q, s)` | the next feature in each direction | [Aware]{.level-a} |
+
+`length(findOverlaps(q, s))` counts pairs, not queries. For queries, `sum(overlapsAny(q, s))`.
+
+## Grouped features
+
+| Code | What it does | Level |
+|---|---|---|
+| `GRangesList(a = , b = )` | one `GRanges` per group | [Read]{.level-r} |
+| `elementNROWS(x)` | features per group | [Read]{.level-r} |
+| `sum(width(x))` | bases per group | [Read]{.level-r} |
+| `range(x)` | the span of each group | [Read]{.level-r} |
+| `psetdiff(unlist(range(x)), x)` | the gaps inside each group: introns from exons | [Read]{.level-r} |
+| `unlist(x)` | back to one flat object | [Read]{.level-r} |
+
+## Files and sequence
+
+| Code | What it does | Level |
+|---|---|---|
+| `read.delim(path, header = FALSE, col.names = ...)` | read a BED file | [Write]{.level-w} |
+| `read.delim(path, header = FALSE, comment.char = "#")` | read a GFF3 file | [Write]{.level-w} |
+| `sub(".*ID=([^;]+).*", "\\1", attributes)` | pull a key out of the ninth column | [Write]{.level-w} |
+| `rtracklayer::import(path)` | read BED, GFF, GTF or BigWig in one line, on a desktop R | [Read]{.level-r} |
+| `rtracklayer::export(gr, path)` | write one back out, with the conversion | [Read]{.level-r} |
+| `subseq()` plus `reverseComplement()` | the bases of a range, strand-aware | [Write]{.level-w} |
+| `getSeq(bsgenome, gr)` | the same, from a `BSgenome` package | [Aware]{.level-a} |
+| `GenomicFeatures::makeTxDbFromGFF()` | an annotation database with transcripts and exons | [Aware]{.level-a} |
+| `VariantAnnotation::predictCoding()` | codon consequences for variants, given a `TxDb` | [Aware]{.level-a} |
+
+## Before you believe an interval result
+
+1. **Width.** Does one interval's `width()` match `end - start` in the source file?
+2. **Names.** Do `seqlevels()` of the two objects agree? Zero hits almost always means they do not.
+3. **Strand.** Pick one minus-strand gene and check by hand that its promoter, TSS or flank is on the side you expect.
+4. **Lengths.** Is `seqlengths()` set, and did anything need `trim()`?
+5. **Pairs against queries.** Did you count hits where you meant features?
+6. **Precedence.** When a feature could be in two classes, which one wins, and did you say so?
+7. **Denominator.** A fraction of what: of the peaks, or of the genes?
+
+## Messages and symptoms
+
+| What you see | What it means |
+|---|---|
+| `Hits object with 0 hits` | usually a sequence-name mismatch, not an absence of overlaps |
+| `The 2 combined objects have no sequence levels in common` | the same thing, said out loud |
+| `GRanges object contains N out-of-bound ranges` | an interval leaves the chromosome; `trim()` it |
+| `NULL` from `x$start` | `start` is not a metadata column; use `start(x)` |
+| `unable to find an inherited method` | the function has no method for this class — often a `GRangesList` where a `GRanges` was wanted, or `getSeq` on a plain `DNAStringSet` |
+| `subscript contains out-of-bounds indices` | an index from `nearest()` that was `NA` |
+| every width one too large | one was added to both ends of a BED interval |
+| a promoter inside the gene body | `start(x)` was used instead of `promoters()` or `resize()` |
+| `NA` in `seqlengths()` | the names given to `seqlengths(x) <-` did not match `seqlevels(x)` |
+
+## Can you…?
+
+- Convert a BED line to a one-based closed interval and say which end moves? → [conventions](concepts.qmd#two-conventions-for-the-same-interval)
+- Build a `GRanges` with a strand and a metadata column? → [GRanges](concepts.qmd#a-granges-holds-the-chromosome-the-interval-and-the-strand)
+- Get the widths of the minus-strand features out of one? → [accessors](concepts.qmd#accessors-getting-the-parts-out)
+- Find the transcription start site of a gene on either strand? → [intra-range](concepts.qmd#intra-range-operations-changing-each-interval-on-its-own)
+- Say where the promoter of a minus-strand gene lies, in coordinates? → [intra-range](concepts.qmd#intra-range-operations-changing-each-interval-on-its-own)
+- Count how many queries overlap something, given a `Hits` object? → [overlaps](concepts.qmd#overlaps-and-the-hits-object)
+- Work out how many bases a set of intervals covers, without double counting? → [inter-range](concepts.qmd#inter-range-operations-summarising-a-whole-set)
+- Explain why an overlap query returned nothing? → [overlaps](concepts.qmd#overlaps-and-the-hits-object)
+- Trim intervals that run off a chromosome, and say why it matters? → [seqinfo](concepts.qmd#seqinfo-what-r-knows-about-the-chromosomes)
+- Read a GFF3 file and pull the gene IDs out of the ninth column? → [files](concepts.qmd#reading-bed-and-gff-files)
+- Get introns out of a `GRangesList` of exons? → [GRangesList](concepts.qmd#grangeslist-features-grouped-by-gene)
+
+## Further reading
+
+- [GenomicRanges introduction](https://bioconductor.org/packages/release/bioc/vignettes/GenomicRanges/inst/doc/GenomicRangesIntroduction.html) — short, and the best single thing to read next.
+- [The GenomicRanges and GenomicAlignments paper](https://doi.org/10.1371/journal.pcbi.1003118) — Lawrence *et al.* 2013, on the design and why it is shaped this way.
+- [rtracklayer](https://bioconductor.org/packages/release/bioc/vignettes/rtracklayer/inst/doc/rtracklayer.html) — importing and exporting the file formats, on a desktop R.
+- [The UCSC explanation of the two conventions](https://genome-blog.gi.ucsc.edu/blog/2016/12/12/the-ucsc-genome-browser-coordinate-counting-systems/) — the clearest short account of why both exist.
+- [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html) — reading VCF files and predicting coding consequences, the production version of the assignment.
+
+## Sources
+
+The peaks, genes and chromosome sizes in the case study, and the assembly, annotation and variants in the assignment, were generated for this course by `data-raw/module-10/make_intervals.R` and `make_variants.R`. They are not real data, and no number on these pages is a result about a real organism. The legacy lecture this module replaces is listed in [the original lectures](../../reference/original-lessons.qmd).

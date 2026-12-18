@@ -1,0 +1,324 @@
+---
+title: "Case study: which peaks are in promoters?"
+subtitle: "Module 10 · Case study"
+description: "Annotate 200 ChIP-seq peaks against 536 genes: convert BED coordinates, reconcile two sequence-name styles, build strand-aware promoters, trim them to the chromosomes, and compare the answer with the one a naive upstream rule gives."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [GenomicRanges]
+  repos: [https://bioc.r-universe.dev]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+resources:
+  - data/peaks.bed
+  - data/genes.gff3
+  - data/chrom_sizes.tsv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+A colleague has run a ChIP-seq experiment for a transcription factor in the teaching genome and sent you the peak calls. The question is the one everybody asks first:
+
+> **Does this factor bind at promoters?**
+
+The answer is a number: how many of the 200 peaks sit in a promoter. Getting that number takes four decisions, and three of them can be made wrongly without anything going wrong on screen.
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_delim("data/peaks.bed",
+              c("chrom", "chromStart", "chromEnd", "name", "score", "strand"))
+preview_delim("data/genes.gff3",
+              c("seqid", "source", "type", "start", "end", "score", "strand",
+                "phase", "attributes"))
+preview_csv("data/chrom_sizes.tsv", sep = "\t")
+```
+
+Look at the first lines of the two files before you read on. The peaks are BED. The genes are GFF3. The chromosome names are not spelled the same way.
+
+## Step 1: read the files
+
+Neither file has a header, and the GFF has comment lines. `read.delim()` handles both.
+
+```{webr}
+library(GenomicRanges)
+
+bed <- read.delim("data/peaks.bed", header = FALSE,
+                  col.names = c("chrom", "chromStart", "chromEnd", "name",
+                                "score", "strand"))
+nrow(bed)
+head(bed, 3)
+```
+
+```{webr}
+gff <- read.delim("data/genes.gff3", header = FALSE, comment.char = "#",
+                  col.names = c("seqid", "source", "type", "start", "end",
+                                "score", "strand", "phase", "attributes"))
+nrow(gff)
+table(gff$type)
+head(gff, 2)
+```
+
+```{webr}
+sizes <- read.delim("data/chrom_sizes.tsv")
+sizes
+```
+
+::: {.callout-note}
+## Predict
+
+The first peak is `1  63205  63735`. How many bases does it cover, and which one-based positions?
+:::
+
+## Step 2: convert the coordinates, once, in one place
+
+BED is zero-based with the end excluded, so the start gains one and the end does not. Do it where the object is built, not later.
+
+```{webr}
+peaks <- GRanges(bed$chrom, IRanges(bed$chromStart + 1L, bed$chromEnd),
+                 name = bed$name, score = bed$score)
+peaks[1]
+```
+
+The check is the width, which must equal `chromEnd - chromStart` from the file:
+
+```{webr}
+stopifnot(all(width(peaks) == bed$chromEnd - bed$chromStart))
+c(file = bed$chromEnd[1] - bed$chromStart[1], granges = width(peaks)[1])
+```
+
+Here is what the common mistake costs. Adding one to both ends keeps the object valid and makes every peak one base too wide:
+
+```{webr}
+wrong <- GRanges(bed$chrom, IRanges(bed$chromStart + 1L, bed$chromEnd + 1L))
+sum(width(wrong) != width(peaks))        # all 200 of them
+sum(width(wrong)) - sum(width(peaks))    # 200 extra bases in the footprint
+```
+
+The genes need no conversion at all: GFF is already one-based and closed.
+
+```{webr}
+genes <- GRanges(gff$seqid, IRanges(gff$start, gff$end), strand = gff$strand,
+                 gene_id = sub(".*ID=([^;]+).*", "\\1", gff$attributes))
+length(genes)
+genes[1:2]
+```
+
+## Step 3: the two files do not agree on chromosome names
+
+Ask the obvious question now, before anything is built on top of it.
+
+```{webr}
+seqlevels(peaks)
+seqlevels(genes)
+```
+
+```{webr}
+length(findOverlaps(peaks, genes, ignore.strand = TRUE))
+```
+
+**Zero hits, no error.** This is the single most common wasted afternoon in interval work. The peak file uses Ensembl-style names (`1`), the annotation uses UCSC-style names (`Chr1`), and R is right to say that no peak on chromosome `1` touches a gene on chromosome `Chr1`.
+
+Change the names on the peaks, which is the file with fewer assumptions baked into it:
+
+```{webr}
+seqlevels(peaks) <- paste0("Chr", seqlevels(peaks))
+seqlevels(peaks)
+length(findOverlaps(peaks, genes, ignore.strand = TRUE))
+```
+
+151 hits. Now add the chromosome lengths to both objects so that later steps can tell when an interval leaves the chromosome:
+
+```{webr}
+seqlengths(peaks) <- sizes$length[match(seqlevels(peaks), sizes$chrom)]
+seqlengths(genes) <- sizes$length[match(seqlevels(genes), sizes$chrom)]
+seqinfo(genes)
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why not rename the genes instead?
+
+Either works, as long as everything downstream agrees. The argument for changing the peaks is that the annotation is the file you will reuse — with the next experiment, the next sample, the next student — so the fewer edited copies of it there are, the better. The argument for a third option, `seqlevelsStyle(peaks) <- "UCSC"`, is that it handles mitochondria and scaffolds too; it needs the `GenomeInfoDb` naming tables, so here we do it by hand and keep it visible.
+:::
+
+## Step 4: a promoter is defined relative to the transcription start site
+
+A promoter is upstream of where transcription starts. For a gene on the minus strand, upstream means to the right in coordinates. `promoters()` knows that; arithmetic on `start()` does not.
+
+We will use a window of 2000 bases upstream and 200 downstream.
+
+```{webr}
+prom <- promoters(genes, upstream = 2000, downstream = 200)
+width(prom)[1]
+```
+
+Compare the two rules on one minus-strand gene:
+
+```{webr}
+i <- which(strand(genes) == "-")[1]
+genes[i]
+prom[i]
+```
+
+```{webr}
+naive <- GRanges(seqnames(genes), IRanges(start(genes) - 2000L, start(genes) + 199L),
+                 strand = strand(genes), gene_id = mcols(genes)$gene_id)
+seqlengths(naive) <- seqlengths(genes)
+naive[i]
+```
+
+Gene `TG1G00020` runs from 5071 to 8457 on the minus strand, so it is transcribed from 8457 leftwards. Its promoter is 8258-10457. The naive rule puts it at 3071-5270: downstream of the gene, in the wrong direction, overlapping the gene body of whatever sits to the left.
+
+::: {.callout-note}
+## Predict
+
+536 genes, about half on each strand. Before running the next box: roughly what fraction of promoters do you expect the two rules to agree on?
+:::
+
+## Step 5: trim what falls off the chromosome
+
+Some genes sit close to a chromosome end, so their promoter windows leave the chromosome.
+
+```{webr}
+oob <- start(prom) < 1 | end(prom) > seqlengths(prom)[as.character(seqnames(prom))]
+sum(oob)
+prom[oob][1]
+```
+
+```{webr}
+prom <- trim(prom)
+naive <- trim(naive)
+c(shortest = min(width(prom)), longest = max(width(prom)))
+```
+
+Five windows out of 536 is not many, and that is the point: they would not have changed the headline number, but a negative start can break `getSeq()`, a plot axis or a coverage vector later on, and the fix costs one line.
+
+## Step 6: count the peaks in promoters, both ways
+
+```{webr}
+in_prom <- overlapsAny(peaks, prom, ignore.strand = TRUE)
+in_naive <- overlapsAny(peaks, naive, ignore.strand = TRUE)
+
+c(strand_aware = sum(in_prom),
+  naive = sum(in_naive),
+  missed_by_naive = sum(in_prom & !in_naive),
+  invented_by_naive = sum(in_naive & !in_prom))
+```
+
+135 peaks against 81. The naive rule misses 59 real promoter peaks and reports 5 that are not. Which rule you ran decides whether the sentence reads "most peaks are at promoters" or "most peaks are not": 67.5% against 40.5% of the peaks.
+
+```{webr}
+round(100 * c(strand_aware = sum(in_prom), naive = sum(in_naive)) / length(peaks), 1)
+```
+
+::: {.callout-note}
+## Predict
+
+`ignore.strand = TRUE` appears in both calls. The peaks are unstranded (`*`) and the promoters are stranded. What would change if it were left out?
+:::
+
+```{webr}
+# Leaving it out, for the peaks as they are:
+sum(overlapsAny(peaks, prom))
+```
+
+Nothing changes, because `*` is compatible with both strands. Write the argument anyway: it records the decision, and it protects you on the day somebody hands you a stranded peak file.
+
+## Step 7: classify every peak
+
+```{webr}
+in_gene <- overlapsAny(peaks, genes, ignore.strand = TRUE)
+peaks$class <- ifelse(in_prom, "promoter",
+               ifelse(in_gene, "gene body", "intergenic"))
+table(peaks$class)
+```
+
+```{webr}
+#| fig-height: 3.2
+counts <- table(factor(peaks$class, levels = c("promoter", "gene body", "intergenic")))
+barplot(counts, col = c("#4a6741", "#8aa17a", "#cbd5c0"), border = NA,
+        ylab = "peaks", main = "Where the 200 peaks fall")
+```
+
+The order of the `ifelse()` chain is a decision: a peak in a promoter that is also inside the neighbouring gene is counted as a promoter peak. State the precedence in the methods, because somebody else's pipeline will use the other order.
+
+## Step 8: distance to the nearest transcription start site
+
+A second, independent view of the same claim. If the factor binds at promoters, the distances should pile up near zero.
+
+```{webr}
+tss <- resize(genes, width = 1, fix = "start")      # strand-aware
+nr <- nearest(peaks, tss, ignore.strand = TRUE)
+sum(is.na(nr))
+dist <- distance(peaks, tss[nr], ignore.strand = TRUE)
+quantile(dist, c(0.25, 0.5, 0.75))
+sum(dist <= 500)
+```
+
+```{webr}
+#| fig-height: 3.4
+hist(pmin(dist, 5000), breaks = 40, col = "#4a6741", border = "white",
+     xlab = "distance from peak to the nearest TSS (bp, capped at 5000)",
+     main = "Most peaks sit within a few hundred bases of a TSS")
+```
+
+The median distance is 33.5 bases, and 135 peaks are within 500. The two methods agree, which is the point of doing both.
+
+```{webr}
+# How much does the strand matter here? Take the TSS as the left end instead.
+tss_wrong <- resize(genes, width = 1, fix = "start", ignore.strand = TRUE)
+sum(nearest(peaks, tss_wrong, ignore.strand = TRUE) != nr)
+```
+
+23 peaks get a different nearest gene.
+
+## Step 9: a sanity check on the annotation itself
+
+Before reporting a fraction, check that the denominator means what you think.
+
+```{webr}
+covered <- sum(width(reduce(genes, ignore.strand = TRUE)))
+c(gene_bases = covered, genome = sum(sizes$length),
+  fraction = round(covered / sum(sizes$length), 3))
+sum(countOverlaps(genes, genes, ignore.strand = TRUE) > 1)   # overlapping genes
+```
+
+`reduce()` is what makes this honest: adding up `width(genes)` would count a shared base once per gene. Here no two genes overlap, so the two numbers agree — but you only know that because you checked.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: 135 of 200 is 68%. Of what?
+
+Of the peaks, not of the promoters. The complementary number — how many of the 536 genes have a peak in their promoter — is a different question with a different answer, and the two get confused in abstracts all the time.
+
+```{webr}
+sum(overlapsAny(prom, peaks, ignore.strand = TRUE))
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: would a wider window help?
+
+Try 5000 upstream instead of 2000. How much does the promoter count rise, and what does that tell you about the claim?
+
+```{webr}
+wide <- trim(promoters(genes, upstream = 5000, downstream = 200))
+sum(overlapsAny(peaks, wide, ignore.strand = TRUE))
+```
+
+More peaks, naturally: a wider window catches more of everything. A promoter fraction is only interpretable next to the window it used, which is why the window belongs in the sentence, not in a footnote.
+:::
+
+## What to report
+
+> Peaks were called in the teaching genome and read from BED, with starts converted from zero-based half-open to one-based closed coordinates. Peak sequence names were converted from Ensembl style to the UCSC style used by the annotation. Promoters were defined as 2000 bases upstream to 200 bases downstream of each gene's transcription start site, taken strand-aware with `promoters()` and trimmed to the chromosome lengths (5 of 536 windows were trimmed). A peak was called a promoter peak if it shared at least one base with any promoter window, ignoring strand; peaks overlapping a gene but no promoter were called gene-body peaks, and the rest intergenic. Of 200 peaks, 135 (67.5%) were promoter peaks, 46 (23%) gene-body and 19 (9.5%) intergenic. The median distance from a peak to the nearest transcription start site was 33.5 bases. An upstream rule applied without regard to strand — 2000 bases to the left of each gene's lowest coordinate — gave 81 promoter peaks (40.5%), missing 59 and adding 5.
+
+Every number in that paragraph came from a box above, and every decision that could have gone another way is named in it: the conversion, the name style, the window, the strand policy, the precedence of the classes.

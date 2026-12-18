@@ -1,0 +1,299 @@
+---
+title: "Genomic intervals and annotation"
+subtitle: "Module 10 · R for Biologists"
+description: "Class slides for module 10: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Back to module 10](../10-genomic-ranges.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+```{r}
+#| include: false
+suppressPackageStartupMessages(library(GenomicRanges))
+bed <- read.delim("data/peaks.bed", header = FALSE,
+                  col.names = c("chrom", "chromStart", "chromEnd", "name", "score", "strand"))
+gff <- read.delim("data/genes.gff3", header = FALSE, comment.char = "#",
+                  col.names = c("seqid", "source", "type", "start", "end",
+                                "score", "strand", "phase", "attributes"))
+sizes <- read.delim("data/chrom_sizes.tsv")
+peaks <- GRanges(bed$chrom, IRanges(bed$chromStart + 1L, bed$chromEnd),
+                 name = bed$name, score = bed$score)
+seqlevels(peaks) <- paste0("Chr", seqlevels(peaks))
+genes <- GRanges(gff$seqid, IRanges(gff$start, gff$end), strand = gff$strand,
+                 gene_id = sub(".*ID=([^;]+).*", "\\1", gff$attributes))
+seqlengths(peaks) <- sizes$length[match(seqlevels(peaks), sizes$chrom)]
+seqlengths(genes) <- sizes$length[match(seqlevels(genes), sizes$chrom)]
+prom <- trim(promoters(genes, upstream = 2000, downstream = 200))
+naive <- trim(GRanges(seqnames(genes), IRanges(start(genes) - 2000L, start(genes) + 199L),
+                      strand = strand(genes)))
+in_prom <- overlapsAny(peaks, prom, ignore.strand = TRUE)
+in_naive <- overlapsAny(peaks, naive, ignore.strand = TRUE)
+in_gene <- overlapsAny(peaks, genes, ignore.strand = TRUE)
+```
+
+## Today's question {.center}
+
+> Does this transcription factor bind at promoters?
+
+200 ChIP-seq peaks. 536 annotated genes.
+
+The answer is one number — and three decisions on the way to it can be made wrongly without anything going wrong on screen.
+
+## Plan for the 90 minutes
+
+| Minutes | What |
+|---|---|
+| 10 | Two coordinate conventions, by hand |
+| 15 | `GRanges`: what it carries and why |
+| 20 | Intra-range operations and the strand |
+| 20 | Overlaps, and reading a `Hits` object |
+| 15 | The case study, together |
+| 10 | The assignment and the stop point |
+
+## Two ways to write the same interval
+
+Five bases of a chromosome:
+
+```
+     base:    1     2     3     4     5
+ boundary: 0     1     2     3     4     5
+```
+
+- **BED**: `0 5`. Count the boundaries, exclude the end.
+- **GFF, VCF, Bioconductor**: `1 5`. Count the bases, include both ends.
+
+Converting one way: **add one to the start, leave the end alone**.
+
+## Predict
+
+A BED file contains `chr1  200  201`.
+
+Which base or bases does it cover?
+
+. . .
+
+Base **201**, one base. Width `201 - 200 = 1`.
+
+A width-1 interval in BED looks like two numbers that differ by one, which is why it is the case people get wrong first.
+
+## The fault that never crashes
+
+```{r}
+#| eval: false
+wrong <- GRanges(bed$chrom, IRanges(bed$chromStart + 1, bed$chromEnd + 1))
+sum(width(wrong) != width(peaks))
+sum(width(wrong)) - sum(width(peaks))
+```
+
+. . .
+
+```{r}
+#| echo: false
+wrong <- GRanges(bed$chrom, IRanges(bed$chromStart + 1L, bed$chromEnd + 1L))
+c(peaks_affected = sum(width(wrong) != width(peaks)),
+  extra_bases = sum(width(wrong)) - sum(width(peaks)))
+```
+
+Every peak, one base too wide. No error, no warning, a valid object, a slightly wrong answer.
+
+**The check:** `width(gr)` must equal `chromEnd - chromStart` from the file.
+
+## A GRanges carries three things
+
+```{r}
+#| echo: true
+peaks[1:2]
+```
+
+Chromosome, range, strand — and metadata after the bar. A `data.frame` carries the numbers and forgets what they mean.
+
+## Accessors, not `$`
+
+```{r}
+c(start = start(peaks)[1], end = end(peaks)[1], width = width(peaks)[1])
+```
+
+```{r}
+peaks$start      # NULL: start is part of the range
+```
+
+`$` reaches the metadata columns only. `x[i, ]` is an error: one dimension, not two.
+
+## Predict
+
+Two files. One says `1`, `2`, `3`. The other says `Chr1`, `Chr2`, `Chr3`.
+
+What does `findOverlaps()` return?
+
+. . .
+
+```{r}
+#| echo: false
+raw <- GRanges(bed$chrom, IRanges(bed$chromStart + 1L, bed$chromEnd))
+length(suppressWarnings(findOverlaps(raw, genes, ignore.strand = TRUE)))
+```
+
+Zero hits. Not an error. The most common wasted afternoon in interval work.
+
+```{r}
+#| eval: false
+seqlevels(peaks) <- paste0("Chr", seqlevels(peaks))
+```
+
+## The strand decides which end is the front
+
+```{r}
+two <- GRanges("Chr1", IRanges(c(1000, 5000), c(2000, 6000)),
+               strand = c("+", "-"), gene_id = c("plus", "minus"))
+start(resize(two, width = 1, fix = "start"))
+```
+
+For the minus-strand gene the transcription start site is **6000**, not 5000.
+
+`resize()`, `flank()` and `promoters()` know this. Arithmetic on `start()` does not.
+
+## Predict
+
+`promoters(genes, upstream = 2000, downstream = 200)`.
+
+Where does the promoter of a minus-strand gene at 5000-6000 lie?
+
+. . .
+
+```{r}
+#| echo: false
+promoters(two, upstream = 2000, downstream = 200)[2]
+```
+
+To the **right** of the gene: 6001 to 8200. Upstream means upstream of transcription, not of the coordinates.
+
+## What that is worth, in one number
+
+```{r}
+#| echo: false
+c(strand_aware = sum(in_prom), naive = sum(in_naive),
+  missed = sum(in_prom & !in_naive), invented = sum(in_naive & !in_prom))
+```
+
+Of 200 peaks: **135** promoter peaks the strand-aware way, **81** with "2000 bases to the left of each gene".
+
+67.5% against 40.5%. Same data, same window, opposite sentence in the abstract.
+
+## A Hits object is a list of pairs
+
+```{r}
+q <- GRanges("Chr1", IRanges(c(100, 1500, 4000), width = 200))
+g <- GRanges("Chr1", IRanges(c(50, 250, 1400), c(300, 600, 1600)))
+hits <- findOverlaps(q, g)
+hits
+```
+
+## Predict
+
+`length(hits)` is 3. How many of the three queries overlap something?
+
+. . .
+
+```{r}
+#| echo: false
+c(hits = length(hits), queries = sum(overlapsAny(q, g)),
+  per_query = paste(countOverlaps(q, g), collapse = " "))
+```
+
+**Two.** The first query overlaps two genes, so it appears twice.
+
+`overlapsAny()` gives one value per query, in order — the one to put in a table.
+
+## Where the 200 peaks fall
+
+```{r}
+#| echo: false
+#| fig-height: 3.6
+cls <- factor(ifelse(in_prom, "promoter", ifelse(in_gene, "gene body", "intergenic")),
+              levels = c("promoter", "gene body", "intergenic"))
+barplot(table(cls), col = c("#4a6741", "#8aa17a", "#cbd5c0"), border = NA,
+        ylab = "peaks")
+```
+
+The order of the classification decides where a peak that is both goes. Say which wins.
+
+## A second, independent view
+
+```{r}
+#| echo: false
+#| fig-height: 3.4
+tss <- resize(genes, 1, fix = "start")
+nr <- nearest(peaks, tss, ignore.strand = TRUE)
+dist <- distance(peaks, tss[nr], ignore.strand = TRUE)
+hist(pmin(dist, 5000), breaks = 40, col = "#4a6741", border = "white",
+     xlab = "distance to nearest TSS (bp, capped)", main = "")
+```
+
+Median 33.5 bases; 135 peaks within 500. Two methods, one conclusion.
+
+## Count bases once
+
+```{r}
+x <- GRanges("Chr1", IRanges(c(100, 150, 400), c(200, 300, 500)))
+c(naive = sum(width(x)), reduced = sum(width(reduce(x))))
+```
+
+Adding widths counts shared bases twice. `reduce()` is what makes a genome fraction honest.
+
+## Off the end of the chromosome
+
+```{r}
+#| echo: false
+oob <- start(promoters(genes, 2000, 200)) < 1 |
+  end(promoters(genes, 2000, 200)) > seqlengths(genes)[as.character(seqnames(genes))]
+sum(oob)
+```
+
+Five of 536 promoter windows leave their chromosome.
+
+`seqlengths(x) <- ...` then `trim(x)`. One line each, and `getSeq()` stops failing later.
+
+## Before you believe an interval result
+
+1. One **width** against the source file.
+2. `seqlevels()` of both objects **agree**.
+3. One **minus-strand** feature checked by hand.
+4. `seqlengths()` set; anything **trimmed**?
+5. **Pairs** or **features** — which did you count?
+6. A fraction **of what**?
+
+## Discussion
+
+A colleague reports "83% of our peaks are in promoters" using a 5 kb upstream window and a pipeline that ignores strand.
+
+- Which of the two choices moves the number more?
+- What would you ask to see?
+- What would you put in the methods instead?
+
+## The assignment
+
+**Annotate the EMS variants** — the module 6 screen, on an annotated assembly.
+
+- Place 38 variants: coding, UTR, intron, promoter, intergenic.
+- Work out the codon change for the coding ones.
+- Flag the splice sites, check the EMS signature.
+- Give a verdict on three candidate genes. One is a red herring.
+
+Two hours. Stop at the stop point and commit what works.
+
+## Before next week
+
+- [Concepts guide](concepts.qmd), about an hour
+- [Practice](../../exercises/interval-checks.qmd): 9 Core exercises, about 30 minutes
+- [Case study](case-study.qmd), worked through in class
+- [Assignment](assignment.qmd), about 2 hours
+
+Then module 11: turning the functions you keep rewriting into a package.

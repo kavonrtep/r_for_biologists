@@ -169,7 +169,21 @@ website:
                 href: lessons/09-sequence-analysis/summary.qmd
               - text: Slides
                 href: lessons/09-sequence-analysis/slides.qmd
-          - auto: "lessons/*10-*.qmd"
+          - text: "10 · Genomic intervals and annotation"
+            href: lessons/10-genomic-ranges.qmd
+            contents:
+              - text: Concepts
+                href: lessons/10-genomic-ranges/concepts.qmd
+              - text: Practice
+                href: exercises/interval-checks.qmd
+              - text: Case study
+                href: lessons/10-genomic-ranges/case-study.qmd
+              - text: Assignment
+                href: lessons/10-genomic-ranges/assignment.qmd
+              - text: Summary
+                href: lessons/10-genomic-ranges/summary.qmd
+              - text: Slides
+                href: lessons/10-genomic-ranges/slides.qmd
       - section: Research software
         contents:
           - auto: "lessons/*1[1-2]-*.qmd"

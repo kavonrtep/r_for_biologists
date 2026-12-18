@@ -79,3 +79,27 @@ in_copy("guide-design", function() {
   })
 })
 cat("Module 9 reference: 160 PAM sites, 107 pass GC and TTTT, 3 have a 1-mismatch off-target, 43 pass every rule; g2 is the only tested guide the rules reject.\n")
+in_copy("variant-annotation", function() {
+  env <- new.env()
+  invisible(capture.output(sys.source(file.path(fixtures, "variant_annotation.R"), envir = env)))
+  with(env, {
+    region_counts <- table(out$region)
+    stopifnot(nrow(out) == 38,
+              identical(as.integer(region_counts[c("coding", "intergenic", "intron",
+                                                   "promoter", "UTR")]),
+                        c(17L, 6L, 8L, 3L, 4L)),
+              sum(region_counts) == 38)
+    effects <- table(out$effect)
+    stopifnot(identical(as.integer(effects[c("missense", "splice_site",
+                                             "stop_gained", "synonymous")]),
+                        c(8L, 3L, 3L, 6L)))
+    # EMS damage is G>A or C>T; the only exceptions are in the unmutagenised parent.
+    stopifnot(sum(out$ems) == 36, all(out$sample[!out$ems] == "col"))
+    verdict <- function(g) unique(na.omit(out$effect[!is.na(out$gene_id) & out$gene_id == g]))
+    stopifnot(verdict("TA2G00210") == "stop_gained",   # the real candidate
+              verdict("TA3G00320") == "splice_site",   # needs RNA to settle
+              verdict("TA3G00210") == "synonymous",    # the red herring
+              file.exists("results/variant_annotation.csv"))
+  })
+})
+cat("Module 10 reference: 38 variants, 17 coding (8 missense, 6 synonymous, 3 stop gained), 3 at splice sites, 36 of EMS type; the three candidates are a stop, a splice site and a synonymous change.\n")

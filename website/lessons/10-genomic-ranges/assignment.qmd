@@ -1,0 +1,134 @@
+---
+title: "Assignment: annotate the EMS variants"
+subtitle: "Module 10 · Assignment"
+description: "Place 38 variant calls from the module 6 screen on an annotated draft assembly: build GRanges, classify each variant as coding, UTR, intron, promoter or intergenic, work out the amino-acid change for the coding ones, check the EMS signature, and give a verdict on three candidate genes."
+---
+
+In module 6 you tidied the calls from the lab's EMS screen and made the report rebuild itself. The calls said where the mutations are. They did not say what any of them does. Now the group has an annotated draft assembly, three candidate genes, and a meeting on Thursday. Your job is the sentence that is missing: *this variant falls in the second exon of TA2G00210 and turns codon 112 from glutamine into a stop*. You plan and test, OpenCode implements, and you decide what the evidence supports. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `10-variant-annotation` on the course server. It contains the [Annotate the EMS variants](../../projects/variant-annotation.qmd) starter, committed as received. |
+| **Assistance** | Tasks 1, 2, 4, 6, 7 and 9: **manual** (the course pages and R help are allowed). Tasks 3 and 5: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 8: **tutor** (an assistant may explain Quarto syntax; you write the report). |
+| **You hand in** | `R/annotate.R`, `tests/test-annotate.R`, `scripts/annotate.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
+
+## What the biology requires
+
+EMS alkylates guanine, which pairs with thymine at the next replication. The result is a G-to-A change. Written against the plus strand of an assembly, that appears as `G>A` when the damaged base was on the plus strand and as `C>T` when it was on the other one. A screen whose calls are mostly something else has a problem upstream of you.
+
+Where a variant falls decides whether it can explain a phenotype:
+
+- **Coding.** The codon it sits in changes. A **synonymous** change leaves the protein alone. A **missense** change swaps one amino acid. A **gained stop** truncates the protein and is the strongest evidence a screen like this produces.
+- **Splice site.** The first two and last two bases of an intron are almost invariant (`GT` and `AG`). A change there can remove an exon from the message, which is often as damaging as a stop codon, but you cannot tell what happens without RNA.
+- **UTR, intron, promoter.** Possible effects on how much protein is made, no effect on its sequence. Weak evidence on their own.
+- **Intergenic.** Usually noise, worth recording so that the counts add up.
+
+To get from a position to a codon you need the exons in transcription order, the reading frame, and the strand. That is the work of this assignment, and it is the work [the case study](case-study.qmd) prepared you for.
+
+## The data
+
+The starter holds a **simulated** draft assembly: five chromosomes totalling 700,000 bases, 197 annotated genes with two to four exons each, and 38 calls in the parent `col` and the mutants `m01`, `m02` and `m03`. The assembly, the annotation and the variants were all generated for this course; the sample names follow the module 6 story, but the coordinates do not come from a real genome and nothing you compute here is a result about a real organism. Real annotation carries several transcripts per gene, and a real analysis would use `VariantAnnotation::predictCoding()`. The method is what transfers.
+
+## Get the repository
+
+```bash
+conda activate r-course-bioc
+git clone /srv/r-course/git/ACCOUNT/10-variant-annotation.git ~/10-variant-annotation
+cd ~/10-variant-annotation
+Rscript --vanilla scripts/check_setup.R
+```
+
+Look for "The data are present: 5 chromosomes, 700,000 bp, 197 genes, 38 calls, 3 candidates." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. The Bioconductor environment must be active, or `library(GenomicRanges)` fails.
+
+## Task 1: look at the files, and check them (manual)
+
+Read `annotation.gff3` with `read.delim(..., comment.char = "#")` and count the rows of each `type`. Read `genome.fa` and `calls.tsv`.
+
+Then check three things, because an analysis built on an annotation you have not checked is worth nothing:
+
+1. Every call's `ref` matches the assembly at that position ([extracting sequence](concepts.qmd#extracting-the-sequence-of-a-range)).
+2. Every gene lies inside its chromosome.
+3. For at least five genes, one on each strand, the coding sequence assembled from the `CDS` rows begins with ATG, ends with a stop codon, has a length divisible by three and contains no stop codon in the middle.
+
+Write the counts and the result of each check in `notes.md`. If a check fails, say so in the report: that is a finding, not an obstacle.
+
+## Task 2: place one variant by hand (manual)
+
+Take the first coding variant in `m01`. Find its gene in the GFF with a text editor. Write out, on paper or in `notes.md`:
+
+- the exons of that gene, in transcription order;
+- which exon the variant is in, and how many coding bases precede it;
+- the codon number, the reference codon, the alternative codon and the two amino acids.
+
+Do this before you write any code. It takes ten minutes, it is the only way you will catch a frame error, and it becomes the test in task 4. If the gene is on the minus strand, note where you had to complement the alternative base.
+
+## Task 3: the annotation function (agent)
+
+Add your own rules to `AGENTS.md` first — at least one about the coordinate convention and one about the strand. Then start `opencode` and ask, in steps, for `R/annotate.R` holding:
+
+- `read_annotation(path)`, returning the `gene`, `exon` and `CDS` rows as `GRanges` with a `gene_id` metadata column;
+- `place_variants(calls, annotation)`, returning one row per call with `gene_id`, `region` (`coding`, `UTR`, `intron`, `promoter`, `intergenic`), `nearest_gene` and `distance`.
+
+Use a promoter window of 1000 bases upstream, strand-aware, and say so in the code. Review every diff ([overlaps](concepts.qmd#overlaps-and-the-hits-object)). Check in particular:
+
+- Are the GFF coordinates used unchanged, with no stray `+ 1`?
+- Is a variant inside an exon but outside the CDS called a UTR variant, not a coding one?
+- Does a variant that overlaps no gene get a `nearest_gene` and a distance, and does a variant inside a gene get `NA` for both?
+- Is `ignore.strand` set deliberately everywhere it appears?
+
+## Task 4: test it (manual)
+
+Write `tests/test-annotate.R` using `stopifnot()`. Include at least:
+
+- the variant you worked out by hand in task 2;
+- one variant in a gene on the minus strand;
+- one intergenic variant, with the distance you can check by subtraction;
+- the total: all 38 calls get exactly one region, and the five region counts add up to 38.
+
+Run it with `Rscript --vanilla tests/test-annotate.R`. Fix the code, never the test.
+
+## Task 5: the protein consequence (agent)
+
+Extend the test first with the amino-acid change from task 2. Then ask the agent for `coding_consequence()`, which for each coding variant returns the codon number, the reference and alternative amino acids, and one of `synonymous`, `missense` or `stop_gained`.
+
+The two places this goes wrong are both about the minus strand: the exons must be assembled in transcription order and reverse-complemented, and the `alt` base must be complemented before it goes into the codon. Your test from task 4 is what catches them.
+
+Then add one more column, for the intronic variants: `TRUE` when the variant sits in the first two or the last two bases of an intron. Those are the splice sites, and `setdiff()` of a gene's span and its exons gives you the introns to measure from ([set operations](concepts.qmd#set-operations-on-intervals)).
+
+Write the whole table to `results/variant_annotation.csv` with `scripts/annotate.R`.
+
+## Task 6: the EMS signature (manual)
+
+Count `G>A` and `C>T` calls by sample. How many calls are neither, and in which sample? What is the most likely explanation for them, given who `col` is? Does the signature hold in all three mutants?
+
+A line with a different signature from the others is worth a sentence in the report.
+
+## Task 7: the three candidate genes (manual)
+
+For each gene in `data/raw/candidates.csv`, write a short verdict: which variant it carries, in which sample, what that variant does, how strong the evidence is, and what you would do next. One of the three is a red herring; say which and why. One of them cannot be settled from DNA alone; say what measurement would settle it.
+
+Ground each verdict in a number from your table, not in the note that came with the candidate list.
+
+## Task 8: the report (tutor)
+
+Write `report.qmd` with: the checks from task 1, a table of variants by region and by sample, one figure, the EMS signature, and the three verdicts. Render it with `quarto render report.qmd`. Update `README.md` so that the listed commands rebuild everything in `results/` from `data/raw/` alone, and check that by deleting `results/` and running them.
+
+## Task 9: wrap up (manual)
+
+Commit and push. In `notes.md` write which task you stopped at if you ran out of time, which of the agent's suggestions you rejected and why, and one thing you would do differently.
+
+## Success criteria
+
+- `scripts/annotate.R` runs from a clean checkout and writes `results/variant_annotation.csv` with 38 rows.
+- `tests/test-annotate.R` passes and includes your hand-worked case and a minus-strand gene.
+- The region counts add up to 38 and are consistent with the figure in the report.
+- Each candidate gene has a verdict naming the variant, its consequence and the strength of the evidence.
+- `notes.md` records the coordinate convention, the promoter window and the strand policy you used.
+- The repository has at least five commits and no files from `results/` in them.
+
+## Going further
+
+- Use the distance to the nearest gene to ask whether the intergenic variants are closer to genes than chance would put them.
+- A variant at a splice site is only a prediction. Write down what RNA sequencing would have to show for the prediction to be confirmed, and what it would show if the exon were skipped.
+- `VariantAnnotation::predictCoding()` does task 5 in one call, given a `TxDb`. Read its help page and list what it handles that your function does not.

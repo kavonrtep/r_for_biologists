@@ -1,0 +1,666 @@
+---
+title: "Module 10 practice: genomic intervals"
+exercise_id: interval-checks
+lesson_id: genomic-ranges
+objectives:
+  - "Convert between zero-based half-open and one-based closed coordinates"
+  - "Build GRanges objects and reach their parts with accessors"
+  - "Use strand-aware intra-range operations such as resize, flank and promoters"
+  - "Read a Hits object and count overlapping queries correctly"
+  - "Spot coordinate, strand and sequence-name mistakes in interval code"
+minutes: 45
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: ready
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [GenomicRanges]
+  repos: [https://bioc.r-universe.dev]
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [module 10 Concepts guide](../lessons/10-genomic-ranges/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise builds its own small objects, so you can do them in any order. The coordinates are invented.
+
+::: {.callout-note}
+## The first exercise takes a while to start
+
+GenomicRanges is downloaded and compiled in your browser the first time you run any box on this page. Half a minute, once.
+:::
+
+## From BED to one-based
+
+**Core** · *Write · coordinate conversion.* A BED line reads `Chr1  999  2400`. Store the one-based closed **start** in `gr_start` and the **width** in `bp`.
+
+```{webr}
+#| exercise: bed_to_one
+bed_start <- 999     # zero-based
+bed_end <- 2400      # excluded
+gr_start <- ______
+bp <- ______
+c(start = gr_start, width = bp)
+```
+
+::: {.hint exercise="bed_to_one"}
+Only the start moves. The width is the same number in both conventions: `bed_end - bed_start`.
+:::
+
+```{webr}
+#| exercise: bed_to_one
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(1000, 1401)))
+list(correct = ok, message = if (ok) "Correct: start 1000, width 1401. The end stays at 2400." else "Not quite: the start is 1000 and the width is 1401. Add one to the start only, and take the width straight from the file.")
+```
+
+```{webr}
+#| exercise: bed_to_one
+#| solution: true
+bed_start <- 999
+bed_end <- 2400
+gr_start <- bed_start + 1
+bp <- bed_end - bed_start
+c(start = gr_start, width = bp)
+```
+
+## One base, written twice
+
+**Core** · *Write · the width-1 case.* A BED file holds `Chr2  5000  5001`. Store the one-based interval as a length-2 vector `c(start, end)` in `one_based`.
+
+```{webr}
+#| exercise: single_base
+one_based <- ______
+one_based
+```
+
+::: {.hint exercise="single_base"}
+The interval covers exactly one base. In one-based closed coordinates the start and the end of a single base are the same number.
+:::
+
+```{webr}
+#| exercise: single_base
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(5001, 5001)))
+list(correct = ok, message = if (ok) "Correct: 5001 to 5001, one base. In BED the end is excluded, so 5000-5001 is one base, not two." else "Not quite: the answer is c(5001, 5001). The BED end is excluded, so this line covers base 5001 alone.")
+```
+
+```{webr}
+#| exercise: single_base
+#| solution: true
+one_based <- c(5001, 5001)
+one_based
+```
+
+## Build a GRanges
+
+**Core** · *Write · `GRanges()` and `IRanges()`.* Build `gr` with two intervals on `Chr1`: 100 to 250 on the plus strand and 800 to 1200 on the minus strand, with a metadata column `gene_id` holding `"A"` and `"B"`.
+
+```{webr}
+#| exercise: build_granges
+library(GenomicRanges)
+gr <- GRanges(
+  seqnames = ______,
+  ranges = IRanges(start = c(100, 800), end = ______),
+  strand = ______,
+  gene_id = c("A", "B")
+)
+gr
+```
+
+::: {.hint exercise="build_granges"}
+`seqnames` may be a single value if it is the same for both. The ends are 250 and 1200; the strands are `"+"` and `"-"`.
+:::
+
+```{webr}
+#| exercise: build_granges
+#| check: true
+r <- .result
+ok <- inherits(r, "GRanges") && length(r) == 2 &&
+  all(as.character(seqnames(r)) == "Chr1") &&
+  all(start(r) == c(100, 800)) && all(end(r) == c(250, 1200)) &&
+  all(as.character(strand(r)) == c("+", "-")) &&
+  identical(mcols(r)$gene_id, c("A", "B"))
+list(correct = ok, message = if (ok) "Correct: two intervals, two strands, one metadata column." else "Not quite: check the ends (250 and 1200), the strands (+ then -) and that both intervals are on Chr1.")
+```
+
+```{webr}
+#| exercise: build_granges
+#| solution: true
+library(GenomicRanges)
+gr <- GRanges(
+  seqnames = "Chr1",
+  ranges = IRanges(start = c(100, 800), end = c(250, 1200)),
+  strand = c("+", "-"),
+  gene_id = c("A", "B")
+)
+gr
+```
+
+## Reach inside
+
+**Core** · *Write · accessors.* Store the **widths** of the minus-strand intervals of `gr` in `w`.
+
+```{webr}
+#| exercise: accessors
+library(GenomicRanges)
+gr <- GRanges("Chr1", IRanges(c(100, 800, 2000), c(250, 1200, 2100)),
+              strand = c("+", "-", "-"), gene_id = c("A", "B", "C"))
+w <- ______
+w
+```
+
+::: {.hint exercise="accessors"}
+`strand(gr)` returns an Rle; compare it with `"-"` to get a logical vector, use that to subset `gr`, then ask for `width()`.
+:::
+
+```{webr}
+#| exercise: accessors
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(401, 101)))
+list(correct = ok, message = if (ok) "Correct: 401 and 101. gr$width would have returned NULL: width is part of the range, not a metadata column." else "Not quite: the answer is 401 and 101. Subset with strand(gr) == '-' and then take width().")
+```
+
+```{webr}
+#| exercise: accessors
+#| solution: true
+library(GenomicRanges)
+gr <- GRanges("Chr1", IRanges(c(100, 800, 2000), c(250, 1200, 2100)),
+              strand = c("+", "-", "-"), gene_id = c("A", "B", "C"))
+w <- width(gr[strand(gr) == "-"])
+w
+```
+
+## The first base of a gene
+
+**Core** · *Write · `resize()` and the strand.* Store in `tss` the transcription start site of each gene in `genes` — one base per gene, in the direction it is transcribed. Then `starts` holds those positions.
+
+```{webr}
+#| exercise: tss_resize
+library(GenomicRanges)
+genes <- GRanges("Chr1", IRanges(c(1000, 5000), c(2000, 6000)),
+                 strand = c("+", "-"))
+tss <- ______
+starts <- start(tss)
+starts
+```
+
+::: {.hint exercise="tss_resize"}
+`resize(x, width = 1, fix = "start")` keeps the transcription start, and it knows that the start of a minus-strand interval is its highest coordinate.
+:::
+
+```{webr}
+#| exercise: tss_resize
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(1000, 6000)))
+list(correct = ok, message = if (ok) "Correct: 1000 and 6000. For the minus-strand gene the start is the right-hand end." else "Not quite: the answer is 1000 and 6000. Use resize(genes, 1, fix = 'start'), which is strand-aware; start(genes) is not.")
+```
+
+```{webr}
+#| exercise: tss_resize
+#| solution: true
+library(GenomicRanges)
+genes <- GRanges("Chr1", IRanges(c(1000, 5000), c(2000, 6000)),
+                 strand = c("+", "-"))
+tss <- resize(genes, width = 1, fix = "start")
+starts <- start(tss)
+starts
+```
+
+## Where is the promoter?
+
+**Core** · *Write · `promoters()`.* Store in `p` the promoters of `genes`: 500 bases upstream and 100 downstream. Then `edges` holds the start and end of the **minus-strand** gene's promoter.
+
+```{webr}
+#| exercise: promoter_window
+library(GenomicRanges)
+genes <- GRanges("Chr1", IRanges(c(1000, 5000), c(2000, 6000)),
+                 strand = c("+", "-"))
+p <- ______
+edges <- c(start(p)[2], end(p)[2])
+edges
+```
+
+::: {.hint exercise="promoter_window"}
+`promoters(genes, upstream = 500, downstream = 100)`. The minus-strand gene starts at 6000 and is transcribed leftwards, so its promoter lies to the right of 6000.
+:::
+
+```{webr}
+#| exercise: promoter_window
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(5901, 6500)))
+list(correct = ok, message = if (ok) "Correct: 5901 to 6500, which is upstream of a gene transcribed right to left." else "Not quite: the answer is 5901 to 6500. Upstream of a minus-strand gene means higher coordinates.")
+```
+
+```{webr}
+#| exercise: promoter_window
+#| solution: true
+library(GenomicRanges)
+genes <- GRanges("Chr1", IRanges(c(1000, 5000), c(2000, 6000)),
+                 strand = c("+", "-"))
+p <- promoters(genes, upstream = 500, downstream = 100)
+edges <- c(start(p)[2], end(p)[2])
+edges
+```
+
+## How many queries overlap?
+
+**Core** · *Write · reading a Hits object.* `hits` has more rows than there are overlapping peaks. Store the number of **peaks that overlap at least one gene** in `n_peaks`.
+
+```{webr}
+#| exercise: hits_unique
+library(GenomicRanges)
+peaks <- GRanges("Chr1", IRanges(c(100, 1500, 4000), width = 200))
+genes <- GRanges("Chr1", IRanges(c(50, 250, 1400), c(300, 600, 1600)))
+hits <- findOverlaps(peaks, genes)
+length(hits)
+n_peaks <- ______
+n_peaks
+```
+
+::: {.hint exercise="hits_unique"}
+`length(hits)` counts pairs. Either count the distinct `queryHits(hits)`, or use `sum(overlapsAny(peaks, genes))`.
+:::
+
+```{webr}
+#| exercise: hits_unique
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 2))
+list(correct = ok, message = if (ok) "Correct: 2 peaks, from 3 hits. The first peak overlaps two genes, so it appears twice." else "Not quite: 2 peaks overlap, although there are 3 hits. One peak overlaps two genes.")
+```
+
+```{webr}
+#| exercise: hits_unique
+#| solution: true
+library(GenomicRanges)
+peaks <- GRanges("Chr1", IRanges(c(100, 1500, 4000), width = 200))
+genes <- GRanges("Chr1", IRanges(c(50, 250, 1400), c(300, 600, 1600)))
+hits <- findOverlaps(peaks, genes)
+n_peaks <- length(unique(queryHits(hits)))
+n_peaks
+```
+
+## Count the bases covered
+
+**Core** · *Write · `reduce()`.* The three intervals overlap each other. Store the number of distinct bases they cover in `covered`.
+
+```{webr}
+#| exercise: reduce_footprint
+library(GenomicRanges)
+x <- GRanges("Chr1", IRanges(c(100, 150, 400), c(200, 300, 500)))
+sum(width(x))        # counts shared bases twice
+covered <- ______
+covered
+```
+
+::: {.hint exercise="reduce_footprint"}
+`reduce()` merges overlapping intervals first. Then sum the widths of the result.
+:::
+
+```{webr}
+#| exercise: reduce_footprint
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 302))
+list(correct = ok, message = if (ok) "Correct: 302 bases, against 353 if you add the widths up directly." else "Not quite: the answer is 302. Use sum(width(reduce(x))).")
+```
+
+```{webr}
+#| exercise: reduce_footprint
+#| solution: true
+library(GenomicRanges)
+x <- GRanges("Chr1", IRanges(c(100, 150, 400), c(200, 300, 500)))
+covered <- sum(width(reduce(x)))
+covered
+```
+
+## Nothing overlaps
+
+**Core** · *Read · sequence names.* `findOverlaps()` finds nothing. Fix it by changing the sequence names of `peaks`, and store the number of hits in `n`.
+
+```{webr}
+#| exercise: fix_seqlevels
+library(GenomicRanges)
+peaks <- GRanges(c("1", "2"), IRanges(c(100, 500), width = 100))
+genes <- GRanges(c("Chr1", "Chr2"), IRanges(c(50, 450), width = 300))
+length(findOverlaps(peaks, genes))      # 0
+______
+n <- length(findOverlaps(peaks, genes))
+n
+```
+
+::: {.hint exercise="fix_seqlevels"}
+Assign to `seqlevels(peaks)`: `seqlevels(peaks) <- paste0("Chr", seqlevels(peaks))`.
+:::
+
+```{webr}
+#| exercise: fix_seqlevels
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 2))
+list(correct = ok, message = if (ok) "Correct: 2 hits once the names match. A name mismatch gives zero hits and no error." else "Not quite: after renaming you should get 2 hits. Set seqlevels(peaks) <- paste0('Chr', seqlevels(peaks)).")
+```
+
+```{webr}
+#| exercise: fix_seqlevels
+#| solution: true
+library(GenomicRanges)
+peaks <- GRanges(c("1", "2"), IRanges(c(100, 500), width = 100))
+genes <- GRanges(c("Chr1", "Chr2"), IRanges(c(50, 450), width = 300))
+seqlevels(peaks) <- paste0("Chr", seqlevels(peaks))
+n <- length(findOverlaps(peaks, genes))
+n
+```
+
+## How much do they share?
+
+*Write · `pintersect()`.* For each hit, store the number of shared bases in `shared`.
+
+```{webr}
+#| exercise: shared_bases
+library(GenomicRanges)
+q <- GRanges("Chr1", IRanges(c(100, 1000), width = 100))
+s <- GRanges("Chr1", IRanges(c(150, 1050), width = 100))
+hits <- findOverlaps(q, s)
+shared <- ______
+shared
+```
+
+::: {.hint exercise="shared_bases"}
+`pintersect()` pairs them up element by element: `pintersect(q[queryHits(hits)], s[subjectHits(hits)])`, then `width()`.
+:::
+
+```{webr}
+#| exercise: shared_bases
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(50, 50)))
+list(correct = ok, message = if (ok) "Correct: 50 bases each. intersect() would have merged everything instead of pairing." else "Not quite: each pair shares 50 bases. Use width(pintersect(q[queryHits(hits)], s[subjectHits(hits)])).")
+```
+
+```{webr}
+#| exercise: shared_bases
+#| solution: true
+library(GenomicRanges)
+q <- GRanges("Chr1", IRanges(c(100, 1000), width = 100))
+s <- GRanges("Chr1", IRanges(c(150, 1050), width = 100))
+hits <- findOverlaps(q, s)
+shared <- width(pintersect(q[queryHits(hits)], s[subjectHits(hits)]))
+shared
+```
+
+## The nearest gene
+
+*Write · `nearest()` and `distance()`.* Store in `d` the distance from each variant to its nearest gene.
+
+```{webr}
+#| exercise: nearest_distance
+library(GenomicRanges)
+v <- GRanges("Chr1", IRanges(c(3000, 8000), width = 1))
+g <- GRanges("Chr1", IRanges(c(1000, 5000), c(2400, 7100)), strand = c("+", "-"))
+d <- ______
+d
+```
+
+::: {.hint exercise="nearest_distance"}
+Two steps: `nr <- nearest(v, g, ignore.strand = TRUE)`, then `distance(v, g[nr], ignore.strand = TRUE)`.
+:::
+
+```{webr}
+#| exercise: nearest_distance
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(599, 899)))
+list(correct = ok, message = if (ok) "Correct: 599 and 899. distance() counts the bases strictly between the two intervals." else "Not quite: the answers are 599 and 899. Find the nearest index first, then take the distance to that gene.")
+```
+
+```{webr}
+#| exercise: nearest_distance
+#| solution: true
+library(GenomicRanges)
+v <- GRanges("Chr1", IRanges(c(3000, 8000), width = 1))
+g <- GRanges("Chr1", IRanges(c(1000, 5000), c(2400, 7100)), strand = c("+", "-"))
+nr <- nearest(v, g, ignore.strand = TRUE)
+d <- distance(v, g[nr], ignore.strand = TRUE)
+d
+```
+
+## Off the end of the chromosome
+
+*Write · `seqlengths()` and `trim()`.* `p` runs past the end of a 10,000-base chromosome. Give the object the chromosome length, trim it, and store the trimmed widths in `w`.
+
+```{webr}
+#| exercise: trim_oob
+library(GenomicRanges)
+p <- GRanges("Chr1", IRanges(c(200, 9800), width = 500))
+______
+______
+w <- width(p)
+w
+```
+
+::: {.hint exercise="trim_oob"}
+`seqlengths(p) <- c(Chr1 = 10000)` and then `p <- trim(p)`.
+:::
+
+```{webr}
+#| exercise: trim_oob
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(500, 201)))
+list(correct = ok, message = if (ok) "Correct: the second interval is cut to 201 bases, ending at 10000." else "Not quite: the widths should be 500 and 201. Set seqlengths(p), then trim(p).")
+```
+
+```{webr}
+#| exercise: trim_oob
+#| solution: true
+library(GenomicRanges)
+p <- GRanges("Chr1", IRanges(c(200, 9800), width = 500))
+seqlengths(p) <- c(Chr1 = 10000)
+p <- trim(p)
+w <- width(p)
+w
+```
+
+## Exons to introns
+
+*Read · `GRangesList` and `psetdiff()`.* Store the number of **intronic bases** of `geneA` in `intronic`.
+
+```{webr}
+#| exercise: introns_from_exons
+library(GenomicRanges)
+ex <- GRangesList(geneA = GRanges("Chr1", IRanges(c(1000, 1600, 2100), c(1200, 1800, 2400)),
+                                  strand = "+"))
+introns <- ______
+intronic <- sum(width(introns))
+intronic
+```
+
+::: {.hint exercise="introns_from_exons"}
+The introns are the gene's span minus its exons: `psetdiff(unlist(range(ex)), ex)`.
+:::
+
+```{webr}
+#| exercise: introns_from_exons
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 698))
+list(correct = ok, message = if (ok) "Correct: 698 intronic bases, in two introns of 399 and 299." else "Not quite: the answer is 698. Take psetdiff(unlist(range(ex)), ex) and sum the widths.")
+```
+
+```{webr}
+#| exercise: introns_from_exons
+#| solution: true
+library(GenomicRanges)
+ex <- GRangesList(geneA = GRanges("Chr1", IRanges(c(1000, 1600, 2100), c(1200, 1800, 2400)),
+                                  strand = "+"))
+introns <- psetdiff(unlist(range(ex)), ex)
+intronic <- sum(width(introns))
+intronic
+```
+
+## Read a BED file
+
+*Write · reading and converting.* `bed_text` holds two BED lines. Build `gr` from them, with the right coordinates and the strand.
+
+```{webr}
+#| exercise: read_bed
+library(GenomicRanges)
+bed_text <- "Chr1\t99\t200\tf1\t500\t+
+Chr1\t999\t1500\tf2\t900\t-"
+bed <- read.delim(text = bed_text, header = FALSE,
+                  col.names = c("chrom", "chromStart", "chromEnd", "name", "score", "strand"))
+gr <- ______
+gr
+```
+
+::: {.hint exercise="read_bed"}
+`GRanges(bed$chrom, IRanges(bed$chromStart + 1, bed$chromEnd), strand = bed$strand)`.
+:::
+
+```{webr}
+#| exercise: read_bed
+#| check: true
+r <- .result
+ok <- inherits(r, "GRanges") && length(r) == 2 &&
+  all(start(r) == c(100, 1000)) && all(end(r) == c(200, 1500)) &&
+  all(width(r) == c(101, 501)) && all(as.character(strand(r)) == c("+", "-"))
+list(correct = ok, message = if (ok) "Correct: widths 101 and 501, matching chromEnd - chromStart." else "Not quite: the starts should be 100 and 1000, the ends 200 and 1500. Add one to the start only.")
+```
+
+```{webr}
+#| exercise: read_bed
+#| solution: true
+library(GenomicRanges)
+bed_text <- "Chr1\t99\t200\tf1\t500\t+
+Chr1\t999\t1500\tf2\t900\t-"
+bed <- read.delim(text = bed_text, header = FALSE,
+                  col.names = c("chrom", "chromStart", "chromEnd", "name", "score", "strand"))
+gr <- GRanges(bed$chrom, IRanges(bed$chromStart + 1, bed$chromEnd), strand = bed$strand)
+gr
+```
+
+## Pull the gene IDs out of a GFF
+
+*Write · attributes.* Store the two gene IDs in `ids`.
+
+```{webr}
+#| exercise: gff_ids
+gff_text <- "##gff-version 3
+Chr1\tteaching\tgene\t1000\t2400\t.\t+\t.\tID=TG1G00010;Name=TG1G00010
+Chr1\tteaching\tgene\t5200\t7100\t.\t-\t.\tID=TG1G00020;Name=TG1G00020"
+gff <- read.delim(text = gff_text, header = FALSE, comment.char = "#",
+                  col.names = c("seqid", "source", "type", "start", "end",
+                                "score", "strand", "phase", "attributes"))
+ids <- ______
+ids
+```
+
+::: {.hint exercise="gff_ids"}
+`sub(".*ID=([^;]+).*", "\\1", gff$attributes)` keeps everything between `ID=` and the next semicolon.
+:::
+
+```{webr}
+#| exercise: gff_ids
+#| check: true
+ok <- identical(as.character(.result), c("TG1G00010", "TG1G00020"))
+list(correct = ok, message = if (ok) "Correct. Without comment.char the first line would have become a row of data." else "Not quite: you want c('TG1G00010', 'TG1G00020'). Match from ID= to the next semicolon.")
+```
+
+```{webr}
+#| exercise: gff_ids
+#| solution: true
+gff_text <- "##gff-version 3
+Chr1\tteaching\tgene\t1000\t2400\t.\t+\t.\tID=TG1G00010;Name=TG1G00010
+Chr1\tteaching\tgene\t5200\t7100\t.\t-\t.\tID=TG1G00020;Name=TG1G00020"
+gff <- read.delim(text = gff_text, header = FALSE, comment.char = "#",
+                  col.names = c("seqid", "source", "type", "start", "end",
+                                "score", "strand", "phase", "attributes"))
+ids <- sub(".*ID=([^;]+).*", "\\1", gff$attributes)
+ids
+```
+
+## Deepest pile-up
+
+*Read · `coverage()`.* Store the greatest number of reads covering any single base in `deepest`.
+
+```{webr}
+#| exercise: coverage_max
+library(GenomicRanges)
+reads <- GRanges("Chr1", IRanges(c(100, 120, 130, 400), width = 50))
+cov <- coverage(reads)
+deepest <- ______
+deepest
+```
+
+::: {.hint exercise="coverage_max"}
+`cov` is a list with one element per chromosome. `max(cov$Chr1)` gives the highest value of the run-length encoding.
+:::
+
+```{webr}
+#| exercise: coverage_max
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 3))
+list(correct = ok, message = if (ok) "Correct: three reads cover bases 130 to 149." else "Not quite: the answer is 3. Take max(cov$Chr1).")
+```
+
+```{webr}
+#| exercise: coverage_max
+#| solution: true
+library(GenomicRanges)
+reads <- GRanges("Chr1", IRanges(c(100, 120, 130, 400), width = 50))
+cov <- coverage(reads)
+deepest <- max(cov$Chr1)
+deepest
+```
+
+## Investigate: two faults in an annotation function
+
+*Ungraded.* This function is supposed to return, for each peak, whether it falls in the promoter of any gene. It has **two** faults: one about coordinates, one about the strand. Find both, say what each one does to the answer, and fix them.
+
+```{webr}
+library(GenomicRanges)
+
+bed <- data.frame(chrom = "Chr1",
+                  chromStart = c(900, 5600, 8300),
+                  chromEnd = c(1100, 5800, 8500))
+genes <- GRanges("Chr1", IRanges(c(1200, 6000), c(3000, 8000)),
+                 strand = c("+", "-"), gene_id = c("A", "B"))
+
+in_promoter <- function(bed, genes, upstream = 500) {
+  peaks <- GRanges(bed$chrom, IRanges(bed$chromStart + 1, bed$chromEnd + 1))
+  prom <- GRanges(seqnames(genes),
+                  IRanges(start(genes) - upstream, start(genes) - 1),
+                  strand = strand(genes))
+  overlapsAny(peaks, prom, ignore.strand = TRUE)
+}
+
+in_promoter(bed, genes)
+```
+
+Questions to answer in your notes:
+
+1. Which peak does the function get wrong, and why?
+2. The coordinate fault changes every peak by one base. When would that change an answer, and when would it not?
+3. Rewrite the promoter line using `promoters()`. Which peaks are in a promoter then?
+
+::: {.callout-tip collapse="true"}
+## What to look for
+
+**The coordinate fault.** `IRanges(bed$chromStart + 1, bed$chromEnd + 1)` adds one to both ends, so every peak is a base too wide. On these three peaks it changes no answer at all — which is exactly why this fault survives in working pipelines. It bites only when a peak ends one base short of a promoter, and then it reports an overlap that is not there.
+
+**The strand fault.** The promoters are built from `start(genes)`, the left-hand end whatever the strand. Gene B is on the minus strand and runs 6000-8000, so it is transcribed leftwards from 8000 and its promoter is 8001-8500. The function places it at 5500-5999, below the gene, in the direction transcription moves away from. That one mistake does two things: peak 2 (5601-5800) is reported as a promoter peak when it is not, and peak 3 (8301-8500), which really is in B's promoter, is missed.
+
+The function returns `TRUE TRUE FALSE`. With `prom <- promoters(genes, upstream = 500, downstream = 0)` and `IRanges(bed$chromStart + 1, bed$chromEnd)` it returns `TRUE FALSE TRUE`: two of the three answers were wrong.
+:::
+
+## Local practice
+
+On the course server, in a Positron console with the Bioconductor environment active:
+
+1. Read `genes.gff3` from the case study and count the genes per chromosome and per strand.
+2. Build the promoters with three windows — 500, 2000 and 5000 bases upstream — and plot the number of peaks they capture against the window.
+3. Take the 19 intergenic peaks and find the nearest gene for each. Are they closer to genes on one strand than the other?
+4. Use `?\`intra-range-methods\`` to find out what `narrow()` does, and work out a case where it differs from `resize()`.

@@ -1,0 +1,640 @@
+---
+title: "Concepts: genomic intervals and annotation"
+subtitle: "Module 10 · Concepts guide"
+description: "Work with genomic intervals in R: the two coordinate conventions, IRanges and GRanges, accessors and metadata columns, intra-range operations such as resize, flank and promoters, inter-range operations such as reduce and coverage, overlaps and Hits objects, nearest-feature queries, seqinfo and trim, GRangesList, and reading BED and GFF files."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [GenomicRanges, Biostrings]
+  repos: [https://bioc.r-universe.dev]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Most genomics questions are questions about intervals. Which peaks sit in a promoter? Which reads fall in this exon? How far is this variant from the nearest gene? How much of the genome do these repeats cover? Each one is a stretch of a named sequence, sometimes with a direction, and the work is comparing such stretches with each other.
+
+You could do all of it with `data.frame`s and comparisons of `start` and `end`. People do, and they get it wrong, because three things are easy to lose: the convention the numbers are written in, the chromosome, and the strand. **GenomicRanges** gives you an object that carries all three and operations that respect them. This guide teaches that object and those operations. Allow about an hour.
+
+Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session.
+
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
+::: {.callout-note}
+## The first code box takes a while
+
+GenomicRanges and the packages under it are large, and the browser downloads and compiles them the first time. The first box below may need half a minute; after that everything is fast. On the course server the package is already installed and `library(GenomicRanges)` is immediate.
+:::
+
+## Two conventions for the same interval
+
+[Write]{.level-w}
+
+**What.** A genomic interval is written down as a start and an end, but there are two ways of writing them, and they do not agree.
+
+- **One-based, both ends included.** Position 1 is the first base. The interval `10-14` covers bases 10, 11, 12, 13, 14: five bases. GFF, GTF, SAM, VCF and everything in Bioconductor use this.
+- **Zero-based, end excluded.** The numbers count the *boundaries between* bases, not the bases. The interval `9-14` covers the same five bases. BED, BAM (internally), BigWig and most of the Python world use this.
+
+Draw five cells in a row. Write 1, 2, 3, 4, 5 *inside* them: those are one-based positions. Now write 0, 1, 2, 3, 4, 5 on the *lines between and around* them: those are the zero-based boundaries. The cell "base 1" sits between boundary 0 and boundary 1.
+
+**Why.** Each convention is convenient for something. Zero-based half-open intervals make widths a subtraction (`end - start`) and make an empty interval expressible. One-based closed intervals read the way biologists speak ("the mutation is at position 2,290,417").
+
+**How.** Converting from BED to Bioconductor means adding one to the **start only**:
+
+```{webr}
+bed_start <- 9      # zero-based, from a BED file
+bed_end <- 14       # end excluded
+
+gr_start <- bed_start + 1
+gr_end <- bed_end
+c(start = gr_start, end = gr_end, width = gr_end - gr_start + 1)
+```
+
+```{webr}
+bed_end - bed_start          # the BED width: one subtraction
+gr_end - gr_start + 1        # the same width, one-based
+```
+
+**When it fails.** When somebody adds one to both ends. Every interval then grows by one base, every width is one too large, and the error is invisible: nothing crashes, the file still looks like a BED file, and the overlap counts are only slightly wrong. The symptom is a width that disagrees with `end - start` in the original file.
+
+```{webr}
+# The wrong conversion, applied to three intervals.
+starts <- c(9, 100, 7500)
+ends <- c(14, 160, 7600)
+wrong_width <- (ends + 1) - (starts + 1) + 1
+right_width <- ends - (starts + 1) + 1
+rbind(bed = ends - starts, wrong = wrong_width, right = right_width)
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: an interval of width 1
+
+A BED file contains `chr1  200  201`. Which single base does it cover, in one-based coordinates? What would the same base look like in a GFF file?
+
+It covers base **201**. The one-based interval is `201-201`, width 1. In a GFF the line would read `chr1 ... 201 201`. Notice that a BED interval of width 1 has `end = start + 1`, which looks like two bases until you remember that the end is excluded.
+:::
+
+## A GRanges holds the chromosome, the interval and the strand
+
+[Write]{.level-w}
+
+**What.** `GRanges` is the object for genomic intervals. Each element has a sequence name (the chromosome), a range (start and end, one-based and closed), and a strand (`+`, `-` or `*` for unstranded). It can carry any number of extra columns, called metadata columns.
+
+**How.** Build one with `GRanges()`, giving it an `IRanges()` for the coordinates:
+
+```{webr}
+library(GenomicRanges)
+
+genes <- GRanges(
+  seqnames = c("Chr1", "Chr1", "Chr2"),
+  ranges = IRanges(start = c(1000, 5200, 300), end = c(2400, 7100, 1800)),
+  strand = c("+", "-", "+"),
+  gene_id = c("TG1G00010", "TG1G00020", "TG2G00010"),
+  expressed = c(TRUE, TRUE, FALSE)
+)
+genes
+```
+
+Read the printed object carefully. The first line says how many ranges and how many metadata columns there are. The vertical bar separates the three compulsory parts from the metadata. The last lines, after the dashes, are the `seqinfo`: what R knows about the chromosomes themselves.
+
+`IRanges()` takes any two of `start`, `end` and `width`:
+
+```{webr}
+IRanges(start = c(10, 50), end = c(14, 54))
+IRanges(start = c(10, 50), width = 5)
+IRanges(end = c(14, 54), width = 5)
+```
+
+**Why an object rather than a data frame.** Because the operations in the rest of this guide need all three parts. `resize()` has to know the strand to know which end is the front. `findOverlaps()` has to know the chromosome, or intervals on Chr1 and Chr2 with the same numbers would look like a match. A data frame knows none of this; you would have to remember it every time.
+
+**When it fails.** When the strand is left out. The default is `*`, unstranded, and most operations then treat the interval as if it ran left to right. That is right for a ChIP-seq peak and wrong for a gene.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: predict the widths
+
+Before running it, say what `width()` returns for `IRanges(start = c(1, 10), end = c(1, 12))`.
+
+`1` and `3`. A one-based closed interval from 1 to 1 covers exactly one base. If you expected `0` and `2`, you were thinking in BED.
+:::
+
+## Accessors: getting the parts out
+
+[Write]{.level-w}
+
+**What.** A `GRanges` is an S4 object, so you reach inside it with functions, not with `$`. You met this in [module 9](../09-sequence-analysis/concepts.qmd#s4-objects-why-does-not-work).
+
+```{webr}
+seqnames(genes)
+start(genes)
+end(genes)
+width(genes)
+strand(genes)
+ranges(genes)
+```
+
+Metadata columns come out with `mcols()`, and that result *is* a table you can use `$` on:
+
+```{webr}
+mcols(genes)
+mcols(genes)$gene_id
+genes$gene_id          # a shortcut GRanges provides for metadata columns only
+```
+
+`seqnames()` and `strand()` return `Rle` objects (run-length encoded vectors), not plain character vectors. They print like vectors and behave like them in comparisons, but when you want a character vector, ask for one:
+
+```{webr}
+as.character(seqnames(genes))
+as.character(strand(genes)) == "-"
+table(strand(genes))
+```
+
+**When it fails.** `genes$start` returns `NULL`: `start` is not a metadata column, it is part of the range. Use `start(genes)`. Equally, writing `genes[genes$strand == "-"]` fails for the same reason; use `strand(genes) == "-"`.
+
+```{webr}
+genes$start      # NULL: no metadata column of that name
+```
+
+## Subsetting and sorting
+
+[Write]{.level-w}
+
+**What.** A `GRanges` behaves like a vector: one set of square brackets, one index.
+
+```{webr}
+genes[1]
+genes[width(genes) > 1500]
+genes[seqnames(genes) == "Chr1"]
+genes[as.character(strand(genes)) == "+"]
+```
+
+Combine them with `c()`, count them with `length()`, sort them with `sort()`:
+
+```{webr}
+length(genes)
+sort(genes)
+```
+
+To pick columns rather than rows, work on `mcols()`:
+
+```{webr}
+mcols(genes) <- mcols(genes)[, "gene_id", drop = FALSE]
+genes
+```
+
+**When it fails.** Using two indices, as for a data frame: `genes[1, ]` is an error, because there is only one dimension. The columns are not part of the index.
+
+## Intra-range operations: changing each interval on its own
+
+[Write]{.level-w}
+
+**What.** These take a `GRanges` and give back one of the same length, with each interval moved or resized independently. They are the workhorses of annotation.
+
+| Function | What it does |
+|---|---|
+| `shift(x, n)` | moves every interval `n` bases to the right (or left, if negative) |
+| `resize(x, w, fix = "start")` | makes every interval `w` wide, keeping the chosen end fixed |
+| `narrow(x, start =, end =)` | cuts an interval down, counting from its own ends |
+| `flank(x, n, start = TRUE)` | the `n` bases immediately before (or after) each interval |
+| `promoters(x, upstream, downstream)` | the region around each interval's start, strand-aware |
+| `restrict(x, start, end)` | clips intervals to a window |
+| `trim(x)` | clips intervals to the chromosome lengths in `seqinfo` |
+
+**The strand is what makes these useful.** For an interval on the minus strand, "the start" is the **end** of its coordinates, because the gene is read right to left. `resize()`, `flank()` and `promoters()` all know this; arithmetic on `start()` does not.
+
+```{webr}
+two <- GRanges(c("Chr1", "Chr1"), IRanges(c(1000, 5000), c(2000, 6000)),
+               strand = c("+", "-"), gene_id = c("plus_gene", "minus_gene"))
+# The first base of each gene, as transcribed:
+resize(two, width = 1, fix = "start")
+```
+
+Read that output: for `plus_gene` it is 1000, and for `minus_gene` it is 6000, not 5000. That single base is the transcription start site.
+
+```{webr}
+# The promoter: 500 bases upstream and 100 into the gene.
+promoters(two, upstream = 500, downstream = 100)
+```
+
+```{webr}
+# The same thing done by hand, ignoring the strand: right for one gene, wrong for the other.
+GRanges(seqnames(two), IRanges(start(two) - 500, start(two) + 99), strand = strand(two))
+```
+
+Compare the two outputs. For `minus_gene` the hand-made version points into the gene body and beyond its far end: it is the promoter of a gene that does not exist.
+
+```{webr}
+# shift and flank
+shift(two, 100)
+flank(two, width = 200)              # 200 bases upstream of each
+flank(two, width = 200, start = FALSE)   # 200 bases downstream
+```
+
+**When it fails.** When the strand is `*`. Everything then behaves as if the interval were on the plus strand, with no warning. If you built the object from a file without a strand column, half your promoters are on the wrong side.
+
+```{webr}
+unstranded <- two
+strand(unstranded) <- "*"
+resize(unstranded, width = 1, fix = "start")   # both give the left end
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: how wide is a promoter?
+
+`promoters(x, upstream = 2000, downstream = 200)` returns intervals of what width? And where does the interval sit relative to the gene?
+
+Width 2200, every time: `upstream + downstream`. It runs from 2000 bases before the transcription start site to 200 bases into the gene — in the direction of transcription, so for a minus-strand gene it lies to the *right* of the gene's coordinates.
+:::
+
+## Inter-range operations: summarising a whole set
+
+[Read]{.level-r}
+
+**What.** These look at all the intervals together and return a different number of them.
+
+```{webr}
+peaks <- GRanges("Chr1", IRanges(c(100, 180, 400, 900), width = c(120, 120, 80, 50)))
+peaks
+```
+
+```{webr}
+reduce(peaks)       # merge the ones that touch or overlap
+```
+
+The first two peaks (100-219 and 180-299) overlap, so `reduce()` returns 100-299 and the two untouched peaks. This is how you answer "how many bases do these intervals cover between them", without counting any base twice:
+
+```{webr}
+sum(width(peaks))            # counts the shared bases twice
+sum(width(reduce(peaks)))    # the real footprint
+```
+
+```{webr}
+disjoin(peaks)      # cut at every boundary: no two pieces overlap
+gaps(peaks)         # the stretches between them
+```
+
+`coverage()` counts how many intervals cover each base. It returns an `Rle`, which stores "value 1 for 80 bases, value 2 for 40 bases" instead of one number per base — essential when the chromosome is 30 million bases long.
+
+```{webr}
+cov <- coverage(peaks)
+cov
+max(cov$Chr1)                # the deepest pile-up
+sum(runLength(cov$Chr1)[runValue(cov$Chr1) >= 2])   # bases covered twice or more
+```
+
+**When it fails.** `reduce()` merges across the strand by default for unstranded data but keeps strands apart when they are set; if you meant to merge regardless of strand, say `ignore.strand = TRUE`. And `reduce()` on intervals from different chromosomes never merges them, which is right, but it also means the result can be longer than you expected.
+
+## Overlaps, and the Hits object
+
+[Write]{.level-w}
+
+**What.** The central question: which of these intervals touch which of those? `findOverlaps(query, subject)` answers it with a `Hits` object, which is a list of pairs: query row *i* overlaps subject row *j*.
+
+```{webr}
+query <- GRanges("Chr1", IRanges(c(150, 500, 2000), width = 100), name = c("q1", "q2", "q3"))
+subject <- GRanges("Chr1", IRanges(c(100, 220, 480), width = 80), name = c("s1", "s2", "s3"))
+hits <- findOverlaps(query, subject)
+hits
+```
+
+Read it as a table of pairs. `queryHits(hits)` and `subjectHits(hits)` give the two columns as integers, and that is how you join the metadata back together:
+
+```{webr}
+data.frame(
+  query = query$name[queryHits(hits)],
+  subject = subject$name[subjectHits(hits)]
+)
+```
+
+Three facts about `Hits` that catch people out:
+
+1. **A query with no overlap simply does not appear.** `q3` is missing from the table above. The result has one row per *pair*, not one row per query.
+2. **A query that overlaps two subjects appears twice.** So `length(hits)` is not the number of overlapping queries.
+3. **The order is by query, then subject**, not by position.
+
+For the three questions you usually actually have, there are direct functions:
+
+```{webr}
+countOverlaps(query, subject)      # how many subjects each query hits
+overlapsAny(query, subject)        # TRUE/FALSE per query
+subsetByOverlaps(query, subject)   # the queries that hit at least one subject
+```
+
+`overlapsAny()` is the one to reach for when you want a column to put in a table: it has one value per query, in order, so it lines up with everything else.
+
+```{webr}
+query$in_subject <- overlapsAny(query, subject)
+query
+```
+
+**How much do they share?** A hit says "they touch"; `pintersect()` says by how much:
+
+```{webr}
+shared <- pintersect(query[queryHits(hits)], subject[subjectHits(hits)])
+width(shared)
+```
+
+**Overlap types.** By default any shared base counts. `type =` narrows it:
+
+```{webr}
+findOverlaps(query, subject, type = "within")   # query entirely inside a subject
+findOverlaps(query, subject, minoverlap = 50)   # at least 50 shared bases
+```
+
+**When it fails.** Two ways, both silent:
+
+- **The strand.** By default `findOverlaps()` requires compatible strands, and `*` is compatible with everything. If your peaks are `*` and your genes are `+` and `-`, that is fine. If your peaks were given a strand by mistake, half the overlaps vanish. `ignore.strand = TRUE` makes the policy explicit; write it down in your methods either way.
+- **The sequence names.** `chr1` and `Chr1` and `1` are three different chromosomes as far as R is concerned. The result is not an error: it is zero hits.
+
+```{webr}
+ensembl_style <- GRanges("1", IRanges(150, width = 100))
+findOverlaps(ensembl_style, subject)     # no hits: "1" is not "Chr1"
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: how many peaks are in a gene?
+
+You have 200 peaks and 500 genes, and `findOverlaps(peaks, genes)` returns 240 hits. How many peaks lie in at least one gene?
+
+You cannot tell. Some peaks hit two genes, so the answer is somewhere between 120 and 200. Use `sum(overlapsAny(peaks, genes))`, or `length(unique(queryHits(hits)))`.
+:::
+
+## Nearest features and distances
+
+[Read]{.level-r}
+
+**What.** When nothing overlaps, you usually want the closest thing instead.
+
+```{webr}
+v <- GRanges("Chr1", IRanges(c(3000, 5500), width = 1), name = c("v1", "v2"))
+g <- GRanges("Chr1", IRanges(c(1000, 5000), c(2400, 7100)),
+             strand = c("+", "-"), gene_id = c("A", "B"))
+nearest(v, g)                      # index of the closest gene
+distance(v, g[nearest(v, g)])      # how far, in bases
+```
+
+`distance()` returns 0 when the intervals overlap or touch, which is worth remembering when you plot a distance distribution and find a spike at zero.
+
+```{webr}
+precede(v, g, ignore.strand = TRUE)   # the gene to the right of each variant
+follow(v, g, ignore.strand = TRUE)    # the gene to the left
+```
+
+```{webr}
+precede(v, g)    # the same question, in the direction each gene is transcribed
+```
+
+`precede()` and `follow()` are strand-aware by default, and this trips everyone up at least once: "x precedes y" means x comes before y *in the direction y is transcribed*. Gene B is on the minus strand, so a variant to its left does not precede it, and the strand-aware call returns `NA` for both variants here. Add `ignore.strand = TRUE` when you mean "to the left on the chromosome", which is usually what you mean.
+
+**Distance to a transcription start site** is the common case, and it is `resize(..., 1, fix = "start")` followed by `distance()`:
+
+```{webr}
+tss <- resize(g, width = 1, fix = "start")
+tss
+distance(v, tss[nearest(v, tss)])
+```
+
+**When it fails.** `nearest()` returns `NA` when there is nothing on that chromosome, and an arbitrary one of the ties when two features are equally close. Check for `NA` before you use the result as an index.
+
+## seqinfo: what R knows about the chromosomes
+
+[Read]{.level-r}
+
+**What.** A `GRanges` can carry the length of each chromosome. Without it, R has no way to know that position 1,300,000 is off the end of a 1.2 Mb chromosome.
+
+```{webr}
+sizes <- c(Chr1 = 12000, Chr2 = 9000)
+near_edge <- GRanges(c("Chr1", "Chr1"), IRanges(c(300, 11800), width = c(200, 201)),
+                     strand = c("+", "-"))
+seqlengths(near_edge) <- sizes[seqlevels(near_edge)]
+seqinfo(near_edge)
+```
+
+Now the operations can warn you:
+
+```{webr}
+p <- promoters(near_edge, upstream = 1000, downstream = 0)
+p             # one promoter starts below 1, the other runs past the end
+```
+
+```{webr}
+trim(p)                            # clipped to the chromosome
+width(trim(p))
+```
+
+**Why.** A negative start is not a real place. Left alone it can make `getSeq()` fail, make a coverage vector longer than the chromosome, or quietly break a plot's axis.
+
+**When it fails.** When the names in `seqlengths()` do not match `seqlevels()`, you get `NA` lengths and no warnings at all. The `seqlevels(x)` indexing above is the habit that prevents it.
+
+## GRangesList: features grouped by gene
+
+[Read]{.level-r}
+
+**What.** Exons belong to transcripts, transcripts to genes. A `GRangesList` is a list of `GRanges`, one per group, and the operations work on all groups at once.
+
+```{webr}
+exons <- GRangesList(
+  geneA = GRanges("Chr1", IRanges(c(1000, 1600, 2100), c(1200, 1800, 2400)), strand = "+"),
+  geneB = GRanges("Chr1", IRanges(c(5000, 6500), c(5400, 7100)), strand = "-")
+)
+exons
+```
+
+```{webr}
+elementNROWS(exons)          # exons per gene
+sum(width(exons))            # exonic bases per gene
+range(exons)                 # the span of each gene, introns included
+unlist(exons)                # back to one flat GRanges, names kept
+```
+
+Introns are the gaps inside each gene's span, which is exactly `psetdiff()`: the span of each gene minus its own exons. Note the `unlist()`: `range()` on a `GRangesList` gives one span *per group*, still grouped, and `psetdiff()` wants a flat object as its first argument.
+
+```{webr}
+psetdiff(unlist(range(exons)), exons)
+```
+
+**When it fails.** `unlist()` loses the grouping unless you keep the names, and many functions silently accept a flat `GRanges` where you meant the grouped one. If an exon count comes out as the number of genes, you flattened one step too early.
+
+## Set operations on intervals
+
+[Read]{.level-r}
+
+**What.** `union()`, `intersect()` and `setdiff()` treat each object as a set of covered bases, merge everything first, and return the covered region.
+
+```{webr}
+a <- GRanges("Chr1", IRanges(c(100, 400), c(250, 500)))
+b <- GRanges("Chr1", IRanges(200, 450))
+union(a, b)
+intersect(a, b)
+setdiff(a, b)
+```
+
+**When it fails.** These are *not* element-wise. `intersect(a, b)` does not pair row 1 with row 1; it answers "which bases are in both sets". For the element-wise version use `pintersect()`, as in the overlaps section, and give it two objects of the same length.
+
+## Reading BED and GFF files
+
+[Write]{.level-w}
+
+**What.** Both are plain text with tab-separated columns, and both are easy to read with the tools you already have — which is useful, because it keeps the coordinate conversion in plain sight.
+
+**BED** has no header. The first three columns are the chromosome, the zero-based start and the excluded end; columns four to six, when present, are the name, the score and the strand.
+
+```{webr}
+bed_text <- "Chr1\t999\t2400\tfeat1\t500\t+
+Chr1\t5199\t7100\tfeat2\t900\t-"
+bed <- read.delim(text = bed_text, header = FALSE,
+                  col.names = c("chrom", "chromStart", "chromEnd", "name", "score", "strand"))
+bed
+```
+
+```{webr}
+from_bed <- GRanges(bed$chrom, IRanges(bed$chromStart + 1, bed$chromEnd),
+                    strand = bed$strand, name = bed$name, score = bed$score)
+from_bed
+```
+
+**GFF3** has nine columns, lines starting with `#` are comments, and the coordinates are already one-based and closed, so they go in unchanged. The ninth column packs several `key=value` pairs separated by semicolons.
+
+```{webr}
+gff_text <- "##gff-version 3
+Chr1\tteaching\tgene\t1000\t2400\t.\t+\t.\tID=TG1G00010;Name=TG1G00010
+Chr1\tteaching\tgene\t5200\t7100\t.\t-\t.\tID=TG1G00020;Name=TG1G00020"
+gff <- read.delim(text = gff_text, header = FALSE, comment.char = "#",
+                  col.names = c("seqid", "source", "type", "start", "end",
+                                "score", "strand", "phase", "attributes"))
+gff
+```
+
+```{webr}
+gff$gene_id <- sub(".*ID=([^;]+).*", "\\1", gff$attributes)
+from_gff <- GRanges(gff$seqid, IRanges(gff$start, gff$end),
+                    strand = gff$strand, gene_id = gff$gene_id)
+from_gff
+```
+
+`makeGRangesFromDataFrame()` does the same job when your table already has well-named columns, and it will even do the conversion for you if you tell it the convention:
+
+```{webr}
+makeGRangesFromDataFrame(bed, seqnames.field = "chrom",
+                         start.field = "chromStart", end.field = "chromEnd",
+                         strand.field = "strand", starts.in.df.are.0based = TRUE,
+                         keep.extra.columns = TRUE)
+```
+
+**When it fails.**
+
+- A BED file read with `header = TRUE` loses its first feature and names the columns after it.
+- A GFF read without `comment.char = "#"` either fails or gains junk rows.
+- A GFF holds `gene`, `mRNA`, `exon` and `CDS` rows together. Filter on `type` before you do anything else, or you will count every gene three times.
+- Neither format tells you the chromosome lengths. They come from a separate file, as in the case study.
+
+::: {.callout-note}
+## `rtracklayer`, and why we are not using it in the browser
+
+In a desktop R, `rtracklayer::import("peaks.bed")` reads BED, GFF, GTF, BigWig and more in one line, and it does the coordinate conversion correctly. It is what you should use at work. It does not have a WebAssembly build, so it cannot run in these boxes, and reading the files by hand makes the conversion visible, which is the point of this module. On the course server `rtracklayer` is installed: see [the summary](summary.qmd#further-reading) for its one-line equivalents.
+:::
+
+## Extracting the sequence of a range
+
+[Read]{.level-r}
+
+**What.** Once you have the intervals, you usually want the bases. The genome is a `DNAStringSet` from module 9, so the two steps are `subseq()` for the coordinates and `reverseComplement()` for the minus strand:
+
+```{webr}
+library(Biostrings)
+genome <- DNAStringSet(c(Chr1 = paste(rep("ACGTTGCA", 400), collapse = "")))
+region <- GRanges("Chr1", IRanges(c(10, 100), width = 12), strand = c("+", "-"))
+
+seq_for <- function(genome, gr) {
+  s <- subseq(genome[as.character(seqnames(gr))], start(gr), end(gr))
+  minus <- as.character(strand(gr)) == "-"
+  s[minus] <- reverseComplement(s[minus])
+  s
+}
+seq_for(genome, region)
+```
+
+The second sequence is the reverse complement of the bases at 100-111, which is what you want for anything read on the minus strand: a coding sequence, a primer, a guide RNA.
+
+```{webr}
+subseq(genome[["Chr1"]], 100, 111)      # the plus strand, whatever the range says
+```
+
+When the genome comes from a `BSgenome` package rather than a FASTA file, `getSeq(bsgenome, gr)` does the whole job in one call, strand included. It has no method for a plain `DNAStringSet`, which is why the helper above exists.
+
+**When it fails.** When the names of the genome do not match `seqlevels()` of the ranges — the same trap as overlaps — or when a range runs off the end, which is why `trim()` comes first.
+
+## Drawing intervals
+
+[Aware]{.level-a}
+
+**What.** A quick picture of a handful of intervals catches mistakes that no `stopifnot()` will. You do not need a specialised package: a segment plot of `start` to `end` against a row number is enough.
+
+```{webr}
+#| fig-height: 3
+`%||%` <- function(a, b) if (is.null(a)) b else a
+
+show_ranges <- function(x, main = "") {
+  n <- length(x)
+  plot(NA, xlim = c(min(start(x)) - 50, max(end(x)) + 50), ylim = c(0.5, n + 0.5),
+       xlab = "position on Chr1", ylab = "", yaxt = "n", main = main, bty = "n")
+  minus <- as.character(strand(x)) == "-"
+  arrows(ifelse(minus, end(x), start(x)), seq_len(n),
+         ifelse(minus, start(x), end(x)), seq_len(n),
+         length = 0.08, lwd = 3, col = "#4a6741")
+  axis(2, at = seq_len(n), labels = names(x) %||% seq_len(n), las = 1, tick = FALSE)
+}
+
+both <- c(two, promoters(two, upstream = 500, downstream = 100))
+names(both) <- c("plus gene", "minus gene", "promoter of plus", "promoter of minus")
+show_ranges(both, "arrows point in the direction of transcription")
+```
+
+The arrowheads make the strand visible, and the picture shows at once that the two promoters sit on opposite sides of their genes. For publication-quality track figures, `Gviz` and `ggbio` exist; both are heavy, and neither is needed for this course.
+
+## Finding help
+
+[Write]{.level-w}
+
+The GenomicRanges help pages are grouped by what the function does rather than one page per function, which is confusing until you know it:
+
+```r
+?GRanges                     # the class and its accessors
+?`intra-range-methods`       # shift, resize, narrow, flank, promoters, restrict, trim
+?`inter-range-methods`       # reduce, disjoin, gaps, range
+?`findOverlaps-methods`      # findOverlaps, countOverlaps, subsetByOverlaps
+?`nearest-methods`           # nearest, precede, follow, distance
+?`setops-methods`            # union, intersect, setdiff, pintersect, psetdiff
+```
+
+`browseVignettes("GenomicRanges")` opens the introduction, which is short and worth reading once from start to finish.
+
+## Intervals with an assistant
+
+[Read]{.level-r}
+
+Interval code is a good fit for an assistant and a dangerous one. Good, because the operations are standard and an assistant knows them. Dangerous, because the two things that go wrong — the coordinate convention and the strand — produce results that look perfectly reasonable.
+
+Ask for what you want in biological terms, and say the convention out loud:
+
+> The file `peaks.bed` is BED, so zero-based and half-open. Read it into a GRanges, convert the coordinates, and tell me how many peaks fall within 2 kb upstream of a gene's transcription start site. The genes are in `genes.gff3`, one-based. Treat the peaks as unstranded.
+
+Then check three things before you believe the answer:
+
+1. **A width.** Compare one interval's `width()` with `end - start` from the original file.
+2. **A minus-strand gene.** Find one and check by hand that its promoter is on the right side.
+3. **The sequence names.** If the answer is zero hits, this is almost always why.
+
+You will do exactly these checks, by hand, in the practice and the case study. In [module 7](../07-agentic-development.qmd) you learned to write the check before asking; intervals are where that pays.
+
+## What to do next
+
+Work through [the practice](../../exercises/interval-checks.qmd), where you convert coordinates, build and subset `GRanges`, and read overlap results, then [the case study](case-study.qmd), which annotates 200 ChIP-seq peaks against 536 genes and finds that the strand changes the answer by a factor of nearly two. [The assignment](assignment.qmd) places EMS variants from the module 6 screen on an annotated genome and works out what each one does to the protein.
