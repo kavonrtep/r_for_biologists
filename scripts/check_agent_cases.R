@@ -64,7 +64,7 @@ in_copy("crispr-editing", function() {
   res <- guide_summary(sample_efficiency(read_counts()), read.csv("data/raw/samples.csv"))
   eff <- setNames(round(res$mean_efficiency), res$guide)
   above <- setNames(round(res$above_nt), res$guide)
-  stopifnot(identical(unname(eff[c("NT", "g1", "g2", "g3")]), c(1, 60, 38, 77)),
+  stopifnot(identical(unname(eff[c("NT", "g1", "g2", "g3")]), c(1, 60, 38, 78)),
             identical(unname(above[c("g1", "g2", "g3")]), c(59, 37, 77)), all(res$n == 3))
 })
-cat("CRISPR case verified: the draft gives g2 22.5% and g3 88.1%; the reference gives 60%, 38% and 77%.\n")
+cat("CRISPR case verified: the draft gives g2 22.5% and g3 88.1%; the reference, after excluding the one impossible lane, gives 60%, 38% and 78%.\n")

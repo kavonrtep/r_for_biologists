@@ -9,7 +9,7 @@ stopifnot(
   "counts are whole numbers" = all(counts$total_reads %% 1 == 0, counts$indel_reads %% 1 == 0),
   "counts are not negative" = all(counts$total_reads >= 0, counts$indel_reads >= 0),
   "indel reads never exceed total reads" = all(counts$indel_reads <= counts$total_reads),
-  "24 lanes from 12 samples" = nrow(counts) == 24 && length(unique(counts$sample)) == 12
+  "23 lanes from 12 samples, one lane excluded" = nrow(counts) == 23 && length(unique(counts$sample)) == 12
 )
 res <- guide_summary(sample_efficiency(counts), read.csv("data/raw/samples.csv"))
 stopifnot("4 guides with 3 transfections each" = nrow(res) == 4 && all(res$n == 3))

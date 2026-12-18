@@ -133,7 +133,7 @@ projects:
       - tests/test_fold_change.R
       - scripts/check_setup.R
   - id: crispr-editing
-    version: 0.1.0
+    version: 0.2.0
     files:
       - README.md
       - TASKS.md
@@ -143,6 +143,7 @@ projects:
       - data/README.md
       - data/raw/amplicon_counts.csv
       - data/raw/samples.csv
+      - data/raw/ampcount_release_notes.txt
       - review/draft_import.R
       - scripts/check_setup.R
   - id: assembly-qc

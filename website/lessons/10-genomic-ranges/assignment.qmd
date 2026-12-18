@@ -13,6 +13,7 @@ The story carries over; the table does not. These are 38 calls on the new assemb
 | **Starter** | Your assignment repository `10-variant-annotation` on the course server. It contains the [Annotate the EMS variants](../../projects/variant-annotation.qmd) starter, committed as received. |
 | **Assistance** | Tasks 1, 2, 4, 6, 7 and 9: **manual** (the course pages and R help are allowed). Tasks 3 and 5: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 8: **tutor** (an assistant may explain Quarto syntax; you write the report). |
 | **You hand in** | `R/annotate.R`, `tests/test-annotate.R`, `scripts/annotate.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
+| **Without an agent** | Every agent and collaborator task can be done by hand, and that is a full answer, not a reduced one. Write the code yourself and keep the same evidence: the plan or scope you set before writing, the test that had to pass, the result of running it, and a line in `notes.md` saying that you worked without an assistant. What is assessed is the specification, the verification and the interpretation, not who typed the implementation. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## What the biology requires
@@ -100,11 +101,17 @@ Then add one more column, for the intronic variants: `TRUE` when the variant sit
 
 Write the whole table to `results/variant_annotation.csv` with `scripts/annotate.R`.
 
-## Task 6: the EMS signature (manual)
+## Task 6: the EMS signature (manual, optional)
 
 Count `G>A` and `C>T` calls by sample. How many calls are neither, and in which sample? What is the most likely explanation for them, given who `col` is? Does the signature hold in all three mutants?
 
 A line with a different signature from the others is worth a sentence in the report.
+
+::: {.callout-note}
+## Optional
+
+Task 6 is optional. The signature check is a good habit and takes ten minutes, but the verdicts in task 7 do not depend on it.
+:::
 
 ## Task 7: the three candidate genes (manual)
 

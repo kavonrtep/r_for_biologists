@@ -33,7 +33,23 @@ Write all code in `scripts/cold.R` and your notes in `notes.md`. Do not edit the
 
 ## Task 1: read and inspect (manual)
 
-Read the three files with `read_csv()`. In `notes.md`, write for each file what one row is, and how many rows and columns it has. Count the control probes: their names start with `AFFX`. Use `str_detect()` with a pattern anchored at the start of the string ([regular expressions](concepts.qmd#regular-expressions)).
+The import is given, so that your two hours go on the transformations. Start `scripts/cold.R` with these lines and run them:
+
+```r
+library(readr)
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+array   <- read_csv("data/raw/cold_array.csv")
+samples <- read_csv("data/raw/samples.csv")
+probes  <- read_csv("data/raw/probe_annotation.csv")
+
+dim(array); dim(samples); dim(probes)
+names(array)[1:8]
+```
+
+Now do the inspecting yourself, because reading a table is not the same as knowing what is in it. In `notes.md`, write for each file what one row is, and how many rows and columns it has. Count the control probes: their names start with `AFFX`. Use `str_detect()` with a pattern anchored at the start of the string ([regular expressions](concepts.qmd#regular-expressions)).
 
 ## Task 2: tidy the signals and calls (manual)
 

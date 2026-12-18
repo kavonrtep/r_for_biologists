@@ -266,7 +266,7 @@ Paired, by plate: plates differ in medium, light and position, and each plate co
 
 ## Rank tests and tests for counts
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 **What.** Not every comparison is of two roughly normal means.
 

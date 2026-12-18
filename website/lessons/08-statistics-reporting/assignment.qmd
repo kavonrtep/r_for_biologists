@@ -11,6 +11,7 @@ In the [case study](case-study.qmd) the samples were the observations and PCA sh
 | **Starter** | Your assignment repository `08-root-cells` on the course server. It contains the [Cell types in the Arabidopsis root tip](../../projects/root-cells.qmd) starter, committed as received. |
 | **Assistance** | Tasks 1, 2, 4 and 7: **manual** (the course pages and R help are allowed). Task 3: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 5: **collaborator** (an assistant may write the test function; you decide what is tested and explain the result). Task 6: **tutor** (an assistant may explain Quarto syntax; you write the report). |
 | **You hand in** | `R/normalise.R`, `tests/test_normalise.R`, `scripts/cluster_cells.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
+| **Without an agent** | Every agent and collaborator task can be done by hand, and that is a full answer, not a reduced one. Write the code yourself and keep the same evidence: the plan or scope you set before writing, the test that had to pass, the result of running it, and a line in `notes.md` saying that you worked without an assistant. What is assessed is the specification, the verification and the interpretation, not who typed the implementation. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## The data
@@ -82,7 +83,7 @@ Name each cluster from its markers (the marker list is in `data/README.md`), and
 
 In `notes.md`, answer: which lineages does the clustering separate cleanly? Which does it mix, and do the markers explain why? With the settings above, the root cap, the endodermis, the phloem and the xylem each form their own cluster; the epidermis and the cortex, and the cell types of the stele, are mixed.
 
-## Task 5: test the markers, and work out what the test is worth (collaborator)
+## Task 5: test the markers, and work out what the test is worth (collaborator, optional)
 
 The evidence that names a cluster is **descriptive**: the marker's mean expression there, how it compares with the other clusters, the fraction of cells in which it is detected, and whether the published annotation agrees. Put that in the report. This task adds a formal test on top, and then asks you to decide how much it is worth.
 
@@ -97,6 +98,12 @@ Then answer in `notes.md`:
 
 Treat the p-values as a description of how separated the groups are in this dataset, not as evidence that the separation is real. Say so in the report in one sentence.
 
+::: {.callout-note}
+## Optional
+
+Task 5 is optional. The evidence that names a cluster is descriptive, and tasks 1 to 4 produce it. The formal test adds an instructive problem rather than a stronger conclusion, so do it only if you have time.
+:::
+
 ## Task 6: report (tutor)
 
 Write `report.qmd`: the question; the data, with their source and licence; your quality-control decision; the PCA figure coloured by cluster; the table of clusters against lineages; the marker heatmap; and a paragraph whose numbers come from inline code: the cells kept and removed, the variance explained by PC1 and PC2, and the clusters you could name ([reporting statistics](concepts.qmd#reporting-statistics)). Render it with `quarto render report.qmd`.
@@ -110,7 +117,7 @@ In `README.md`, add the commands that rebuild everything, in order, with the num
 - `Rscript tests/test_normalise.R` passes, and its expected values were computed by hand.
 - `Rscript --vanilla scripts/cluster_cells.R` runs from a fresh clone and writes both results; cells are matched by `cell_id` and normalised with `total_counts`.
 - Every cluster has a name or an explanation of why it cannot be named, supported by markers.
-- `notes.md` explains the quality-control cutoff, the review of the agent's work, which markers were dropped before scaling, and what *n* is in the marker tests and why selecting the best cluster makes them exploratory.
+- `notes.md` explains the quality-control cutoff, the review of the agent's work, and which markers were dropped before scaling. If you did the optional task 5, it also says what *n* is in the marker tests and why selecting the best cluster makes them exploratory.
 - The report's numbers come from code, and the README rebuilds everything.
 
 ## Going further

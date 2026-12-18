@@ -1,0 +1,32 @@
+ampcount release notes
+======================
+Counting pipeline for amplicon editing experiments.
+Facility copy. Keep with the exported counts.
+
+1.4  (2026-03-02)
+  - indel_reads: number of reads with an insertion or deletion
+    overlapping the cut site. Whole number.
+  - total_reads: number of reads covering the target site.
+  - No change to the output format since 1.2.
+
+2.0  (2026-09-14)
+  - OUTPUT FORMAT CHANGED. indel_reads is now the PERCENTAGE of
+    total_reads carrying an indel, written with one decimal place,
+    not a count. Scripts that add indel_reads across lanes will be
+    wrong on 2.0 output unless they convert it back:
+        count = round(total_reads * percentage / 100)
+  - The column name was deliberately left unchanged for
+    compatibility with the facility LIMS. This was reported as a
+    mistake and will be corrected in 2.1.
+  - Samples re-counted with 2.0 are marked in the column
+    counted_with of the sample sheet.
+
+Known issues
+  - 2.0 writes the percentage with one decimal, so a value that
+    happens to be whole is indistinguishable from a 1.4 count by
+    looking at it alone. Use counted_with, not the value.
+  - The pipeline does not validate that indel_reads <= total_reads.
+    A value above total_reads has never been traced to a pipeline
+    fault; in every case so far it came from manual editing of an
+    exported file. The facility cannot reconstruct the original
+    value and does not supply a corrected one.

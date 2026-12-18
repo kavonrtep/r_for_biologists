@@ -443,7 +443,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="CRISPR editing efficiency").click()
-    downloaded = download_starter(page, base, "crispr-editing-0.1.0.zip")
+    downloaded = download_starter(page, base, "crispr-editing-0.2.0.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)

@@ -41,7 +41,7 @@ library(lubridate)
 
 ## Tidy data: one row per observation
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Here is a small field sheet: eight *Arabidopsis* plants of two genotypes, half of them watered (control) and half under drought, with the rosette width in millimetres measured on days 7, 14 and 21. It is typed the way people usually type field sheets, one row per plant:
 
@@ -224,7 +224,7 @@ The order matters. If the line `d21 >= 25` came before `d21 >= 40`, every large 
 
 ## Sorting, counting and picking rows
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 `arrange()` sorts rows by one or more columns; `desc()` reverses the order. `NA` always goes last:
 
@@ -352,7 +352,7 @@ Drought reduced the day-21 width by 29% in Col-0 and by 44% in aba2, an ABA-defi
 
 ## Splitting and combining columns
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Sample names often pack several variables into one string, such as `"drought_d14_r2"`. `separate_wider_delim()` splits a column at a delimiter into named columns; `unite()` glues columns back together:
 
@@ -468,7 +468,7 @@ merge(select(field, plant, d21), trays, by = "plant", all.x = TRUE)
 
 ## Text with stringr
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Identifiers, sample names and gene descriptions are text, and text is messy: different cases, stray spaces, information packed into one string. The **stringr** functions all start with `str_`, take the text as their first argument, and work on whole vectors:
 
@@ -583,7 +583,7 @@ nrow(filter(field, d21 > 30))  # 4
 
 ## A pipeline from file to results
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 In a project, the steps of this guide become one script that reads raw files, checks them, transforms them and writes a result. A typical skeleton, with a check after each step that can change the number of rows:
 

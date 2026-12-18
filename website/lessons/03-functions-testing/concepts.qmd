@@ -225,7 +225,7 @@ Nested loops multiply the work: 16 windows × 9 positions here, but 9,801 window
 
 ## Vectorised alternatives, and timing code
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Many loops can be replaced by a single vectorised expression, as you saw in module 1. The doubling ratios above, without a loop:
 
@@ -424,7 +424,7 @@ Use it sparingly, and only for errors you understand. Catching every error hides
 
 ## The apply family: one function for each element
 
-[Write]{.level-w} for `sapply()`, `lapply()` and `apply()` with an existing function; [Read]{.level-r} for `vapply()`, `tapply()`, `mapply()` and anonymous functions.
+[Read]{.level-r} — you need to recognise `sapply()`, `lapply()` and `apply()` in other people's code and predict their result. Writing a correct, tested `for` loop is the required skill; the apply family is the shorter way to say the same thing, and you can come back to it.
 
 Many loops follow the same pattern: take each element of a vector, list or matrix, apply the same function, and collect the results. The **apply family** expresses that pattern in one call. You say *what* to do to each element; R handles the looping and the result vector.
 
@@ -596,7 +596,7 @@ Debugging tools are not examined, but knowing that they exist saves hours. When 
 
 ## Running a script from the terminal
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 A script with its functions and tests should run from top to bottom in a fresh R session, without anything you typed in the console. Check that with `Rscript` in a terminal in the project folder:
 

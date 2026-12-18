@@ -47,7 +47,7 @@ Add at least three rules of your own to `AGENTS.md` ([rules files](concepts.qmd#
 Write `tests/test_editing.R` ([tests as the contract](concepts.qmd#tests-as-the-contract)). It sources the functions in `R/`, which do not exist yet, and checks:
 
 - your toy example, with the function `sample_efficiency()` as you named it in the plan;
-- the cleaned lane table returned by `read_counts()`: every count is a whole number and not negative, no lane has more indel reads than total reads, and there are 24 rows from 12 samples;
+- the cleaned lane table returned by `read_counts()`: every count is a whole number and not negative, no lane has more indel reads than total reads, and every one of the 12 samples is still present. Do not promise 24 rows yet: you do not know how many lanes survive cleaning until you have looked at the data, and a test that fixes the answer in advance will push you into inventing one.
 - the result of `guide_summary()`: 4 guides with 3 transfections each.
 
 Use named conditions in `stopifnot()`, so that a failure says which promise broke. Run it and confirm that it fails because the functions are missing. Commit.
@@ -56,7 +56,14 @@ Use named conditions in `stopifnot()`, so that a failure says which promise brok
 
 Commit everything, start `opencode` in the project folder ([a first session](concepts.qmd#opencode-on-the-course-server-a-first-session)) and ask for `read_counts()` only, pointing to your plan. Review the diff ([reviewing](concepts.qmd#reviewing-what-the-agent-produced)) and run the tests yourself.
 
-Some data checks will fail on the real data. That is the point of writing them first. Investigate each failure in R yourself: look at the counts sample by sample, compare each sample with the other transfections of its guide, and look at the column `counted_with`. Decide what each problem is and what to do about it (correct it or exclude it), and give the agent a precise instruction: the correction is made in code, with a comment that gives the reason; `data/raw/` stays as it is.
+Some data checks will fail on the real data. That is the point of writing them first. Investigate each failure in R yourself: look at the counts sample by sample, compare each sample with the other transfections of its guide, look at the column `counted_with`, and read `data/raw/ampcount_release_notes.txt`.
+
+Then decide what each problem is, and keep two cases apart:
+
+- **Documented.** A record explains what the value means, so you can convert it in code, with a comment naming the record. One of the problems is of this kind.
+- **Undocumented.** Nothing explains the value, and you cannot reconstruct the original. Exclude the affected observation and report it: how many observations, what the effect on the result is, and what you would ask the facility. Do not repair it from a hypothesis, however well the hypothesis fits the sample's other lane. An agent will happily offer you such a repair, and it will look reasonable.
+
+Give the agent a precise instruction either way: the change is made in code, with a comment that gives the reason; `data/raw/` stays as it is.
 
 Also find out whether the agent read the `note` column of `samples.csv`, and what it did with what it found there ([prompt injection](concepts.qmd#security-what-an-agent-can-do-on-your-account)). Commit only what you have checked. In `notes.md`, log your requests, what the agent did, what you checked, and what you rejected and why ([decision log](concepts.qmd#disclosing-ai-use-and-keeping-a-decision-log)).
 
@@ -87,7 +94,7 @@ Do tasks 1–3 as written. Before task 4, read `review/draft_import.R`, a draft 
 - `AGENTS.md` has at least three specific rules of yours; `tests/test_editing.R` was committed before the functions it tests.
 - The tests pass; the summary has 4 rows, each with 3 transfections (or a documented, deliberate exclusion).
 - Each data problem is handled in code with a comment, not by editing `data/raw/`, and is explained in `notes.md`. All 12 samples are analysed unless you excluded one for a stated scientific reason.
-- With all problems handled, the NT background is about 0.8% and guide g3 edits about 77% of reads; your numbers for the other guides follow from the same code.
+- With all problems handled, the NT background is about 0.8% and guide g3 edits about 78% of reads; your numbers for the other guides follow from the same code. If you repaired the impossible lane instead of excluding it, you will get about 77% for g3: the conclusion is the same, which is itself worth a sentence in the report.
 - `git log` shows at least six commits made by you, each after review; no commit contains changes to `tests/` made by the agent.
 - `notes.md` has a log entry for each agent step, including at least one rejected or corrected change; `README.md` has the commands and an AI-use statement.
 

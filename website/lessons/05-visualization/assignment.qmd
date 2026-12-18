@@ -10,7 +10,7 @@ In the [case study](case-study.qmd) you replaced a misleading bar chart with a f
 |---|---|
 | **Starter** | Your assignment repository `05-nanopore-run` on the course server. It contains the [DNA extraction and a nanopore run](../../projects/nanopore-run.qmd) starter. |
 | **Assistance** | Tasks 1–5 and 8: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Tasks 6 and 7: **collaborator** (an assistant may write the code for colours, themes, the layout and saving; you check that every panel still shows the same observations). |
-| **You hand in** | `scripts/nanopore.R`, `notes.md`, `results/hours_base.png`, `results/run_figure.pdf` and `results/run_figure.png`, committed and pushed before the deadline. |
+| **You hand in** | `scripts/nanopore.R`, `notes.md`, `results/hours_base.png` and the two required panels, committed and pushed before the deadline. If you did the optional task 7, hand in `results/run_figure.pdf` and `results/run_figure.png` instead of the separate panels. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## The experiment
@@ -84,7 +84,9 @@ Make a figure that includes them: for each method, the **fraction of sequenced l
 
 Note in `notes.md` the final fraction for each method, and the time by which half the libraries of each method had reached 10×.
 
-## Task 5: pores (manual)
+For one of the methods you cannot write that time down, and the reason matters. Of the sequenced quick-preparation libraries, only 10 of 23 ever reached 10×, so the curve stops below one half: the run ended before half of them got there. You can calculate the median time *among the ten that reached it*, and that number is not the same quantity — it describes the fastest ten, not the method. Answer in `notes.md`: what is the median among the ten, why is it not the median for the method, and in which direction does reporting it mislead a reader? An observation whose event has not happened by the end of the study is called **censored**, and leaving censored observations out of a figure or an average is one of the commonest ways to make a slow process look fast.
+
+## Task 5: pores (manual, optional)
 
 Plot the active pores over the run in two ways:
 
@@ -94,18 +96,24 @@ b. Draw a grey band from `pores_min` to `pores_max` with `geom_ribbon(aes(ymin =
 
 Label the time axis by day with `scale_x_datetime(date_breaks = "1 day", date_labels = "%d %b")`, and give the pore axis a title. In `notes.md`, say which version you would put in a paper, and why. What do the two jumps in the band show, and do you see them in the figure of task 4?
 
-## Task 6: one look for all panels (collaborator)
+## Task 6: one look for all panels (collaborator, optional)
 
 Choose a colour-blind-safe palette, such as Okabe–Ito ([scales](concepts.qmd#scales-axes-colours-and-dates)), and use the same colour for each method in every panel, with `scale_colour_manual()` and a **named** vector. Apply one theme to all panels, and give every axis a title with its unit. You may ask an assistant to write this code; check that each method keeps its colour in both panels.
 
-## Task 7: combine and save (collaborator)
+## Task 7: combine and save (collaborator, optional)
 
-Combine three panels into one figure with patchwork: the pore band (task 5b) on top, the cumulative fraction (task 4) below it, and the read-length panel (task 3) at the bottom. Tag them A, B and C, and collect the legends. This task is **optional** if you have reached the stop point: then save the three panels as separate files with `ggsave()`, and note in `notes.md` that you did not combine them.
+Combine three panels into one figure with patchwork: the pore band (task 5b) on top, the cumulative fraction (task 4) below it, and the read-length panel (task 3) at the bottom. Tag them A, B and C, and collect the legends. If you skip this task, save the required panels as separate files with `ggsave()` and note in `notes.md` that you did not combine them.
 
 - Panels A and B share the run time as their x axis. Give both the same limits (for example `scale_x_datetime(limits = range(run_log$time))`) so that a time sits at the same position in both.
 - `plot_layout(guides = "collect")` merges only identical legends. If two legends for the methods remain, find out how they differ, and either make them identical or hide one.
 
 Save the figure with `ggsave()` to `results/run_figure.pdf` and `results/run_figure.png` (300 dpi), 17 cm wide and about 20 cm high. Open both files outside R and check that every label is readable at that size, including the time axis. As with every collaborator task: before accepting the code, count the steps in panel B and the points in panel C against the numbers of task 1.
+
+::: {.callout-note}
+## Optional
+
+Tasks 5, 6 and 7 are optional. Two figures are required: the relationship between read length and performance (task 3) and the cumulative fraction reaching the target, including the libraries that never reached it (task 4). The pore panel, the shared styling and the combined publication figure are what you do if the first four tasks went quickly.
+:::
 
 ## Task 8: report (manual)
 
@@ -119,12 +127,12 @@ Restart R, run `Rscript --vanilla scripts/nanopore.R` in a terminal, and fix any
 
 ## Success criteria
 
-- `Rscript --vanilla scripts/nanopore.R` runs without errors in a fresh session and recreates the files in `results/` (the combined figure, or the separate panels if you skipped task 7).
-- The methods appear in the same order and with the same colours in every ggplot2 panel.
+- `Rscript --vanilla scripts/nanopore.R` runs without errors in a fresh session and recreates the files in `results/`: the two required panels, and the combined figure if you did task 7.
+- The methods appear in the same order in every ggplot2 panel, and in the same colours if you did task 6.
 - Panel B includes the libraries that did not reach 10×: its quick-prep line ends below 1.
 - No "Removed rows" warning is left unexplained in the output.
 - The caption names what each mark represents and the number of libraries.
-- `notes.md` answers every question in tasks 1–5 and 8.
+- `notes.md` answers every question in tasks 1 to 4 and 8, and in any optional task you did.
 
 ## Going further
 

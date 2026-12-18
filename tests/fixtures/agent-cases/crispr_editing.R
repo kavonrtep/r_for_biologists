@@ -6,9 +6,15 @@ read_counts <- function(counts_file = "data/raw/amplicon_counts.csv") {
   # thousands of indel reads): convert back to read counts.
   s9 <- counts$sample == "S09"
   counts$indel_reads[s9] <- round(counts$indel_reads[s9] / 100 * counts$total_reads[s9])
-  # S11 lane L2: more indel reads than total reads; the two columns were swapped.
-  k <- counts$sample == "S11" & counts$lane == "L2"
-  counts[k, c("total_reads", "indel_reads")] <- counts[k, c("indel_reads", "total_reads")]
+  # S11 lane L2: more indel reads than total reads, which the pipeline cannot
+  # produce. The release notes say such values come from manual editing of an
+  # export and that the facility cannot supply the original, so there is nothing
+  # to justify a repair: drop the lane and report it. Lane L1 of S11 remains, so
+  # the sample is kept; swapping the two columns would fit lane L1 well, but a
+  # hypothesis that fits is not a record of what the value was.
+  bad <- counts$indel_reads > counts$total_reads
+  counts <- counts[!bad, , drop = FALSE]
+  attr(counts, "excluded_lanes") <- sum(bad)
   counts
 }
 

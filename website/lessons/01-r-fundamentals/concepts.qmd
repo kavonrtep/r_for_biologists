@@ -198,7 +198,7 @@ ls()
 
 ## Atomic types
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Every value in R has a **type**. Four types cover almost everything in this course:
 
@@ -344,7 +344,7 @@ names(doubling_min)
 
 ## Vectorised arithmetic and recycling
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Arithmetic and most functions work **element by element** on whole vectors. You do not write a loop to subtract a blank from every reading:
 
@@ -516,7 +516,7 @@ all(od > 0)
 
 ## Summary functions
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Summary functions reduce a vector to one value or a few:
 
@@ -657,7 +657,7 @@ The `...` ("dots") in a usage means that the function accepts any number of furt
 
 ## Getting help
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 You will spend a lot of time reading help pages, and so does every experienced R user. Learning to read them quickly is a skill that pays off immediately.
 

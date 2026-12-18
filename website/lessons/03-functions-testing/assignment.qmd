@@ -67,15 +67,21 @@ For every window of 200 bases, starting at positions 1, 2, ..., 9801, calculate 
 A window starting at position *s* ends at *s* + 199. The last window must end at 10,000, so the last start is 10,000 - 200 + 1. Write it in terms of `nchar(dna)` and the window size, not as the number 9801.
 :::
 
-## Task 5: scan with `sapply()` (manual)
+## Task 5: scan with `sapply()` (manual, optional)
 
 Make all windows at once with `substring(dna, starts, starts + 199)` (note: `substring`, which accepts vectors of starts and ends) and calculate the GC content of every window with `sapply()`. Check that the result equals the loop's with `stopifnot(isTRUE(all.equal(...)))`. Time both versions with `system.time()` and note the elapsed times in `notes.md`.
 
-## Task 6: compare an independent implementation (compare)
+## Task 6: compare an independent implementation (compare, optional)
 
 There is a much faster way to get the GC content of every window, without calling `gc_content()` 9,801 times: make one logical vector "is this base G or C?" for the whole sequence, take its cumulative sum with `cumsum()`, and get each window's count as the difference of two cumulative sums.
 
 Write this version yourself, or ask an assistant to write it. Before you accept it, it must pass the same comparison with the loop result as in task 5. Time it. In `notes.md`, explain in two or three sentences why it is faster, and say whether it was your own code or an assistant's.
+
+::: {.callout-note}
+## Optional
+
+Tasks 5 and 6 are optional. One correct, preallocated, tested loop and its biological interpretation are what this assignment requires; the faster implementations are there if you have time, and they are worth doing, because comparing two implementations is how you find out that one of them is wrong.
+:::
 
 ## Task 7: find the islands (manual)
 
@@ -118,8 +124,7 @@ git push
 - [ ] `Rscript --vanilla scripts/cpg.R` runs without errors, and never modifies `data/raw/`.
 - [ ] `gc_content()` and `cpg_obs_exp()` check their input and are tested on hand-worked values, including the empty string and the sequence without C or G.
 - [ ] `notes.md` shows how each expected test value was worked out.
-- [ ] The loop preallocates its results; the loop, `sapply()` and `cumsum()` results are compared with `all.equal()` inside `stopifnot()`.
-- [ ] The timings and the reason for the speed difference are in `notes.md`.
+- [ ] The loop preallocates its results. If you did the optional tasks 5 and 6, the loop, `sapply()` and `cumsum()` results are compared with `all.equal()` inside `stopifnot()`, and the timings and the reason for the speed difference are in `notes.md`.
 - [ ] `results/cpg_islands.csv` lists each island with start, end and length; the start and end are positions in the contig, not window numbers.
 - [ ] The interpretation compares background and islands with numbers, and explains why the edges are approximate.
 

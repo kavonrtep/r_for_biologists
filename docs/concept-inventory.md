@@ -1,6 +1,8 @@
 # Concept inventory
 
-Status: approved by the instructor on 14 December 2026, including the levels for modules 01–03. Later modules' levels are reviewed when each module is written. This inventory is the content baseline required by [PRD section 5.3](../PRD_R_for_Biologists.md#53-concept-inventory-and-coverage-parity). Each module's Concepts guide MUST cover every concept marked **W** or **R**. It SHOULD mention each **A** concept with a pointer to where it is explained.
+Status: approved by the instructor on 14 December 2026, including the levels for modules 01–03.
+
+**Levels revised on 18 December 2026.** The course review of that date found the required independent study at 42–61 hours against the 40 allowed, with the heaviest weeks near the capstone. Eighteen concepts were moved from **W** to **R** so that the required reading route through each Concepts guide is genuinely short: no module now has more Write sections than Read ones. Nothing was removed; every concept is still explained and still examined at its new level. The affected rows are 01 atomic types, recycling, summary functions and getting help; 02 lists, matrices, text file formats and string basics; 03 vectorised alternatives, the apply family and running a script from the terminal; 04 tidy data principles, arrange/distinct/count and stringr; 05 base distribution plots and themes; 06 clean-session reproducibility; 08 rank and count tests; 10 subsetting GRanges. The module 01–03 levels therefore differ from the approved set and need the instructor's confirmation. Later modules' levels are reviewed when each module is written. This inventory is the content baseline required by [PRD section 5.3](../PRD_R_for_Biologists.md#53-concept-inventory-and-coverage-parity). Each module's Concepts guide MUST cover every concept marked **W** or **R**. It SHOULD mention each **A** concept with a pointer to where it is explained.
 
 ## How to read this inventory
 
@@ -107,16 +109,16 @@ Written in the full module contract and approved by the instructor on 15 Decembe
 | Expressions, evaluation and printing; `[1]` index | W | ✓ | L01 | |
 | Arithmetic operators, precedence, built-in math functions (`sqrt`, `log`, `exp`, `round`, `abs`) | W | ✓ | L01 | Natural vs base-10 log is a common error. |
 | Objects and assignment; naming rules; comments | W | ✓ | L01 | |
-| Atomic types: double, integer, character, logical; `typeof()`, `class()` | W | ✓ | L01 | |
+| Atomic types: double, integer, character, logical; `typeof()`, `class()` | R | ✓ | L01 | |
 | Implicit and explicit coercion (`as.numeric("1,5")` → NA with a warning) | W | ✓ | L01 | A frequent source of silent errors. Link to the data import problems in 02. |
 | Vectors: `c()`, `length()`, `:`, `seq()`, `rep()` | W | ✓ | L01 | |
-| Vectorised arithmetic and recycling, including the warning | W | ✓ | L01 | |
+| Vectorised arithmetic and recycling, including the warning | R | ✓ | L01 | |
 | Positional, negative, logical and name-based indexing | W | ✓ | L01 | |
 | Comparison and logical operators (`==`, `!=`, `&`, `|`, `!`, `%in%`) | W | ✓ | L01, L03 | |
-| Summary functions (`sum`, `mean`, `median`, `sd`, `min`, `max`, `range`, `which`, `which.max`) | W | ✓ | L01 | |
+| Summary functions (`sum`, `mean`, `median`, `sd`, `min`, `max`, `range`, `which`, `which.max`) | R | ✓ | L01 | |
 | Missing values: `NA`, `is.na()`, `na.rm`, NA propagation; `NULL`, `NaN`, `Inf` | W | ✓ | L01, L02 | Introduced in 01 and used in 02. |
 | Function calls: arguments by position and name, defaults | W | ✓ | L01 | |
-| Getting help: `?`, `help.search`, examples, vignettes, reading a help page | W | ✓ | L01 | Teach how to read the Usage, Arguments and Value sections. |
+| Getting help: `?`, `help.search`, examples, vignettes, reading a help page | R | ✓ | L01 | Teach how to read the Usage, Arguments and Value sections. |
 | Packages: install vs load, `library()`, `pkg::fun()`, CRAN vs Bioconductor | R | ✓ | L01 | |
 | Reading error and warning messages | W | ✓ | L01 | Use deliberately broken examples. |
 | A first plot with `plot()` | W | ✓ | L01 | Base plotting is convenient for quick checks; covered properly in 05. |
@@ -131,12 +133,12 @@ Written in the full module contract on 15 December 2026 (B23) and waiting for th
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
 | Factors: levels, order, reference level, `droplevels`, factor-to-number pitfall | W | ✓ | L01 | Reference level matters later in 08 and E1. |
-| Lists: creation, `[` vs `[[` vs `$`, nesting, `str()` | W | ✓ | L01 | |
-| Matrices: creation, `dim`, `[i, j]`, `apply` preview, `t()`, matrix arithmetic, row and column names | W | ✓ | L01 | `apply()` and `sweep()` named as a preview; taught in 03. CPM example with `t()`. Needed for count matrices in 08, 09 and E1. |
+| Lists: creation, `[` vs `[[` vs `$`, nesting, `str()` | R | ✓ | L01 | |
+| Matrices: creation, `dim`, `[i, j]`, `apply` preview, `t()`, matrix arithmetic, row and column names | R | ✓ | L01 | `apply()` and `sweep()` named as a preview; taught in 03. CPM example with `t()`. Needed for count matrices in 08, 09 and E1. |
 | Data frames: columns as vectors, `$`, `[i, j]`, logical row selection, adding columns, `nrow`/`ncol`, `subset()` | W | ✓ | L01 | |
 | Tibbles vs data frames | A | ✓ | L02 | |
 | Inspecting data: `str`, `summary`, `head`, `table`, `unique`, `dim`, `names` | W | ✓ | L01, L02 | |
-| Text file formats: TSV, CSV, delimiters, headers, quoting, decimal marks, comment lines | W | ✓ | L02 | Quoting is mentioned only through `quote = FALSE` on export. |
+| Text file formats: TSV, CSV, delimiters, headers, quoting, decimal marks, comment lines | R | ✓ | L02 | Quoting is mentioned only through `quote = FALSE` on export. |
 | `read.table` family: `sep`, `header`, `stringsAsFactors`, `na.strings`, `col.names`; what goes wrong with wrong settings | W | ✓ | L02 | Four wrong-settings examples with their symptoms. |
 | `readr` equivalents and column specifications | R | ✓ | L07 | Live examples, including `problems()`. |
 | Excel files (`readxl`) | A | ✓ | L02 | With the gene-name-to-date problem. |
@@ -145,7 +147,7 @@ Written in the full module contract on 15 December 2026 (B23) and waiting for th
 | Export: `write.csv`/`write.table`/`write_tsv`; `saveRDS`/`readRDS` | W | ✓ | L02 | Round trip shows what CSV loses. |
 | Identifiers and keys: uniqueness, duplicates, whitespace and case | W | ✓ | — | Also `setdiff()`, `%in%`, `sprintf()` padding; `match()` at Read level in the assignment. |
 | Sorting and ordering (`order`, `sort`, `rev`) | W | ✓ | L01 | |
-| String basics: `paste`, `paste0`, `nchar`, `toupper`, `substr` | W | ✓ | L01, L03 | Also `trimws()` and `sprintf()`. |
+| String basics: `paste`, `paste0`, `nchar`, `toupper`, `substr` | R | ✓ | L01, L03 | Also `trimws()` and `sprintf()`. |
 | *Thread:* working directory, relative vs absolute paths, `getwd()`, project-root convention | W | ✓ | L01 (Rstudio.md) | The cause of most beginner import errors. |
 | *Thread:* raw data is read-only; derived data goes in `results/` | R | ✓ | LP | Layout `data/raw`, `data/derived`, `results`. |
 
@@ -162,8 +164,8 @@ Written in the full module contract on 15 December 2026 (B24) and waiting for th
 | `for` loops: `seq_along`, preallocation, accumulating results | W | ✓ | L03 | |
 | `while`, `repeat`, `break`, `next` | R | ✓ | L03 | |
 | Nested loops (e.g. sliding windows over a sequence) | R | ✓ | L03 | Legacy CpG island exercise; the assignment scans a contig. |
-| Vectorised alternatives to loops and why they are faster | W | ✓ | L03 | |
-| The apply concept: applying one function to each element, row or group | W (simple cases: `sapply` or `lapply` over a vector or list, `apply` over matrix rows or columns with an existing function), R (`vapply`, `tapply`, `mapply`, anonymous functions) | ✓ | L03 | Explain the concept thoroughly. Present tidyverse equivalents (grouped `summarise`, `across`, purrr `map`) as the preferred style from 04 onward. |
+| Vectorised alternatives to loops and why they are faster | R | ✓ | L03 | |
+| The apply concept: applying one function to each element, row or group | R | ✓ | L03 | Explain the concept thoroughly. Present tidyverse equivalents (grouped `summarise`, `across`, purrr `map`) as the preferred style from 04 onward. |
 | Writing functions: arguments, defaults, return values, explicit `return()` | W | ✓ | L03 | |
 | Scope: local variables, function environment, why globals are risky | R | ✓ | L03 | |
 | Input validation: `stopifnot`, `stop`, `warning`, `match.arg` | W | ✓ | — | |
@@ -172,7 +174,7 @@ Written in the full module contract on 15 December 2026 (B24) and waiting for th
 | Tests: expected values computed independently, boundary and empty cases | W | ✓ | — | A strength of the current draft. |
 | Timing code: `system.time()` | A | ✓ | L03 (Assignment_3) | |
 | Applying functions to expression data (per-gene statistics) | R | ✓ | L03 | The case study: one t-test per gene with `apply()`. |
-| *Thread:* run a script with `Rscript --vanilla`, see output in a terminal | W | ✓ | L08 | |
+| *Thread:* run a script with `Rscript --vanilla`, see output in a terminal | R | ✓ | L08 | |
 | *Thread:* ask a tutor to explain, not solve; compare two implementations | R | ✓ | LP | |
 
 ### 04 · Tidy data and the tidyverse
@@ -183,19 +185,19 @@ Written in the full module contract on 16 December 2026 (B25) and waiting for th
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| Tidy data principles; wide vs long | W | ✓ | L07 | |
+| Tidy data principles; wide vs long | R | ✓ | L07 | |
 | The tidyverse as a set of packages; tibbles | R | ✓ | L07 | |
 | Pipes: native `|>` vs `%>%`; reading a pipeline step by step | W | ✓ | L07 | |
 | `select` and helpers (`starts_with`, `contains`, `-`) | W | ✓ | L07 | |
 | `filter` with multiple conditions, `%in%`, NA behaviour | W | ✓ | L07 | |
 | `mutate`, `if_else`, `case_when` | W | ✓ | L07 | |
-| `arrange`, `distinct`, `count`, `slice_*` | W | ✓ | L07 | |
+| `arrange`, `distinct`, `count`, `slice_*` | R | ✓ | L07 | |
 | `group_by` + `summarise`; `.by`; grouped `mutate`; `ungroup` | W | ✓ | L07 | |
 | `across()` for several columns | R | ✓ | — | |
 | `pivot_longer`, `pivot_wider`; `separate_wider_*`, `unite` | W | ✓ | L07 | |
 | Joins: left, inner, full, anti; keys; cardinality and row-count audits; `relationship` argument | W | ✓ | L07, L06 | Anti-join as a validation tool in the Concepts guide, case study and assignment. |
 | Base `merge()` for comparison | A | ✓ | L06 | |
-| stringr: detect, replace, extract, split, pad | W | ✓ | L07 | |
+| stringr: detect, replace, extract, split, pad | R | ✓ | L07 | |
 | Regular expressions: `.`, anchors, classes, quantifiers, alternation, escaping, `\\d`, `\\w` | R | ✓ | L07 | Every legacy regex example has a counterpart. |
 | Dates with lubridate | R | ✓ | L05 (Assignment) | |
 | Base R equivalents of each verb | R | ✓ | L01, L02 | Translation table and a practice exercise. |
@@ -211,7 +213,7 @@ Written in the full module contract on 16 December 2026 (B26) and waiting for th
 |---|---|---|---|---|
 | Choosing a plot for a question and a data type | R | ✓ | L04, L05 | Table of questions and plot types; what one mark represents. |
 | Base graphics: `plot` types, `points`, `lines`, `abline`, `legend`, `text` | W | ✓ | L04 | Includes `type = "h"` (legacy ChIP-seq signal) and `type = "n"` with lines per plant (legacy ChickWeight). |
-| Base `hist`, `boxplot` (formula input), `stripchart`, `barplot` | W | ✓ | L04 | Bins changing the impression; strip chart over a box plot; bars only for counts. |
+| Base `hist`, `boxplot` (formula input), `stripchart`, `barplot` | R | ✓ | L04 | Bins changing the impression; strip chart over a box plot; bars only for counts. |
 | Base layout and parameters: `par(mfrow)`, `layout`, `col`, `pch`, `cex`, `lty`, `log`, limits | R | ✓ | L04 | Saving and restoring `par()`. |
 | Grammar of graphics: data, aesthetics, geoms, stats, scales, coordinates, facets, themes | W | ✓ | L05 | |
 | Mapped vs fixed aesthetics | W | ✓ | L05 | The colour-that-is-not-blue error, an exercise and a slide. |
@@ -220,7 +222,7 @@ Written in the full module contract on 16 December 2026 (B26) and waiting for th
 | Scales: continuous, log, colour (viridis, manual), dates | W | ✓ | L05 | Okabe–Ito and named manual colours; `scale_x_date()` in the assignment. |
 | Facets: `facet_wrap`, `facet_grid`; free scales | W | ✓ | L05 | |
 | Coordinates: `coord_flip`, `coord_cartesian` vs filtering limits | R | ✓ | L05 | Audit case in the Concepts guide, the case study, an exercise and a slide. |
-| Themes and labels: built-in themes, `theme()`, `labs()` | W | ✓ | L05 | |
+| Themes and labels: built-in themes, `theme()`, `labs()` | R | ✓ | L05 | |
 | Combining plots (patchwork or `grid.arrange`) | R | ✓ | L05 | patchwork taught; `grid.arrange()` named for older code. |
 | Export: `ggsave`, `png`/`pdf` devices, bitmap vs vector, size and resolution | W | ✓ | L04, L05 | Journal column widths; an exercise reads the saved PDF page size. |
 | Heatmaps (`pheatmap` or `geom_tile`) | R | ✓ | L06, L07 | `geom_tile()` in the Concepts guide; `pheatmap` named for modules 8 and E1. |
@@ -250,7 +252,7 @@ Built 16 December 2026 ([review note](reviews/module-06.md)); on 17 December 202
 | R library paths; where packages live; `sessionInfo()` | R | ✓ | — | |
 | `renv`: init, snapshot, restore; what the lockfile does and does not pin | R | ✓ | — | |
 | Conda environments for R and system tools | A | ✓ | — | Matches the course setup. |
-| Clean-session reproducibility; no `setwd()`, no `rm(list = ls())`; avoid saving the workspace | W | ✓ | — | |
+| Clean-session reproducibility; no `setwd()`, no `rm(list = ls())`; avoid saving the workspace | R | ✓ | — | |
 | *Thread:* `AGENTS.md` and README as project context for people and agents | R | ✓ | LP | |
 
 ### 07 · Working with coding agents
@@ -286,7 +288,8 @@ Built on 17 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules
 | Experimental design: unit of observation, biological vs technical replicates, pairing, confounding | R | ✓ | L06 | qPCR wells vs plants; batch in the case study |
 | Descriptive statistics and distributions; checking with plots | W | ✓ | — | |
 | Sampling variability, standard error, confidence intervals | R | ✓ | — | Coverage simulated |
-| Hypothesis tests in R: `t.test` (paired and unpaired), `wilcox.test`, `chisq.test`/`fisher.test` | W | ✓ | — | |
+| Hypothesis tests in R: `t.test`, paired and unpaired | W | ✓ | — | |
+| Rank and count tests: `wilcox.test`, `chisq.test`/`fisher.test` | R | ✓ | — | Demoted from W on 18 December 2026 to reduce the module's required load. |
 | Effect sizes vs p-values | R | ✓ | — | |
 | Formula interface (`y ~ x`) | W | ✓ | — | |
 | Linear models: `lm`, `summary`, coefficients, factors and reference levels, `anova` | R | ✓ | — | Reporter genotype × treatment |
@@ -335,7 +338,7 @@ Built on 18 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules
 | Coordinate systems: 0-based half-open (BED) vs 1-based closed (GFF, GRanges) | W | ✓ | L10 | The width check; the width-1 case |
 | `IRanges` and `GRanges`: construction, `seqnames`, `ranges`, `strand`, metadata columns (`mcols`) | W | ✓ | L10 | Built from vectors and from files |
 | Accessors: `start`, `end`, `width`, `seqlevels`, `seqinfo` | W | ✓ | L10 | `x$start` is NULL; `strand()` is an `Rle` |
-| Subsetting GRanges | W | ✓ | L10 | One dimension; `x[i, ]` is an error |
+| Subsetting GRanges | R | ✓ | L10 | One dimension; `x[i, ]` is an error |
 | Intra-range operations: `shift`, `resize`, `narrow`, `flank`, `promoters`, `restrict`, `trim` | W | ✓ | L10 | Which of them are strand-aware, and what `*` does |
 | Inter-range operations: `reduce`, `disjoin`, `gaps`, `coverage` | R | ✓ | L10 | Covered bases counted once; `Rle` coverage |
 | Overlaps: `findOverlaps`, `Hits` objects, `countOverlaps`, `subsetByOverlaps`, `overlapsAny`; overlap types | W | ✓ | L10 | Pairs against queries; `pintersect` for shared bases |

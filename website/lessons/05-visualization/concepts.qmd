@@ -115,7 +115,7 @@ This works, but it takes some fiddling: shifting the points sideways, drawing th
 
 ## Base graphics for distributions and groups
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Four base functions summarise distributions and groups. `hist()` cuts one numeric variable into intervals ("bins") and counts the values in each:
 
@@ -443,7 +443,7 @@ zoom_coord + zoom_scale
 
 ## Labels and themes
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 `labs()` sets the axis titles, the legend titles, a title, a subtitle and a caption. Every axis that shows a measurement needs its **unit**. A **theme** controls everything that is not data. Start from a complete theme, then adjust single elements with `theme()`:
 

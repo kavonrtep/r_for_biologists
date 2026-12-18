@@ -8,7 +8,7 @@ You are the scientist in charge; a coding agent writes most of the code. Tasks 1
 
 3. **Tests before code.** Write `tests/test_editing.R`, which sources the functions in `R/` and checks:
    - your toy example with `sample_efficiency()` (expected value from task 1);
-   - the cleaned lane table returned by `read_counts()`: all counts are whole numbers and not negative, no lane has more indel reads than total reads, 24 rows, 12 samples;
+   - the cleaned lane table returned by `read_counts()`: all counts are whole numbers and not negative, no lane has more indel reads than total reads, and all 12 samples are present. Do not fix the number of rows before you have looked at the data.
    - the result of `guide_summary()`: 4 guides, 3 transfections each.
    Name the functions as you specified them in `PLAN.md`. The tests fail now, because the functions do not exist yet.
 

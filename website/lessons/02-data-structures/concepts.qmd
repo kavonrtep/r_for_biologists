@@ -118,7 +118,7 @@ Three counts in level order: b 2, a 1, c 0. A factor counts every level, includi
 
 ## Matrices: a grid of one type
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 A **matrix** is a vector with two dimensions: rows and columns. All values have the same type. A table of read counts, with genes as rows and samples as columns, is a matrix. So is a distance matrix between sequences.
 
@@ -195,7 +195,7 @@ cbind(day0 = c(9, 12), day7 = c(10, 15))
 
 ## Lists: a container for anything
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 A **list** holds elements of any type and length, including other lists. Use a list to keep things together that belong together but do not fit in a table.
 
@@ -376,7 +376,7 @@ The minus sign sorts that numeric column in decreasing order, while `genotype` s
 
 ## Working with text
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Sample names, gene IDs and labels are text, and you will often need to build, compare or clean them.
 
@@ -452,7 +452,7 @@ The rule is that **raw data are read-only**. You never fix a typo in the raw fil
 
 ## Text file formats
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 Most data arrive as **delimited text files**: one row per line, with a character separating the fields.
 

@@ -165,7 +165,7 @@ genes$start      # NULL: no metadata column of that name
 
 ## Subsetting and sorting
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 **What.** A `GRanges` behaves like a vector: one set of square brackets, one index.
 

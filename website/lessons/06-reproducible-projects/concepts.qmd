@@ -137,7 +137,7 @@ setwd(old)
 
 ## A clean session every time
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 **What.** An analysis is reproducible only if it runs from a fresh R session, with nothing left over from earlier work. Three habits break this:
 
