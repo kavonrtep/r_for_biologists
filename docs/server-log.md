@@ -28,16 +28,21 @@ Then create the student accounts and assignment repositories as in [vps-requirem
 | Item | Value | Installed by |
 |---|---|---|
 | Instance | Debian 13 (trixie) cloud image, 32 vCPU, 61 GiB RAM, one 160 GB root disk | OpenStack web interface (manual) |
-| System packages | Full upgrade; git, curl, ca-certificates, unzip, zip, at | `provision-server.sh` step 1 |
+| System packages | Full upgrade; git, curl, ca-certificates, unzip, zip, at, tmux, acl | `provision-server.sh` step 1 |
+| SSH | `/etc/ssh/sshd_config.d/50-r-course.conf`: MaxStartups 100:30:300 | `provision-server.sh` step 2 |
+| R threads | `OPENBLAS_NUM_THREADS=2`, `OMP_NUM_THREADS=2` in `/etc/environment` and `/etc/profile.d/r-course-threads.sh` | `provision-server.sh` step 2 |
+| Git | `safe.directory` for `/srv/r-course/git/*` and `/srv/r-course/course` in `/etc/gitconfig` and in petr's `~/.gitconfig` | `provision-server.sh` step 3; `add-staff-account.sh` |
+| Per-user limits | `/etc/systemd/system/user-.slice.d/50-r-course.conf`: MemoryMax 8G, CPUQuota 400%, TasksMax 1024, no swap; exempt: debian, petr | `set-user-limits.sh` (`provision-server.sh` step 3b) |
 | Docker | Removed 18 December 2026 (installed before the course setup, not by the instructor, never used) | `provision-server.sh` step 1 removes it |
 | Miniforge | 26.9.4-2 in `/opt/miniforge` (conda 26.9.4, mamba 2.9.0) | `install-course-environments.sh` |
 | R environments | `r-course` (236 packages), `r-course-bioc` (298 packages), as in `classroom/locks/` | `install-course-environments.sh` |
 | Quarto | 1.11.9 (Debian package) | `install-course-environments.sh --quarto 1.11.9` |
 | OpenCode | 1.19.6 in `/opt/opencode/1.19.6`, linked from `/usr/local/bin/opencode`; `/etc/opencode/opencode.json` | `install-opencode.sh` |
-| Accounts | `debian` (image default, sudo, fallback only); `petr` (instructor, sudo, staff group); `rtest01` (test student) | image; `add-staff-account.sh`; `create-student-accounts.sh` |
+| Accounts | `debian` (image default, sudo, fallback only); `petr` (instructor, sudo, staff group); test students `rtest01`-`rtest03` (list `/root/students-test.txt`, bundles in `/root/r-course-keys`); load-test accounts `rload01`-`rload20` (list `/root/load-test.txt`, keys without passphrase in `/root/r-course-test-keys`) | image; `add-staff-account.sh`; `create-student-accounts.sh` |
+| Assignment repositories | All eight modules for rtest01-rtest03 in `/srv/r-course/git/` | `create-assignment-repos.sh` |
 | Staff group | `r-course-staff`: petr; sudo rule `/etc/sudoers.d/r-course-petr` | `add-staff-account.sh` |
 | Keys and bundles | `/root/r-course-keys/` (rtest01 bundle and passphrase) | `create-student-accounts.sh` |
-| Repository checkout | `/srv/r-course/course`, at f6b9a7c; owned by root, so use `sudo git -C /srv/r-course/course pull` | `git clone` (first step of a rebuild) |
+| Repository checkout | `/srv/r-course/course`; owned by root, so update it with `sudo git -C /srv/r-course/course pull` | `git clone` (first step of a rebuild) |
 
 ## Log
 
@@ -62,3 +67,11 @@ Times are UTC (the server clock). Entries before 18 December were reconstructed 
 - **16:23, Claude.** `git clone https://github.com/kavonrtep/r_for_biologists.git /srv/r-course/course` (at 1736cc9). From it: `./classroom/add-staff-account.sh --sudo --name "Petr Novák" petr /tmp/petr.pub` with the instructor's own SSH public key (the same key as the `debian` login). Created the account `petr`, the group `r-course-staff` and `/etc/sudoers.d/r-course-petr`. Checked as `petr`: key login, passwordless sudo, `r-course` active in the terminal, Positron settings present, other homes not readable.
 - **16:25, Claude.** `rm -rf /root/r_for_biologists`, the old checkout (no local changes), replaced by `/srv/r-course/course`. `/root/install.log`, `/root/install2.log`, `/root/students-test.txt` and `/root/r-course-keys/` are kept.
 - **16:40–16:42, Claude.** `git pull` (to f6b9a7c), then `./classroom/provision-server.sh --system-only`. The instructor confirmed that Docker was not theirs, so step 1 now removes it: purged docker.io, docker-cli, docker-compose, docker-buildx, containerd, runc, tini and criu, then by autoremove the libraries only they used (libnl-3, libnftables1, libjansson4, libcompel1, libnet1, libprotobuf32, python3-protobuf, python3-pycriu); deleted `/var/lib/docker` and the `docker` group. No other packages changed; no reboot needed. Two script bugs found on the way and fixed in the same commits: a false SSH warning, and a stop on rerun once Docker was gone. Second run: clean.
+- **16:50, Claude.** `git pull` (a3b75ba); `provision-server.sh --system-only`: installed tmux.
+- **16:51, Claude.** Test accounts with full names: `/root/students-test.txt` = rtest01-rtest03 ("Test Student One" ...), `create-student-accounts.sh --host SERVER-IP /root/students-test.txt /root/r-course-keys` (created rtest02, rtest03). Load-test accounts: `/root/load-test.txt` = rload01-rload20, `create-student-accounts.sh --no-passphrase --host localhost /root/load-test.txt /root/r-course-test-keys`. Assignment repositories for all eight modules for rtest01-rtest03 (`create-assignment-repos.sh REPO starters/STARTER /root/students-test.txt`, 24 repositories).
+- **16:51, Claude.** `tests/student-journey.sh rtest02 rtest03 petr`: 4 failures. Objects that a student pushes were in the student's own group, so the instructor could not collect them or push feedback; and Git refused student-owned repositories ("dubious ownership"), also in the course environment's own git, which ignores `/etc/gitconfig`.
+- **16:53, Claude.** Fixes (c24b8a5, c41530f): `provision-server.sh --system-only` (installed acl; `safe.directory` in `/etc/gitconfig`); `create-assignment-repos.sh --repair` for all eight modules (ACLs on the 24 repositories); `create-student-accounts.sh` again to store rtest01's full name; `add-staff-account.sh --sudo petr` again (`safe.directory` in petr's `~/.gitconfig`). `tests/student-journey.sh`: all checks passed.
+- **16:54, Claude.** `tests/load-test.sh /root/r-course-test-keys /root/load-test.txt`, no limits: 19 of 20 sessions; one SSH login refused (sshd MaxStartups 10); peak 15.7 GB of 61 GB, 0.84 GB per student; load 328 on 32 cores; 129 s. One student alone: the module 8 analysis takes 1.8 s, under load 80 s, because OpenBLAS starts 32 threads in every R process.
+- **16:59, Claude.** `git pull` (ead4feb); `provision-server.sh --system-only`: MaxStartups 100:30:300 (ssh reloaded), 2 maths threads per R process, per-user limits (then with MemoryHigh 6G). Load test again: 20 of 20, peak 17.4 GB, load 21, 24 s.
+- **17:00, Claude.** `tests/limit-test.sh /root/r-course-test-keys rload01 rload02`: the 12 GB R session hung at the 6 GB MemoryHigh (no swap) instead of stopping; stopped it by hand (`pkill -u rload01`). Removed MemoryHigh (default now off) and ran `set-user-limits.sh`. Test again: the 12 GB session is stopped at 8 GB within seconds, the other student's R is unaffected, and the student can start R again.
+- **17:04-17:09, Claude.** OpenCode terminal interface as rtest01 in tmux, in a clone of `07-crispr-editing`: asked before a shell command and before writing `scripts/hello.R` (change shown); refused to commit and push, citing the starter's AGENTS.md, also when told the instructor allowed it. Closed the session and deleted the clone.

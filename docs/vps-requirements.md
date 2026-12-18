@@ -34,7 +34,14 @@ Run these steps as root from the checkout in `/srv/r-course/course`. Steps 1, 2 
 
 1. **SSH.** Confirm that `/etc/ssh/sshd_config` has `PasswordAuthentication no` and `PubkeyAuthentication yes`. Keep `AllowTcpForwarding yes` (the default): Positron needs it, and students use it to preview Shiny apps.
 2. **Course software.** Run `./classroom/install-course-environments.sh --locked --quarto 1.11.9`. It installs Miniforge 26.9.4-2 in `/opt/miniforge`, creates the `r-course` and `r-course-bioc` environments with the exact packages in `classroom/locks/` (without `--locked`, the newest versions allowed by `website/assets/environments/`), and installs Quarto. It also writes `/opt/miniforge/etc/r-course-shell.sh`, which the account script adds to each student's `~/.bashrc` so that their terminals start with `r-course` active. Other accounts are not changed. Rerun it without `--locked` after changing the environment files, then export new lock files.
-3. **Accounts and keys.** Write the account names, one per line, in `students.txt`, then run:
+3. **Accounts and keys.** Write one student per line in `students.txt`: the account name, then optionally the full name, which is stored with the account and shown when you collect assignments. Account names are lower case letters, digits, `-` and `_`, starting with a letter; a nickname is fine.
+
+   ```
+   jnovakova   Jana Nováková
+   kuba        Jakub Dvořák
+   ```
+
+   Then run:
 
    ```bash
    ./classroom/create-student-accounts.sh --host SERVER-NAME students.txt /root/r-course-keys
@@ -74,7 +81,37 @@ Each assignment is handed in through a private Git repository per student on the
    ```
 
    It lists, for each student, the number of commits since the starter and the recorded commit with its message, and marks students who pushed again after the cutoff. `--deadline "2027-03-03 23:59"` instead of `--accepted` selects commits by their own time; use it only as a rough check.
-5. Feedback: clone the student's repository, add `FEEDBACK.md` or comments, commit and push. Git refuses to work in a repository owned by another user unless you allow it once: `git config --global --add safe.directory '*'` (instructor accounts only).
+5. Feedback: clone the student's repository, add `FEEDBACK.md` or comments, commit and push. Instructor accounts made with `add-staff-account.sh` already trust the student repositories (`safe.directory`); for another account run `git config --global --add safe.directory '/srv/r-course/git/*'`.
+
+The repositories give both the student and the staff group access through ACLs. Without them, what a student pushes ends up readable by the student only. If an older repository shows "Permission denied" when you collect it, run the creation command again with `--repair`.
+
+## When the student list arrives
+
+The server was tested with test accounts on 18 December 2026 ([server log](server-log.md)). With the real list in `/root/students.txt`, as `petr` on the server:
+
+```bash
+cd /srv/r-course/course && sudo git pull
+sudo ./classroom/remove-accounts.sh /root/load-test.txt          # the 20 load-test accounts
+sudo ./classroom/remove-accounts.sh /root/students-test.txt      # rtest01-03, with the e-INFRA key
+sudo ./classroom/create-student-accounts.sh --host SERVER-NAME /root/students.txt /root/r-course-keys
+sudo ./classroom/create-assignment-repos.sh 01-growth starters/bacterial-growth /root/students.txt
+```
+
+Then send the ZIPs and passphrases (step 6 of [Prepare the server](#prepare-the-server)), create each later module's repositories in the week before its class, and record every step in the server log. Keep one test account (for example `rtest01`) if you want to try the student steps yourself during the term; it needs its own repositories.
+
+## Per-user limits
+
+`classroom/set-user-limits.sh` (run by `provision-server.sh`) gives each student at most 8 GB of memory, 4 cores and 1,024 processes, for all of their sessions together. A student's R that goes over 8 GB is stopped at once and can be restarted; other students are not affected. Instructors and the image's default user are exempt. The load test of 18 December 2026 measured about 0.85 GB per student for the module 8 analysis, a Quarto report and a Bioconductor single-cell analysis, without Positron. Positron's own server process adds several hundred MB per connected student; measure it in a real Positron session and change `--memory-max` if needed.
+
+## Server tests
+
+Run these as root from the checkout; they change only the test accounts.
+
+| Script | What it checks |
+|---|---|
+| `classroom/tests/student-journey.sh STUDENT OTHER STAFF` | Software as a student; clone and setup check of all eight assignment repositories; a Quarto render; push, record, export and feedback; privacy between students and from staff |
+| `classroom/tests/load-test.sh KEYS accounts.txt` | Every listed account works at once in its own SSH session; peak memory and load |
+| `classroom/tests/limit-test.sh KEYS RUNAWAY OTHER` | A 12 GB R session is stopped within a minute; another student is not affected |
 
 ## Test on any Linux computer
 
@@ -125,13 +162,14 @@ Record results in the [classroom pilot](student-environment-pilot.md).
 | Positron Remote SSH from a Linux client (instructor workstation as test server, see above): passphrase prompt, server installation, R discovery from the generated settings | Not yet tested |
 | Windows client: `setup-ssh.ps1` under the classroom execution policy, key permissions on a domain account, passphrase prompt in Positron | Not yet tested; waiting for the university installation of Positron |
 | Positron finds the course R from `~/.positron-server/data/Machine/settings.json`; otherwise add the paths in the remote settings by hand | Not yet tested |
-| Several simultaneous sessions rendering the pilot report: peak memory, swap, render time | Not yet tested |
-| Load test on the 32 vCPU / 64 GiB instance: the whole class connected at once in Positron, running a Concepts guide, rendering a report and loading the Bioconductor environment; memory per session | Not yet tested; planned when the instance exists |
-| Per-user CPU and memory limits (systemd user slices), sized from the load test, so that one student's session cannot exhaust the server | Not yet configured; to be added to the server scripts |
+| Several simultaneous sessions rendering the pilot report: peak memory, swap, render time | Passed 18 December 2026 within the load test: 20 renders at once, 3-4 s each, no swap on the server |
+| Load test on the 32 vCPU / 64 GiB instance: the whole class connected at once in Positron, running a Concepts guide, rendering a report and loading the Bioconductor environment; memory per session | Command-line part passed 18 December 2026 (`tests/load-test.sh`, 20 SSH sessions): 0.85 GB per student, 17 GB peak of 61 GB, all done in 24 s. It first found two problems, now fixed: sshd refused connections when 20 arrived at once (MaxStartups), and OpenBLAS started 32 threads per R process (load 328, 129 s; now 2 threads). Still to measure: Positron's own memory per connected student |
+| Per-user CPU and memory limits (systemd user slices), sized from the load test, so that one student's session cannot exhaust the server | Configured 18 December 2026 (`set-user-limits.sh`: 8 GB, 4 cores, 1,024 tasks; staff exempt) and passed `tests/limit-test.sh`. A soft limit (MemoryHigh) made a runaway session hang instead of stopping, so it is off |
 | Restore from a snapshot: new instance, floating IP moved, students reconnect without changing their setup | Not yet tested |
-| Student homes are not readable by other students | Not yet tested |
-| OpenCode (pinned version) with e-INFRA: key read from `~/.e-infra-key`, current model names, tool use (edit a file, run `Rscript`) works ([decision](decisions/0005-coding-agent.md)) | OpenCode 1.19.6 installed on the classroom server, 17 December 2026; as a student it loads `/etc/opencode/opencode.json` (model `e-infra/coder`, permissions as written). With a real key (17 December 2026, `opencode run`): answers, reads files, asks before edits, denies the key file and pushes. Interactive approval in the TUI not yet tested. |
+| Student homes are not readable by other students | Passed 18 December 2026 (`tests/student-journey.sh`): students cannot read other homes, repositories, key bundles or the instructor's home, cannot push to another student's repository and cannot use sudo; staff can read repositories but not homes |
+| OpenCode (pinned version) with e-INFRA: key read from `~/.e-infra-key`, current model names, tool use (edit a file, run `Rscript`) works ([decision](decisions/0005-coding-agent.md)) | OpenCode 1.19.6 installed on the classroom server, 17 December 2026; as a student it loads `/etc/opencode/opencode.json` (model `e-infra/coder`, permissions as written). With a real key (17 December 2026, `opencode run`): answers, reads files, asks before edits, denies the key file and pushes. Interactive approval in the TUI tested 18 December 2026 as `rtest01` through tmux: asks before a shell command and before writing a file (with the change shown), and refuses to commit or push, citing the starter's AGENTS.md. |
 | Course OpenCode permission config (`classroom/opencode/opencode.json`): asks before shell commands and file edits, refuses `git push`, refuses reading the key file | Written 17 December 2026 and validated with `opencode debug config` and `opencode debug agent` (OpenCode 1.19.6, without a model); with a real model, the deny rules (key file, push) and edit approval hold, 17 December 2026 |
+| Assignment repositories: clone and setup check of all eight starters, push, record at the cutoff, export, feedback | Passed 18 December 2026 (`tests/student-journey.sh`) after a fix: objects a student pushed were readable by the student only (now ACLs) |
 | Optional: `opencode acp` in Posit Assistant over Remote SSH; where Posit Assistant runs and stores credentials in a remote window | Not yet tested |
 
 ## Accept the server
