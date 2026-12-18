@@ -12,7 +12,7 @@ SECTIONS = {"lessons", "exercises", "projects", "reference", "setup", "assessmen
 ROOT_FILES = {"index.html", "start-here.html", "course.css", "listings.json", "search.json",
               "robots.txt", "sitemap.xml"}
 FIGURES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
-ASSETS = FIGURES | {".tsv", ".csv", ".fa", ".fasta", ".nwk", ".yml"}
+ASSETS = FIGURES | {".tsv", ".csv", ".fa", ".fasta", ".nwk", ".yml", ".bed", ".gff3"}
 SITE_LIBS = {".css", ".js", ".map", ".woff", ".woff2"} | FIGURES
 # Quarto's reveal.js library for class slides also ships older font formats, licences,
 # the speaker-notes window and plugin metadata.
