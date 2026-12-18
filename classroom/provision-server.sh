@@ -43,9 +43,10 @@ if [[ -n "$installed" ]]; then
 fi
 
 step "2. SSH settings"
-sshd -T | grep -E '^(passwordauthentication|pubkeyauthentication|allowtcpforwarding) '
-sshd -T | grep -qx 'passwordauthentication no' || echo "WARNING: password logins are allowed; set PasswordAuthentication no" >&2
-sshd -T | grep -qx 'allowtcpforwarding yes' || echo "WARNING: Positron needs AllowTcpForwarding yes" >&2
+sshd_settings=$(sshd -T)
+grep -E '^(passwordauthentication|pubkeyauthentication|allowtcpforwarding) ' <<<"$sshd_settings"
+grep -qx 'passwordauthentication no' <<<"$sshd_settings" || echo "WARNING: password logins are allowed; set PasswordAuthentication no" >&2
+grep -qx 'allowtcpforwarding yes' <<<"$sshd_settings" || echo "WARNING: Positron needs AllowTcpForwarding yes" >&2
 
 step "3. Staff group and hand-in directory"
 getent group r-course-staff >/dev/null || groupadd r-course-staff
