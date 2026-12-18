@@ -13,7 +13,8 @@
 #   - with --sudo, may run any command as root without a password
 #     (/etc/sudoers.d/r-course-ACCOUNT, checked with visudo);
 #   - gets the same Positron settings and terminal start-up as a student, so the
-#     instructor sees what students see.
+#     instructor sees what students see;
+#   - is exempt from the per-user limits of set-user-limits.sh.
 # Running it again adds the key if it is new and leaves everything else unchanged.
 # Public keys are not stored in this repository; record whose key was used in
 # docs/server-log.md.
@@ -87,5 +88,14 @@ if [[ $SUDO -eq 1 ]]; then
   chmod 440 "$rule.tmp"
   visudo -cqf "$rule.tmp" || { rm -f "$rule.tmp"; die "sudoers rule failed visudo"; }
   mv "$rule.tmp" "$rule"
+fi
+# Instructors are exempt from the per-user limits of set-user-limits.sh.
+if [[ -f /etc/systemd/system/user-.slice.d/50-r-course.conf ]]; then
+  uid=$(id -u "$user")
+  install -d "/etc/systemd/system/user-$uid.slice.d"
+  printf '%s\n' "# Written by classroom/add-staff-account.sh: $user is staff, no course limits" \
+    '[Slice]' 'MemoryHigh=infinity' 'MemoryMax=infinity' 'MemorySwapMax=infinity' 'CPUQuota=' 'TasksMax=infinity' \
+    > "/etc/systemd/system/user-$uid.slice.d/60-r-course-staff.conf"
+  systemctl daemon-reload
 fi
 echo "$user: groups $(id -Gn "$user"); sudo $([[ -e /etc/sudoers.d/r-course-$user ]] && echo yes || echo no)"

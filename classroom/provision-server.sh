@@ -8,8 +8,9 @@
 # rebuilding the R environments.
 #
 # Steps, each safe to repeat:
-#   1. apt: upgrade all packages; install git, curl, ca-certificates, unzip, zip and at
-#      (at schedules the deadline record of collect-assignment.sh); remove Docker, which
+#   1. apt: upgrade all packages; install git, curl, ca-certificates, unzip, zip, at and tmux
+#      (at schedules the deadline record of collect-assignment.sh; tmux keeps a terminal
+#      session alive after a disconnection); remove Docker, which
 #      the course does not use (it was found on the first server, origin unknown);
 #   2. checks that SSH accepts keys only and allows TCP forwarding (changes nothing);
 #   3. creates the staff group r-course-staff and /srv/r-course/git for hand-ins;
@@ -32,7 +33,7 @@ step "1. System packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get -y -qq -o Dpkg::Options::=--force-confold full-upgrade
-apt-get install -y -qq git curl ca-certificates unzip zip at
+apt-get install -y -qq git curl ca-certificates unzip zip at tmux
 installed=$(dpkg-query -W -f='${binary:Package} ${db:Status-Status}\n' $UNUSED 2>/dev/null | awk '$2=="installed"{print $1}' || true)
 if [[ -n "$installed" ]]; then
   echo "removing unused packages: $installed"

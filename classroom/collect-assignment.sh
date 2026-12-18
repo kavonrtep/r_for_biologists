@@ -5,8 +5,8 @@
 #   ./classroom/collect-assignment.sh ASSIGNMENT students.txt [--record FILE | --accepted FILE]
 #                                     [--deadline "2027-03-01 23:59"] [--export NEWDIR]
 #
-# For each student it prints the number of student commits, the last commit time and
-# message.
+# For each student it prints the account, the full name stored with the account, the number
+# of student commits, the last commit time and message.
 #
 # Deadlines. Commit times are set by the student's computer, so they do not show when a
 # push arrived. To enforce a deadline, run the script with --record FILE at the cutoff
@@ -54,14 +54,15 @@ fi
 # Repositories belong to the students; let Git read them as another user.
 g() { git -c safe.directory='*' -C "$1" "${@:2}"; }
 
-printf '%-14s %8s  %-19s  %s\n' account commits last-commit message
+printf '%-14s %-22s %8s  %-19s  %s\n' account name commits last-commit message
 # commits = commits after the starter, including any feedback commits
 while IFS= read -r line || [[ -n "$line" ]]; do
-  user=$(echo "${line%%#*}" | tr -d '[:space:]')
-  [[ -z "$user" ]] && continue
+  read -r user _ <<<"${line%%#*}" || true
+  [[ -z "${user:-}" ]] && continue
+  fullname=$( (getent passwd "$user" || true) | cut -d: -f5 | cut -d, -f1)
   repo="$GIT_ROOT/$user/$ASSIGNMENT.git"
   if [[ ! -d "$repo" ]]; then
-    printf '%-14s %8s\n' "$user" "no repo"
+    printf '%-14s %-22s %8s\n' "$user" "${fullname:0:22}" "no repo"
     continue
   fi
   ref=main
@@ -72,7 +73,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   if [[ -n "$ACCEPTED" ]]; then
     accepted=$(awk -F'\t' -v u="$user" '$1 == u {print $2}' "$ACCEPTED")
     if [[ -z "$accepted" ]]; then
-      printf '%-14s %8s\n' "$user" "not in the record"
+      printf '%-14s %-22s %8s\n' "$user" "${fullname:0:22}" "not in the record"
       continue
     fi
     [[ "$(g "$repo" rev-parse main)" != "$accepted" ]] && late="  (pushed again after the cutoff)"
@@ -80,7 +81,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   elif [[ -n "$DEADLINE" ]]; then
     ontime=$(g "$repo" rev-list -1 --before="$DEADLINE" main || true)
     if [[ -z "$ontime" ]]; then
-      printf '%-14s %8s\n' "$user" "nothing before the deadline"
+      printf '%-14s %-22s %8s\n' "$user" "${fullname:0:22}" "nothing before the deadline"
       continue
     fi
     [[ "$(g "$repo" rev-parse main)" != "$ontime" ]] && late="  (later commits after deadline)"
@@ -89,7 +90,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   n=$(( $(g "$repo" rev-list --count "$ref") - 1 ))
   when=$(g "$repo" log -1 --format='%ci' "$ref" | cut -c1-19)
   msg=$(g "$repo" log -1 --format='%s' "$ref")
-  printf '%-14s %8s  %-19s  %s%s\n' "$user" "$n" "$when" "$msg" "$late"
+  printf '%-14s %-22s %8s  %-19s  %s%s\n' "$user" "${fullname:0:22}" "$n" "$when" "$msg" "$late"
   if [[ -n "$EXPORT" ]]; then
     mkdir -p "$EXPORT/$user"
     g "$repo" archive "$ref" | tar -x -C "$EXPORT/$user"

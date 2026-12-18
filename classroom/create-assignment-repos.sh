@@ -3,6 +3,7 @@
 #
 # Usage (as root on the server):
 #   ./classroom/create-assignment-repos.sh ASSIGNMENT STARTER_DIR students.txt
+# students.txt is the list used for create-student-accounts.sh (account name first).
 # Example:
 #   ./classroom/create-assignment-repos.sh 01-growth starters/bacterial-growth students.txt
 #
@@ -51,8 +52,8 @@ trap 'rm -rf "$seed"' EXIT
 
 count=0
 while IFS= read -r line || [[ -n "$line" ]]; do
-  user=$(echo "${line%%#*}" | tr -d '[:space:]')
-  [[ -z "$user" ]] && continue
+  read -r user _ <<<"${line%%#*}" || true
+  [[ -z "${user:-}" ]] && continue
   if [[ $CHOWN -eq 1 ]]; then id "$user" >/dev/null 2>&1 || die "no account $user"; fi
   repo="$GIT_ROOT/$user/$ASSIGNMENT.git"
   if [[ -e "$repo" ]]; then

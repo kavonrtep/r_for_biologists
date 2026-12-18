@@ -4,7 +4,11 @@
 # Usage (as root on the server):
 #   ./create-student-accounts.sh --host r-course.example.org students.txt OUTDIR
 #
-# students.txt has one account name per line. Blank lines and lines starting with # are ignored.
+# students.txt has one student per line: the account name, then optionally the student's full
+# name, which is stored with the account and shown by collect-assignment.sh:
+#   jnovakova   Jana Nováková
+# Account names: lower case letters, digits, - and _, starting with a letter (a nickname is
+# fine). Blank lines and text after # are ignored.
 # For each student the script:
 #   1. creates the Linux account with a private home directory (unless --bundles-only),
 #   2. generates an ed25519 key pair protected by a random passphrase,
@@ -102,9 +106,8 @@ EOF
 
 count=0
 while IFS= read -r line || [[ -n "$line" ]]; do
-  user=${line%%#*}
-  user=$(echo "$user" | tr -d '[:space:]')
-  [[ -z "$user" ]] && continue
+  read -r user fullname <<<"${line%%#*}" || true
+  [[ -z "${user:-}" ]] && continue
   [[ "$user" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || die "invalid account name '$user'"
 
   bundle="$OUTDIR/$user"
@@ -132,8 +135,10 @@ EOF
 
   if [[ $BUNDLES_ONLY -eq 0 ]]; then
     if ! id "$user" >/dev/null 2>&1; then
-      useradd --create-home --shell /bin/bash "$user"
+      useradd --create-home --shell /bin/bash --comment "$fullname" "$user"
       passwd --lock "$user" >/dev/null
+    elif [[ -n "$fullname" ]]; then
+      usermod --comment "$fullname" "$user"
     fi
     home=$(getent passwd "$user" | cut -d: -f6)
     chmod 700 "$home"
