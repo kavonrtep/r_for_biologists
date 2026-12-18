@@ -63,4 +63,19 @@ in_copy("root-cells", function() {
   })
 })
 cat("Module 8 reference: 109 cells removed at 5% mitochondrial; 1871 kept; PC1 15.5%, PC2 9.5%; 18 markers pass FDR 5%.\n")
-
+in_copy("guide-design", function() {
+  env <- new.env()
+  invisible(capture.output(sys.source(file.path(fixtures, "guide_design.R"), envir = env)))
+  with(env, {
+    stopifnot(nrow(sites) == 160, sum(sites$strand == "+") == 77, sum(sites$strand == "-") == 83,
+              sum(!sites$gc_ok) == 41, sum(sites$polyt) == 13, nrow(keep) == 107,
+              sum(keep$off1 > 0) == 3, sum(keep$off3 > 0) == 8,
+              all(keep$frameshift_truncates), sum(!is.na(keep$stop_del3) & keep$stop_del3 < n_codon - 1) == 3,
+              sum(keep$early_cut) == 43, nrow(best) == 43,
+              file.exists("results/candidate_guides.csv"))
+    # The three guides of module 7: only g2, the worst in the editing data, fails the rules.
+    stopifnot(all(tested$found), identical(tested$passes_design, c(TRUE, FALSE, TRUE)),
+              identical(unname(tested$off1), c(0L, 1L, 0L)))
+  })
+})
+cat("Module 9 reference: 160 PAM sites, 107 pass GC and TTTT, 3 have a 1-mismatch off-target, 43 pass every rule; g2 is the only tested guide the rules reject.\n")

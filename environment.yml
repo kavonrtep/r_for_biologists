@@ -18,6 +18,8 @@ dependencies:
   - r-pheatmap
   - r-matrix
   - r-broom
+  # Module 9 (sequences): the reference solutions and examples use Biostrings
+  - bioconductor-biostrings
   - r-forcats
   - r-optparse
   - r-renv
