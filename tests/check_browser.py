@@ -73,7 +73,7 @@ def check_catalogues(page, base):
     expect(exercise_rows.first).to_contain_text("Working with coding agents")
 
 
-def check_module_parts(page, base, module, title, section, output):
+def check_module_parts(page, base, module, title, section, output, timeout=120_000):
     """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
     hub = page.url
     parts = page.locator(".module-parts a")
@@ -82,7 +82,7 @@ def check_module_parts(page, base, module, title, section, output):
     expect(page.locator(".nav-page-previous a")).to_contain_text(title)
     expect(page.locator(".nav-page-next a")).to_contain_text("Practice")
     first_example = page.locator(f"section#{section}")
-    expect(first_example).to_contain_text(output, timeout=120_000)
+    expect(first_example).to_contain_text(output, timeout=timeout)
     page.goto(hub)
 
 
@@ -129,7 +129,9 @@ def check_narrow_layout(browser, base):
                  "lessons/07-agentic-development.html",
                  "lessons/07-agentic-development/case-study.html",
                  "lessons/08-statistics-reporting.html",
-                 "lessons/08-statistics-reporting/case-study.html"):
+                 "lessons/08-statistics-reporting/case-study.html",
+                 "lessons/09-sequence-analysis.html",
+                 "lessons/09-sequence-analysis/summary.html"):
         page.goto(base + path)
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth") == 320, page.url
@@ -485,6 +487,48 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "root-cells", check=True)
+
+    # Module 9: Bioconductor and biological sequences. Biostrings is downloaded and
+    # compiled in the browser, so the first result needs a longer wait than usual.
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(8).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/09-sequence-analysis.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 9")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "09-sequence-analysis", "Bioconductor and biological sequences",
+                       "a-sequence-is-an-object-not-a-string", "29-letter DNAString object",
+                       timeout=300_000)
+    page.locator(".module-parts").get_by_role("link", name="Case study").click()
+    expect(page.locator("section#step-4-gc-content-in-a-sliding-window")).to_contain_text(
+        "552", timeout=300_000)
+    page.go_back()
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/sequence-checks.html")
+    reads = ('library(Biostrings)\n'
+             'reads <- DNAStringSet(c(r1 = "ACGTACGT", r2 = "TTGCA", r3 = "GGGCCCAAATTT"))\n')
+    check_exercises(page, [
+        ("bases-or-sequences", reads + "n_bases <- length(reads)\nn_bases",
+         "Not quite: 5 is the answer. length() counts sequences in a set; width() counts bases in each.",
+         reads + "n_bases <- width(reads)[2]\nn_bases",
+         "Correct: width(reads)[2] is 5. length(reads) would have given 3, the number of sequences."),
+        ("the-other-strand", 'library(Biostrings)\nprimer <- DNAString("ATGGCTTCA")\n'
+         'rc <- as.character(reverse(primer))\nrc',
+         "Not quite: the answer is TGAAGCCAT. Complement each base and read it backwards, "
+         "which reverseComplement() does in one step.",
+         'library(Biostrings)\nprimer <- DNAString("ATGGCTTCA")\n'
+         'rc <- as.character(reverseComplement(primer))\nrc',
+         "Correct: TGAAGCCAT. reverse() alone would have given ACTTCGGTA, which is not DNA anyone can use."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Design guide RNAs for PDS3").click()
+    downloaded = download_starter(page, base, "guide-design-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "guide-design", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

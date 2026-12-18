@@ -154,7 +154,21 @@ website:
                 href: lessons/08-statistics-reporting/slides.qmd
       - section: Bioinformatics
         contents:
-          - auto: "lessons/*09-*.qmd"
+          - text: "9 · Bioconductor and biological sequences"
+            href: lessons/09-sequence-analysis.qmd
+            contents:
+              - text: Concepts
+                href: lessons/09-sequence-analysis/concepts.qmd
+              - text: Practice
+                href: exercises/sequence-checks.qmd
+              - text: Case study
+                href: lessons/09-sequence-analysis/case-study.qmd
+              - text: Assignment
+                href: lessons/09-sequence-analysis/assignment.qmd
+              - text: Summary
+                href: lessons/09-sequence-analysis/summary.qmd
+              - text: Slides
+                href: lessons/09-sequence-analysis/slides.qmd
           - auto: "lessons/*10-*.qmd"
       - section: Research software
         contents:

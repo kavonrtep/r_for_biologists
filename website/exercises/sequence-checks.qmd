@@ -1,0 +1,636 @@
+---
+title: "Module 9 practice: biological sequences"
+exercise_id: sequence-checks
+lesson_id: sequence-analysis
+objectives:
+  - "Build and index DNAString and DNAStringSet objects and read their widths"
+  - "Count bases, choose a denominator for GC content, and count k-mers"
+  - "Reverse-complement, translate and keep the reading frame"
+  - "Search for patterns on both strands, with mismatches and ambiguity codes"
+  - "Spot strand, denominator and name mistakes in sequence code"
+minutes: 45
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: ready
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [Biostrings]
+  repos: [https://bioc.r-universe.dev]
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [module 9 Concepts guide](../lessons/09-sequence-analysis/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise creates its own short sequences, so you can do them in any order. The sequences are invented.
+
+::: {.callout-note}
+## The first exercise takes a while to start
+
+Biostrings is downloaded and compiled in your browser the first time you run any box on this page. Half a minute, once.
+:::
+
+## Bases or sequences?
+
+**Core** · *Write · `length()` and `width()`.* `reads` holds three sequences. Store the number of **bases in the second sequence** in `n_bases`.
+
+```{webr}
+#| exercise: width_vs_length
+library(Biostrings)
+reads <- DNAStringSet(c(r1 = "ACGTACGT", r2 = "TTGCA", r3 = "GGGCCCAAATTT"))
+n_bases <- ______
+n_bases
+```
+
+::: {.hint exercise="width_vs_length"}
+`length(reads)` counts the sequences. `width(reads)` gives the bases in each one, as a vector you can index.
+:::
+
+```{webr}
+#| exercise: width_vs_length
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 5))
+list(correct = ok, message = if (ok) "Correct: width(reads)[2] is 5. length(reads) would have given 3, the number of sequences." else "Not quite: 5 is the answer. length() counts sequences in a set; width() counts bases in each.")
+```
+
+```{webr}
+#| exercise: width_vs_length
+#| solution: true
+library(Biostrings)
+reads <- DNAStringSet(c(r1 = "ACGTACGT", r2 = "TTGCA", r3 = "GGGCCCAAATTT"))
+n_bases <- width(reads)[2]
+n_bases
+```
+
+## Take one sequence out
+
+**Core** · *Write · indexing.* Store the last six bases of the sequence named `r3`, as a `DNAString`, in `tail_seq`.
+
+```{webr}
+#| exercise: index_set
+library(Biostrings)
+reads <- DNAStringSet(c(r1 = "ACGTACGT", r2 = "TTGCA", r3 = "GGGCCCAAATTT"))
+tail_seq <- ______
+tail_seq
+```
+
+::: {.hint exercise="index_set"}
+`reads[["r3"]]` takes the single sequence out of the set. Then `subseq()` with `start` and `end`, or with a negative `start`, cuts the end off it.
+:::
+
+```{webr}
+#| exercise: index_set
+#| check: true
+ok <- is(.result, "DNAString") && as.character(.result) == "AAATTT"
+list(correct = ok, message = if (ok) "Correct: AAATTT. [[ gives a DNAString; [ would have kept it a set." else "Not quite. The answer is the DNAString AAATTT; check that you used [[ ]] and not [ ].")
+```
+
+```{webr}
+#| exercise: index_set
+#| solution: true
+library(Biostrings)
+reads <- DNAStringSet(c(r1 = "ACGTACGT", r2 = "TTGCA", r3 = "GGGCCCAAATTT"))
+tail_seq <- subseq(reads[["r3"]], start = -6)
+tail_seq
+```
+
+## Which denominator?
+
+**Core** · *Write · composition.* This read has ambiguous bases. Compute the GC fraction **over the known bases only** and store it in `gc_known`.
+
+```{webr}
+#| exercise: gc_denominator
+library(Biostrings)
+read <- DNAString("GGCCNNNNAT")
+counts <- alphabetFrequency(read, baseOnly = TRUE)
+counts
+gc_known <- ______
+gc_known
+```
+
+::: {.hint exercise="gc_denominator"}
+`counts` holds A, C, G, T and `other`. The numerator is C + G; the denominator is A + C + G + T, which leaves out the four N positions.
+:::
+
+```{webr}
+#| exercise: gc_denominator
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 4 / 6))
+list(correct = ok, message = if (ok) "Correct: 4 of 6 known bases, so 0.667. Dividing by the full width of 10 would have given 0.4, and the figure legend must say which you used." else "Not quite: the answer is 4/6 = 0.667. Use the A, C, G and T counts as the denominator, not the width.")
+```
+
+```{webr}
+#| exercise: gc_denominator
+#| solution: true
+library(Biostrings)
+read <- DNAString("GGCCNNNNAT")
+counts <- alphabetFrequency(read, baseOnly = TRUE)
+gc_known <- sum(counts[c("C", "G")]) / sum(counts[c("A", "C", "G", "T")])
+gc_known
+```
+
+## The other strand
+
+**Core** · *Write · `reverseComplement()`.* Store the reverse complement of `primer` as a character string in `rc`.
+
+```{webr}
+#| exercise: revcomp
+library(Biostrings)
+primer <- DNAString("ATGGCTTCA")
+rc <- ______
+rc
+```
+
+::: {.hint exercise="revcomp"}
+`reverseComplement()` returns a `DNAString`; `as.character()` turns it into a plain string. `reverse()` alone is not the same thing.
+:::
+
+```{webr}
+#| exercise: revcomp
+#| check: true
+ok <- identical(as.character(.result), "TGAAGCCAT")
+list(correct = ok, message = if (ok) "Correct: TGAAGCCAT. reverse() alone would have given ACTTCGGTA, which is not DNA anyone can use." else "Not quite: the answer is TGAAGCCAT. Complement each base and read it backwards, which reverseComplement() does in one step.")
+```
+
+```{webr}
+#| exercise: revcomp
+#| solution: true
+library(Biostrings)
+primer <- DNAString("ATGGCTTCA")
+rc <- as.character(reverseComplement(primer))
+rc
+```
+
+## Keep the frame
+
+**Core** · *Write · `translate()`.* `cds` is 11 bases, which is not a multiple of three. Translate only the complete codons, without a warning, and store the protein in `prot`.
+
+```{webr}
+#| exercise: translate_trim
+library(Biostrings)
+cds <- DNAString("ATGGCTTCAGG")
+prot <- ______
+prot
+```
+
+::: {.hint exercise="translate_trim"}
+Trim first: `subseq(cds, 1, 3 * (length(cds) %/% 3))` keeps the whole codons. Then translate.
+:::
+
+```{webr}
+#| exercise: translate_trim
+#| check: true
+ok <- is(.result, "AAString") && as.character(.result) == "MAS"
+list(correct = ok, message = if (ok) "Correct: MAS. translate(cds) gives the same letters but with a warning that two bases were ignored; trimming makes the decision yours." else "Not quite: the answer is the AAString MAS. Trim to a multiple of three before translating.")
+```
+
+```{webr}
+#| exercise: translate_trim
+#| solution: true
+library(Biostrings)
+cds <- DNAString("ATGGCTTCAGG")
+prot <- translate(subseq(cds, 1, 3 * (length(cds) %/% 3)))
+prot
+```
+
+## Which frame is open?
+
+*Read · reading frames.* Only one of the three forward frames of `seq` has no stop codon. Store that frame number (1, 2 or 3) in `open_frame`.
+
+```{webr}
+#| exercise: find_frame
+library(Biostrings)
+seq <- DNAString("CATGAATTCGCCTAGCAAGTTGACCTAC")
+for (f in 1:3) {
+  aa <- translate(subseq(seq, f, f + 3 * ((length(seq) - f + 1) %/% 3) - 1))
+  cat(f, as.character(aa), "\n")
+}
+open_frame <- ______
+open_frame
+```
+
+::: {.hint exercise="find_frame"}
+Run the loop and read the three lines. A `*` is a stop codon; the frame you want has none.
+:::
+
+```{webr}
+#| exercise: find_frame
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 2))
+list(correct = ok, message = if (ok) "Correct: frame 2 reads through without a stop. Frames with many stops are how a gene finder rules a reading frame out." else "Not quite. Look at the three printed proteins and choose the one without a * in it.")
+```
+
+```{webr}
+#| exercise: find_frame
+#| solution: true
+library(Biostrings)
+seq <- DNAString("CATGAATTCGCCTAGCAAGTTGACCTAC")
+open_frame <- 2
+open_frame
+```
+
+## Count a restriction site
+
+**Core** · *Write · `countPattern()`.* Count how many times the BamHI site `GGATCC` occurs in `plasmid`, and store it in `n_sites`.
+
+```{webr}
+#| exercise: count_sites
+library(Biostrings)
+plasmid <- DNAString("AAGGATCCTTTGGATCCAAGGATTCC")
+n_sites <- ______
+n_sites
+```
+
+::: {.hint exercise="count_sites"}
+`countPattern(pattern, subject)`. Watch the third occurrence: `GGATTCC` is not the site.
+:::
+
+```{webr}
+#| exercise: count_sites
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 2))
+list(correct = ok, message = if (ok) "Correct: 2 exact sites. GGATTCC differs by one base and does not count." else "Not quite: there are 2 exact matches of GGATCC. The last one has an extra T.")
+```
+
+```{webr}
+#| exercise: count_sites
+#| solution: true
+library(Biostrings)
+plasmid <- DNAString("AAGGATCCTTTGGATCCAAGGATTCC")
+n_sites <- countPattern("GGATCC", plasmid)
+n_sites
+```
+
+## Where are the matches?
+
+*Write · `matchPattern()` and `start()`.* Store the start positions of every `GGATCC` in `plasmid` in `starts`.
+
+```{webr}
+#| exercise: match_positions
+library(Biostrings)
+plasmid <- DNAString("AAGGATCCTTTGGATCCAAGGATTCC")
+starts <- ______
+starts
+```
+
+::: {.hint exercise="match_positions"}
+`matchPattern()` returns a Views object; `start()` pulls the start of each view out of it.
+:::
+
+```{webr}
+#| exercise: match_positions
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(3, 12)))
+list(correct = ok, message = if (ok) "Correct: positions 3 and 12. Coordinates in Biostrings count from 1 and include both ends." else "Not quite: the sites start at 3 and 12. Use start(matchPattern(...)).")
+```
+
+```{webr}
+#| exercise: match_positions
+#| solution: true
+library(Biostrings)
+plasmid <- DNAString("AAGGATCCTTTGGATCCAAGGATTCC")
+starts <- start(matchPattern("GGATCC", plasmid))
+starts
+```
+
+## A PAM is an ambiguous pattern
+
+**Core** · *Write · `fixed = FALSE`.* Count the `NGG` sites, where `N` is any base, on the plus strand of `target`, and store the number in `n_pam`.
+
+```{webr}
+#| exercise: pam_search
+library(Biostrings)
+target <- DNAString("ACCTGGAAATGGCCCNGGTT")
+n_pam <- ______
+n_pam
+```
+
+::: {.hint exercise="pam_search"}
+`countPattern("NGG", target)` looks for the letter N itself. Add `fixed = FALSE` so that the ambiguity code matches any base.
+:::
+
+```{webr}
+#| exercise: pam_search
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 4))
+list(correct = ok, message = if (ok) "Correct: 4, starting at positions 4, 10, 15 and 16. The last two involve the N in the sequence itself: with fixed = FALSE, ambiguity codes are read on both sides of the comparison." else "Not quite: with fixed = FALSE there are 4 matches. Without it, R looks for a literal N and finds none.")
+```
+
+```{webr}
+#| exercise: pam_search
+#| solution: true
+library(Biostrings)
+target <- DNAString("ACCTGGAAATGGCCCNGGTT")
+n_pam <- countPattern("NGG", target, fixed = FALSE)
+n_pam
+```
+
+## Search both strands
+
+**Core** · *Write · strand.* Count the occurrences of `GAATTC` in `contig` **on both strands** and store the total in `n_both`.
+
+```{webr}
+#| exercise: both_strands
+library(Biostrings)
+contig <- DNAString("TTGAATTCAAACCCGAATTCGG")
+site <- DNAString("GAATTC")
+n_both <- ______
+n_both
+```
+
+::: {.hint exercise="both_strands"}
+Count the pattern, then count its reverse complement, and add the two. `reverseComplement(site)` gives the other strand's version.
+:::
+
+```{webr}
+#| exercise: both_strands
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 4))
+list(correct = ok, message = if (ok) "Correct: 4. GAATTC is its own reverse complement, so every site is counted twice; for a site that is not palindromic the two counts differ, and both are needed." else "Not quite: the answer is 4. Add the count of the site and the count of its reverse complement.")
+```
+
+```{webr}
+#| exercise: both_strands
+#| solution: true
+library(Biostrings)
+contig <- DNAString("TTGAATTCAAACCCGAATTCGG")
+site <- DNAString("GAATTC")
+n_both <- countPattern(site, contig) + countPattern(reverseComplement(site), contig)
+n_both
+```
+
+## Off-target with mismatches
+
+*Write · `vcountPattern()`.* Count how many of the three scaffolds contain `ACGTACGTAC` with **at most one mismatch**, and store that number of scaffolds in `n_scaffolds`.
+
+```{webr}
+#| exercise: mismatch_search
+library(Biostrings)
+scaffolds <- DNAStringSet(c(s1 = "TTACGTACGTACTT",   # exact
+                            s2 = "TTACGTACGAACTT",   # one base differs
+                            s3 = "TTACTTACGAACTT"))  # two bases differ
+guide <- DNAString("ACGTACGTAC")
+n_scaffolds <- ______
+n_scaffolds
+```
+
+::: {.hint exercise="mismatch_search"}
+`vcountPattern(guide, scaffolds, max.mismatch = 1)` returns one count per scaffold. Count how many of those are greater than zero.
+:::
+
+```{webr}
+#| exercise: mismatch_search
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 2))
+list(correct = ok, message = if (ok) "Correct: 2 scaffolds. A count with mismatches includes the exact matches." else "Not quite: 2 scaffolds match within one mismatch. Use sum(vcountPattern(...) > 0).")
+```
+
+```{webr}
+#| exercise: mismatch_search
+#| solution: true
+library(Biostrings)
+scaffolds <- DNAStringSet(c(s1 = "TTACGTACGTACTT", s2 = "TTACGTACGAACTT", s3 = "TTACTTACGAACTT"))
+guide <- DNAString("ACGTACGTAC")
+n_scaffolds <- sum(vcountPattern(guide, scaffolds, max.mismatch = 1) > 0)
+n_scaffolds
+```
+
+## Repair the names
+
+**Core** · *Write · FASTA headers.* The genome's names come from an Ensembl FASTA; the coordinate table uses `chr1` and `chr2`. Fix `names(genome)` so that `all(wanted %in% names(genome))` is `TRUE`, and store that check in `names_ok`.
+
+```{webr}
+#| exercise: fix_names
+library(Biostrings)
+genome <- DNAStringSet(c("ACGTACGTAC", "TTTTGGGGCC"))
+names(genome) <- c("1 dna:chromosome chromosome:TAIR10:1:1:10:1",
+                   "2 dna:chromosome chromosome:TAIR10:2:1:10:1")
+wanted <- c("chr1", "chr2")
+names(genome) <- ______
+names_ok <- all(wanted %in% names(genome))
+names_ok
+```
+
+::: {.hint exercise="fix_names"}
+`sub(" .*", "", names(genome))` keeps the first word. Then `paste0("chr", ...)` adds the prefix.
+:::
+
+```{webr}
+#| exercise: fix_names
+#| check: true
+ok <- isTRUE(.result)
+list(correct = ok, message = if (ok) "Correct. Always run this check before extracting sequence: a name mismatch gives an error at best, and a silently incomplete result at worst." else "Not quite. Keep the first word of each header with sub(' .*', '', ...), then add the chr prefix with paste0().")
+```
+
+```{webr}
+#| exercise: fix_names
+#| solution: true
+library(Biostrings)
+genome <- DNAStringSet(c("ACGTACGTAC", "TTTTGGGGCC"))
+names(genome) <- c("1 dna:chromosome chromosome:TAIR10:1:1:10:1",
+                   "2 dna:chromosome chromosome:TAIR10:2:1:10:1")
+wanted <- c("chr1", "chr2")
+names(genome) <- paste0("chr", sub(" .*", "", names(genome)))
+names_ok <- all(wanted %in% names(genome))
+names_ok
+```
+
+## A window on the minus strand
+
+*Write · strand and `subseq()`.* Extract the 7 bases from position 4 to 10 of `contig` as the **minus strand** would read them, and store the character string in `window`.
+
+```{webr}
+#| exercise: minus_window
+library(Biostrings)
+contig <- DNAString("AAACCCGGGTTTAAA")
+window <- ______
+window
+```
+
+::: {.hint exercise="minus_window"}
+Cut first with `subseq()`, then `reverseComplement()`, then `as.character()`.
+:::
+
+```{webr}
+#| exercise: minus_window
+#| check: true
+ok <- identical(as.character(.result), "ACCCGGG")
+list(correct = ok, message = if (ok) "Correct: ACCCGGG. Cut, then reverse-complement; doing it the other way round needs different coordinates." else "Not quite: the answer is ACCCGGG. subseq(contig, 4, 10) is CCCGGGT; reverse-complement that.")
+```
+
+```{webr}
+#| exercise: minus_window
+#| solution: true
+library(Biostrings)
+contig <- DNAString("AAACCCGGGTTTAAA")
+window <- as.character(reverseComplement(subseq(contig, 4, 10)))
+window
+```
+
+## How many windows?
+
+*Read · sliding views.* A sequence of 500 bases, in sliding views of 40 bases. How many rows does `letterFrequencyInSlidingView()` return? Put the number in `n_rows`.
+
+```{webr}
+#| exercise: sliding_rows
+library(Biostrings)
+n_rows <- ______
+n_rows
+```
+
+::: {.hint exercise="sliding_rows"}
+The first view starts at position 1 and the last one must end at 500. Count the possible starts.
+:::
+
+```{webr}
+#| exercise: sliding_rows
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 461))
+list(correct = ok, message = if (ok) "Correct: 500 - 40 + 1 = 461. Row i starts at position i, so its centre is at i + 19.5: remember the shift when you plot against a feature." else "Not quite: the answer is 500 - 40 + 1 = 461.")
+```
+
+```{webr}
+#| exercise: sliding_rows
+#| solution: true
+library(Biostrings)
+n_rows <- 500 - 40 + 1
+n_rows
+```
+
+## The commonest 3-mer
+
+*Write · `oligonucleotideFrequency()`.* Store the name of the most frequent 3-mer of `seq` in `top_kmer`.
+
+```{webr}
+#| exercise: top_kmer
+library(Biostrings)
+seq <- DNAString("ACGACGACGTTTACGACGTT")
+top_kmer <- ______
+top_kmer
+```
+
+::: {.hint exercise="top_kmer"}
+`oligonucleotideFrequency(seq, width = 3)` is a named vector. `which.max()` gives its position, and `names()` the word.
+:::
+
+```{webr}
+#| exercise: top_kmer
+#| check: true
+ok <- identical(as.character(.result), "ACG")
+list(correct = ok, message = if (ok) "Correct: ACG. k-mer counts are the basis of composition comparisons, from CpG depletion to assembly graphs." else "Not quite: ACG is the commonest. Use names(which.max(oligonucleotideFrequency(seq, width = 3))).")
+```
+
+```{webr}
+#| exercise: top_kmer
+#| solution: true
+library(Biostrings)
+seq <- DNAString("ACGACGACGTTTACGACGTT")
+top_kmer <- names(which.max(oligonucleotideFrequency(seq, width = 3)))
+top_kmer
+```
+
+## Read a FASTA file
+
+*Write · `readDNAStringSet()`.* The box writes a small FASTA file. Read it back and store the **total number of bases** in all its records in `total_bases`.
+
+```{webr}
+#| exercise: read_fasta
+library(Biostrings)
+tmp <- tempfile(fileext = ".fa")
+writeLines(c(">geneA", "ACGTACGTAC", "GGCC", ">geneB", "TTTTAAAA"), tmp)
+total_bases <- ______
+total_bases
+```
+
+::: {.hint exercise="read_fasta"}
+`readDNAStringSet(tmp)` reads the file. A record's sequence may be split over several lines; `width()` gives the total per record.
+:::
+
+```{webr}
+#| exercise: read_fasta
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 22))
+list(correct = ok, message = if (ok) "Correct: 14 + 8 = 22. The line breaks in the file do not matter; R joins the lines of a record." else "Not quite: 22. geneA is split over two lines of 10 and 4 bases.")
+```
+
+```{webr}
+#| exercise: read_fasta
+#| solution: true
+library(Biostrings)
+tmp <- tempfile(fileext = ".fa")
+writeLines(c(">geneA", "ACGTACGTAC", "GGCC", ">geneB", "TTTTAAAA"), tmp)
+total_bases <- sum(width(readDNAStringSet(tmp)))
+total_bases
+```
+
+## Use the accessor
+
+*Read · S4 objects.* `genes$width` does not work on a `DNAStringSet`. Store the widths in `w` using the accessor.
+
+```{webr}
+#| exercise: accessor
+library(Biostrings)
+genes <- DNAStringSet(c(a = "ACGT", b = "ACGTACGT"))
+genes$width      # look at what this returns
+w <- ______
+w
+```
+
+::: {.hint exercise="accessor"}
+The accessor has the same name as the thing you want.
+:::
+
+```{webr}
+#| exercise: accessor
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(4, 8)))
+list(correct = ok, message = if (ok) "Correct. Note that genes$width returned NULL rather than an error: that is why this mistake survives so long in a script." else "Not quite: w should be 4 and 8. Use width(genes).")
+```
+
+```{webr}
+#| exercise: accessor
+#| solution: true
+library(Biostrings)
+genes <- DNAStringSet(c(a = "ACGT", b = "ACGTACGT"))
+w <- width(genes)
+w
+```
+
+## Investigate: find the fault
+
+Not graded. This function is supposed to return the GC content of a window around each position in `positions`, for genes on either strand. It has two faults of the kind the Concepts guide warns about. Run it, find them, and fix them.
+
+```{webr}
+library(Biostrings)
+contig <- DNAString(paste0(strrep("AT", 50), strrep("GC", 50), strrep("AT", 50)))
+positions <- data.frame(pos = c(60, 150, 240), strand = c("+", "-", "-"))
+
+window_gc <- function(contig, positions, flank = 20) {
+  sapply(seq_len(nrow(positions)), function(i) {
+    w <- subseq(contig, positions$pos[i] - flank, positions$pos[i] + flank)
+    as.numeric(letterFrequency(w, "GC", as.prob = TRUE))
+  })
+}
+window_gc(contig, positions)
+```
+
+Hints: what happens to a window at position 10 with `flank = 20`? And what does the function do with `strand`? Then ask a harder question: with this particular contig, does fixing the strand change any number, and why not? What would you add to the data to make the fault visible?
+
+## Local practice
+
+These need R on the course server, in a terminal or in Positron, with `conda activate r-course-bioc`.
+
+1. Read the two genome files of the [case study](../lessons/09-sequence-analysis/case-study.qmd) and build the GC profile again with views of 20, 50 and 150 bases. Which width would you publish, and why?
+2. Build the null the case study suggests: 38 random positions in species 2, windows the same way, mean profile. Plot it under the real one.
+3. Take the `PDS3_sim` locus from the assignment starter, and plot GC content in 50-base windows along the whole 3,000 bases. Can you see where the coding sequence is?
+4. Install `pwalign` in the Bioconductor environment and align the protein of the assignment's coding sequence against itself with one base deleted at codon 100. Where does the alignment break down?
+
+When you have finished, continue with the [case study](../lessons/09-sequence-analysis/case-study.qmd) or go back to the [module overview](../lessons/09-sequence-analysis.qmd).

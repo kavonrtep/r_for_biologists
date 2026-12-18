@@ -49,7 +49,7 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 
 | Module | Topic | Current material |
 |---|---|---|
-| 9 | ![](assets/modules/09-sequence-analysis.svg){.map-illustration}Bioconductor and biological sequences | First draft: [Audit sequence composition](lessons/09-sequence-analysis.qmd) |
+| 9 | ![](assets/modules/09-sequence-analysis.svg){.map-illustration}Bioconductor and biological sequences | **Full module:** [Bioconductor and biological sequences](lessons/09-sequence-analysis.qmd) |
 | 10 | ![](assets/modules/10-genomic-ranges.svg){.map-illustration}Genomic intervals and annotation | First draft: [Trace an interval boundary](lessons/10-genomic-ranges.qmd) |
 
 ### Research software
