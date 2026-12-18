@@ -3,14 +3,16 @@
 # cannot slow down or crash the server for the whole class.
 #
 # Usage (as root on the server):
-#   ./classroom/set-user-limits.sh [--memory-high 6G] [--memory-max 8G] [--cpu 400%]
+#   ./classroom/set-user-limits.sh [--memory-max 8G] [--cpu 400%] [--memory-high infinity]
 #                                  [--tasks 1024]
 #   ./classroom/set-user-limits.sh --remove
 #
 # It writes /etc/systemd/system/user-.slice.d/50-r-course.conf, which systemd applies to
 # each user's slice (all of that user's SSH, Positron and terminal processes together):
-#   MemoryHigh  above this the user's processes are slowed down and pushed to reclaim memory;
-#   MemoryMax   above this the kernel ends the user's largest process (R reports it as killed);
+#   MemoryMax   above this the kernel ends the user's largest process at once (R stops;
+#               Positron offers to restart it);
+#   MemoryHigh  off by default: without swap, a session over MemoryHigh is slowed down and
+#               hangs for minutes instead of stopping (limit test, 18 December 2026);
 #   CPUQuota    400% = at most 4 of the server's cores at once;
 #   TasksMax    processes and threads together.
 # Members of the group r-course-staff and the image's default user (uid 1000) are exempt
@@ -18,7 +20,7 @@
 # Sized from the load test on 18 December 2026 (docs/server-log.md).
 set -euo pipefail
 
-HIGH=6G
+HIGH=infinity
 MAX=8G
 CPU=400%
 TASKS=1024

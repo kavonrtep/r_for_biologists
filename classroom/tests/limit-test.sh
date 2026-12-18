@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check the per-user limits: one test student's R tries to use 12 GB, more than the
 # MemoryMax of set-user-limits.sh; the kernel must stop that R process, and only that one,
-# while another student's R keeps working.
+# within a minute, while another student's R keeps working.
 #
 # Usage (as root on the server, from the checkout):
 #   ./classroom/tests/limit-test.sh KEYS_DIR RUNAWAY_ACCOUNT OTHER_ACCOUNT
@@ -24,8 +24,9 @@ echo "Limits seen by $BAD: memory.max $(echo $limits | cut -d" " -f1) bytes, cpu
 
 login "$GOOD" "$R -e 'Sys.sleep(5); x <- rnorm(1e7); cat(\"other student OK\", round(mean(x), 2), \"\\n\")'" > /tmp/limit-good.$$ 2>&1 &
 good=$!
-out=$(login "$BAD" "$R -e 'x <- numeric(1.5e9); cat(\"allocated\\n\")'" 2>&1); status=$?
-echo "Runaway R exit status: $status"
+out=$(timeout 60 ssh -o BatchMode=yes -i "$KEYS/$BAD/r-course-key" -o IdentitiesOnly=yes -o UserKnownHostsFile=/root/.ssh/known_hosts_loadtest "$BAD@localhost" "$R -e 'x <- numeric(1.5e9); cat(\"allocated\\n\")'" 2>&1); status=$?
+echo "Runaway R exit status: $status (124 = still running after 60 s)"
+pkill -KILL -u "$BAD" -f "numeric" 2>/dev/null || true
 echo "$out" | tail -2 | sed 's/^/   /'
 if [[ $status -ne 0 ]] && ! grep -q allocated <<<"$out"; then
   echo "PASS  the 12 GB R session was stopped"
