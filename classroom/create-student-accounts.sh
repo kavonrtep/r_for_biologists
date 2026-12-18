@@ -112,6 +112,9 @@ while IFS= read -r line || [[ -n "$line" ]]; do
 
   bundle="$OUTDIR/$user"
   if [[ -e "$bundle" && $FORCE -eq 0 ]]; then
+    if [[ $BUNDLES_ONLY -eq 0 && -n "$fullname" ]] && id "$user" >/dev/null 2>&1; then
+      usermod --comment "$fullname" "$user"
+    fi
     echo "skip $user: $bundle exists (use --force to replace)"
     continue
   fi

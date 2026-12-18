@@ -10,11 +10,18 @@
 # For each student it creates GIT_ROOT/<student>/<ASSIGNMENT>.git, a bare repository whose
 # first commit contains STARTER_DIR. The repository belongs to the student and to the staff
 # group, so the student and the instructor can push to it and other students cannot read it.
+# Access is also granted with ACLs (default entries for the student and the staff group on
+# every directory). Without them, objects that the student pushes end up in the student's
+# own group, because Linux drops the set-group-ID bit when someone outside the staff group
+# changes a directory's mode, and the instructor can no longer read them (found by
+# classroom/tests/student-journey.sh). Needs the acl package (provision-server.sh).
 # Students then run:
 #   git clone GIT_ROOT/<student>/<ASSIGNMENT>.git ~/<ASSIGNMENT>
 # and hand in with `git push`. Existing repositories are left unchanged.
 #
 # Options:
+#   --repair         Reset the owners, modes and ACLs of existing repositories instead of
+#                    skipping them.
 #   --git-root DIR   Where repositories live (default /srv/r-course/git).
 #   --staff GROUP    Group of instructors (default r-course-staff; created if missing).
 #   --no-chown       Do not change owners (testing as an ordinary user).
@@ -23,6 +30,7 @@ set -euo pipefail
 GIT_ROOT=/srv/r-course/git
 STAFF=r-course-staff
 CHOWN=1
+REPAIR=0
 die() { echo "error: $*" >&2; exit 1; }
 
 while [[ $# -gt 0 ]]; do
@@ -30,6 +38,7 @@ while [[ $# -gt 0 ]]; do
     --git-root) GIT_ROOT=$2; shift 2 ;;
     --staff) STAFF=$2; shift 2 ;;
     --no-chown) CHOWN=0; shift ;;
+    --repair) REPAIR=1; shift ;;
     -h|--help) sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 0 ;;
     -*) die "unknown option $1" ;;
     *) break ;;
@@ -43,7 +52,18 @@ ASSIGNMENT=$1; STARTER=$2; STUDENTS=$3
 if [[ $CHOWN -eq 1 ]]; then
   [[ $EUID -eq 0 ]] || die "run as root, or use --no-chown for a test"
   getent group "$STAFF" >/dev/null || groupadd "$STAFF"
+  command -v setfacl >/dev/null || die "setfacl not found (apt install acl)"
 fi
+
+set_access() {
+  local user=$1 repo=$2
+  chown -R "$user:$STAFF" "$GIT_ROOT/$user"
+  chmod 2770 "$GIT_ROOT/$user"
+  find "$repo" -type d -exec chmod 2770 {} +
+  find "$repo" -type f -exec chmod g+r,o-rwx {} +
+  setfacl -R -m "u:$user:rwX,g:$STAFF:rwX" "$repo"
+  find "$repo" -type d -exec setfacl -d -m "u:$user:rwX,g:$STAFF:rwX,o::-" {} +
+}
 
 mkdir -p "$GIT_ROOT"
 chmod 755 "$GIT_ROOT"
@@ -57,7 +77,12 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   if [[ $CHOWN -eq 1 ]]; then id "$user" >/dev/null 2>&1 || die "no account $user"; fi
   repo="$GIT_ROOT/$user/$ASSIGNMENT.git"
   if [[ -e "$repo" ]]; then
-    echo "skip $user: $repo exists"
+    if [[ $REPAIR -eq 1 && $CHOWN -eq 1 ]]; then
+      set_access "$user" "$repo"
+      echo "repaired $repo"
+    else
+      echo "skip $user: $repo exists"
+    fi
     continue
   fi
   mkdir -p "$GIT_ROOT/$user"
@@ -73,10 +98,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   git -C "$work" push --quiet "$repo" main
 
   if [[ $CHOWN -eq 1 ]]; then
-    chown -R "$user:$STAFF" "$GIT_ROOT/$user"
-    chmod 2770 "$GIT_ROOT/$user"
-    find "$repo" -type d -exec chmod 2770 {} +
-    find "$repo" -type f -exec chmod g+rw,o-rwx {} +
+    set_access "$user" "$repo"
   fi
   echo "created $repo"
   count=$((count + 1))

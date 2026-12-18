@@ -8,12 +8,14 @@
 # rebuilding the R environments.
 #
 # Steps, each safe to repeat:
-#   1. apt: upgrade all packages; install git, curl, ca-certificates, unzip, zip, at and tmux
+#   1. apt: upgrade all packages; install git, curl, ca-certificates, unzip, zip, at, tmux
+#      and acl
 #      (at schedules the deadline record of collect-assignment.sh; tmux keeps a terminal
-#      session alive after a disconnection); remove Docker, which
+#      session alive after a disconnection; acl gives the instructor access to pushes); remove Docker, which
 #      the course does not use (it was found on the first server, origin unknown);
 #   2. checks that SSH accepts keys only and allows TCP forwarding (changes nothing);
-#   3. creates the staff group r-course-staff and /srv/r-course/git for hand-ins;
+#   3. creates the staff group r-course-staff and /srv/r-course/git for hand-ins, and lets
+#      Git use repositories there that belong to other users (safe.directory);
 #   4. installs Miniforge, the two course R environments exactly as recorded in
 #      classroom/locks/, and Quarto (install-course-environments.sh --locked);
 #   5. installs the pinned OpenCode and the course configuration (install-opencode.sh).
@@ -33,7 +35,7 @@ step "1. System packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get -y -qq -o Dpkg::Options::=--force-confold full-upgrade
-apt-get install -y -qq git curl ca-certificates unzip zip at tmux
+apt-get install -y -qq git curl ca-certificates unzip zip at tmux acl
 installed=$(dpkg-query -W -f='${binary:Package} ${db:Status-Status}\n' $UNUSED 2>/dev/null | awk '$2=="installed"{print $1}' || true)
 if [[ -n "$installed" ]]; then
   echo "removing unused packages: $installed"
@@ -52,6 +54,12 @@ grep -qx 'allowtcpforwarding yes' <<<"$sshd_settings" || echo "WARNING: Positron
 step "3. Staff group and hand-in directory"
 getent group r-course-staff >/dev/null || groupadd r-course-staff
 install -d -m 755 /srv/r-course /srv/r-course/git
+# Git refuses repositories owned by another user ("dubious ownership"). Trust the student
+# repositories, so that instructors can collect them and push feedback, and the course
+# checkout, which root owns.
+for dir in '/srv/r-course/git/*' /srv/r-course/course; do
+  git config --system --get-all safe.directory | grep -qxF "$dir" || git config --system --add safe.directory "$dir"
+done
 
 if [[ $SYSTEM_ONLY -eq 1 ]]; then
   [[ -f /var/run/reboot-required ]] && echo "A reboot is required: systemctl reboot"
