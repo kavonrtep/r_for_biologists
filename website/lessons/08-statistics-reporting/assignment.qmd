@@ -74,15 +74,28 @@ With a cutoff of 5%, you keep 1,871 cells, and PC1 and PC2 explain 15.5% and 9.5
 
 ## Task 4: which cluster is which? (manual)
 
-Make the table of clusters against the authors' `lineage`. Then compute the mean normalised expression of each known marker in each cluster: a matrix with markers in rows and clusters in columns. Show it with `heatmap()`, scaled by row. Name each cluster from its markers (the marker list is in `data/README.md`), and compare your names with the table.
+Make the table of clusters against the authors' `lineage`. Then compute the mean normalised expression of each known marker in each cluster: a matrix with markers in rows and clusters in columns. Show it with `heatmap()`, scaled by row.
+
+Scaling by row divides by the row's standard deviation, so a marker that is not detected in any kept cell has a constant row, a standard deviation of zero, and becomes `NaN`. Check for constant rows before you scale, drop them, and write in `notes.md` which markers you dropped and why. At least one of the nineteen is in this position: a marker that was never detected says nothing about any cluster, and leaving it in produces an empty band or a failed plot rather than an error.
+
+Name each cluster from its markers (the marker list is in `data/README.md`), and compare your names with the table.
 
 In `notes.md`, answer: which lineages does the clustering separate cleanly? Which does it mix, and do the markers explain why? With the settings above, the root cap, the endodermis, the phloem and the xylem each form their own cluster; the epidermis and the cortex, and the cell types of the stele, are mixed.
 
-## Task 5: test the markers (collaborator)
+## Task 5: test the markers, and work out what the test is worth (collaborator)
+
+The evidence that names a cluster is **descriptive**: the marker's mean expression there, how it compares with the other clusters, the fraction of cells in which it is detected, and whether the published annotation agrees. Put that in the report. This task adds a formal test on top, and then asks you to decide how much it is worth.
 
 For each known marker that is detected in the kept cells, compare its normalised expression in the cluster where its mean is highest with all other cells, using `wilcox.test(exact = FALSE)` ([rank tests](concepts.qmd#rank-tests-and-tests-for-counts)), and correct the p-values over the markers with `p.adjust(method = "BH")` ([many tests at once](concepts.qmd#many-tests-at-once)). An assistant may write the function; you decide the comparison and check one marker by hand. Write `results/marker_tests.csv`.
 
-Answer in `notes.md`: why are the p-values so small? What is *n* in each test? The cells come from one sample of pooled root tips: what can these tests show, and what can they not show? What would you need to claim that a marker differs between two genotypes?
+Then answer in `notes.md`:
+
+- What is *n* in each test, and why are the p-values so small?
+- The clusters were defined from these same expression values, and then you picked, for each marker, the cluster where that marker is highest. The test therefore answers a question that was chosen after seeing the answer. Does the BH correction across nineteen markers fix that? (It does not: it corrects for testing nineteen markers, not for having selected the most favourable comparison in each.)
+- The cells come from one sample of pooled root tips. What can these tests show, and what can they not show? What would you need to claim that a marker differs between two genotypes?
+- Each lineage contributed 220 cells by construction. What does that prevent you from estimating?
+
+Treat the p-values as a description of how separated the groups are in this dataset, not as evidence that the separation is real. Say so in the report in one sentence.
 
 ## Task 6: report (tutor)
 
@@ -97,7 +110,7 @@ In `README.md`, add the commands that rebuild everything, in order, with the num
 - `Rscript tests/test_normalise.R` passes, and its expected values were computed by hand.
 - `Rscript --vanilla scripts/cluster_cells.R` runs from a fresh clone and writes both results; cells are matched by `cell_id` and normalised with `total_counts`.
 - Every cluster has a name or an explanation of why it cannot be named, supported by markers.
-- `notes.md` explains the quality-control cutoff, the review of the agent's work, and what *n* is in the marker tests.
+- `notes.md` explains the quality-control cutoff, the review of the agent's work, which markers were dropped before scaling, and what *n* is in the marker tests and why selecting the best cluster makes them exploratory.
 - The report's numbers come from code, and the README rebuilds everything.
 
 ## Going further

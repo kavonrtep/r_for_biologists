@@ -51,12 +51,11 @@ The answer is one number — and three decisions on the way to it can be made wr
 
 | Minutes | What |
 |---|---|
-| 10 | Two coordinate conventions, by hand |
-| 15 | `GRanges`: what it carries and why |
-| 20 | Intra-range operations and the strand |
-| 20 | Overlaps, and reading a `Hits` object |
-| 15 | The case study, together |
-| 10 | The assignment and the stop point |
+| 10 | Questions on module 9, and the setup check |
+| 25 | Key ideas: two conventions, `GRanges`, the strand, overlaps |
+| 20 | Practice exercises, on your own |
+| 25 | The case study, together |
+| 10 | What the answer means, the assignment and the stop point |
 
 ## Two ways to write the same interval
 

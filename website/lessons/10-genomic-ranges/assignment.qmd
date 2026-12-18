@@ -4,7 +4,9 @@ subtitle: "Module 10 · Assignment"
 description: "Place 38 variant calls from the module 6 screen on an annotated draft assembly: build GRanges, classify each variant as coding, UTR, intron, promoter or intergenic, work out the amino-acid change for the coding ones, check the EMS signature, and give a verdict on three candidate genes."
 ---
 
-In module 6 you tidied the calls from the lab's EMS screen and made the report rebuild itself. The calls said where the mutations are. They did not say what any of them does. Now the group has an annotated draft assembly, three candidate genes, and a meeting on Thursday. Your job is the sentence that is missing: *this variant falls in the second exon of TA2G00210 and turns codon 112 from glutamine into a stop*. You plan and test, OpenCode implements, and you decide what the evidence supports. Allow about 2 hours.
+In module 6 you tidied the calls from the lab's EMS screen and made the report rebuild itself. The calls said where the mutations are. They did not say what any of them does. Now the group has an annotated draft assembly, three candidate genes, and a meeting on Thursday.
+
+The story carries over; the table does not. These are 38 calls on the new assembly, not the 28 you cleaned in module 6, and no row is shared between the two files. Both sets were simulated for this course, against different coordinates. Do not try to match a variant here to one from module 6, and do not reuse that script: read these files as they come. Your job is the sentence that is missing: *this variant falls in the second exon of TA2G00210 and turns codon 112 from glutamine into a stop*. You plan and test, OpenCode implements, and you decide what the evidence supports. Allow about 2 hours.
 
 | | |
 |---|---|
@@ -43,7 +45,7 @@ Look for "The data are present: 5 chromosomes, 700,000 bp, 197 genes, 38 calls, 
 
 ## Task 1: look at the files, and check them (manual)
 
-Read `annotation.gff3` with `read.delim(..., comment.char = "#")` and count the rows of each `type`. Read `genome.fa` and `calls.tsv`.
+Read `annotation.gff3` with `read.delim(..., header = FALSE, comment.char = "#")` and count the rows of each `type`. Both arguments matter: `comment.char` drops the `##` lines, and without `header = FALSE` R takes the first gene for a row of column names, so you count 196 genes instead of 197. Read `genome.fa` and `calls.tsv`.
 
 Then check three things, because an analysis built on an annotation you have not checked is worth nothing:
 

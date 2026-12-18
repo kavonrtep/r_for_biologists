@@ -10,4 +10,4 @@ git add .
 git commit -m "Start growth analysis"
 ```
 
-The check prints “Eight observations are ready.” If Git asks for your identity, configure your name and email for this project. Read TASKS.md, then save your script and interpretation in this directory. The supplied data are synthetic. Read data/README.md for units and assumptions.
+The check prints “Eight observations are ready.” If Git asks for your identity, configure your name and email for this project. Read TASKS.md, then save your work in this directory: `scripts/explore.R` is a scratch file to try things in, and the finished analysis belongs in `scripts/curves.R`, which you hand in together with `growth.png` and `interpretation.md`. The supplied data are synthetic. Read data/README.md for units and assumptions.

@@ -63,7 +63,7 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 | When | What to do | Time |
 |---|---|---|
 | **Before class** | Read the [Concepts guide](10-genomic-ranges/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
-| **In class** | Clone the `10-variant-annotation` repository and run its setup check; questions on module 9 (10 min). Key ideas with the [slides](10-genomic-ranges/slides.qmd): predict, then discuss (35 min). [Practice exercises](../exercises/interval-checks.qmd) on your own (15 min). [Case study](10-genomic-ranges/case-study.qmd) in pairs (20 min). Discussion: a colleague reports 83% of peaks in promoters — what do you ask to see? (10 min) | 90 min |
+| **In class** | Clone the `10-variant-annotation` repository and run its setup check; questions on module 9 (10 min). Key ideas with the [slides](10-genomic-ranges/slides.qmd): predict, then discuss (25 min). [Practice exercises](../exercises/interval-checks.qmd) on your own (20 min). [Case study](10-genomic-ranges/case-study.qmd) in pairs (25 min). Discussion: a colleague reports 83% of peaks in promoters — what do you ask to see? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/interval-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](10-genomic-ranges/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](10-genomic-ranges/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## A first look

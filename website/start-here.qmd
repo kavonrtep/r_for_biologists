@@ -43,7 +43,7 @@ Each module answers one biological question and is organised into the same parts
 ::: {.callout-note}
 ## The course is being expanded
 
-Module 1 already has this structure, and the other modules are being rewritten in the same way. Until a module is rewritten, it has a single lesson page with a shorter explanation. Where that is the case, the lesson page says so and links to the original lecture notes for more detail.
+Modules 1 to 10 have this structure. Modules 11 and 12 are still drafts: each is a single lesson page with a shorter explanation and its practice in the page itself, and it links to the original lecture notes for more detail. They are being expanded in the same way.
 :::
 
 ## Your week
@@ -74,9 +74,10 @@ Each exercise and project task states an **assistance mode**. The modes exist so
 
 | Mode | What you do | What an assistant may do |
 |---|---|---|
-| **Manual** | Everything: design, write, run, debug, explain. | Nothing. R help and the course pages are allowed. |
-| **Tutor** | Write the code and reason it through yourself. | Explain concepts and error messages, give hints. It must not write the solution. |
+| **Manual** | Everything: design, write, run, debug, explain. | Explain an error message, and nothing else. It must not write, fix or suggest code, and must not supply an interpretation. R help and the course pages are always allowed. |
+| **Tutor** | Write the code and reason it through yourself. | Explain concepts and error messages, give hints, answer questions about syntax. It must not write the solution. |
 | **Collaborator** | Specify the task, write the core logic, check every change. | Write selected functions or tests, suggest alternatives. |
+| **Compare** | Write your own implementation first, with the tests that decide whether it is right. | Write a second, independent implementation after yours exists. Your tests judge both. |
 | **Agent** | Define the question, the constraints, the tests and what counts as success. Review and verify everything. | Implement and run multi-file changes within the scope you set. |
 
 Early modules are mostly manual. Agent work increases from [module 7](lessons/07-agentic-development.qmd), which explains how coding agents work, how to supervise them, and what can go wrong. You are always responsible for the correctness of your results. You can complete every task without an AI assistant. The course provides an AI service from e-INFRA CZ, a chat and an API for coding agents that run on Czech academic infrastructure; [register for it](setup/index.qmd#ai-service) at the start of the course. [Assistance modes in detail](reference/review-assistance.qmd)

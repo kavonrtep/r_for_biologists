@@ -84,7 +84,7 @@ Write `report.qmd` ([Quarto reports](concepts.qmd#quarto-reports)) with:
 - a paragraph whose numbers all come from inline R code: the numbers of wells, of excluded wells and of plants, and the change in mean copy number from 14 to 28 days in each accession, rounded with `round()`. Which accession changed least? (An unrounded mean prints with many decimals, such as `1089.88368954531`; how many digits does the measurement justify?)
 - `sessionInfo()` at the end.
 
-Render it with `quarto render report.qmd` and read the result. The report describes the experiment; whether the accessions differ statistically is a question for module 8.
+Render it with `quarto render report.qmd` and read the result. The report describes the experiment; whether the accessions differ statistically is a question for module 8, whose [local practice](../../exercises/statistics-checks.qmd#local-practice) asks you to return to this plant-level table and fit the model.
 
 ## Task 7: prove it works for someone else (manual)
 

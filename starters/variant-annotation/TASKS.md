@@ -2,7 +2,7 @@
 
 The full wording, with what each step is for and how much help to use, is on the course website: *Module 10 · Assignment*. This is the short version.
 
-1. **Look at the files first.** Count the genes, the exons and the calls. Check that every call's reference base matches the assembly, and that every gene's coding sequence starts with ATG and ends with a stop. Write down what you found. **Manual.**
+1. **Look at the files first.** Count the genes, the exons and the calls. Check that every call's reference base matches the assembly, and that the coding sequence of at least five genes, one on each strand, starts with ATG, ends with a stop, divides by three and has no stop in the middle. Write down what you found. **Manual.**
 2. **Place one variant by hand.** Take the first coding variant in `m01`, find its gene and exons in `annotation.gff3` with a text editor, and work out the codon and the amino-acid change on paper. Keep the working: it is the test for task 3. **Manual.**
 3. **Build the annotation.** With an assistant, write `R/annotate.R` with a function that takes the calls and the annotation and returns, for each variant, its gene, its region (coding, UTR, intron, promoter, intergenic) and its distance to the nearest gene. Add your own rules to `AGENTS.md` first. **Agent-assisted.**
 4. **Test it against your hand-worked case.** Write `tests/test-annotate.R` with `stopifnot()`, including the variant from task 2 and at least one minus-strand gene. **Manual.**

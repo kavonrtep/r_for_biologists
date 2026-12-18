@@ -7,13 +7,19 @@ description: Demonstrate a tested result and explain how a changed assumption af
   it.
 minutes: 30
 prerequisites:
-- shiny
+- reproducible-projects
 objectives:
   - Write a specification with inputs, outputs, and an independently checkable result.
   - Reproduce a result from a README and trace it to an input observation.
   - Predict the effect of a changed assumption and verify it during a practice defense.
 status: draft
 ---
+
+::: {.callout-note}
+## Planning starts in week 6; the defense is the final session
+
+This page covers the whole capstone, and you use it twice. **From week 6** you need the first section: choose a question and write a specification you can check. The [milestones](#milestones) say what to have ready each week. **In the final session** you need the last section: the practice defense. You do not need the later modules to start — module 6 is enough to write a specification, and the analysis itself can use whatever the question needs.
+:::
 
 Choose an analysis question and write an input contract and acceptance test before delegating any implementation. Keep the final explanation and scientific judgment your own. [Assistance modes and review](../reference/review-assistance.qmd)
 
@@ -56,6 +62,23 @@ Explain both denominators without running R. Modify the input so that both calcu
 ## Review the reasoning
 
 Ask a collaborator to suggest an edge case. Predict the expected answer yourself, then run it. Record whether the result changed your specification.
+
+## Milestones
+
+The capstone is 20 hours spread over the second half of the course, not a block of work at the end. Bring the week's evidence to class; each is small, and each is something a reviewer could look at.
+
+| Week | Evidence of progress |
+|---:|---|
+| 6 | A question and a dataset chosen, and a first specification written. |
+| 7 | One independent test of an expected result, and a plan for the implementation. |
+| 8 | Scope and scientific approach agreed with the instructor. |
+| 9 | Import working, and one result you have verified by hand. |
+| 10 | The main analysis complete. |
+| 11 | A peer reproduces your result from a fresh copy. |
+| 12 | The report finished and the defense rehearsed. |
+| 13 | Present, explain, and change one assumption live. |
+
+If a week slips, say so at the next class rather than catching up silently: the point of the milestones is that a problem with the question or the data is found in week 8 and not in week 12.
 
 ## Choose a question
 

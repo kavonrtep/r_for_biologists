@@ -186,7 +186,22 @@ c(t_bonferroni  = sum(p.adjust(p_t, "bonferroni") < 0.05),
   lm_fdr5 = sum(results$fdr_lm < 0.05))
 ```
 
-At a false discovery rate of 5%, the t-tests find 105 genes and the model with the batch 131. Bonferroni, which guards against even one false positive, keeps only 36 and 49. The batch did not create false heat genes here; it **hid** real ones, by adding variation that the t-test treats as noise. (Because the data are simulated, we know which genes truly respond: each list contains about 5 false positives, so the extra 26 genes of the model are real responders.)
+At a false discovery rate of 5%, the t-tests find 105 genes and the model with the batch 131. Bonferroni, which guards against even one false positive, keeps only 36 and 49.
+
+**Predict:** 131 − 105 = 26. Are those 26 genes a subset of the model's list that the t-test missed, or is something else going on? Compare the lists rather than the counts:
+
+```{webr}
+t_genes  <- results$gene_id[results$fdr_t  < 0.05]
+lm_genes <- results$gene_id[results$fdr_lm < 0.05]
+c(both = length(intersect(t_genes, lm_genes)),
+  only_t = length(setdiff(t_genes, lm_genes)),
+  only_lm = length(setdiff(lm_genes, t_genes)),
+  neither = nrow(results) - length(union(t_genes, lm_genes)))
+```
+
+The difference of 26 is a **net** change. The model gains 33 genes and loses 7; 98 are on both lists. A difference of counts never tells you which genes moved, and two analyses that found 131 genes each could still disagree about most of them.
+
+Why does the model find more? Because the batch is a known technical factor that adds variation the t-test has to treat as noise, which widens its confidence intervals and hides real changes. That is an argument from the design, not from the counts. Neither list is the truth: at a 5% false discovery rate, roughly 5% of each list is expected to be wrong, and you cannot tell which rows those are. The 7 genes that only the t-test finds are the honest reminder — some of them will be among its false positives, and some may be real changes that the smaller model happened to rank just below the line.
 
 ```{webr}
 stopifnot(nrow(results) == 2000, !anyDuplicated(results$gene_id))

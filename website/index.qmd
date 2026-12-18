@@ -84,4 +84,8 @@ Take these after the core modules, or earlier when your capstone needs them. The
 
 ## Projects you will build
 
-You will download two longitudinal projects and develop them over several modules: a [bacterial growth analysis](projects/bacterial-growth.qmd) that grows into a Quarto report, and an [assembly statistics project](projects/assembly-qc.qmd) that becomes an R package and a Shiny app. All [projects](projects/index.qmd) run offline on your own computer.
+There are two kinds of practical work, and only one of them is handed in.
+
+**Each week's assignment** lives in your own Git repository on the course server, named for its module, such as `04-cold-expression`. It already contains the starter files. You clone it, work in it, and hand in with `git push` before the deadline. The module's assignment page says what to hand in and when to stop. This is the work that is assessed.
+
+**Downloadable projects** are the same starters packaged as a ZIP so that you can work offline on your own computer, with no server and no hand-in. Two of them run through several modules: a [bacterial growth analysis](projects/bacterial-growth.qmd) that grows into a Quarto report, and an [assembly statistics project](projects/assembly-qc.qmd) that becomes an R package and a Shiny app. Use them for practice and revision. The full list is on the [projects](projects/index.qmd) page.

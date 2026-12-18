@@ -6,12 +6,15 @@ title: Ask for help and verify changes
 
 | Mode | With an assistant | With your own notes, R help, or a peer |
 |---|---|---|
-| Manual | Complete the task independently. | Predict, run, and explain the result yourself. Use the references allowed by the task. |
+| Manual | Complete the task independently. An assistant may explain an error message and nothing more: it must not write, fix or suggest code, and must not supply an interpretation. | Predict, run, and explain the result yourself. Use the references allowed by the task. |
 | Tutor | Show what you tried and ask for a hint or an explanation. | Trace the expression line by line and use the worked example or help page to check one step at a time. |
 | Collaborator | Ask for help with a specific function, test, or review question. | Write the smallest experiment that answers the review question, or give the specification and test to a peer. |
 | Agent | Agree on the files to edit and the checks to run before delegating a scoped change. | Implement the change in small steps and review the diff against the same tests. |
+| Compare | Write your own implementation and its tests first. Only then may an assistant write a second, independent implementation; your tests decide which is right, and you explain any difference. | Ask a peer for a second implementation, or write one yourself with a different method, and run both against the same tests. |
 
 For example, if a threshold test returns 2 where you expected 1, start by checking the input values and the treatment of equality. In tutor mode you can ask, “Which of these readings is exactly on the cutoff, and which comparison would exclude it?” If you use R help instead, inspect examples for `>` and `>=`, run both comparisons on your input, and explain the result before changing any code.
+
+Where a task names a mode, that mode governs. The allowance in Manual mode is deliberately narrow: being stuck on what `object of type 'closure' is not subsettable` means should not cost you an evening, but working out what to do about it is the exercise.
 
 ## Give a helper one change to review
 

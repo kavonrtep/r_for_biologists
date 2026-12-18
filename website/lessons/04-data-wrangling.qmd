@@ -17,7 +17,7 @@ objectives:
 status: review
 ---
 
-**Which plants were measured at which visit, and does joining to metadata change the row count?** Real data arrive in several tables, laid out for typing rather than for analysis: a field sheet with one column per visit, a plant list, a table of genotypes. This module shows how to bring them into one **tidy** table with the tidyverse, and how to make sure that every measurement stays attached to the right plant, exactly once. By the end you will compare how drought affects four *Arabidopsis* genotypes, from three raw tables to a plot of every plant.
+**Which accession carries which allele, and does joining to the annotation change the row count?** Real data arrive in several tables, laid out for typing rather than for analysis: a genotyping sheet with one column per marker, an accession list, a table of SNP annotation. This module shows how to bring them into one **tidy** table with the tidyverse, and how to make sure that every measurement stays attached to the right sample, exactly once. By the end you will say which SNP goes with low expression of *CYPT*, from three raw tables to a plot of the accessions behind every mean.
 
 You need [module 3](03-functions-testing.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
