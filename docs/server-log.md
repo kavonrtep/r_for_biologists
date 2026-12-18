@@ -29,7 +29,7 @@ Then create the student accounts and assignment repositories as in [vps-requirem
 |---|---|---|
 | Instance | Debian 13 (trixie) cloud image, 32 vCPU, 61 GiB RAM, one 160 GB root disk | OpenStack web interface (manual) |
 | System packages | Full upgrade; git, curl, ca-certificates, unzip, zip, at | `provision-server.sh` step 1 |
-| Docker | docker.io 26.1.5, docker-compose 2.26.1, containerd; no containers. Not used by the course | Unknown, before the course setup (see 17 Dec 19:37) |
+| Docker | Removed 18 December 2026 (installed before the course setup, not by the instructor, never used) | `provision-server.sh` step 1 removes it |
 | Miniforge | 26.9.4-2 in `/opt/miniforge` (conda 26.9.4, mamba 2.9.0) | `install-course-environments.sh` |
 | R environments | `r-course` (236 packages), `r-course-bioc` (298 packages), as in `classroom/locks/` | `install-course-environments.sh` |
 | Quarto | 1.11.9 (Debian package) | `install-course-environments.sh --quarto 1.11.9` |
@@ -37,7 +37,7 @@ Then create the student accounts and assignment repositories as in [vps-requirem
 | Accounts | `debian` (image default, sudo, fallback only); `petr` (instructor, sudo, staff group); `rtest01` (test student) | image; `add-staff-account.sh`; `create-student-accounts.sh` |
 | Staff group | `r-course-staff`: petr; sudo rule `/etc/sudoers.d/r-course-petr` | `add-staff-account.sh` |
 | Keys and bundles | `/root/r-course-keys/` (rtest01 bundle and passphrase) | `create-student-accounts.sh` |
-| Repository checkout | `/srv/r-course/course`, at 1736cc9 | `git clone` (first step of a rebuild) |
+| Repository checkout | `/srv/r-course/course`, at f6b9a7c; owned by root, so use `sudo git -C /srv/r-course/course pull` | `git clone` (first step of a rebuild) |
 
 ## Log
 
@@ -45,7 +45,7 @@ Times are UTC (the server clock). Entries before 18 December were reconstructed 
 
 ### 17 December 2026
 
-- **Before 19:38, unknown.** `apt-get install -y -qq docker.io docker-compose git`, run as `debian` (apt history, 19:37). This was before the first course login, probably while the instance was being tried out. Nothing uses it.
+- **Before 19:38, not the instructor and not Claude.** `apt-get install -y -qq docker.io docker-compose git`, run as `debian` (apt history, 19:37). This was before the first course login, probably while the instance was being tried out. Nothing uses it.
 - **19:38, Claude.** First login: read the system, SSH settings and disk. No changes. Recorded in [student-environment-pilot.md](student-environment-pilot.md#classroom-server).
 - **19:43, Claude.** `apt-get update; apt-get full-upgrade` (121 packages, kernel 6.12.41 → 6.12.122); `apt-get install git curl ca-certificates unzip zip at`; `git clone https://github.com/kavonrtep/r_for_biologists.git /root/r_for_biologists`. Now `provision-server.sh` step 1.
 - **19:45, Claude.** `systemctl reboot` for the new kernel.
@@ -61,3 +61,4 @@ Times are UTC (the server clock). Entries before 18 December were reconstructed 
 - **16:30, Claude.** Read-only audit of the server against this log; exported the environment lock files to `classroom/locks/`.
 - **16:23, Claude.** `git clone https://github.com/kavonrtep/r_for_biologists.git /srv/r-course/course` (at 1736cc9). From it: `./classroom/add-staff-account.sh --sudo --name "Petr Novák" petr /tmp/petr.pub` with the instructor's own SSH public key (the same key as the `debian` login). Created the account `petr`, the group `r-course-staff` and `/etc/sudoers.d/r-course-petr`. Checked as `petr`: key login, passwordless sudo, `r-course` active in the terminal, Positron settings present, other homes not readable.
 - **16:25, Claude.** `rm -rf /root/r_for_biologists`, the old checkout (no local changes), replaced by `/srv/r-course/course`. `/root/install.log`, `/root/install2.log`, `/root/students-test.txt` and `/root/r-course-keys/` are kept.
+- **16:40–16:42, Claude.** `git pull` (to f6b9a7c), then `./classroom/provision-server.sh --system-only`. The instructor confirmed that Docker was not theirs, so step 1 now removes it: purged docker.io, docker-cli, docker-compose, docker-buildx, containerd, runc, tini and criu, then by autoremove the libraries only they used (libnl-3, libnftables1, libjansson4, libcompel1, libnet1, libprotobuf32, python3-protobuf, python3-pycriu); deleted `/var/lib/docker` and the `docker` group. No other packages changed; no reboot needed. Two script bugs found on the way and fixed in the same commits: a false SSH warning, and a stop on rerun once Docker was gone. Second run: clean.
