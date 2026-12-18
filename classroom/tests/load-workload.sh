@@ -30,4 +30,4 @@ stopifnot(length(unique(cl)) > 1)
 R
 t_all=$((SECONDS - t0))
 peak=$(cat "/sys/fs/cgroup/user.slice/user-$(id -u).slice/memory.peak" 2>/dev/null || echo 0)
-echo "RESULT $USER peak_MiB=$((peak / 1048576)) render_s=$t_render base_s=$t_base total_s=$t_all"
+echo "RESULT $USER threads=${OPENBLAS_NUM_THREADS:-unset} peak_MiB=$((peak / 1048576)) render_s=$t_render base_s=$t_base total_s=$t_all"

@@ -4,7 +4,7 @@
 # Usage (as root, from a checkout of the course repository in /srv/r-course/course):
 #   ./classroom/provision-server.sh [--system-only]
 #
-# --system-only runs steps 1-3 only, for system changes on a running server without
+# --system-only runs steps 1-3b only, for system changes on a running server without
 # rebuilding the R environments.
 #
 # Steps, each safe to repeat:
@@ -13,9 +13,12 @@
 #      (at schedules the deadline record of collect-assignment.sh; tmux keeps a terminal
 #      session alive after a disconnection; acl gives the instructor access to pushes); remove Docker, which
 #      the course does not use (it was found on the first server, origin unknown);
-#   2. checks that SSH accepts keys only and allows TCP forwarding (changes nothing);
+#   2. lets many students connect at once (sshd MaxStartups), checks that SSH accepts keys
+#      only and allows TCP forwarding, and limits R's maths library to 2 threads per
+#      process (OPENBLAS_NUM_THREADS, OMP_NUM_THREADS);
 #   3. creates the staff group r-course-staff and /srv/r-course/git for hand-ins, and lets
-#      Git use repositories there that belong to other users (safe.directory);
+#      Git use repositories there that belong to other users (safe.directory); sets the
+#      per-user memory, CPU and process limits (set-user-limits.sh);
 #   4. installs Miniforge, the two course R environments exactly as recorded in
 #      classroom/locks/, and Quarto (install-course-environments.sh --locked);
 #   5. installs the pinned OpenCode and the course configuration (install-opencode.sh).
@@ -45,11 +48,31 @@ if [[ -n "$installed" ]]; then
   if getent group docker >/dev/null; then groupdel docker; fi
 fi
 
-step "2. SSH settings"
+step "2. SSH and session settings"
+# A whole class connecting at once: by default sshd starts refusing connections when more
+# than 10 are still logging in (load test, 18 December 2026). Positron opens several.
+printf '%s\n' '# Written by classroom/provision-server.sh: many students connect at the start of a class.' \
+  'MaxStartups 100:30:300' > /etc/ssh/sshd_config.d/50-r-course.conf
+chmod 644 /etc/ssh/sshd_config.d/50-r-course.conf
+sshd -t
+systemctl reload ssh
 sshd_settings=$(sshd -T)
-grep -E '^(passwordauthentication|pubkeyauthentication|allowtcpforwarding) ' <<<"$sshd_settings"
+grep -E '^(passwordauthentication|pubkeyauthentication|allowtcpforwarding|maxstartups) ' <<<"$sshd_settings"
 grep -qx 'passwordauthentication no' <<<"$sshd_settings" || echo "WARNING: password logins are allowed; set PasswordAuthentication no" >&2
 grep -qx 'allowtcpforwarding yes' <<<"$sshd_settings" || echo "WARNING: Positron needs AllowTcpForwarding yes" >&2
+# R's OpenBLAS starts one thread per core in every R process; 20 students running a PCA at
+# once then made 640 threads fight for 32 cores and a 2-second analysis took 80 seconds.
+# /etc/environment reaches SSH logins and so Positron's R; profile.d reaches other shells.
+for var in OPENBLAS_NUM_THREADS OMP_NUM_THREADS; do
+  if grep -q "^$var=" /etc/environment; then
+    sed -i "s/^$var=.*/$var=2/" /etc/environment
+  else
+    echo "$var=2" >> /etc/environment
+  fi
+done
+printf '%s\n' '# Written by classroom/provision-server.sh: two maths threads per R process' \
+  'export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2' > /etc/profile.d/r-course-threads.sh
+grep -E '^(OPENBLAS|OMP)_NUM_THREADS=' /etc/environment
 
 step "3. Staff group and hand-in directory"
 getent group r-course-staff >/dev/null || groupadd r-course-staff
@@ -60,6 +83,9 @@ install -d -m 755 /srv/r-course /srv/r-course/git
 for dir in '/srv/r-course/git/*' /srv/r-course/course; do
   git config --system --get-all safe.directory | grep -qxF "$dir" || git config --system --add safe.directory "$dir"
 done
+
+step "3b. Per-user limits"
+"$HERE/set-user-limits.sh"
 
 if [[ $SYSTEM_ONLY -eq 1 ]]; then
   [[ -f /var/run/reboot-required ]] && echo "A reboot is required: systemctl reboot"
