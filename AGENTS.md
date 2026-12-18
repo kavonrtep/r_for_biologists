@@ -23,6 +23,10 @@ Claude Code hooks in `.claude/settings.json` do three things:
 
 The `course-module` skill in `.claude/skills/` describes how to build a module.
 
+## Classroom server
+
+Change the classroom server only by running scripts from `classroom/` in its checkout (`/srv/r-course/course`), and add an entry for every change to [the server log](docs/server-log.md). If a change needs a command that no script contains, add it to a script first. After changing an R environment on the server, export its lock file to `classroom/locks/`.
+
 ## Authoring conventions
 
 Design each module from the module contract in PRD section 6.3 and its concept list in [the concept inventory](docs/concept-inventory.md). Read the legacy lectures and assignments listed there (read-only). Cover every concept they teach, at the same depth or deeper. Write the Concepts guide for a student learning alone: explain what, why, when and how each concept fails, with small runnable examples. Keep audit-style reasoning for the case study and exercises. Label concepts as write, read or aware, and choose manual or agent-assisted practice according to the PRD. Rewrite legacy prose, examples and data rather than copying them, but do not drop legacy topics without recording the reason in the inventory.

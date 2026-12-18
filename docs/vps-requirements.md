@@ -24,16 +24,16 @@ The university OpenStack does not allow API access, so the instance is created b
 4. **Key pair:** the instructor's public SSH key, for the first login as the image's default user (`debian` or `ubuntu`).
 5. **Security group:** allow incoming TCP 22 (the server accepts keys only). No other incoming ports: Shiny previews use SSH port forwarding. The course server is reachable only from the university network; students connect from home through the university VPN (decided 17 December 2026; instructions on the [university IT wiki](https://wiki.jcu.cz/VPN)).
 6. **Floating IP:** associate one, and ask for a DNS name if the university provides it. Use this name for `--host` when creating the student bundles.
-7. Log in with `ssh debian@SERVER-NAME`, clone this repository, and continue with [Prepare the server](#prepare-the-server).
+7. Log in with `ssh debian@SERVER-NAME`, clone this repository into `/srv/r-course/course` (`sudo git clone https://github.com/kavonrtep/r_for_biologists.git /srv/r-course/course`), and continue with [Prepare the server](#prepare-the-server).
 
 Record the image, flavour, disk layout, IP address and DNS name in the [classroom pilot](student-environment-pilot.md).
 
 ## Prepare the server
 
-Run these steps as root from a checkout of this repository.
+Run these steps as root from the checkout in `/srv/r-course/course`. Steps 1, 2 and 4 are done in one run by `./classroom/provision-server.sh`, which installs the exact package versions recorded in `classroom/locks/`. Record every change you make on the server in the [server log](server-log.md).
 
 1. **SSH.** Confirm that `/etc/ssh/sshd_config` has `PasswordAuthentication no` and `PubkeyAuthentication yes`. Keep `AllowTcpForwarding yes` (the default): Positron needs it, and students use it to preview Shiny apps.
-2. **Course software.** Run `./classroom/install-course-environments.sh --quarto 1.11.9`. It installs Miniforge in `/opt/miniforge`, creates the `r-course` and `r-course-bioc` environments from `website/assets/environments/`, and installs Quarto. It also writes `/opt/miniforge/etc/r-course-shell.sh`, which the account script adds to each student's `~/.bashrc` so that their terminals start with `r-course` active. Other accounts are not changed. Rerun it after changing the environment files.
+2. **Course software.** Run `./classroom/install-course-environments.sh --locked --quarto 1.11.9`. It installs Miniforge 26.9.4-2 in `/opt/miniforge`, creates the `r-course` and `r-course-bioc` environments with the exact packages in `classroom/locks/` (without `--locked`, the newest versions allowed by `website/assets/environments/`), and installs Quarto. It also writes `/opt/miniforge/etc/r-course-shell.sh`, which the account script adds to each student's `~/.bashrc` so that their terminals start with `r-course` active. Other accounts are not changed. Rerun it without `--locked` after changing the environment files, then export new lock files.
 3. **Accounts and keys.** Write the account names, one per line, in `students.txt`, then run:
 
    ```bash
@@ -41,27 +41,18 @@ Run these steps as root from a checkout of this repository.
    ```
 
    For each student it creates a locked-password account with a private home, an ed25519 key pair with a random passphrase, the `authorized_keys` entry, and Positron settings that list the two course R installations. It writes one ZIP per student and `passphrases.tsv`. Each ZIP contains the private key, `connection.txt`, the server's host key, the client setup scripts and a README. Run it again with new names to add students. Use `--force` to issue a new key for a student who lost theirs; the old key stops working and keys the student added themselves are kept.
-4. **Coding agent.** Install one pinned version of OpenCode for all users (OpenCode 1.x; version 2 reads the same configuration), then the course configuration. The release binaries are on GitHub under `anomalyco/opencode` (formerly `sst/opencode`); compare the SHA-256 with the digest shown on the release page:
-
-   ```bash
-   V=1.19.6
-   curl -fsSLO https://github.com/anomalyco/opencode/releases/download/v$V/opencode-linux-x64.tar.gz
-   sha256sum opencode-linux-x64.tar.gz
-   tar -xzf opencode-linux-x64.tar.gz
-   install -D -m 755 opencode /opt/opencode/$V/opencode
-   ln -sfn /opt/opencode/$V/opencode /usr/local/bin/opencode
-   install -D -m 644 classroom/opencode/opencode.json /etc/opencode/opencode.json
-   ```
+4. **Coding agent.** Run `./classroom/install-opencode.sh`. It installs one pinned OpenCode release for all users (1.19.6, the SHA-256 is checked against the digest in the script; the release binaries are on GitHub under `anomalyco/opencode`, formerly `sst/opencode`) and the course configuration as `/etc/opencode/opencode.json`.
 
    OpenCode reads `/etc/opencode/opencode.json` for every user without further setup. Until a student has saved `~/.e-infra-key`, `opencode` refuses to start with "bad file reference". It defines the e-INFRA provider with CERIT's model aliases (`coder` by default), reads each student's key from `~/.e-infra-key`, and sets the permission rules that module 7 teaches: ask before edits and commands, allow read-only Git, refuse commits, pushes, recursive deletes and reading keys; the Plan agent cannot edit. Turn off automatic updates; recheck the model names in the [CERIT list](https://docs.cerit.io/en/docs/ai-as-a-service/llm-models) each term.
-5. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
+5. **Instructor accounts.** For each instructor, copy their SSH public key to the server and run `./classroom/add-staff-account.sh --sudo --name "Full Name" ACCOUNT KEY.pub`. The account logs in with that key only, belongs to `r-course-staff` and, with `--sudo`, may use `sudo` without a password. Leave the image's default user only as a fallback login.
+6. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
 6. **Check one account** before the class, from a Windows computer in the classroom and from a Linux computer, by following the student steps on the [setup page](../website/setup/index.qmd).
 
 ## Assignment repositories
 
 Each assignment is handed in through a private Git repository per student on the server ([decision](decisions/0003-assignment-hand-in.md)).
 
-1. Add every instructor account to the staff group: `sudo usermod -aG r-course-staff INSTRUCTOR` (the first run of the script below creates the group). Log out and in again.
+1. Instructor accounts made with `add-staff-account.sh` are already in the staff group `r-course-staff`. Add any other instructor with `sudo usermod -aG r-course-staff INSTRUCTOR`, then log out and in again.
 2. Before an assignment, create the repositories from its starter:
 
    ```bash
