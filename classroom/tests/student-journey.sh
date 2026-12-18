@@ -49,7 +49,7 @@ for r in $REPOS; do
   check "clone $r and run its setup check" as "$A" "rm -rf ~/$r && git clone -q $GIT/$A/$r.git ~/$r && cd ~/$r && if [ -f scripts/check_setup.R ]; then Rscript scripts/check_setup.R; fi"
 done
 check "render a Quarto report in 01-growth" as "$A" "cd ~/01-growth && cp $REPO/docs/pilot-report.qmd report-test.qmd && quarto render report-test.qmd --quiet && test -s report-test.html && rm -rf report-test*"
-check "commit and push to 01-growth" as "$A" 'cd ~/01-growth && echo "Test hand-in" > interpretation.md && git add interpretation.md && git -c user.name="Test Student" -c user.email=test@invalid commit -qm "Hand in a test interpretation" && git push -q'
+check "commit and push to 01-growth" as "$A" 'cd ~/01-growth && echo "Test hand-in $(date +%s)" > interpretation.md && git add interpretation.md && git -c user.name="Test Student" -c user.email=test@invalid commit -qm "Hand in a test interpretation" && git push -q'
 
 echo "== Instructor steps as $STAFF"
 tmp=$(mktemp -d); chmod 755 "$tmp"; printf '%s\n%s\n' "$A" "$B" > "$tmp/students.txt"

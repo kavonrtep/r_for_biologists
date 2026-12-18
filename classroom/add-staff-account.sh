@@ -14,6 +14,7 @@
 #     (/etc/sudoers.d/r-course-ACCOUNT, checked with visudo);
 #   - gets the same Positron settings and terminal start-up as a student, so the
 #     instructor sees what students see;
+#   - may use Git in the student repositories (safe.directory in ~/.gitconfig);
 #   - is exempt from the per-user limits of set-user-limits.sh.
 # Running it again adds the key if it is new and leaves everything else unchanged.
 # Public keys are not stored in this repository; record whose key was used in
@@ -89,6 +90,13 @@ if [[ $SUDO -eq 1 ]]; then
   visudo -cqf "$rule.tmp" || { rm -f "$rule.tmp"; die "sudoers rule failed visudo"; }
   mv "$rule.tmp" "$rule"
 fi
+# Let Git use the student repositories, which belong to the students ("dubious ownership").
+# Set per account, because the course environment's own git ignores /etc/gitconfig.
+for dir in '/srv/r-course/git/*' /srv/r-course/course; do
+  runuser -u "$user" -- env HOME="$home" git config --global --get-all safe.directory 2>/dev/null | grep -qxF "$dir" ||
+    runuser -u "$user" -- env HOME="$home" git config --global --add safe.directory "$dir"
+done
+
 # Instructors are exempt from the per-user limits of set-user-limits.sh.
 if [[ -f /etc/systemd/system/user-.slice.d/50-r-course.conf ]]; then
   uid=$(id -u "$user")
