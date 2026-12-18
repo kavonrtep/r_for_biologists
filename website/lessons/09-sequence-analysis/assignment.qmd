@@ -1,0 +1,106 @@
+---
+title: "Assignment: design guide RNAs for PDS3"
+subtitle: "Module 9 · Assignment"
+description: "Find every Cas9 site on both strands of a coding sequence, filter the candidates by GC content and by off-targets elsewhere in the genome, use translate() to see which repair errors break the protein, and decide whether your rules would have rejected the guide that edited worst in module 7."
+---
+
+In module 7 you measured how well three guide RNAs edited *PDS3*: g3 worked best at 77.4%, g1 reached 59.7% and g2 managed only 37.9%. Nobody told you where those guides came from. This time you do the design yourself, from the sequence, and then ask whether the rules you applied would have warned you about g2. You plan and test, OpenCode implements the search, and you decide which guides you would order. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `09-guide-design` on the course server. It contains the [Design guide RNAs for PDS3](../../projects/guide-design.qmd) starter, committed as received. |
+| **Assistance** | Tasks 1, 2, 4, 6 and 8: **manual** (the course pages and R help are allowed). Task 3: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 5: **collaborator** (an assistant may write the comparison code; you decide what counts as an answer). Task 7: **tutor** (an assistant may explain Quarto syntax; you write the report). |
+| **You hand in** | `R/find_guides.R`, `tests/test_guides.R`, `scripts/find_guides.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
+
+## How Cas9 chooses its target
+
+Cas9 is a protein that cuts DNA where a short RNA tells it to. The guide RNA carries a 20-base **protospacer** that pairs with one strand of the target. Cas9 only binds if the three bases immediately after the protospacer, on that same strand, are a **PAM**: for the common *Streptococcus pyogenes* Cas9 this is `NGG`, that is any base followed by two Gs. It then cuts both strands between the 17th and 18th base of the protospacer, three bases before the PAM.
+
+Two consequences shape the whole assignment:
+
+- **Both strands carry sites.** A protospacer may lie on either strand. On the plus strand a site looks like `[20 bases]NGG`; a site on the minus strand appears on the plus strand as `CCN[20 bases]`, read backwards.
+- **The cell repairs the cut badly on purpose.** The broken ends are usually rejoined with a small insertion or deletion. If that changes the length by a multiple of three, one or two amino acids are lost and the protein often still works. If it does not, every codon after the cut is misread and a stop codon appears soon after: the protein is truncated and the gene is knocked out. A knockout experiment wants the second outcome.
+
+A guide is also judged on **GC content** (40% to 60% binds reliably; too low and it is unstable, too high and it binds where it should not), on whether it contains `TTTT`, which ends transcription of the guide RNA early, and above all on **off-targets**: places elsewhere in the genome that the guide would also cut.
+
+## The data
+
+The starter holds a **simulated** *PDS3* locus of 3,000 bases, with one uninterrupted coding sequence of 1,200 bases from position 801 to 2000, and a background genome of three scaffolds totalling 120,000 bases. The sequences are invented: the bases were drawn at random with a chosen GC content and the guide sites were planted. A real *PDS3* gene has 14 exons, and real off-target searching uses the whole genome with a scoring model that weights mismatches by their position. Nothing you compute here is a result about *Arabidopsis*; the method is what transfers.
+
+## Get the repository
+
+```bash
+conda activate r-course-bioc
+git clone /srv/r-course/git/ACCOUNT/09-guide-design.git ~/09-guide-design
+cd ~/09-guide-design
+Rscript --vanilla scripts/check_setup.R
+```
+
+Look for "The data are present: PDS3_sim 3000 bp, CDS 801-2000, background 120000 bp." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. The Bioconductor environment must be active, or `library(Biostrings)` fails.
+
+## Task 1: look at the sequence (manual)
+
+Read the locus with `readDNAStringSet()`, cut the coding sequence out with `subseq()` and translate it ([translation](concepts.qmd#reverse-complement-transcription-and-translation)). How many amino acids? Check that the protein starts with M and that its only `*` is the last codon. Compute the GC content of the whole locus and of the coding sequence separately ([composition](concepts.qmd#counting-what-is-in-a-sequence)), and say which denominator you used. Write the four numbers in `notes.md`.
+
+## Task 2: find sites by hand, then write the function (manual)
+
+Take the first 120 bases of the coding sequence and print them. By eye, find every `NGG` on the plus strand and every `CCN` on the plus strand. For one site of each strand write in `notes.md`: the protospacer read 5' to 3' **on its own strand**, its PAM, and the position of the cut in locus coordinates.
+
+Then write `R/find_guides.R` with a function `pam_sites(dna, strand)` that returns a data frame with one row per site: `strand`, `proto_start`, `proto_end`, `pam_start`, `cut_after` (the last base before the cut) and `protospacer`. Write `tests/test_guides.R` first or alongside, checking it against your two hand-worked sites and against a short sequence you invent whose number of sites you know. The tests fail until the function exists.
+
+## Task 3: the candidate table (agent)
+
+Start `opencode` and ask for `scripts/find_guides.R` in steps, following your plan. It should: use `pam_sites()` on both strands; keep only sites whose protospacer lies entirely inside the coding sequence; write every minus-strand protospacer and PAM reverse-complemented, as the guide reads them; add GC content and a `TTTT` flag; and write `results/candidate_guides.csv`.
+
+Review every diff before you accept it ([searching with ambiguity codes](concepts.qmd#searching-for-a-pattern)). Check in particular:
+
+- Are minus-strand protospacers reverse-complemented, or reported in plus-strand letters?
+- Is a site that would run off the end of the coding sequence excluded?
+- Is each protospacer in the table once?
+- Does the script run from a clean session with `Rscript --vanilla scripts/find_guides.R`?
+
+You should find **160 sites**: 77 on the plus strand and 83 on the minus strand. If your number differs, find out why before you go on. In `notes.md`, log your requests, what the agent did, what you checked and what you rejected.
+
+## Task 4: filter the candidates (manual)
+
+Keep the guides with GC between 40% and 60% and without `TTTT`; **107** of the 160 remain. Then search the background genome for each remaining protospacer with `vcountPattern()`, on both strands, with `max.mismatch` of 0, 1 and 3, and add the three counts to the table.
+
+Three guides have a match within one mismatch, and eight within three. In `notes.md`: why is a guide with a near-match elsewhere in the genome a poor choice, even though Cas9 needs a PAM at that site too? And why would searching only one strand of the background be wrong?
+
+## Task 5: does the cut break the protein? (collaborator)
+
+For each remaining guide, delete 1 base and then 3 bases at the cut site, translate the coding sequence again, and record the position of the first stop codon. An assistant may write this function; you decide what it must return and check one guide by hand.
+
+Deleting one base truncates the protein for **every** guide, while deleting three leaves it nearly intact for all but a few. Explain why in `notes.md`, in terms of the reading frame.
+
+Then add the last rule: the cut should fall in the **first third** of the coding sequence, so that even a truncated protein loses its functional domains. How many of the 107 pass every rule? Choose your three best guides and give your reasons.
+
+## Task 6: why did g2 do badly? (manual)
+
+Read `data/raw/guides_tested.csv`. Are all three tested guides among your 160 sites? For each, compute the GC content and the off-target counts, and decide whether your rules would have accepted it. Then compare the verdicts with the editing measured in module 7.
+
+In `notes.md`, write what this comparison does and does not show. How many guides are in it? What else could explain a difference in editing between three guides at different places in a gene? A rule that correctly flags one guide out of three is a hypothesis, not evidence.
+
+## Task 7: report (tutor)
+
+Write `report.qmd`: the question; the data, with the warning that the sequences are simulated; how a guide and its cut site are defined; a table of your three chosen guides; one figure you find useful, for example GC content against cut position with the three tested guides marked; and a paragraph whose numbers come from inline code: sites found, guides left after each filter, and the guides you chose. Render it with `quarto render report.qmd`.
+
+## Task 8: wrap up (manual)
+
+In `README.md`, add the commands that rebuild everything, in order, with the numbers to expect, and an **AI-use statement**: which tool and model you used, for which tasks, and how you checked the results. Commit and push.
+
+## Success criteria
+
+- `Rscript tests/test_guides.R` passes, and its expected values were worked out by hand.
+- `Rscript --vanilla scripts/find_guides.R` runs from a fresh clone and writes the candidate table; it finds 160 sites, and minus-strand protospacers are reverse-complemented.
+- The off-target search covers both strands, and the counts are in the table.
+- `notes.md` explains the reading-frame argument, the choice of three guides, and the limits of the comparison with module 7.
+- The report's numbers come from code, and the README rebuilds everything.
+
+## Going further
+
+- Allow `NAG` as a weak PAM as well. How many more sites appear, and how would you rank a weak-PAM guide against a strong-PAM one?
+- Plot the number of acceptable guides along the coding sequence in 100-base bins. Are there stretches with none? What would you do if a gene's first third had no acceptable guide?
+- Real tools score an off-target by **where** its mismatches are: mismatches in the ten bases next to the PAM (the seed) matter far more than at the far end. Add a seed rule to your filter and see how it changes the counts.
+- A guide that cuts within an exon is useless if the exon is skipped in some transcripts. With a real gene you would check the transcript models; that is module 10.

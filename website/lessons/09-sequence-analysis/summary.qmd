@@ -1,0 +1,140 @@
+---
+title: "Summary: biological sequences in R"
+subtitle: "Module 9 · Summary"
+description: "Cheat sheet of the Biostrings classes and functions from module 9, a checklist for any sequence analysis, messages to recognise, a self-check list and further reading."
+---
+
+## Cheat sheet
+
+The level shows what you must be able to do: [Write]{.level-w} write it yourself, [Read]{.level-r} explain it, [Aware]{.level-a} know it exists.
+
+### Bioconductor
+
+| Code or idea | What it does | Level |
+|---|---|---|
+| `install.packages("BiocManager")`, `BiocManager::install("Biostrings")` | Install a Bioconductor package; they are not on CRAN | [Read]{.level-r} |
+| `BiocManager::version()`, `BiocManager::valid()` | Which release you are on; which packages do not belong to it | [Read]{.level-r} |
+| Release cycle | Two releases a year; packages and annotation of one release belong together | [Read]{.level-r} |
+| `conda activate r-course-bioc` | The course environment that has Biostrings | [Write]{.level-w} |
+
+### Classes and indexing
+
+| Code | What it does | Level |
+|---|---|---|
+| `DNAString(x)`, `RNAString(x)`, `AAString(x)` | One sequence, with its alphabet checked | [Write]{.level-w} |
+| `DNAStringSet(c(a = "ACGT", b = "TTGC"))` | A named collection of sequences | [Write]{.level-w} |
+| `length(x)` | Bases in a `DNAString`; **sequences** in a set | [Write]{.level-w} |
+| `width(set)` | Bases in each sequence of a set | [Write]{.level-w} |
+| `set[1:2]` vs `set[["name"]]` | Subset the set vs take one sequence out of it | [Write]{.level-w} |
+| `subseq(x, start, end)`, `subseq(x, start = -10)` | Cut a region; negative `start` counts from the end | [Write]{.level-w} |
+| `names(set)`, `names(set) <- ...` | The FASTA headers | [Write]{.level-w} |
+| `isS4(x)`, `slotNames(x)`, `methods(class = "DNAString")` | S4 objects: use accessors, not `$` or `@` | [Read]{.level-r} |
+
+### Composition
+
+| Code | What it does | Level |
+|---|---|---|
+| `alphabetFrequency(x, baseOnly = TRUE)` | Counts of A, C, G, T and other | [Write]{.level-w} |
+| `letterFrequency(x, "GC", as.prob = TRUE)` | Counts or proportion of chosen letters; `as.prob` divides by the **full width** | [Write]{.level-w} |
+| `oligonucleotideFrequency(x, width = 3)` | All k-mer counts | [Write]{.level-w} |
+| `letterFrequencyInSlidingView(x, view.width, letters)` | One count per sliding window; `length(x) - view.width + 1` rows | [Write]{.level-w} |
+
+### Transformations
+
+| Code | What it does | Level |
+|---|---|---|
+| `reverseComplement(x)` | The other strand, 5' to 3' | [Write]{.level-w} |
+| `reverse(x)`, `complement(x)` | The parts of it, rarely useful alone | [Read]{.level-r} |
+| `translate(x)` | Protein, reading codons from base 1; warns if the length is not a multiple of 3 | [Write]{.level-w} |
+| `translate(x, if.fuzzy.codon = "solve")` | Translate codons with ambiguity codes where possible, else `X` | [Read]{.level-r} |
+| `GENETIC_CODE`, `getGeneticCode("2")` | The codon table; other tables for mitochondria and others | [Read]{.level-r} |
+
+### Searching
+
+| Code | What it does | Level |
+|---|---|---|
+| `matchPattern(p, x)`, `countPattern(p, x)` | Find or count a pattern in **one** sequence | [Write]{.level-w} |
+| `vmatchPattern(p, set)`, `vcountPattern(p, set)` | The same over a set, one result per sequence | [Write]{.level-w} |
+| `start(hits)`, `end(hits)`, `width(hits)` | Coordinates out of a Views object | [Write]{.level-w} |
+| `max.mismatch = 1` | Allow mismatches; the count includes exact matches | [Write]{.level-w} |
+| `fixed = FALSE` | Let IUPAC codes such as `N` match any base, on both sides | [Write]{.level-w} |
+| `IUPAC_CODE_MAP` | What each ambiguity code means | [Read]{.level-r} |
+| Search both strands | Count the pattern **and** its reverse complement | [Write]{.level-w} |
+| `findPalindromes(x, min.armlength, max.looplength)` | Restriction sites and hairpins | [Aware]{.level-a} |
+
+### Files and genomes
+
+| Code | What it does | Level |
+|---|---|---|
+| `readDNAStringSet(path)`, `readAAStringSet(path)` | Read FASTA, gzip included | [Write]{.level-w} |
+| `writeXStringSet(set, path, width = 60)` | Write FASTA with wrapped lines | [Write]{.level-w} |
+| `sub(" .*", "", names(set))` | Keep the identifier from a FASTA header | [Write]{.level-w} |
+| `all(wanted %in% names(set))` | The check that saves hours | [Write]{.level-w} |
+| `readDNAMultipleAlignment()`, `consensusMatrix(aln, as.prob = TRUE)`, `consensusString()` | Multiple alignment, letter frequencies per column, consensus | [Aware]{.level-a} |
+| `pwalign::pairwiseAlignment(a, b, type = "local")`, `score()` | Align two sequences; global, local or overlap | [Read]{.level-r} |
+| `data(BLOSUM62)` | Substitution matrix for proteins; the choice is biological | [Read]{.level-r} |
+| `library(BSgenome.X.Y.Z)`, `seqnames()`, `seqlengths()`, `getSeq()` | A reference genome as a package; extract by coordinates and strand | [Read]{.level-r} |
+| `available.genomes()`, `metadata(genome)` | Which genomes exist; provider, build, release | [Read]{.level-r} |
+| TxDb packages: `genes()`, `transcripts()`, `promoters()` | Gene models for one build, feeding `getSeq()` (module 10) | [Aware]{.level-a} |
+
+### Help
+
+| Code | What it does | Level |
+|---|---|---|
+| `?DNAStringSet`, `methods(class = "DNAStringSet")` | The class and everything that accepts it | [Write]{.level-w} |
+| `showMethods("translate")`, `?"translate,DNAString-method"` | Which classes a generic handles; the page for one of them | [Write]{.level-w} |
+| `vignette(package = "Biostrings")`, `browseVignettes()` | The authors' own tutorials, for your installed version | [Write]{.level-w} |
+
+## A checklist for any sequence analysis
+
+1. **Names.** Do the sequence names match the coordinate table? Check with `all(... %in% ...)`, do not assume.
+2. **Strand.** Is the search run on both strands? Are minus-strand results reverse-complemented before being reported or plotted?
+3. **Coordinates.** Biostrings counts from 1 and includes both ends; BED counts from 0 and excludes the end.
+4. **Denominator.** Does a composition fraction divide by the full width or by the known bases? Say which.
+5. **Frame.** Is a translated sequence a multiple of three, and did you trim deliberately rather than let a warning do it?
+6. **Provenance.** Which genome build, which annotation release, which Bioconductor version. Put them in the report.
+7. **A null.** Would random positions give the same picture? One extra line of code rules out whole classes of mistake.
+
+## Messages and what they mean
+
+| Message | What happened | What to do |
+|---|---|---|
+| `key 88 (char 'X') not in lookup table` | A letter that is not in the alphabet, often from a protein read as DNA or a stray character in a file | Check the alphabet and the file; `X` is valid in an `AAString`, not in a `DNAString` |
+| `'allow.nonnarrowing' is FALSE and the supplied end (25) is > refwidth` | `subseq()` asked for positions past the end of the sequence | Clip the window to the sequence, or drop features too near the end |
+| `last 2 bases were ignored` (warning) | `translate()` on a length that is not a multiple of three | Trim with `subseq(x, 1, 3 * (length(x) %/% 3))` yourself |
+| `not a base at pos 4` | `translate()` met an ambiguity code | Decide: `if.fuzzy.codon = "solve"`, or exclude the sequence |
+| `$ operator not defined for this S4 class`, or a silent `NULL` | Reading a Bioconductor object like a list | Use the accessor: `width()`, `names()`, `start()` |
+| `there is no package called 'Biostrings'` | CRAN install, or the wrong conda environment | `conda activate r-course-bioc`, or `BiocManager::install()` |
+| `subscript contains invalid names` | A name used to index a set does not exist | The name-repair step was skipped or wrong |
+| A search returns zero hits that should exist | Almost always the strand, or a name mismatch, or literal `N` without `fixed = FALSE` | Work through the checklist above, in that order |
+
+## Can you…?
+
+- [ ] Install a Bioconductor package and say why `install.packages()` does not work. ([Concepts](concepts.qmd#bioconductor))
+- [ ] Build a `DNAString` and a `DNAStringSet`, and say what `length()` and `width()` return for each. ([Concepts](concepts.qmd#a-sequence-is-an-object-not-a-string))
+- [ ] Take one sequence out of a set, and a region out of a sequence. ([Concepts](concepts.qmd#a-sequence-is-an-object-not-a-string))
+- [ ] Compute GC content and say which denominator you used. ([Concepts](concepts.qmd#counting-what-is-in-a-sequence))
+- [ ] Count k-mers, and measure a composition along a sequence in sliding windows. ([Concepts](concepts.qmd#counting-what-is-in-a-sequence))
+- [ ] Reverse-complement, and explain why `reverse()` alone is wrong. ([Concepts](concepts.qmd#reverse-complement-transcription-and-translation))
+- [ ] Translate in the right frame, and explain what a frameshift does to a protein. ([Concepts](concepts.qmd#reverse-complement-transcription-and-translation))
+- [ ] Search for a pattern on both strands, with mismatches and with ambiguity codes. ([Concepts](concepts.qmd#searching-for-a-pattern))
+- [ ] Get the positions of matches out of a Views object. ([Concepts](concepts.qmd#searching-for-a-pattern))
+- [ ] Read and write FASTA, and repair sequence names that do not match a coordinate table. ([Concepts](concepts.qmd#fasta-files), [Case study](case-study.qmd))
+- [ ] Extract a window around a feature in the feature's own orientation. ([Case study](case-study.qmd))
+- [ ] Say what a pairwise alignment does, and why a BLOSUM matrix exists. ([Concepts](concepts.qmd#aligning-two-sequences))
+- [ ] Say what a BSgenome package holds and why the build matters. ([Concepts](concepts.qmd#reference-genomes))
+- [ ] Use an accessor instead of `$` or `@`, and find the right help page for a generic. ([Concepts](concepts.qmd#s4-objects-why-does-not-work), [help](concepts.qmd#finding-help))
+- [ ] Name the four faults to look for in sequence code written by an assistant. ([Concepts](concepts.qmd#sequence-work-with-an-assistant))
+
+## Further reading
+
+- The [Biostrings vignettes](https://bioconductor.org/packages/release/bioc/html/Biostrings.html), especially *A short presentation of the basic classes* and *Pairwise Sequence Alignments*. The reference for your installed version.
+- The [Bioconductor course materials](https://bioconductor.org/help/course-materials/), and the *Introduction to Bioconductor* workflows.
+- Pagès et al., the Biostrings reference manual, for the full list of what each generic accepts.
+- Doench et al. (2016), [Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9](https://doi.org/10.1038/nbt.3437), *Nature Biotechnology* 34: 184–191. What a real guide-scoring model weighs, beyond the rules in the assignment.
+- Deaton and Bird (2011), [CpG islands and the regulation of transcription](https://doi.org/10.1101/gad.2037511), *Genes & Development* 25: 1010–1022. Why GC content around a transcription start site is worth measuring.
+- Lawrence et al. (2013), [Software for computing and annotating genomic ranges](https://doi.org/10.1371/journal.pcbi.1003118), *PLoS Computational Biology* 9: e1003118. The design behind Biostrings, GenomicRanges and the rest; module 10 continues here.
+
+## Sources
+
+This module was rewritten for this course. It covers the original course's lecture *Biostrings and BSgenome* (sequence classes, subsetting, composition and sliding windows, pattern matching with mismatches and ambiguity codes, reverse complement and translation, FASTA input and output, multiple alignments and consensus, palindromes, pairwise alignment, BSgenome and `getSeq`) and its Biostrings exercise, and adds the strand, name and denominator audits, the guide-design work and the assistant checklist ([original lectures](../../reference/original-lessons.qmd)). The genomes, the TSS tables, the *PDS3* locus and the background genome are simulated for teaching; how they were made is recorded in the course repository (`data-raw/module-09/`).

@@ -1,0 +1,458 @@
+---
+title: "Concepts: biological sequences in R"
+subtitle: "Module 9 · Concepts guide"
+description: "Work with DNA, RNA and protein sequences in Bioconductor: build and index DNAString objects, read and write FASTA, count bases, k-mers and sliding windows, search for patterns with mismatches and ambiguity codes, reverse-complement and translate, align two sequences, and understand the S4 objects and reference genomes the rest of Bioconductor is built on."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [Biostrings]
+  repos: [https://bioc.r-universe.dev]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+A DNA sequence is a string of letters, and R can store it in a character vector. For a handful of primers that is enough. For a chromosome, a set of 30,000 promoters or a protein database it is not: you need to reverse-complement, translate, search with mismatches, count k-mers and extract windows, on objects that may be hundreds of megabytes. **Biostrings** gives you classes and functions that do all of that, and it is the foundation that the rest of Bioconductor's genomics packages are built on. This guide teaches those classes and the operations you will use for the rest of the course. Allow about an hour.
+
+Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session.
+
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+
+::: {.callout-note}
+## The first code box takes a while
+
+Biostrings is a large package, and the browser downloads and compiles it the first time. The first box below may need half a minute; after that everything is fast. On the course server the package is already installed, and `library(Biostrings)` is immediate.
+:::
+
+## Bioconductor
+
+[Read]{.level-r}
+
+**What.** [Bioconductor](https://bioconductor.org/) is a collection of more than 2,000 R packages for biological data, with a shared design and a shared release cycle. Its packages are not on CRAN: you install them with the `BiocManager` package.
+
+```r
+install.packages("BiocManager")        # once, from CRAN
+BiocManager::install("Biostrings")     # then any Bioconductor package
+BiocManager::version()                 # which Bioconductor release you are using
+```
+
+**Why the release cycle matters.** Bioconductor publishes two releases a year, and all packages in a release are tested together. A package from release 3.20 is not guaranteed to work with one from 3.22, and annotation data (gene models, genome builds) are tied to a release as well. `BiocManager::valid()` reports packages that do not belong to your release. When you report an analysis, give the Bioconductor version as well as the package versions; `sessionInfo()` prints both.
+
+**When it fails.** `install.packages("Biostrings")` fails, or installs nothing, because Biostrings is not on CRAN. A mixed installation gives errors such as "function 'x' not provided by package 'y'". Upgrading R to a new major version means reinstalling the Bioconductor packages for the matching release.
+
+On the course server both course environments are fixed: `r-course` has no Bioconductor packages, and `r-course-bioc` has Biostrings and the packages of modules 9 to 12. Activate it in a terminal with `conda activate r-course-bioc` before you start R, and select that R in Positron.
+
+## A sequence is an object, not a string
+
+[Write]{.level-w}
+
+**What.** Biostrings stores one sequence in a `DNAString`, `RNAString` or `AAString`, and a collection of sequences in a `DNAStringSet`, `RNAStringSet` or `AAStringSet`. Build them from character strings.
+
+```{webr}
+library(Biostrings)
+
+promoter <- DNAString("TTGACAATTAATCATCGGCTCGTATAATG")
+promoter
+
+genes <- DNAStringSet(c(FRK1 = "ATGGCTTCAGGTGTTTAA",
+                        WRKY = "ATGAAACCGGTTTAG",
+                        PR1  = "ATGTCTAACGTGGCAAGCTAA"))
+genes
+```
+
+**Why.** These classes store two bits per base instead of one byte per character, so a human chromosome fits comfortably in memory. They also carry an **alphabet**: a `DNAString` accepts only the IUPAC DNA codes, so a typo is caught at once rather than silently counted as a base.
+
+```{webr}
+#| error: true
+DNAString("ATGXCGT")
+```
+
+The error names the offending letter. `N` and the other ambiguity codes are allowed, because they mean something in DNA.
+
+**Predict:** what do `length()` and `width()` return for `promoter` and for `genes`?
+
+```{webr}
+length(promoter)    # bases in one sequence
+length(genes)       # sequences in the set
+width(genes)        # bases in each sequence of the set
+names(genes)
+```
+
+`length()` means "how many elements", and the elements of a set are sequences, not bases. For the number of bases in each sequence of a set, use `width()`. This catches almost everyone once.
+
+**How to index.** A set behaves like a list: `[` keeps it a set, `[[` takes one sequence out of it.
+
+```{webr}
+genes[1:2]          # still a DNAStringSet
+genes[["PR1"]]      # a single DNAString
+genes[[2]][1:6]     # the first six bases of the second sequence
+subseq(genes, start = 1, end = 3)   # the same region of every sequence
+```
+
+`subseq()` is the general way to cut: it works on one sequence and on a set, and with `start`, `end` or `width`. It does not copy the sequence, so taking a window out of a chromosome is instant.
+
+**When it fails.** Asking for positions beyond the end is an error, not a silent truncation:
+
+```{webr}
+#| error: true
+subseq(genes, start = 1, end = 25)
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: how would you get the last 10 bases of every sequence in `genes`?
+
+`subseq(genes, start = width(genes) - 9, end = width(genes))`. `start` and `end` accept a vector with one value per sequence. There is also `subseq(genes, start = -10)`: a negative `start` counts from the end.
+:::
+
+## Counting what is in a sequence
+
+[Write]{.level-w}
+
+**What.** Three functions answer most composition questions:
+
+- `alphabetFrequency()` counts every letter of the alphabet;
+- `letterFrequency()` counts the letters you ask for, and can treat a group such as `"GC"` as one;
+- `oligonucleotideFrequency()` counts k-mers, that is every word of length k.
+
+```{webr}
+reads <- DNAStringSet(c(r1 = "ACGTACGTAC", r2 = "GGGGCCCCNN", r3 = "ATATATATAT"))
+alphabetFrequency(reads, baseOnly = TRUE)
+letterFrequency(reads, "GC")
+letterFrequency(reads, "GC", as.prob = TRUE)
+```
+
+Each row is a sequence, each column a letter or group. `baseOnly = TRUE` collapses every ambiguity code into one `other` column, which is usually what you want.
+
+**When it fails: the denominator.** `as.prob = TRUE` divides by the **full width** of the sequence, ambiguous bases included. Read `r2` is half G+C and half `N`, so the honest statement "40% of this read's known bases are G or C" is not what you get:
+
+```{webr}
+gc <- letterFrequency(reads, "GC")
+known <- rowSums(alphabetFrequency(reads, baseOnly = TRUE)[, c("A", "C", "G", "T")])
+cbind(gc, known, over_width = as.vector(gc / width(reads)), over_known = as.vector(gc / known))
+```
+
+Which denominator is right depends on the question, but it must be stated. For low-quality reads, `N` positions can be a large share of the sequence, and the two numbers differ a lot. Decide and write it down.
+
+**k-mers.** `oligonucleotideFrequency()` counts all 4^k^ words at once.
+
+```{webr}
+dinucs <- oligonucleotideFrequency(genes[["PR1"]], width = 2)
+dinucs[dinucs > 0]
+head(sort(oligonucleotideFrequency(genes[["PR1"]], width = 3), decreasing = TRUE), 4)
+```
+
+The CpG dinucleotide (written `CG` here) is the one most often counted in practice: it is rare in vertebrate genomes outside CpG islands, and its depletion is a classic sequence signal.
+
+**Sliding windows.** A single number for a whole sequence hides where the signal is. `letterFrequencyInSlidingView()` returns the count in every window of a given width, moving one base at a time.
+
+```{webr}
+s <- DNAString(paste0(strrep("AT", 40), strrep("GC", 40), strrep("AT", 40)))
+w <- letterFrequencyInSlidingView(s, view.width = 20, letters = "GC")
+length(s); nrow(w)
+plot(w[, 1] / 20, type = "l", xlab = "Window start (bp)", ylab = "GC content")
+```
+
+There are `length(s) - view.width + 1` windows, and the result is a matrix with one row per window. Dividing by the window width turns counts into a proportion. Note what the x-axis means: the **start** of each window, not its centre. If you want positions relative to a feature, you must shift by half the window width yourself; the case study does exactly that.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a 1,000 bp sequence, windows of 100 bp. How many rows, and which positions does row 1 cover?
+
+901 rows. Row 1 covers positions 1 to 100, so its centre is at 50.5. Row *i* starts at position *i*.
+:::
+
+## Reverse complement, transcription and translation
+
+[Write]{.level-w}
+
+**What.** `reverseComplement()` returns the other strand, read 5' to 3'. `translate()` turns a nucleotide sequence into protein, reading codons from the first base. `complement()` and `reverse()` exist separately, and are almost never what you want on their own.
+
+```{webr}
+cds <- DNAString("ATGGCTTCAGGTGTTTAA")
+reverseComplement(cds)
+translate(cds)
+```
+
+**Why the direction matters.** A sequence in a file is written for one strand. A gene on the other strand reads correctly only after reverse-complementing. Forgetting this is the single most common sequence bug: everything runs, and the answer is wrong. The case study shows what it costs.
+
+```{webr}
+reverse(cds)            # letters backwards: meaningless as DNA
+complement(cds)         # the other strand read 3' to 5': also not what you want
+reverseComplement(cds)  # the other strand read 5' to 3': correct
+```
+
+**The reading frame.** `translate()` starts at base 1 and reads three bases at a time. Shift the start by one base and every codon changes.
+
+```{webr}
+translate(cds)
+translate(subseq(cds, 2, 16))   # frame +2
+translate(subseq(cds, 3, 17))   # frame +3
+```
+
+A `*` is a stop codon. The frames that are not the real one are full of them, which is how gene finders tell frames apart. `GENETIC_CODE` is the table itself, and you can pass another one for mitochondria or ciliates:
+
+```{webr}
+head(GENETIC_CODE, 8)
+GENETIC_CODE[["ATG"]]
+names(GENETIC_CODE)[GENETIC_CODE == "*"]
+```
+
+**When it fails.** A length that is not a multiple of three gives a **warning**, not an error, and the leftover bases are dropped:
+
+```{webr}
+translate(DNAString("ATGGCTTCAGG"))
+```
+
+Read that warning. In a script with a hundred sequences it scrolls past, and a quietly truncated protein is exactly the kind of mistake nobody notices. Trim deliberately instead, so that the length is your decision: `subseq(x, 1, 3 * (length(x) %/% 3))`.
+
+An ambiguous base in a codon is an error, unless you say what to do with it:
+
+```{webr}
+#| error: true
+translate(DNAString("ATGNNTTCA"))
+```
+
+```{webr}
+translate(DNAString("ATGNNTTCA"), if.fuzzy.codon = "solve")
+```
+
+With `if.fuzzy.codon = "solve"` a codon that is ambiguous but still determines one amino acid is translated, and anything else becomes `X`.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: deleting one base from a coding sequence shifts the frame. Why does that usually destroy the protein, while deleting three bases usually does not?
+
+Three bases are one codon: the protein loses one amino acid and the rest is unchanged. One base shifts every downstream codon, so the amino acids after the deletion are wrong and a stop codon soon appears by chance, truncating the protein. That is why CRISPR knockouts aim for insertions or deletions that are not a multiple of three; you will check this in the assignment.
+:::
+
+## Searching for a pattern
+
+[Write]{.level-w}
+
+**What.** `matchPattern()` finds a pattern in **one** sequence; `vmatchPattern()` finds it in a **set**. `countPattern()` and `vcountPattern()` return only the number of matches, which is faster and often all you need.
+
+```{webr}
+dna <- DNAString("GGATCCAAAGAATTCTTTGGATCC")
+matchPattern("GGATCC", dna)
+countPattern("GGATCC", dna)
+```
+
+The result of `matchPattern()` is a **Views** object: the sequence plus the start and end of every match. `start()`, `end()` and `width()` pull the coordinates out, and that is usually how you use it.
+
+```{webr}
+hits <- matchPattern("GGATCC", dna)
+start(hits)
+as.character(hits)
+```
+
+```{webr}
+primers <- DNAStringSet(c(a = "ACGGATCCTT", b = "ACGTACGTAC", c = "GGATCCGGATCC"))
+vcountPattern("GGATCC", primers)
+vmatchPattern("GGATCC", primers)
+```
+
+**Mismatches.** `max.mismatch` allows imperfect matches, which is how you look for degenerate binding sites or off-target sites:
+
+```{webr}
+countPattern("GAATTC", dna)                    # exact
+countPattern("GAATTC", dna, max.mismatch = 1)  # one base may differ
+```
+
+**Ambiguity codes.** DNA has IUPAC codes for "either of these bases": `N` is any base, `R` is A or G, `W` is A or T. By default Biostrings treats them as literal letters. Set `fixed = FALSE` to let them match:
+
+```{webr}
+IUPAC_CODE_MAP[c("N", "R", "Y", "W", "S")]
+countPattern("NGG", dna)                  # looks for the letter N: none
+countPattern("NGG", dna, fixed = FALSE)   # any base, then GG
+start(matchPattern("NGG", dna, fixed = FALSE))
+```
+
+This is exactly how you find a Cas9 PAM, and you will use it in the assignment.
+
+**When it fails.** A search finds only the strand you give it. To search both strands, search for the pattern and for its reverse complement, or search the reverse complement of the subject:
+
+```{webr}
+site <- DNAString("CCCAGGTTT")
+countPattern("CCTGG", site)
+countPattern(reverseComplement(DNAString("CCTGG")), site)
+```
+
+The site is there, on the other strand. Any genome-wide search that reports "no hits" should be checked for this first.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why does `countPattern("GGATCC", dna)` give 2 while `countPattern("GGATCC", dna, max.mismatch = 1)` can give more than 2?
+
+Allowing a mismatch makes the pattern match in more places, including the two exact sites and any site that differs by one base. Counts with mismatches include the exact matches; they are not a separate set.
+:::
+
+## FASTA files
+
+[Write]{.level-w}
+
+**What.** FASTA is the plain-text format for sequences: a header line beginning with `>`, then the sequence on the following lines. Read it with `readDNAStringSet()` or `readAAStringSet()`, and write it with `writeXStringSet()`. Gzipped files are read directly.
+
+```{webr}
+tmp <- tempfile(fileext = ".fa")
+writeXStringSet(genes, tmp, width = 60)
+cat(readLines(tmp), sep = "\n")
+```
+
+```{webr}
+back <- readDNAStringSet(tmp)
+back
+identical(as.character(back), as.character(genes))
+```
+
+`width = 60` wraps the sequence lines, as most tools do. The `names()` of the set are the header lines, and that is where trouble starts.
+
+**When it fails: the names.** Headers often carry a description after the identifier, and different databases use different identifiers for the same chromosome. Ensembl writes `1 dna:chromosome chromosome:TAIR10:1:1:30427671:1`, UCSC writes `chr1`, and a BED file from a colleague may use either. Nothing matches until you repair the names yourself:
+
+```{webr}
+hdr <- DNAStringSet(c("ACGTACGTAC", "TTTTGGGGCC"))
+names(hdr) <- c("1 dna:chromosome chromosome:SIM:1:1:10:1", "2 dna:chromosome chromosome:SIM:2:1:10:1")
+names(hdr)
+names(hdr) <- paste0("chr", sub(" .*", "", names(hdr)))   # keep the first word, add the prefix
+names(hdr)
+```
+
+`sub(" .*", "", x)` drops everything from the first space. Always check the repair before using the names, with a line such as `all(wanted %in% names(genome))`; the case study starts with exactly this problem.
+
+## Aligning two sequences
+
+[Read]{.level-r}
+
+**What.** Two sequences that are similar but not identical are compared by **alignment**: inserting gaps so that matching letters line up, in the way that scores best. In Bioconductor this is `pairwiseAlignment()`, which lives in the **pwalign** package (it was part of Biostrings until Bioconductor 3.19).
+
+```r
+library(pwalign)
+a <- pairwiseAlignment(DNAString("ATGCTAGCTAG"), DNAString("ATGCGGCTAG"))
+a
+score(a)
+pattern(a); subject(a)
+```
+
+`type = "global"` (the default) aligns the whole of both sequences, `type = "local"` finds the best matching region inside them, and `type = "overlap"` is for reads that hang over the ends. Choosing the wrong one gives a poor score for sequences that are really related.
+
+**Scoring matters.** For proteins, a score that penalises every mismatch equally is wrong biologically: isoleucine and leucine are interchangeable far more often than tryptophan and aspartate. **BLOSUM** and **PAM** matrices give each substitution its own score, measured from databases of real related proteins. `data(BLOSUM62)` loads one. BLOSUM62 is calibrated for moderately similar proteins, BLOSUM45 for more distant ones, and the same pair of sequences scores differently under each. The choice of matrix is part of the biological question, not a technical detail.
+
+**When to use something else.** `pairwiseAlignment()` compares two sequences. Mapping a million reads to a genome is a different problem, solved by `bowtie2` or `minimap2` outside R; aligning many sequences to each other is **multiple alignment**, done by `MAFFT` or `muscle`. R is where you analyse the result.
+
+## Multiple alignments, consensus and palindromes
+
+[Aware]{.level-a}
+
+**Multiple alignments.** `readDNAMultipleAlignment()` and `readAAMultipleAlignment()` read alignments in FASTA, Clustal or Phylip format. `consensusMatrix()` gives the letter counts at each column, and `consensusString()` a single consensus sequence. `consensusMatrix(aln, as.prob = TRUE)` gives frequencies, which is what you need to draw a sequence logo or to build a position weight matrix for a binding site.
+
+**Palindromes.** A DNA palindrome is a region that equals its own reverse complement. Restriction sites are palindromic by design (EcoRI `GAATTC`, BamHI `GGATCC`), and hairpins are two palindromic arms with a loop between them. `findPalindromes()` finds both, with `min.armlength` and `max.looplength` controlling which:
+
+```{webr}
+plasmid <- DNAString("AAAGAATTCCCCGAATTCAAGGATCCCCC")
+findPalindromes(plasmid, min.armlength = 3, max.looplength = 0)
+```
+
+Both EcoRI sites and the BamHI site appear in one call, without naming any enzyme. For a real digest, the `DECIPHER` package or a restriction-enzyme database gives you the named sites and their cut positions.
+
+## Reference genomes
+
+[Read]{.level-r}
+
+**What.** A **BSgenome** package holds a whole reference genome as a data package: `BSgenome.Hsapiens.UCSC.hg38`, `BSgenome.Athaliana.TAIR.TAIR9`. Chromosomes are stored on disk in a compact form and loaded only when touched, so a genome costs little memory until you use it.
+
+```r
+library(BSgenome.Athaliana.TAIR.TAIR9)
+genome <- BSgenome.Athaliana.TAIR.TAIR9
+seqnames(genome)                      # chromosome names
+seqlengths(genome)["Chr1"]            # chromosome length
+getSeq(genome, "Chr1", start = 1e5, end = 1e5 + 99)
+available.genomes()                   # every BSgenome package of this release
+```
+
+**`getSeq()` is the general verb.** It extracts sequence for coordinates, and it works on a BSgenome, on an indexed FASTA file (`FaFile`), and on a plain named `DNAStringSet`. Given ranges with strand information it reverse-complements the minus-strand ones for you. The coordinates usually come as a `GRanges` object, which is module 10; the case study here does the same work with `subseq()` and `reverseComplement()` so that you can see what `getSeq()` is doing.
+
+**Provenance.** Which genome build, from which provider, in which Bioconductor release: this is part of your result. TAIR9 and TAIR10 coordinates differ, and so do hg19 and hg38. `metadata(genome)` prints provider, build and release date. Record them in the report; a coordinate without a genome build means nothing.
+
+**TxDb packages** are the companion to BSgenome: an on-disk database of gene models for one build. `genes(txdb)`, `transcripts(txdb)`, `exonsBy(txdb, by = "gene")` and `promoters(txdb, upstream = 2000, downstream = 200)` return the ranges, which feed straight into `getSeq()`. Module 10 uses them; the point here is that sequence and annotation are kept in separate, versioned packages that must match.
+
+## S4 objects: why `$` does not work
+
+[Read]{.level-r}
+
+**What.** Bioconductor objects are **S4** objects. Unlike a list or a data frame, their fields (called **slots**) are declared in a class definition, and you are expected to read them through **accessor functions** rather than directly.
+
+```{webr}
+class(genes)
+isS4(genes)
+slotNames(genes)
+```
+
+**Why.** The slots are the package's internal business: a `DNAStringSet` stores all its sequences in one shared buffer with offsets, which is why subsetting it is cheap. If you read the slots yourself, your code breaks when the package changes its storage. Accessors are the promise that does not change.
+
+```{webr}
+genes$width      # not an error: just NULL
+```
+
+Nothing is wrong, and nothing is right: `$` on this object returns `NULL`. Code that goes on to use that value fails later, somewhere else, with a message that does not mention the real cause. Use the accessor:
+
+```{webr}
+width(genes)     # the accessor
+names(genes)
+alphabet(genes)
+```
+
+**Generic functions.** The same verb does different work depending on the class of its argument: `length()` on a `DNAString` counts bases, on a `DNAStringSet` counts sequences. `getSeq()` works on a BSgenome, on a FASTA index and on a plain set. This is what lets Bioconductor packages compose: a function written for "a thing with ranges" works on objects from packages written years apart.
+
+```{webr}
+length(genes[["PR1"]])   # bases
+length(genes)            # sequences
+```
+
+**When it fails.** `object$field` returns `NULL`, as above, or an error; `object@slot` works but is fragile and usually wrong. If you see `@` in generated code, replace it with the accessor. If you cannot find the accessor, the next section shows how to look it up.
+
+## Finding help
+
+[Write]{.level-w}
+
+**What.** Bioconductor documents itself in three places, and you need all three.
+
+```r
+?DNAStringSet                 # the class: what it is, what you can do with it
+methods(class = "DNAStringSet")   # every function that accepts this class
+showMethods("translate")      # every class this generic works on
+?"translate,DNAString-method" # the help page for one class's version
+vignette(package = "Biostrings")  # the package's tutorials
+browseVignettes("Biostrings")     # open them in a browser
+```
+
+**Why vignettes.** A vignette is a worked tutorial written by the package's authors, and it is usually the fastest way into a package you do not know. Every Bioconductor package must have one. The package's page on [bioconductor.org](https://bioconductor.org/packages/release/bioc/html/Biostrings.html) shows them without installing anything.
+
+```{webr}
+head(methods(class = "DNAString"), 12)
+```
+
+**When it fails.** `?translate` may show another package's function, or a generic with no useful detail, because several packages define the same verb. `showMethods()` tells you which classes it really handles, and `?"translate,DNAString-method"` gives the page for the one you mean. Searching the web for a Bioconductor function often returns advice for a release that is five years old; the vignette of your installed version is the reliable source.
+
+## Sequence work with an assistant
+
+[Read]{.level-r}
+
+Assistants write Biostrings code fluently, and the mistakes they make are consistent. Check these four things in any sequence code you are given:
+
+- **Strand.** Is a search run on both strands, and are minus-strand hits reverse-complemented before being reported? A result reported in plus-strand letters for a minus-strand feature is wrong but looks fine.
+- **Coordinates.** Biostrings counts from 1 and includes both ends. BED files count from 0 and exclude the end. A result that is off by one at every boundary usually comes from mixing the two; module 10 returns to this.
+- **Denominators and ambiguity.** Does a GC fraction divide by the full width or by the known bases, and is `N` handled deliberately?
+- **Names.** Does the code check that the sequence names in the genome and in the coordinate table match, or does it assume it?
+
+The case study has two of these faults built into the data, and the practice exercises ask you to find them in short pieces of code.
+
+## What to do next
+
+- Try the [practice exercises](../../exercises/sequence-checks.qmd).
+- Work through the [case study](case-study.qmd): does the GC content around transcription start sites look the same in two genomes?
+- The [summary](summary.qmd) lists every function on one page.

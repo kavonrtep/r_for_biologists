@@ -1,0 +1,338 @@
+---
+title: "Bioconductor and biological sequences"
+subtitle: "Module 9 · R for Biologists"
+description: "Class slides for module 9: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Back to module 9](../09-sequence-analysis.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+```{r}
+#| include: false
+suppressPackageStartupMessages(library(Biostrings))
+genes <- DNAStringSet(c(FRK1 = "ATGGCTTCAGGTGTTTAA",
+                        WRKY = "ATGAAACCGGTTTAG",
+                        PR1  = "ATGTCTAACGTGGCAAGCTAA"))
+genome1 <- readDNAStringSet("data/species1_genome.fa")
+names(genome1) <- paste0("chr", sub(" .*", "", names(genome1)))
+genome2 <- readDNAStringSet("data/species2_genome.fa")
+tss1 <- read.csv("data/species1_tss.csv")
+tss2 <- read.csv("data/species2_tss.csv")
+flank <- 300
+tss_windows <- function(genome, tss, flank = 300, use_strand = TRUE) {
+  out <- lapply(seq_len(nrow(tss)), function(i) {
+    chrom <- genome[[tss$chrom[i]]]
+    from <- tss$tss[i] - flank; to <- tss$tss[i] + flank
+    if (from < 1 || to > length(chrom)) return(NULL)
+    w <- subseq(chrom, start = from, end = to)
+    if (use_strand && tss$strand[i] == "-") w <- reverseComplement(w)
+    w
+  })
+  DNAStringSet(out[!vapply(out, is.null, logical(1))])
+}
+gc_profile <- function(windows, view = 50) {
+  m <- sapply(windows, function(s) letterFrequencyInSlidingView(s, view, "GC"))
+  rowMeans(m) / view
+}
+baseline <- function(g) { f <- colSums(alphabetFrequency(g, baseOnly = TRUE)); sum(f[c("C", "G")]) / sum(f) }
+p1 <- gc_profile(tss_windows(genome1, tss1, flank))
+p2 <- gc_profile(tss_windows(genome2, tss2, flank))
+p2ns <- gc_profile(tss_windows(genome2, tss2, flank, use_strand = FALSE))
+pos <- seq_along(p1) - 1 - flank + 25
+b1 <- baseline(genome1); b2 <- baseline(genome2)
+```
+
+## Today's question
+
+**Where in a sequence is the signal, and would you notice if the answer were on the other strand?**
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.6
+par(mar = c(4, 4, 2, 1))
+plot(pos, p2, type = "l", lwd = 2, col = "#9a4a1e", ylim = c(0.30, 0.70),
+     xlab = "Position relative to the TSS (bp)", ylab = "GC content",
+     main = "Mean GC content around 38 transcription start sites")
+lines(pos, p1, lwd = 2, col = "#1e4d33")
+abline(h = c(b1, b2), lty = 2, col = c("#1e4d33", "#9a4a1e")); abline(v = 0, col = "grey60")
+legend("topleft", bty = "n", lwd = 2, col = c("#1e4d33", "#9a4a1e"),
+       legend = c("species 1", "species 2"))
+```
+
+Two simulated genomes, one method, two different shapes.
+
+## Plan for today
+
+1. Clone the `09-guide-design` repository; questions on module 8 (10 min)
+2. Key ideas: predict, then run (35 min)
+3. Practice exercises (15 min)
+4. Case study in pairs: GC content around the TSS (20 min)
+5. Discussion: what do you check in sequence code you did not write? (10 min)
+
+::: {.notes}
+Students read the Concepts guide before class. The Bioconductor environment must be active: conda activate r-course-bioc. Spend the time on predictions: length vs width, the denominator, the frame, the strand.
+:::
+
+# Sequences as objects
+
+## Why not a character vector?
+
+```{r}
+genes
+```
+
+. . .
+
+Two bits a base, an alphabet that catches typos, and `subseq()` that does not copy. A chromosome fits in memory; a `substr()` on a character vector does not.
+
+## Predict: what do these return?
+
+```{r}
+#| eval: false
+length(genes)
+width(genes)
+length(genes[["PR1"]])
+```
+
+. . .
+
+```{r}
+#| echo: false
+c(length = length(genes), length_of_one = length(genes[["PR1"]]))
+width(genes)
+```
+
+`length()` counts **elements**: bases in one sequence, sequences in a set. This catches everyone once.
+
+## `[` or `[[`
+
+```{r}
+genes[1:2]
+genes[["PR1"]]
+```
+
+A set behaves like a list: `[` keeps the set, `[[` takes one sequence out.
+
+## Predict: GC content of this read
+
+```{r}
+#| eval: false
+read <- DNAString("GGCCNNNNAT")
+letterFrequency(read, "GC", as.prob = TRUE)
+```
+
+. . .
+
+```{r}
+#| echo: false
+read <- DNAString("GGCCNNNNAT")
+counts <- alphabetFrequency(read, baseOnly = TRUE)
+c(over_width = as.numeric(letterFrequency(read, "GC", as.prob = TRUE)),
+  over_known = sum(counts[c("C", "G")]) / sum(counts[c("A", "C", "G", "T")]))
+```
+
+`as.prob` divides by the **full width**, `N` included. Both numbers are defensible; only one of them is in your figure legend.
+
+# Strand and frame
+
+## Predict: which of these is usable DNA?
+
+```{r}
+#| eval: false
+cds <- DNAString("ATGGCTTCAGGTGTTTAA")
+reverse(cds)
+complement(cds)
+reverseComplement(cds)
+```
+
+. . .
+
+```{r}
+#| echo: false
+cds <- DNAString("ATGGCTTCAGGTGTTTAA")
+c(reverse = as.character(reverse(cds)),
+  complement = as.character(complement(cds)),
+  reverseComplement = as.character(reverseComplement(cds)))
+```
+
+Only the third reads 5' to 3' on the other strand. The other two run and return something.
+
+## Predict: three frames, one protein
+
+```{r}
+#| eval: false
+translate(cds)
+translate(subseq(cds, 2, 16))
+translate(subseq(cds, 3, 17))
+```
+
+. . .
+
+```{r}
+#| echo: false
+c(frame1 = as.character(translate(cds)),
+  frame2 = as.character(translate(subseq(cds, 2, 16))),
+  frame3 = as.character(translate(subseq(cds, 3, 17))))
+```
+
+A `*` is a stop. Shift by one base and every codon after it changes: that is what a CRISPR knockout exploits.
+
+## A warning is not an error {.smaller}
+
+```{r}
+#| warning: true
+translate(DNAString("ATGGCTTCAGG"))
+```
+
+. . .
+
+Three bases were dropped and the script carried on. Trim deliberately:
+
+```{r}
+#| eval: false
+x <- DNAString("ATGGCTTCAGG")
+translate(subseq(x, 1, 3 * (length(x) %/% 3)))
+```
+
+# Searching
+
+## Predict: how many PAM sites?
+
+```{r}
+#| eval: false
+target <- DNAString("ACCTGGAAATGGCCCTTT")
+countPattern("NGG", target)
+countPattern("NGG", target, fixed = FALSE)
+```
+
+. . .
+
+```{r}
+#| echo: false
+target <- DNAString("ACCTGGAAATGGCCCTTT")
+c(fixed_TRUE = countPattern("NGG", target),
+  fixed_FALSE = countPattern("NGG", target, fixed = FALSE))
+```
+
+Without `fixed = FALSE`, R looks for the **letter** N. The quiet answer is zero.
+
+## Predict: is the site there?
+
+```{r}
+#| eval: false
+site <- DNAString("CCCAGGTTT")
+countPattern("CCTGG", site)
+countPattern(reverseComplement(DNAString("CCTGG")), site)
+```
+
+. . .
+
+```{r}
+#| echo: false
+site <- DNAString("CCCAGGTTT")
+c(plus = countPattern("CCTGG", site),
+  minus = countPattern(reverseComplement(DNAString("CCTGG")), site))
+```
+
+Every genome-wide search that finds nothing: check the strand first.
+
+## Names never match
+
+```{r}
+#| echo: false
+head(sub("(.{46}).*", "\\1...", names(readDNAStringSet("data/species1_genome.fa"))), 2)
+unique(tss1$chrom)
+```
+
+. . .
+
+```{r}
+#| eval: false
+names(genome) <- paste0("chr", sub(" .*", "", names(genome)))
+all(tss$chrom %in% names(genome))   # the check that saves hours
+```
+
+Ensembl, UCSC, and the colleague's BED file. One line to repair, one line to check.
+
+# The case study
+
+## GC around the TSS
+
+```{r}
+#| eval: false
+win <- tss_windows(genome2, tss2, flank = 300)        # strand-aware
+gc  <- gc_profile(win, view = 50)                     # sliding window
+pos <- seq_along(gc) - 1 - 300 + 25                   # view centres
+```
+
+- Repair the names, then check them
+- Window in the **gene's own orientation**
+- Compare the peak with the genome's own baseline, not with the other species
+
+## Predict: what if we ignore the strand?
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.6
+par(mar = c(4, 4, 2, 1))
+plot(pos, p2, type = "l", lwd = 2, col = "#9a4a1e", ylim = c(0.35, 0.70),
+     xlab = "Position relative to the TSS (bp)", ylab = "GC content", main = "Species 2")
+lines(pos, p2ns, lwd = 2, lty = 3, col = "#9a4a1e")
+abline(h = b2, lty = 2, col = "#9a4a1e"); abline(v = 0, col = "grey60")
+legend("topright", bty = "n", lwd = 2, lty = c(1, 3), col = "#9a4a1e",
+       legend = c("gene's own strand", "strand ignored"))
+```
+
+. . .
+
+The peak hardly moves; the asymmetry — the finding — falls from 0.12 to 0.01. **A plot that looks fine is not a check.**
+
+## Why it breaks {.smaller}
+
+GC content is the same on both strands: complementing changes nothing.
+
+. . .
+
+`reverseComplement()` also **reverses the order**. Without it, +100 of a minus-strand gene is written where −100 belongs, and half the genes are mirrored into the average.
+
+. . .
+
+For a profile of A alone, or of CpG, the complementing matters too.
+
+# Discussion and next week
+
+## Discussion
+
+- An assistant's script reports 0 off-target sites for every guide. What do you check first?
+- Your GC profile peaks at −25 instead of 0. Name two explanations.
+- The coordinates came from a BED file. What changes?
+- When would you trust `getSeq()` more than your own `subseq()` code, and when less?
+
+. . .
+
+Names, strand, coordinates, denominator: **check all four in any sequence code, especially one you did not write.**
+
+## Assignment and preparation
+
+- Finish the **core** [practice exercises](../../exercises/sequence-checks.qmd)
+- [Assignment](assignment.qmd): design guide RNAs for *PDS3*, and find out why one of module 7's guides edited badly
+
+```bash
+conda activate r-course-bioc
+git add R tests scripts report.qmd README.md notes.md
+git commit -m "Find and filter candidate guide RNAs"
+git push
+```
+
+- Check yourself with the [summary](summary.qmd)
+- Next week, [module 10](../10-genomic-ranges.qmd): coordinates, ranges and annotation. Read its guide before class.

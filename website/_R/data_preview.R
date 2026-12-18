@@ -31,3 +31,33 @@ preview_csv <- function(path, n = 6, sep = ",") {
   cat(":::\n\n")
   cat(sprintf("[Download %s](%s){download=\"%s\"}\n\n:::\n\n", name, path, name))
 }
+
+# Collapsed preview of a FASTA file, in the same style:
+#   preview_fasta("data/species1_genome.fa")
+# Shows the record headers with their lengths, the first lines as text, and a link.
+preview_fasta <- function(path, n_lines = 6) {
+  lines <- readLines(path, warn = FALSE)
+  is_header <- startsWith(lines, ">")
+  headers <- sub("^>", "", lines[is_header])
+  width <- tapply(nchar(lines[!is_header]), cumsum(is_header)[!is_header], sum)
+  escape <- function(x) {
+    x <- gsub("&", "&amp;", x, fixed = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    gsub(">", "&gt;", x, fixed = TRUE)
+  }
+  rows <- paste0("<tr><td><code>", escape(headers), "</code></td><td>",
+                 format(as.vector(width), big.mark = ","), "</td></tr>")
+  name <- basename(path)
+  cat(sprintf('\n::: {.callout-note .data-preview collapse="true"}\n## Preview of `%s`: %d records, %s bases\n\n',
+              name, length(headers), format(sum(width), big.mark = ",")))
+  cat("::: {.panel-tabset}\n\n### Records\n\n")
+  cat('```{=html}\n<div class="table-responsive"><table class="table table-sm">\n',
+      "<thead><tr><th>Header line</th><th>Bases</th></tr></thead>\n<tbody>\n",
+      paste(rows, collapse = "\n"), "\n</tbody></table></div>\n```\n\n", sep = "")
+  cat("The header line is everything after `>`, and it becomes the name of the sequence in R.\n\n")
+  cat("### As text\n\n")
+  cat("```\n", paste(utils::head(lines, n_lines), collapse = "\n"), "\n...\n```\n\n", sep = "")
+  cat("The start of the file. A record is a header line beginning with `>`, then its sequence on the following lines.\n\n")
+  cat(":::\n\n")
+  cat(sprintf("[Download %s](%s){download=\"%s\"}\n\n:::\n\n", name, path, name))
+}

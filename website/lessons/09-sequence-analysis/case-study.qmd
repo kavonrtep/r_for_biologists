@@ -1,0 +1,281 @@
+---
+title: "Case study: GC content around the transcription start site"
+subtitle: "Module 9 · Case study"
+description: "Read two genomes from FASTA, repair sequence names that do not match the coordinate table, extract windows around transcription start sites in each gene's own orientation, measure GC content in a sliding window, compare the profiles with the genome-wide baseline, and see what ignoring the strand destroys."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/species1_genome.fa
+  - data/species1_tss.csv
+  - data/species2_genome.fa
+  - data/species2_tss.csv
+webr:
+  packages: [Biostrings]
+  repos: [https://bioc.r-universe.dev]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4.5
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+This case study takes two genomes from file to a figure that compares them. On the way, the sequence names do not match the coordinate table, and one easy mistake quietly erases the main result. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+
+::: {.callout-note}
+## The first code box takes a while
+
+Biostrings is downloaded and compiled in your browser the first time. Start the first box, then read on while it works.
+:::
+
+## The question
+
+The **transcription start site** (TSS) is the first base that RNA polymerase copies into RNA. In many genomes the DNA around the TSS is unusually rich in G and C: it is where CpG islands sit in vertebrates, and in grasses the coding part of the gene begins with a steep GC gradient that falls away over the first few hundred bases. The GC content around a TSS is not a curiosity: it goes with open chromatin, it affects how well primers and probes work there, and it differs enough between species that a method tuned in one can fail in another.
+
+Two small genomes are given here, with the position of every gene's TSS. They are **simulated for this course**: the bases were drawn at random with a chosen GC content, so the shapes are real teaching problems but the numbers say nothing about any real species. Species 1 is AT-rich overall, species 2 is GC-rich.
+
+> Does the GC content around the TSS look the same in both genomes, and is any peak more than the genome's own base level?
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_fasta("data/species1_genome.fa")
+preview_csv("data/species1_tss.csv")
+preview_fasta("data/species2_genome.fa")
+```
+
+## Step 1: read the genome and the coordinates
+
+```{webr}
+library(Biostrings)
+
+genome1 <- readDNAStringSet("data/species1_genome.fa")
+tss1 <- read.csv("data/species1_tss.csv")
+
+genome1
+head(tss1, 4)
+nrow(tss1)
+```
+
+Each record of the FASTA file is one piece of the genome, and each row of the table is one gene: which sequence it is on, the position of its TSS, and which strand it is transcribed from.
+
+**Predict:** the table says `chr1` and `chr2`. Do those names exist in the genome?
+
+```{webr}
+names(genome1)
+unique(tss1$chrom)
+all(tss1$chrom %in% names(genome1))
+```
+
+## Step 2: repair the names
+
+The FASTA headers come from Ensembl, which writes the chromosome name followed by a description and does not use a `chr` prefix. The coordinate table uses UCSC-style names. Neither is wrong; they simply do not match, and nothing will work until they do.
+
+```{webr}
+names(genome1) <- paste0("chr", sub(" .*", "", names(genome1)))
+names(genome1)
+all(tss1$chrom %in% names(genome1))
+```
+
+`sub(" .*", "", x)` keeps everything before the first space. Check the repair with `all(... %in% ...)` **before** going on: if you skip the check and extract anyway, you get an error about an unknown name, or worse, a result for the subset that happened to match.
+
+```{webr}
+genome2 <- readDNAStringSet("data/species2_genome.fa")
+tss2 <- read.csv("data/species2_tss.csv")
+names(genome2)
+all(tss2$chrom %in% names(genome2))
+```
+
+The second file needed no repair. The check costs one line and tells you which case you are in.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why not just strip `chr` from the table instead?
+
+Either direction works, as long as everything downstream uses the same names. What matters is that you choose deliberately and check. In a real project, write the genome's name style and the annotation's name style in the README; mismatched conventions between a genome and its annotation are one of the commonest sources of empty results in genomics.
+:::
+
+## Step 3: windows in the gene's own orientation
+
+A gene on the minus strand is transcribed leftwards along the sequence in the file. To compare genes, each window must be written as the polymerase reads it: for a minus-strand gene, that is the reverse complement.
+
+```{webr}
+flank <- 300
+
+tss_windows <- function(genome, tss, flank = 300, use_strand = TRUE) {
+  out <- lapply(seq_len(nrow(tss)), function(i) {
+    chrom <- genome[[tss$chrom[i]]]
+    from <- tss$tss[i] - flank
+    to <- tss$tss[i] + flank
+    if (from < 1 || to > length(chrom)) return(NULL)   # too close to the end
+    w <- subseq(chrom, start = from, end = to)
+    if (use_strand && tss$strand[i] == "-") w <- reverseComplement(w)
+    w
+  })
+  DNAStringSet(out[!vapply(out, is.null, logical(1))])
+}
+
+win1 <- tss_windows(genome1, tss1, flank)
+win2 <- tss_windows(genome2, tss2, flank)
+length(win1); length(win2); unique(width(win1))
+```
+
+Each window is 601 bases: 300 before the TSS, the TSS itself, 300 after. Check one by hand before trusting the function:
+
+```{webr}
+check_one <- function(i) {
+  in_genome <- subseq(genome1[[tss1$chrom[i]]], tss1$tss[i] - 2, tss1$tss[i] + 2)
+  in_window <- subseq(win1[[i]], flank - 1, flank + 3)
+  c(strand = tss1$strand[i], genome = as.character(in_genome),
+    window = as.character(in_window),
+    revcomp = as.character(reverseComplement(in_genome)))
+}
+check_one(which(tss1$strand == "+")[1])
+check_one(which(tss1$strand == "-")[1])
+```
+
+For a plus-strand gene the window reads exactly as the genome does. For a minus-strand gene it equals the reverse complement, which is what you want: both now read 5' to 3' along the transcript. Twenty of these 38 genes are on the minus strand, so this is not a detail affecting a few of them.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: `getSeq()` does this in one line. Why write it out?
+
+`getSeq(genome, ranges)` with a `GRanges` object that carries strand information extracts the window and reverse-complements the minus-strand ones for you, and that is what you will use from module 10 on. Writing it out once shows what the one-liner is doing, and the two things most often got wrong — the boundaries and the strand — are explicit here. When `getSeq()` gives a surprising answer, this is the code you compare it with.
+:::
+
+## Step 4: GC content in a sliding window
+
+```{webr}
+gc_profile <- function(windows, view = 50) {
+  m <- sapply(windows, function(s) letterFrequencyInSlidingView(s, view, "GC"))
+  rowMeans(m) / view
+}
+
+p1 <- gc_profile(win1)
+p2 <- gc_profile(win2)
+length(p1)
+```
+
+`letterFrequencyInSlidingView()` gives one row per window position for one sequence; `sapply()` puts the genes side by side in a matrix, and `rowMeans()` averages across genes at each position. Dividing by the view width turns a count into a proportion.
+
+The 601-base window gives 552 positions, because a 50-base view fits 552 times. Those positions are window **starts**, so the x-axis has to be shifted to put the TSS at zero:
+
+```{webr}
+pos <- seq_along(p1) - 1 - flank + 25   # centre of each 50 bp view, relative to the TSS
+range(pos)
+```
+
+**Predict:** both species should show a peak. Which one has the higher peak, and will the two peaks be at the same place?
+
+```{webr}
+c(species1 = max(p1), species2 = max(p2))
+c(species1 = pos[which.max(p1)], species2 = pos[which.max(p2)])
+```
+
+## Step 5: compare with the genome's own base level
+
+A peak means nothing until you know what the genome looks like elsewhere. The baseline is the GC content of the whole genome:
+
+```{webr}
+baseline <- function(genome) {
+  f <- colSums(alphabetFrequency(genome, baseOnly = TRUE))
+  sum(f[c("C", "G")]) / sum(f)
+}
+b1 <- baseline(genome1)
+b2 <- baseline(genome2)
+round(c(species1 = b1, species2 = b2), 3)
+round(c(species1 = max(p1) - b1, species2 = max(p2) - b2), 3)
+```
+
+Species 2 has more GC everywhere, and its peak also rises further above its own baseline. Comparing raw GC between species would have confused the two things.
+
+```{webr}
+plot(pos, p1, type = "l", lwd = 2, col = "#1e4d33", ylim = c(0.25, 0.70),
+     xlab = "Position relative to the TSS (bp)", ylab = "GC content",
+     main = "Mean GC content around the TSS")
+lines(pos, p2, lwd = 2, col = "#9a4a1e")
+abline(h = c(b1, b2), lty = 2, col = c("#1e4d33", "#9a4a1e"))
+abline(v = 0, col = "grey60")
+legend("topleft", bty = "n", lwd = 2, col = c("#1e4d33", "#9a4a1e"),
+       legend = c("species 1", "species 2"))
+```
+
+The shapes differ, not only the heights. Measure the difference instead of describing it: how far from the TSS does each profile stay above the half-way point between its baseline and its peak?
+
+```{webr}
+half_width <- function(p, b) {
+  half <- b + (max(p) - b) / 2
+  range(pos[p >= half])
+}
+half_width(p1, b1)
+half_width(p2, b2)
+```
+
+Species 1 has a nearly symmetric peak, about 95 bases upstream and 124 downstream. In species 2 the enrichment reaches far past the TSS into the gene body: a gradient, not a peak.
+
+```{webr}
+stopifnot(max(p2) > max(p1), b2 > b1,
+          diff(half_width(p2, b2)) > diff(half_width(p1, b1)))
+```
+
+## Step 6: what the strand is worth
+
+Now undo the one line that reverse-complements minus-strand windows, and repeat the measurement.
+
+**Predict:** the genes are the same, and each window still covers the same bases. What can change?
+
+```{webr}
+win2_nostrand <- tss_windows(genome2, tss2, flank, use_strand = FALSE)
+p2_nostrand <- gc_profile(win2_nostrand)
+
+downstream_minus_upstream <- function(p) mean(p[pos > 50]) - mean(p[pos < -50])
+round(c(with_strand = downstream_minus_upstream(p2),
+        ignoring_strand = downstream_minus_upstream(p2_nostrand)), 3)
+```
+
+```{webr}
+plot(pos, p2, type = "l", lwd = 2, col = "#9a4a1e", ylim = c(0.35, 0.70),
+     xlab = "Position relative to the TSS (bp)", ylab = "GC content",
+     main = "Species 2, with and without the strand")
+lines(pos, p2_nostrand, lwd = 2, lty = 3, col = "#9a4a1e")
+abline(h = b2, lty = 2, col = "#9a4a1e"); abline(v = 0, col = "grey60")
+legend("topright", bty = "n", lwd = 2, lty = c(1, 3), col = "#9a4a1e",
+       legend = c("gene's own strand", "strand ignored"))
+```
+
+Twenty of the 38 genes are on the minus strand. Ignoring the strand averages the true profile with its mirror image, and the asymmetry — the whole finding — falls from 0.12 to about 0.01.
+
+Why it works is worth a moment. G pairs with C, so the GC content of a stretch of DNA is the same on both strands: complementing changes nothing here. What `reverseComplement()` also does is **reverse the order**, and that is what matters: without it, position +100 of a minus-strand gene is written where −100 belongs. For a profile of A or T separately, or of a motif such as CpG, the complementing would matter as well. The peak height barely moves, so nothing looks broken: the figure is still a nice peak at the TSS, and it is wrong. **A plot that looks reasonable is not evidence that the code is right.** The check that would have caught it is the one in step 3: take one minus-strand gene and confirm that its window reads as the transcript does.
+
+## What to report
+
+In two genomes simulated for this course, mean GC content rises around the transcription start site in both, but with different shapes. In species 1 it rises from a genome-wide baseline of 0.34 to a peak of 0.43 at the TSS, staying above the half-maximum from 95 bases upstream to 124 downstream. In species 2 the baseline is 0.46, the peak reaches 0.66 just inside the gene, and the enrichment extends about 230 bases into the gene body while falling off sharply upstream: a 5' gradient rather than a symmetric peak. Each profile is the mean over 38 genes of GC content in 50-base sliding windows, measured on each gene's own strand, with windows that run off the end of a sequence excluded. A real study would use thousands of genes and would say which genome build and annotation release the TSS coordinates came from.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: the profile is noisier than a published figure. Why, and what would you do about it?
+
+Each point is the mean over only 38 genes, so the sampling noise is visible. More genes would smooth it; so would a wider sliding view, at the cost of blurring the shape. Report *n* either way, and never judge a difference between two profiles by eye alone when *n* is this small.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: would the result change if the TSS coordinates were in BED format?
+
+Yes, by one base. BED counts from 0 and excludes the end position; Biostrings counts from 1 and includes both ends. A TSS at BED position 2000 is position 2001 here. One base will not move a 600-base profile, but the same error on a 20-base binding site matters, and module 10 is about exactly this.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: how would you show that the peak is not just an artefact of where genes sit in the genome?
+
+Compare with a null: take 38 random positions in the same genome, build windows the same way, and plot their mean profile. It should be flat at the baseline. Doing this once for a new analysis is cheap and catches whole classes of mistake.
+:::
+
+## What to do next
+
+- Try the [practice exercises](../../exercises/sequence-checks.qmd).
+- Do the [assignment](assignment.qmd): design guide RNAs in a coding sequence and find out why one of the guides from module 7 edited badly.
+- The [summary](summary.qmd) lists every function on one page.
