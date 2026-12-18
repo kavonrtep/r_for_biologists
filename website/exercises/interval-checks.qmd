@@ -664,3 +664,5 @@ On the course server, in a Positron console with the Bioconductor environment ac
 2. Build the promoters with three windows — 500, 2000 and 5000 bases upstream — and plot the number of peaks they capture against the window.
 3. Take the 19 intergenic peaks and find the nearest gene for each. Are they closer to genes on one strand than the other?
 4. Use `?\`intra-range-methods\`` to find out what `narrow()` does, and work out a case where it differs from `resize()`.
+
+When you have finished, continue with the [case study](../lessons/10-genomic-ranges/case-study.qmd) or go back to the [module overview](../lessons/10-genomic-ranges.qmd).
