@@ -34,9 +34,10 @@ Then create the student accounts and assignment repositories as in [vps-requirem
 | R environments | `r-course` (236 packages), `r-course-bioc` (298 packages), as in `classroom/locks/` | `install-course-environments.sh` |
 | Quarto | 1.11.9 (Debian package) | `install-course-environments.sh --quarto 1.11.9` |
 | OpenCode | 1.19.6 in `/opt/opencode/1.19.6`, linked from `/usr/local/bin/opencode`; `/etc/opencode/opencode.json` | `install-opencode.sh` |
-| Accounts | `debian` (image default, sudo); `rtest01` (test student) | image; `create-student-accounts.sh` |
+| Accounts | `debian` (image default, sudo, fallback only); `petr` (instructor, sudo, staff group); `rtest01` (test student) | image; `add-staff-account.sh`; `create-student-accounts.sh` |
+| Staff group | `r-course-staff`: petr; sudo rule `/etc/sudoers.d/r-course-petr` | `add-staff-account.sh` |
 | Keys and bundles | `/root/r-course-keys/` (rtest01 bundle and passphrase) | `create-student-accounts.sh` |
-| Repository checkout | `/root/r_for_biologists` | manual `git clone` |
+| Repository checkout | `/srv/r-course/course`, at 1736cc9 | `git clone` (first step of a rebuild) |
 
 ## Log
 
@@ -58,3 +59,5 @@ Times are UTC (the server clock). Entries before 18 December were reconstructed 
 ### 18 December 2026
 
 - **16:30, Claude.** Read-only audit of the server against this log; exported the environment lock files to `classroom/locks/`.
+- **16:23, Claude.** `git clone https://github.com/kavonrtep/r_for_biologists.git /srv/r-course/course` (at 1736cc9). From it: `./classroom/add-staff-account.sh --sudo --name "Petr Novák" petr /tmp/petr.pub` with the instructor's own SSH public key (the same key as the `debian` login). Created the account `petr`, the group `r-course-staff` and `/etc/sudoers.d/r-course-petr`. Checked as `petr`: key login, passwordless sudo, `r-course` active in the terminal, Positron settings present, other homes not readable.
+- **16:25, Claude.** `rm -rf /root/r_for_biologists`, the old checkout (no local changes), replaced by `/srv/r-course/course`. `/root/install.log`, `/root/install2.log`, `/root/students-test.txt` and `/root/r-course-keys/` are kept.
