@@ -201,7 +201,21 @@ website:
                 href: lessons/11-r-packages/summary.qmd
               - text: Slides
                 href: lessons/11-r-packages/slides.qmd
-          - auto: "lessons/12-*.qmd"
+          - text: "12 · Interactive applications with Shiny"
+            href: lessons/12-shiny.qmd
+            contents:
+              - text: Concepts
+                href: lessons/12-shiny/concepts.qmd
+              - text: Practice
+                href: exercises/shiny-checks.qmd
+              - text: Case study
+                href: lessons/12-shiny/case-study.qmd
+              - text: Assignment
+                href: lessons/12-shiny/assignment.qmd
+              - text: Summary
+                href: lessons/12-shiny/summary.qmd
+              - text: Slides
+                href: lessons/12-shiny/slides.qmd
       - section: Capstone
         contents:
           - text: Capstone briefs

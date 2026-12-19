@@ -1,0 +1,150 @@
+---
+title: "Assignment: a root-tip cell explorer"
+subtitle: "Module 12 · Assignment"
+description: "Build a Shiny app on real single-cell RNA-seq data: test the calculations as plain functions first, then add a gene picker keyed by identifier, the expression map, a table per lineage from one reactive selection, filters with validation, a download, server tests with testServer and a manual test plan."
+---
+
+In the [case study](case-study.qmd) you repaired an explorer that showed one gene in two contradictory ways. In this assignment you build one that cannot: on the full root-tip data of module 8 — 1,583 genes in 1,980 cells — with the calculations in tested functions, one reactive selection behind every output, and a test that pins the numbers. Your question while you build it is the module's question: **when the app shows a number, how do you know it is right?** Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `12-cell-explorer` on the course server. It contains the [Root-tip cell explorer](../../projects/cell-explorer.qmd) starter, committed as received. |
+| **Assistance** | Tasks 1, 2, 3 and 5: **manual** (the course pages and R help are allowed). Tasks 4 and 6: **collaborator** (an assistant may write code you specify; you decide what it must do, test it and explain it). Task 7: **tutor** (an assistant may explain bslib with its own examples; you write the layout and the test plan). Task 8, optional: **agent** (OpenCode implements within the scope you give; you review and test). |
+| **You hand in** | `app.R`, `R/explorer.R`, `tests/testthat/setup.R`, `tests/testthat/test-explorer.R`, `tests/testthat/test-server.R`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. |
+| **Without an assistant** | Every collaborator and agent task can be done by hand, and that is a full answer. Keep the same evidence: what you specified before writing, the test that had to pass and its result, and a line in `notes.md` saying you worked without an assistant. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. Task 8 and *going further* are optional. |
+
+## Get the repository and run the app
+
+```bash
+git clone /srv/r-course/git/ACCOUNT/12-cell-explorer.git ~/12-cell-explorer
+cd ~/12-cell-explorer
+conda activate r-course
+Rscript --vanilla scripts/check_setup.R
+```
+
+Look for "The data are present: 1583 genes, 1980 cells." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. Open the folder in Positron, start R in it, and run the app:
+
+```r
+shiny::runApp()
+```
+
+The console prints `Listening on http://127.0.0.1:` and a port number, and stays busy while the app runs. Positron shows the app in its Viewer; if it does not, open the printed address in a browser. Stop the app with Escape in the console (or Ctrl+C in a terminal) before you edit and run it again ([running an app](concepts.qmd#running-an-app)).
+
+## Task 1: read the skeleton and plan (manual)
+
+The starter app shows the authors' map of the cells, coloured by lineage, and an empty table. Read `app.R` and find the three parts: the user interface, the server and `shinyApp()`.
+
+In `notes.md`, draw the reactive graph of the app you are going to build, like the one in [step 1 of the case study](case-study.qmd#step-1-draw-the-reactive-graph): inputs `gene`, `lineages` and `max_mito`; one reactive `selected()`; a reactive `summary_table()`; outputs `umap`, `kept`, `summary` and `download`. Mark which outputs read which reactive. Commit.
+
+## Task 2: calculations first, tests first (manual)
+
+Create `R/explorer.R`. Shiny loads every file in `R/` before `app.R`, and your tests can load it without starting the app ([separating analysis from interface](concepts.qmd#separating-the-analysis-from-the-interface)). Write four functions:
+
+- `load_explorer_data(dir = "data")` reads the three files, **puts the cell table in the order of the matrix columns with `match()`**, checks the result with `stopifnot(identical(...))` for both the cells and the genes, and returns a list with `counts`, `cells` and `genes`.
+- `gene_values(counts, cells, gene_id)` returns the cell table with two new columns: `count`, the raw count of that gene, and `expression`, `log1p(count / total_counts * 10000)`. It stops if the cells are not in the order of the matrix columns.
+- `lineage_summary(values)` returns one row per lineage: `lineage`, `cells`, `pct_expressing` (percentage of cells with a count above zero, rounded to one decimal) and `mean_expression` (rounded to three).
+- `gene_choices(genes)` returns a named vector: the values are the gene identifiers, the names are labels such as `MYB36 (AT5G57620)`, or the identifier alone for a gene without a symbol.
+
+Work two values by hand first. A cell with `total_counts` = 4000 has 2 molecules of a gene: what is its `expression`? And a lineage of two cells, one with a count of 2 and one with 0: what is its `pct_expressing`?
+
+Then write `tests/testthat/setup.R`, which loads your functions for the tests:
+
+```r
+source("../../R/explorer.R")
+```
+
+and `tests/testthat/test-explorer.R`, with a matrix of 2 genes × 3 cells, two lineages and different library sizes, and `expect_equal()` against the values you worked out. Include a test that `gene_values()` refuses cells in the wrong order (`expect_error()`), and one that two genes with the same symbol remain two separate choices. Run the tests from the project folder:
+
+```bash
+Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+They fail until the functions exist; write the functions until they pass. In `app.R`, replace the three lines that read the data with `explorer <- load_explorer_data("data")`, and adapt the plot to use `explorer$cells`. Commit the tests and the functions separately, tests first.
+
+## Task 3: the gene and the map (manual)
+
+Add a gene picker to the sidebar. There are 1,583 genes, which is too many to send to the browser at once, so create the input empty and fill it from the server, which sends only the names that match what the user types:
+
+```r
+# in the UI
+selectizeInput("gene", "Gene", choices = NULL)
+
+# at the start of the server
+updateSelectizeInput(session, "gene", choices = gene_choices(explorer$genes),
+                     selected = "AT5G57620", server = TRUE)
+```
+
+Write a reactive `selected()` that calls `req(input$gene)` and returns `gene_values()` for the chosen gene. Change the map so that it reads `selected()` and colours the cells by `expression` (for example `scale_colour_viridis_c()`), with the cells sorted by expression so that expressing cells are drawn on top ([inputs and outputs](concepts.qmd#inputs-and-outputs)).
+
+Check the map against what you know: MYB36 should form one band, the endodermis. Try two more markers from `data/README.md`, one of the stele and one of the root cap, and note in `notes.md` whether they appear where expected. Commit.
+
+## Task 4: the table and the filters (collaborator)
+
+Add two inputs: `checkboxGroupInput("lineages", …)` with every lineage selected at the start, and `sliderInput("max_mito", …)` from 0 to 20. Apply both **inside `selected()`**, never inside a render function ([one selection, one reactive](concepts.qmd#one-selection-one-reactive)).
+
+Then add:
+
+- a reactive `summary_table()` that returns `lineage_summary(selected())`, and stops with `validate(need(...))` and a plain message when no cells are selected ([validation](concepts.qmd#validation-req-validate-and-need));
+- `output$summary`, which renders `summary_table()`;
+- `output$kept`, a line such as `1871 of 1980 cells shown`, from `selected()`.
+
+You may ask an assistant to write the code. Specify first, in `notes.md`: which reactive each output reads, and what the app shows with no lineage ticked. Then check: untick every lineage — the app shows your message, not an error. Set the slider to 5 — the map, the line and the table all describe the same cells. Commit.
+
+## Task 5: pin the numbers with `testServer()` (manual)
+
+Work out one result outside the app. In an R session, with your own functions and without Shiny, compute for MYB36 and a maximum mitochondrial percentage of 5: the number of cells kept, and the number of endodermis cells and the percentage of them expressing MYB36. You should get 1,871 cells, 216 endodermis cells and 81.9%.
+
+Write `tests/testthat/test-server.R` that runs your server with those inputs and checks the same three numbers ([testing a server](concepts.qmd#testing-a-server-with-testserver)):
+
+```r
+test_that("MYB36 after removing damaged cells matches the hand check", {
+  testServer(shinyAppDir("../.."), {
+    session$setInputs(gene = "AT5G57620", lineages = c("cortex", "endodermis", ...),
+                      max_mito = 5)
+    expect_equal(nrow(selected()), 1871)
+    # ... the endodermis row of summary_table()
+  })
+})
+```
+
+`shinyAppDir("../..")` loads your `app.R` from two folders up. Write out all nine lineage names; the test should not depend on how the app builds its list. Add a second test that no lineage selected gives your message: `expect_error(output$summary, "your message")`. Run all tests with `Rscript -e 'library(shiny); testthat::test_dir("tests/testthat")'`. Commit.
+
+## Task 6: download what is on the screen (collaborator)
+
+Add `downloadButton("download", …)` to the sidebar and `output$download <- downloadHandler(...)`: the file name contains the gene identifier, and the content writes `summary_table()` with `write.csv()` ([downloads](concepts.qmd#downloads)). The download must call the same reactive as the table, not compute anything itself.
+
+Extend your server test: `read.csv(output$download)` has 9 rows, and its `cells` column equals that of `summary_table()`. Then download the file from the running app with the slider at 5 and check by eye that it matches the table. Commit.
+
+## Task 7: layout and a manual test plan (tutor)
+
+Arrange the app with bslib: `page_sidebar()` with the controls in the `sidebar()`, and the map and the table in two `card()`s with headers, side by side with `layout_columns()` ([layout with bslib](concepts.qmd#layout-with-bslib)). An assistant may explain bslib functions with its own examples; you write the layout.
+
+A server test cannot see what the user sees. In `notes.md`, write a **manual test plan** of at least five checks, each with what to do and what to expect, and run it. Include at least: a marker with a known pattern; the two genes named RPL16, which must appear as two separate choices with different maps; a gene that has no symbol; no lineage ticked; and a download with the slider moved. Record the result of each check.
+
+## Task 8, optional: an event-driven comparison (agent)
+
+Add a second gene picker and a button **Compare**. When the button is pressed, and only then, the app shows a table with both genes' `pct_expressing` per lineage side by side. Use `eventReactive()` for the comparison, so that moving the pickers does not recompute it until the button is pressed ([observers and events](concepts.qmd#observers-and-event-driven-reactives)).
+
+Start `opencode` in the project folder. Give it the scope in one request: which files it may change, that the comparison must read the existing functions in `R/explorer.R`, and that `tests/` is yours. Review the diff. Test the behaviour yourself with `session$setInputs(compare = 1)` in a new `test_that()` block. In `notes.md`, log what you asked, what it did, what you checked and what you rejected.
+
+## Task 9: wrap up (manual)
+
+In `README.md`, write how to run the app and the tests, and the numbers your server test checks. Add an **AI-use statement**: which tools you used, for which tasks, and how you checked the results. Commit and push.
+
+## Success criteria
+
+- `Rscript -e 'library(shiny); testthat::test_dir("tests/testthat")'` passes from a fresh clone; the function tests use values worked out by hand, and the server test checks 1,871 cells, 216 endodermis cells and 81.9%.
+- The cells are aligned by `cell_id` once, when the data are loaded, and the app stops at start-up if the alignment fails.
+- The map, the cell count, the table and the download all read `selected()` (directly or through `summary_table()`); no render function filters cells.
+- The gene picker returns gene identifiers; the two RPL16 genes are separate choices.
+- With no lineage ticked the app shows a message, not an error.
+- `notes.md` has the reactive graph, the specifications you gave before collaborator tasks, and the manual test plan with results.
+- The AI-use statement says what was used and how it was checked.
+
+## Going further
+
+- Add a violin or box plot of `expression` per lineage for the chosen gene, from `selected()`. Which lineages look different on the plot but not in the table, and why? (Think about cells with a count of zero.)
+- Colour the map by the authors' `cell_type` instead of lineage when no gene is chosen. What should happen to the table then?
+- The data have 220 cells per lineage by design. Add a sentence to the app saying what that means for reading `pct_expressing` across lineages, and what it does not allow (module 8).
+- Read about [Shiny modules](https://mastering-shiny.org/scaling-modules.html) and turn the gene picker plus its map into a module that could be used twice on one page.

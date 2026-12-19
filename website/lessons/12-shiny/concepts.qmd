@@ -1,0 +1,774 @@
+---
+title: "Concepts: interactive applications with Shiny"
+subtitle: "Module 12 · Concepts guide"
+description: "What a Shiny app is made of and how to run it; inputs, outputs and render functions; the reactive graph, reactive expressions, laziness and caching; observers and event-driven reactives; validation with req, validate and need; downloads; layout with bslib; keeping the analysis in plain, tested functions; testing a server with testServer; and where an app can be deployed."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/cells.csv
+  - data/marker_counts.csv
+  - data/genes.csv
+webr:
+  packages: [shiny, bslib, testthat]
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+In [module 8](../08-statistics-reporting.qmd) you explored 1,980 cells from an Arabidopsis root tip with code: you picked a marker gene, typed its ID, ran the script and looked at the result. A **Shiny app** puts that loop behind a few controls. A colleague who does not write R chooses a gene from a list, ticks the lineages they care about, moves a slider for the mitochondrial filter, and sees the map and the table change. This module builds such an explorer.
+
+An app is easy to make and easy to get wrong in a way nobody notices. It shows a number, and the number looks plausible. The question this module keeps asking is: **how do you know the number is right, and that every output on the screen shows the same selection of cells?** The answer is mostly not about Shiny. It is the habits of the last eleven modules: align data by identifier, keep the calculation in tested functions, and check a result against a value worked out by hand. Allow about an hour.
+
+As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}.
+
+::: {.callout-note}
+## What runs here and what needs the server
+
+A browser cannot run a Shiny app from this page: an app needs an R process that stays alive and talks to the page. So the code that **starts** an app is shown as plain code, for you to run on the course server in the [assignment](assignment.qmd). Everything else runs here: building the interface, the reactive machinery, and, most usefully, **testing** a server with `testServer()`, which runs the server's logic without any browser at all.
+
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+:::
+
+The first code box takes a moment: it downloads shiny, bslib and testthat into your browser. The boxes share one R session, so run them in order. The first box also raises a limit on how deeply R may nest calls, which the browser's R sets lower than desktop R; Shiny needs more, and on the server you never need this line.
+
+## What a Shiny app is
+
+[Write]{.level-w}
+
+**What.** A Shiny app has two parts:
+
+- The **user interface** (UI): what the page shows. Controls the user changes, and empty places where results will appear. In R it is an object that describes a web page.
+- The **server**: a function that reads the controls and fills the places with results. It runs once for each person who opens the app (each **session**).
+
+`shinyApp(ui, server)` joins them into an app.
+
+```{webr}
+library(shiny)
+options(expressions = 2000)   # Shiny nests deeply; the browser's R allows only 400 levels
+
+ui <- fluidPage(
+  numericInput("ct", "Ct value of the target gene", value = 24),
+  textOutput("message")
+)
+
+server <- function(input, output, session) {
+  output$message <- renderText({
+    paste("A Ct of", input$ct, "means about", round(2^(35 - input$ct)),
+          "times more template than a Ct of 35.")
+  })
+}
+
+app <- shinyApp(ui, server)
+class(app)
+```
+
+Nothing appeared on screen, and that is expected: `app` is an object that knows how to run, not a running app. Look at what the UI really is:
+
+```{webr}
+cat(as.character(ui))
+```
+
+It is HTML. `numericInput()` wrote an `<input>` element whose `id` is `ct`, and `textOutput()` wrote an empty `<div>` whose `id` is `message`. The server function never touches this HTML. It works with two lists that Shiny hands it: `input`, whose elements are the current values of the controls, and `output`, whose elements you fill in.
+
+**Why the split.** The UI is built once, when the app starts. The server code reruns, piece by piece, whenever a control changes. Keeping them apart is what lets Shiny recompute only what is needed.
+
+**When it fails.** The commonest beginner's mistake is to put a calculation in the UI, such as `textOutput(paste(input$ct))`. There is no `input` in the UI, so R stops with `object 'input' not found` when the app starts. Calculations belong in the server; the UI only says where results go.
+
+## Running an app
+
+[Write]{.level-w}
+
+**What.** On the server, an app is a folder. The convention Shiny understands is:
+
+```
+cell-explorer/
+├── app.R              the UI, the server, and shinyApp(ui, server) at the end
+├── R/
+│   └── explorer.R     plain functions: the analysis
+├── data/
+│   ├── root_counts.rds
+│   ├── root_cells.csv
+│   └── root_genes.csv
+└── tests/
+    └── testthat/
+        ├── setup.R
+        ├── test-explorer.R
+        └── test-server.R
+```
+
+`app.R` must end with the call to `shinyApp()`. Every `.R` file in the `R/` folder next to it is **sourced automatically** before `app.R` runs, so the functions defined there are available to the server without a `source()` line. Paths inside the app are relative to the app folder, so `read.csv("data/root_cells.csv")` works when the app is run from that folder.
+
+To run it, open the R console with the app folder as the working directory and type:
+
+```r
+shiny::runApp()
+```
+
+or give the folder: `shiny::runApp("cell-explorer")`. R prints a line such as
+
+```
+Listening on http://127.0.0.1:4526
+```
+
+That address is where the app lives. While the app runs, **the console is busy**: R is serving the page and will not take your next command. The prompt `>` does not come back. To stop the app, interrupt R: click in the console and press **Escape** (in a terminal, **Ctrl+C**), or click the stop (interrupt) button that the console shows while R is busy. The prompt returns, and the app's page stops responding.
+
+**On the course server.** You work in Positron connected to the server over Remote SSH, so R runs on the server and the app listens on the server's own `127.0.0.1`. Positron forwards that port to your computer and shows the app, usually in the Viewer pane or in a browser tab. If it does not, open the address printed in the console in your browser. If the page will not load, check that the app is still running in the console (a busy console with no prompt) before looking for anything else.
+
+**The development loop.** Edit a file, stop the app, run it again, click through. Shiny reads `app.R` and `R/` when the app starts, so a change takes effect only after a restart.
+
+**When it fails.**
+
+| Symptom | Usual cause |
+|---|---|
+| `cannot open file 'data/root_cells.csv'` when the app starts | The working directory is not the app folder. Run `runApp("cell-explorer")` or change directory first. |
+| `could not find function "lineage_summary"` | The function is in a file that is not in `R/`, or the file has a syntax error. |
+| The console shows the error and the app page greys out | The server code failed while the app ran. The error message is in the **console**, not on the page. |
+| Typing in the console does nothing | The app is still running. Stop it first. |
+
+## Inputs and outputs
+
+[Write]{.level-w}
+
+**What.** Every control is made by an `*Input()` function. Its first argument is an **ID**, its second a **label** that the user reads, and the rest depend on the control. Inside the server, the control's current value is `input$` followed by its ID.
+
+| UI function | Control | `input$id` is |
+|---|---|---|
+| `selectInput("gene", "Gene", choices = ...)` | Drop-down list | The chosen value, a character string |
+| `checkboxGroupInput("lineages", "Lineages", choices = ...)` | Tick boxes | A character vector of the ticked values, `NULL` if none |
+| `sliderInput("max_mito", "Max. mitochondrial %", min = 0, max = 20, value = 20)` | Slider | A number |
+| `numericInput("ct", "Ct", value = 24)` | Number box | A number, or `NA` if the box is empty |
+| `textInput("note", "Note")` | Text box | A character string, `""` if empty |
+| `checkboxInput("log", "Log scale")` | One tick box | `TRUE` or `FALSE` |
+| `actionButton("go", "Update")` | Button | How many times it has been clicked |
+
+Results work in pairs. In the UI, an `*Output(id)` function reserves a place. In the server, `output$id <- render*({ ... })` fills it. The two halves must agree on the ID and on the kind of output:
+
+| In the UI | In the server | Shows |
+|---|---|---|
+| `textOutput("n_cells")` | `output$n_cells <- renderText(...)` | A line of text |
+| `verbatimTextOutput("details")` | `output$details <- renderPrint(...)` | Printed R output, as in the console |
+| `tableOutput("summary")` | `output$summary <- renderTable(...)` | A data frame as an HTML table |
+| `plotOutput("umap")` | `output$umap <- renderPlot(...)` | A plot from base graphics or ggplot2 |
+| `uiOutput("controls")` | `output$controls <- renderUI(...)` | Interface elements made by the server |
+| `downloadButton("download")` | `output$download <- downloadHandler(...)` | A download (see [Downloads](#downloads)) |
+
+The code inside `render*({ ... })` is ordinary R. Its last value is what is shown. A choice that the user sees by one name can carry another value: in `selectInput()`, `choices = c("MYB36 (AT5G57620)" = "AT5G57620")` shows the label and sends the gene ID to `input$gene`. That is worth doing whenever labels are not unique.
+
+`testServer()` runs a server function without a browser. You set inputs with `session$setInputs()`, and inside the block you can read `input`, `output` and any object the server created:
+
+```{webr}
+server <- function(input, output, session) {
+  output$message <- renderText({
+    paste("Ct", input$ct, "is", input$ct - 18.5, "cycles above the reference gene.")
+  })
+}
+
+testServer(server, {
+  session$setInputs(ct = 24)
+  print(output$message)
+  session$setInputs(ct = 22)
+  print(output$message)
+})
+```
+
+Changing the input changed the output. You did not call the render function again: Shiny did.
+
+**When it fails.** If the UI says `textOutput("message")` and the server fills `output$mesage`, nothing goes wrong in a way R can see. The app starts, the server computes a result for an output that the page has no place for, and the place called `message` stays **empty**. No error, no warning. The same happens if the IDs match but the pair does not (`tableOutput()` with `renderPlot()`). When an output is blank, compare the two IDs letter by letter first.
+
+`testServer()` catches the first case, because it only knows the outputs that the server defined:
+
+```{webr}
+#| error: true
+server_typo <- function(input, output, session) {
+  output$mesage <- renderText(paste("Ct", input$ct))
+}
+testServer(server_typo, {
+  session$setInputs(ct = 24)
+  output$message
+})
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: the UI has `plotOutput("umap")` and the server has `output$UMAP <- renderPlot(...)`. What does the user see?
+
+An empty space where the plot should be, and no error anywhere. IDs are case-sensitive, so `umap` and `UMAP` are different places. The server draws a plot nobody can see.
+:::
+
+## Reactivity: the reactive graph
+
+[Read]{.level-r}
+
+**What.** In a script, you run lines in order and rerun them yourself when something changes. In a Shiny server, you write *how* each result depends on others, and Shiny decides *when* to run the code. It does this by recording, as the code runs, which values each piece of code reads. Those links form the **reactive graph**: inputs at one end, outputs at the other, and **reactive expressions** in between.
+
+For the explorer that this module builds, the graph looks like this:
+
+```{mermaid}
+flowchart LR
+  G["input$gene"] --> S["selected()<br/>the filtered cells,<br/>with the gene's expression"]
+  L["input$lineages"] --> S
+  M["input$max_mito"] --> S
+  S --> P["output$umap<br/>the map"]
+  S --> K["output$kept<br/>how many cells"]
+  S --> T["summary_table()<br/>one row per lineage"]
+  T --> O["output$summary<br/>the table"]
+  T --> D["output$download<br/>the CSV file"]
+```
+
+When the user moves the slider, `input$max_mito` changes. Shiny marks everything downstream as out of date: `selected()`, then `summary_table()`, then the four outputs. It then recomputes the outputs that are on screen, and each one asks for the values it needs. `input$gene` did not change, but `selected()` is recomputed anyway, because it reads both.
+
+**`reactive()`** creates a reactive expression: a piece of code whose value depends on inputs or other reactives. You read its value by **calling** it, with brackets: `selected()`, not `selected`. It has two properties that matter.
+
+- It is **lazy**. Defining it computes nothing. It runs only when something asks for its value.
+- It is **cached**. After running once, it keeps its value. A second request returns the stored value without running the code again, until one of the things it read changes.
+
+You can watch both in the console. `reactiveConsole(TRUE)` lets reactive code work outside an app, and `reactiveVal()` makes a value that behaves like an input: call it with no argument to read it, with an argument to set it.
+
+```{webr}
+reactiveConsole(TRUE)
+
+ct_target <- reactiveVal(24.0)
+ct_reference <- reactiveVal(18.5)
+plate_note <- reactiveVal("plate 1")
+
+delta_ct <- reactive({
+  cat("  ...computing delta Ct\n")
+  ct_target() - ct_reference()
+})
+cat("delta_ct is defined.\n")
+```
+
+**Predict:** the `cat()` inside the reactive announces every time its code runs. Nothing was printed when `delta_ct` was defined. How many times will the message appear in the next box?
+
+```{webr}
+delta_ct()
+delta_ct()
+```
+
+Once. The first call ran the code; the second returned the cached 5.5. Now change one of the values it reads, and one it does not read:
+
+```{webr}
+ct_target(22.0)
+delta_ct()
+plate_note("plate 2")
+delta_ct()
+reactiveConsole(FALSE)   # back to normal: the rest of the guide uses testServer()
+```
+
+Changing `ct_target` invalidated the cache, so the next call recomputed (3.5). Changing `plate_note` did not, because `delta_ct` never read it: Shiny knows that from the graph, not from the order of your code.
+
+`reactiveConsole()` is a teaching aid for the console. Turn it off again, as the last line does; inside an app, and in `testServer()`, Shiny runs the reactive machinery itself.
+
+**Why it matters.** In the explorer, normalising one gene for 1,980 cells and summarising by lineage takes a moment. If the map and the table each did that work in their own render function, it would happen twice on every change. With one `reactive()` that both read, it happens once. And laziness means that a result nobody is looking at is never computed.
+
+**When it fails.** Forgetting the brackets is the commonest reactive mistake. `nrow(selected)` asks for the number of rows of a function and gives `NULL`; `selected$lineage` stops with `object of type 'closure' is not subsettable`. "Closure" is R's name for a function: the message means you used a reactive without calling it.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a server defines `qc <- reactive({ ... })`, and no output or other reactive ever calls `qc()`. How often does its code run?
+
+Never. A reactive expression is lazy: it runs only when something asks for its value. If you expected it to write a file or print a message "whenever the input changes", you need an observer (two sections down), not a reactive.
+:::
+
+## One selection, one reactive
+
+[Write]{.level-w}
+
+**What.** When several outputs describe the same cells, they must all read **the same reactive expression** that makes the selection. The filter is written once, and every output, including the download, is computed from its result.
+
+**Why.** If each render function filters the data itself, the filters are separate copies of the same idea, and copies drift. One output gets a new filter and another does not, or one says `<=` and the other `<`. The app then shows two numbers that describe different cells, side by side, and both look plausible.
+
+Here is a small version of that mistake. Six qPCR wells, one of which failed (its melt curve showed a second peak). The app has a tick box that excludes failed wells, a line of text that says how many wells are used, and a mean Ct:
+
+```{webr}
+wells <- data.frame(
+  well = c("A1", "A2", "A3", "B1", "B2", "B3"),
+  ct = c(24.1, 24.4, 23.9, 31.8, 24.2, 24.0),
+  failed = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE)
+)
+
+server_drift <- function(input, output, session) {
+  output$n_wells <- renderText({
+    used <- if (input$exclude_failed) wells[!wells$failed, ] else wells
+    paste(nrow(used), "wells used")
+  })
+  output$mean_ct <- renderText({
+    paste("mean Ct", round(mean(wells$ct), 2))     # the filter was forgotten here
+  })
+}
+
+testServer(server_drift, {
+  session$setInputs(exclude_failed = TRUE)
+  print(output$n_wells)
+  print(output$mean_ct)
+})
+```
+
+**Predict:** work out the mean of the five good wells by hand before reading on. Is 25.4 it?
+
+It is not: the five good wells average 24.12. The text says five wells, and the mean silently includes the failed sixth. Nothing in the app is broken in a way R can see. The fix is structural: make the selection once, as a reactive, and compute every output from it.
+
+```{webr}
+server_one <- function(input, output, session) {
+  used <- reactive({
+    if (input$exclude_failed) wells[!wells$failed, ] else wells
+  })
+  output$n_wells <- renderText(paste(nrow(used()), "wells used"))
+  output$mean_ct <- renderText(paste("mean Ct", round(mean(used()$ct), 2)))
+}
+
+testServer(server_one, {
+  session$setInputs(exclude_failed = TRUE)
+  print(output$n_wells)
+  print(output$mean_ct)
+  stopifnot(nrow(used()) == 5, isTRUE(all.equal(mean(used()$ct), 24.12)))
+})
+```
+
+Now there is only one place where "which wells" is decided, so the outputs cannot disagree. The last line is a test: inside `testServer()`, you can call the server's reactives directly and compare them with a hand-worked value.
+
+**How to spot it in someone else's app.** Search the server for every place that filters or subsets the data. If there is more than one, ask whether they are meant to select the same rows. Then check what each output reads: the map, the table and the download should all trace back to one reactive in the reactive graph.
+
+## Observers and event-driven reactives
+
+[Read]{.level-r}
+
+A reactive expression returns a **value**. Some things an app does are not values but **side effects**: writing a log file, showing a notification, updating another control. Shiny has three more tools, and the choice between them depends on two questions: do you need a value, and should it react to everything it reads or only to one event?
+
+| Function | Returns a value? | Runs when |
+|---|---|---|
+| `reactive({ ... })` | Yes, read with `x()` | Asked for, after anything it read has changed (lazy) |
+| `observe({ ... })` | No, side effects only | Immediately after anything it read changes (eager) |
+| `observeEvent(event, { ... })` | No, side effects only | Only when `event` changes, such as a button click |
+| `eventReactive(event, { ... })` | Yes, read with `x()` | Asked for, but recomputed only when `event` changes |
+
+**`observe()`** is the eager twin of `reactive()`: nothing asks for it, it simply runs again whenever something it reads changes.
+
+```{webr}
+server_log <- function(input, output, session) {
+  observe(cat("Mitochondrial limit is now", input$max_mito, "%\n"))
+}
+
+testServer(server_log, {
+  session$setInputs(max_mito = 5)
+  session$setInputs(max_mito = 10)
+})
+```
+
+The block never reads the observer or any output, yet the message appears after each change: the observer ran by itself, every time the input it reads changed.
+
+**A button.** Sometimes a calculation is slow, or the user should set several controls before anything happens. `actionButton("go", "Update")` gives `input$go`, a number that goes up by one with every click. `eventReactive(input$go, { ... })` computes its value only when the button is clicked, however often the other inputs it reads change in the meantime. `observeEvent(input$go, { ... })` does the same for a side effect.
+
+```{webr}
+server_button <- function(input, output, session) {
+  fold_change <- eventReactive(input$go, {
+    2^-(input$ct_treated - input$ct_control)
+  })
+  output$result <- renderText(paste("fold change", round(fold_change(), 2)))
+  observeEvent(input$go, cat("Update clicked", input$go, "time(s)\n"))
+}
+
+testServer(server_button, {
+  session$setInputs(ct_control = 24, ct_treated = 23)
+  session$setInputs(go = 1)
+  print(output$result)
+  session$setInputs(ct_treated = 21)
+  print(output$result)            # not clicked yet: still the old value
+  session$setInputs(go = 2)
+  print(output$result)
+})
+```
+
+A Ct one cycle lower is twice the template, so the first click gives 2. Changing the treated Ct to 21 changed nothing on screen until the second click, which gives 8.
+
+**When to use which.** Use `reactive()` for any value: it is the right default, and most apps need nothing else. Use `observeEvent()` for an action the user triggers that does something rather than computes something. Do not use `observe()` to compute a value and store it in a variable for other code to read: that rebuilds `reactive()` by hand, loses the laziness and caching, and is a common source of outputs that update in the wrong order.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: every time the user changes the gene, the app should append a line with the time and the gene ID to a log file. `reactive()`, `observe()` or `observeEvent()`?
+
+`observeEvent(input$gene, { ... })`, or `observe()`, which would also work here because the only input it reads is the gene. Not `reactive()`: writing a file is a side effect, not a value, and a reactive that no output reads never runs, so the log would stay empty.
+:::
+
+## Validation: `req()`, `validate()` and `need()`
+
+[Write]{.level-w}
+
+**What.** An input is not always in a state the calculation can use. When the app starts, a `selectInput()` may briefly be empty; a user can untick every lineage; a filter can leave no cells. Without a guard, the render function fails with an R error that means nothing to the user, or, worse, shows a number computed from nothing.
+
+Shiny has two guards:
+
+- **`req(x)`** stops the current reactive or output **silently** if `x` is missing: `NULL`, `""`, `FALSE`, an empty vector, or an action button that has not been clicked. The output stays blank. Use it for "not ready yet".
+- **`validate(need(condition, "message"))`** stops the output if `condition` is false and shows the message **in place of the output**, in grey text. Use it when the user needs to know why there is nothing to show.
+
+Both stop everything downstream as well: an output that reads a reactive stopped by `req()` is also blank.
+
+```{webr}
+server_guarded <- function(input, output, session) {
+  selected <- reactive({
+    req(input$lineages)
+    toy <- data.frame(lineage = c("cortex", "cortex", "endodermis"),
+                      pct_mito = c(2.1, 7.5, 3.0))
+    toy[toy$lineage %in% input$lineages & toy$pct_mito <= input$max_mito, ]
+  })
+  output$n_cells <- renderText({
+    validate(need(nrow(selected()) > 0, "No cells pass these filters. Relax the mitochondrial limit."))
+    paste(nrow(selected()), "cells")
+  })
+}
+```
+
+In the browser, a blocked output simply shows the message or nothing. Inside `testServer()`, reading a blocked output raises an error of class `shiny.silent.error`, which you can catch to see what the user would see:
+
+```{webr}
+show_output <- function(expr) tryCatch(expr, error = function(e) {
+  paste0("[stopped: ", class(e)[1], "] ", conditionMessage(e))
+})
+
+testServer(server_guarded, {
+  session$setInputs(lineages = c("cortex", "endodermis"), max_mito = 5)
+  print(show_output(output$n_cells))      # two cells pass
+  session$setInputs(max_mito = 1)
+  print(show_output(output$n_cells))      # none pass: validate() explains
+  session$setInputs(lineages = character(0))
+  print(show_output(output$n_cells))      # nothing ticked: req() stops silently
+})
+```
+
+The second case carries the `need()` message, which the page shows to the user. The third has an empty message: `req()` stopped quietly and the page shows nothing.
+
+**When to use which.** Use `req()` for inputs that have not been set yet. Use `validate(need())` for any state a user can reach on purpose and should understand: no lineage ticked (you could use `need()` there too, with "Tick at least one lineage"), zero cells after filtering, a gene with no counts in the selection. A blank panel with no explanation looks like a broken app.
+
+**When it fails.** Without a guard, the empty selection reaches the calculation. `mean()` of nothing is `NaN`, and a percentage of zero cells is `0 / 0`, also `NaN`; `renderTable()` shows them as `NaN` or as an empty table, which a user may read as "not expressed". A missing guard is a scientific problem, not only a cosmetic one.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: the gene list is filled in by the server a moment after the app starts, so `input$gene` is `""` at first. Which guard, and what does the user see?
+
+`req(input$gene)` at the top of the reactive that reads it. For that moment the outputs stay blank, then fill in when the list arrives. A `validate()` message would flash "Choose a gene" at every start-up for a state the user did not cause.
+:::
+
+## Downloads
+
+[Read]{.level-r}
+
+**What.** A download needs a button in the UI and a handler in the server, paired by ID like any output:
+
+```r
+# UI
+downloadButton("download", "Download the table")
+
+# server
+output$download <- downloadHandler(
+  filename = function() paste0("lineage-summary-", input$gene, ".csv"),
+  content = function(file) {
+    write.csv(summary_table(), file, row.names = FALSE)
+  }
+)
+```
+
+`filename` is a **function** that returns the name the user's browser will suggest, so it can use the current inputs. `content` is a function that receives a temporary path, `file`, and must write the file there. Shiny then sends that file to the user.
+
+**The rule that matters.** `content` must call **the same reactive** that the table on the screen shows. A download that recomputes the table in its own way, or reads the unfiltered data, gives the user a file that disagrees with what they saw, and the file is what goes into their notes and their figures.
+
+You can check it with `testServer()`. There, `output$download` runs the handler and returns the path of the file it wrote, so the file can be read back and compared with the table:
+
+```{webr}
+server_dl <- function(input, output, session) {
+  used <- reactive(wells[!wells$failed | !input$exclude_failed, ])
+  output$table <- renderTable(used())
+  output$download <- downloadHandler(
+    filename = function() "wells.csv",
+    content = function(file) write.csv(used(), file, row.names = FALSE)
+  )
+}
+
+testServer(server_dl, {
+  session$setInputs(exclude_failed = TRUE)
+  downloaded <- read.csv(output$download)
+  print(downloaded)
+  stopifnot(identical(downloaded$well, used()$well))
+})
+```
+
+The file has the five good wells, the same as `used()`, which the table also shows. A test like the last line is cheap and catches the most damaging kind of disagreement.
+
+## Layout with bslib
+
+[Read]{.level-r}
+
+**What.** `fluidPage()` stacks elements one under another. For a real app you want a layout: controls in a sidebar, results in cards. The **bslib** package provides modern layouts based on Bootstrap 5.
+
+| Function | What it makes |
+|---|---|
+| `page_sidebar(title, sidebar, ...)` | A page with a title bar, a collapsible sidebar on the left and a main area |
+| `sidebar(...)` | The sidebar's contents: usually the inputs and the download button |
+| `card(...)` | A box with a border, for one result |
+| `card_header("text")` | The card's title line |
+| `layout_columns(..., col_widths = c(7, 5))` | Places its contents side by side; the widths add up to 12 |
+
+This is the finished explorer that you build in the [assignment](assignment.qmd), with MYB36 selected:
+
+![The root-tip cell explorer: inputs in the sidebar on the left, the UMAP map coloured by MYB36 expression and the table by lineage in two cards on the right. MYB36 is detected in 81.4% of the 220 endodermis cells and in at most 0.9% of any other lineage.](images/explorer.png){fig-alt="A Shiny app titled Root-tip cell explorer. The left sidebar has a Gene drop-down set to MYB36 (AT5G57620), nine ticked lineage boxes, a slider for maximum mitochondrial percentage set to 20, and a Download the table button. The main area has two cards: a UMAP scatter plot where one arc of cells is coloured yellow and green, and a table with one row per lineage showing 220 cells each, with 81.40 percent expressing in endodermis and under 1 percent elsewhere."}
+
+Its UI is a few nested calls. Each `*Output()` sits inside a card; the inputs sit in the sidebar:
+
+```{webr}
+library(bslib, warn.conflicts = FALSE)
+
+ui <- page_sidebar(
+  title = "Root-tip cell explorer",
+  sidebar = sidebar(
+    selectInput("gene", "Gene", choices = c("MYB36 (AT5G57620)" = "AT5G57620")),
+    checkboxGroupInput("lineages", "Lineages",
+                       choices = c("cortex", "endodermis", "epidermis"),
+                       selected = c("cortex", "endodermis", "epidermis")),
+    sliderInput("max_mito", "Maximum mitochondrial %", min = 0, max = 20, value = 20),
+    downloadButton("download", "Download the table")
+  ),
+  layout_columns(
+    col_widths = c(6, 6),
+    card(card_header("Expression on the UMAP"), plotOutput("umap")),
+    card(card_header("By lineage"), textOutput("kept"), tableOutput("summary"))
+  )
+)
+class(ui)
+```
+
+It is still HTML underneath. Print one card to see how an output becomes an empty, labelled place on the page:
+
+```{webr}
+cat(as.character(card(card_header("By lineage"), tableOutput("summary"))))
+```
+
+Layout changes nothing in the server: the IDs are the contract between the two halves, and moving a `plotOutput()` from one card to another needs no change in the server at all.
+
+## Separating the analysis from the interface
+
+[Write]{.level-w}
+
+**What.** Keep every scientific decision in plain R functions in `R/explorer.R`. The server only reads inputs, calls those functions, and hands their results to outputs. The functions know nothing about Shiny: they take data frames and vectors, and return data frames.
+
+**Why.** A function can be tested in a second, with a tiny input worked out by hand, without starting the app and clicking. A calculation written inside `renderTable({ ... })` can be checked only by running the app and reading the screen. It also cannot be reused: the same numbers for a report or a figure would need a second copy, and copies drift. This is the [module 11](../11-r-packages.qmd) idea applied to an app: the analysis is the product, the interface is a way to call it.
+
+### Align the cells once, by identifier
+
+The explorer combines two tables. The count matrix has one row per gene and one column per cell. The cell table has one row per cell, with its lineage, its map coordinates, its library size (`total_counts`) and its mitochondrial percentage. As in [module 8](../08-statistics-reporting/assignment.qmd), the two are **not in the same order**:
+
+```{webr}
+counts <- as.matrix(read.csv("data/marker_counts.csv", row.names = 1, check.names = FALSE))
+cells <- read.csv("data/cells.csv")
+genes <- read.csv("data/genes.csv")
+
+dim(counts)
+head(colnames(counts), 3)
+head(cells$cell_id, 3)
+```
+
+Pairing column 1 of the matrix with row 1 of the cell table would give each cell another cell's lineage and library size. Nothing would fail: every number would still be a number. So reorder the cell table to the matrix's column order **once**, when the data are loaded, and stop if it did not work:
+
+```{webr}
+cells <- cells[match(colnames(counts), cells$cell_id), ]
+stopifnot(identical(cells$cell_id, colnames(counts)))
+rownames(cells) <- NULL
+head(cells, 3)
+```
+
+`match(colnames(counts), cells$cell_id)` gives, for each matrix column, the row of the cell table with the same ID. The `stopifnot()` turns "I believe they are aligned" into a checked fact; it fails if any ID is missing from either table.
+
+### Two functions
+
+The explorer needs two calculations. **Normalise one gene**: divide each cell's count by its library size, scale to 10,000, and take `log1p()` (the logarithm of one plus the value, so that zero stays zero). **Summarise by lineage**: for each lineage, the number of cells, the percentage with at least one count (to one decimal place), and the mean normalised expression (to three).
+
+```{webr}
+gene_values <- function(counts, cells, gene_id) {
+  stopifnot(identical(colnames(counts), cells$cell_id),
+            length(gene_id) == 1, gene_id %in% rownames(counts))
+  cells$count <- counts[gene_id, ]
+  cells$expression <- log1p(cells$count / cells$total_counts * 10000)
+  cells
+}
+
+lineage_summary <- function(d) {
+  lineages <- sort(unique(d$lineage))
+  data.frame(
+    lineage = lineages,
+    cells = vapply(lineages, function(l) sum(d$lineage == l), integer(1)),
+    pct_expressing = vapply(lineages, function(l) round(100 * mean(d$count[d$lineage == l] > 0), 1), numeric(1)),
+    mean_expression = vapply(lineages, function(l) round(mean(d$expression[d$lineage == l]), 3), numeric(1)),
+    row.names = NULL
+  )
+}
+```
+
+Both functions take the gene by its **ID**, never by its symbol. Symbols are labels for people and they are not unique: in this data set four genes are called H3.1 and two are called RPL16.
+
+```{webr}
+genes[genes$symbol %in% c("H3.1", "RPL16"), ]
+```
+
+### Test them with a case worked by hand
+
+Three cells: counts of 0, 3 and 12, library sizes of 1,000, 1,500 and 6,000. By hand: the first is 0. The second is 3 / 1,500 × 10,000 = 20, and so is the third, 12 / 6,000 × 10,000 = 20. Both give log1p(20) = 3.045. The third cell has four times the count of the second but the same expression, because its library is four times larger: that is what normalisation is for. Two of three cells express the gene (66.7%), and the mean is 2 × 3.045 / 3 = 2.030.
+
+```{webr}
+library(testthat)
+
+toy_counts <- matrix(c(0, 3, 12), nrow = 1,
+                     dimnames = list("G1", c("c1", "c2", "c3")))
+toy_cells <- data.frame(cell_id = c("c1", "c2", "c3"),
+                        lineage = c("cortex", "cortex", "cortex"),
+                        total_counts = c(1000, 1500, 6000))
+
+test_that("expression is normalised by library size", {
+  d <- gene_values(toy_counts, toy_cells, "G1")
+  expect_equal(d$expression, c(0, log1p(20), log1p(20)))
+})
+
+test_that("the lineage summary matches the hand calculation", {
+  s <- lineage_summary(gene_values(toy_counts, toy_cells, "G1"))
+  expect_equal(s$cells, 3L)
+  expect_equal(s$pct_expressing, 66.7)
+  expect_equal(s$mean_expression, 2.030)
+})
+
+test_that("cells in a different order are refused", {
+  expect_error(gene_values(toy_counts, toy_cells[3:1, ], "G1"))
+})
+```
+
+Three passes, and the app was never started. The third test pins down the alignment rule: the function refuses to pair cells by position.
+
+Now the real data, for the marker MYB36:
+
+```{webr}
+myb36 <- gene_values(counts, cells, "AT5G57620")
+sum(myb36$count > 0)
+lineage_summary(myb36)
+```
+
+187 cells express MYB36. In the endodermis, it is detected in 81.4% of the 220 cells, with a mean log expression of 1.909, and in at most 0.9% of any other lineage. MYB36 is a known endodermis marker, so this is the result you should expect, and it is the same table as in the screenshot above. A known marker giving the known answer is a good sanity check for the whole chain, from the files to the table.
+
+### What the server then looks like
+
+With the analysis in functions, the server is short. Every line is either an input, a call, or an output:
+
+```r
+server <- function(input, output, session) {
+  selected <- reactive({
+    req(input$gene)
+    d <- gene_values(counts, cells, input$gene)
+    d[d$lineage %in% input$lineages & d$pct_mito <= input$max_mito, ]
+  })
+  summary_table <- reactive({
+    validate(need(nrow(selected()) > 0, "No cells pass these filters."))
+    lineage_summary(selected())
+  })
+  output$umap <- renderPlot(plot_umap(selected()))   # plot_umap() is in R/explorer.R too
+  output$kept <- renderText(paste(nrow(selected()), "of", nrow(cells), "cells shown"))
+  output$summary <- renderTable(summary_table())
+  output$download <- downloadHandler(
+    filename = function() paste0("lineage-summary-", input$gene, ".csv"),
+    content = function(file) write.csv(summary_table(), file, row.names = FALSE)
+  )
+}
+```
+
+One reactive, `selected()`, makes the selection. Everything on the screen, and the file, is computed from it.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why do `gene_values()` and `lineage_summary()` not take `input` as an argument?
+
+Because then they could only run inside a Shiny session, and testing them would need a running app. Taking plain data makes them testable in a second, usable in a report, and independent of how the interface is laid out. The server's job is only to translate inputs into arguments.
+:::
+
+## Testing a server with `testServer()`
+
+[Read]{.level-r}
+
+**What.** Unit tests of the functions check the calculation. `testServer()` checks the **wiring**: that the inputs reach the right reactive, that the filter is applied, and that every output reports the same selection. You have already used it throughout this guide. The pattern:
+
+1. `session$setInputs(...)` sets inputs as a user would.
+2. Inside the block, call the server's reactives (`selected()`) and read its outputs (`output$kept`) like variables.
+3. Compare them with values you know independently, with `expect_equal()` or `stopifnot()`.
+
+Here is the explorer's server, without the plot, tested on the real data with the mitochondrial limit at 5%:
+
+```{webr}
+explorer_server <- function(input, output, session) {
+  selected <- reactive({
+    req(input$gene)
+    d <- gene_values(counts, cells, input$gene)
+    d[d$lineage %in% input$lineages & d$pct_mito <= input$max_mito, ]
+  })
+  summary_table <- reactive({
+    validate(need(nrow(selected()) > 0, "No cells pass these filters."))
+    lineage_summary(selected())
+  })
+  output$kept <- renderText(paste(nrow(selected()), "of", nrow(cells), "cells shown"))
+  output$summary <- renderTable(summary_table())
+  output$download <- downloadHandler(
+    filename = function() paste0("lineage-summary-", input$gene, ".csv"),
+    content = function(file) write.csv(summary_table(), file, row.names = FALSE)
+  )
+}
+
+testServer(explorer_server, {
+  session$setInputs(gene = "AT5G57620", lineages = unique(cells$lineage), max_mito = 5)
+
+  # the number of cells, counted directly from the data without the app
+  expect_equal(nrow(selected()), sum(cells$pct_mito <= 5))
+  print(output$kept)
+
+  # the table and the download describe the same cells as the text
+  expect_equal(sum(summary_table()$cells), nrow(selected()))
+  downloaded <- read.csv(output$download)
+  expect_equal(downloaded$cells, summary_table()$cells)
+
+  print(summary_table()[summary_table()$lineage == "endodermis", ])
+})
+```
+
+With the 5% limit, 1,871 of the 1,980 cells remain; the endodermis keeps 216 cells, of which 81.9% express MYB36 (mean 1.916). The text, the table and the download all agree on those cells, and the cell count matches one taken directly from the data. That is the module's question, answered with code.
+
+On the server, the function tests go in `tests/testthat/test-explorer.R` and the server tests in `tests/testthat/test-server.R`, wrapped in `test_that()` blocks, and you run them with `testthat::test_dir("tests/testthat")` from the app folder. Outside a running app nothing loads `R/explorer.R` for you, so a file `tests/testthat/setup.R`, which testthat runs first, sources it with `source("../../R/explorer.R")`. For the server, `testServer()` also accepts the whole app: `testServer(shinyAppDir("../.."), { ... })` loads `app.R` and its `R/` folder and tests the server that the app really uses.
+
+**What `testServer()` cannot see.** It runs the server only. It does not render the page, so it cannot tell whether an output ID in the UI matches one in the server (it only knows the server's), whether the plot looks right, whether the layout fits on a laptop screen, or whether a control has a sensible range. For those, write a short **manual test plan**: a list of actions and what you expect to see, and go through it after every substantial change.
+
+| Action | Expected |
+|---|---|
+| Start the app | Map and table appear; the text says "1980 of 1980 cells shown" |
+| Choose MYB36 | One arc of cells lights up on the map; endodermis 81.4% in the table |
+| Untick endodermis | The arc disappears from the map **and** the endodermis row leaves the table |
+| Move the mitochondrial slider to 5 | The text says 1871 cells; the table's cell counts add up to 1871 |
+| Move the slider to 0 | The message "No cells pass these filters." instead of an empty table |
+| Download the table | The file has the same rows and numbers as the table on screen |
+
+The plan checks what the automated tests cannot: that every output responds to every control, and that the page tells the user what happened.
+
+## Deployment options
+
+[Aware]{.level-a}
+
+An app on your laptop or on the course server is visible to you. To let other people use it, it has to run somewhere they can reach. The main options, from least to most effort:
+
+| Option | What it is | Fits when |
+|---|---|---|
+| Run it yourself | `runApp()` locally or on the course server | You are the only user, or you show it in a meeting |
+| **Shiny Server** | Free software that serves apps from a Linux server, such as an institute's | The lab or institute has a server and the users are inside its network |
+| **Posit Connect**, **shinyapps.io** | Hosting services by Posit; Connect is installed by an institution, shinyapps.io is a cloud service with a free tier | You need logins, scheduled updates, or no server of your own |
+| **Shinylive** | Converts the app into static files that run entirely in the visitor's browser, with webR, as the code boxes on this page do | Small data, packages that exist for webR, and no secrets |
+
+Shinylive is attractive because the files can go on any static website, GitHub Pages included. The price is that everything is sent to the visitor's browser: the code, and **all the data the app uses**. Anybody can download them.
+
+That leads to a rule for every public app, whichever option you choose: **never put unpublished data, patient or sample identifiers, passwords or API keys in it.** Data that are not yours to publish stay on a server that only authorised people can reach, and credentials stay in environment variables on the server, never in `app.R`.
+
+## What to do next
+
+- Work through the [practice exercises](../../exercises/shiny-checks.qmd).
+- In the [case study](case-study.qmd), a colleague's explorer shows a map and a table that do not agree. You trace why, with the tools from this guide.
+- The [assignment](assignment.qmd) has you build the explorer on the course server, with tested functions and a tested server.
+- The [summary](summary.qmd) lists every function on one page.

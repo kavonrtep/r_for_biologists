@@ -43,7 +43,7 @@ Each module answers one biological question and is organised into the same parts
 ::: {.callout-note}
 ## The course is being expanded
 
-Modules 1 to 11 have this structure. Module 12 is still a draft: a single lesson page with a shorter explanation and its practice in the page itself, linking to the original lecture notes for more detail. It is being expanded in the same way.
+All twelve modules have this structure.
 :::
 
 ## Your week

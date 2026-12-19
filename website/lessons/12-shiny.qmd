@@ -1,134 +1,144 @@
 ---
 aliases:
   - 11-shiny.html
-title: Connect a filter to assembly metrics
+title: "Interactive applications with Shiny"
 lesson_id: shiny
-description: Predict how a length filter changes an app's reported denominator.
-minutes: 30
+description: "Put an interface on an analysis: the user interface and the server, inputs and outputs, the reactive graph, one reactive selection behind every output, validation, downloads, bslib layout, calculations kept in tested functions, server tests with testServer, and deployment options — built as a single-cell explorer of real root-tip data."
+minutes: 270
+module: true
 prerequisites:
-- r-packages
+  - r-packages
 objectives:
-  - Trace a Shiny input through a reactive expression to a table and a plot.
-  - Reuse the installed calculation and handle a filter that retains zero contigs.
-  - Compare a downloaded CSV with the table shown for the same input.
-status: draft
+  - Write a Shiny app with a user interface, a server and shinyApp(), and run it on the course server.
+  - Connect inputs to outputs with matching IDs and the right render functions.
+  - Read a reactive graph, and say when a reactive expression recomputes and when it returns its cached value.
+  - Make every output that describes a selection read one reactive expression.
+  - Stop an output with a clear message using req(), validate() and need().
+  - Keep calculations in plain functions in R/ and test them without the app.
+  - Test a server with testServer() against a number worked out by hand, and write a manual test plan for what a test cannot see.
+  - Choose between observeEvent() and eventReactive(), and between ways of deploying an app.
+status: review
 ---
 
-A reactive calculation should filter the inputs once and feed the same result to both plot and table. Use the same functions as the command-line calculation.
+**An app shows MYB36 scattered over the whole root, and its own table says the gene is in one cell layer.** Both outputs come from one gene in one data set, and no error appears. An interactive app is a program that recomputes its answers every time someone moves a control, and each answer can be wrong in its own way. This module builds a single-cell explorer on the real root-tip data of [module 8](08-statistics-reporting.qmd) — choose a gene, see where it is expressed, filter the cells, download the numbers — and asks the question of the whole course in its interactive form: **when the screen shows a number, how do you know it is right?**
 
-## Before you start: install `assemblyQC`
+You need [module 11](11-r-packages.qmd) for functions kept apart from the code that uses them and for `testthat`, and module 8 for the data. The Concepts guide, the practice and the case study run Shiny's reactive engine and its server tests **in your browser**. The app itself runs on the course server in the assignment, with `conda activate r-course`.
 
-This draft lesson builds on a small teaching package, `assemblyQC`, which is **not** the `contigstats` package you built in the module 11 assignment: the package and its function names differ. If you did not do the optional module 11 workshop, install it now (about 5 minutes). In a terminal on the course server:
+## Parts of this module
 
-```bash
-conda activate r-course
-curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/assembly-workshop-0.1.1.zip
-unzip assembly-workshop-0.1.1.zip -d ~/assembly-workshop
-cd ~/assembly-workshop
-```
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](12-shiny/concepts.qmd)**
 
-Start R in that folder and install the package from its source folder. If R asks whether to use or create a personal library, answer yes.
+[Before class]{.part-tag} [60 min]{.part-tag}
 
-```r
-install.packages("assemblyQC", repos = NULL, type = "source")
-```
+[How an app turns a moved slider into a new answer.]{.part-lead}
 
-Then check it from a fresh session, in the terminal:
+- UI, server and running an app
+- Inputs, outputs and render functions
+- The reactive graph and one selection
+- Validation and downloads
+- Calculations in R/, tests with testServer
+- Layout with bslib, deployment
 
-```bash
-Rscript --vanilla -e 'assemblyQC::assembly_stats(c(10, 8, 2))'
-```
+[Runnable cells; the app itself runs on the server]{.part-foot}
+:::
+::: {}
+**2 · [Practice](../exercises/shiny-checks.qmd)**
 
-You should see one row with 3 contigs, 20 bases, an N50 of 10 and an L50 of 1. If you see `there is no package called 'assemblyQC'`, the installation did not finish: run the `install.packages()` line again and read its last message.
+[After class]{.part-tag} [30 min Core]{.part-tag}
 
-## Trace a change from the interface to the result
+[Exercises with instant feedback.]{.part-lead}
 
-In the [assembly explorer](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC), a user types lengths and chooses a minimum. The **user interface** defines the controls and places for results. The **server** reads the controls and computes those results for a session. A control's ID connects the two: the numeric control named `minimum` supplies `input$minimum` in the server.
+- Matching IDs and render functions
+- When a reactive recomputes
+- `req()` and `validate()`
+- A server test against a hand-worked number
 
-First model one change using plain R. Cover the last line and predict both totals. Which contig disappears when the minimum changes from 2 to 3?
+[Plus an investigation and local tasks on the server]{.part-foot}
+:::
+::: {}
+**3 · [Case study](12-shiny/case-study.qmd)**
 
-```r
-retained_bp <- function(bp, minimum) bp[bp >= minimum]
-bp <- c(10, 8, 2)
-sum(retained_bp(bp, 2))    # 20
-sum(retained_bp(bp, 3))    # 18
-```
+[In class]{.part-tag} [25 min]{.part-tag}
 
-In a console you rerun these calls yourself. In Shiny, a `reactive()` expression records the reactive inputs it reads. When one changes, a dependent result is recomputed when it is next needed. The app stores filtered lengths in `retained`. Calling `retained()` retrieves the current vector. Trace these dependencies in `inst/shiny/app.R` while changing the minimum.
+[The map and the table disagree about one gene.]{.part-lead}
 
-| Consumer | Reads | Visible result |
+- Draw the reactive graph
+- Pin both outputs with `testServer()`
+- Cells paired by position, a filter on one output, a picker that matches symbols
+
+[In pairs]{.part-foot}
+:::
+::: {}
+**4 · [Assignment](12-shiny/assignment.qmd)**
+
+[Starts in class]{.part-tag} [2 hours]{.part-tag}
+
+[Build the root-tip cell explorer on the full data.]{.part-lead}
+
+- Tested functions before the interface
+- One reactive selection behind every output
+- A download that matches the screen
+- A server test and a manual test plan
+
+[Handed in with `git push`]{.part-foot}
+:::
+::: {}
+**5 · [Summary](12-shiny/summary.qmd)**
+
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- Inputs, outputs and render functions
+- Reactives, observers and events
+- What to check before believing an app
+- Messages and what they mean
+:::
+::: {}
+**6 · [Slides](12-shiny/slides.qmd)**
+
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
 |---|---|---|
-| `renderPlot()` | `retained()` | One bar per retained contig |
-| `metrics()` | `assemblyQC::assembly_stats(retained())` | A one-row summary of the retained lengths |
-| Table and download | `metrics()` | Matching values on screen and in the CSV |
+| **Before class** | Read the [Concepts guide](12-shiny/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
+| **In class** | Clone the `12-cell-explorer` repository, run its setup check and start the app; questions on module 11 (10 min). Key ideas with the [slides](12-shiny/slides.qmd): predict, then discuss (25 min). Draw the reactive graph and start the tested functions on your own: [assignment](12-shiny/assignment.qmd) tasks 1 and 2, with the instructor at hand for running apps on the server (20 min). [Case study](12-shiny/case-study.qmd) in pairs (25 min). Discussion: the app raised no error and its table was right — what would have caught the map, why are totals no help, and what should a figure from an interactive app carry so that someone else can check it? (10 min) | 90 min |
+| **After class** | Do the **Core** [practice exercises](../exercises/shiny-checks.qmd) (about 30 min). Continue the [assignment](12-shiny/assignment.qmd) from task 3 and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](12-shiny/summary.qmd). The other exercises, task 8 and the *going further* tasks are optional. | 2 hours |
 
-With a minimum of 11 the valid input selects zero contigs. The app displays a message because N50 requires a nonempty collection. A negative length is a different case: the input itself violates the definition of a length. Try both and explain which stage can diagnose each problem.
+## A first look
 
-## Worked example
+Two outputs of one app, written separately. Both run, and both are reasonable on their own.
 
 ```r
-lengths <- c(10, 8, 2)
-retained <- lengths[lengths >= 5]
-stopifnot(identical(retained, c(10, 8)))
-sum(retained)
-# [1] 18
+cells <- data.frame(lineage  = c("endodermis", "endodermis", "cortex", "cortex"),
+                    pct_mito = c(2.1, 9.4, 1.3, 3.0))
+max_mito <- 5
+
+map_cells <- cells[cells$pct_mito <= max_mito, ]
+nrow(map_cells)
+# [1] 3
+
+table(cells$lineage)
+#
+#     cortex endodermis
+#          2          2
 ```
 
-## Manual practice
+The map has applied the user's filter; the table, written a week later, has not. On the screen they sit side by side and describe different cells, and nothing in R knows they were meant to agree. In Shiny the cure is structural: one reactive expression selects the cells, and every output reads it. The case study finds this fault and two others in a colleague's explorer; the assignment builds one in which they cannot happen.
 
-Calculate retained length and L50 by hand at thresholds 1, 5, and 11. Decide what the interface should display for zero remaining contigs.
+## Where this leads
 
-## Review the reasoning
+The capstone asks you to [defend a result](../capstone/index.qmd) live, and an app is a good way to show a result changing as an assumption changes — provided its numbers are tested like any other code. For more Shiny, the self-study module E9 covers modules, caching, browser tests with shinytest2 and Shinylive, and the single-cell data return in E10, where you analyse them from raw counts to annotated clusters. [Mastering Shiny](https://mastering-shiny.org/) by Hadley Wickham is the standard book and is free online.
 
-Review an app that changes its plot after filtering but still reports the original total. Trace which input the summary actually consumes.
-
-## Apply it
-
-### Build a first interface around your installed package
-
-Use the `r-course` environment and the `assemblyQC` package you installed [before you start](#before-you-start-install-assemblyqc). In a new directory save the following as `app.R`. Run `shiny::runApp(".")` from an R console in that directory. The data are fixed so you can trace one user-controlled quantity all the way to the table.
-
-```{.r}
-library(shiny)
-
-ui <- fluidPage(
-  numericInput("minimum", "Minimum contig length (bp)", 1, min = 1, step = 1),
-  h3("Summary of retained contigs"),
-  tableOutput("summary")
-)
-
-server <- function(input, output, session) {
-  retained <- reactive({
-    req(is.finite(input$minimum))
-    validate(need(input$minimum >= 1 && input$minimum == floor(input$minimum),
-                  "Enter a positive whole minimum."))
-    bp <- c(10, 8, 2)
-    bp[bp >= input$minimum]
-  })
-  output$summary <- renderTable({
-    bp <- retained()
-    validate(need(length(bp) > 0, "No contigs meet this minimum."))
-    assemblyQC::assembly_stats(bp)
-  })
-}
-
-shinyApp(ui, server)
-```
-
-With the minimum at 8, predict the count, total bases, N50, and L50. Raise it to 9. Both tables have N50 of 10 bp. Explain how the count and total tell you that the retained data changed.
-
-### Add a second output and check the download
-
-Add `plotOutput("length_plot")` to the UI and define `output$length_plot` with `renderPlot()` inside the server. Draw the values returned by `retained()` as bars labelled in bases. Handle an empty selection before plotting. Predict the number and heights of the bars at 1, 5, and 11. After the plot and table agree, you can ask a collaborator to suggest a layout improvement and repeat the same checks.
-
-Stop your app and launch the worked explorer with `shiny::runApp(system.file("shiny", package = "assemblyQC"))`. At a minimum of 5, download the CSV and open it in R with `read.csv(file.choose())`. Check for two contigs and 18 retained bases. Compare its N50 and L50 with the table. Which line in the worked server ensures that a download uses the same calculation as the screen? Use these values to check the app with its default input of 10, 8, and 2 bases.
-
-| Minimum (bp) | Retained contigs | Retained bases (bp) | N50 (bp) | L50 (contigs) |
-|---|---|---|---|---|
-| 1 | 3 | 20 | 10 | 1 |
-| 5 | 2 | 18 | 10 | 1 |
-| 9 | 1 | 10 | 10 | 1 |
-
-At 11 bp the app reports that no contigs meet the minimum. The [command-line comparison](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison) calls the same metric function for each assembly after filtering. Run it at a cutoff of 5 bp and compare its assembly A row with the middle row here.
-
-Original lecture material · [Related background on R plots](https://kavonrtep.github.io/r_intro/04_Base_Graphics/notes/base_graphics.html)
+The root-tip data are a subset of Oliva and Lister (2025), [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0.

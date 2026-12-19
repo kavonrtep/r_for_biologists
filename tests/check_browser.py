@@ -40,10 +40,10 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(14)
+    expect(project_rows).to_have_count(15)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
-    expect(project_rows).to_have_count(7)
+    expect(project_rows).to_have_count(8)
     expect(project_rows.first).to_contain_text("CRISPR editing efficiency")
     filter_input.fill("")
     filter_input.press_sequentially("threshold rule")
@@ -629,6 +629,59 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "contig-stats", check=True)
+
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(11).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/12-shiny.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 12")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "12-shiny", "Interactive applications with Shiny",
+                       "what-a-shiny-app-is", "shiny.appobj")
+    page.locator(".module-parts").get_by_role("link", name="Case study").click()
+    # Kim's map pairs counts with cells by position: right total, wrong cells.
+    expect(page.locator("section#step-2-pin-both-outputs-with-testserver"))\
+        .to_contain_text("Expressing cells on the map: 187", timeout=WEBR_TIMEOUT)
+    expect(page.locator("section#the-repaired-server"))\
+        .to_contain_text(re.compile(r"endodermis\s+216\s+81\.9"), timeout=WEBR_TIMEOUT)
+    page.go_back()
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/shiny-checks.html")
+    renders = 'for_text <- "{}"\nfor_table <- "renderTable"\nfor_plot <- "renderPlot"\nc(for_text, for_table, for_plot)'
+    reads = ('reads <- data.frame(sample = c("root_1", "root_2", "leaf_1"),\n'
+             '                    reads = c(41200, 38900, 12050))\n'
+             'server <- function(input, output, session) {{\n'
+             '  output${} <- renderTable(reads[reads$reads >= input$min_reads, ])\n'
+             '}}\n'
+             'shown <- NULL\n'
+             'testServer(server, {{\n'
+             '  session$setInputs(min_reads = 20000)\n'
+             '  shown <<- tryCatch(output$summary, error = function(e) conditionMessage(e))\n'
+             '}})\n'
+             'shown')
+    check_exercises(page, [
+        ("which-render-function", renders.format("renderPrint"),
+         "Not quite: textOutput pairs with renderText, tableOutput with renderTable and "
+         "plotOutput with renderPlot. Write the three names as strings.",
+         renders.format("renderText"),
+         "Correct. The output function reserves an empty place on the page; the render "
+         "function in the server fills it, and the ID in quotes links the two."),
+        ("the-output-nobody-displays", reads.format("sumary"),
+         "Not quite: the server must assign to output$summary, spelt exactly as in "
+         "tableOutput('summary'). The table should show root_1 and root_2.",
+         reads.format("summary"),
+         "Correct. The table now reaches output$summary and shows the two root samples. Any "
+         "other name creates an output that the page never displays, and Shiny does not warn you."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Root-tip cell explorer").click()
+    downloaded = download_starter(page, base, "cell-explorer-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "cell-explorer", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

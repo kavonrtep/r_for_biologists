@@ -135,10 +135,10 @@ The first says this record is 35 bases long. It is — as a record. But 20 of th
 
 ## Optional extra practice
 
-An earlier version of this module shipped a small teaching package called `assemblyQC`, with a command-line script and a second project that calls it over several assemblies. It covers the same loop on a different code base, and module 12 builds its Shiny interface on it. Download the [assembly workshop](../downloads/assembly-workshop-0.1.1.zip) ([checksum](../downloads/assembly-workshop-0.1.1.zip.sha256)), open it in Positron and follow its README, or see the [project page](../projects/assembly-qc.qmd). It is optional, and it is not marked.
+An earlier version of this module shipped a small teaching package called `assemblyQC`, with a command-line script and a second project that calls it over several assemblies. It covers the same loop on a different code base, and it includes a small Shiny app that calls the package. Download the [assembly workshop](../downloads/assembly-workshop-0.1.1.zip) ([checksum](../downloads/assembly-workshop-0.1.1.zip.sha256)), open it in Positron and follow its README, or see the [project page](../projects/assembly-qc.qmd). It is optional, and it is not marked.
 
 ## Where this leads
 
-[Module 12](12-shiny.qmd) puts an interface on a package: the functions stay where they are, and Shiny only calls them. Everything you install from CRAN or Bioconductor has the structure in this module, so reading a package's `R/` and `tests/` to find out what it actually does — rather than what its documentation says — is now something you can do. For a capstone, a package is how a method becomes something a colleague can install, cite and check, and the version number is how anyone can say which code produced which figure.
+[Module 12](12-shiny.qmd) puts an interface on tested functions: the calculations stay in plain functions with their tests, and Shiny only calls them. Everything you install from CRAN or Bioconductor has the structure in this module, so reading a package's `R/` and `tests/` to find out what it actually does — rather than what its documentation says — is now something you can do. For a capstone, a package is how a method becomes something a colleague can install, cite and check, and the version number is how anyone can say which code produced which figure.
 
 Original lecture material · [N50 and L50 in the original CLI lecture](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)

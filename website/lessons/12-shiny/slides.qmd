@@ -1,0 +1,449 @@
+---
+title: "Interactive applications with Shiny"
+subtitle: "Module 12 · R for Biologists"
+description: "Class slides for module 12: key ideas and prediction questions for discussion."
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Back to module 12](../12-shiny.qmd) · [Concepts guide](concepts.qmd)"
+    code-line-numbers: false
+    theme: [default, ../../slides.scss]
+    width: 1280
+    height: 760
+execute:
+  echo: true
+---
+
+```{r}
+#| include: false
+suppressPackageStartupMessages(library(shiny))
+counts <- as.matrix(read.csv("data/marker_counts.csv", row.names = 1, check.names = FALSE))
+cells_as_read <- read.csv("data/cells.csv")
+genes <- read.csv("data/genes.csv")
+cells <- cells_as_read[match(colnames(counts), cells_as_read$cell_id), ]
+stopifnot(identical(cells$cell_id, colnames(counts)))
+pct_by <- function(count, lineage) round(100 * tapply(count > 0, lineage, mean), 1)
+myb36 <- counts["AT5G57620", ]
+wells <- data.frame(
+  well = c("A1", "A2", "A3", "B1", "B2", "B3"),
+  ct = c(24.1, 24.4, 23.9, 31.8, 24.2, 24.0),
+  failed = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE)
+)
+```
+
+## Today's question {.center}
+
+> An app shows a number. How do you know it is right?
+
+Kim's root-tip explorer: choose a gene, see where it is expressed, read the table, download the numbers.
+
+## Two outputs, one gene
+
+![](images/explorer-flawed.png){fig-alt="Kim's explorer with MYB36 selected: bright cells scattered over almost every cluster of the map, and a table with 81.4 per cent of endodermis cells expressing and under 1 per cent elsewhere." height="520"}
+
+MYB36 is known to switch on the Casparian strip, in the endodermis only.
+
+## Predict {.center}
+
+> The map and the table cannot both be right. Which do you believe?
+
+. . .
+
+The app raised no error. Every number on the screen is a number.
+
+Today: how an app turns a moved slider into a new answer, and how to check that answer.
+
+## Plan for today {.smaller}
+
+| Minutes | What |
+|---|---|
+| 10 | Clone `12-cell-explorer`, run its setup check and start the app; questions on module 11 |
+| 25 | Key ideas: UI and server, the reactive graph, one selection, validation, `testServer()` |
+| 20 | Draw the reactive graph and start the tested functions: assignment tasks 1 and 2 |
+| 25 | Case study in pairs: the map and the table disagree |
+| 10 | Discussion |
+
+## An app has two parts
+
+```{r}
+ui <- fluidPage(
+  numericInput("ct", "Ct value of the target gene", value = 24),
+  textOutput("message")
+)
+server <- function(input, output, session) {
+  output$message <- renderText(paste("Ct", input$ct, "is",
+                                     input$ct - 18.5, "cycles above the reference"))
+}
+app <- shinyApp(ui, server)
+```
+
+. . .
+
+The **UI** is built once: controls, and empty places with IDs. The **server** runs for each user and refills a place whenever a control it reads changes.
+
+## Running it on the course server {.smaller}
+
+```r
+shiny::runApp()            # from the app folder: app.R, R/, data/
+```
+
+```
+Listening on http://127.0.0.1:4526
+```
+
+- Positron forwards the port and shows the app in the Viewer.
+- **The console is busy** while the app runs: no prompt, typing does nothing.
+- Stop it with **Escape** in the console (Ctrl+C in a terminal).
+- Files in `R/` are sourced automatically; a change takes effect after a restart.
+
+## The ID is the contract
+
+The UI has `textOutput("message")`. The server fills `output$mesage`.
+
+> What does the user see?
+
+. . .
+
+An empty place, and no error anywhere. `umap` and `UMAP` are different IDs too.
+
+. . .
+
+```{r}
+#| error: true
+typo <- function(input, output, session) output$mesage <- renderText("hello")
+testServer(typo, output$message)
+```
+
+## Testing a server without a browser
+
+```{r}
+testServer(server, {
+  session$setInputs(ct = 24)
+  print(output$message)
+  session$setInputs(ct = 22)
+  print(output$message)
+})
+```
+
+. . .
+
+You never called `renderText()` again. Shiny did, because `output$message` reads `input$ct`.
+
+## The reactive graph {.smaller}
+
+```{mermaid}
+%%| echo: false
+%%| fig-width: 10
+flowchart LR
+  G["input$gene"] --> S["selected()"]
+  L["input$lineages"] --> S
+  M["input$max_mito"] --> S
+  S --> P["output$umap"]
+  S --> K["output$kept"]
+  S --> T["summary_table()"]
+  T --> O["output$summary"]
+  T --> D["output$download"]
+```
+
+Shiny records what each piece of code reads. Move the slider, and everything downstream of `input$max_mito` is out of date.
+
+## Predict: lazy and cached {.smaller}
+
+```{r}
+#| eval: false
+reactiveConsole(TRUE)
+ct_target <- reactiveVal(24); ct_reference <- reactiveVal(18.5); note <- reactiveVal("plate 1")
+delta_ct <- reactive({ cat("computing\n"); ct_target() - ct_reference() })
+delta_ct(); delta_ct()
+note("plate 2"); delta_ct()
+ct_target(22); delta_ct()
+```
+
+How many times is `computing` printed?
+
+. . .
+
+```{r}
+#| echo: false
+#| collapse: true
+#| comment: ""
+reactiveConsole(TRUE)
+ct_target <- reactiveVal(24); ct_reference <- reactiveVal(18.5); note <- reactiveVal("plate 1")
+delta_ct <- reactive({ cat("computing\n"); ct_target() - ct_reference() })
+delta_ct(); delta_ct()
+note("plate 2"); delta_ct()
+ct_target(22); delta_ct()
+reactiveConsole(FALSE)
+```
+
+Twice: once at the first call, once after `ct_target` changed. It never read `note`.
+
+## A reactive is called with brackets
+
+```{r}
+#| error: true
+broken <- function(input, output, session) {
+  selected <- reactive(data.frame(lineage = c("cortex", "endodermis")))
+  output$first <- renderText(selected$lineage[1])
+}
+testServer(broken, output$first)
+```
+
+. . .
+
+"Closure" is R's word for a function. `selected` is the function; `selected()` is its value.
+
+## Predict: one tick box, two outputs {.smaller}
+
+Six qPCR wells; B1 failed. The tick box excludes failed wells.
+
+```{r}
+#| eval: false
+drift <- function(input, output, session) {
+  output$n_wells <- renderText({
+    used <- if (input$exclude_failed) wells[!wells$failed, ] else wells
+    paste(nrow(used), "wells used")
+  })
+  output$mean_ct <- renderText(paste("mean Ct", round(mean(wells$ct), 2)))
+}
+testServer(drift, {
+  session$setInputs(exclude_failed = TRUE)
+  cat(output$n_wells, "|", output$mean_ct, "\n")
+})
+```
+
+The five good wells average 24.12 by hand. What does the app say?
+
+. . .
+
+```{r}
+#| echo: false
+drift <- function(input, output, session) {
+  output$n_wells <- renderText({
+    used <- if (input$exclude_failed) wells[!wells$failed, ] else wells
+    paste(nrow(used), "wells used")
+  })
+  output$mean_ct <- renderText(paste("mean Ct", round(mean(wells$ct), 2)))
+}
+testServer(drift, {
+  session$setInputs(exclude_failed = TRUE)
+  cat(output$n_wells, "|", output$mean_ct, "\n")
+})
+```
+
+## One selection, one reactive
+
+```{r}
+one <- function(input, output, session) {
+  used <- reactive(if (input$exclude_failed) wells[!wells$failed, ] else wells)
+  output$n_wells <- renderText(paste(nrow(used()), "wells used"))
+  output$mean_ct <- renderText(paste("mean Ct", round(mean(used()$ct), 2)))
+}
+testServer(one, {
+  session$setInputs(exclude_failed = TRUE)
+  cat(output$n_wells, "|", output$mean_ct, "\n")
+})
+```
+
+. . .
+
+The filter is written once. The text, the mean, the table and the download all read `used()`, so they cannot disagree.
+
+## `req()` or `validate()`? {.smaller}
+
+| Guard | Stops when | The user sees |
+|---|---|---|
+| `req(input$gene)` | `NULL`, `""`, nothing ticked, button not clicked | nothing: a blank output |
+| `validate(need(nrow(d) > 0, "No cells pass these filters."))` | the condition is false | the message, in place of the output |
+| no guard | — | an R error, or `NaN` that reads as "not expressed" |
+
+. . .
+
+`req()` for "not ready yet". `validate()` for a state the user reached on purpose and should understand. Both stop everything downstream.
+
+## Reactive, observer or event? {.smaller}
+
+| Function | Returns a value? | Runs when |
+|---|---|---|
+| `reactive()` | yes | asked for, after an input changed (lazy, cached) |
+| `observe()` | no | at once, after anything it read changes |
+| `observeEvent(input$go, ...)` | no | only when the button is clicked |
+| `eventReactive(input$go, ...)` | yes | asked for, recomputed only on a click |
+
+. . .
+
+A value: `reactive()`. Most apps need nothing else.
+
+Writing a log file, showing a notice: an observer. A reactive that nothing reads never runs.
+
+## Keep the analysis out of the app {.smaller}
+
+`R/explorer.R` holds plain functions that know nothing about Shiny:
+
+```r
+gene_values(counts, cells, gene_id)   # count and log1p(count / total_counts * 10000)
+lineage_summary(values)               # cells, pct_expressing, mean_expression per lineage
+```
+
+. . .
+
+Work a case by hand. Counts 0, 3 and 12; library sizes 1,000, 1,500 and 6,000:
+
+- 3 / 1,500 × 10,000 = 20 and 12 / 6,000 × 10,000 = 20, so both are log1p(20) = 3.045;
+- two of three cells express: 66.7%; the mean is 2 × 3.045 / 3 = 2.030.
+
+. . .
+
+The test is written before the function, and runs in a second without starting the app.
+
+## Pin the server to a hand-worked number {.smaller}
+
+Outside the app: MYB36, mitochondrial limit 5%.
+
+```{r}
+kept <- cells$pct_mito <= 5
+data.frame(cells_kept = sum(kept),
+           endodermis = sum(cells$lineage[kept] == "endodermis"),
+           pct_expressing = pct_by(myb36[kept], cells$lineage[kept])[["endodermis"]])
+```
+
+. . .
+
+Then in `tests/testthat/test-server.R`:
+
+```r
+testServer(shinyAppDir("../.."), {
+  session$setInputs(gene = "AT5G57620", lineages = all_nine, max_mito = 5)
+  expect_equal(nrow(selected()), 1871)
+  expect_equal(read.csv(output$download)$cells, summary_table()$cells)
+})
+```
+
+## What `testServer()` cannot see {.smaller}
+
+It runs the server only. It cannot tell whether the UI's IDs match, whether the plot looks right or whether a slider has a sensible range.
+
+. . .
+
+A **manual test plan**, run after every substantial change:
+
+| Action | Expected |
+|---|---|
+| Choose MYB36 | one band lights up on the map; endodermis 81.4% in the table |
+| Untick endodermis | the band leaves the map **and** the row leaves the table |
+| Slider to 5 | 1871 cells shown; the table adds up to 1871 |
+| Slider to 0 | "No cells pass these filters." instead of an empty table |
+| Download | the same rows and numbers as the table on screen |
+
+## Your turn: plan and test first (20 min) {.smaller}
+
+In your `12-cell-explorer` repository, assignment tasks 1 and 2:
+
+1. Read `app.R` and find the UI, the server and `shinyApp()`.
+2. In `notes.md`, draw the reactive graph you will build: `gene`, `lineages`, `max_mito` → `selected()` → `summary_table()` → `umap`, `kept`, `summary`, `download`. Commit.
+3. Work two values by hand: a cell with 2 molecules and `total_counts` = 4000; a lineage of two cells with counts 2 and 0.
+4. Write `tests/testthat/setup.R` and `test-explorer.R`; run them and watch them fail:
+
+```bash
+Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+Ask when an app will not start or the Viewer stays empty.
+
+## Case study: read Kim's server first {.smaller}
+
+```{mermaid}
+%%| echo: false
+%%| fig-width: 8
+flowchart LR
+  S["input$symbol"] --> M["map_data()"]
+  X["input$max_mito"] --> M
+  M --> U["output$umap"]
+  S --> T["summary_data()"]
+  T --> O["output$summary"]
+  T --> D["output$download"]
+```
+
+Two branches. They share an input, not a calculation, so nothing forces them to agree.
+
+. . .
+
+In pairs: draw the graph, pin both outputs with `testServer()`, find three faults.
+
+## Predict: right count, wrong places {.smaller}
+
+```{r}
+#| echo: false
+c(expressing_cells_in_data = sum(myb36 > 0))
+```
+
+The map holds exactly this many expressing cells too. So how can it be wrong?
+
+. . .
+
+Percentage of endodermis cells expressing MYB36, cells paired by name and by position:
+
+```{r}
+c(by_name = pct_by(myb36, cells$lineage)[["endodermis"]],
+  by_position = pct_by(myb36, cells_as_read$lineage)[["endodermis"]])
+```
+
+`map_data()` pasted `counts[gene, ]` next to a cell table in another order. Every count is used once; only its owner changes. **Totals cannot catch it.**
+
+## Predict: move the slider to 5 {.smaller}
+
+> Which outputs change?
+
+. . .
+
+```{r}
+#| echo: false
+c(map = sum(cells$pct_mito <= 5), table = nrow(cells), download = nrow(cells))
+```
+
+The filter lives inside `map_data()`, and only the map reads it. The table and the file still count all 1,980 cells.
+
+## The picker matches symbols {.smaller}
+
+```{r}
+genes[genes$symbol %in% c("RPL16", "H3.1"), c("gene_id", "symbol")]
+```
+
+. . .
+
+`match("RPL16", genes$symbol)` returns the chloroplast gene, every time, and says nothing. Key the choices by identifier; show the symbol as a label: `"RPL16 (ATMG00080)" = "ATMG00080"`.
+
+## Discussion {.center}
+
+> The app raised no error and its table was right. What would have caught the map?
+
+. . .
+
+> Why are totals no help?
+
+. . .
+
+> What should a figure from an interactive app carry, so that someone else can check it?
+
+## The assignment {.smaller}
+
+The full root-tip data: 1,583 genes in 1,980 cells.
+
+Build the **cell explorer** with the rules from the start: cells aligned by `cell_id` once at loading, tested functions in `R/explorer.R`, a gene picker keyed by identifier, **one reactive `selected()`** behind the map, the count, the table and the download, a `validate()` message for an empty selection, bslib layout.
+
+A server test checks 1,871 cells, 216 endodermis cells and 81.9%; `notes.md` holds the reactive graph and a manual test plan with results.
+
+. . .
+
+Task 8 (an event-driven comparison) and *going further* are optional. **Stop at two hours** and commit what works.
+
+## Before next week
+
+- Finish the [practice exercises](../../exercises/shiny-checks.qmd) marked **Core**.
+- Read the [Concepts guide](concepts.qmd) sections on observers and on deployment.
+- Push the assignment before the deadline.
+
+. . .
+
+Next: the capstone, where you defend a result live. An app is a good way to show it changing as an assumption changes, provided its numbers are tested.

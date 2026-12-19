@@ -1,0 +1,889 @@
+---
+title: "Module 12 practice: Shiny"
+exercise_id: shiny-checks
+lesson_id: shiny
+objectives:
+  - "Pair each output function in the UI with its render function and ID in the server"
+  - "Predict when a reactive expression runs, and make every output read one selection"
+  - "Guard outputs with req() and validate(need()) so that an empty selection explains itself"
+  - "Pair data by identifier and key a gene picker by gene ID, not by symbol"
+  - "Test a server with testServer() against a value worked out by hand"
+minutes: 45
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: ready
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [shiny, bslib]
+  cell-options:
+    autorun: true
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [module 12 Concepts guide](../lessons/12-shiny/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise builds its own small objects, so you can do them in any order. The first exercise takes a moment, because Shiny is downloaded into your browser. No app can be started on this page; the exercises run servers with `testServer()`, and the [Local practice](#local-practice) list at the end runs real apps on the course server. The reads, counts and cells are invented.
+
+## Which render function?
+
+**Core** · *Write · inputs and outputs.* The user interface of a small read-QC app has three outputs. For each one, write the name of the render function that the server must use to fill it.
+
+```{webr}
+#| exercise: render_pairs
+# UI                               server
+# textOutput("n_reads")       ->   output$n_reads <- ?(...)
+# tableOutput("per_sample")   ->   output$per_sample <- ?(...)
+# plotOutput("read_lengths")  ->   output$read_lengths <- ?(...)
+for_text <- ______
+for_table <- ______
+for_plot <- ______
+c(for_text, for_table, for_plot)
+```
+
+::: {.hint exercise="render_pairs"}
+The names come in pairs: `xxxOutput()` in the UI, `renderXxx()` in the server. Write each name as a string, such as `"renderSomething"`.
+:::
+
+```{webr}
+#| exercise: render_pairs
+#| check: true
+answer <- gsub("\\(\\)$", "", trimws(as.character(.result)))
+ok <- identical(answer, c("renderText", "renderTable", "renderPlot"))
+list(correct = ok, message = if (ok) "Correct. The output function reserves an empty place on the page; the render function in the server fills it, and the ID in quotes links the two." else "Not quite: textOutput pairs with renderText, tableOutput with renderTable and plotOutput with renderPlot. Write the three names as strings.")
+```
+
+```{webr}
+#| exercise: render_pairs
+#| solution: true
+for_text <- "renderText"
+for_table <- "renderTable"
+for_plot <- "renderPlot"
+c(for_text, for_table, for_plot)
+```
+
+## The output nobody displays
+
+**Core** · *Write · output IDs.* The UI shows `tableOutput("summary")`, but the table never appears. Complete the server so that the table goes to the output the UI displays. The last lines read that output with `testServer()`, as the page would.
+
+```{webr}
+#| exercise: output_id
+#| setup: true
+options(expressions = 2000)   # webR allows few nested calls; testServer() needs more
+```
+
+```{webr}
+#| exercise: output_id
+reads <- data.frame(sample = c("root_1", "root_2", "leaf_1"),
+                    reads = c(41200, 38900, 12050))
+# UI: numericInput("min_reads", ...) and tableOutput("summary")
+server <- function(input, output, session) {
+  output$______ <- renderTable(reads[reads$reads >= input$min_reads, ])
+}
+shown <- NULL
+testServer(server, {
+  session$setInputs(min_reads = 20000)
+  shown <<- tryCatch(output$summary, error = function(e) conditionMessage(e))
+})
+shown
+```
+
+::: {.hint exercise="output_id"}
+The name after `output$` must be spelt exactly like the ID in quotes in the UI, letter for letter and with the same capitals. In a running app a misspelt ID gives no error: the table is simply blank.
+:::
+
+```{webr}
+#| exercise: output_id
+#| check: true
+shown <- paste(as.character(.result), collapse = " ")
+ok <- grepl("root_2", shown, fixed = TRUE) && !grepl("leaf_1", shown, fixed = TRUE)
+list(correct = ok, message = if (ok) "Correct. The table now reaches output$summary and shows the two root samples. Any other name creates an output that the page never displays, and Shiny does not warn you." else "Not quite: the server must assign to output$summary, spelt exactly as in tableOutput('summary'). The table should show root_1 and root_2.")
+```
+
+```{webr}
+#| exercise: output_id
+#| solution: true
+reads <- data.frame(sample = c("root_1", "root_2", "leaf_1"),
+                    reads = c(41200, 38900, 12050))
+server <- function(input, output, session) {
+  output$summary <- renderTable(reads[reads$reads >= input$min_reads, ])
+}
+shown <- NULL
+testServer(server, {
+  session$setInputs(min_reads = 20000)
+  shown <<- tryCatch(output$summary, error = function(e) conditionMessage(e))
+})
+shown
+```
+
+## How often does it run?
+
+**Core** · *Read · laziness and caching.* Two reactive expressions count how often their code runs. `passing()` is read three times; `low_quality()` is never read. Predict both counters **before** you run the code, and write your predictions as numbers.
+
+```{webr}
+#| exercise: cache_count
+reactiveConsole(TRUE)
+min_quality <- reactiveVal(30)
+base_quality <- c(12, 31, 35, 28, 40)
+passing_runs <- 0
+low_runs <- 0
+passing <- reactive({
+  passing_runs <<- passing_runs + 1
+  sum(base_quality >= min_quality())
+})
+low_quality <- reactive({
+  low_runs <<- low_runs + 1
+  sum(base_quality < min_quality())
+})
+passing()
+passing()          # read again, nothing changed
+min_quality(20)
+passing()          # read after the threshold changed
+predicted <- c(passing = ______, low_quality = ______)
+actual <- c(passing = passing_runs, low_quality = low_runs)
+reactiveConsole(FALSE)
+rbind(predicted, actual)
+```
+
+::: {.hint exercise="cache_count"}
+A reactive runs when it is read and its value is out of date. The second read finds the cached value; changing `min_quality` makes it out of date again. A reactive that nobody reads is never out of date in a way that matters: it simply never runs.
+:::
+
+```{webr}
+#| exercise: cache_count
+#| check: true
+ok <- is.matrix(.result) && isTRUE(all.equal(as.numeric(.result["predicted", ]), c(2, 0)))
+list(correct = ok, message = if (ok) "Correct: passing() ran twice and low_quality() never. The second read used the cached value; the change of threshold made it run again. A reactive that no output reads costs nothing, and does nothing." else "Not quite: passing() runs 2 times (first read, then again after the threshold changed; the second read is cached) and low_quality() 0 times, because nothing reads it.")
+```
+
+```{webr}
+#| exercise: cache_count
+#| solution: true
+reactiveConsole(TRUE)
+min_quality <- reactiveVal(30)
+base_quality <- c(12, 31, 35, 28, 40)
+passing_runs <- 0
+low_runs <- 0
+passing <- reactive({
+  passing_runs <<- passing_runs + 1
+  sum(base_quality >= min_quality())
+})
+low_quality <- reactive({
+  low_runs <<- low_runs + 1
+  sum(base_quality < min_quality())
+})
+passing()
+passing()
+min_quality(20)
+passing()
+predicted <- c(passing = 2, low_quality = 0)
+actual <- c(passing = passing_runs, low_quality = low_runs)
+reactiveConsole(FALSE)
+rbind(predicted, actual)
+```
+
+## Two outputs, one selection
+
+**Core** · *Write · one reactive per selection.* The text says how many cells pass the mitochondrial filter, but the table still lists every cell. Make the table show the same cells as the text, without writing the filter a second time.
+
+```{webr}
+#| exercise: one_selection
+#| setup: true
+options(expressions = 2000)   # webR allows few nested calls; testServer() needs more
+```
+
+```{webr}
+#| exercise: one_selection
+cells <- data.frame(cell_id = c("c01", "c02", "c03", "c04", "c05"),
+                    lineage = c("cortex", "stele", "cortex", "stele", "cortex"),
+                    pct_mito = c(2.5, 14.0, 3.1, 1.8, 9.6))
+server <- function(input, output, session) {
+  selected <- reactive(cells[cells$pct_mito <= input$max_mito, ])
+  output$n_cells <- renderText(paste(nrow(selected()), "cells shown"))
+  output$cell_table <- renderTable(______)
+}
+shown <- NULL
+testServer(server, {
+  session$setInputs(max_mito = 5)
+  shown <<- c(text = output$n_cells,
+              table = tryCatch(output$cell_table, error = function(e) conditionMessage(e)))
+})
+shown
+```
+
+::: {.hint exercise="one_selection"}
+The selection already exists: the reactive `selected`. Read it in the table the same way the text reads it, with brackets.
+:::
+
+```{webr}
+#| exercise: one_selection
+#| check: true
+table_html <- .result[["table"]]
+right_cells <- all(vapply(c("c01", "c03", "c04"), grepl, logical(1), x = table_html, fixed = TRUE)) &&
+  !any(vapply(c("c02", "c05"), grepl, logical(1), x = table_html, fixed = TRUE))
+reads_selection <- lengths(regmatches(.user_code, gregexpr("selected()", .user_code, fixed = TRUE))) >= 2
+ok <- identical(.result[["text"]], "3 cells shown") && right_cells && reads_selection
+list(correct = ok, message = if (ok) "Correct. The text and the table both read selected(), so they describe the same three cells whatever the slider says. The filter is written once." else if (right_cells) "The table shows the right cells, but it filters them a second time. Read selected() instead, so that the filter lives in one place and cannot drift." else "Not quite: the table should show the three cells that pass the filter (c01, c03, c04), like the text. Make it read selected().")
+```
+
+```{webr}
+#| exercise: one_selection
+#| solution: true
+cells <- data.frame(cell_id = c("c01", "c02", "c03", "c04", "c05"),
+                    lineage = c("cortex", "stele", "cortex", "stele", "cortex"),
+                    pct_mito = c(2.5, 14.0, 3.1, 1.8, 9.6))
+server <- function(input, output, session) {
+  selected <- reactive(cells[cells$pct_mito <= input$max_mito, ])
+  output$n_cells <- renderText(paste(nrow(selected()), "cells shown"))
+  output$cell_table <- renderTable(selected())
+}
+shown <- NULL
+testServer(server, {
+  session$setInputs(max_mito = 5)
+  shown <<- c(text = output$n_cells,
+              table = tryCatch(output$cell_table, error = function(e) conditionMessage(e)))
+})
+shown
+```
+
+## Wait for a gene
+
+**Core** · *Write · validation with `req()`.* When the app starts, the gene picker is empty (`""`) until the server fills it. Add a guard so that the output waits silently instead of failing with an R error.
+
+```{webr}
+#| exercise: req_wait
+#| setup: true
+options(expressions = 2000)   # webR allows few nested calls; testServer() needs more
+```
+
+```{webr}
+#| exercise: req_wait
+counts <- rbind(AT5G57620 = c(0, 4, 7, 0),
+                AT1G79840 = c(2, 0, 0, 5))
+colnames(counts) <- c("c1", "c2", "c3", "c4")
+server <- function(input, output, session) {
+  gene_counts <- reactive({
+    ______
+    counts[input$gene, ]
+  })
+  output$n_expressing <- renderText(paste(sum(gene_counts() > 0), "cells express it"))
+}
+outcome <- NULL
+testServer(server, {
+  session$setInputs(gene = "")
+  before <- tryCatch(output$n_expressing, error = function(e) class(e)[1])
+  session$setInputs(gene = "AT5G57620")
+  after <- tryCatch(output$n_expressing, error = function(e) class(e)[1])
+  outcome <<- c(before = before, after = after)
+})
+outcome
+```
+
+::: {.hint exercise="req_wait"}
+`req(x)` stops the reactive quietly when `x` is empty: `NULL`, `""` or `FALSE`. Give it the input that is not ready yet.
+:::
+
+```{webr}
+#| exercise: req_wait
+#| check: true
+ok <- identical(unname(as.character(.result)), c("shiny.silent.error", "2 cells express it"))
+list(correct = ok, message = if (ok) "Correct. With an empty gene, req() stops the reactive with a silent error and the output stays blank; once a gene is chosen, it shows 2 cells." else if (identical(.result[["after"]], "2 cells express it")) "Not quite: with an empty gene the output still fails with an ordinary R error, which the user sees in red, instead of waiting silently. Put req(input$gene) as the first line of the reactive." else "Not quite: the first result should be shiny.silent.error and the second 2 cells express it. Guard the reactive with req(input$gene).")
+```
+
+```{webr}
+#| exercise: req_wait
+#| solution: true
+counts <- rbind(AT5G57620 = c(0, 4, 7, 0),
+                AT1G79840 = c(2, 0, 0, 5))
+colnames(counts) <- c("c1", "c2", "c3", "c4")
+server <- function(input, output, session) {
+  gene_counts <- reactive({
+    req(input$gene)
+    counts[input$gene, ]
+  })
+  output$n_expressing <- renderText(paste(sum(gene_counts() > 0), "cells express it"))
+}
+outcome <- NULL
+testServer(server, {
+  session$setInputs(gene = "")
+  before <- tryCatch(output$n_expressing, error = function(e) class(e)[1])
+  session$setInputs(gene = "AT5G57620")
+  after <- tryCatch(output$n_expressing, error = function(e) class(e)[1])
+  outcome <<- c(before = before, after = after)
+})
+outcome
+```
+
+## Explain an empty selection
+
+**Core** · *Write · validation with `validate(need())`.* A strict mapping-quality filter can leave no reads. Write the condition that must hold for the output to be shown, so that an empty selection shows the message instead of `0 reads kept`.
+
+```{webr}
+#| exercise: validate_need
+#| setup: true
+options(expressions = 2000)   # webR allows few nested calls; testServer() needs more
+```
+
+```{webr}
+#| exercise: validate_need
+reads <- data.frame(read_id = paste0("r", 1:6),
+                    mapq = c(60, 42, 3, 60, 0, 25))
+server <- function(input, output, session) {
+  kept <- reactive(reads[reads$mapq >= input$min_mapq, ])
+  output$n_kept <- renderText({
+    validate(need(______, "No reads pass this quality filter. Lower the minimum."))
+    paste(nrow(kept()), "reads kept")
+  })
+}
+seen <- NULL
+testServer(server, {
+  session$setInputs(min_mapq = 30)
+  some_kept <- tryCatch(output$n_kept, error = function(e) conditionMessage(e))
+  session$setInputs(min_mapq = 61)
+  none_kept <- tryCatch(output$n_kept, error = function(e) conditionMessage(e))
+  seen <<- c(some_kept = some_kept, none_kept = none_kept)
+})
+seen
+```
+
+::: {.hint exercise="validate_need"}
+`need()` takes the condition that must be TRUE for the output to go ahead, like `stopifnot()`, not the condition for the error. Here: the selection has at least one row.
+:::
+
+```{webr}
+#| exercise: validate_need
+#| check: true
+expected <- c("3 reads kept", "No reads pass this quality filter. Lower the minimum.")
+ok <- identical(unname(as.character(.result)), expected)
+inverted <- identical(unname(as.character(.result)), rev(c("0 reads kept", expected[2])))
+list(correct = ok, message = if (ok) "Correct. With a minimum of 30, three reads are kept; with 61, none, and the user reads why instead of a bare 0 that looks like a result." else if (inverted) "Not quite: the condition is the wrong way round. need() wants what must be TRUE to show the output: nrow(kept()) > 0." else "Not quite: with a minimum of 30 the output should say 3 reads kept, and with 61 it should show the message. Use nrow(kept()) > 0 as the condition.")
+```
+
+```{webr}
+#| exercise: validate_need
+#| solution: true
+reads <- data.frame(read_id = paste0("r", 1:6),
+                    mapq = c(60, 42, 3, 60, 0, 25))
+server <- function(input, output, session) {
+  kept <- reactive(reads[reads$mapq >= input$min_mapq, ])
+  output$n_kept <- renderText({
+    validate(need(nrow(kept()) > 0, "No reads pass this quality filter. Lower the minimum."))
+    paste(nrow(kept()), "reads kept")
+  })
+}
+seen <- NULL
+testServer(server, {
+  session$setInputs(min_mapq = 30)
+  some_kept <- tryCatch(output$n_kept, error = function(e) conditionMessage(e))
+  session$setInputs(min_mapq = 61)
+  none_kept <- tryCatch(output$n_kept, error = function(e) conditionMessage(e))
+  seen <<- c(some_kept = some_kept, none_kept = none_kept)
+})
+seen
+```
+
+## Pair counts with cells by name
+
+**Core** · *Write · pairing by identifier.* The counts of one gene come from the matrix columns, in the matrix's order. The cell table is in a different order. Give each cell its own count.
+
+```{webr}
+#| exercise: match_pair
+counts <- c(cell03 = 5, cell01 = 0, cell04 = 2, cell02 = 9)
+cells <- data.frame(cell_id = c("cell01", "cell02", "cell03", "cell04"),
+                    lineage = c("cortex", "endodermis", "endodermis", "cortex"))
+cells$count <- counts[______]
+cells
+```
+
+::: {.hint exercise="match_pair"}
+Index the counts by name, not by position. Either use the cell IDs directly, `counts[cells$cell_id]`, or find their positions with `match(cells$cell_id, names(counts))`.
+:::
+
+```{webr}
+#| exercise: match_pair
+#| check: true
+ok <- is.data.frame(.result) && identical(unname(as.numeric(.result$count)), c(0, 9, 5, 2))
+list(correct = ok, message = if (ok) "Correct: cell01 has 0, cell02 9, cell03 5 and cell04 2. Both endodermis cells now express the gene; paired by position, one cortex cell would have looked like the strongest expresser." else "Not quite: cell01 should get 0, cell02 9, cell03 5 and cell04 2. Index the counts by the cell IDs, not by position.")
+```
+
+```{webr}
+#| exercise: match_pair
+#| solution: true
+counts <- c(cell03 = 5, cell01 = 0, cell04 = 2, cell02 = 9)
+cells <- data.frame(cell_id = c("cell01", "cell02", "cell03", "cell04"),
+                    lineage = c("cortex", "endodermis", "endodermis", "cortex"))
+cells$count <- counts[match(cells$cell_id, names(counts))]
+cells
+```
+
+## A picker keyed by gene ID
+
+**Core** · *Write · choices keyed by identifier.* The chloroplast genome carries two copies of *rps7*, one in each inverted repeat, with different gene IDs. Build the choices for a gene picker so that the user sees the labels but `input$gene` receives a gene ID.
+
+```{webr}
+#| exercise: choices_by_id
+genes <- data.frame(gene_id = c("AT3G54220", "ATCG00900", "AT3G11260", "ATCG01240"),
+                    symbol = c("SCR", "RPS7", "WOX5", "RPS7"))
+labels <- paste0(genes$symbol, " (", genes$gene_id, ")")
+choices <- setNames(______, labels)
+choices
+```
+
+::: {.hint exercise="choices_by_id"}
+In a named vector of choices, the names are what the user sees and the values are what the server receives. The values must be unique, so they must be the identifiers.
+:::
+
+```{webr}
+#| exercise: choices_by_id
+#| check: true
+ok <- identical(unname(as.character(.result)), c("AT3G54220", "ATCG00900", "AT3G11260", "ATCG01240")) &&
+  identical(names(.result), c("SCR (AT3G54220)", "RPS7 (ATCG00900)", "WOX5 (AT3G11260)", "RPS7 (ATCG01240)"))
+list(correct = ok, message = if (ok) "Correct. The two RPS7 entries are separate choices, and each returns its own gene ID. Keyed by symbol, both would return RPS7 and match() would always pick the first." else "Not quite: the values should be genes$gene_id, and the labels stay as names. With symbols as values, the two RPS7 genes become one choice.")
+```
+
+```{webr}
+#| exercise: choices_by_id
+#| solution: true
+genes <- data.frame(gene_id = c("AT3G54220", "ATCG00900", "AT3G11260", "ATCG01240"),
+                    symbol = c("SCR", "RPS7", "WOX5", "RPS7"))
+labels <- paste0(genes$symbol, " (", genes$gene_id, ")")
+choices <- setNames(genes$gene_id, labels)
+choices
+```
+
+## The calculation outside the app
+
+**Core** · *Write · separating analysis from interface.* The explorer's table reports the percentage of cells in each lineage that express a gene. Work it out by hand for these seven cells first, then complete the plain function that computes it. The function knows nothing about Shiny, so it can be tested in a second.
+
+```{webr}
+#| exercise: pct_function
+counts <- c(c1 = 0, c2 = 3, c3 = 1, c4 = 0, c5 = 0, c6 = 6, c7 = 0)
+groups <- c("cortex", "cortex", "cortex", "stele", "stele", "stele", "stele")
+by_hand <- c(cortex = ______, stele = ______)   # percentages, one decimal
+
+pct_expressing <- function(counts, groups) {
+  round(100 * tapply(______, groups, mean), 1)
+}
+list(by_hand = by_hand, from_function = pct_expressing(counts, groups))
+```
+
+::: {.hint exercise="pct_function"}
+A cell expresses the gene if its count is above zero: 2 of the 3 cortex cells, and 1 of the 4 stele cells. The mean of a logical vector is the fraction of `TRUE`, so the function needs `counts > 0`.
+:::
+
+```{webr}
+#| exercise: pct_function
+#| check: true
+target <- c(66.7, 25)
+hand_ok <- isTRUE(all.equal(as.numeric(.result$by_hand), target, tolerance = 1e-3))
+fun_ok <- isTRUE(all.equal(as.numeric(.result$from_function), target))
+ok <- hand_ok && fun_ok
+list(correct = ok, message = if (ok) "Correct: 66.7% of cortex cells and 25% of stele cells. The hand value and the function agree, and that agreement is exactly what a testthat test of this function would check." else if (!hand_ok) "Not quite: the values by hand are 66.7 for cortex (2 of 3 cells) and 25 for stele (1 of 4). Work them out before trusting the function." else "Not quite: your hand values are right but the function disagrees. It should average counts > 0, the fraction of cells that express the gene, not the counts themselves.")
+```
+
+```{webr}
+#| exercise: pct_function
+#| solution: true
+counts <- c(c1 = 0, c2 = 3, c3 = 1, c4 = 0, c5 = 0, c6 = 6, c7 = 0)
+groups <- c("cortex", "cortex", "cortex", "stele", "stele", "stele", "stele")
+by_hand <- c(cortex = 66.7, stele = 25)
+
+pct_expressing <- function(counts, groups) {
+  round(100 * tapply(counts > 0, groups, mean), 1)
+}
+list(by_hand = by_hand, from_function = pct_expressing(counts, groups))
+```
+
+## The three parts of an app
+
+*Write · app structure.* An app is a UI, a server function and a call that joins them. Complete the server's arguments and the joining call. Creating the app object does not start it, so this works in the browser.
+
+```{webr}
+#| exercise: app_parts
+ui <- fluidPage(textOutput("status"))
+server <- function(______) {
+  output$status <- renderText("Reads loaded")
+}
+app <- ______(ui, server)
+class(app)
+```
+
+::: {.hint exercise="app_parts"}
+Every server function takes the same three arguments, in this order: the inputs, the outputs and the session. The function that joins a UI and a server into an app is named after Shiny itself.
+:::
+
+```{webr}
+#| exercise: app_parts
+#| check: true
+args_ok <- is.function(.envir_result$server) &&
+  identical(names(formals(.envir_result$server)), c("input", "output", "session"))
+ok <- args_ok && identical(as.character(.result), "shiny.appobj")
+list(correct = ok, message = if (ok) "Correct. shinyApp(ui, server) makes an app object; runApp() or printing it in the console starts it, which needs an R process that this page does not have." else if (!args_ok) "Not quite: the server takes three arguments, input, output and session, in that order." else "Not quite: join the two halves with shinyApp(ui, server).")
+```
+
+```{webr}
+#| exercise: app_parts
+#| solution: true
+ui <- fluidPage(textOutput("status"))
+server <- function(input, output, session) {
+  output$status <- renderText("Reads loaded")
+}
+app <- shinyApp(ui, server)
+class(app)
+```
+
+## Reactive, observer or event?
+
+*Read · observers and events.* For each job, name the Shiny function that fits: `"reactive"`, `"observe"`, `"observeEvent"` or `"eventReactive"`.
+
+```{webr}
+#| exercise: reactive_or_observe
+# 1. The filtered cells that the map, the table and the download all show.
+the_selection <- ______
+# 2. Write a line to a log file each time the user presses the Save button.
+the_log_line <- ______
+# 3. Re-cluster the cells, which is slow, only when Run is pressed, and show the result.
+the_clustering <- ______
+c(the_selection, the_log_line, the_clustering)
+```
+
+::: {.hint exercise="reactive_or_observe"}
+Two questions decide it. Does the job produce a value that other code reads, or a side effect? Should it react to everything it reads, or only to one button?
+:::
+
+```{webr}
+#| exercise: reactive_or_observe
+#| check: true
+ok <- identical(gsub("\\(\\)$", "", trimws(as.character(.result))), c("reactive", "observeEvent", "eventReactive"))
+list(correct = ok, message = if (ok) "Correct. A value is a reactive; a side effect on a button is observeEvent; a value that waits for a button is eventReactive. observe() is rarely the right answer for either." else "Not quite: the selection is a value (reactive), the log line is a side effect on a button (observeEvent), and the clustering is a value that waits for a button (eventReactive).")
+```
+
+```{webr}
+#| exercise: reactive_or_observe
+#| solution: true
+the_selection <- "reactive"
+the_log_line <- "observeEvent"
+the_clustering <- "eventReactive"
+c(the_selection, the_log_line, the_clustering)
+```
+
+## Only when the button is pressed
+
+*Read · `eventReactive()`.* Counting the bases that pass a quality threshold should happen only when the user presses **Go** (`input$go`), not every time the slider moves. Choose the function that makes a value which waits for the button.
+
+```{webr}
+#| exercise: event_button
+#| setup: true
+options(expressions = 2000)   # webR allows few nested calls; testServer() needs more
+```
+
+```{webr}
+#| exercise: event_button
+base_quality <- c(12, 31, 35, 28, 40, 22)
+server <- function(input, output, session) {
+  n_called <- ______(input$go, {
+    sum(base_quality >= input$min_quality)
+  })
+  output$called <- renderText(paste(n_called(), "bases called"))
+}
+seen <- NULL
+testServer(server, {
+  session$setInputs(min_quality = 30, go = 1)
+  first <- tryCatch(output$called, error = function(e) conditionMessage(e))
+  session$setInputs(min_quality = 20)
+  moved <- tryCatch(output$called, error = function(e) conditionMessage(e))
+  session$setInputs(go = 2)
+  second <- tryCatch(output$called, error = function(e) conditionMessage(e))
+  seen <<- c(first_click = first, slider_moved = moved, second_click = second)
+})
+seen
+```
+
+::: {.hint exercise="event_button"}
+You need a **value** (the output reads `n_called()`) that is recomputed only when **an event** happens. `observeEvent()` returns no value, and `reactive()` does not wait for the button.
+:::
+
+```{webr}
+#| exercise: event_button
+#| check: true
+res <- unname(as.character(.result))
+ok <- identical(res, c("3 bases called", "3 bases called", "5 bases called"))
+list(correct = ok, message = if (ok) "Correct: 3 bases after the first click, still 3 after the slider moved, and 5 after the second click. eventReactive() returns a value but recomputes it only on its event." else if (identical(res, c("3 bases called", "5 bases called", "5 bases called"))) "Not quite: reactive() recomputes as soon as the slider moves, so the second value is already 5. Use eventReactive(), which waits for input$go." else "Not quite: the output should read 3, then still 3 after the slider moves, then 5 after the second click. observeEvent() returns no value; use eventReactive().")
+```
+
+```{webr}
+#| exercise: event_button
+#| solution: true
+base_quality <- c(12, 31, 35, 28, 40, 22)
+server <- function(input, output, session) {
+  n_called <- eventReactive(input$go, {
+    sum(base_quality >= input$min_quality)
+  })
+  output$called <- renderText(paste(n_called(), "bases called"))
+}
+seen <- NULL
+testServer(server, {
+  session$setInputs(min_quality = 30, go = 1)
+  first <- tryCatch(output$called, error = function(e) conditionMessage(e))
+  session$setInputs(min_quality = 20)
+  moved <- tryCatch(output$called, error = function(e) conditionMessage(e))
+  session$setInputs(go = 2)
+  second <- tryCatch(output$called, error = function(e) conditionMessage(e))
+  seen <<- c(first_click = first, slider_moved = moved, second_click = second)
+})
+seen
+```
+
+## Download what is on the screen
+
+*Read · downloads.* The table shows the samples with enough reads. Make the downloaded file contain exactly those samples. The last lines read the file back, as the case study did.
+
+```{webr}
+#| exercise: download_same
+#| setup: true
+options(expressions = 2000)   # webR allows few nested calls; testServer() needs more
+```
+
+```{webr}
+#| exercise: download_same
+samples <- data.frame(sample = c("WT_1", "WT_2", "mut_1", "mut_2"),
+                      reads = c(40100, 9800, 38700, 41500))
+server <- function(input, output, session) {
+  kept <- reactive(samples[samples$reads >= input$min_reads, ])
+  output$table <- renderTable(kept())
+  output$download <- downloadHandler(
+    filename = function() "samples.csv",
+    content = function(file) write.csv(______, file, row.names = FALSE)
+  )
+}
+in_file <- NULL
+testServer(server, {
+  session$setInputs(min_reads = 20000)
+  in_file <<- tryCatch(read.csv(output$download)$sample, error = function(e) conditionMessage(e))
+})
+in_file
+```
+
+::: {.hint exercise="download_same"}
+`content` must write the same reactive that the table shows. Call it with brackets.
+:::
+
+```{webr}
+#| exercise: download_same
+#| check: true
+ok <- identical(as.character(.result), c("WT_1", "mut_1", "mut_2")) &&
+  lengths(regmatches(.user_code, gregexpr("kept()", .user_code, fixed = TRUE))) >= 2
+list(correct = ok, message = if (ok) "Correct: the file holds WT_1, mut_1 and mut_2, the same three samples as the table, because both call kept()." else "Not quite: the file should hold WT_1, mut_1 and mut_2, the samples the table shows. Write kept(), not the full samples table and not a new filter.")
+```
+
+```{webr}
+#| exercise: download_same
+#| solution: true
+samples <- data.frame(sample = c("WT_1", "WT_2", "mut_1", "mut_2"),
+                      reads = c(40100, 9800, 38700, 41500))
+server <- function(input, output, session) {
+  kept <- reactive(samples[samples$reads >= input$min_reads, ])
+  output$table <- renderTable(kept())
+  output$download <- downloadHandler(
+    filename = function() "samples.csv",
+    content = function(file) write.csv(kept(), file, row.names = FALSE)
+  )
+}
+in_file <- NULL
+testServer(server, {
+  session$setInputs(min_reads = 20000)
+  in_file <<- tryCatch(read.csv(output$download)$sample, error = function(e) conditionMessage(e))
+})
+in_file
+```
+
+## A server test with a hand-worked value
+
+*Read · testing with `testServer()`.* This server reports the percentage of reads with a mapping quality at or above a minimum. Work out by hand what it should report for a minimum of 20, then complete the line that sets the input inside `testServer()`.
+
+```{webr}
+#| exercise: server_expected
+#| setup: true
+options(expressions = 2000)   # webR allows few nested calls; testServer() needs more
+```
+
+```{webr}
+#| exercise: server_expected
+mapq <- c(60, 60, 0, 12, 60, 3, 60, 25)
+server <- function(input, output, session) {
+  pct_mapped <- reactive(100 * mean(mapq >= input$min_mapq))
+}
+expected <- ______   # by hand, for min_mapq = 20
+from_app <- NULL
+testServer(server, {
+  session$______(min_mapq = 20)
+  from_app <<- pct_mapped()
+})
+c(expected = expected, from_app = from_app)
+```
+
+::: {.hint exercise="server_expected"}
+Count the reads with a MAPQ of 20 or more, out of 8. Inside `testServer()`, `session$setInputs()` plays the part of the user.
+:::
+
+```{webr}
+#| exercise: server_expected
+#| check: true
+ok <- length(.result) == 2 && isTRUE(all.equal(as.numeric(.result), c(62.5, 62.5)))
+list(correct = ok, message = if (ok) "Correct: 5 of 8 reads, 62.5%, by hand and from the server. In a test file this pair becomes expect_equal(pct_mapped(), 62.5)." else "Not quite: 5 of the 8 reads have a MAPQ of 20 or more, which is 62.5%. Set the input with session$setInputs(min_mapq = 20).")
+```
+
+```{webr}
+#| exercise: server_expected
+#| solution: true
+mapq <- c(60, 60, 0, 12, 60, 3, 60, 25)
+server <- function(input, output, session) {
+  pct_mapped <- reactive(100 * mean(mapq >= input$min_mapq))
+}
+expected <- 62.5
+from_app <- NULL
+testServer(server, {
+  session$setInputs(min_mapq = 20)
+  from_app <<- pct_mapped()
+})
+c(expected = expected, from_app = from_app)
+```
+
+## Controls in a sidebar
+
+*Read · layout with bslib.* Choose the bslib page function that puts the controls in a sidebar on the left and the results in the main area. The last lines look for the sidebar layout in the HTML that the UI produces.
+
+```{webr}
+#| exercise: bslib_sidebar
+library(bslib, warn.conflicts = FALSE)
+ui <- ______(
+  title = "Read quality",
+  sidebar = sidebar(sliderInput("min_mapq", "Minimum MAPQ", min = 0, max = 60, value = 20)),
+  card(card_header("Mapping quality"), plotOutput("mapq_hist"))
+)
+html <- as.character(ui)
+c(sidebar_layout = grepl("bslib-sidebar-layout", html, fixed = TRUE),
+  has_slider = grepl("min_mapq", html, fixed = TRUE))
+```
+
+::: {.hint exercise="bslib_sidebar"}
+The bslib page functions start with `page_`. The one you want is named after what it has on the left.
+:::
+
+```{webr}
+#| exercise: bslib_sidebar
+#| check: true
+ok <- isTRUE(all(.result)) && length(.result) == 2
+list(correct = ok, message = if (ok) "Correct. page_sidebar() takes the sidebar() as its sidebar argument and puts everything else, here one card, in the main area. The server needs no change at all." else "Not quite: use page_sidebar(). Other page functions do not place the sidebar() on the left.")
+```
+
+```{webr}
+#| exercise: bslib_sidebar
+#| solution: true
+library(bslib, warn.conflicts = FALSE)
+ui <- page_sidebar(
+  title = "Read quality",
+  sidebar = sidebar(sliderInput("min_mapq", "Minimum MAPQ", min = 0, max = 60, value = 20)),
+  card(card_header("Mapping quality"), plotOutput("mapq_hist"))
+)
+html <- as.character(ui)
+c(sidebar_layout = grepl("bslib-sidebar-layout", html, fixed = TRUE),
+  has_slider = grepl("min_mapq", html, fixed = TRUE))
+```
+
+## Where can the app live?
+
+*Aware · deployment.* Your explorer works on the course server. Match each description to one of the four options, copying the option's text exactly.
+
+```{webr}
+#| exercise: deploy_options
+offered <- c("runApp() on your own computer", "Shiny Server", "shinyapps.io", "Shinylive")
+runs_in_the_visitors_browser <- ______
+hosted_for_you_by_posit <- ______
+needs_a_server_you_or_your_institute_run <- ______
+c(runs_in_the_visitors_browser, hosted_for_you_by_posit,
+  needs_a_server_you_or_your_institute_run)
+```
+
+::: {.hint exercise="deploy_options"}
+One option compiles R to WebAssembly, like the code boxes on this page. One is a hosting service. One is software you install on a Linux machine. You can type the text or pick it from the vector, such as `offered[2]`.
+:::
+
+```{webr}
+#| exercise: deploy_options
+#| check: true
+ok <- identical(as.character(.result), c("Shinylive", "shinyapps.io", "Shiny Server"))
+list(correct = ok, message = if (ok) "Correct. Shinylive needs no server but sends the data to every visitor; shinyapps.io is hosted by Posit; Shiny Server runs on a machine you control, which matters for unpublished data." else "Not quite: Shinylive runs in the browser, shinyapps.io is hosted by Posit, and Shiny Server runs on your own or your institute's server.")
+```
+
+```{webr}
+#| exercise: deploy_options
+#| solution: true
+offered <- c("runApp() on your own computer", "Shiny Server", "shinyapps.io", "Shinylive")
+runs_in_the_visitors_browser <- "Shinylive"
+hosted_for_you_by_posit <- "shinyapps.io"
+needs_a_server_you_or_your_institute_run <- "Shiny Server"
+c(runs_in_the_visitors_browser, hosted_for_you_by_posit,
+  needs_a_server_you_or_your_institute_run)
+```
+
+## Investigate: the number that does not move
+
+*Ungraded.* A colleague's app counts the sequencing libraries with at least a minimum number of reads (in millions). They used `observe()` to keep the minimum in an ordinary variable. Run the code, then answer the questions below.
+
+```{webr}
+library_reads <- c(10, 25, 40, 55)   # million reads per library
+
+server_stale <- function(input, output, session) {
+  minimum <- 0
+  observe({
+    minimum <<- input$min_reads
+  })
+  output$n_pass <- renderText(paste(sum(library_reads >= minimum), "libraries pass"))
+}
+
+testServer(server_stale, {
+  session$setInputs(min_reads = 30)
+  print(output$n_pass)
+  session$setInputs(min_reads = 50)
+  print(output$n_pass)
+  session$setInputs(min_reads = 5)
+  print(output$n_pass)
+})
+```
+
+Questions to answer in your notes:
+
+1. Work out by hand how many libraries should pass at each of the three minimums. Which of the printed lines are right, and which are not?
+2. Draw the reactive graph of this server. Which input does `output$n_pass` depend on, according to Shiny?
+3. Rewrite the server so that the output is always right, and check it with the same `testServer()` block.
+
+::: {.callout-tip collapse="true"}
+## What to look for
+
+**The numbers.** With minimums of 30, 50 and 5, the right answers are 2, 1 and 4 libraries. The app says 2 every time. The first line is right only by luck of timing: the observer ran before the output was first drawn.
+
+**The graph.** `output$n_pass` reads `minimum`, which is an ordinary R variable, not a reactive value. Shiny records only reactive reads, so in its graph the output depends on nothing at all. When the slider moves, the observer runs and changes `minimum`, but nothing tells the output that it is out of date, so it keeps its first value. The observer has no arrow to the output; the variable carries the value past the graph.
+
+**The fix.** Replace the observer and the variable with a reactive expression, `minimum <- reactive(input$min_reads)`, and read it as `minimum()` in the output; or read `input$min_reads` in the output directly. Now the output depends on the input in the graph, and it updates every time. This is the rule from the Concepts guide in action: values belong in `reactive()`, and `observe()` is for side effects. An app that breaks it shows a number that looks plausible and is out of date, which is worse than an error.
+:::
+
+## Local practice
+
+On the course server, in Positron with the `r-course` environment active:
+
+1. Make a folder `~/scratch-app` with an `app.R` holding a `sliderInput("min_reads", ...)` and a `textOutput("n_pass")` that counts how many of `c(10, 25, 40, 55)` reach the minimum. Run it with `shiny::runApp("~/scratch-app")`, move the slider, and stop the app with Escape in the console.
+2. Break the link on purpose: rename the output in the server to `output$n_passs` and run the app again. What does the page show, and what does the console say? Fix it, then misspell an **input** ID instead and compare.
+3. Add `validate(need(...))` so that a minimum above every library shows a message instead of `0 libraries pass`. Check that the message appears when you move the slider to the end.
+4. Write `tests/testthat/test-server.R` in the app folder with one `test_that()` block that uses `testServer()` and `expect_equal()` against a number worked out by hand. Run it with `shiny::runTests("~/scratch-app")` or, from inside the folder, `testthat::test_dir("tests/testthat")` after `library(shiny)`.
+5. Replace `fluidPage()` with `bslib::page_sidebar()` and put the slider in the `sidebar()`. Confirm that the server did not need to change.
+
+When you have finished, continue with the [case study](../lessons/12-shiny/case-study.qmd) or go back to the [module overview](../lessons/12-shiny.qmd).

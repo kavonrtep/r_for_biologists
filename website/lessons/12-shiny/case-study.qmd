@@ -1,0 +1,317 @@
+---
+title: "Case study: the map and the table disagree"
+subtitle: "Module 12 · Case study"
+description: "Audit a colleague's single-cell explorer whose map shows a marker gene everywhere while its table shows it in one lineage: draw the reactive graph, pin both outputs with testServer, and find three faults — cells paired by position, a filter applied to one output only, and a gene picker that matches by symbol."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/cells.csv
+  - data/marker_counts.csv
+  - data/genes.csv
+  - images/explorer-flawed.png
+webr:
+  packages: [shiny]
+  cell-options:
+    autorun: true
+    fig-width: 6
+    fig-height: 4.5
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Kim, a postdoc in your group, has built a Shiny app to explore the root-tip single-cell data you clustered in module 8. You choose a gene, and the app shows its expression on the authors' map of the cells and summarises it per lineage. Kim is presenting at the lab meeting tomorrow and sends you a screenshot with one question: **is MYB36 specific to the endodermis?**
+
+![Kim's explorer with MYB36 selected. The map is coloured by the gene's normalised expression; the table summarises the same gene per lineage.](images/explorer-flawed.png){fig-alt="A Shiny app with a sidebar holding a gene picker set to MYB36, a slider for the maximum mitochondrial percentage and a download button. The map in the middle shows cells grouped in many clusters, with the few bright cells scattered over almost all of them. The table on the right lists nine lineages with 220 cells each; endodermis has 81.4 per cent expressing cells, every other lineage below one per cent."}
+
+Look at the two outputs. The table says the gene is detected in 81% of endodermis cells and in less than 1% of any other lineage. The map shows the bright cells scattered over almost every cluster. **The two outputs describe the same gene in the same cells, and they cannot both be right.**
+
+The question of this case study is which output to believe, and why an app can show two different answers on one screen without any error. Allow about 25 minutes. The first code box takes a moment, because it downloads Shiny into your browser.
+
+## A fact from outside the app
+
+MYB36 is a transcription factor that switches on the genes building the Casparian strip, the band of lignin that seals the endodermis. Mutants without it have no Casparian strip, and its promoter drives expression in the endodermis only. A map that shows it in every lineage contradicts what is known about the gene.
+
+That does not prove the table right, but it tells you where to look first. As in module 11, a fact from outside the software is what makes a fault visible: the app itself reports nothing wrong.
+
+::: {.callout-note}
+## Predict
+
+Before you look at the code, guess. Which output is wrong, the map or the table? Can you think of one mistake that would leave the number of expressing cells right but put them in the wrong places?
+:::
+
+## The data and Kim's server
+
+The app reads three files, the same data as in module 8 but cut down to 25 genes so that they load quickly in a browser:
+
+| File | Contents |
+|---|---|
+| `cells.csv` | One row per cell: `cell_id`, the authors' `lineage`, the map coordinates `umap_1` and `umap_2`, the library size `total_counts` and the mitochondrial percentage `pct_mito`. |
+| `marker_counts.csv` | Raw counts: one row per gene, one column per cell, `cell0001` to `cell1980`. |
+| `genes.csv` | `gene_id`, `symbol` and `known_marker` for the 25 genes. |
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/cells.csv")
+preview_csv("data/genes.csv")
+```
+
+```{webr}
+library(shiny)
+options(expressions = 2000)   # Shiny nests deeply; the browser's R allows only 400 levels
+counts <- as.matrix(read.csv("data/marker_counts.csv", row.names = 1, check.names = FALSE))
+cells <- read.csv("data/cells.csv")
+genes <- read.csv("data/genes.csv")
+dim(counts)
+nrow(cells)
+```
+
+Here is Kim's server function, exactly as it is in the app. The user interface has a gene picker `symbol`, a slider `max_mito`, a plot `umap`, a table `summary` and a download button `download`. Read the server before you run it.
+
+```{webr}
+flawed_server <- function(input, output, session) {
+  map_data <- reactive({
+    gene <- genes$gene_id[match(input$symbol, genes$symbol)]
+    d <- cells
+    d$count <- counts[gene, ]
+    d$expression <- log1p(d$count / d$total_counts * 1e4)
+    d[d$pct_mito <= input$max_mito, ]
+  })
+  summary_data <- reactive({
+    gene <- genes$gene_id[match(input$symbol, genes$symbol)]
+    count <- counts[gene, cells$cell_id]
+    expression <- log1p(count / cells$total_counts * 1e4)
+    data.frame(lineage = sort(unique(cells$lineage)),
+               cells = as.vector(table(cells$lineage)),
+               pct_expressing = round(100 * tapply(count > 0, cells$lineage, mean), 1),
+               mean_expression = round(tapply(expression, cells$lineage, mean), 3))
+  })
+  output$umap <- renderPlot({
+    d <- map_data()
+    plot(d$umap_1, d$umap_2, pch = 16, cex = 0.5, asp = 1,
+         col = hcl.colors(50)[cut(d$expression, 50)])
+  })
+  output$summary <- renderTable(summary_data())
+  output$download <- downloadHandler(
+    filename = function() paste0(input$symbol, ".csv"),
+    content = function(file) write.csv(summary_data(), file, row.names = FALSE)
+  )
+}
+```
+
+## Step 1: draw the reactive graph
+
+Before testing anything, draw which outputs depend on which inputs. Follow each `input$` and each reactive call through the code:
+
+```{mermaid}
+flowchart LR
+  S["input$symbol"] --> M["map_data()"]
+  X["input$max_mito"] --> M
+  M --> U["output$umap"]
+  S --> T["summary_data()"]
+  T --> O["output$summary"]
+  T --> D["output$download"]
+```
+
+The graph has two separate branches. The map is computed in `map_data()`; the table and the download in `summary_data()`. They share an input, but not a calculation, so nothing forces them to agree.
+
+::: {.callout-note}
+## Predict
+
+According to the graph, which outputs change when you move the slider from 20 to 5? Which outputs *should* change?
+:::
+
+## Step 2: pin both outputs with `testServer()`
+
+A screenshot cannot be checked line by line, but the reactive expressions behind it can. `testServer()` runs the server function without a browser: you set the inputs and read the reactives and outputs directly. Compute the percentage of expressing cells per lineage from the data the map draws, and compare it with the table.
+
+```{webr}
+pct_by_lineage <- function(d) round(100 * tapply(d$count > 0, d$lineage, mean), 1)
+
+testServer(flawed_server, {
+  session$setInputs(symbol = "MYB36", max_mito = 20)
+  map <- map_data()
+  cat("Cells on the map:", nrow(map), "\n")
+  cat("Expressing cells on the map:", sum(map$count > 0), "\n\n")
+  print(data.frame(table_pct = summary_data()$pct_expressing,
+                   map_pct = as.vector(pct_by_lineage(map)),
+                   row.names = summary_data()$lineage))
+})
+```
+
+The table has 81.4% of endodermis cells expressing MYB36. The data behind the map have 8.2%, and between 6.4% and 11.8% in every lineage. Yet the map holds 187 expressing cells, exactly as many as the data. **The map has the right number of expressing cells, in the wrong places.**
+
+## Step 3: the cells are paired by position
+
+The two branches read the counts in different ways:
+
+- `summary_data()` uses `counts[gene, cells$cell_id]`: the columns are chosen **by name**, in the order of the cell table.
+- `map_data()` uses `counts[gene, ]`: the columns in the order of the matrix, then pasted next to the cell table **by position**.
+
+Pairing by position is correct only if both are in the same order. Check:
+
+```{webr}
+head(cells$cell_id, 3)
+head(colnames(counts), 3)
+identical(cells$cell_id, colnames(counts))
+```
+
+They are not. The cell table is in a different order from the matrix columns, as module 8 warned. The map therefore gives each cell the count of another cell: cell0133's position on the map is drawn with cell0001's count, and its own library size. The total is preserved because every count is used once; only its owner changes. The table was right all along.
+
+**The fix belongs where the data are loaded, once, not in each output.** Put the cell table in the order of the matrix and stop if that fails:
+
+```{webr}
+cells <- cells[match(colnames(counts), cells$cell_id), ]
+stopifnot(identical(cells$cell_id, colnames(counts)))
+
+testServer(flawed_server, {
+  session$setInputs(symbol = "MYB36", max_mito = 20)
+  print(pct_by_lineage(map_data()))
+})
+```
+
+With aligned cells, the map has 81.4% of endodermis cells expressing, like the table. A `stopifnot()` at loading time turns a silent mismatch into an error at start-up, which is the only time someone is sure to notice it.
+
+## Step 4: one filter, three outputs
+
+Now move the slider. Damaged cells have a high mitochondrial fraction, and a cutoff of 5% removes them.
+
+```{webr}
+testServer(flawed_server, {
+  session$setInputs(symbol = "MYB36", max_mito = 5)
+  cat("Cells on the map:", nrow(map_data()), "\n")
+  cat("Cells in the table:", sum(summary_data()$cells), "\n")
+  cat("Cells in the download:", sum(read.csv(output$download)$cells), "\n")
+})
+```
+
+The map now shows 1,871 cells; the table and the downloaded file still count all 1,980. A user who moved the slider and downloaded the table would believe the table describes the filtered cells. This is the reactive graph of step 1 again: the filter lives inside `map_data()`, and only the map reads it.
+
+**The rule: every output that describes the selected cells reads one reactive expression that selects them.** The table is computed from that selection, and the download writes the table, not a fresh calculation.
+
+## Step 5: the gene picker matches by symbol
+
+One fault is left, and the screenshot cannot show it. Kim's picker offers the symbols, and the server turns the chosen symbol into an identifier with `match()`. Count them:
+
+```{webr}
+nrow(genes)
+length(unique(genes$symbol))
+genes[genes$symbol %in% c("RPL16", "H3.1"), ]
+match("RPL16", genes$symbol)
+```
+
+There are 25 genes but only 21 symbols. **RPL16** names two different genes: a ribosomal protein encoded in the chloroplast genome (ATCG00790) and one encoded in the mitochondrial genome (ATMG00080). **H3.1** names four histone genes. `match()` returns the first match and says nothing, so choosing RPL16 always shows the chloroplast gene. Someone checking a mitochondrial gene as a sign of damaged cells would be looking at the wrong organelle.
+
+```{webr}
+data.frame(gene_id = genes$gene_id[genes$symbol %in% c("RPL16", "H3.1")],
+           symbol = genes$symbol[genes$symbol %in% c("RPL16", "H3.1")],
+           expressing_cells = rowSums(counts[genes$symbol %in% c("RPL16", "H3.1"), ] > 0),
+           row.names = NULL)
+```
+
+The genes behind one symbol are expressed in different numbers of cells, from 99 to 287 for the four H3.1 genes. The full data set is worse: 430 of its 1,583 genes have no symbol at all, and a picker built from symbols cannot offer them.
+
+**The fix: key the choices by identifier, and use the symbol only as a label.** A named vector does this: the names are shown, the values are returned in `input$gene`.
+
+```{webr}
+choices <- setNames(genes$gene_id, paste0(genes$symbol, " (", genes$gene_id, ")"))
+choices[genes$symbol == "RPL16"]
+```
+
+## The repaired server
+
+All three repairs together: cells aligned at loading (already done above), one reactive `selected()` for everything that describes the cells, a table built from it, a download that writes the table, and a picker that returns an identifier. A `validate()` explains an empty selection instead of failing.
+
+```{webr}
+fixed_server <- function(input, output, session) {
+  selected <- reactive({
+    req(input$gene)
+    d <- cells
+    d$count <- counts[input$gene, ]
+    d$expression <- log1p(d$count / d$total_counts * 1e4)
+    d[d$pct_mito <= input$max_mito, ]
+  })
+  summary_table <- reactive({
+    d <- selected()
+    validate(need(nrow(d) > 0, "No cells pass this filter."))
+    data.frame(lineage = sort(unique(d$lineage)),
+               cells = as.vector(table(d$lineage)),
+               pct_expressing = round(100 * tapply(d$count > 0, d$lineage, mean), 1),
+               mean_expression = round(tapply(d$expression, d$lineage, mean), 3))
+  })
+  output$umap <- renderPlot({
+    d <- selected()
+    plot(d$umap_1, d$umap_2, pch = 16, cex = 0.5, asp = 1,
+         col = hcl.colors(50)[cut(d$expression, 50)])
+  })
+  output$summary <- renderTable(summary_table())
+  output$download <- downloadHandler(
+    filename = function() paste0(input$gene, ".csv"),
+    content = function(file) write.csv(summary_table(), file, row.names = FALSE)
+  )
+}
+
+testServer(fixed_server, {
+  session$setInputs(gene = "AT5G57620", max_mito = 5)
+  tab <- summary_table()
+  print(tab, row.names = FALSE)
+  stopifnot(nrow(selected()) == 1871,
+            sum(tab$cells) == nrow(selected()),
+            tab$pct_expressing[tab$lineage == "endodermis"] == 81.9,
+            identical(read.csv(output$download)$cells, tab$cells))
+})
+```
+
+With damaged cells removed, 216 endodermis cells remain and 81.9% of them express MYB36; no other lineage reaches 1%. The `stopifnot()` lines are the beginning of a test file: the cell count, the agreement between table and selection, a number worked out independently, and the download matching the screen.
+
+Here is the map the repaired server draws. Compare it with the screenshot:
+
+```{webr}
+d <- cells
+d$expression <- log1p(counts["AT5G57620", ] / d$total_counts * 1e4)
+d <- d[order(d$expression), ]
+plot(d$umap_1, d$umap_2, pch = 16, cex = 0.5, asp = 1,
+     col = hcl.colors(50)[cut(d$expression, 50)],
+     xlab = "umap_1", ylab = "umap_2", main = "MYB36, cells aligned")
+```
+
+The bright cells now form one band, the endodermis.
+
+## What if nobody had checked?
+
+Kim's slide would have said that MYB36 is expressed at a low level in every cell type of the root. The claim contradicts the literature, and the next person to read it might decide that the endodermis labels of the atlas are unreliable — the opposite of the truth. Every other gene in the app was affected in the same way, but a gene expressed everywhere looks the same however its cells are shuffled, so only specific markers reveal the fault. That is why a marker with a known pattern is the first thing to test.
+
+The filter fault would have gone into a methods section: "cells with more than 5% mitochondrial reads were excluded", above a table computed from all cells.
+
+## What to report
+
+> In the root-tip explorer, MYB36 (AT5G57620) is detected in 81.9% of 216 endodermis cells and in less than 1% of cells of every other lineage, after removing cells with more than 5% mitochondrial reads (1,871 of 1,980 cells kept; data from Oliva and Lister 2025). An earlier version of the app paired the count matrix with the cell table by position, although the two were in different orders; its map showed MYB36 in 6–12% of cells of every lineage. The repaired app aligns cells by identifier when the data are loaded, computes the map, the table and the download from one reactive selection, and offers genes by identifier, because some symbols (RPL16, H3.1) belong to more than one gene. A server test checks the cell count, the agreement of table and selection, the endodermis value and the download.
+
+The paragraph names the data and the filter, gives the number with its denominator, and says what was wrong with the earlier version — a figure from it may already be in someone's slides.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: Kim says "but the table was right, so the app was mostly fine". Is it?
+
+No. The table was right by accident of how it was written: it chose columns by name. Any new output Kim adds by copying the map's code inherits the fault. And the table ignored the filter, so it was right only while the slider stayed at 20. The repair is structural — align once, select once — so that a new output cannot get it wrong.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why did the number of expressing cells not reveal the fault?
+
+Pairing by position moves counts between cells but uses each count exactly once. Totals, means over all cells and the number of expressing cells are unchanged. Only quantities that depend on *which* cell has which count — per-lineage values, positions on the map — change. To catch it you need a value tied to a group: a marker with a known pattern, or a hand-checked number for one named cell.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: would `match()` on symbols be fine if no symbol were duplicated today?
+
+It would work today and fail silently tomorrow: a new data set, a different gene selection or an updated annotation can add a duplicate. Identifiers are unique by design; symbols are not. Key on the identifier and show the symbol as a label, and the problem cannot arise.
+:::
+
+Next: [assignment](assignment.qmd), where you build the explorer on the full data, with these rules from the start.

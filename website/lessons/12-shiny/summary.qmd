@@ -1,0 +1,181 @@
+---
+title: "Summary: interactive applications with Shiny"
+subtitle: "Module 12 · Summary"
+description: "Cheat sheet for Shiny: app structure and running, inputs, output and render pairs, reactives, observers and events, validation, downloads, bslib layout, testing with testServer, what to check before believing an app, the messages you will see and what they mean."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## An app and how to run it
+
+| Code or path | What it does | Level |
+|---|---|---|
+| `ui <- page_sidebar(...)` or `fluidPage(...)` | the user interface: controls and empty places for results; it is HTML | [Write]{.level-w} |
+| `server <- function(input, output, session) { ... }` | reads `input`, fills `output`; runs once per session | [Write]{.level-w} |
+| `shinyApp(ui, server)` | joins them; the last line of `app.R` | [Write]{.level-w} |
+| `app.R` | the UI, the server and `shinyApp()` | [Write]{.level-w} |
+| `R/*.R` next to `app.R` | sourced automatically before `app.R` runs | [Write]{.level-w} |
+| `data/` | files read with paths relative to the app folder | [Write]{.level-w} |
+| `shiny::runApp()` or `runApp("cell-explorer")` | starts the app; prints `Listening on http://127.0.0.1:PORT` | [Write]{.level-w} |
+| Escape in the console, Ctrl+C in a terminal | stops the app and gives the prompt back | [Write]{.level-w} |
+
+[Write]{.level-w} The UI only says where results go. Every calculation belongs in the server, and every scientific calculation belongs in a function in `R/`. A change to any file takes effect after you stop the app and run it again.
+
+## Inputs
+
+| UI function | Control | `input$id` is | Level |
+|---|---|---|---|
+| `selectInput("gene", "Gene", choices = ...)` | drop-down list | the chosen value, a string | [Write]{.level-w} |
+| `selectizeInput("gene", "Gene", choices = NULL)` + `updateSelectizeInput(..., server = TRUE)` | a long list, filled from the server | the chosen value | [Read]{.level-r} |
+| `checkboxGroupInput("lineages", ...)` | tick boxes | a character vector; `NULL` if none ticked | [Write]{.level-w} |
+| `sliderInput("max_mito", ..., min =, max =, value =)` | slider | a number | [Write]{.level-w} |
+| `numericInput("ct", ..., value =)` | number box | a number; `NA` if empty | [Write]{.level-w} |
+| `textInput("note", ...)` | text box | a string; `""` if empty | [Write]{.level-w} |
+| `checkboxInput("log", ...)` | one tick box | `TRUE` or `FALSE` | [Write]{.level-w} |
+| `actionButton("go", "Update")` | button | the number of clicks | [Read]{.level-r} |
+
+[Write]{.level-w} Key choices by identifier and show the symbol as a label: `choices = c("MYB36 (AT5G57620)" = "AT5G57620")`. The names are shown, the values arrive in `input$gene`. Symbols are not unique (two genes are called RPL16).
+
+## Outputs and render functions
+
+| In the UI | In the server | Shows | Level |
+|---|---|---|---|
+| `textOutput("kept")` | `output$kept <- renderText(...)` | a line of text | [Write]{.level-w} |
+| `verbatimTextOutput("details")` | `output$details <- renderPrint(...)` | printed R output | [Write]{.level-w} |
+| `tableOutput("summary")` | `output$summary <- renderTable(...)` | a data frame | [Write]{.level-w} |
+| `plotOutput("umap")` | `output$umap <- renderPlot(...)` | a base or ggplot2 plot | [Write]{.level-w} |
+| `uiOutput("controls")` | `output$controls <- renderUI(...)` | interface made by the server | [Read]{.level-r} |
+| `downloadButton("download")` | `output$download <- downloadHandler(...)` | a file to download | [Read]{.level-r} |
+
+[Write]{.level-w} The ID is the contract between the two halves. It must match letter for letter, case included, and the pair must match (`plotOutput()` with `renderPlot()`). A mismatch gives an empty place on the page and no error.
+
+## Reactives, observers and events
+
+| Function | Returns a value? | Runs when | Use it for | Level |
+|---|---|---|---|---|
+| `reactive({ ... })` | yes, read with `x()` | asked for, after something it read changed (lazy, cached) | any value: the default | [Write]{.level-w} |
+| `observe({ ... })` | no | at once, after anything it read changes (eager) | a side effect that follows its inputs | [Read]{.level-r} |
+| `observeEvent(event, { ... })` | no | only when `event` changes | an action on a click: write a log, show a notice | [Read]{.level-r} |
+| `eventReactive(event, { ... })` | yes, read with `x()` | asked for, recomputed only when `event` changes | a slow value computed on a button | [Read]{.level-r} |
+| `reactiveVal(x)` | yes | read with `v()`, set with `v(new)` | a value the server changes itself | [Aware]{.level-a} |
+| `reactiveConsole(TRUE)` | — | — | trying reactives at the console | [Aware]{.level-a} |
+
+[Write]{.level-w} **One selection, one reactive.** Every output that describes the selected cells, the download included, reads one reactive expression that makes the selection. No render function filters data itself.
+
+[Read]{.level-r} A reactive that nothing reads never runs. A reactive read twice computes once. Changing a value it never read does not make it recompute.
+
+## Validation: what the user sees
+
+| Code | Stops when | The page shows | Level |
+|---|---|---|---|
+| `req(input$gene)` | `NULL`, `""`, `FALSE`, empty vector, unclicked button | nothing: the output stays blank | [Write]{.level-w} |
+| `validate(need(cond, "message"))` | `cond` is false | the message, in grey, in place of the output | [Write]{.level-w} |
+| no guard | — | an R error, or `NaN` and empty tables that look like "not expressed" | — |
+
+[Write]{.level-w} `req()` for "not ready yet"; `validate(need())` for any state a user can reach on purpose and should understand, such as no lineage ticked or no cells left after a filter. Both also stop everything downstream.
+
+## Downloads
+
+| Code | What it does | Level |
+|---|---|---|
+| `downloadButton("download", "Download the table")` | the button, in the UI | [Read]{.level-r} |
+| `filename = function() paste0("summary-", input$gene, ".csv")` | a function: the name the browser suggests | [Read]{.level-r} |
+| `content = function(file) write.csv(summary_table(), file, row.names = FALSE)` | writes the file to the temporary path `file` | [Read]{.level-r} |
+
+[Write]{.level-w} `content` calls the same reactive as the table on screen. A download that computes its own table can disagree with what the user saw.
+
+## Layout with bslib
+
+| Function | What it makes | Level |
+|---|---|---|
+| `page_sidebar(title =, sidebar =, ...)` | a page with a title bar, a sidebar and a main area | [Read]{.level-r} |
+| `sidebar(...)` | the sidebar: inputs and the download button | [Read]{.level-r} |
+| `card(card_header("..."), plotOutput("umap"))` | a box for one result, with a title | [Read]{.level-r} |
+| `layout_columns(..., col_widths = c(7, 5))` | side by side; widths add up to 12 | [Read]{.level-r} |
+
+Layout changes nothing in the server: moving an output to another card needs no change there.
+
+## Testing
+
+| Code | What it does | Level |
+|---|---|---|
+| `test_that("...", { expect_equal(gene_values(...)$expression, ...) })` | tests a function in `R/` against a value worked out by hand | [Write]{.level-w} |
+| `testServer(server, { ... })` | runs the server without a browser | [Read]{.level-r} |
+| `session$setInputs(gene = "AT5G57620", max_mito = 5)` | sets inputs as a user would | [Read]{.level-r} |
+| `selected()`, `summary_table()` inside the block | reads the server's reactives | [Read]{.level-r} |
+| `output$kept` inside the block | reads an output's value | [Read]{.level-r} |
+| `read.csv(output$download)` | runs the download handler and reads the file it wrote | [Read]{.level-r} |
+| `expect_error(output$summary, "No cells pass")` | checks a `validate()` message | [Read]{.level-r} |
+| `tests/testthat/setup.R` with `source("../../R/explorer.R")` | loads the functions before the tests | [Read]{.level-r} |
+| `testServer(shinyAppDir("../.."), { ... })` | tests the server of the real `app.R`, from `tests/testthat/` | [Read]{.level-r} |
+| `testthat::test_dir("tests/testthat")` | runs all tests from the app folder | [Read]{.level-r} |
+| manual test plan: action and expected result | what `testServer()` cannot see: the page, the plot, the UI IDs | [Read]{.level-r} |
+
+## Deployment
+
+| Option | Fits when | Level |
+|---|---|---|
+| `runApp()` locally or on the course server | you are the only user, or you show it in a meeting | [Aware]{.level-a} |
+| Shiny Server | an institute server, users inside its network | [Aware]{.level-a} |
+| Posit Connect, shinyapps.io | logins, scheduled updates, no server of your own | [Aware]{.level-a} |
+| Shinylive | small public data; code and data run in the visitor's browser | [Aware]{.level-a} |
+
+Never put unpublished data, sample identifiers, passwords or API keys in a public app. With Shinylive, anybody can download all of it.
+
+## What to check before believing an app
+
+- The cells are aligned with the count matrix **by identifier, once**, when the data are loaded, and a `stopifnot(identical(...))` stops the app if they are not.
+- **One reactive per selection**: search the server for every filter or subset. The map, the counts, the table and the download all trace back to the same reactive in the reactive graph.
+- The gene choices are **keyed by identifier**; two genes with one symbol remain two choices.
+- A **number worked out by hand**, outside the app, is checked in a server test: for MYB36 with a 5% mitochondrial limit, 1,871 cells, 216 endodermis cells, 81.9% expressing.
+- The **download equals the screen**: the test reads `read.csv(output$download)` and compares it with the table's reactive.
+- A marker with a known pattern gives the known picture. Totals are no help: pairing cells by position preserves every total.
+- A **manual test plan** has been run after the last change: every control moves every output, and an empty selection shows a message.
+
+## Messages and symptoms
+
+| What you see | What it means | What to do |
+|---|---|---|
+| an output stays empty, no error | the UI and server IDs differ (`umap` and `UMAP`), or the output and render functions do not pair | compare the IDs letter by letter |
+| `The test referenced an output that hasn't been defined yet: output$message` | in `testServer()`: the server fills an output by another name | fix the ID in the server |
+| `object of type 'closure' is not subsettable` | a reactive used without brackets: `selected$lineage` | `selected()$lineage` |
+| a text shows `" cells"` with no number | `nrow(selected)` is `NULL`: the brackets are missing again | `nrow(selected())` |
+| `could not find function "input"` | `input()` called like a reactive | `input$gene`, without brackets |
+| `object 'input' not found` when the app starts | a calculation in the UI | move it into a render function in the server |
+| `Can't access reactive value 'gene' outside of reactive consumer.` | `input$gene` read directly in the server body, outside any reactive | read it inside `reactive()`, a render function or an observer |
+| `Operation not allowed without an active reactive context.` | a reactive called outside a reactive, render function or observer, for example at the console | call it inside one, or `reactiveConsole(TRUE)` at the console |
+| `evaluation nested too deeply: infinite recursion / options(expressions=)?` | only in the browser: webR allows fewer nested calls than desktop R | `options(expressions = 2000)` first; never needed on the server |
+| the prompt does not come back; typing does nothing | the app is still running | Escape in the console, then run again |
+| `createTcpServer: address already in use` and `Failed to create server` | the port is taken, often by an app you started earlier | stop the other app, or `runApp(port = 4527)` |
+| `could not find function "gene_values"` in the tests | nothing loaded `R/explorer.R` | `source("../../R/explorer.R")` in `tests/testthat/setup.R` |
+| `cannot open file 'data/cells.csv'` | the working directory is not the app folder | `runApp("cell-explorer")` or change directory |
+| `The select input "gene" contains a large number of options; consider using server-side selectize for massively improved performance.` | thousands of choices sent to the browser | `selectizeInput(choices = NULL)` and `updateSelectizeInput(..., server = TRUE)` |
+
+The two reactive-context errors appear when the app runs. `testServer()` runs the server body more leniently and may not show them, which is one more reason to start the app before you hand it in.
+
+## Can you…?
+
+- [Name the three parts of an app and say what belongs in the UI and what in the server?](concepts.qmd#what-a-shiny-app-is)
+- [Run an app on the course server, find its address and stop it?](concepts.qmd#running-an-app)
+- [Pair an input with `input$id`, and an output function with its render function?](concepts.qmd#inputs-and-outputs)
+- [Draw the reactive graph of an app, and say when a reactive recomputes and when it returns its cached value?](concepts.qmd#reactivity-the-reactive-graph)
+- [Make every output that describes a selection read one reactive expression?](concepts.qmd#one-selection-one-reactive)
+- [Choose between `reactive()`, `observe()`, `observeEvent()` and `eventReactive()`?](concepts.qmd#observers-and-event-driven-reactives)
+- [Stop an output with `req()` or with a message from `validate(need())`, and say which the user sees?](concepts.qmd#validation-req-validate-and-need)
+- [Write a download that writes exactly the table on the screen?](concepts.qmd#downloads)
+- [Lay out an app with a sidebar and cards?](concepts.qmd#layout-with-bslib)
+- [Keep the calculation in plain functions in `R/`, aligned by identifier and tested by hand?](concepts.qmd#separating-the-analysis-from-the-interface)
+- [Test a server with `testServer()` against a number worked out without the app, and list what it cannot see?](concepts.qmd#testing-a-server-with-testserver)
+- [Find three faults in an explorer that raises no error?](case-study.qmd)
+- [Say which deployment option fits, and what must never go into a public app?](concepts.qmd#deployment-options)
+
+## Further reading
+
+- Wickham, [Mastering Shiny](https://mastering-shiny.org/) — the standard book, free online. The chapters on basic UI and basic reactivity cover this module; the chapters on reactivity and on testing are worth reading twice.
+- The [Shiny reference](https://shiny.posit.co/r/reference/shiny/) — every function with its arguments.
+- [bslib documentation](https://rstudio.github.io/bslib/) — layouts, cards and themes.
+- [Shinylive](https://posit-dev.github.io/r-shinylive/) — apps that run in the browser with webR, and what that means for your data.
+
+## Sources
+
+The root-tip cells, counts and gene table are a subset of Oliva and Lister (2025), [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0: 1,980 cells and, for the browser pages, 25 of the 1,583 genes. `data-raw/module-12/make_data.R` in the course repository builds the browser files from the subset used in module 8. The qPCR wells and Ct values in the examples are invented for this course.
