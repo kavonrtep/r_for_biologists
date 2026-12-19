@@ -27,32 +27,73 @@ You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the p
 ::: {}
 **1 · [Concepts guide](02-data-structures/concepts.qmd)**
 
-Factors, matrices, lists, data frames, file formats, import settings, missing values, keys and export, with examples you can run and change. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Tables and collections in R, and files that arrive intact.]{.part-lead}
+
+- Factors, matrices and lists
+- Data frames
+- File formats and import settings
+- Missing values
+- Keys and export
 :::
 ::: {}
 **2 · [Practice](../exercises/data-checks.qmd)**
 
-Sixteen browser exercises with instant feedback, from reference levels to importing a European CSV. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Sixteen exercises with instant feedback.]{.part-lead}
+
+- Reference levels
+- Import settings
+- Importing a European CSV
 :::
 ::: {}
 **3 · [Case study](02-data-structures/case-study.qmd)**
 
-Does *abi1-1* block the induction of a reporter gene by ABA? A luminometer export with comments, decimal commas, a duplicate and two broken identifiers. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[Does *abi1-1* block reporter induction by ABA?]{.part-lead}
+
+- A luminometer export with comments
+- Decimal commas
+- A duplicate and two broken identifiers
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](02-data-structures/assignment.qmd)**
 
-PCR genotyping of T-DNA mutant families: two raw files that must agree. Clean, combine, summarise in a matrix and hand in with `git push`. About 90 min.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Genotype T-DNA mutant families from two PCR files.]{.part-lead}
+
+- Two raw files that must agree
+- Clean and combine
+- Summarise in a matrix
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](02-data-structures/summary.qmd)**
 
-Cheat sheet, import settings at a glance, messages to recognise, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- Import settings at a glance
+- Messages to recognise
+- Self-check list
 :::
 ::: {}
 **6 · [Slides](02-data-structures/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

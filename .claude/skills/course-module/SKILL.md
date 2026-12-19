@@ -46,7 +46,7 @@ The canonical example is module 02: `website/lessons/02-data-structures.qmd` and
   ```
   Exercise pages also set `live: show-solutions: false`.
 - **Exercise blocks**: code cell `#| exercise: id`; `::: {.hint exercise="id"}`; check cell `#| check: true` returning `list(correct =, message =)` from `.result` / `.envir_result`; solution cell `#| solution: true` with the complete answer. Messages must not contain unescaped double quotes inside R strings.
-- **Badges**: `[Write]{.level-w}`, `[Read]{.level-r}`, `[Aware]{.level-a}`. **Parts grid**: `::: {.module-parts}` with six nested `::: {}`.
+- **Badges**: `[Write]{.level-w}`, `[Read]{.level-r}`, `[Aware]{.level-a}`. **Parts grid**: `::: {.module-parts}` with six nested `::: {}` cards (three columns), copied from module 11's hub. Each card: the title line `**N · [Title](link)**`; `[When]{.part-tag} [Time]{.part-tag}` taken from the week table; `[One sentence.]{.part-lead}`; 3–6 short topic bullets; an optional `[footnote]{.part-foot}`. The six titles are the only links in the block (the browser test counts them).
 - **Tables**: a pipe inside table code is `<code>&#124;</code>`, never `\|`.
 - **Links**: relative `.qmd` paths only; never `.html` or the published URL.
 - **Design**: the site style ("Herbarium") lives in `website/course.css`; slides use `theme: [default, ../../slides.scss]` under `format: revealjs`. Do not add page-level colours or fonts.

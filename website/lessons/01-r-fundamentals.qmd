@@ -26,32 +26,73 @@ You need no previous programming experience. You can do the Concepts guide, the 
 ::: {}
 **1 · [Concepts guide](01-r-fundamentals/concepts.qmd)**
 
-Every idea in the module, explained with examples you can run and change. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Every idea in the module, with examples to run and change.]{.part-lead}
+
+- Positron, expressions and arithmetic
+- Objects, types and coercion
+- Vectors, recycling and indexing
+- Comparisons and missing values
+- Functions, help and error messages
+- A first plot and a first commit
 :::
 ::: {}
 **2 · [Practice](../exercises/growth-vectors.qmd)**
 
-Fifteen browser exercises with instant feedback: predict, fill in, write, debug and audit. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Fifteen exercises with instant feedback.]{.part-lead}
+
+- Predict and fill in
+- Write and debug
+- Audit a result
 :::
 ::: {}
 **3 · [Case study](01-r-fundamentals/case-study.qmd)**
 
-When does a *dnaA* mutant start to grow? Blank correction, threshold crossings, a missing reading. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[When does a *dnaA* mutant start to grow?]{.part-lead}
+
+- Blank correction
+- Threshold crossings as intervals
+- A missing reading
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](01-r-fundamentals/assignment.qmd)**
 
-Compare two growth curves in your assignment repository on the server, save a figure, and hand in with `git push`. About 90 min.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Compare two bacterial growth curves.]{.part-lead}
+
+- Work in your repository on the server
+- Save a figure
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](01-r-fundamentals/summary.qmd)**
 
-Cheat sheet, common error messages, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- Functions and operators at a glance
+- Messages you should recognise
+- Further reading
 :::
 ::: {}
 **6 · [Slides](01-r-fundamentals/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

@@ -27,32 +27,73 @@ You need [module 2](02-data-structures.qmd). You can do the Concepts guide, the 
 ::: {}
 **1 · [Concepts guide](03-functions-testing/concepts.qmd)**
 
-`if` and `ifelse()`, loops, functions, scope, input checks, the apply family, tests, debugging and `Rscript`, with examples you can run and change. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Write a rule once, apply it everywhere, and test it.]{.part-lead}
+
+- `if` and `ifelse()`
+- Loops and the apply family
+- Functions, scope and input checks
+- Tests and debugging
+- Scripts with `Rscript`
 :::
 ::: {}
 **2 · [Practice](../exercises/function-checks.qmd)**
 
-Nineteen browser exercises with instant feedback, from choosing a branch to finding the test that can fail. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Nineteen exercises with instant feedback.]{.part-lead}
+
+- Choosing a branch
+- Loops and boundary cases
+- Finding the test that can fail
 :::
 ::: {}
 **3 · [Case study](03-functions-testing/case-study.qmd)**
 
-Which genes respond to salt? Normalise, filter, test and classify 300 genes with tested functions, and check the result against known stress genes. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[Which of 300 genes respond to salt?]{.part-lead}
+
+- Normalise, filter, test and classify
+- A tested function for every step
+- Check against known stress genes
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](03-functions-testing/assignment.qmd)**
 
-CpG islands in a 10 kb contig: two tested functions, a sliding-window scan written two ways, and a script that runs with `Rscript`. About 2 hours.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Find CpG islands in a 10 kb contig.]{.part-lead}
+
+- Two tested functions
+- A sliding-window scan written two ways
+- A script that runs with `Rscript`
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](03-functions-testing/summary.qmd)**
 
-Cheat sheet, which tool for repetition, what to test, messages to recognise, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- Which tool for repetition
+- What to test
+- Messages to recognise
 :::
 ::: {}
 **6 · [Slides](03-functions-testing/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

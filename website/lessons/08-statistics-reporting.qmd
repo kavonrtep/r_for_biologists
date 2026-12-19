@@ -31,32 +31,78 @@ You need [module 5](05-visualization.qmd) for plots and [module 7](07-agentic-de
 ::: {}
 **1 · [Concepts guide](08-statistics-reporting/concepts.qmd)**
 
-The experimental unit, description, simulation, standard errors and intervals, tests, paired designs, counts, linear models and diagnostics, correlation, many tests, normalisation, distances, clustering, heatmaps, PCA and reporting. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Choose, run and report a statistical analysis honestly.]{.part-lead}
+
+- The experimental unit and description
+- Simulation, standard errors and intervals
+- Tests, paired designs and counts
+- Linear models, diagnostics and correlation
+- Many tests and normalisation
+- Distances, clustering, heatmaps and PCA
 :::
 ::: {}
 **2 · [Practice](../exercises/statistics-checks.qmd)**
 
-Seventeen browser exercises with instant feedback, from counting the replicates to reading a PCA, plus local tasks. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Seventeen exercises with instant feedback.]{.part-lead}
+
+- Counting the replicates
+- Intervals and t-tests
+- Pairing by plant
+- Correcting p-values
+- Reading a PCA
+
+[Plus local tasks]{.part-foot}
 :::
 ::: {}
 **3 · [Case study](08-statistics-reporting/case-study.qmd)**
 
-Which genes respond to heat? An RNA-seq experiment whose libraries were made in two batches: the PCA shows the batch first, and a model that includes it finds more heat genes. Worked through in class.
+[In class]{.part-tag} [20 min]{.part-tag}
+
+[Which genes respond to heat, when libraries came in two batches?]{.part-lead}
+
+- The PCA shows the batch first
+- A model that includes the batch
+- More heat genes found
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](08-statistics-reporting/assignment.qmd)**
 
-Cell types in the root tip: real single-cell data. You check the data and write the tests, OpenCode implements the clustering, and you name the clusters from marker genes. About 2 hours.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Cell types in the root tip, from real single-cell data.]{.part-lead}
+
+- You check the data and write the tests
+- OpenCode implements the clustering
+- Name the clusters from marker genes
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](08-statistics-reporting/summary.qmd)**
 
-Cheat sheet, a checklist for every statistical result, messages to recognise, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- Functions at a glance
+- A checklist for every statistical result
+- Messages to recognise
 :::
 ::: {}
 **6 · [Slides](08-statistics-reporting/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

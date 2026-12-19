@@ -92,15 +92,46 @@ div.sourceCode, pre.sourceCode {
 .level-a { background: var(--sage); color: var(--leaf); border: 1px solid var(--sage-2); }
 
 /* Module part navigation on hub pages */
+/* Parts of a module: three columns of cards. Each card is
+   **N · [Title](link)**, then [When]{.part-tag} [Time]{.part-tag},
+   then [One sentence.]{.part-lead}, then a short bullet list of topics,
+   and optionally [a footnote]{.part-foot}. */
 .module-parts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
   margin: 1rem 0 1.5rem;
 }
-.module-parts > div { background: var(--sage); border-radius: 0.6rem; padding: 1rem 1.1rem; }
-.module-parts p { margin-bottom: 0.25rem; }
-.module-parts strong a { color: var(--leaf); font-family: "Literata", Georgia, serif; }
+.module-parts > div {
+  background: var(--sage);
+  border-radius: 0.6rem;
+  padding: 0.9rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.module-parts p { margin-bottom: 0.4rem; }
+.module-parts > div > p:first-child { font-family: "Literata", Georgia, serif; font-size: 1.15rem; line-height: 1.3; }
+.module-parts strong { font-weight: 600; }
+.module-parts strong a { color: var(--leaf); text-decoration: none; }
+.module-parts strong a:hover { text-decoration: underline; }
+.module-parts .part-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--leaf-2);
+  background: #fff;
+  border: 1px solid var(--sage-2);
+  border-radius: 1rem;
+  padding: 0 0.55rem;
+  margin-right: 0.15rem;
+}
+.module-parts .part-lead { display: block; font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
+.module-parts ul { margin: 0 0 0.3rem; padding-left: 1.1rem; font-size: 0.9rem; color: #36443b; }
+.module-parts li { margin-bottom: 0.1rem; }
+.module-parts .part-foot { display: block; font-size: 0.8rem; color: #6b7a70; }
+.module-parts > div > p:last-child:has(.part-foot) { margin-top: auto; margin-bottom: 0; padding-top: 0.3rem; }
+@media (max-width: 991.98px) { .module-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .module-parts { grid-template-columns: 1fr; } }
 
 /* Icons and illustrations (SVG in assets/icons and assets/modules, drawn in the site colours) */
 .module-parts > div > p:first-child {

@@ -30,32 +30,81 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 ::: {}
 **1 · [Concepts guide](11-r-packages/concepts.qmd)**
 
-Why a package; its anatomy; DESCRIPTION; the rules code in `R/` must follow; roxygen2; NAMESPACE and exports; Imports against Suggests; the development loop; testthat; the assembly metrics and their boundary cases; `R CMD check`; example data and README; versions and NEWS; a command-line wrapper; pkgdown; packages with an assistant. Fifteen runnable cells. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Build a small package from nothing, in your browser.]{.part-lead}
+
+- Why a package, and its anatomy
+- DESCRIPTION, Imports and Suggests
+- roxygen2, NAMESPACE and exports
+- The development loop and testthat
+- Assembly metrics and their boundaries
+- `R CMD check`, versions and NEWS
+
+[15 runnable cells]{.part-foot}
 :::
 ::: {}
 **2 · [Practice](../exercises/package-checks.qmd)**
 
-Sixteen browser exercises with instant feedback, from package layout and dependencies to N50 at the exact half, splitting a scaffold at its gaps, and a version number after a rename — plus an investigate task where a passing test hides a GC-content bug, and local tasks on the server. About 30 min for the Core exercises, after class.
+[After class]{.part-tag} [30 min Core]{.part-tag}
+
+[Sixteen exercises with instant feedback.]{.part-lead}
+
+- Package layout and dependencies
+- N50 at the exact half
+- Splitting a scaffold at its gaps
+- A version number after a rename
+
+[Plus an investigation and local tasks on the server]{.part-foot}
 :::
 ::: {}
 **3 · [Case study](11-r-packages/case-study.qmd)**
 
-The package ranks the scaffolds first. Read someone else's package, find the fault with a fact from outside the software, hand-work a toy, write the failing test, implement, document, and watch the ranking reverse. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[A package ranks the scaffolds first, and all its tests pass.]{.part-lead}
+
+- Find the fault with a fact from outside the software
+- Hand-work a toy, write the failing test
+- Fix, document, and watch the ranking reverse
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](11-r-packages/assignment.qmd)**
 
-Build `contigstats` from nothing: tests before code, gaps told apart from ambiguous bases, roxygen on every export, a clean `R CMD check`, installed and called from a fresh session, and a verdict on four draft assemblies. About 2 hours.
+[Starts in class]{.part-tag} [2 hours]{.part-tag}
+
+[Build `contigstats` and judge four draft assemblies.]{.part-lead}
+
+- Tests before code
+- Gaps told apart from ambiguous bases
+- roxygen on every export
+- A clean `R CMD check`, installed and used
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](11-r-packages/summary.qmd)**
 
-Cheat sheet for anatomy, DESCRIPTION, roxygen, the loop, testthat and the metrics; what to check before believing a package result; messages to recognise; a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- Anatomy, DESCRIPTION and roxygen
+- The loop and testthat
+- What to check before believing a package result
+- Messages and what they mean
 :::
 ::: {}
 **6 · [Slides](11-r-packages/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

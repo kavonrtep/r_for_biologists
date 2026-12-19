@@ -29,32 +29,79 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 ::: {}
 **1 · [Concepts guide](10-genomic-ranges/concepts.qmd)**
 
-The two coordinate conventions, `IRanges` and `GRanges`, accessors and metadata, intra-range operations and the strand, inter-range operations and coverage, overlaps and `Hits`, nearest features, `seqinfo` and `trim`, `GRangesList`, set operations, reading BED and GFF, extracting sequence, drawing intervals, finding help. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Work with genomic intervals and the features they overlap.]{.part-lead}
+
+- Two coordinate conventions
+- `IRanges`, `GRanges` and metadata
+- Intra- and inter-range operations, coverage
+- Overlaps, `Hits` and nearest features
+- `seqinfo`, `GRangesList` and set operations
+- BED, GFF, sequence and drawing
 :::
 ::: {}
 **2 · [Practice](../exercises/interval-checks.qmd)**
 
-Sixteen browser exercises with instant feedback, from a BED conversion to a promoter window and a `Hits` object, plus an investigate task with two planted faults and local tasks. About 45 min, partly in class.
+[In class and after]{.part-tag} [35 min Core]{.part-tag}
+
+[Sixteen exercises with instant feedback.]{.part-lead}
+
+- From BED to one-based
+- A promoter window
+- Overlaps and a `Hits` object
+- Reading BED and GFF files
+
+[Plus an investigate task with two planted faults]{.part-foot}
 :::
 ::: {}
 **3 · [Case study](10-genomic-ranges/case-study.qmd)**
 
-Does this transcription factor bind at promoters? Two files that disagree about chromosome names, 200 peaks to convert, and a strand-blind rule that changes the answer from 67.5% to 40.5%. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[Does this transcription factor bind at promoters?]{.part-lead}
+
+- Two files disagree on chromosome names
+- 200 peaks to convert
+- A strand-blind rule: 67.5% becomes 40.5%
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](10-genomic-ranges/assignment.qmd)**
 
-Annotate the EMS variants of the module 6 screen against a draft assembly: region, codon change, splice sites, the EMS signature, and a verdict on three candidate genes. About 2 hours.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Annotate the EMS variants of the module 6 screen.]{.part-lead}
+
+- Against a draft assembly
+- Region, codon change and splice sites
+- The EMS signature
+- A verdict on three candidate genes
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](10-genomic-ranges/summary.qmd)**
 
-Cheat sheet, a checklist for any interval analysis, messages to recognise, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- Conventions, building and operations
+- Overlaps, groups, files and sequence
+- Before you believe an interval result
+- Messages and symptoms
 :::
 ::: {}
 **6 · [Slides](10-genomic-ranges/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

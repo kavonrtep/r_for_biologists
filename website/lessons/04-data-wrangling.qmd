@@ -27,32 +27,75 @@ You need [module 3](03-functions-testing.qmd). You can do the Concepts guide, th
 ::: {}
 **1 · [Concepts guide](04-data-wrangling/concepts.qmd)**
 
-Tidy data, pipes, the dplyr verbs, group summaries, pivots, joins and the row-count audit, stringr and regular expressions, dates, and base R equivalents, with examples you can run and change. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Bring several tables into one tidy table, row by row.]{.part-lead}
+
+- Tidy data and pipes
+- dplyr verbs and group summaries
+- Pivots and joins
+- The row-count audit
+- stringr, regular expressions and dates
+- Base R equivalents
 :::
 ::: {}
 **2 · [Practice](../exercises/wrangling-checks.qmd)**
 
-Twenty browser exercises with instant feedback, from rewriting nested calls as a pipeline to predicting the rows after a join. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Twenty exercises with instant feedback.]{.part-lead}
+
+- Nested calls as a pipeline
+- Group summaries and pivots
+- Predicting the rows after a join
 :::
 ::: {}
 **3 · [Case study](04-data-wrangling/case-study.qmd)**
 
-Which SNP goes with low expression of a gene? Clean, reshape and join a genotyping report of 48 accessions with accession and SNP tables, plot every accession, and compare alleles. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[Which SNP goes with low expression of a gene?]{.part-lead}
+
+- A genotyping report of 48 accessions
+- Reshape and join accession and SNP tables
+- Plot every accession, compare alleles
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](04-data-wrangling/assignment.qmd)**
 
-Cold response in an expression array: tidy signal and call columns, join the sample sheet and annotation, compute fold changes, and check the known cold markers. About 2 hours.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Cold response in an expression array.]{.part-lead}
+
+- Tidy signal and call columns
+- Join sample sheet and annotation
+- Fold changes
+- Check the known cold markers
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](04-data-wrangling/summary.qmd)**
 
-Cheat sheet, the row-count audit, messages to recognise, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- The row-count audit
+- Messages to recognise
+- Self-check list
 :::
 ::: {}
 **6 · [Slides](04-data-wrangling/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

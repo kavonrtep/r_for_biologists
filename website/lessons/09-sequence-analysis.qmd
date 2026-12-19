@@ -29,32 +29,78 @@ You need [module 8](08-statistics-reporting.qmd) for the summaries and plots, an
 ::: {}
 **1 · [Concepts guide](09-sequence-analysis/concepts.qmd)**
 
-Bioconductor and BiocManager, sequence classes and indexing, composition and sliding windows, reverse complement and translation, pattern search with mismatches and ambiguity codes, FASTA and its names, pairwise alignment, palindromes, BSgenome, S4 objects and accessors, finding help. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Read, search and compare DNA sequences with Bioconductor.]{.part-lead}
+
+- Bioconductor and sequence classes
+- Composition and sliding windows
+- Reverse complement and translation
+- Pattern search, mismatches and ambiguity codes
+- FASTA, alignment and BSgenome
+- S4 objects, accessors and help
 :::
 ::: {}
 **2 · [Practice](../exercises/sequence-checks.qmd)**
 
-Seventeen browser exercises with instant feedback, from `length()` against `width()` to a PAM search and a name repair, plus an investigate task and local tasks. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Seventeen exercises with instant feedback.]{.part-lead}
+
+- `length()` against `width()`
+- Reading frames and translation
+- A PAM search on both strands
+- Repairing sequence names
+
+[Plus an investigate task and local tasks]{.part-foot}
 :::
 ::: {}
 **3 · [Case study](09-sequence-analysis/case-study.qmd)**
 
-Does the GC content around transcription start sites look the same in two genomes? The sequence names do not match the coordinate table, and ignoring the strand quietly erases the finding. Worked through in class.
+[In class]{.part-tag} [20 min]{.part-tag}
+
+[Does GC content around start sites match in two genomes?]{.part-lead}
+
+- Sequence names that do not match
+- Ignoring the strand erases the finding
+- Checks before believing a profile
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](09-sequence-analysis/assignment.qmd)**
 
-Design guide RNAs for *PDS3*: find every Cas9 site on both strands, filter by GC and off-targets, check the frameshift with `translate()`, and decide whether your rules would have rejected the guide that edited worst in module 7. About 2 hours.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Design guide RNAs for *PDS3*.]{.part-lead}
+
+- Every Cas9 site on both strands
+- Filter by GC and off-targets
+- Check the frameshift with `translate()`
+- Test your rules on module 7's worst guide
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](09-sequence-analysis/summary.qmd)**
 
-Cheat sheet, a checklist for any sequence analysis, messages to recognise, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- Functions at a glance
+- A checklist for any sequence analysis
+- Messages and what they mean
 :::
 ::: {}
 **6 · [Slides](09-sequence-analysis/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

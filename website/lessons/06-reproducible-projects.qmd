@@ -26,32 +26,79 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 ::: {}
 **1 · [Concepts guide](06-reproducible-projects/concepts.qmd)**
 
-Project layout, the shell, paths, clean sessions, command-line scripts, Git from snapshots to recovery, remotes and SSH keys, Quarto reports, and recording the software. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Organise an analysis so that anyone can rebuild it.]{.part-lead}
+
+- Project layout, the shell and paths
+- Clean sessions and command-line scripts
+- Git from snapshots to recovery
+- Remotes and SSH keys
+- Quarto reports and recording the software
 :::
 ::: {}
 **2 · [Practice](../exercises/project-checks.qmd)**
 
-Eighteen browser exercises with instant feedback, from fixing a wrong path to predicting what a commit contains, plus terminal exercises. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Eighteen exercises with instant feedback.]{.part-lead}
+
+- Fixing a wrong path
+- Arguments and exit status
+- Predicting what a commit contains
+- Undoing a damaged file
+- Chunk options and the software record
+
+[Plus terminal exercises on the server]{.part-foot}
 :::
 ::: {}
 **3 · [Case study](06-reproducible-projects/case-study.qmd)**
 
-Can a fresh copy rebuild the variant report of four EMS lines? Fix a wrong path, read a diff, restore a damaged raw file, ignore the outputs, and rebuild everything from the README. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[Can a fresh copy rebuild the variant report of four EMS lines?]{.part-lead}
+
+- Fix a wrong path and read a diff
+- Restore a damaged raw file
+- Ignore the outputs
+- Rebuild everything from the README
+
+[In pairs, in the terminal]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](06-reproducible-projects/assignment.qmd)**
 
-Plastid DNA copy number in ageing leaves, measured by ddPCR: from `analysis_FINAL_v2.R` to a project with command-line arguments, a Quarto report and a fresh-clone check. About 2 hours.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Plastid DNA copy number in ageing leaves, measured by ddPCR.]{.part-lead}
+
+- From `analysis_FINAL_v2.R` to a project
+- Command-line arguments
+- A Quarto report
+- A fresh-clone check
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](06-reproducible-projects/summary.qmd)**
 
-Cheat sheet, a checklist for a reproducible project, messages to recognise, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- Commands at a glance
+- A checklist for a reproducible project
+- Messages to recognise
 :::
 ::: {}
 **6 · [Slides](06-reproducible-projects/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 

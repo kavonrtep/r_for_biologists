@@ -26,32 +26,79 @@ You need [module 6](06-reproducible-projects.qmd) and your personal e-INFRA API 
 ::: {}
 **1 · [Concepts guide](07-agentic-development/concepts.qmd)**
 
-How agents work, assistance modes, plans and small steps, `AGENTS.md`, context, tests first, review, when to stop, security, privacy, disclosure, and a first OpenCode session. About 60 min.
+[Before class]{.part-tag} [60 min]{.part-tag}
+
+[Direct a coding agent and check every step it takes.]{.part-lead}
+
+- How agents work and assistance modes
+- Plans, small steps and `AGENTS.md`
+- Context, tests first and review
+- When to stop
+- Security, privacy and disclosure
+- A first OpenCode session
 :::
 ::: {}
 **2 · [Practice](../exercises/agent-checks.qmd)**
 
-Fourteen browser exercises with instant feedback, from computing an expected value by hand to finding an instruction hidden in data, plus OpenCode exercises on the server. About 45 min, partly in class.
+[In class and after]{.part-tag} [30 min Core]{.part-tag}
+
+[Fourteen exercises with instant feedback.]{.part-lead}
+
+- An expected value by hand
+- Fixing a reversed subtraction
+- Counts that are not counts
+- An instruction hidden in data
+- Permission rules and context size
+
+[Plus OpenCode exercises on the server]{.part-foot}
 :::
 ::: {}
 **3 · [Case study](07-agentic-development/case-study.qmd)**
 
-Is *RD29A* induced by drought? Check an agent's qPCR analysis: a test catches a reversed subtraction, you refuse a fix that edits the test, and the plan catches wells counted as plants. Worked through in class.
+[In class]{.part-tag} [25 min]{.part-tag}
+
+[Is *RD29A* induced by drought? Check an agent's qPCR analysis.]{.part-lead}
+
+- A test catches a reversed subtraction
+- Refuse a fix that edits the test
+- The plan catches wells counted as plants
+
+[In pairs]{.part-foot}
 :::
 ::: {}
 **4 · [Assignment](07-agentic-development/assignment.qmd)**
 
-Which guide RNA edits *PDS3* best? Amplicon-sequencing counts from a CRISPR experiment: you write the plan, rules and tests; OpenCode implements in reviewed steps; you find the problems hidden in the counts. About 2 hours.
+[After class]{.part-tag} [2 hours]{.part-tag}
+
+[Which guide RNA edits *PDS3* best?]{.part-lead}
+
+- Amplicon-sequencing counts from CRISPR
+- You write the plan, rules and tests
+- OpenCode implements in reviewed steps
+- Find the problems hidden in the counts
+
+[Handed in with `git push`]{.part-foot}
 :::
 ::: {}
 **5 · [Summary](07-agentic-development/summary.qmd)**
 
-Cheat sheet, a checklist for every agent step, warning signs, and a self-check list.
+[For revision]{.part-tag}
+
+[Cheat sheet and a self-check list.]{.part-lead}
+
+- Commands and prompts at a glance
+- A checklist for every agent step
+- Warning signs
 :::
 ::: {}
 **6 · [Slides](07-agentic-development/slides.qmd)**
 
-The slides used in class: key ideas and prediction questions. Useful for revision.
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
 :::
 :::
 
