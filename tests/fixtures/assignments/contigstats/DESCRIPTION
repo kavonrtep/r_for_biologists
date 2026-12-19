@@ -1,0 +1,16 @@
+Package: contigstats
+Title: Contiguity Statistics for Draft Genome Assemblies
+Version: 0.1.0
+Authors@R: person("A", "Student", email = "student@example.org",
+    role = c("aut", "cre"))
+Description: Summarises draft genome assemblies in FASTA format. Separates
+    the contigs an assembler determined from the scaffolds a scaffolder
+    joined with runs of N, and reports the number of contigs, the total
+    length, N50 and L50 so that several assemblies of one genome can be
+    compared.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

@@ -105,6 +105,19 @@ projects:
       - data/raw/calls.tsv
       - data/raw/candidates.csv
       - scripts/check_setup.R
+  - id: contig-stats
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/raw/asm_hifi.fasta
+      - data/raw/asm_nanopore.fasta
+      - data/raw/asm_illumina.fasta
+      - data/raw/asm_scaffolded.fasta
+      - scripts/check_setup.R
   - id: variant-report
     version: 0.1.0
     files:

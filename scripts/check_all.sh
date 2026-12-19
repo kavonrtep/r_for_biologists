@@ -31,6 +31,7 @@ render_site() {
 step "Render site" render_site
 step "Check site" python3 scripts/check_site.py --site website/_site
 step "Check slides" .venv-test/bin/python tests/check_slides.py
+step "Build and check the module 11 package" Rscript --vanilla scripts/check_package.R
 [ "$level" = full ] && { echo; echo "Full checks passed."; exit 0; }
 
 step "Browser journey" .venv-test/bin/python tests/check_browser.py

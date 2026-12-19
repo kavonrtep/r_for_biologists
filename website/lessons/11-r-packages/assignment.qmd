@@ -1,0 +1,172 @@
+---
+title: "Assignment: build the contigstats package"
+subtitle: "Module 11 · Assignment"
+description: "Build an R package from nothing around assembly contiguity: tests before code, a gap distinguished from an ambiguous base, roxygen documentation, a clean R CMD check, an installed package called from a fresh session, and a verdict on four draft assemblies."
+---
+
+The group has four draft assemblies of the same genome and wants to know which to carry forward. Flow cytometry puts the genome at about **200,000 bases**. You met this question in the [case study](case-study.qmd), where a package that reported the wrong answer was fixed. Now you write one.
+
+The deliverable is not a script that prints a table. It is a **package** that another member of the group can install and call, with tests that say what it promises and documentation that says what it returns. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | Your assignment repository `11-contig-stats` on the course server. It contains the [Compare four draft assemblies](../../projects/contig-stats.qmd) starter, committed as received. |
+| **Assistance** | Tasks 1, 2, 3, 4, 8 and 9: **manual** (the course pages and R help are allowed). Tasks 5 and 6: **agent** (OpenCode implements within the scope you give; you review, test and commit, and you supply every expected value yourself). Task 7: **tutor** (an assistant may explain roxygen syntax; you write the text). |
+| **You hand in** | The `contigstats/` package directory with `R/`, `tests/`, `man/`, `NAMESPACE` and `DESCRIPTION`; `notes.md`; and the updated `README.md`, in at least five commits, pushed before the deadline. The built tarball and `*.Rcheck/` are *not* committed. |
+| **Without an agent** | Tasks 5 and 6 can be written by hand, and that is a full answer, not a reduced one. Keep the same evidence: the scope you set before writing, the tests that had to pass, the result of running them, and a line in `notes.md` saying that you worked without an assistant. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. Task 10 and *going further* are optional. |
+
+## What the biology requires
+
+A FASTA **record** is not a **contig**, and the difference decides this question.
+
+- A **contig** is a stretch of sequence the assembler determined base by base.
+- A **scaffold** is one record holding several contigs that a scaffolder has ordered and oriented from mate-pair or Hi-C evidence, with a run of `N` standing in for each gap. The run's length is an estimate of a distance. Not one of those bases is known.
+- A single `N`, or a very short run, is an **ambiguous base**: a position inside a contig that the assembler could not call. It belongs to the contig.
+
+Scaffolding is useful — knowing the order of contigs is real information — but it assembles nothing. A contiguity number computed over records rewards it as though it had. Everything in this assignment follows from keeping those two things apart.
+
+## Set up
+
+```bash
+conda activate r-course
+git clone /srv/r-course/git/ACCOUNT/11-contig-stats.git ~/11-contig-stats
+cd ~/11-contig-stats
+Rscript --vanilla scripts/check_setup.R
+```
+
+Look for "The data are present: 4 assemblies, 141 records, 745,570 bases." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`.
+
+## Task 1: look at the files, and find the N (manual)
+
+For each of the four assemblies, report in `notes.md`:
+
+- the number of records and the total number of bases;
+- the number of runs of `N`, the length of the longest run, and how many runs are 10 bases or longer;
+- which files have **gaps**, and which have only **ambiguous bases**.
+
+`regmatches(x, gregexpr("[Nn]+", x))` gives you the runs. Then answer: one of the four files has a total length larger than the group's estimate of the genome. Which, by how much, and what does that tell you before you compute anything?
+
+## Task 2: make the package (manual)
+
+From the project folder, in R:
+
+```r
+usethis::create_package("contigstats")
+```
+
+Then fill in `DESCRIPTION`: a `Title` in title case without a full stop, yourself in `Authors@R`, a `Description` of two or three sentences, and `usethis::use_mit_license()`. Add `usethis::use_testthat()`.
+
+Add at least three rules of your own to `AGENTS.md` before you let an agent near the package, for example about what may go in `R/`, about never editing `NAMESPACE` by hand, and about where expected test values come from. Commit.
+
+## Task 3: one example by hand, then the failing test (manual)
+
+Write a tiny FASTA with two records: one scaffold made of two contigs separated by a run of 20 `N`, and one contig of ten bases with a single `N` in the middle. Work out on paper how many contigs it contains and how long each one is.
+
+Put that in `contigstats/tests/testthat/test-contigs.R` as a test of `contig_lengths()`, a function that does not exist yet, with your hand-worked numbers as the expected value. Run `devtools::test()` and watch it fail because the function is missing. Commit the failing test on its own.
+
+This order matters and it is the habit the module is for. A test written after the code tends to agree with the code.
+
+## Task 4: `contig_lengths()` and `record_lengths()` (manual)
+
+Write both in `contigstats/R/`:
+
+- `record_lengths(path)`: the length of every record, as the file presents it.
+- `contig_lengths(path, min_gap = 10)`: the length of every contig, splitting each record at every run of at least `min_gap` `N` and keeping shorter runs inside the contig.
+
+Run `devtools::load_all()` and `devtools::test()` until your test passes. Then add a second test: splitting an assembly that has no gaps must not change its total length. Commit.
+
+## Task 5: `assembly_summary()` (agent)
+
+A one-row summary of a vector of lengths: `contigs`, `total_bp`, `largest_bp`, `n50_bp`, `l50`.
+
+Before you ask for it, write the tests, with values you worked out yourself:
+
+- a hand-worked case of four or five contigs;
+- the boundary where the running total lands **exactly** on half;
+- a tie, where several contigs have the same length;
+- a single contig;
+- input that must be refused.
+
+Give the agent the tests and the input contract, not the algorithm. Review the diff: check that the running total is computed in doubles, and that the choice at the exact-half boundary matches your test rather than the other way round. In `notes.md`, log what you asked for, what you checked, and anything you rejected.
+
+## Task 6: `gap_summary()` and `compare_assemblies()` (agent)
+
+- `gap_summary(path, min_gap = 10)`: the number of gap runs, the number of gap bases, and the number of ambiguous bases.
+- `compare_assemblies(paths, min_gap = 10)`: one row per assembly, ranked by N50.
+
+Run it on the four files and put the table in `notes.md`. Then run the same comparison over `record_lengths()` instead of `contig_lengths()` and put that table next to it.
+
+::: {.callout-note}
+## Check your own result before you believe it
+
+Three things must hold, and each is one line of `stopifnot()`:
+
+1. For every assembly, the contig bases plus the gap bases equal the record bases. If a total moves when you only divided something up, you are losing data.
+2. Only one of the four files contains gaps.
+3. Two of the four assemblies have exactly the same multiset of contig lengths. Work out which two, and why that is the whole answer to the group's question.
+:::
+
+## Task 7: documentation (tutor)
+
+Every exported function needs roxygen comments: a title, `@param` for each argument, a `@return` that states the type and shape of what comes back, `@examples` that run, and `@export`. The `@param min_gap` text must say what the threshold means biologically, not just that it is a number.
+
+Run `devtools::document()`, then write `contigstats/README.md`: what the package is for, how to install it, and one example that runs. Commit.
+
+An assistant may explain roxygen syntax and the shape of an `.Rd` file. The `@return` text is a scientific claim: write it yourself.
+
+## Task 8: check, install, and use it like a colleague (manual)
+
+```r
+devtools::check()
+```
+
+Work until it reports no errors, no warnings and no notes you cannot justify. Expect to meet at least one of these: an argument you documented under the wrong name, an example that reads a file that is not there, or a test that passed under `load_all()` and fails under `check()` because it depended on your working directory.
+
+Then install it and leave the project:
+
+```r
+devtools::install()
+```
+
+```bash
+cd ~
+Rscript --vanilla -e 'contigstats::compare_assemblies(list.files("~/11-contig-stats/data/raw", pattern = "[.]fasta$", full.names = TRUE))'
+```
+
+That command is the test that matters: it runs outside the project, in a session that never loaded your source, the way a colleague would run it. Record its output in `notes.md`, and any check message you decided to accept, with your reason.
+
+## Task 9: the verdict (manual)
+
+In `notes.md`, in a short paragraph:
+
+- which assembly the group should carry forward, with its contig N50 and L50;
+- what ranking by record N50 says instead, and why that answer is wrong;
+- what the scaffolded assembly actually contributes, given your check that two assemblies share the same contigs;
+- one thing contiguity does **not** tell you about an assembly's quality.
+
+Update `README.md` so that someone with the repository can install the package and reproduce your table. Commit and push.
+
+## Task 10: NG50 (optional)
+
+N50 depends on the size of the assembly, so an assembly that is missing a third of the genome can have a flattering N50. **NG50** uses half of the *genome* size instead of half of the assembly, which makes assemblies of different completeness comparable.
+
+Add a `genome_size` argument to `assembly_summary()` that adds an `ng50_bp` column, with a test, and recompute the table with the group's 200,000 base estimate. Which assemblies change, in which direction, and why? What should the column be when an assembly never reaches half the genome?
+
+## Success criteria
+
+- [ ] `devtools::check()` reports no errors and no warnings.
+- [ ] `contigstats::compare_assemblies()` runs in a fresh session, outside the project, after `devtools::install()`.
+- [ ] A test was committed before the function it tests, and its expected values were worked out by hand.
+- [ ] Tests cover the exact-half boundary, a tie, a single contig and refused input.
+- [ ] Every exported function has `@param` for every argument, a `@return`, and an example that runs.
+- [ ] The three checks in task 6 are in the code as `stopifnot()`, not only in prose.
+- [ ] `notes.md` gives both tables, the verdict, and the agent log.
+- [ ] `NAMESPACE` and `man/` were generated, not edited.
+
+## Going further
+
+- Write the command-line script from the [Concepts guide](concepts.qmd#a-command-line-wrapper) into `inst/scripts/`, taking any number of FASTA files as positional arguments with `optparse`, and writing the table as CSV. Check that it gives the same numbers as the R call.
+- Draw the cumulative-length curve of each assembly on one plot: contigs longest first on the x axis, cumulative bases on the y axis. Mark the half-genome line. The curve shows what a single N50 number compresses.
+- Add `usethis::use_news_md()` and write the entry you would publish with version 0.2.0 if you later changed `min_gap`'s default.
+- `R CMD check` has a `--as-cran` mode with stricter rules. Run it and read what it adds.

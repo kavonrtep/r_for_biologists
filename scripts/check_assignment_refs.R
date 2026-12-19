@@ -103,3 +103,38 @@ in_copy("variant-annotation", function() {
   })
 })
 cat("Module 10 reference: 38 variants, 17 coding (8 missense, 6 synonymous, 3 stop gained), 3 at splice sites, 36 of EMS type; the three candidates are a stop, a splice site and a synonymous change.\n")
+in_copy("contig-stats", function() {
+  pkgload::load_all(file.path(fixtures, "contigstats"), quiet = TRUE)
+  files <- sort(list.files("data/raw", pattern = "\\.fasta$", full.names = TRUE))
+  stopifnot(length(files) == 4)
+
+  # Ranked as the FASTA files come, the scaffolded assembly wins; ranked by
+  # the contigs that were actually determined, it is last.
+  records <- vapply(files, function(p) assembly_summary(record_lengths(p))$n50_bp,
+                    numeric(1))
+  contigs <- compare_assemblies(files, genome_size = 200000)
+  stopifnot(
+    names(which.max(records)) == "data/raw/asm_scaffolded.fasta",
+    identical(contigs$assembly,
+              c("asm_hifi", "asm_nanopore", "asm_illumina", "asm_scaffolded")),
+    identical(round(contigs$n50_bp), c(21967, 9347, 2272, 2272)),
+    identical(contigs$l50, c(3L, 7L, 32L, 32L)),
+    identical(round(contigs$ng50_bp), c(21967, 8321, 2071, 2071)))
+
+  # Every assembly accounts for the same 180,000 determined bases, and only
+  # the scaffolded one carries gaps.
+  stopifnot(all(contigs$total_bp == 180000),
+            identical(contigs$gap_runs > 0, c(FALSE, FALSE, FALSE, TRUE)),
+            contigs$gap_bases[4] == 25570)
+
+  # Splitting at gaps must not lose a determined base.
+  for (path in files) {
+    stopifnot(sum(contig_lengths(path)) ==
+                sum(record_lengths(path)) - gap_summary(path)$gap_bases)
+  }
+
+  # The scaffolded assembly holds exactly the short-read contigs.
+  stopifnot(identical(sort(contig_lengths("data/raw/asm_illumina.fasta")),
+                      sort(contig_lengths("data/raw/asm_scaffolded.fasta"))))
+})
+cat("Module 11 reference: by record N50 the scaffolded assembly leads with 23,367 bp; by contig N50 the HiFi assembly leads with 21,967 bp (L50 3) and the scaffolded one falls to 2,272 bp, holding exactly the 101 short-read contigs.\n")

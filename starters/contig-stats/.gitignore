@@ -1,0 +1,8 @@
+.Rhistory
+.RData
+.Rproj.user/
+results/
+report.html
+report_files/
+*.tar.gz
+*.Rcheck/
