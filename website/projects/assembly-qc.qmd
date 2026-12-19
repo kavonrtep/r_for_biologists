@@ -2,7 +2,7 @@
 title: Build an assembly summary
 description: Calculate N50 and L50 by hand, then check a command-line implementation.
 difficulty: Intermediate
-catalogue_order: 12
+catalogue_order: 13
 ---
 
 **Intermediate · 45 minutes · Manual and collaborator modes.** Start with three synthetic contig lengths, calculate N50 and L50 by hand, then implement and test the same calculation in a command-line script. The project requires base R and works offline.

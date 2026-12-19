@@ -159,6 +159,19 @@ projects:
       - data/raw/ampcount_release_notes.txt
       - review/draft_import.R
       - scripts/check_setup.R
+  - id: cell-explorer
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - app.R
+      - data/README.md
+      - data/root_counts.rds
+      - data/root_cells.csv
+      - data/root_genes.csv
+      - scripts/check_setup.R
   - id: assembly-qc
     version: 0.1.1
     files:

@@ -1,0 +1,14 @@
+---
+title: Root-tip cell explorer
+description: "Build a Shiny app on real single-cell RNA-seq data from a root tip: choose a gene, show its expression on the cell map and per lineage, filter damaged cells, download the table, and prove with testServer that every output shows the same cells."
+difficulty: Intermediate
+catalogue_order: 12
+---
+
+**Intermediate · 2 hours · Manual, collaborator, tutor and agent modes.** The real single-cell data of module 8 — 1,583 genes in 1,980 cells of one *Arabidopsis* root tip — and the first lines of a Shiny app. Write and test the calculations as plain functions first, then build the interface around them: a gene picker keyed by gene identifier, the expression of the chosen gene on the authors' cell map, a table per lineage, filters for lineages and damaged cells, and a download of the table. Pin the numbers with `testServer()` and a hand-worked check, and write a manual test plan for what a test cannot see. You need the skills from [module 12](../lessons/12-shiny.qmd).
+
+[Download the starter, version 0.1.0 (ZIP)](../downloads/cell-explorer-0.1.0.zip) · [SHA-256 checksum](../downloads/cell-explorer-0.1.0.zip.sha256)
+
+In the course this starter is already in your assignment repository `12-cell-explorer` on the course server; see the [module 12 assignment](../lessons/12-shiny/assignment.qmd). To work on your own computer, extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and then follow `TASKS.md`. It needs the packages `shiny`, `bslib`, `ggplot2`, `Matrix` and `testthat`.
+
+The data are a subset of Oliva and Lister (2025), *Single-cell atlas of the Arabidopsis root tip*, [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0.

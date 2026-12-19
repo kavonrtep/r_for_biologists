@@ -139,3 +139,13 @@ in_copy("contig-stats", function() {
                       sort(contig_lengths("data/raw/asm_scaffolded.fasta"))))
 })
 cat("Module 11 reference: by record N50 the scaffolded assembly leads with 23,367 bp; by contig N50 the HiFi assembly leads with 21,967 bp (L50 3) and the scaffolded one falls to 2,272 bp, holding exactly the 101 short-read contigs.\n")
+
+in_copy("cell-explorer", function() {
+  invisible(capture.output(source("scripts/check_setup.R", local = new.env())))
+  suppressPackageStartupMessages(library(shiny))
+  stopifnot(inherits(shinyAppDir("."), "shiny.appobj"))   # the starter app builds as received
+  file.copy(file.path(fixtures, "cell_explorer", c("app.R", "R", "tests")), ".", recursive = TRUE, overwrite = TRUE)
+  res <- as.data.frame(testthat::test_dir("tests/testthat", reporter = "silent", stop_on_failure = TRUE))
+  stopifnot(sum(res$failed) == 0, sum(res$nb) >= 13)
+})
+cat("Module 12 reference: MYB36 at <= 5% mitochondrial reads keeps 1871 cells; endodermis 216 cells, 81.9% expressing.\n")
