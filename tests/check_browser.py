@@ -13,19 +13,24 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
+# Starting webR and loading packages can take several minutes on a slow runner
+# (Firefox on GitHub Actions needed over four for the tidyverse); passing
+# checks still move on as soon as the output appears.
+WEBR_TIMEOUT = 600_000
+
 
 def check_exercises(page, exercises):
     for section_id, wrong, hint, right, success in exercises:
         section = page.locator(f"section#{section_id}")
         editor = section.locator(".cm-content")
-        expect(editor).to_be_visible(timeout=300_000)
+        expect(editor).to_be_visible(timeout=WEBR_TIMEOUT)
         for code, feedback in ((wrong, hint), (right, success)):
             editor.click()
             editor.press("Control+a")
             page.keyboard.insert_text(code)
             editor.press("Control+Enter")
             try:
-                expect(section.locator(".exercise-grade")).to_have_text(feedback, timeout=180_000)
+                expect(section.locator(".exercise-grade")).to_have_text(feedback, timeout=WEBR_TIMEOUT)
             except AssertionError:
                 print(f"{page.url}, {section_id}: {section.inner_text()}", flush=True)
                 raise
@@ -73,7 +78,7 @@ def check_catalogues(page, base):
     expect(exercise_rows.first).to_contain_text("Working with coding agents")
 
 
-def check_module_parts(page, base, module, title, section, output, timeout=300_000):
+def check_module_parts(page, base, module, title, section, output, timeout=WEBR_TIMEOUT):
     """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
     hub = page.url
     parts = page.locator(".module-parts a")
@@ -195,7 +200,7 @@ def check_browser(engine, base):
     check_exercises(page, exercises)
     page.reload()
     expect(page.locator("section#select-observation-times .cm-content")).to_contain_text(
-        "______", timeout=120_000)
+        "______", timeout=WEBR_TIMEOUT)
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="Compare two growth curves").click()
@@ -425,7 +430,7 @@ def check_browser(engine, base):
                        "what-the-agent-can-see-context", "approx_tokens")
     page.locator(".module-parts").get_by_role("link", name="Case study").click()
     expect(page.locator("section#step-5-the-success-criteria-catch-what-the-test-could-not")).to_contain_text(
-        "41.1", timeout=120_000)
+        "41.1", timeout=WEBR_TIMEOUT)
     page.go_back()
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/agent-checks.html")
@@ -460,7 +465,7 @@ def check_browser(engine, base):
                        "the-experimental-unit", "0.1588409")
     page.locator(".module-parts").get_by_role("link", name="Case study").click()
     expect(page.locator("section#step-3-a-pca-coloured-by-treatment")).to_contain_text(
-        "42.9", timeout=120_000)
+        "42.9", timeout=WEBR_TIMEOUT)
     page.go_back()
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/statistics-checks.html")
@@ -499,10 +504,10 @@ def check_browser(engine, base):
     expect(context).not_to_contain_text("First draft")
     check_module_parts(page, base, "09-sequence-analysis", "Bioconductor and biological sequences",
                        "a-sequence-is-an-object-not-a-string", "29-letter DNAString object",
-                       timeout=300_000)
+                       timeout=WEBR_TIMEOUT)
     page.locator(".module-parts").get_by_role("link", name="Case study").click()
     expect(page.locator("section#step-4-gc-content-in-a-sliding-window")).to_contain_text(
-        "552", timeout=300_000)
+        "552", timeout=WEBR_TIMEOUT)
     page.go_back()
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/sequence-checks.html")
@@ -539,10 +544,10 @@ def check_browser(engine, base):
     expect(context).not_to_contain_text("First draft")
     check_module_parts(page, base, "10-genomic-ranges", "Genomic intervals and annotation",
                        "a-granges-holds-the-chromosome-the-interval-and-the-strand",
-                       "GRanges object with 3 ranges", timeout=300_000)
+                       "GRanges object with 3 ranges", timeout=WEBR_TIMEOUT)
     page.locator(".module-parts").get_by_role("link", name="Case study").click()
     expect(page.locator("section#step-3-the-two-files-do-not-agree-on-chromosome-names"))\
-        .to_contain_text("151", timeout=300_000)
+        .to_contain_text("151", timeout=WEBR_TIMEOUT)
     page.go_back()
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/interval-checks.html")
@@ -584,11 +589,11 @@ def check_browser(engine, base):
     expect(context).not_to_contain_text("First draft")
     check_module_parts(page, base, "11-r-packages", "R packages",
                        "description-the-packages-identity-card",
-                       "Package: asmqc", timeout=300_000)
+                       "Package: asmqc", timeout=WEBR_TIMEOUT)
     page.locator(".module-parts").get_by_role("link", name="Case study").click()
     # The package ranks the scaffolded assembly first, on gaps counted as sequence.
     expect(page.locator("section#step-1-the-ranking"))\
-        .to_contain_text("24722", timeout=300_000)
+        .to_contain_text("24722", timeout=WEBR_TIMEOUT)
     page.go_back()
     page.locator(".module-parts").get_by_role("link", name="Practice").click()
     expect(page).to_have_url(base + "exercises/package-checks.html")
