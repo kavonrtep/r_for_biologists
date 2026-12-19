@@ -5,6 +5,7 @@ project:
     - downloads/**
     - assets/plant-visits/**
     - assets/environments/**
+    - assets/front/**
 
 filters:
   - _lesson-context.lua
@@ -224,7 +225,6 @@ website:
             href: projects/capstones.qmd
   navbar:
     left:
-      - why-r.qmd
       - start-here.qmd
       - lessons/index.qmd
       - exercises/index.qmd

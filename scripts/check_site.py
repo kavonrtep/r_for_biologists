@@ -9,10 +9,12 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 BASE = "https://kavonrtep.github.io/r_for_biologists/"
 SECTIONS = {"lessons", "exercises", "projects", "reference", "setup", "assessment", "capstone"}
-ROOT_FILES = {"index.html", "start-here.html", "why-r.html", "course.css", "listings.json",
-              "search.json", "robots.txt", "sitemap.xml"}
+ROOT_FILES = {"index.html", "start-here.html", "course.css", "listings.json", "search.json",
+              "robots.txt", "sitemap.xml"}
 FIGURES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 ASSETS = FIGURES | {".tsv", ".csv", ".fa", ".fasta", ".nwk", ".yml", ".bed", ".gff3"}
+# The home-page figure gallery ships one small script of its own.
+ASSET_SCRIPTS = {"assets/front/gallery.js"}
 # A teaching R package can be served as a lesson resource for webR to load.
 PACKAGE_SOURCE = {".r", ".rd", ".md"}
 PACKAGE_FILES = {"DESCRIPTION", "NAMESPACE", "LICENSE"}
@@ -71,7 +73,7 @@ def public_file(path, downloads):
     if section == "downloads":
         return len(path.parts) == 2 and path.name in downloads
     if section == "assets":
-        return suffix in ASSETS
+        return suffix in ASSETS or path.as_posix() in ASSET_SCRIPTS
     if section == "site_libs":
         if len(path.parts) > 2 and path.parts[1] == "revealjs":
             return suffix in REVEALJS

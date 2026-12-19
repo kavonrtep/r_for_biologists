@@ -9,13 +9,61 @@ The course is for biology students with little or no programming experience. You
 
 ## Why R? {#why-r}
 
-Eight pictures from real biological data, each made with a few lines of R: cells in a root tip, the origin of replication in a genome, waves of a virus, a mutation that ruins a protein. **[Open the slides](why-r.qmd).**
+Eight pictures from real biological data, each made with a few lines of R. Slide through them, and by the end of the course you will be able to make every one.
 
-::: {.front-strip}
-[![](assets/front/06-single-cell.png){fig-alt="Two UMAP plots of 1,980 root cells, one coloured by lineage and one by MYB36 expression"}](why-r.qmd)
+<div class="gallery" data-gallery>
+<div class="gallery-track" tabindex="0" role="region" aria-label="Eight figures made in R">
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="1 of 8: Look at your data">
+<img src="assets/front/01-see-the-shape.png" alt="Four scatter plots of datasets with identical summary statistics but completely different shapes" loading="eager">
+<figcaption><strong>Look at your data.</strong> Four datasets with the same mean, spread and correlation. The summary cannot tell them apart; one plot can.</figcaption>
+</figure>
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="2 of 8: See every observation">
+<img src="assets/front/02-every-observation.png" alt="MYB36 molecules in 880 root cells across four lineages, with individual cells as points and the mean as a bar" loading="lazy">
+<figcaption><strong>See every observation.</strong> A mean hides how the cells are distributed. Draw every cell and you see the gene is on in most endodermis cells and off almost everywhere else.</figcaption>
+</figure>
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="3 of 8: Ask the same question twenty times">
+<img src="assets/front/03-one-script-many-panels.png" alt="Twenty small scatter plots, one per amino acid, against growth temperature" loading="lazy">
+<figcaption><strong>Ask the same question twenty times.</strong> One line, <code>facet_wrap(~ residue)</code>, makes twenty panels. The same line would make two hundred.</figcaption>
+</figure>
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="4 of 8: Count letters, find physics">
+<img src="assets/front/04-proteome-temperature.png" alt="Scatter plot of the IVYWREL residue fraction against optimal growth temperature for thirteen microbes" loading="lazy">
+<figcaption><strong>Count letters, find physics.</strong> Thirteen proteomes from UniProt. Microbes that live near boiling build their proteins from measurably different amino acids.</figcaption>
+</figure>
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="5 of 8: Find the origin of replication">
+<img src="assets/front/05-gc-skew.png" alt="Cumulative GC skew along the E. coli chromosome, forming a V whose turning points mark the origin and terminus of replication" loading="lazy">
+<figcaption><strong>Find the origin of replication.</strong> Counting two bases along the <i>E. coli</i> genome finds where copying starts and ends, with no annotation at all.</figcaption>
+</figure>
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="6 of 8: See a tissue, cell by cell">
+<img src="assets/front/06-single-cell.png" alt="Two UMAP plots of 1,980 root cells, one coloured by lineage and one by MYB36 expression" loading="lazy">
+<figcaption><strong>See a tissue, cell by cell.</strong> Nearly two thousand cells from one root tip. The same two columns draw both plots; only the colour changes.</figcaption>
+</figure>
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="7 of 8: Watch evolution happen">
+<img src="assets/front/07-clade-waves.png" alt="Stacked area chart of SARS-CoV-2 clade shares per month, showing successive waves" loading="lazy">
+<figcaption><strong>Watch evolution happen.</strong> Every sequenced SARS-CoV-2 genome, by month and clade. Each wave replaces the one before it.</figcaption>
+</figure>
+<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="8 of 8: Connect a mutation to a protein">
+<img src="assets/front/08-variants-on-gene.png" alt="A gene model with four exons and two variants marked, one in an intron and one truncating the protein" loading="lazy">
+<figcaption><strong>Connect a mutation to a protein.</strong> Two mutations in one gene. Their coordinates say which lands in an exon; the sequence says which ruins the protein.</figcaption>
+</figure>
+</div>
+<div class="gallery-controls">
+<button type="button" class="gallery-arrow gallery-prev" aria-label="Previous picture" data-step="-1">&#8249;</button>
+<div class="gallery-dots" role="tablist" aria-label="Choose a picture">
+<button type="button" class="gallery-dot" data-slide="0" aria-label="Show picture 1: Look at your data"></button>
+<button type="button" class="gallery-dot" data-slide="1" aria-label="Show picture 2: See every observation"></button>
+<button type="button" class="gallery-dot" data-slide="2" aria-label="Show picture 3: Ask the same question twenty times"></button>
+<button type="button" class="gallery-dot" data-slide="3" aria-label="Show picture 4: Count letters, find physics"></button>
+<button type="button" class="gallery-dot" data-slide="4" aria-label="Show picture 5: Find the origin of replication"></button>
+<button type="button" class="gallery-dot" data-slide="5" aria-label="Show picture 6: See a tissue, cell by cell"></button>
+<button type="button" class="gallery-dot" data-slide="6" aria-label="Show picture 7: Watch evolution happen"></button>
+<button type="button" class="gallery-dot" data-slide="7" aria-label="Show picture 8: Connect a mutation to a protein"></button>
+</div>
+<button type="button" class="gallery-arrow gallery-next" aria-label="Next picture" data-step="1">&#8250;</button>
+</div>
+</div>
+<script src="assets/front/gallery.js" defer></script>
 
-[![](assets/front/05-gc-skew.png){fig-alt="Cumulative GC skew along the E. coli genome, marking the origin and terminus of replication"}](why-r.qmd)
-:::
+Every one of them was drawn by one script from the raw data: change a threshold, run it again, and every figure is redrawn. That is the real argument — not the pictures, but that you can make them again.
 
 ## Start here
 

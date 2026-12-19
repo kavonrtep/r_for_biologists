@@ -1,8 +1,14 @@
 # Front-page motivation figures
 
-Eight figures for [the "Why R?" slides](../../website/why-r.qmd) and the strip on the
-[home page](../../website/index.qmd). Every one is drawn in R from real data, so that
-the course's first claim is demonstrated rather than asserted.
+Eight figures for the "Why R?" gallery on the [home page](../../website/index.qmd):
+a full-width strip the reader slides through, in the page itself. Every figure is drawn
+in R from real data, so that the course's first claim is demonstrated rather than
+asserted.
+
+The gallery is a scroll-snap track with arrows and dots
+(`../../website/assets/front/gallery.js`, styled in `../../website/course.css`). It
+changes no URL, so the browser's back button still leaves the page the way the reader
+arrived; without JavaScript the track still scrolls and every figure is reachable.
 
 ## How to rebuild them
 
