@@ -26,4 +26,4 @@ Filter by topic or difficulty, then open a project for its input data, requireme
 
 The [download manifest](../downloads/manifest.json) lists exact file sizes, versions, and SHA-256 checksums for the current starters and workshop archive.
 
-Both starters and their checksums are also available from the [versioned GitHub release](https://github.com/kavonrtep/r_for_biologists/releases/tag/course-v0.1.1).
+Each course release on GitHub also carries the starters and their checksums, fixed at that version: see the [course releases](https://github.com/kavonrtep/r_for_biologists/releases).

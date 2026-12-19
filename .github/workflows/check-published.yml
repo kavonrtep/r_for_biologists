@@ -1,28 +1,28 @@
 name: Check published student journey
+# The full journey in two browsers takes 15-25 minutes on a runner, so it runs
+# for a course release (and by hand), not after every Pages deploy. The deploy
+# run itself already tests the built site before publishing it.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/check-published.yml']
-  workflow_run:
-    workflows: ['Validate course site and publish Pages']
-    types: [completed]
+  release:
+    types: [published]
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit or tag to check out (the release tag)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.event == 'workflow_dispatch' &&
-       github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - uses: conda-incubator/setup-miniconda@v3
         with:

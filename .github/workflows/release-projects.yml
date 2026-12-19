@@ -52,3 +52,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag }}
         run: gh release create "$TAG" --verify-tag --title "$TAG" --notes "Versioned student starters and SHA-256 checksums." projects/*
+  # A release made with the workflow token starts no other workflow, so the
+  # published-site check is called here instead of by its release trigger.
+  verify-site:
+    needs: release
+    uses: ./.github/workflows/check-published.yml
+    with:
+      ref: refs/tags/${{ inputs.tag }}
