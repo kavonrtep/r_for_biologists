@@ -7,7 +7,7 @@ catalogue_order: 10
 
 **Intermediate · 2 hours · Manual, agent and tutor modes.** A simulated draft assembly of five chromosomes with 197 annotated genes, and 38 variant calls from the EMS screen you met in [module 6](../lessons/06-reproducible-projects.qmd). Check the annotation before you trust it, place one variant on a codon by hand, build the annotation function with an agent and test it against your hand-worked case, work out which coding variants are synonymous, missense or gained stops, flag the ones at splice sites, confirm the EMS signature, and decide what the evidence says about three candidate genes — one of which is a red herring. You need the skills from [module 10](../lessons/10-genomic-ranges.qmd), and the translation from [module 9](../lessons/09-sequence-analysis.qmd).
 
-[Download the starter, version 0.1.0 (ZIP)](../downloads/variant-annotation-0.1.0.zip) · [SHA-256 checksum](../downloads/variant-annotation-0.1.0.zip.sha256)
+[Download the starter, version 0.1.1 (ZIP)](../downloads/variant-annotation-0.1.1.zip) · [SHA-256 checksum](../downloads/variant-annotation-0.1.1.zip.sha256)
 
 In the course this starter is already in your assignment repository `10-variant-annotation` on the course server; see the [module 10 assignment](../lessons/10-genomic-ranges/assignment.qmd). To work on your own computer, extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and then follow `TASKS.md`. It needs the packages `GenomicRanges`, `Biostrings`, `knitr` and `rmarkdown`, and the Quarto command-line tool.
 

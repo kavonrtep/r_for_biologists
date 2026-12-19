@@ -7,7 +7,7 @@ catalogue_order: 8
 
 **Intermediate · 2 hours · Manual, agent, collaborator and tutor modes.** Real single-cell RNA-seq data from one *Arabidopsis* root tip: the counts of 1,583 genes in 1,980 cells, with the cell types assigned by the authors of a published atlas. Check that the cell table matches the matrix, choose a quality-control cutoff on the mitochondrial fraction, write a test for normalisation, let OpenCode implement the normalisation, PCA and Ward clustering while you review every step, name the clusters from known marker genes, test the markers with a Wilcoxon test and a false discovery rate, and explain what cells from a single sample can and cannot show. You need the skills from [module 8](../lessons/08-statistics-reporting.qmd).
 
-[Download the starter, version 0.1.0 (ZIP)](../downloads/root-cells-0.1.0.zip) · [SHA-256 checksum](../downloads/root-cells-0.1.0.zip.sha256)
+[Download the starter, version 0.1.1 (ZIP)](../downloads/root-cells-0.1.1.zip) · [SHA-256 checksum](../downloads/root-cells-0.1.1.zip.sha256)
 
 In the course this starter is already in your assignment repository `08-root-cells` on the course server; see the [module 8 assignment](../lessons/08-statistics-reporting/assignment.qmd). To work on your own computer, extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and then follow `TASKS.md`. It needs the packages `Matrix`, `knitr` and `rmarkdown`, and the Quarto command-line tool.
 

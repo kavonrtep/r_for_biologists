@@ -10,7 +10,7 @@ In the [case study](case-study.qmd) you replaced a misleading bar chart with a f
 |---|---|
 | **Starter** | Your assignment repository `05-nanopore-run` on the course server. It contains the [DNA extraction and a nanopore run](../../projects/nanopore-run.qmd) starter. |
 | **Assistance** | Tasks 1–5 and 8: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Tasks 6 and 7: **collaborator** (an assistant may write the code for colours, themes, the layout and saving; you check that every panel still shows the same observations). |
-| **You hand in** | `scripts/nanopore.R`, `notes.md`, `results/hours_base.png` and the two required panels, committed and pushed before the deadline. If you did the optional task 7, hand in `results/run_figure.pdf` and `results/run_figure.png` instead of the separate panels. |
+| **You hand in** | `scripts/nanopore.R`, `notes.md` and three figures: `results/hours_base.png` (task 2), `results/length_time.png` (task 3) and `results/reached_fraction.png` (task 4), committed and pushed before the deadline. If you did the optional task 7, add `results/run_figure.pdf` and `results/run_figure.png`. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |
 
 ## The experiment
@@ -68,6 +68,8 @@ With ggplot2, plot `hours` against `n50_kb`, one point per barcode, coloured by 
 An aesthetic mapped in `ggplot()` applies to every layer, so `geom_smooth()` also splits the barcodes by colour and fits four lines. Map the colour in `geom_point()` only ([mapped and fixed aesthetics](concepts.qmd#mapped-and-fixed-aesthetics)).
 :::
 
+Save the plot with `ggsave("results/length_time.png", plot, width = 17, height = 10, units = "cm", dpi = 300)`, where `plot` is the name you gave it.
+
 In `notes.md`: what does the relation mean, and what is the slope, in hours per extra kilobase of N50? Use `coef(lm(hours ~ n50_kb, data = ...))`. Does one line describe all four methods well, or do the methods differ in a way that read length alone does not explain?
 
 ## Task 4: the libraries that did not reach 10× (manual)
@@ -81,6 +83,7 @@ Make a figure that includes them: for each method, the **fraction of sequenced l
 3. Join the number of sequenced libraries per method, with a stated relationship.
 4. Sort by method and time, and compute `fraction = cumsum(n) / libraries` within each method (`.by`).
 5. Plot `fraction` against the time with `geom_step()`, one line per method, and add a dashed vertical line at the end of the run (`geom_vline()`).
+6. Save it with `ggsave("results/reached_fraction.png", ...)` at the same size as the task 3 plot.
 
 Note in `notes.md` the final fraction for each method, and the time by which half the libraries of each method had reached 10×.
 
@@ -102,7 +105,7 @@ Choose a colour-blind-safe palette, such as Okabe–Ito ([scales](concepts.qmd#s
 
 ## Task 7: combine and save (collaborator, optional)
 
-Combine three panels into one figure with patchwork: the pore band (task 5b) on top, the cumulative fraction (task 4) below it, and the read-length panel (task 3) at the bottom. Tag them A, B and C, and collect the legends. If you skip this task, save the required panels as separate files with `ggsave()` and note in `notes.md` that you did not combine them.
+Combine three panels into one figure with patchwork: the pore band (task 5b) on top, the cumulative fraction (task 4) below it, and the read-length panel (task 3) at the bottom. Tag them A, B and C, and collect the legends. Keep the separate files from tasks 3 and 4 as well.
 
 - Panels A and B share the run time as their x axis. Give both the same limits (for example `scale_x_datetime(limits = range(run_log$time))`) so that a time sits at the same position in both.
 - `plot_layout(guides = "collect")` merges only identical legends. If two legends for the methods remain, find out how they differ, and either make them identical or hide one.
@@ -112,7 +115,7 @@ Save the figure with `ggsave()` to `results/run_figure.pdf` and `results/run_fig
 ::: {.callout-note}
 ## Optional
 
-Tasks 5, 6 and 7 are optional. Two figures are required: the relationship between read length and performance (task 3) and the cumulative fraction reaching the target, including the libraries that never reached it (task 4). The pore panel, the shared styling and the combined publication figure are what you do if the first four tasks went quickly.
+Tasks 5, 6 and 7 are optional. Three figure files are required: the base-graphics box plot (task 2, `results/hours_base.png`), the relationship between read length and time (task 3, `results/length_time.png`) and the cumulative fraction reaching the target, including the libraries that never reached it (task 4, `results/reached_fraction.png`). Tasks 2 to 4 tell you how to save each one. The pore panel, the shared styling and the combined publication figure are what you do if the first four tasks went quickly.
 :::
 
 ## Task 8: report (manual)
@@ -127,9 +130,9 @@ Restart R, run `Rscript --vanilla scripts/nanopore.R` in a terminal, and fix any
 
 ## Success criteria
 
-- `Rscript --vanilla scripts/nanopore.R` runs without errors in a fresh session and recreates the files in `results/`: the two required panels, and the combined figure if you did task 7.
+- `Rscript --vanilla scripts/nanopore.R` runs without errors in a fresh session and recreates the files in `results/`: `hours_base.png`, `length_time.png` and `reached_fraction.png`, and the combined figure if you did task 7.
 - The methods appear in the same order in every ggplot2 panel, and in the same colours if you did task 6.
-- Panel B includes the libraries that did not reach 10×: its quick-prep line ends below 1.
+- The cumulative-fraction figure includes the libraries that did not reach 10×: its quick-prep line ends below 1.
 - No "Removed rows" warning is left unexplained in the output.
 - The caption names what each mark represents and the number of libraries.
 - `notes.md` answers every question in tasks 1 to 4 and 8, and in any optional task you did.

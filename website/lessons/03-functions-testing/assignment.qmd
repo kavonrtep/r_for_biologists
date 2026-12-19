@@ -1,7 +1,7 @@
 ---
 title: "Assignment: CpG islands in a genomic contig"
 subtitle: "Module 3 · Assignment"
-description: "Write and test two sequence functions, scan a 10 kb contig with a sliding window as a loop and with sapply(), compare an independent implementation, find the CpG islands and hand in a script that runs with Rscript."
+description: "Write and test two sequence functions, scan a 10 kb contig with a sliding window in a tested loop, find the CpG islands and hand in a script that runs with Rscript."
 ---
 
 In the [case study](case-study.qmd) every rule was a small function, tested on inputs worked out by hand and then applied to every gene. In this assignment you do the same with a DNA sequence: two functions, tests at their boundaries, a sliding-window scan written two ways, and a report of the regions that look like CpG islands. Allow about 2 hours.

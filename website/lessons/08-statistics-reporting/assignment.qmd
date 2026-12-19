@@ -81,11 +81,13 @@ Scaling by row divides by the row's standard deviation, so a marker that is not 
 
 Name each cluster from its markers (the marker list is in `data/README.md`), and compare your names with the table.
 
+The evidence that names a cluster is **descriptive**, and it goes in the report: for each marker you use, its mean expression in the cluster against the other clusters, the fraction of the cluster's cells in which it is detected (`mean(counts > 0)`), and whether the published annotation agrees.
+
 In `notes.md`, answer: which lineages does the clustering separate cleanly? Which does it mix, and do the markers explain why? With the settings above, the root cap, the endodermis, the phloem and the xylem each form their own cluster; the epidermis and the cortex, and the cell types of the stele, are mixed.
 
 ## Task 5: test the markers, and work out what the test is worth (collaborator, optional)
 
-The evidence that names a cluster is **descriptive**: the marker's mean expression there, how it compares with the other clusters, the fraction of cells in which it is detected, and whether the published annotation agrees. Put that in the report. This task adds a formal test on top, and then asks you to decide how much it is worth.
+Task 4 produced the descriptive evidence that names each cluster. This task adds a formal test on top, and then asks you to decide how much it is worth.
 
 For each known marker that is detected in the kept cells, compare its normalised expression in the cluster where its mean is highest with all other cells, using `wilcox.test(exact = FALSE)` ([rank tests](concepts.qmd#rank-tests-and-tests-for-counts)), and correct the p-values over the markers with `p.adjust(method = "BH")` ([many tests at once](concepts.qmd#many-tests-at-once)). An assistant may write the function; you decide the comparison and check one marker by hand. Write `results/marker_tests.csv`.
 
@@ -101,7 +103,7 @@ Treat the p-values as a description of how separated the groups are in this data
 ::: {.callout-note}
 ## Optional
 
-Task 5 is optional. The evidence that names a cluster is descriptive, and tasks 1 to 4 produce it. The formal test adds an instructive problem rather than a stronger conclusion, so do it only if you have time.
+Task 5 is optional, and so is `results/marker_tests.csv`. The evidence that names a cluster is descriptive, and task 4 produces it. The formal test adds an instructive problem rather than a stronger conclusion, so do it only if you have time.
 :::
 
 ## Task 6: report (tutor)
@@ -116,7 +118,7 @@ In `README.md`, add the commands that rebuild everything, in order, with the num
 
 - `Rscript tests/test_normalise.R` passes, and its expected values were computed by hand.
 - `Rscript --vanilla scripts/cluster_cells.R` runs from a fresh clone and writes both results; cells are matched by `cell_id` and normalised with `total_counts`.
-- Every cluster has a name or an explanation of why it cannot be named, supported by markers.
+- Every cluster has a name or an explanation of why it cannot be named, supported by descriptive marker evidence (mean expression and fraction of cells detected).
 - `notes.md` explains the quality-control cutoff, the review of the agent's work, and which markers were dropped before scaling. If you did the optional task 5, it also says what *n* is in the marker tests and why selecting the best cluster makes them exploratory.
 - The report's numbers come from code, and the README rebuilds everything.
 

@@ -22,7 +22,7 @@ projects:
       - data/raw/pcr_scores.csv
       - scripts/check_setup.R
   - id: cpg-islands
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -44,7 +44,7 @@ projects:
       - data/raw/samples.csv
       - scripts/check_setup.R
   - id: nanopore-run
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -68,7 +68,7 @@ projects:
       - summary.csv
       - scripts/check_setup.R
   - id: root-cells
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -80,7 +80,7 @@ projects:
       - data/root_genes.csv
       - scripts/check_setup.R
   - id: guide-design
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -93,7 +93,7 @@ projects:
       - data/raw/guides_tested.csv
       - scripts/check_setup.R
   - id: variant-annotation
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -106,7 +106,7 @@ projects:
       - data/raw/candidates.csv
       - scripts/check_setup.R
   - id: contig-stats
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md

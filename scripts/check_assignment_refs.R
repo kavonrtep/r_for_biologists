@@ -28,7 +28,8 @@ cat("Module 2 reference: ess1-1 and ess1-2 give no homozygotes; ess1-3 segregate
 in_copy("nanopore-run", function() {
   env <- new.env()
   invisible(capture.output(source(file.path(fixtures, "nanopore_run.R"), local = env)))
-  stopifnot(all(file.exists(c("results/hours_base.png", "results/run_figure.pdf", "results/run_figure.png"))),
+  stopifnot(all(file.exists(c("results/hours_base.png", "results/length_time.png", "results/reached_fraction.png",
+                              "results/run_figure.pdf", "results/run_figure.png"))),
             isTRUE(all.equal(round(env$slope, 2), -1.78)),
             all.equal(round(env$final$final[match(env$methods, env$final$method)], 3), c(1, 1, 1, 0.435)))
   medians <- tapply(env$reached$hours, env$reached$method, median)[env$methods]

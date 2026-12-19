@@ -46,6 +46,8 @@ pB <- ggplot(cumulative, aes(reached, fraction, colour = method)) + geom_step() 
 pC <- ggplot(reached, aes(n50_kb, hours)) + geom_point(aes(colour = method)) +
   geom_smooth(method = "lm", formula = y ~ x, colour = "black") + scale_colour_manual(values = okabe) +
   labs(x = "Read N50 (kb)", y = "Hours to 10x", colour = "Extraction")
+ggsave("results/length_time.png", pC, width = 17, height = 10, units = "cm", dpi = 300)
+ggsave("results/reached_fraction.png", pB, width = 17, height = 10, units = "cm", dpi = 300)
 fig <- (pA / pB / pC) + plot_layout(guides = "collect") + plot_annotation(tag_levels = "A")
 ggsave("results/run_figure.pdf", fig, width = 17, height = 20, units = "cm")
 ggsave("results/run_figure.png", fig, width = 17, height = 20, units = "cm", dpi = 300)

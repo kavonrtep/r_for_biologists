@@ -1,12 +1,12 @@
 ---
 title: CpG islands in a genomic contig
-description: Write and test functions for GC content and observed/expected CpG, scan a 10 kb sequence with a sliding window as a loop and with sapply(), and report its CpG islands.
+description: Write and test functions for GC content and observed/expected CpG, scan a 10 kb sequence with a sliding window in a tested loop, and report its CpG islands.
 difficulty: Beginner
 catalogue_order: 3
 ---
 
-**Beginner · 2 hours · Manual and compare modes.** Read a FASTA file into one string, write `gc_content()` and `cpg_obs_exp()` with tests worked out by hand, scan 9,801 overlapping windows with a `for` loop and with `sapply()`, check that the two agree, time them, and find the regions that meet the classic CpG island criteria. The sequence is synthetic. You need the skills from [module 3](../lessons/03-functions-testing.qmd).
+**Beginner · 2 hours · Manual and compare modes.** Read a FASTA file into one string, write `gc_content()` and `cpg_obs_exp()` with tests worked out by hand, scan 9,801 overlapping windows with a tested `for` loop (optionally also with `sapply()`, checking that the two agree), and find the regions that meet the classic CpG island criteria. The sequence is synthetic. You need the skills from [module 3](../lessons/03-functions-testing.qmd).
 
-[Download the starter, version 0.1.0 (14.6 KB ZIP)](../downloads/cpg-islands-0.1.0.zip) · [SHA-256 checksum](../downloads/cpg-islands-0.1.0.zip.sha256)
+[Download the starter, version 0.1.1 (14.6 KB ZIP)](../downloads/cpg-islands-0.1.1.zip) · [SHA-256 checksum](../downloads/cpg-islands-0.1.1.zip.sha256)
 
 In the course this starter is already in your assignment repository `03-cpg-islands` on the course server; see the [module 3 assignment](../lessons/03-functions-testing/assignment.qmd). To work on your own computer, extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root.

@@ -275,7 +275,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="CpG islands in a genomic contig").click()
-    downloaded = download_starter(page, base, "cpg-islands-0.1.0.zip")
+    downloaded = download_starter(page, base, "cpg-islands-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
@@ -368,7 +368,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="DNA extraction and a nanopore run").click()
-    downloaded = download_starter(page, base, "nanopore-run-0.1.0.zip")
+    downloaded = download_starter(page, base, "nanopore-run-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
@@ -482,7 +482,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="Cell types in the Arabidopsis root tip").click()
-    downloaded = download_starter(page, base, "root-cells-0.1.0.zip")
+    downloaded = download_starter(page, base, "root-cells-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
@@ -524,7 +524,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="Design guide RNAs for PDS3").click()
-    downloaded = download_starter(page, base, "guide-design-0.1.0.zip")
+    downloaded = download_starter(page, base, "guide-design-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
@@ -569,7 +569,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="Annotate the EMS variants").click()
-    downloaded = download_starter(page, base, "variant-annotation-0.1.0.zip")
+    downloaded = download_starter(page, base, "variant-annotation-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)
@@ -618,7 +618,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="module overview").click()
     page.locator(".module-parts").get_by_role("link", name="Assignment").click()
     page.locator("main").get_by_role("link", name="Compare four draft assemblies").click()
-    downloaded = download_starter(page, base, "contig-stats-0.1.0.zip")
+    downloaded = download_starter(page, base, "contig-stats-0.1.1.zip")
     with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
         with ZipFile(downloaded) as bundle:
             bundle.extractall(workspace)

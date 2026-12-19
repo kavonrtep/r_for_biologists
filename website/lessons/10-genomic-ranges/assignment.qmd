@@ -121,7 +121,7 @@ Ground each verdict in a number from your table, not in the note that came with 
 
 ## Task 8: the report (tutor)
 
-Write `report.qmd` with: the checks from task 1, a table of variants by region and by sample, one figure, the EMS signature, and the three verdicts. Render it with `quarto render report.qmd`. Update `README.md` so that the listed commands rebuild everything in `results/` from `data/raw/` alone, and check that by deleting `results/` and running them.
+Write `report.qmd` with: the checks from task 1, a table of variants by region and by sample, one figure, and the three verdicts. If you did the optional task 6, add the EMS signature; if you did not, leave it out and do not mention it. Render it with `quarto render report.qmd`. Update `README.md` so that the listed commands rebuild everything in `results/` from `data/raw/` alone, and check that by deleting `results/` and running them.
 
 ## Task 9: wrap up (manual)
 

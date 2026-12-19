@@ -4,6 +4,8 @@ Work in **manual** mode for tasks 1–5 and 7–9 (R help and the course pages a
 
 Put all code in `scripts/cpg.R`, so that `Rscript --vanilla scripts/cpg.R` runs it from top to bottom.
 
+**Tasks 5 and 6 are optional.** One correct, preallocated, tested loop (task 4) and its interpretation are what is required. Skip tasks 5 and 6 if you are short of time; tasks 7–9 do not depend on them.
+
 1. **Read the sequence.** Read `data/raw/contig_7.fa` as described in `data/README.md`. Check with `stopifnot()` that the sequence has 10,000 characters and contains only A, C, G and T (hint: `strsplit(dna, "")[[1]]` gives single letters, and `%in%` compares them with a set).
 
 2. **GC content.** Write `gc_content(x)`, which returns the fraction of the letters in the string `x` that are G or C. It must stop with a clear message if `x` is not a single string or is empty. Before using it, write tests with answers you worked out by hand: `"GGCC"` is 1, `"ATAT"` is 0, `"ACGT"` is 0.5, and `""` gives an error (check with `try()`, as in the Concepts guide).
@@ -12,9 +14,9 @@ Put all code in `scripts/cpg.R`, so that `Rscript --vanilla scripts/cpg.R` runs 
 
 4. **Scan with a loop.** For every window of 200 bases (starts 1, 2, ..., 9801), calculate the GC content and the observed/expected ratio with a `for` loop. Preallocate the result vectors. Store the result in a data frame `windows` with columns `start`, `end`, `gc` and `obs_exp`. Check its number of rows and that the first window's values equal those of `substr(dna, 1, 200)`.
 
-5. **Scan with `sapply()`.** Make a character vector of all windows at once with `substring(dna, starts, starts + 199)` and calculate the GC content of every window with `sapply()`. Check with `stopifnot(isTRUE(all.equal(...)))` that the result equals the loop's. Time both versions with `system.time()` and write the elapsed times in `notes.md`.
+5. **Optional: scan with `sapply()`.** Make a character vector of all windows at once with `substring(dna, starts, starts + 199)` and calculate the GC content of every window with `sapply()`. Check with `stopifnot(isTRUE(all.equal(...)))` that the result equals the loop's. Time both versions with `system.time()` and write the elapsed times in `notes.md`.
 
-6. **Compare an independent implementation (compare mode).** Ask an assistant, or write yourself, a third way to compute the GC content of all windows without calling `gc_content()` once per window (for example with `cumsum()` over a logical vector of G/C positions). Before you accept it, it must pass the same comparison as in task 5. Time it. In `notes.md`, explain in two or three sentences why it is faster.
+6. **Optional: compare an independent implementation (compare mode).** Ask an assistant, or write yourself, a third way to compute the GC content of all windows without calling `gc_content()` once per window (for example with `cumsum()` over a logical vector of G/C positions). Before you accept it, it must pass the same comparison as in task 5. Time it. In `notes.md`, explain in two or three sentences why it is faster.
 
 7. **Find the islands.** Call a window an island window if its GC content is above 0.5 **and** its observed/expected ratio is above 0.6 (the classic Gardiner-Garden and Frommer criteria). Find the runs of consecutive island windows. This code finds where runs start and end in a logical vector:
 
@@ -33,4 +35,4 @@ Put all code in `scripts/cpg.R`, so that `Rscript --vanilla scripts/cpg.R` runs 
 ## Going further
 
 - Wrap tasks 4 and 7 into one function `find_islands(dna, window = 200, min_gc = 0.5, min_obs_exp = 0.6)` and compare the regions for windows of 100 and 400 bases.
-- Plot the profile: `plot(windows$start, windows$obs_exp, type = "l")`, and mark the islands with `abline(v = ...)`. Plotting is the topic of module 4.
+- Plot the profile: `plot(windows$start, windows$obs_exp, type = "l")`, and mark the islands with `abline(v = ...)`. Plotting is the topic of module 5.
