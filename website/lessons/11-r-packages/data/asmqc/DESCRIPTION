@@ -1,0 +1,14 @@
+Package: asmqc
+Title: Summarise Draft Genome Assemblies
+Version: 0.1.0
+Authors@R: person("Jana", "Horakova", email = "jana.horakova@example.org",
+    role = c("aut", "cre"))
+Description: Reads draft assemblies in FASTA format and reports the number
+    of records, the total length in bases, N50 and L50, so that several
+    assemblies of the same genome can be compared in one table.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 8.1.0
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3

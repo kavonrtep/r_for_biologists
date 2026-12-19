@@ -26,3 +26,10 @@ dependencies:
   - r-forcats
   - r-optparse
   - r-renv
+  # Module 11 (packages): the examples, the case study and the reference
+  # solution build, document, test and check a package
+  - r-testthat
+  - r-roxygen2
+  - r-pkgload
+  - r-devtools
+  - r-usethis

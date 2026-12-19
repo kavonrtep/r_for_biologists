@@ -1,0 +1,342 @@
+---
+title: "Case study: the package says the worst assembly is the best"
+subtitle: "Module 11 · Case study"
+description: "Audit a colleague's R package whose tests all pass: find why it ranks a gap-padded scaffold assembly above a long-read one, write a failing test from a hand-worked example, implement the fix, regenerate the documentation, and watch the ranking change."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/long_reads.fasta
+  - data/short_reads.fasta
+  - data/scaffolds.fasta
+  - data/asmqc/DESCRIPTION
+  - data/asmqc/NAMESPACE
+  - data/asmqc/LICENSE
+  - data/asmqc/README.md
+  - data/asmqc/R/fasta.R
+  - data/asmqc/R/stats.R
+  - data/asmqc/tests/testthat.R
+  - data/asmqc/tests/testthat/test-fasta.R
+  - data/asmqc/tests/testthat/test-stats.R
+webr:
+  packages: [roxygen2, pkgload, testthat]
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Your group sequenced a small bacterial genome three ways and wants to know which assembly to carry forward. A colleague, Jana, has written a package called **asmqc** that reports the usual contiguity numbers, and she has used it to produce a ranking. She is a careful person: the package has documentation, it has tests, and the tests pass.
+
+Her table puts the scaffolded short-read assembly first, ahead of the long-read one. That is a surprising result — long reads usually win on contiguity — and the group is about to base a month of work on it.
+
+**The question of this case study is whether to believe the table.** You will do one complete development cycle on somebody else's package: read it, find the fault, write a test that fails because of it, fix it, update the documentation, and see what happens to the conclusion. Allow about 25 minutes.
+
+The first code box takes a while: it downloads roxygen2, pkgload and testthat into your browser.
+
+## The three assemblies
+
+All three are assemblies of the same genome, which the group knows from previous work is **close to 100,000 bases**.
+
+| File | How it was made |
+|---|---|
+| `long_reads.fasta` | Long reads, assembled directly into contigs. |
+| `short_reads.fasta` | Short reads, assembled into contigs. |
+| `scaffolds.fasta` | The same short-read contigs, ordered and oriented into **scaffolds** by mate-pair data. Where the scaffolder knows two contigs are neighbours but not what lies between them, it writes a run of `N`. |
+
+That last row matters. Scaffolding adds information about *order*, not about *sequence*. No base between two contigs has been determined; the `N` runs are placeholders whose length is an estimate of the gap.
+
+## The package as Jana wrote it
+
+Load it the way you would load a package you are working on. `pkgload::load_all()` reads the source directly, without installing anything.
+
+```{webr}
+options(scipen = 6)   # print round numbers in full, not as 1e+05
+pkgload::load_all("data/asmqc", quiet = TRUE)
+cat(readLines("data/asmqc/DESCRIPTION"), sep = "\n")
+```
+
+```{webr}
+cat("Files:\n")
+cat(" ", list.files("data/asmqc", recursive = TRUE), sep = "\n ")
+cat("\nExported:\n")
+cat(readLines("data/asmqc/NAMESPACE"), sep = "\n")
+```
+
+Three exported functions, a `DESCRIPTION` with a licence and a version, tests in the expected place. This is a properly made package.
+
+**Predict:** you are about to run its tests. If they all pass, what have you learned about whether the ranking is right?
+
+```{webr}
+testthat::test_local("data/asmqc", reporter = "summary")
+```
+
+Twelve passing tests, no failures. Jana tested the boundary where the running total lands exactly on half, she tested ties, she tested that impossible input is refused, and she tested that a record wrapped over several lines is measured whole. None of it is wrong.
+
+## Step 1: the ranking
+
+```{webr}
+files <- file.path("data", c("long_reads.fasta", "short_reads.fasta",
+                             "scaffolds.fasta"))
+compare_assemblies(files)
+```
+
+There is the result the group is about to act on: `scaffolds.fasta` with an N50 of 24,722 bases, half as long again as the long-read assembly's 16,400.
+
+## Step 2: the check that is not in the package
+
+You know something the package does not: the genome is about 100,000 bases long. Compare that with the `total_bp` column.
+
+**Predict:** what should the total length of an assembly of a 100 kb genome be, and what would it mean if it were larger?
+
+```{webr}
+summary <- compare_assemblies(files)
+data.frame(assembly = summary$assembly,
+           total_bp = summary$total_bp,
+           difference_from_genome = summary$total_bp - 100000)
+```
+
+Two assemblies total exactly 100,000. The scaffolded one totals 111,450, which is 11,450 bases **more genome than the genome has**. An assembly cannot contain more sequence than was sequenced. Something in that file is being counted that is not sequence.
+
+::: {.callout-note}
+## This is the move the course keeps making
+
+The package is self-consistent and its tests pass. What catches the fault is an external fact — the known genome size — brought in from outside the software. No test suite can supply that for you.
+:::
+
+## Step 3: what is actually in the files
+
+Count the `N` characters, and look at how they are arranged.
+
+```{webr}
+n_content <- function(path) {
+  text <- paste(grep("^>", readLines(path, warn = FALSE),
+                     invert = TRUE, value = TRUE), collapse = "")
+  runs <- regmatches(text, gregexpr("[Nn]+", text))[[1]]
+  data.frame(assembly = basename(path),
+             n_bases = sum(nchar(runs)),
+             runs = length(runs),
+             longest_run = if (length(runs)) max(nchar(runs)) else 0L,
+             runs_of_10_or_more = sum(nchar(runs) >= 10))
+}
+do.call(rbind, lapply(files, n_content))
+```
+
+That explains the 11,450 exactly: the scaffolded file contains 11,450 `N` bases in 31 runs, the longest 620 bases. `fasta_lengths()` counts every character in a record, so every one of those placeholders is counted as assembled sequence, and they inflate both the total and the N50.
+
+Look at the long-read file too. It has 29 `N` bases, but every run is **one base long**. Those are not gaps: they are positions where the assembler could not call a base. A single ambiguous base sits *inside* a contig. This distinction is about to matter.
+
+## Step 4: a hand-worked example, and a failing test
+
+Before touching the package, write down what the right answer is for a case small enough to count on your fingers.
+
+```{webr}
+toy <- "toy.fasta"
+writeLines(c(">s1", "ACGTACGTAC", strrep("N", 20), "ACGTA",
+             ">s2", "ACGTNACGTA"), toy)
+cat(readLines(toy), sep = "\n")
+```
+
+Record `s1` is one scaffold: 10 bases, a gap of 20 `N`, then 5 bases. Record `s2` is a contig of 10 bases with one ambiguous base in the middle.
+
+By hand, there are **three contigs**, of 10, 5 and 10 bases. The gap in `s1` separates two contigs. The single `N` in `s2` does not: it is a base of that contig whose identity is unknown.
+
+Here is what the package reports now:
+
+```{webr}
+fasta_lengths(toy)
+```
+
+Two records, of 35 and 10 bases. For the purpose Jana's table is used for, both numbers are wrong.
+
+Now write the test **before** the code. It states the claim, and it fails:
+
+```{webr}
+writeLines(c(
+  "test_that('a record is split into contigs at its gaps', {",
+  "  fasta <- tempfile(fileext = '.fasta')",
+  "  writeLines(c('>s1', 'ACGTACGTAC', strrep('N', 20), 'ACGTA',",
+  "               '>s2', 'ACGTNACGTA'), fasta)",
+  "  # Three contigs: the 20 N run is a gap, the single N is an ambiguous",
+  "  # base inside a contig.",
+  "  expect_equal(contig_lengths(fasta), c(10, 5, 10))",
+  "})"
+), "data/asmqc/tests/testthat/test-contigs.R")
+cat("test written\n")
+```
+
+```{webr}
+#| error: true
+testthat::test_local("data/asmqc", reporter = "summary")
+```
+
+It fails because `contig_lengths()` does not exist. That is the correct first failure: the test describes behaviour the package does not have yet.
+
+## Step 5: two implementations, and the test that tells them apart
+
+The obvious fix is to split each record wherever an `N` appears. Try it on the toy, and watch what it does to the single ambiguous base:
+
+```{webr}
+split_at_every_n <- function(path) {
+  lines <- readLines(path, warn = FALSE)
+  header <- startsWith(lines, ">")
+  sequence <- tapply(lines[!header], cumsum(header)[!header], paste,
+                     collapse = "")
+  pieces <- unlist(strsplit(sequence, "[Nn]+"))
+  unname(nchar(pieces[nchar(pieces) > 0]))
+}
+split_at_every_n(toy)
+```
+
+Four pieces, not three: `s2` has been cut in half at its ambiguous base. The rule needs a **minimum gap length**. A run of one `N` is an uncertain base; a run of hundreds is a scaffolder's placeholder. Real tools draw the line somewhere around ten.
+
+```{webr}
+contig_lengths <- function(path, min_gap = 10) {
+  lines <- readLines(path, warn = FALSE)
+  header <- startsWith(lines, ">")
+  if (!any(header)) {
+    stop("No FASTA header (a line starting with '>') found in ", path)
+  }
+  sequence <- tapply(lines[!header], cumsum(header)[!header], paste,
+                     collapse = "")
+  pieces <- unlist(strsplit(sequence, paste0("[Nn]{", min_gap, ",}")))
+  unname(nchar(pieces[nchar(pieces) > 0]))
+}
+contig_lengths(toy)
+```
+
+Ten, five, ten: the hand-worked answer. The test you wrote distinguishes the two implementations, which is the only reason it was worth writing.
+
+**Predict:** `split_at_every_n()` removes the `N` characters when it splits. What does that do to the *total* length of an assembly that contains ambiguous bases but no gaps?
+
+```{webr}
+data.frame(rule = c("as shipped", "split at every N", "split at gaps of 10+"),
+           long_reads_total = c(sum(fasta_lengths(files[1])),
+                                sum(split_at_every_n(files[1])),
+                                sum(contig_lengths(files[1]))))
+```
+
+Splitting at every `N` loses 29 bases of the long-read assembly, one for each ambiguous base it threw away. Splitting at runs of ten or more leaves the total untouched, because that assembly has no gaps. **A total length that changes when you only meant to divide something up is a bug**, and it makes a good `stopifnot()`.
+
+## Step 6: put it in the package, with its documentation
+
+A function is not finished when it works. Write it into `R/`, with the roxygen comments that make the help page and the export, and regenerate.
+
+```{webr}
+writeLines(c(
+  "#' Read the lengths of the contigs in a FASTA file",
+  "#'",
+  "#' Splits each record at its gaps and returns the lengths of the pieces.",
+  "#' A gap is a run of at least `min_gap` N characters, written by a",
+  "#' scaffolder where it knows two contigs are neighbours but not what lies",
+  "#' between them. Shorter runs are left alone: a single N is an ambiguous",
+  "#' base inside a contig, not a boundary between two.",
+  "#'",
+  "#' @param path Path to a FASTA file.",
+  "#' @param min_gap The shortest run of N that counts as a gap. Runs shorter",
+  "#'   than this are kept inside the contig.",
+  "#' @return An unnamed integer vector of contig lengths in bases.",
+  "#' @examples",
+  "#' fasta <- tempfile(fileext = '.fasta')",
+  "#' writeLines(c('>s1', 'ACGTACGTAC', strrep('N', 20), 'ACGTA'), fasta)",
+  "#' contig_lengths(fasta)",
+  "#' @export",
+  "contig_lengths <- function(path, min_gap = 10) {",
+  "  lines <- readLines(path, warn = FALSE)",
+  "  header <- startsWith(lines, '>')",
+  "  if (!any(header)) {",
+  "    stop('No FASTA header (a line starting with \\\">\\\") found in ', path)",
+  "  }",
+  "  sequence <- tapply(lines[!header], cumsum(header)[!header], paste,",
+  "                     collapse = '')",
+  "  pieces <- unlist(strsplit(sequence, paste0('[Nn]{', min_gap, ',}')))",
+  "  unname(nchar(pieces[nchar(pieces) > 0]))",
+  "}"
+), "data/asmqc/R/contigs.R")
+roxygen2::roxygenise("data/asmqc")
+cat("\nExported now:\n")
+cat(readLines("data/asmqc/NAMESPACE"), sep = "\n")
+```
+
+roxygen2 added the export and wrote a new help page. Reload the package and run the whole suite: your new test, and Jana's twelve.
+
+```{webr}
+# Remove the drafts first. They were defined at the console, and a function
+# in your workspace masks the package's function of the same name, so you
+# would keep testing the draft without noticing.
+rm(contig_lengths, split_at_every_n)
+pkgload::load_all("data/asmqc", quiet = TRUE)
+testthat::test_local("data/asmqc", reporter = "summary")
+```
+
+Thirteen passing tests. Nothing that worked before has broken, which is what a test suite is for.
+
+## Step 7: the ranking, again
+
+```{webr}
+fixed <- do.call(rbind, lapply(files, function(path) {
+  cbind(assembly = basename(path), assembly_summary(contig_lengths(path)))
+}))
+fixed[order(fixed$n50_bp, decreasing = TRUE), ]
+```
+
+The order is reversed. The long-read assembly has an N50 of 16,400 bases; the scaffolded assembly has 3,878.
+
+Look more closely at the last two rows:
+
+```{webr}
+identical(contig_lengths(files[2]), contig_lengths(files[3]))
+```
+
+They are the same set of contigs. The scaffolded assembly *is* the short-read assembly, with the same 36 pieces of determined sequence, arranged in an order that the mate pairs support. The scaffolding is genuinely useful information, but it did not assemble one additional base, and an N50 computed over the scaffolds says it did.
+
+```{webr}
+stopifnot(
+  sum(contig_lengths(files[1])) == 100000,
+  sum(contig_lengths(files[3])) == 100000,
+  identical(contig_lengths(files[2]), contig_lengths(files[3]))
+)
+cat("Every assembly accounts for 100,000 bases, and the scaffolded\n",
+    "assembly contains exactly the short-read contigs.\n")
+```
+
+## What if nobody had checked
+
+The group would have carried the scaffolded assembly forward on the strength of a contiguity number that measures its gaps. Everything downstream would then disappoint them without explaining why: genes split across gap runs, primers designed over stretches of `N`, a mapping rate lower than the N50 suggested. Each of those would be investigated separately, and the common cause would be a number in a table that nobody re-derived.
+
+Note also what would **not** have warned them. The package's tests pass, before and after. `R CMD check` would have reported nothing: the code is clean, documented and does exactly what it says. The fault was in what the function measured, not in how it was written, and only a fact from outside the software — the size of the genome — exposed it.
+
+## What to report
+
+> Three assemblies of the same approximately 100 kb genome were compared with asmqc 0.1.0. The package reported the highest N50 for the scaffolded short-read assembly (24,722 bases). That assembly totalled 111,450 bases, 11.5% more than the genome, because the package measured whole FASTA records and the scaffolds contain 11,450 N placeholder bases in 31 runs. Splitting each record at runs of 10 or more N and summarising the resulting contigs gives N50 values of 16,400 bases (long reads, 8 contigs), 3,878 bases (short reads, 36 contigs) and 3,878 bases (scaffolds, 36 contigs); the last two sets of contigs are identical. The long-read assembly is the most contiguous. The scaffolding adds order and orientation, not sequence. The change is a new exported function, `contig_lengths()`, with a test derived from a hand-worked example.
+
+Three things make that paragraph checkable: the version of the software, the external fact that exposed the fault, and the numbers both before and after.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: Jana asks why her tests did not catch this. What do you say?
+
+Her tests check the arithmetic, and the arithmetic was right. Every test input was a vector of lengths already decided on, or a FASTA with no `N` in it. No test asked what a length *is* when a record contains placeholders, because that question was never articulated. A test suite tests the claims you have thought to make; it cannot test a distinction you have not noticed. This is why the external check — total length against known genome size — belongs in the analysis and not only in the package.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: should `contig_lengths()` replace `fasta_lengths()`?
+
+No. `fasta_lengths()` answers a real question — how long is each record in this file — and other code may depend on it. Adding a function is a **minor** version change (0.1.0 to 0.2.0) and breaks nothing. Changing what an existing function returns is a **major** change that alters everyone's results silently.
+
+What should change is `compare_assemblies()`, which is the function that produces the misleading table. Giving it a `split_gaps = TRUE` argument, defaulting to the new behaviour, changes results for existing callers, so it needs a major version and an entry in `NEWS.md` saying exactly which numbers move and why.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why does `min_gap` have a default rather than being required?
+
+Because almost every caller wants the same answer, and a required argument would make them all state a threshold they have no opinion about. The default encodes the convention; the argument lets somebody with a reason to disagree say so. What matters is that the default is documented and pinned by a test, so that changing it later is a visible decision rather than an accident.
+:::
+
+## What to do next
+
+The [assignment](assignment.qmd) has you build a package of your own around this calculation and check and install it properly. Before that, the [practice exercises](../../exercises/package-checks.qmd) cover the parts of a package, roxygen tags, exports, and the metrics themselves. Back to the [module overview](../11-r-packages.qmd).

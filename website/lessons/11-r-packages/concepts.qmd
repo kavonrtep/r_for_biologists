@@ -1,0 +1,598 @@
+---
+title: "Concepts: R packages"
+subtitle: "Module 11 · Concepts guide"
+description: "What a package is made of, the development loop with load_all, document, test and check, roxygen2 documentation, exports and namespaces, Imports against Suggests, testthat, example data, versioning and NEWS, a command-line wrapper, and the assembly metrics the module works with."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [roxygen2, pkgload, testthat]
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+You have written functions since [module 3](../03-functions-testing.qmd), tested them, and run them from scripts. Every time you started a new analysis you copied them, or sourced them from a folder, and hoped the copy was the current one. A **package** ends that. It gives your functions a name, documentation that `?` can find, tests that travel with the code, and a declared list of what they need in order to run. Another person installs it and calls `yourpkg::your_function()`.
+
+This guide builds a small package from nothing, in your browser, and runs the same development loop you will use on the server. Allow about 60 minutes.
+
+::: {.callout-note}
+## What runs here and what needs a terminal
+
+Almost all of it runs here: writing the files, generating documentation with **roxygen2**, loading the package with **pkgload**, and running tests with **testthat**. Three steps need a real shell, and you do those on the course server in the [case study](case-study.qmd) and the [assignment](assignment.qmd): `R CMD build`, `R CMD check` and `R CMD INSTALL`. They are described here so that you know what they do before you run them.
+
+**If an hour is not enough**, work through the [Write]{.level-w} sections first and run their examples: they are the required path. Skim the [Read]{.level-r} sections and come back to them when the practice or the case study needs them. [Aware]{.level-a} sections and the collapsed *Check yourself* boxes are optional.
+:::
+
+The first code box takes a while: it downloads roxygen2, pkgload and testthat into your browser.
+
+## Why a package rather than a folder of scripts
+
+[Read]{.level-r}
+
+**What.** A package is a folder with a fixed layout and a `DESCRIPTION` file. R knows that layout, so it can install the folder, load it on demand, find its help pages, and run its tests.
+
+**Why.** A folder of scripts gives you reuse and nothing else. A package adds four things that matter for science:
+
+| Problem with scripts | What the package gives you |
+|---|---|
+| Which copy of `gc_content()` is the current one? | One installed version, with a version number. |
+| What does the second argument mean? | A help page, written next to the code, that `?` finds. |
+| Does it still work after I changed it? | Tests that run with one command. |
+| It fails on my colleague's computer. | A declared list of packages it needs, installed with it. |
+
+**When it fails.** A package is not a magic quality mark. A wrong calculation in a package is still wrong, and it now has a stable name, a help page that states the wrong thing confidently, and several callers. The [case study](case-study.qmd) is exactly that situation. The discipline that makes a package trustworthy is not the folder layout: it is the tests, and whether they test what matters.
+
+**When not to.** For a one-off analysis of one dataset, a project with scripts ([module 6](../06-reproducible-projects.qmd)) is the right size. Make a package when the same function is wanted by a second analysis, a second person, or a second machine.
+
+## What a package is made of
+
+[Read]{.level-r}
+
+A minimal package is a folder with this inside:
+
+```
+asmqc/
+├── DESCRIPTION          what the package is, who wrote it, what it needs
+├── NAMESPACE            which functions callers may use
+├── R/                   the code: any number of .R files
+│   ├── fasta.R
+│   └── stats.R
+├── man/                 help pages, generated from the code comments
+│   └── assembly_summary.Rd
+├── tests/               tests, run by R CMD check
+│   ├── testthat.R
+│   └── testthat/
+│       └── test-stats.R
+├── README.md            what a person reads first
+└── LICENSE              the terms other people may use it under
+```
+
+Two more appear as a package grows: `inst/` for files to be installed alongside the code (a Shiny app, an example data file, a command-line script), and `data/` for datasets that load with `data()`.
+
+Only `DESCRIPTION` and `R/` are strictly required. `man/` and `NAMESPACE` are **generated** from the comments in `R/`: you do not write them by hand.
+
+**Predict:** if `man/` is generated from `R/`, what happens to the help page when you change a function's arguments and do not regenerate?
+
+## DESCRIPTION: the package's identity card
+
+[Write]{.level-w}
+
+**What.** A plain text file in a format of `Field: value`. It names the package, versions it, and lists its dependencies.
+
+Write one now. Everything in this guide happens in your browser's own filesystem, which starts empty.
+
+```{webr}
+dir.create("asmqc/R", recursive = TRUE, showWarnings = FALSE)
+writeLines(c(
+  "Package: asmqc",
+  "Title: Summarise Draft Genome Assemblies",
+  "Version: 0.1.0",
+  "Authors@R: person('Jana', 'Horakova', email = 'jana.horakova@example.org',",
+  "    role = c('aut', 'cre'))",
+  "Description: Reports the number of records, the total length, N50 and L50",
+  "    of a draft genome assembly.",
+  "License: MIT + file LICENSE",
+  "Encoding: UTF-8",
+  "Suggests: testthat (>= 3.0.0)",
+  "Config/testthat/edition: 3"
+), "asmqc/DESCRIPTION")
+cat(readLines("asmqc/DESCRIPTION"), sep = "\n")
+```
+
+The fields that matter to you:
+
+| Field | What it does |
+|---|---|
+| `Package` | The name you will type after `library()` or before `::`. Letters, digits and dots; it must start with a letter. |
+| `Version` | Three numbers, `major.minor.patch`. Increase it whenever you give the package to anyone. |
+| `Authors@R` | Real R code, not free text. `cre` is the maintainer, the person who gets the email. |
+| `Description` | One paragraph, continuation lines indented by four spaces. |
+| `License` | Without one, nobody may legally use it. `MIT + file LICENSE` is a reasonable default for a lab tool. |
+| `Imports` | Packages your code **needs**. Installed automatically with yours. |
+| `Suggests` | Packages only your tests, examples or vignettes need. Not installed automatically. |
+
+**When it fails.** A `Description` continuation line that is not indented, or an `Authors@R` field that is not valid R, makes the package fail to install with a message about parsing `DESCRIPTION`. Both are common and both are reported clearly by `R CMD check`.
+
+## R/: the code, and what callers are allowed to see
+
+[Write]{.level-w}
+
+**What.** Any `.R` file in `R/` is part of the package. The files are sourced when the package is loaded, in alphabetical order, so split them by topic and do not worry about the order.
+
+What goes in `R/` is **definitions**: functions, and occasionally constants. Nothing else. A package's code must not run an analysis, print, read a file, change options, or call `library()` when it is loaded.
+
+```{webr}
+writeLines(c(
+  "#' Read the length of every record in a FASTA file",
+  "#'",
+  "#' @param path Path to a FASTA file.",
+  "#' @return A named integer vector, one length in bases per record.",
+  "#' @examples",
+  "#' fasta <- tempfile(fileext = '.fasta')",
+  "#' writeLines(c('>one', 'ACGTACGT', '>two', 'ACGT'), fasta)",
+  "#' fasta_lengths(fasta)",
+  "#' @export",
+  "fasta_lengths <- function(path) {",
+  "  lines <- readLines(path, warn = FALSE)",
+  "  header <- startsWith(lines, '>')",
+  "  if (!any(header)) stop('No FASTA header found in ', path)",
+  "  ids <- sub('\\\\s.*$', '', sub('^>\\\\s*', '', lines[header]))",
+  "  width <- nchar(lines)",
+  "  width[header] <- 0L",
+  "  stats::setNames(as.integer(tapply(width, cumsum(header), sum)), ids)",
+  "}"
+), "asmqc/R/fasta.R")
+cat("written\n")
+```
+
+Two details in that code are package style, not analysis style:
+
+- `stats::setNames()` names the package the function comes from. Inside a package you write `pkg::fun()` for anything outside base R, instead of `library(pkg)`.
+- There is no `library()` call anywhere. A package declares its dependencies in `DESCRIPTION`, not by loading them.
+
+::: {.callout-tip collapse="true"}
+## Why a package must not call `library()`
+
+`library(dplyr)` attaches dplyr for the whole R session, including the caller's session. A package that did that would silently change the behaviour of its user's code, for example by making `filter()` mean something different from what the user expected. Declaring `Imports: dplyr` and writing `dplyr::filter()` changes nothing for the caller.
+:::
+
+## roxygen2: documentation written next to the code
+
+[Write]{.level-w}
+
+**What.** The comments beginning `#'` above a function are roxygen2 comments. `roxygen2::roxygenise()` reads them and writes the `man/*.Rd` help pages and the `NAMESPACE` file.
+
+**Why.** The documentation sits against the function it describes, so changing the function and forgetting the help page is at least visible in the diff.
+
+The tags you need:
+
+| Tag | What it does |
+|---|---|
+| `@param name` | Describes one argument. Every argument needs one. |
+| `@return` | What comes back: the type and the shape, not a retelling of the algorithm. |
+| `@examples` | R code that must run. `R CMD check` runs it. |
+| `@export` | Make this function available to callers. Without it, the function is internal. |
+| `@inheritParams fun` | Reuse another function's `@param` text for arguments of the same name. |
+| `@seealso`, `@details` | Links to related functions; a longer explanation. |
+
+The first line is the title. A blank `#'` line, then more text, makes the description.
+
+```{webr}
+roxygen2::roxygenise("asmqc")
+cat("\nNAMESPACE:\n")
+cat(readLines("asmqc/NAMESPACE"), sep = "\n")
+cat("\n\nman/:", list.files("asmqc/man"), "\n")
+```
+
+roxygen2 wrote two files you did not. Look at what it put in `NAMESPACE`: one `export()` line, because the function carried `@export`.
+
+**Predict:** if you removed `@export` from `fasta_lengths` and ran `roxygenise()` again, what would `NAMESPACE` contain, and could a caller still write `asmqc::fasta_lengths()`?
+
+```{webr}
+cat(readLines("asmqc/man/fasta_lengths.Rd"), sep = "\n")
+```
+
+That is the source of the help page. You never edit `man/*.Rd`: it is regenerated and your edit is lost.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: you add an argument `min_gap` and run the tests, which pass. What is still wrong?
+
+The help page. `roxygenise()` has not been run, so `man/` still describes the old arguments, and `R CMD check` will report a mismatch between the function's arguments and its documented ones ("Undocumented arguments in Rd file"). Documentation is part of the change, not an afterthought.
+:::
+
+## NAMESPACE, exports and `::`
+
+[Read]{.level-r}
+
+**What.** `NAMESPACE` is the list of names the package makes available, plus the names it imports from elsewhere. It is generated by roxygen2 from `@export` tags.
+
+**Why it matters.** The distinction between exported and internal is a promise. Exported functions are your interface: people call them, so you cannot change their arguments without breaking their code. Internal functions are yours to rewrite freely. Keeping the export list small is a kindness to your future self.
+
+| How you call it | What it means |
+|---|---|
+| `library(asmqc)` then `assembly_summary(x)` | Attach the package; all exported names become visible. |
+| `asmqc::assembly_summary(x)` | Call one exported function without attaching anything. Clearest in scripts. |
+| `asmqc:::helper(x)` | Reach an **internal** function. Three colons are a warning sign: you are using something the author did not promise to keep. |
+
+In a script that another person will read, `asmqc::assembly_summary()` says where the function came from. In a package's own code, it is required.
+
+## Imports against Suggests
+
+[Read]{.level-r}
+
+Both are lists in `DESCRIPTION`, and the difference is whether your package can work without the other one.
+
+- **Imports**: the code in `R/` cannot run without it. Installing your package installs these too. Use `pkg::fun()` in your code.
+- **Suggests**: only the tests, examples or a vignette need it, or one optional feature does. Not installed automatically. Code that uses it must cope with its absence, usually with `requireNamespace("pkg", quietly = TRUE)`.
+
+`testthat` belongs in Suggests: your package works for a user who never runs the tests.
+
+**When it fails.** Putting a package in Suggests when `R/` really needs it gives an error on someone else's machine and not on yours, because you have it installed. Putting everything in Imports makes your package drag in half of CRAN; every dependency is something that can break, change, or fail to install.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: your package draws an optional diagnostic plot with ggplot2. Imports or Suggests?
+
+Suggests, with a check inside the plotting function:
+
+```r
+if (!requireNamespace("ggplot2", quietly = TRUE)) {
+  stop("Install ggplot2 to use this plot.", call. = FALSE)
+}
+```
+
+Somebody who only wants the numbers then does not have to install a graphics stack.
+:::
+
+## The development loop
+
+[Write]{.level-w}
+
+**What.** Four commands, run again and again in this order, while you change the code:
+
+| Step | In the browser, here | On the server |
+|---|---|---|
+| **Load** the package as it is now | `pkgload::load_all("asmqc")` | `devtools::load_all()` |
+| **Document**: regenerate `man/` and `NAMESPACE` | `roxygen2::roxygenise("asmqc")` | `devtools::document()` |
+| **Test** | `testthat::test_local("asmqc")` | `devtools::test()` |
+| **Check** everything the way CRAN would | — needs a shell | `devtools::check()` |
+
+`load_all()` is the one you use most. It simulates installing the package and loading it, in a second, without installing anything. Internal functions are visible too, which is what you want while working.
+
+```{webr}
+pkgload::load_all("asmqc", quiet = TRUE)
+fasta <- tempfile(fileext = ".fasta")
+writeLines(c(">one some notes", "ACGTACGT", "ACGT", ">two", "ACG"), fasta)
+fasta_lengths(fasta)
+```
+
+Eight plus four bases in the first record, three in the second, and the header's comment is not part of the name.
+
+Now change the code and reload. This is the loop:
+
+```{webr}
+# A deliberate mistake: forget that a record's sequence can be wrapped
+# over several lines, and take only the first line.
+writeLines(c(
+  "#' Read the length of every record in a FASTA file",
+  "#' @param path Path to a FASTA file.",
+  "#' @return A named integer vector, one length in bases per record.",
+  "#' @export",
+  "fasta_lengths <- function(path) {",
+  "  lines <- readLines(path, warn = FALSE)",
+  "  header <- startsWith(lines, '>')",
+  "  ids <- sub('\\\\s.*$', '', sub('^>\\\\s*', '', lines[header]))",
+  "  stats::setNames(nchar(lines[which(header) + 1L]), ids)",
+  "}"
+), "asmqc/R/fasta.R")
+pkgload::load_all("asmqc", quiet = TRUE)
+fasta_lengths(fasta)
+```
+
+The first record now reads 8 instead of 12: the function measured only the first line of a record that was wrapped over two. `load_all()` picked up the change immediately. A function that looks reasonable and returns a plausible number is the normal way a package goes wrong.
+
+## testthat: the tests that travel with the code
+
+[Write]{.level-w}
+
+**What.** Tests live in `tests/testthat/test-*.R`. Each file holds one or more `test_that("a sentence", { ... })` blocks, and each block makes **expectations**.
+
+**Why here and not in a script.** These tests run on every `R CMD check`, on your machine and on anyone else's. A test in a script next to your analysis runs when you remember.
+
+| Expectation | True when |
+|---|---|
+| `expect_equal(a, b)` | Equal, allowing for tiny numeric differences. |
+| `expect_identical(a, b)` | Equal including type: `1L` is not `1`. |
+| `expect_error(f(), "text")` | Calling `f()` fails, with a message matching `text`. |
+| `expect_warning(f(), "text")` | It warns. |
+| `expect_length(x, 3)`, `expect_named(x, c("a", "b"))` | Shape and names. |
+| `expect_true(x)`, `expect_false(x)` | A single logical. |
+
+Write a test for the behaviour the mistake above broke:
+
+```{webr}
+dir.create("asmqc/tests/testthat", recursive = TRUE, showWarnings = FALSE)
+writeLines(c("library(testthat)", "library(asmqc)", "", 'test_check("asmqc")'),
+           "asmqc/tests/testthat.R")
+writeLines(c(
+  "test_that('a record wrapped over several lines is measured whole', {",
+  "  fasta <- tempfile(fileext = '.fasta')",
+  "  writeLines(c('>one', 'ACGT', 'ACGT', '>two', 'ACG'), fasta)",
+  "  expect_equal(fasta_lengths(fasta), c(one = 8L, two = 3L))",
+  "})"
+), "asmqc/tests/testthat/test-fasta.R")
+cat("test written\n")
+```
+
+Run it against the broken function that is currently loaded:
+
+```{webr}
+#| error: true
+testthat::test_local("asmqc", reporter = "summary")
+```
+
+The test fails, and the failure names the expected and the actual value. That is the point: a test is a claim about behaviour, written so that a machine can tell you when the claim stops being true.
+
+**Predict:** before running the next box, what will the test say once the whole-record version of the function is back?
+
+```{webr}
+writeLines(c(
+  "#' Read the length of every record in a FASTA file",
+  "#' @param path Path to a FASTA file.",
+  "#' @return A named integer vector, one length in bases per record.",
+  "#' @export",
+  "fasta_lengths <- function(path) {",
+  "  lines <- readLines(path, warn = FALSE)",
+  "  header <- startsWith(lines, '>')",
+  "  if (!any(header)) stop('No FASTA header found in ', path)",
+  "  ids <- sub('\\\\s.*$', '', sub('^>\\\\s*', '', lines[header]))",
+  "  width <- nchar(lines)",
+  "  width[header] <- 0L",
+  "  stats::setNames(as.integer(tapply(width, cumsum(header), sum)), ids)",
+  "}"
+), "asmqc/R/fasta.R")
+testthat::test_local("asmqc", reporter = "summary")
+```
+
+### What makes a test worth having
+
+A test is only as good as the input you chose. Three kinds earn their place:
+
+1. **A value worked out by hand**, away from the code. If you compute the expected value with the function you are testing, you have tested nothing.
+2. **A boundary.** The case that sits exactly on a threshold, the empty input, the single element, the tie.
+3. **A case that once broke.** When you fix a bug, the test that would have caught it goes in before the fix.
+
+The tests that pass while the answer is wrong are the subject of the [case study](case-study.qmd).
+
+## The assembly metrics this module works with
+
+[Write]{.level-w}
+
+**What.** N50 is a length. Sort the contig lengths from longest to shortest, add them up until the running total reaches half the total length, and report the length of the contig that took you there. L50 is how many contigs that took.
+
+**Why.** The mean contig length is dragged down by a tail of tiny contigs, and the largest contig says nothing about the rest. N50 answers "half of this assembly is in pieces at least this long".
+
+Work it by hand first. Four contigs of 6, 5, 3 and 2 bases span 16 bases, so half is 8. Taking the longest first: 6 is not enough; 6 + 5 = 11 is. So **N50 = 5** and **L50 = 2**.
+
+```{webr}
+lengths <- c(6, 5, 3, 2)
+ordered <- sort(lengths, decreasing = TRUE)
+data.frame(rank = seq_along(ordered), length_bp = ordered,
+           running_total = cumsum(ordered))
+```
+
+Now write it as the function that goes in the package:
+
+```{webr}
+writeLines(c(
+  "#' Summarise a set of contig lengths",
+  "#'",
+  "#' @param lengths A non-empty numeric vector of finite, positive, whole",
+  "#'   lengths in bases.",
+  "#' @return A one-row data frame with records, total_bp, largest_bp,",
+  "#'   n50_bp and l50.",
+  "#' @examples",
+  "#' assembly_summary(c(6, 5, 3, 2))",
+  "#' @export",
+  "assembly_summary <- function(lengths) {",
+  "  if (!is.numeric(lengths) || length(lengths) == 0L ||",
+  "      any(!is.finite(lengths)) ||",
+  "      any(lengths <= 0 | lengths != floor(lengths))) {",
+  "    stop('Supply a non-empty vector of positive whole lengths in bases.')",
+  "  }",
+  "  ordered <- sort(as.double(lengths), decreasing = TRUE)",
+  "  total <- sum(ordered)",
+  "  crossing <- which(cumsum(ordered) >= total / 2)[1L]",
+  "  data.frame(records = length(ordered), total_bp = total,",
+  "             largest_bp = ordered[1L], n50_bp = ordered[crossing],",
+  "             l50 = crossing)",
+  "}"
+), "asmqc/R/stats.R")
+pkgload::load_all("asmqc", quiet = TRUE)
+assembly_summary(c(6, 5, 3, 2))
+```
+
+Three decisions in those few lines are worth naming, because every one of them is a place where two reasonable people write different code.
+
+**The boundary.** `>=` means that a running total landing exactly on half counts as having reached it. With lengths 10, 8 and 2, half is 10 and the first contig is exactly 10:
+
+```{webr}
+rbind(exactly_half = assembly_summary(c(2, 8, 10)),
+      just_under   = assembly_summary(c(2, 8, 9)))
+```
+
+With `>` instead of `>=`, the first row's N50 would be 8, not 10. Neither is obviously right; what matters is that the choice is stated in the documentation and pinned by a test.
+
+**Ties.** When several contigs have the same length, L50 depends on the sort order of equal values, but N50 does not:
+
+```{webr}
+assembly_summary(c(4, 4, 4))
+```
+
+**The type.** `as.double()` is not decoration. The algorithm's middle step is `cumsum()`, and a running total of **integer** lengths stops at 2,147,483,647, which is about 2.1 Gb. Past that, R gives up and returns `NA`:
+
+```{webr}
+#| warning: true
+big <- as.integer(rep(300000000, 10))   # ten contigs of 300 Mb each
+cumsum(big)
+```
+
+```{webr}
+cumsum(as.double(big))
+```
+
+A wheat genome is about 14 Gb and a maize genome about 2.3 Gb, so this is not a hypothetical: the function would return `NA` for a real assembly and a number for a small one. Note what `sum()` does by contrast — it switches to double on its own and gives 3e+09 without complaint — so testing only the total would not have found this. Converting to double before the running total avoids it everywhere.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what are N50 and L50 of a single contig of 5,000 bases?
+
+N50 is 5,000 and L50 is 1. Half of 5,000 is 2,500, and the first and only contig passes it. It is a useful test case precisely because it is degenerate.
+:::
+
+## `R CMD check`: what a reviewer would run
+
+[Read]{.level-r}
+
+**What.** One command that builds the package, installs it in a temporary library, runs the examples, runs the tests, and checks about fifty other things: that every argument is documented, that the `DESCRIPTION` parses, that nothing writes outside the temporary directory, that there are no files R does not expect.
+
+On the server, from the directory **above** the package:
+
+```sh
+$ R CMD build asmqc
+$ R CMD check --no-manual asmqc_0.1.0.tar.gz
+$ R CMD INSTALL asmqc_0.1.0.tar.gz
+```
+
+or, equivalently, from inside the package with devtools:
+
+```r
+devtools::document()
+devtools::check()
+devtools::install()
+```
+
+**How to read the result.** Three levels, and they are not equally serious:
+
+| Level | Meaning | What to do |
+|---|---|---|
+| **ERROR** | Something failed: a test, an example, the installation. | Fix it. The package is broken. |
+| **WARNING** | Something is wrong that R can still work around, such as an undocumented argument. | Fix it. |
+| **NOTE** | Something worth a human glance: a large file, a non-standard filename, a first submission. | Judge it. Some notes are unavoidable. |
+
+**When it fails.** The commonest check failures in this course are an example that cannot run (it reads a file that is not there), an argument added to a function and not to its `@param`, and a test that passes under `load_all()` but fails under `check()` because it depended on a file in your working directory. `check()` runs in a clean copy, which is the whole point.
+
+## Example data and a README
+
+[Read]{.level-r}
+
+A package that computes something about data should ship a small example of that data, so that the help pages can run and a new user can try it in one line.
+
+- `inst/extdata/`: raw files as they would arrive, such as a tiny FASTA. Find them at run time with `system.file("extdata", "small.fasta", package = "asmqc")`, which works wherever the package was installed. Never write a path like `~/project/data/small.fasta` in a package.
+- `data/`: R objects, saved with `usethis::use_data(x)`, loaded by name when the user types `data(x)`. Document them like a function, with `@format`.
+
+The `README.md` is what a person sees first: what the package is for, how to install it, and one worked example that runs. Three sentences and one code block beat a page of prose.
+
+```{webr}
+fence <- strrep("`", 3)
+writeLines(c(
+  "# asmqc",
+  "",
+  "Summarise draft genome assemblies: records, total length, N50 and L50.",
+  "",
+  paste0(fence, "r"),
+  "asmqc::assembly_summary(c(6, 5, 3, 2))",
+  fence
+), "asmqc/README.md")
+list.files("asmqc", recursive = TRUE)
+```
+
+That is the whole package: eight files, and you wrote six of them.
+
+## Versions and NEWS
+
+[Aware]{.level-a}
+
+The version in `DESCRIPTION` is `major.minor.patch`. The convention that makes it useful to other people:
+
+- **patch** (`0.1.0` → `0.1.1`): a fix; existing code keeps working.
+- **minor** (`0.1.0` → `0.2.0`): something added; existing code keeps working.
+- **major** (`0.9.0` → `1.0.0`): something that will break existing code, such as a renamed argument or a changed default.
+
+Increase it every time the package leaves your machine, and record what changed in `NEWS.md`, newest first. The question `NEWS.md` answers is the one you will be asked: *my numbers changed after I updated your package — why?*
+
+A changed **default** is a major change even though no code fails: everyone's results move silently. That is the hardest kind to notice and the most important to write down.
+
+## A command-line wrapper
+
+[Read]{.level-r}
+
+A package is called from R. A colleague who works in a terminal wants a command. Both should run the same code: put the calculation in the package, and let the script do nothing but read arguments, call the package, and write output.
+
+Keep the script in `inst/scripts/` so it is installed with the package.
+
+```r
+#!/usr/bin/env Rscript
+library(optparse)
+
+parser <- OptionParser(
+  usage = "%prog [options] assembly1.fasta assembly2.fasta ...",
+  option_list = list(
+    make_option("--min-gap", type = "integer", default = 10L, dest = "min_gap",
+                help = "Shortest run of N counted as a gap [default %default]"),
+    make_option("--out", type = "character", default = "assembly_summary.csv",
+                help = "Where to write the table [default %default]")))
+
+parsed <- parse_args(parser, positional_arguments = TRUE)
+files <- parsed$args
+if (length(files) == 0) {
+  print_help(parser)
+  stop("Give at least one FASTA file.", call. = FALSE)
+}
+
+summary <- asmqc::compare_assemblies(files, min_gap = parsed$options$min_gap)
+write.csv(summary, parsed$options$out, row.names = FALSE)
+message("Wrote ", parsed$options$out, " for ", length(files), " assemblies.")
+```
+
+`positional_arguments = TRUE` is what lets the shell expand `*.fasta` into a list of files. The script validates its input and stops with a message a human can act on, rather than failing later inside the package.
+
+**Why this split.** The scientific decision — what counts as a gap — lives in the package, where it is documented and tested. The script decides nothing. When the calculation changes, the command and the R users change together, and neither can drift.
+
+## pkgdown
+
+[Aware]{.level-a}
+
+`pkgdown::build_site()` turns a package's help pages, README and vignettes into a website, with one page per function and a searchable index. It is one command and it is the usual way an R package is documented publicly. You do not need it for this module; know that it exists and that it needs nothing beyond the roxygen comments you have already written.
+
+## Packages with an assistant
+
+[Read]{.level-r}
+
+Package scaffolding is the kind of work an assistant does well: `DESCRIPTION` fields, roxygen skeletons, converting a script into functions, writing the `@param` text for arguments that already have good names. It is boilerplate with a fixed shape.
+
+What to keep for yourself:
+
+- **What the function promises.** The `@return` text is a scientific statement. An assistant will write a plausible one from the code, which means the documentation will agree with a bug.
+- **The test values.** Expected values must come from your own hand calculation or an external source. An assistant that computes them from the implementation has written a test that can never fail.
+- **The export list.** Deciding what is interface and what is internal is a design decision with consequences for everyone who installs the package.
+
+A useful division: ask for the structure, supply the facts yourself. "Convert these three functions in `analysis.R` into a package called `contigstats`, keeping the behaviour exactly, with roxygen comments whose `@param` text I will write" is a good request. "Write tests for this function" is not: you will get tests that encode whatever the function currently does.
+
+## Finding help
+
+[Write]{.level-w}
+
+- `?devtools::check`, `?roxygen2::roxygenise` — as always, read Usage, Arguments and Value.
+- `usethis::use_r("stats")`, `usethis::use_test("stats")`, `usethis::use_mit_license()`, `usethis::use_package("Biostrings")` — these create or edit the right file for you and tell you what they did. Run them from inside the package directory.
+- [R Packages](https://r-pkgs.org/) by Wickham and Bryan, free online, is the reference for everything in this guide.
+- `R CMD check` messages are searchable and almost always have been asked about before.
+
+## What to do next
+
+Work through the [practice exercises](../../exercises/package-checks.qmd), then the [case study](case-study.qmd), where a package whose tests all pass ranks three assemblies in the wrong order. The [assignment](assignment.qmd) has you build a package of your own, check it, install it, and use it from a fresh session.
