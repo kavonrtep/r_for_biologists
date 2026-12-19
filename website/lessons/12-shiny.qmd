@@ -16,6 +16,31 @@ status: draft
 
 A reactive calculation should filter the inputs once and feed the same result to both plot and table. Use the same functions as the command-line calculation.
 
+## Before you start: install `assemblyQC`
+
+This draft lesson builds on a small teaching package, `assemblyQC`, which is **not** the `contigstats` package you built in the module 11 assignment: the package and its function names differ. If you did not do the optional module 11 workshop, install it now (about 5 minutes). In a terminal on the course server:
+
+```bash
+conda activate r-course
+curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/assembly-workshop-0.1.1.zip
+unzip assembly-workshop-0.1.1.zip -d ~/assembly-workshop
+cd ~/assembly-workshop
+```
+
+Start R in that folder and install the package from its source folder. If R asks whether to use or create a personal library, answer yes.
+
+```r
+install.packages("assemblyQC", repos = NULL, type = "source")
+```
+
+Then check it from a fresh session, in the terminal:
+
+```bash
+Rscript --vanilla -e 'assemblyQC::assembly_stats(c(10, 8, 2))'
+```
+
+You should see one row with 3 contigs, 20 bases, an N50 of 10 and an L50 of 1. If you see `there is no package called 'assemblyQC'`, the installation did not finish: run the `install.packages()` line again and read its last message.
+
 ## Trace a change from the interface to the result
 
 In the [assembly explorer](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assemblyQC), a user types lengths and chooses a minimum. The **user interface** defines the controls and places for results. The **server** reads the controls and computes those results for a session. A control's ID connects the two: the numeric control named `minimum` supplies `input$minimum` in the server.
@@ -61,7 +86,7 @@ Review an app that changes its plot after filtering but still reports the origin
 
 ### Build a first interface around your installed package
 
-Use the `r-course` environment and the installed `assemblyQC` package from the [module 11 extra practice](11-r-packages.qmd#optional-extra-practice). In a new directory save the following as `app.R`. Run `shiny::runApp(".")` from an R console in that directory. The data are fixed so you can trace one user-controlled quantity all the way to the table.
+Use the `r-course` environment and the `assemblyQC` package you installed [before you start](#before-you-start-install-assemblyqc). In a new directory save the following as `app.R`. Run `shiny::runApp(".")` from an R console in that directory. The data are fixed so you can trace one user-controlled quantity all the way to the table.
 
 ```{.r}
 library(shiny)
@@ -90,7 +115,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-With the minimum at 8, predict the count, total bases, N50, and L50. Raise it to 9. Both tables have N50 of 10 bp. Explain how the count and total tell you that the retained data changed. If you installed your extended package from module 11, locate your extra column in the table.
+With the minimum at 8, predict the count, total bases, N50, and L50. Raise it to 9. Both tables have N50 of 10 bp. Explain how the count and total tell you that the retained data changed.
 
 ### Add a second output and check the download
 

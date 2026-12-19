@@ -20,7 +20,7 @@ objectives:
 status: review
 ---
 
-**A colleague's package says the worst of three assemblies is the best, and all twelve of its tests pass.** Tests do not make software correct; they make a promise checkable, and only the promises someone thought to write down. This module turns the functions you have been rewriting all term into an installable, documented, tested package — and uses a real measurement error to show what a package gives you that a folder of scripts cannot, and what it still cannot give you.
+**A colleague's package ranks a gap-padded scaffold assembly above a long-read one, and all twelve of its tests pass.** Tests do not make software correct; they make a promise checkable, and only the promises someone thought to write down. This module turns the functions you have been rewriting all term into an installable, documented, tested package — and uses a real measurement error to show what a package gives you that a folder of scripts cannot, and what it still cannot give you.
 
 You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and [module 6](06-reproducible-projects.qmd) for project structure and git. The Concepts guide, the practice and the case study build, document, load and test a package **in your browser**. Only `R CMD build`, `check` and `INSTALL` need a terminal, and those you run on the course server in the assignment, with `conda activate r-course`.
 
@@ -35,12 +35,12 @@ Why a package; its anatomy; DESCRIPTION; the rules code in `R/` must follow; rox
 ::: {}
 **2 · [Practice](../exercises/package-checks.qmd)**
 
-Sixteen browser exercises with instant feedback, from package layout and dependencies to N50 at the exact half, splitting a scaffold at its gaps, and a version number after a rename — plus an investigate task where a passing test hides a GC-content bug, and local tasks on the server. About 45 min, partly in class.
+Sixteen browser exercises with instant feedback, from package layout and dependencies to N50 at the exact half, splitting a scaffold at its gaps, and a version number after a rename — plus an investigate task where a passing test hides a GC-content bug, and local tasks on the server. About 30 min for the Core exercises, after class.
 :::
 ::: {}
 **3 · [Case study](11-r-packages/case-study.qmd)**
 
-The package says the worst assembly is the best. Read someone else's package, find the fault with a fact from outside the software, hand-work a toy, write the failing test, implement, document, and watch the ranking reverse. Worked through in class.
+The package ranks the scaffolds first. Read someone else's package, find the fault with a fact from outside the software, hand-work a toy, write the failing test, implement, document, and watch the ranking reverse. Worked through in class.
 :::
 ::: {}
 **4 · [Assignment](11-r-packages/assignment.qmd)**
@@ -64,8 +64,8 @@ The slides used in class: key ideas and prediction questions. Useful for revisio
 | When | What to do | Time |
 |---|---|---|
 | **Before class** | Read the [Concepts guide](11-r-packages/concepts.qmd) and run its examples — it builds a package from nothing in your browser. Concentrate on the [Write]{.level-w} sections. | 60 min |
-| **In class** | Clone the `11-contig-stats` repository and run its setup check; questions on module 10 (10 min). Key ideas with the [slides](11-r-packages/slides.qmd): predict, then discuss (25 min). [Practice exercises](../exercises/package-checks.qmd) on your own (20 min). [Case study](11-r-packages/case-study.qmd) in pairs (25 min). Discussion: the package's tests all passed — what test would have caught the bug, and why did nobody write it? (10 min) | 90 min |
-| **After class** | Finish the **Core** [practice exercises](../exercises/package-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](11-r-packages/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](11-r-packages/summary.qmd). The other exercises, task 10 and the *going further* tasks are optional. | 2 hours |
+| **In class** | Clone the `11-contig-stats` repository and run its setup check; questions on module 10 (10 min). Key ideas with the [slides](11-r-packages/slides.qmd): predict, then discuss (25 min). Start your own package, on your own: [assignment](11-r-packages/assignment.qmd) tasks 2 and 3, creating `contigstats` inside your repository and committing the first failing test, with the instructor at hand for the nested-project question (20 min). [Case study](11-r-packages/case-study.qmd) in pairs (25 min). Discussion and the scientific verdict: the package's tests all passed and `R CMD check` would pass once the help pages exist — what test would have caught the bug, why did nobody write it, and what can you now say about the three assemblies, and not say? (10 min) | 90 min |
+| **After class** | Do the **Core** [practice exercises](../exercises/package-checks.qmd) (about 30 min). Continue the [assignment](11-r-packages/assignment.qmd) from task 4 and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](11-r-packages/summary.qmd). The other exercises, task 10 and the *going further* tasks are optional. | 2 hours |
 
 ## A first look
 

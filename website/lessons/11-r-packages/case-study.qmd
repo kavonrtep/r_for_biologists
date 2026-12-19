@@ -1,5 +1,5 @@
 ---
-title: "Case study: the package says the worst assembly is the best"
+title: "Case study: the package ranks the scaffolds first"
 subtitle: "Module 11 · Case study"
 description: "Audit a colleague's R package whose tests all pass: find why it ranks a gap-padded scaffold assembly above a long-read one, write a failing test from a hand-worked example, implement the fix, regenerate the documentation, and watch the ranking change."
 format:
@@ -76,7 +76,7 @@ Three exported functions, a `DESCRIPTION` with a licence and a version, tests in
 testthat::test_local("data/asmqc", reporter = "summary")
 ```
 
-Twelve passing tests, no failures. Jana tested the boundary where the running total lands exactly on half, she tested ties, she tested that impossible input is refused, and she tested that a record wrapped over several lines is measured whole. None of it is wrong.
+Twelve passing tests, no failures. Jana tested the boundary where the running total lands exactly on half, she tested that impossible input is refused, and she tested that a record wrapped over several lines is measured whole. None of it is wrong.
 
 ## Step 1: the ranking
 
@@ -293,13 +293,28 @@ Look more closely at the last two rows:
 identical(contig_lengths(files[2]), contig_lengths(files[3]))
 ```
 
-They are the same set of contigs. The scaffolded assembly *is* the short-read assembly, with the same 36 pieces of determined sequence, arranged in an order that the mate pairs support. The scaffolding is genuinely useful information, but it did not assemble one additional base, and an N50 computed over the scaffolds says it did.
+The two assemblies have the same contig **lengths**. That is suggestive, but it is not proof: two different sets of sequences can have the same lengths. To claim they are the same contigs, compare the sequences themselves:
+
+```{webr}
+contig_sequences <- function(path, min_gap = 10) {
+  lines <- readLines(path)
+  header <- startsWith(lines, ">")
+  records <- tapply(lines[!header], cumsum(header)[!header], paste, collapse = "")
+  pieces <- unlist(strsplit(as.vector(records), paste0("[Nn]{", min_gap, ",}")))
+  sort(pieces[nchar(pieces) > 0])
+}
+identical(contig_sequences(files[2]), contig_sequences(files[3]))
+```
+
+Now the claim is supported: the scaffolded assembly contains exactly the short-read assembly's 36 pieces of determined sequence, arranged in an order that the mate pairs support. The scaffolding adds genuinely useful information, order and orientation, but it did not assemble one additional base, and an N50 computed over the scaffolds says it did.
+
+Be careful about the next word, too. On contig N50 the short-read and scaffolded assemblies **tie** for last place; neither is "worse" than the other, and the long-read assembly has the highest contig N50. Contiguity is also only one part of quality. Nothing here tells you whether any contig is misassembled, how accurate its bases are, or whether genes are missing; an overall verdict needs that evidence as well.
 
 ```{webr}
 stopifnot(
   sum(contig_lengths(files[1])) == 100000,
   sum(contig_lengths(files[3])) == 100000,
-  identical(contig_lengths(files[2]), contig_lengths(files[3]))
+  identical(contig_sequences(files[2]), contig_sequences(files[3]))
 )
 cat("Every assembly accounts for 100,000 bases, and the scaffolded\n",
     "assembly contains exactly the short-read contigs.\n")
@@ -309,11 +324,11 @@ cat("Every assembly accounts for 100,000 bases, and the scaffolded\n",
 
 The group would have carried the scaffolded assembly forward on the strength of a contiguity number that measures its gaps. Everything downstream would then disappoint them without explaining why: genes split across gap runs, primers designed over stretches of `N`, a mapping rate lower than the N50 suggested. Each of those would be investigated separately, and the common cause would be a number in a table that nobody re-derived.
 
-Note also what would **not** have warned them. The package's tests pass, before and after. `R CMD check` would have reported nothing: the code is clean, documented and does exactly what it says. The fault was in what the function measured, not in how it was written, and only a fact from outside the software — the size of the genome — exposed it.
+Note also what would **not** have warned them. The package's tests pass, before and after. `R CMD check` on the package as Jana shipped it does complain, but about something else: it gives one **warning**, that `assembly_summary`, `compare_assemblies` and `fasta_lengths` have no documentation entries, because the `man/` files had never been generated. Run `roxygen2::roxygenise()`, build and check again, and the result is `Status: OK`, with the calculation exactly as wrong as before. A documentation warning is about how the package is put together; a scientific error is about what it measures, and no check can see that. Only a fact from outside the software, the size of the genome, exposed it.
 
 ## What to report
 
-> Three assemblies of the same approximately 100 kb genome were compared with asmqc 0.1.0. The package reported the highest N50 for the scaffolded short-read assembly (24,722 bases). That assembly totalled 111,450 bases, 11.5% more than the genome, because the package measured whole FASTA records and the scaffolds contain 11,450 N placeholder bases in 31 runs. Splitting each record at runs of 10 or more N and summarising the resulting contigs gives N50 values of 16,400 bases (long reads, 8 contigs), 3,878 bases (short reads, 36 contigs) and 3,878 bases (scaffolds, 36 contigs); the last two sets of contigs are identical. The long-read assembly is the most contiguous. The scaffolding adds order and orientation, not sequence. The change is a new exported function, `contig_lengths()`, with a test derived from a hand-worked example.
+> Three assemblies of the same approximately 100 kb genome were compared with asmqc 0.1.0. The package reported the highest N50 for the scaffolded short-read assembly (24,722 bases). That assembly totalled 111,450 bases, 11.5% more than the genome, because the package measured whole FASTA records and the scaffolds contain 11,450 N placeholder bases in 31 runs. Splitting each record at runs of 10 or more N and summarising the resulting contigs gives N50 values of 16,400 bases (long reads, 8 contigs), 3,878 bases (short reads, 36 contigs) and 3,878 bases (scaffolds, 36 contigs); the last two assemblies contain identical contig sequences, so they tie. The long-read assembly has the highest contig N50. The scaffolding adds order and orientation, not sequence. Contiguity says nothing about misassemblies, base accuracy or gene completeness, which were not assessed. The change is a new exported function, `contig_lengths()`, with a test derived from a hand-worked example.
 
 Three things make that paragraph checkable: the version of the software, the external fact that exposed the fault, and the numbers both before and after.
 

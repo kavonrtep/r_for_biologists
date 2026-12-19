@@ -13,8 +13,8 @@ The deliverable is not a script that prints a table. It is a **package** that an
 | **Starter** | Your assignment repository `11-contig-stats` on the course server. It contains the [Compare four draft assemblies](../../projects/contig-stats.qmd) starter, committed as received. |
 | **Assistance** | Tasks 1, 2, 3, 4, 8 and 9: **manual** (the course pages and R help are allowed). Tasks 5 and 6: **agent** (OpenCode implements within the scope you give; you review, test and commit, and you supply every expected value yourself). Task 7: **tutor** (an assistant may explain roxygen syntax; you write the text). |
 | **You hand in** | The `contigstats/` package directory with `R/`, `tests/`, `man/`, `NAMESPACE` and `DESCRIPTION`; `notes.md`; and the updated `README.md`, in at least five commits, pushed before the deadline. The built tarball and `*.Rcheck/` are *not* committed. |
-| **Without an agent** | Tasks 5 and 6 can be written by hand, and that is a full answer, not a reduced one. Keep the same evidence: the scope you set before writing, the tests that had to pass, the result of running them, and a line in `notes.md` saying that you worked without an assistant. |
-| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. Task 10 and *going further* are optional. |
+| **Without an agent** | Tasks 5 and 6 can be written by hand, and that is a full answer, not a reduced one. Keep the same evidence: the scope you set before writing, the tests that had to pass, the result of running them, your decision, and a line in `notes.md` saying that you worked without an assistant. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. Task 10 and *going further* are optional. If you are short of time, protect the **minimum submission**: a package with tested `contig_lengths()`, `record_lengths()` and `assembly_summary()`, documented, checked and installed (tasks 2–5, 7 and 8), plus the verdict (task 9) with the comparison done in a short script instead of task 6 (see [the shortcut](#task-6-gap_summary-and-compare_assemblies-agent)). |
 
 ## What the biology requires
 
@@ -49,11 +49,23 @@ For each of the four assemblies, report in `notes.md`:
 
 ## Task 2: make the package (manual)
 
-From the project folder, in R:
+The package lives in a folder *inside* your assignment repository, so that both are handed in with one `git push`. Start R in the project folder (`~/11-contig-stats`) and run:
 
 ```r
-usethis::create_package("contigstats")
+usethis::create_package("contigstats", open = FALSE)
 ```
+
+usethis notices that the new package is inside an existing project (your Git repository) and asks whether you want to create it anyway, because nesting is usually a mistake. Here it is intended: answer with the option that means yes (usethis words and orders its choices differently each time, so read them).
+
+Now move into the package, and tell usethis that this is the project you are working on:
+
+```r
+setwd("contigstats")
+usethis::proj_set(".")
+file.exists("DESCRIPTION")   # must be TRUE
+```
+
+Do not skip this. Without it, usethis keeps the repository as its active project, and the next commands write the licence and the test folder into `~/11-contig-stats` instead of the package, with no error. Every `devtools::` command from here on also works on the folder R is in, so check `getwd()` ends in `contigstats` whenever a package command behaves strangely. Git commands still run in the terminal from `~/11-contig-stats`.
 
 Then fill in `DESCRIPTION`: a `Title` in title case without a full stop, yourself in `Authors@R`, a `Description` of two or three sentences, and `usethis::use_mit_license()`. Add `usethis::use_testthat()`.
 
@@ -74,7 +86,12 @@ Write both in `contigstats/R/`:
 - `record_lengths(path)`: the length of every record, as the file presents it.
 - `contig_lengths(path, min_gap = 10)`: the length of every contig, splitting each record at every run of at least `min_gap` `N` and keeping shorter runs inside the contig.
 
-Run `devtools::load_all()` and `devtools::test()` until your test passes. Then add a second test: splitting an assembly that has no gaps must not change its total length. Commit.
+Run `devtools::load_all()` and `devtools::test()` until your test passes. Then add two more tests:
+
+- splitting an assembly that has no gaps must not change its total length;
+- the threshold itself: with the default, a run of **9** `N` stays inside a contig and a run of exactly **10** splits it, and an explicit `min_gap = 5` splits the run of 9 too. A documented boundary that no test sits on can move without anyone noticing, just like the exact-half boundary of N50.
+
+Commit.
 
 ## Task 5: `assembly_summary()` (agent)
 
@@ -97,6 +114,8 @@ Give the agent the tests and the input contract, not the algorithm. Review the d
 
 Run it on the four files and put the table in `notes.md`. Then run the same comparison over `record_lengths()` instead of `contig_lengths()` and put that table next to it.
 
+**Shortcut if you are short of time.** Skip the two functions and write the comparison as a short script, `scripts/compare.R`, that calls your installed package: `lapply()` over the four files, `assembly_summary(contig_lengths(path))` for each, `do.call(rbind, ...)`, and the same again with `record_lengths()`. Do task 8 first so the package is installed. The three checks below still apply.
+
 ::: {.callout-note}
 ## Check your own result before you believe it
 
@@ -104,7 +123,7 @@ Three things must hold, and each is one line of `stopifnot()`:
 
 1. For every assembly, the contig bases plus the gap bases equal the record bases. If a total moves when you only divided something up, you are losing data.
 2. Only one of the four files contains gaps.
-3. Two of the four assemblies have exactly the same multiset of contig lengths. Work out which two, and why that is the whole answer to the group's question.
+3. Two of the four assemblies have exactly the same multiset of contig lengths. Work out which two. Equal lengths are a strong hint but not a proof that the contigs are the same: how would you check the sequences themselves? (The [case study](case-study.qmd#step-7-the-ranking-again) shows one way.)
 :::
 
 ## Task 7: documentation (tutor)
@@ -129,21 +148,23 @@ Then install it and leave the project:
 devtools::install()
 ```
 
+If R asks whether to use or create a personal library, answer yes: the shared course library is read-only, and your own packages go into a library in your home folder.
+
 ```bash
 cd ~
 Rscript --vanilla -e 'contigstats::compare_assemblies(list.files("~/11-contig-stats/data/raw", pattern = "[.]fasta$", full.names = TRUE))'
 ```
 
-That command is the test that matters: it runs outside the project, in a session that never loaded your source, the way a colleague would run it. Record its output in `notes.md`, and any check message you decided to accept, with your reason.
+If you took the task 6 shortcut, call `contigstats::assembly_summary(contigstats::contig_lengths(...))` on one of the files instead, or run `Rscript --vanilla ~/11-contig-stats/scripts/compare.R` from your home folder. That command is the test that matters: it runs outside the project, in a session that never loaded your source, the way a colleague would run it. Record its output in `notes.md`, and any check message you decided to accept, with your reason.
 
 ## Task 9: the verdict (manual)
 
 In `notes.md`, in a short paragraph:
 
-- which assembly the group should carry forward, with its contig N50 and L50;
+- which assembly has the highest contig N50, with its N50 and L50, and which assemblies tie;
 - what ranking by record N50 says instead, and why that answer is wrong;
-- what the scaffolded assembly actually contributes, given your check that two assemblies share the same contigs;
-- one thing contiguity does **not** tell you about an assembly's quality.
+- what information the scaffolding added, given your check that two assemblies share the same contigs;
+- what evidence is still missing before the group can call one assembly the best overall (contiguity does not measure misassemblies, base accuracy or completeness).
 
 Update `README.md` so that someone with the repository can install the package and reproduce your table. Commit and push.
 
@@ -158,10 +179,10 @@ Add a `genome_size` argument to `assembly_summary()` that adds an `ng50_bp` colu
 - [ ] `devtools::check()` reports no errors and no warnings.
 - [ ] `contigstats::compare_assemblies()` runs in a fresh session, outside the project, after `devtools::install()`.
 - [ ] A test was committed before the function it tests, and its expected values were worked out by hand.
-- [ ] Tests cover the exact-half boundary, a tie, a single contig and refused input.
+- [ ] Tests cover the exact-half boundary, a tie, a single contig, refused input, and the `min_gap` threshold (a run one shorter than it, a run exactly at it, and an explicit override).
 - [ ] Every exported function has `@param` for every argument, a `@return`, and an example that runs.
 - [ ] The three checks in task 6 are in the code as `stopifnot()`, not only in prose.
-- [ ] `notes.md` gives both tables, the verdict, and the agent log.
+- [ ] `notes.md` gives both tables, the verdict, and a log of each step: the scope you set, the test that checked it, the result and your decision (with an agent or without).
 - [ ] `NAMESPACE` and `man/` were generated, not edited.
 
 ## Going further

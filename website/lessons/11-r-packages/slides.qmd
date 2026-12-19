@@ -70,15 +70,15 @@ All twelve of the package's tests pass.
 
 The genome is 100,000 bases. One assembly claims 111,450.
 
-## Plan for today
+## Plan for today {.smaller}
 
 | Minutes | What |
 |---|---|
-| 10 | Why a package, and what one is made of |
-| 25 | The case study: a package whose tests all pass and whose answer is wrong |
-| 20 | Writing the failing test first |
-| 25 | Documentation, `R CMD check`, and installing |
-| 10 | The assignment |
+| 10 | Clone `11-contig-stats`, run its setup check; questions on module 10 |
+| 25 | Key ideas: anatomy, the loop, tests first, `R CMD check` |
+| 20 | Start your package: assignment tasks 2 and 3, up to the first failing test |
+| 25 | Case study in pairs: a package whose tests pass and whose answer is wrong |
+| 10 | Discussion and the scientific verdict |
 
 ## Why a package {.smaller}
 
@@ -172,6 +172,19 @@ devtools::install()     # for real
 
 `load_all()` is the loop. A fresh session after `install()` is the test that matters.
 
+## Your turn: start the package (20 min) {.smaller}
+
+In your `11-contig-stats` repository, assignment tasks 2 and 3:
+
+```r
+usethis::create_package("contigstats", open = FALSE)   # nested project: answer yes
+setwd("contigstats")
+usethis::proj_set(".")
+file.exists("DESCRIPTION")                             # must be TRUE
+```
+
+Then the tiny FASTA, the contig lengths worked out on paper, and `test-contigs.R` for a `contig_lengths()` that does not exist yet. Watch it fail. Commit it on its own.
+
 ## Case study: read the package first
 
 Three assemblies, one genome, twelve passing tests, and a ranking that cannot be right.
@@ -208,7 +221,7 @@ as_contigs[order(as_contigs$n50, decreasing = TRUE), c("records", "total", "n50"
 
 . . .
 
-The order reverses. And the scaffolded assembly now holds **exactly** the short-read contigs: scaffolding added order, not sequence.
+The order reverses. Short reads and scaffolds now **tie**: same contig lengths and, checked separately, the same sequences. Scaffolding added order, not sequence.
 
 ## N50 and L50 {.smaller}
 
@@ -246,6 +259,10 @@ Runs your tests — and also every example, the documentation against the signat
 
 Common first failures: an argument documented under the wrong name; an example that reads a file only you have; a test that passed under `load_all()` because of your working directory.
 
+. . .
+
+The case-study package as shipped: **1 warning**, three functions without help pages. After `roxygenise()`: `Status: OK`, and the N50 is exactly as wrong as before.
+
 ## Versions and NEWS {.center}
 
 `1.2.0` → fix a bug, nobody's code breaks → `1.2.1`
@@ -266,13 +283,17 @@ Renaming `gap` to `min_gap` breaks every existing call. It is a major change how
 
 > Your package reports a number someone will put in a paper. What do you owe them that a script does not?
 
+. . .
+
+> The verdict: which assembly has the highest contig N50? Which two tie? What would you still need before calling one "the best"?
+
 ## The assignment {.smaller}
 
 Four assemblies of one genome; the group estimates 200,000 bases.
 
 Build **`contigstats`** from nothing: tests before code, gaps told apart from ambiguous bases, roxygen on every export, `R CMD check` clean, installed, and called from a fresh session.
 
-Then say which assembly the group should carry forward — and why ranking the files as they come gives a different answer.
+Then say which assembly has the highest contig N50, which tie, and why ranking the files as they come gives a different answer.
 
 . . .
 
