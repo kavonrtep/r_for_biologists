@@ -27,7 +27,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 8 Concepts guide](../lessons/08-statistics-reporting/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise creates its own small data set, so you can do them in any order. The data are simulated.
+These exercises practise the [module 8 Concepts guide](../lessons/08-statistics-reporting/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise creates its own small data set, so you can do them in any order. The data are simulated.
 
 ## How many replicates?
 
@@ -123,7 +123,7 @@ c(median = median(foci), iqr = IQR(foci))
 
 ## The standard error
 
-**Core** · *Write · standard error.* Compute the standard error of the mean of these five plant values: the standard deviation divided by the square root of the number of values.
+**Core** · *Read · standard error.* Compute the standard error of the mean of these five plant values: the standard deviation divided by the square root of the number of values. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: se_by_hand
@@ -287,7 +287,7 @@ both$flg22 - both$mock
 
 ## A segregation ratio
 
-*Write · tests for counts.* The offspring of a heterozygous plant are 18 wild type, 61 heterozygous and 21 homozygous. Test them against the ratio 1 : 2 : 1 with `chisq.test()`.
+*Read · tests for counts.* The offspring of a heterozygous plant are 18 wild type, 61 heterozygous and 21 homozygous. Test them against the ratio 1 : 2 : 1 with `chisq.test()`.
 
 ```{webr}
 #| exercise: chisq_ratio
@@ -317,7 +317,7 @@ round(res$p.value, 3)
 
 ## Small counts in a 2 × 2 table
 
-*Write · Fisher's test.* Two guides were tested in few plants. Use the test that is exact for small counts, and return its p-value.
+*Read · Fisher's test.* Two guides were tested in few plants. Use the test that is exact for small counts, and return its p-value.
 
 ```{webr}
 #| exercise: fisher_small
@@ -477,7 +477,7 @@ sum(fdr < 0.05)
 
 ## Normalise for library size
 
-**Core** · *Write · normalisation.* Three cells (rows) have counts for two genes. Divide each cell's counts by its library size, multiply by 10,000 and take `log1p()`.
+**Core** · *Read · normalisation.* Three cells (rows) have counts for two genes. Divide each cell's counts by its library size, multiply by 10,000 and take `log1p()`. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: normalise_cells
@@ -544,7 +544,7 @@ ncol(pca$rotation)
 
 ## Variance explained
 
-**Core** · *Write · PCA.* Compute the percentage of variance explained by each principal component from `pca$sdev`, and return the value for PC1.
+**Core** · *Read · PCA.* Compute the percentage of variance explained by each principal component from `pca$sdev`, and return the value for PC1. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: variance_explained
@@ -602,7 +602,20 @@ These need R on the course server, in a terminal or in Positron.
 2. Fit `lm(log2_lum ~ genotype * treatment)` to the reporter data of the Concepts guide and look at `plot(fit)`, all four plots. Then fit it to `2^log2_lum` and compare.
 3. With the root-cell slice from the Concepts guide, cluster the cells with `hclust()` using complete, average and Ward linkage, cut each tree into 4 clusters, and compare the three clusterings with the cell types in tables.
 4. With **pheatmap**, draw the marker heatmap of the Concepts guide with a row annotation for the cell type (`annotation_row`).
-5. **The question module 5 left open.** Open your microscopy project from module 5. Zeocin raised γH2AX by 161% in Col-0 and by 11% in *atm*, with four seedlings per group. Fit `lm(intensity ~ genotype * treatment)` with the **seedling** means as the observations, not the nuclei, and report the *atm* response with a confidence interval. Does the interval exclude zero? Then fit the same model to the nuclei and compare the intervals: the second one is narrower and wrong, and you should be able to say why in one sentence.
-6. **The question module 6 left open.** Open your ddPCR project from module 6. Using the plant-level table, not the wells, fit a model of copy number with accession and age, and report the difference between the two accessions at 14 days with a confidence interval. Say what the plate contributes and whether your design lets you separate it from the accession.
+5. **The question module 5 left open.** The microscopy experiment is the [module 5 case study](../lessons/05-visualization/case-study.qmd): zeocin raised γH2AX by 161% in Col-0 and by 11% in *atm*, with four seedlings per group and 50 nuclei per seedling. Your module 5 assignment was a different experiment, so start from the raw table, one row per nucleus:
+
+   ```r
+   nuclei <- read.csv("https://kavonrtep.github.io/r_for_biologists/lessons/05-visualization/data/nuclei.csv")
+   ```
+
+   a. Recreate the 16 seedling means of `gh2ax_au` (one per `seedling`, keeping `genotype` and `treatment`), and check that there are 16.
+   b. Make `mock` the reference level of `treatment` and `atm` the reference level of `genotype` (`relevel()`). Fit `lm(gh2ax_au ~ genotype * treatment)` to the seedling means. With these reference levels, the `treatmentzeocin` coefficient is the zeocin-minus-mock difference **in *atm***. Report it with its confidence interval (`confint()`). Does the interval exclude zero?
+   c. Fit the same model to the 400 nuclei and compare the two intervals. The yes/no answer may not change, but one interval is much narrower. Say in one sentence which one is wrong, and why: what is the experimental unit?
+
+6. **The question module 6 left open.** In your ddPCR project from module 6, the results table has 12 group summaries (four accessions × three ages), which is too few rows for a model. The model needs the 36 plant-level values and the plate each plant was measured on.
+
+   a. Run your `scripts/copy_number.R` up to the step that averages the wells of each sample, so that you have one copy number per plant (36 rows). Keep `plate`, or join it back from `samples.csv` by `sample`, and check that every row has one.
+   b. Make `age_days` a factor with levels 14, 21 and 28, and make `Col-0` the reference level of `accession`. Fit `lm(copies ~ accession * age + plate)`. With these reference levels, the `accessionC24` coefficient is **C24 minus Col-0 at 14 days**. Report it with its confidence interval, naming the pair and the direction of the comparison.
+   c. Make a table of accession against plate. Can the design separate the plate from the accession? What does adding `plate` to the model change in the estimate and its interval, and why so little?
 
 When you have finished, continue with the [case study](../lessons/08-statistics-reporting/case-study.qmd) or go back to the [module overview](../lessons/08-statistics-reporting.qmd).

@@ -19,7 +19,7 @@ Legacy coverage: L09 (*Biostrings and BSgenome*, Parts 1–3, and the two Biostr
 ## Reference results
 
 - **Case study.** Species 1: baseline GC 0.335, peak 0.431 at the TSS, above half-maximum from −95 to +124. Species 2: baseline 0.463, peak 0.659 at +45, above half-maximum from −75 to +226. Downstream minus upstream GC: 0.123 with the strand, 0.010 ignoring it, while the peak only moves from 0.659 to 0.654. 38 windows per species, 601 bases wide, 552 sliding views of 50 bases.
-- **Assignment** (`tests/fixtures/assignments/guide_design.R`, checked by `scripts/check_assignment_refs.R`): 160 PAM sites inside the CDS (77 plus, 83 minus); 41 fail the GC rule, 13 contain TTTT, 107 pass both; 3 have a 1-mismatch off-target and 8 within 3; deleting 1 base truncates all 107, deleting 3 only 3 of them; 43 cut in the first third and pass every rule. Of module 7's guides, g1 (GC 0.50, 0 off-targets) and g3 (0.55, 0) pass and g2 (0.30, 1 off-target) fails — matching the measured editing of 59.7%, 77.4% and 37.9%.
+- **Assignment** (`tests/fixtures/assignments/guide_design.R`, checked by `scripts/check_assignment_refs.R`): 160 PAM sites inside the CDS (77 plus, 83 minus); 41 fail the GC rule, 13 contain TTTT, 107 pass both; 3 have a 1-mismatch off-target and 8 within 3; deleting 1 base truncates all 107, deleting 3 only 3 of them; 43 cut in the first third and pass every rule. Of module 7's guides, g1 (GC 0.50, 0 off-targets) and g3 (0.55, 0) pass and g2 (0.30, 1 off-target) fails — matching the measured editing of 59.7%, 77.7% and 37.9%.
 
 ## Checks
 

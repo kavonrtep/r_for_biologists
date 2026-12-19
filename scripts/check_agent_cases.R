@@ -66,5 +66,13 @@ in_copy("crispr-editing", function() {
   above <- setNames(round(res$above_nt), res$guide)
   stopifnot(identical(unname(eff[c("NT", "g1", "g2", "g3")]), c(1, 60, 38, 78)),
             identical(unname(above[c("g1", "g2", "g3")]), c(59, 37, 77)), all(res$n == 3))
+  # Module 9 starts from these results: its bundled table and its opening sentence must carry
+  # the same numbers, to one decimal place, as this reference analysis.
+  handed <- round(setNames(res$mean_efficiency, res$guide)[c("g1", "g2", "g3")], 1)
+  tested <- read.csv(file.path(starters, "guide-design", "data", "raw", "guides_tested.csv"))
+  stopifnot(identical(unname(handed), tested$editing_percent[match(c("g1", "g2", "g3"), tested$guide)]))
+  page <- paste(readLines(file.path(dirname(starters), "website", "lessons", "09-sequence-analysis",
+                                    "assignment.qmd")), collapse = "\n")
+  stopifnot(all(vapply(sprintf("%.1f%%", handed), grepl, logical(1), x = page, fixed = TRUE)))
 })
-cat("CRISPR case verified: the draft gives g2 22.5% and g3 88.1%; the reference, after excluding the one impossible lane, gives 60%, 38% and 78%.\n")
+cat("CRISPR case verified: the draft gives g2 22.5% and g3 88.1%; the reference, after excluding the one impossible lane, gives 59.7%, 37.9% and 77.7%, as module 9 says.\n")

@@ -190,7 +190,7 @@ honest |>
   mutate(increase_pct = round(100 * (zeocin / mock - 1)))
 ```
 
-Zeocin raised γH2AX by 161% in Col-0 and by 11% in *atm*. Whether the small *atm* response is real or chance, with four seedlings per group, is a question for a statistical test with the seedlings as replicates. Module 8 teaches that test, and its [local practice](../../exercises/statistics-checks.qmd#local-practice) asks you to come back to this project and answer it. (If it is real, a second kinase, ATR, is the usual suspect.)
+Zeocin raised γH2AX by 161% in Col-0 and by 11% in *atm*. Whether the small *atm* response is real or chance, with four seedlings per group, is a question for a statistical test with the seedlings as replicates. Module 8 teaches that test, and its [local practice](../../exercises/statistics-checks.qmd#local-practice) asks you to come back to this experiment, from its raw table, and answer it. (If it is real, a second kinase, ATR, is the usual suspect.)
 
 ## Step 8: save the figure at journal size
 

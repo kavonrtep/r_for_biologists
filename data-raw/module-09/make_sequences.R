@@ -137,7 +137,7 @@ guides <- data.frame(
   guide = names(g_blocks),
   protospacer = vapply(g_blocks, function(b) substr(b, 1, 20), ""),
   pam = vapply(g_blocks, function(b) substr(b, 21, 23), ""),
-  editing_percent = c(g1 = 59.7, g2 = 37.9, g3 = 77.4), row.names = NULL)
+  editing_percent = c(g1 = 59.7, g2 = 37.9, g3 = 77.7), row.names = NULL)
 guides$gc_percent <- round(100 * nchar(gsub("[AT]", "", guides$protospacer)) / 20, 1)
 
 # Every NGG site on both strands inside the coding sequence, as the students
