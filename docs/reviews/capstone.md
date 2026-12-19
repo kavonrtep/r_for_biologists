@@ -1,0 +1,38 @@
+# Capstone: build record
+
+Written 19 December 2026 (B26). Replaces the draft capstone page and briefs, which dated from M3 and still described the course as a set of single-page lessons with invented example data.
+
+## What the capstone is now
+
+| Page | File | Content |
+|---|---|---|
+| The capstone project | `website/capstone/index.qmd` | What the capstone asks for (a six-row deliverables table), choosing a question, writing a specification (a seven-row table and a worked miniature specification with two tests), data provenance, the milestones, assistance rules, the report, and the four-part defense. Status `review` (was `draft`). |
+| Capstone briefs | `website/projects/capstones.qmd` | Four briefs on real public data, each with the question, the data and their terms, a first result to check, the checks to include, what to watch for, and the assumption to defend. |
+
+Both pages are linked from the home page course map, Start here, the assessment page and module 12.
+
+## The four briefs
+
+| Brief | Data | First result, verified locally |
+|---|---|---|
+| Specificity of known root-cell markers | The module 12 single-cell subset (CC BY 4.0), or the full Zenodo sample | At most 5% mitochondrial reads, *MYB36* is detected in 81.9% of 216 endodermis cells; 18 of the 19 known markers reach a specificity score above 0.8, and *WOX5* is the one that does not (its best lineage is cortex at 12%) |
+| Assembly contiguity within one species | NCBI genome assemblies (public domain) | *S. cerevisiae* GCA_002807125.1: 304 records, scaffold N50 114,510 bp; split at runs of ≥10 N, 367 contigs and contig N50 83,767 bp |
+| Proteome composition against growth temperature | UniProt reference proteomes (CC BY 4.0) and TEMPURA (CC BY-NC 3.0) | IVYWREL rises 38.0% → 46.2% from *Colwellia psychrerythraea* (8 °C) to *Pyrococcus furiosus* (100 °C); r = 0.90 over five proteomes, and *Thermus thermophilus* shows the GC confounder (lowest I and K despite 68 °C) |
+| SARS-CoV-2 clade succession | Nextstrain open global metadata (CC BY 4.0) | A recent build: 5,123 rows, 2019-12-26 to 2026-11-27, 70 rows with an incomplete date, about four fifths of rows from North America and Europe |
+
+Every download route was tested from this machine on 19 December 2026: the UniProt REST stream, the NCBI Datasets report and FTP, and the Nextstrain metadata file. TEMPURA requires the user to accept a licence in the browser, which the brief says and uses as a provenance exercise. No capstone data are committed to this repository: each brief tells the student to download, document and checksum its data.
+
+## Decisions
+
+- **Real public data, not invented data.** The capstone is the one place in the course where students meet data nobody prepared for them. The briefs therefore name live sources and make provenance a deliverable, which is also why *Data provenance and access terms* was raised from Read to Write in the inventory.
+- **No fifth brief on plant traits.** The old ordination and interval briefs used invented example tables in `examples/`; both topics are now taught inside modules 8 and 10, and a capstone that repeats a module exercise is not a capstone. The old growth-threshold brief was the easiest of the four by some way and is gone for the same reason.
+- **Comparable difficulty.** Each brief needs an import with a real input contract, one hand-checked result, a confounder that matters biologically, and an assumption worth changing live. The page says to choose by subject, not by difficulty.
+- **Milestones live in the week tables.** Weeks 6 to 12 each carry a capstone row in the module hub, charged to the 20-hour capstone allowance rather than the weekly 3 hours, so the schedule shows the capstone instead of only the page describing it.
+- **Peer reproduction is out of class** (week 11, with the rehearsal in week 12), because neither class has spare time. The page names what happens when a reproduction fails: the reviewer opens an issue, the student fixes it, and one more run happens before the final session.
+
+## Open questions for the instructor
+
+1. **Reviewer pairing.** Who pairs students for the week 11 reproduction, and when? The page assumes a named reviewer per student by week 10.
+2. **The defense length** is left to the instructor, as the assessment weights are still a draft. The page says the instructor announces the length and order.
+3. **GitHub for the capstone.** The capstone is a private GitHub repository shared with the instructor (decision 0003). Confirm that this works for everyone before week 6, since the server repositories do not cover it.
+4. **TEMPURA's licence** (CC BY-NC 3.0) is fine for teaching. If any capstone is later published, that brief's data cannot be redistributed.

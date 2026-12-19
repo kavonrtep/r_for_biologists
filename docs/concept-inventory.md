@@ -396,14 +396,16 @@ Built on 19 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules
 
 ### Capstone project and defense
 
-Content for the capstone page rather than a Concepts guide. The current draft covers it in module 12, capstone briefs, and the assessment page.
+Taught on [the capstone page](../website/capstone/index.qmd) and the [briefs](../website/projects/capstones.qmd), not in a Concepts guide. Rewritten on 19 December 2026: the page now separates planning from the defense, the briefs use real public data, and each week from 6 to 12 carries a milestone in its hub.
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| Writing a project specification | W | ✓ | LP | |
-| Data provenance and access terms | R | ✓ | LX | |
-| Defending a result: explaining code, assumptions and limitations | W | ✓ | LP | |
-| Making a small independent modification live | W | ✓ | — | |
+| Writing a project specification: question, input contract, outputs, first result, failure case | W | ✓ | LP | A seven-row table on the capstone page, with a worked miniature specification and its two tests |
+| Data provenance and access terms: source, version, licence, checksum | W | ✓ | LX | Raised from R: every brief requires it, and the TEMPURA table (CC BY-NC) and the daily Nextstrain build make it a real decision |
+| Choosing a question that the data could contradict | W | ✓ | LP | |
+| Defending a result: explaining code, assumptions and limitations | W | ✓ | LP | Four-part defense; parts 1 and 2 rehearsed with a peer in week 12 |
+| Making a small independent modification live | W | ✓ | — | Each brief names the assumption most likely to be changed |
+| Reproducing a classmate's analysis from its README | W | ✓ | — | Week 11 milestone, with a retry window if it fails |
 
 ### Extension modules
 
