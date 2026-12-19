@@ -26,7 +26,7 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-This case study takes two genomes from file to a figure that compares them. On the way, the sequence names do not match the coordinate table, and one easy mistake quietly erases the main result. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+This case study takes two genomes from file to a figure that compares them. On the way, the sequence names do not match the coordinate table, and one easy mistake quietly erases the main result. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 20 minutes; in class, if time runs short, the last step is finished together.
 
 ::: {.callout-note}
 ## The first code box takes a while

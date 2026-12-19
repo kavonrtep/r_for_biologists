@@ -22,7 +22,7 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-*RD29A* is one of the best-known drought-marker genes of *Arabidopsis*: within days without water, its transcript rises many times over. A lab member measured it, together with a second marker, *RAB18*, by qPCR in three watered and three droughted plants, and asked a coding agent to write the analysis. The question of this case study is: **is RD29A induced by drought, by how much, and how do you know that the agent's answer is right?** Allow about 30 minutes.
+*RD29A* is one of the best-known drought-marker genes of *Arabidopsis*: within days without water, its transcript rises many times over. A lab member measured it, together with a second marker, *RAB18*, by qPCR in three watered and three droughted plants, and asked a coding agent to write the analysis. The question of this case study is: **is RD29A induced by drought, by how much, and how do you know that the agent's answer is right?** Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ::: {.callout-note}
 ## About the agent session on this page

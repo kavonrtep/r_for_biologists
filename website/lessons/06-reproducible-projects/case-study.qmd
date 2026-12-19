@@ -20,7 +20,7 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-A colleague mutagenised *Arabidopsis* seeds with EMS (ethyl methanesulfonate), a chemical that changes G:C base pairs to A:T. They sequenced the genomes of the non-mutagenised parent and four mutant lines and called the variants against the reference genome. They have turned the analysis into a small project with scripts and a report, and you want to check it before you use it to choose lines for a screen. The question of this case study is not biological: **can someone who has only the project folder rebuild the figure and the report, and are the numbers in the report right?** You will work in a terminal, and use the R boxes on this page to check the result. Allow about 30 minutes.
+A colleague mutagenised *Arabidopsis* seeds with EMS (ethyl methanesulfonate), a chemical that changes G:C base pairs to A:T. They sequenced the genomes of the non-mutagenised parent and four mutant lines and called the variants against the reference genome. They have turned the analysis into a small project with scripts and a report, and you want to check it before you use it to choose lines for a screen. The question of this case study is not biological: **can someone who has only the project folder rebuild the figure and the report, and are the numbers in the report right?** You will work in a terminal, and use the R boxes on this page to check the result. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ## Get the project
 

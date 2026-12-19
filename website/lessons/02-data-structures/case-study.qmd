@@ -17,7 +17,7 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-This case study takes a realistic file from a colleague through every step of module 2: look at the raw text, import it with the right settings, check it, clean it in code, answer the question, and write a cleaned table that keeps every sample identity intact. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 30 minutes.
+This case study takes a realistic file from a colleague through every step of module 2: look at the raw text, import it with the right settings, check it, clean it in code, answer the question, and write a cleaned table that keeps every sample identity intact. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ## The question
 

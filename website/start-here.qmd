@@ -36,7 +36,7 @@ Each module answers one biological question and is organised into the same parts
 | **Concepts** | A full explanation of every new idea, with small examples that you can run and change in the browser. Read it before class. If you miss a class, the Concepts guide should let you learn the topic on your own. |
 | **Practice** | Short exercises with immediate feedback: predict an output, fill a gap, write a function, fix a bug, find a scientific error. |
 | **Case study** | A worked biological analysis that applies the concepts to a realistic question and data set. |
-| **Assignment** | Homework, usually a step in a downloadable project that you run on your own computer. |
+| **Assignment** | Homework in your own Git repository on the course server: you clone it, work in Positron connected to the server, and hand in with `git push`. The same starters are also available as downloadable projects for practice on your own computer. |
 | **Summary** | A short cheat sheet of the functions introduced and a checklist of what you should now be able to do. |
 | **Slides** | The slides used in class to discuss the module's concepts, with prediction questions. Useful for revision. |
 

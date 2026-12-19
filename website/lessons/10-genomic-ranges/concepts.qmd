@@ -335,14 +335,14 @@ query$in_subject <- overlapsAny(query, subject)
 query
 ```
 
-**How much do they share?** A hit says "they touch"; `pintersect()` says by how much:
+**How much do they share?** [Read]{.level-r} A hit says "they touch"; `pintersect()` says by how much:
 
 ```{webr}
 shared <- pintersect(query[queryHits(hits)], subject[subjectHits(hits)])
 width(shared)
 ```
 
-**Overlap types.** By default any shared base counts. `type =` narrows it:
+**Overlap types.** [Read]{.level-r} By default any shared base counts. `type =` and `minoverlap =` narrow it:
 
 ```{webr}
 findOverlaps(query, subject, type = "within")   # query entirely inside a subject
