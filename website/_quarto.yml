@@ -218,10 +218,10 @@ website:
                 href: lessons/12-shiny/slides.qmd
       - section: Capstone
         contents:
+          - text: The capstone project
+            href: capstone/index.qmd
           - text: Capstone briefs
             href: projects/capstones.qmd
-          - text: Project defense
-            href: capstone/index.qmd
   navbar:
     left:
       - start-here.qmd

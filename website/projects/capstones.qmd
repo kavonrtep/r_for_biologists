@@ -1,81 +1,113 @@
 ---
 title: Capstone project briefs
-description: Choose a scientific question, define acceptance checks, and prepare a project defense.
+description: Four questions with real public data, each with a first result to check and an assumption to defend.
 difficulty: Advanced
 catalogue_order: 15
 ---
 
-Choose one question and write a short specification during module 6; check one requirement in module 7, and agree the scope with your instructor in module 8. Start with one independently checked result, then extend the analysis. The supplied datasets fit in a small project and can be used offline after setup.
+Each brief is a starting point, not a specification: you write that yourself in week 6, following [the capstone page](../capstone/index.qmd). All four use **real public data** that you download and document, and each names:
 
-## Plan, build, and check your project
+- **the question**, with a result that would contradict it;
+- **the data**, with where they come from and what their terms allow;
+- **the first result**, small enough to check by hand or against an independent source;
+- **the assumption** most likely to be changed in your defense.
 
-| Checkpoint | Evidence to save |
-|---|---|
-| Write the specification | A README with the question, input source and units, the unit of observation, one expected result, and a failure case. State the software needed to run it. |
-| Check the first result | Calculate one answer by hand and turn it into a test before asking an agent for implementation help. Commit the test and document any decision the agent helped with. |
-| Reproduce the analysis | Give a peer a fresh copy. Ask them to run one documented command or sequence to produce your table and figure. Include a short interpretation and one limitation. |
-| Defend one choice | Pick an assumption from your brief. Predict what happens if it changes, then make and check the change yourself. [Practice defense](../capstone/index.qmd#rehearse-the-defense-with-a-clean-copy) |
+The four briefs are of comparable difficulty. Choose by subject, not by what looks easiest. You may also [use your own research question](../capstone/index.qmd#choose-a-question), agreed with the instructor in week 8.
 
-## Growth measurements
+| Brief | Data | Modules it leans on |
+|---|---|---|
+| [Lineage markers in the root tip](#how-specific-are-the-known-markers-of-root-cell-types) | The module 12 single-cell subset, or the full published sample | 2, 4, 5, 8, 12 |
+| [Assembly contiguity in one species](#how-much-does-the-assembly-method-change-the-contiguity-of-one-genome) | Genome assemblies from NCBI | 9, 11 |
+| [Proteome composition and growth temperature](#does-proteome-composition-predict-an-organisms-growth-temperature) | UniProt reference proteomes and TEMPURA | 4, 5, 8, 9 |
+| [SARS-CoV-2 clade succession](#do-sars-cov-2-clades-replace-each-other-in-waves) | Nextstrain open metadata | 2, 4, 5, 8 |
 
-**Question.** Does changing whether equality counts alter the first qualifying observation for either culture?
+---
 
-**Inputs and outputs.** Use the two synthetic culture trajectories from the growth archive. Elapsed time is in minutes and OD at 600 nm is dimensionless. Produce a one-row-per-culture CSV and a Quarto report with both curves and the cutoff. [Growth report project](growth-report.qmd)
+## How specific are the known markers of root cell types?
 
-**Validate.** Use one observed value as the cutoff. Predict the result for that culture under each rule. Check that the calculation gives the same answer when you shuffle the rows, and returns a missing time when no observation qualifies.
+**Question.** Cell types in single-cell data are named by marker genes: *MYB36* for endodermis, *GL2* for non-hair epidermis, *WOX5* for the stem-cell niche. How specific are these markers in one real sample, and does a marker's reputation in the literature predict how well it separates lineages here?
 
-**Defend.** Choose an interval between two sampled times and explain what can be inferred about the exact threshold crossing and what extra observations would narrow the interval. Explain why repeated measurements of two cultures give two culture trajectories.
+A result that would contradict the hypothesis: the well-known markers are no more lineage-specific than genes picked at random with the same overall expression.
 
-## Compare assembly contiguity
+**Data.** The nine-lineage subset in the [cell explorer starter](cell-explorer.qmd) (1,980 cells, 1,583 genes), or the full sample from the published atlas: Oliva and Lister (2025), [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0. One row is one cell. The lineage labels are the authors', assigned by comparison with a reference atlas, not an independent ground truth: that is a limitation to state, not a flaw to hide.
 
-**Question.** How does a minimum contig length affect the reported contiguity of different assemblies?
+**First result.** Define specificity before you compute it. One workable definition: the fraction of cells expressing the gene in its best lineage, divided by the mean fraction across all nine. Work one gene out by hand from a small table of counts, then check your function against the case study: at most 5% mitochondrial reads, *MYB36* (AT5G57620) is detected in 81.9% of the 216 endodermis cells and in almost no xylem cells.
 
-**Inputs and outputs.** Begin with the two invented assemblies in the worked CLI example. Add a third fabricated length table whose N50 you can calculate by hand. Record one row per assembly and minimum in your combined results, including the number of retained contigs, total bases, N50 in bases, and L50 in contigs. Include a length plot for each minimum and a short comparison. [Worked CLI and input table](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/assembly-comparison)
+**Checks to include.** A gene expressed equally everywhere should score the lowest possible specificity; a gene in one lineage only should score the highest. A gene detected in no cell must not divide by zero. Compare the 19 known markers with a matched random set of the same expression level, and say how you matched them.
 
-**Validate.** Include a length exactly at the minimum. Verify that it stays in the count and total. Include a malformed length and a minimum that would exclude all contigs from one assembly. In each case confirm the CLI reports the problem before creating a result directory. Explain which inputs are needed to distinguish contigs with the same identifier in different assemblies.
+**What to watch for.** Not every famous marker performs well here. *WOX5* marks the quiescent centre, a few cells, and in this subset its highest fraction is about 12% in cortex: too few of its own cells survived the sampling. A marker can be right in the literature and useless in your sample.
 
-**Defend.** Change the minimum live and trace one N50 change or one unchanged value through the retained lengths. Name another source of evidence you would need to make a claim about completeness or correctness.
+**Assumption to defend.** "Expressing" means at least one molecule detected. Change it to at least two, or to a normalised cutoff, and explain what happens to specificity and why detection in single-cell data depends on how deeply each cell was sequenced.
 
-## Plant trait ordination
+---
 
-**Question.** How sensitive are the positions of individual plants in a principal component analysis to the measurement units?
+## How much does the assembly method change the contiguity of one genome?
 
-**Inputs and outputs.** Use the six invented plants in the trait example. The input records height in centimetres, leaf width in millimetres, and a habitat label. Run scaled and unscaled PCA, convert one trait to a different unit, and repeat both fits. Save scores with plant IDs, a table of variance explained, and a labeled plot. [Trait CLI and input table](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/field-traits)
+**Question.** One species, many published genome assemblies, one genome underneath. How much do the reported contiguity statistics vary between assemblies of the same species, and how much of that variation is the scaffolding rather than the sequence?
 
-**Validate.** Compare fits by plant ID after independently reordering the rows. For the scaled fits, even if an entire axis reverses sign, distances between plants in the two-dimensional scores should agree to numeric tolerance. Check the percentage of variance captured by PC1 as well. Choose a tolerance and record it in your tests. Include a constant-trait case and explain the diagnostic.
+A result that would contradict the hypothesis: contig N50 and scaffold N50 rank the assemblies the same way, so scaffolding adds nothing to the comparison.
 
-**Defend.** Explain why centring and scaling affect the interpretation. Describe what the plot shows about these six records and what additional evidence would support a general claim about habitats.
+**Data.** Assemblies of one species from NCBI, via [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/). Choose a species with a small genome and several assemblies of different quality: *Saccharomyces cerevisiae*, *Escherichia coli* or *Arabidopsis thaliana* ecotypes. Take four to six assemblies and record each accession, its assembly level and its submitter. Assembly data at NCBI are in the public domain; cite the accession and the submitting group. Record the download date: an accession is stable, but the list of assemblies for a species is not.
 
-## Audit genomic interval annotations
+**First result.** Use your module 11 package: `contig_lengths()`, `record_lengths()` and `assembly_summary()`. For one assembly, check your number against the one NCBI reports in its assembly report. For *S. cerevisiae* GCA_002807125.1, for example, NCBI gives 304 scaffolds with a scaffold N50 of 114,510 bases, and splitting those scaffolds at runs of 10 or more N gives 367 contigs with a contig N50 of 83,767 bases. Disagreement with NCBI is informative: find out whether it is your gap threshold, your file (genomic versus chromosome-level) or your N50 rule.
 
-**Question.** How does an off-by-one error in coordinate conversion change which annotations overlap an interval?
+**Checks to include.** The three checks from the module 11 assignment: contig bases plus gap bases equal record bases, with the gap bases summed from the N runs; the gap-free assemblies really have no runs; two assemblies that share a multiset of contig lengths are flagged. Add a check that your summary is unchanged when the records are shuffled.
 
-**Inputs and outputs.** Use the invented sequence labels below. Save the two text blocks as separate TSV files, or enter them as R data frames. The starts and ends use the zero-based, end-excluded convention. Each record gives one interval on a named reference sequence. Use sequence names when comparing coordinates. The toy intervals are unstranded. [Coordinate conversion lesson](../lessons/10-genomic-ranges.qmd)
+**What to watch for.** A high N50 is not a good assembly. It measures length, not correctness: an assembly that wrongly joins two regions has a better N50 than the correct one.
 
-Probe intervals
+**Assumption to defend.** The gap threshold, `min_gap`. Change it from 10 to 1 or 100 and show which assemblies change their ranking, and why an assembler's choice of gap length is a convention rather than a measurement.
 
-```text
-id	sequence	start	end
-P1	toy1	2	6
-P2	toy1	8	10
-P3	toy2	1	2
-```
+---
 
-Annotation intervals
+## Does proteome composition predict an organism's growth temperature?
 
-```text
-id	sequence	start	end
-G1	toy1	0	4
-G2	toy1	4	8
-G3	toy2	0	4
-```
+**Question.** Proteins of heat-loving organisms must stay folded at temperatures that would denature ours. Does that constraint leave a signal in the bulk amino acid composition of a proteome, strong enough to predict an organism's optimal growth temperature from sequence alone?
 
-Export a table of overlapping probe–annotation pairs with the number of shared bases for each pair. Also export a summary with one row per probe, including those with zero hits. Draw the intervals on separate lines by reference sequence, or use one small table of converted starts and ends in your report.
+A result that would contradict the hypothesis: composition varies as much between organisms with similar temperatures as between organisms at opposite ends of the range.
 
-**Validate.** Draw the cells for `toy1` on paper. P1 should share two bases each with G1 and G2. P2 should have no hits, and P3 should share one base with G3. Check both the number of hits and the number of shared bases. Add a test where an interval on a different sequence has the same endpoints. Deliberately add 1 to both endpoints during conversion and identify the first failed expectation.
+**Data.** Two sources, both of which you download and document:
 
-**Defend.** Explain why two hits do not necessarily imply coverage by two disjoint segments. Use a case with overlapping annotations to explain how counting hits differs from counting uniquely covered bases.
+- **UniProt reference proteomes**: one FASTA per organism, from [rest.uniprot.org](https://rest.uniprot.org/). Record the proteome identifier (such as `UP000000625`), the release, and the date. CC BY 4.0.
+- **TEMPURA**, a curated table of optimal growth temperatures for about 9,000 prokaryotes: Sauer and Wang (2019), [doi:10.1264/jsme2.ME19073](https://doi.org/10.1264/jsme2.ME19073), distributed at [togodb.org/db/tempura](https://togodb.org/db/tempura). It is **CC BY-NC 3.0**: free for this course, not for commercial use. You must accept its licence to download it, which is itself worth a line in your provenance notes.
+
+Choose 15 to 30 organisms, spread across the temperature range and across at least three phyla, with no genus used twice. One row is one organism, not one protein.
+
+**First result.** The fraction of each of the 20 residues in each proteome. Check one by hand: take a short protein from the FASTA, count its residues yourself, and test your counting function against it. Then test the known signal, the combined fraction of I, V, Y, W, R, E and L. In five proteomes spanning the range it rises clearly with temperature:
+
+| Organism | Optimal temperature | IVYWREL |
+|---|---:|---:|
+| *Colwellia psychrerythraea* | 8 °C | 38.0% |
+| *Escherichia coli* | 37 °C | 39.4% |
+| *Thermus thermophilus* | 68 °C | 46.6% |
+| *Methanocaldococcus jannaschii* | 85 °C | 44.4% |
+| *Pyrococcus furiosus* | 100 °C | 46.2% |
+
+**Checks to include.** The 20 fractions of each proteome must sum to 1 (decide what to do with the non-standard letters X, U, B and Z before you see them). Your counter must give the same answer for a sequence split across lines. One organism's result must not change when the others are removed.
+
+**What to watch for.** The confounders are the point of the brief. Genome GC content pushes composition on its own: *Thermus thermophilus*, GC-rich, has the lowest isoleucine and lysine of these five despite growing at 68 °C. Closely related organisms share composition for reasons that have nothing to do with temperature, so a correlation computed over 20 organisms from three genera measures relatedness as much as physics.
+
+**Assumption to defend.** One observation is one organism. Change the set, dropping one clade or adding a second species of a genus already present, and show how much the correlation moves. Say what that instability means for the claim.
+
+---
+
+## Do SARS-CoV-2 clades replace each other in waves?
+
+**Question.** Nextstrain assigns every sequenced SARS-CoV-2 genome to a clade. Do clades succeed each other in time-limited waves, with one replacing another over a few months, or do many clades circulate together for years?
+
+A result that would contradict the hypothesis: clades overlap broadly in time, with no clade dominating its own period.
+
+**Data.** The open global metadata from Nextstrain: `https://data.nextstrain.org/files/ncov/open/global/metadata.tsv.xz`, one row per sequenced genome, with `date`, `region`, `country` and `Nextstrain_clade`. The file is rebuilt continuously, so **record the download date and a checksum**: your numbers will not reproduce without them. The underlying genomes come from INSDC; the Nextstrain builds are CC BY 4.0. The subsampled file is a few hundred kilobytes, small enough to commit.
+
+**First result.** Sequences per clade per month. Check it by hand: filter to one clade and one month, count the rows yourself, and compare. Then look at each clade's first and last month and its share of the month in which it peaks.
+
+**Checks to include.** Every row's date must parse, and rows with an incomplete date (`2021-03`, or a year alone) must be handled deliberately, not dropped silently: count them and say so. Monthly shares within a month must sum to 1. A clade present in one month only must still appear in your table.
+
+**What to watch for.** This is sequencing effort, not infections. Countries sequence at wildly different rates and change those rates over time, so a clade's share of sequences is not its share of cases. The sample is also unbalanced by region: in a recent build, North America and Europe supply about four fifths of the rows, Oceania fewer than twenty. Any claim about "the world" is a claim about who sequenced.
+
+**Assumption to defend.** The unit of time, and whether to pool regions. Change months to weeks, or compute the waves within one region rather than globally, and explain what changes and what that says about the apparent sharpness of a replacement.
+
+---
 
 ## Use your own research question
 
-Use the same checkpoints and keep the first analysis small enough to reproduce by hand. Record which data your reviewer may access and how to obtain them. If access is restricted, create a small public or synthetic input with the same columns and boundary cases so the analysis can be run and checked independently.
+Keep the first analysis small enough to check by hand, and bring these four things to the week 8 scope discussion: the question, the data (which exist now, with their access terms), the first result you will check, and the assumption you will change live. If your data are restricted, build a small synthetic input with the same columns and the same awkward cases, so a reviewer can run and check your code without the real data.

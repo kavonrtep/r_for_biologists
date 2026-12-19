@@ -1,96 +1,158 @@
 ---
 aliases:
   - ../lessons/12-agentic-projects.html
-title: Defend a reproducible analysis
+title: The capstone project
 lesson_id: agentic-projects
-description: Demonstrate a tested result and explain how a changed assumption affects
-  it.
+description: Choose a question, write a specification you can check, build a reproducible
+  analysis, and defend it live.
 minutes: 30
 prerequisites:
 - reproducible-projects
 objectives:
   - Write a specification with inputs, outputs, and an independently checkable result.
+  - Record where the data come from and what their terms allow.
   - Reproduce a result from a README and trace it to an input observation.
-  - Predict the effect of a changed assumption and verify it during a practice defense.
-status: draft
+  - Predict the effect of a changed assumption and verify it during the defense.
+status: review
 ---
 
 ::: {.callout-note}
-## Planning starts in week 6; the defense is the final session
+## You use this page from week 6 to the final session
 
-This page covers the whole capstone, and you use it twice. **From week 6** you need the first section: choose a question and write a specification you can check. The [milestones](#milestones) say what to have ready each week. **In the final session** you need the last section: the practice defense. You do not need the later modules to start — module 6 is enough to write a specification, and the analysis itself can use whatever the question needs.
+**In week 6** read the first four sections: what the capstone asks for, how to choose a question, how to write the specification, and where the data come from. The [milestones](#milestones) say what to have ready each week. **In week 12** read the last two sections, on the report and the defense. You do not need the later modules to start: module 6 is enough to write a specification, and the analysis can use the modules as they come.
 :::
 
-Choose an analysis question and write an input contract and acceptance test before delegating any implementation. Keep the final explanation and scientific judgment your own. [Assistance modes and review](../reference/review-assistance.qmd)
+## What the capstone asks for
 
-## Turn a scientific question into a testable specification
+The capstone is a small scientific analysis of your own, done properly: one question, real data, a result you have checked, and an explanation you can give without notes. It takes about **20 hours** over weeks 6 to 12, in place of exam preparation, and ends with a live defense in the final session.
 
-“Summarise the field measurements” leaves several decisions open. Which column is the measurement? What are its units? How should a missing value affect the denominator? A specification describes observable behaviour precisely enough that two people can independently predict the same output. An acceptance test makes one of those predictions executable.
+The finished project is a private GitHub repository, shared with the instructor, that contains:
 
-Suppose a project reports the mean height of measured plants. Its input is a numeric vector in centimetres, with `NA` for a plant whose height was unavailable. Its output includes the mean and the number measured. If no heights are available, report a missing mean and a count of zero. Calculate the expected result for `c(4, NA, 8)` before running this example.
+| Part | What it must show |
+|---|---|
+| A README | The question, where the data come from, and the one command (or short sequence) that reproduces every table and figure from the raw data. |
+| The raw data, untouched, with their provenance | Source, version or download date, licence or access terms, and a checksum. Large or restricted data are documented instead of committed (see [data](#where-the-data-come-from)). |
+| Documented code | At least one reusable function with roxygen-style comments. A package or a Shiny app is allowed but not required. |
+| Meaningful tests | At least one test whose expected value you worked out by hand, and tests of the boundary and failure cases in your specification. |
+| A report | A Quarto report with the result, at least one figure, its interpretation, and its limitations. |
+| A log | In `notes.md`: what you decided, what you checked, and what assistance you used, task by task. |
 
-```r
-height_summary <- function(cm) {
-  observed <- cm[!is.na(cm)]
-  avg <- if (length(observed)) mean(observed) else NA_real_
-  c(measured = length(observed), mean_cm = avg)
-}
-stopifnot(identical(height_summary(c(4, NA, 8)), c(measured = 2, mean_cm = 6)))
-height_summary(c(NA_real_, NA_real_))   # measured = 0, mean_cm = NA
-```
-
-## Defend a choice someone else can reproduce
-
-Put the question, input contract, and run command in the project README. Keep the raw observations intact and write derived outputs separately. Save a small test before asking a collaborator to suggest an implementation. Read the resulting change with `git diff` and trace one input all the way to its output.
-
-In a defense, a reviewer might ask what happens if the missing plant really measured zero. Change that one value on paper first: the count becomes three and the mean becomes four. Run the changed example and explain which assumption changed. This connects the code, a scientific quantity, and evidence another person can check. The next example illustrates how two plausible divisions can silently answer different questions.
-
-## Worked example
-
-```r
-values <- c(1, 2, NA, 3)
-observed <- values[!is.na(values)]
-stopifnot(length(observed) == 3, mean(observed) == 2)
-sum(values, na.rm = TRUE) / length(values)
-# [1] 1.5
-```
-
-## Manual practice
-
-Explain both denominators without running R. Modify the input so that both calculations agree.
-
-## Review the reasoning
-
-Ask a collaborator to suggest an edge case. Predict the expected answer yourself, then run it. Record whether the result changed your specification.
-
-## Milestones
-
-The capstone is 20 hours spread over the second half of the course, not a block of work at the end. Bring the week's evidence to class; each is small, and each is something a reviewer could look at.
-
-| Week | Evidence of progress |
-|---:|---|
-| 6 | A question and a dataset chosen, and a first specification written. |
-| 7 | One independent test of an expected result, and a plan for the implementation. |
-| 8 | Scope and scientific approach agreed with the instructor. |
-| 9 | Import working, and one result you have verified by hand. |
-| 10 | The main analysis complete. |
-| 11 | A peer reproduces your result from a fresh copy. |
-| 12 | The report finished and the defense rehearsed. |
-| 13 | Present, explain, and change one assumption live. |
-
-If a week slips, say so at the next class rather than catching up silently: the point of the milestones is that a problem with the question or the data is found in week 8 and not in week 12.
+The capstone is marked on the science and the evidence, not on size. A short analysis that you can reproduce, test, and explain earns more than a large one that you cannot. A Shiny app with many controls earns nothing extra for the controls. Keep the scope small enough that you can explain every line that produces your main result.
 
 ## Choose a question
 
-Return to the specification you started in module 6. The project briefs give inputs, deliverables, and hand checks for growth measurements, assembly contiguity, plant traits, and genomic intervals. Identify one check a reviewer can run and one assumption you can change during the defense. [Capstone briefs](../projects/capstones.qmd)
+Start with the [capstone briefs](../projects/capstones.qmd). Each brief gives a question, a public data set, a first result to check, and an assumption to change in the defense:
+
+- **Lineage markers in the root tip.** Single-cell data from module 12.
+- **Genome assemblies of one species.** Your module 11 package on real assemblies from NCBI.
+- **Proteome composition and growth temperature.** UniProt proteomes and a curated temperature table.
+- **SARS-CoV-2 clade succession.** Open genome metadata from Nextstrain.
+
+You may use **your own research question** instead, if three things hold:
+
+- the data exist now;
+- the first analysis is small enough to check by hand;
+- the instructor agrees the scope in week 8.
+
+A good question has a single answer that the data could contradict. "Explore the expression data" is not a question. "Is MYB36 confined to the endodermis in these cells?" is one: the data can say no.
+
+## Write a specification you can check
+
+A specification describes the analysis precisely enough that two people could predict the same output from it before any code exists. Write it in your README in week 6, and change it openly when you learn something: the log should show what changed and why.
+
+| Section | Questions it answers |
+|---|---|
+| Question | What single question does the project answer? What result would contradict the hypothesis? |
+| Data | Which files, from where, which version? What is one row (one cell, one genome, one organism)? What are the units? |
+| Input contract | Which columns must be present, with which types and ranges? What does the code do with a missing value, a duplicated identifier, a value outside the range? |
+| Outputs | Which tables and figures, with which columns and units? |
+| First result | One number you will work out by hand, or take from an independent source, before you write the code that computes it. |
+| Failure case | One input the code must refuse, with the message it gives. |
+| Assumption | One choice the result depends on (a threshold, a filter, a grouping) that you will change in the defense. |
+
+Here is a specification in miniature, for a question that is not one of the briefs: *do CRISPR guides with a higher GC content edit more efficiently?* The input is a table with one row per guide, a 20-base `sequence`, and `editing_pct` from 0 to 100. The first result is worked out on paper: the guide `GGGCCCAAATTTGGGCCCAA` has 12 G or C in 20 bases, 60%. The failure case is a guide that is not 20 bases long. Written as a function and two tests:
+
+```r
+gc_percent <- function(sequence) {
+  if (any(nchar(sequence) != 20)) {
+    stop("Every guide must be 20 bases; check the input table.")
+  }
+  bases <- strsplit(toupper(sequence), "")
+  vapply(bases, function(b) 100 * mean(b %in% c("G", "C")), numeric(1))
+}
+
+stopifnot(gc_percent("GGGCCCAAATTTGGGCCCAA") == 60)
+refused <- tryCatch(gc_percent("GGGCCC"), error = function(e) "refused")
+stopifnot(identical(refused, "refused"))
+```
+
+The assumption to change is the definition of "efficient": a cutoff of 50% editing, against using `editing_pct` as a continuous value. The defense would ask what that choice does to the conclusion.
+
+Write the test before you ask an assistant for the implementation. The test is your claim about what correct means; the implementation can come from anywhere, but it must pass your test.
+
+## Where the data come from
+
+[Read]{.level-r}
+
+A result is only as reproducible as its data. For every file you did not create yourself, record in the README:
+
+- **where it came from**: the URL, accession, or query you used, so someone else can get the same file;
+- **which version**: a release number, or the download date for data that change (Nextstrain metadata change with every build, and UniProt publishes a new release every few months);
+- **what you may do with it**: the licence or access terms, and what they require. Most data in the briefs are CC BY 4.0, which requires attribution. The TEMPURA temperature table is CC BY-NC 3.0, which also forbids commercial use. Restricted data, such as patient data or unpublished data from your lab, may not go into the repository at all;
+- **a checksum**: `tools::md5sum("data/raw/metadata.tsv.xz")` in R, or `sha256sum` in the terminal. If the file changes, the checksum shows it.
+
+Keep raw data in `data/raw/` and never edit it; write everything derived into `data/derived/` or `results/` from code. If the raw data are too large to commit (more than about 50 MB) or restricted, commit the script that downloads them and the checksum of what it downloaded. If your reviewer cannot have the data, make a small synthetic file with the same columns and the same awkward cases, so the code can still be run and checked.
+
+## Milestones
+
+The capstone is spread over seven weeks, not done at the end. Each milestone is small, and each produces evidence that someone else can look at. Push it to your repository by the start of the class that week.
+
+| Week | Evidence to push | Who looks at it |
+|---:|---|---|
+| 6 | The question, the data source, and a first specification in the README. | You; bring questions to the week 7 class. |
+| 7 | The raw data in `data/raw/` with provenance and a checksum; one test of the first result, failing. | You. |
+| 8 | Scope agreed: the instructor reads the specification and replies by the week 9 class. | The instructor. |
+| 9 | Import and input checks working; the first result's test passes. | You. |
+| 10 | The main analysis and its figure, with tests of the boundary and failure cases. | You. |
+| 11 | **Peer reproduction**: a named classmate clones your repository and follows the README, outside class, by the week 12 class. | Your reviewer, using the [feedback sheet](../assessment/index.qmd#practice-feedback-sheet). |
+| 12 | The report finished; the defense rehearsed with your reviewer, outside class. | Your reviewer. |
+| Final session | The defense. | The instructor. |
+
+**If a reproduction fails**, that is the milestone doing its job. Your reviewer records the first step that failed and opens an issue in your repository. You fix it and ask for one more run before the final session. Tell the instructor if your reviewer cannot run it at all, for example because the data are restricted, and agree a synthetic input instead.
+
+**If a week slips**, say so at the next class instead of catching up silently. The point of the milestones is to find a problem with the question or the data in week 8, not in week 12.
+
+The 20 hours are roughly: 2 for the question and specification, 2 for data and provenance, 10 for the analysis and its tests, 3 for the report, 1 for reproducing a classmate's project, and 2 for rehearsal.
+
+## Assistance
+
+Assistants are allowed, on the course's [assistance modes](../reference/review-assistance.qmd), with three things kept as your own work:
+
+- the question, the specification, and the expected values in your tests;
+- the interpretation and limitations in the report;
+- the explanation in the defense, which is given without assistance.
+
+For every task an assistant helped with, write one line in `notes.md`: what you asked for, what you checked, and what you kept, changed, or declined. A project done without assistance says so. Neither way earns more marks; an unexplained piece of code that you cannot account for in the defense earns fewer.
+
+## Write the report
+
+The report is a Quarto document in the repository that renders from the raw data with one command. It has five parts, each short:
+
+1. **Question and hypothesis**, with what result would contradict it.
+2. **Data**: where they come from, one row is what, how many rows, and what you removed and why (with counts).
+3. **Methods**: the steps, in words, with the parameters that matter (thresholds, filters, the test used).
+4. **Result**: the main table and figure, with the number that answers the question, its uncertainty where it has one, and the check that you trust it.
+5. **Interpretation and limitations**: what the result means biologically, what the data cannot show (the sampling, the missing controls, the confounders), and what evidence would be needed next.
 
 ## Rehearse the defense with a clean copy
 
-1. **Reproduce the result.** Give a reviewer your README, the project files, and the bundled or documented input. Have them run the command in a fresh directory. Record the expected output, its units, and any step that relied on your own R session.
-2. **Trace one result.** Pick one output row or figure point. Identify its source observation, the transformation that produced it, and an independent check. Explain one limitation of the biological interpretation.
-3. **Change one assumption live.** For the growth project, change a strict threshold to an inclusive one and choose an observation exactly at the boundary. For assembly metrics, change the minimum length. For plant traits, change the unit of one column. For the interval audit, move one endpoint across a boundary. Predict the effect before editing or running code. Explain any difference you observe without assistance.
-4. **Review one decision.** Show a small diff and its test. Identify what you wrote or decided, what assistance you used, and one suggestion you verified, revised, or declined. If you worked independently, say so.
+The defense is in the final session. The instructor announces the length and the order. It has four parts, and you rehearse all four with your reviewer in week 12.
 
-Use the [practice defense feedback sheet](../assessment/index.qmd#practice-feedback-sheet) to record one result reproduced and one point to improve. The instructor will provide the private submission route for assessed work.
+1. **Reproduce the result.** Your reviewer, or the instructor, clones the repository into a fresh folder and runs the command in the README. Note the expected output, its units, and any step that relied on your own R session.
+2. **Trace one result.** The examiner picks one row of a table or one point of a figure. You show the raw observation it came from, the steps that transformed it, and the check that confirms it. Then explain one limitation of what it means biologically.
+3. **Change one assumption live.** The examiner chooses an assumption from your specification: a threshold, a filter, a grouping. **Predict the effect first, out loud**, then make the change and run it. Explain any difference between the prediction and the result. Each brief names the assumption most likely to be asked about.
+4. **Account for one decision.** Show one commit, its diff, and the test that checks it. Say what you decided, what assistance you used, and one suggestion you checked and kept, changed, or declined.
 
-Original lecture material · [Project preparation, specification and review](https://kavonrtep.github.io/r_intro/Proteome_analysis_project/notes/agentic_coding_intro.html)
+Use the [feedback sheet](../assessment/index.qmd#practice-feedback-sheet) in the rehearsal: your reviewer records one result reproduced and one point to improve. The weights and pass criteria of the capstone and the defense are on the [assessment page](../assessment/index.qmd), once the instructor confirms them.
+
+Original course material: [Project preparation, specification and review](https://kavonrtep.github.io/r_intro/Proteome_analysis_project/notes/agentic_coding_intro.html).

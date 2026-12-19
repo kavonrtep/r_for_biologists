@@ -63,7 +63,7 @@ Every module has an overview page with a Concepts guide, practice, a case study,
 
 | | Topic | Current material |
 |---|---|---|
-| Final session | Capstone project and defense | [Defend a reproducible analysis](capstone/index.qmd) · [Capstone briefs](projects/capstones.qmd) |
+| Weeks 6–12 and the final session | Capstone project and defense | [The capstone project](capstone/index.qmd) · [Capstone briefs](projects/capstones.qmd) |
 
 ### Extension modules for self-study
 
