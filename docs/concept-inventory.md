@@ -376,22 +376,23 @@ Built on 19 December 2026: a Concepts guide that builds a package from nothing i
 
 ### 12 · Interactive applications with Shiny
 
-Question thread: how does a filter in the interface change the assembly statistics, and how do you know the number shown is right?
+Question thread: an app shows a number — how do you know it is right, and that every output on the screen describes the same selection?
 
-Planned on 17 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules-8-12.md)): the app becomes a single-cell explorer built on the module 8 data (gene choice, expression on the cluster map and per cluster, filters, download); the question thread will change with it.
+Built on 19 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules-8-12.md), [review](reviews/module-12.md)): a single-cell explorer on the real root-tip data of module 8 replaces the assembly filter app. The Concepts guide runs Shiny's reactive engine, `testServer()` and bslib in the browser (webR, with `options(expressions = 2000)`); apps themselves run on the course server. The case study audits a colleague's explorer whose map and table disagree about MYB36 (cells paired by position, a filter on one output only, a picker that matches symbols shared by RPL16 and H3.1 genes); the assignment builds the explorer with tested functions in `R/`, one reactive selection, a download, server tests and a manual test plan. There is no legacy lecture for Shiny. The `assemblyQC` workshop stays as optional practice in module 11.
 
 | Concept | Level | Now | Legacy | Notes |
 |---|---|---|---|---|
-| App structure: UI, server, `shinyApp`; running locally | W | ◐ | — | |
-| Inputs and outputs; render functions and output functions | W | ◐ | — | |
-| Reactivity: the reactive graph, `reactive()`, laziness and caching | R | ✓ | — | Explain with a diagram. |
-| `observe`, `observeEvent`, `eventReactive`; when to use each | R | — | — | |
-| Validation: `req`, `validate`, `need` | W | ◐ | — | |
-| Downloads: `downloadHandler` | R | ◐ | — | |
-| Layout with bslib | R | — | — | |
-| Separating analysis (package) from interface | W | ✓ | — | |
-| Testing: `testServer`, manual test plan | R | ◐ | — | |
-| Deployment options: local, Shiny Server, shinyapps.io, Shinylive | A | — | — | |
+| App structure: UI, server, `shinyApp`; running locally | W | ✓ | — | `app.R`, the `R/` folder sourced automatically, running on the course server through Positron |
+| Inputs and outputs; render functions and output functions | W | ✓ | — | Matching IDs; server-side selectize for many choices |
+| Reactivity: the reactive graph, `reactive()`, laziness and caching | R | ✓ | — | Mermaid graph; `reactiveConsole()` demonstration |
+| One selection, one reactive: every output that describes the selection reads it | W | ✓ | — | Added: the point of the case study |
+| `observe`, `observeEvent`, `eventReactive`; when to use each | R | ✓ | — | Optional assignment task with a Compare button |
+| Validation: `req`, `validate`, `need` | W | ✓ | — | |
+| Downloads: `downloadHandler` | R | ✓ | — | The download writes the reactive behind the table |
+| Layout with bslib | R | ✓ | — | `page_sidebar`, `sidebar`, `card`, `layout_columns` |
+| Separating analysis (package) from interface | W | ✓ | — | Functions in `R/explorer.R` tested with testthat without the app |
+| Testing: `testServer`, manual test plan | R | ✓ | — | Against a number worked out by hand; a written manual plan for what tests cannot see |
+| Deployment options: local, Shiny Server, shinyapps.io, Shinylive | A | ✓ | — | |
 
 ### Capstone project and defense
 
@@ -436,5 +437,5 @@ Extension modules follow the same contract as core modules, but they are self-pa
 | 09 | `translate`, alignment, BSgenome and `getSeq`, S4 help, GC-profile case study |
 | 10 | GRanges construction and operations, nearest features, GRangesList, `rtracklayer`, peak-annotation case study |
 | 11 | The usethis and devtools development loop, package anatomy, check output |
-| 12 | `observeEvent` and `eventReactive`, bslib layout, deployment options |
+| 12 | Closed on 19 December 2026 (single-cell explorer) |
 | E1–E9 | Not started. E1, E2 and E3 can reuse legacy topics and need new data. |
