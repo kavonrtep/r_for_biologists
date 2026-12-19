@@ -53,7 +53,7 @@ The first code box takes a while: it downloads roxygen2, pkgload and testthat in
 
 ## What a package is made of
 
-[Read]{.level-r}
+[Write]{.level-w}
 
 A minimal package is a folder with this inside:
 
@@ -225,7 +225,7 @@ In a script that another person will read, `asmqc::assembly_summary()` says wher
 
 ## Imports against Suggests
 
-[Read]{.level-r}
+[Write]{.level-w}
 
 Both are lists in `DESCRIPTION`, and the difference is whether your package can work without the other one.
 
@@ -516,7 +516,7 @@ That is the whole package: eight files, and you wrote six of them.
 
 ## Versions and NEWS
 
-[Aware]{.level-a}
+[Read]{.level-r}
 
 The version in `DESCRIPTION` is `major.minor.patch`. The convention that makes it useful to other people:
 
@@ -586,7 +586,7 @@ A useful division: ask for the structure, supply the facts yourself. "Convert th
 
 ## Finding help
 
-[Write]{.level-w}
+[Read]{.level-r}
 
 - `?devtools::check`, `?roxygen2::roxygenise` — as always, read Usage, Arguments and Value.
 - `usethis::use_r("stats")`, `usethis::use_test("stats")`, `usethis::use_mit_license()`, `usethis::use_package("Biostrings")` — these create or edit the right file for you and tell you what they did. Run them from inside the package directory.

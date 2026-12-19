@@ -27,7 +27,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `out <- numeric(n)`, `character(n)`, `vector("list", n)` | Preallocate a result, then fill `out[i]` | [Write]{.level-w} |
 | `while (cond) { ... }` | Repeat while a condition holds | [Read]{.level-r} |
 | `repeat { ... }`, `break`, `next` | Loop until `break`; leave the loop; skip to the next iteration | [Read]{.level-r} |
-| `x[-1] / x[-length(x)]` | Vectorised neighbour comparison, without a loop | [Write]{.level-w} |
+| `x[-1] / x[-length(x)]` | Vectorised neighbour comparison, without a loop | [Read]{.level-r} |
 | `system.time(expr)` | How long an expression takes (`elapsed`, in seconds) | [Aware]{.level-a} |
 
 ### Functions
@@ -47,9 +47,9 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 
 | Code | What it does | Level |
 |---|---|---|
-| `lapply(x, f)` | Apply `f` to each element; always returns a list | [Write]{.level-w} |
-| `sapply(x, f, extra = ...)` | Same, simplified to a vector or matrix when possible | [Write]{.level-w} |
-| `apply(m, 1, f)`, `apply(m, 2, f)` | Apply `f` to each row or each column of a matrix | [Write]{.level-w} |
+| `lapply(x, f)` | Apply `f` to each element; always returns a list | [Read]{.level-r} |
+| `sapply(x, f, extra = ...)` | Same, simplified to a vector or matrix when possible | [Read]{.level-r} |
+| `apply(m, 1, f)`, `apply(m, 2, f)` | Apply `f` to each row or each column of a matrix | [Read]{.level-r} |
 | `function(x) ...`, `\(x) ...` | An anonymous function, written inside the call | [Read]{.level-r} |
 | `vapply(x, f, numeric(1))` | Like `sapply()`, but checks the type and length of each result | [Read]{.level-r} |
 | `tapply(x, groups, f)` | Apply `f` to the values of each group | [Read]{.level-r} |
@@ -62,7 +62,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `stopifnot(f(input) == expected)` | A test: silent if it passes, stops if it fails | [Write]{.level-w} |
 | `stopifnot(isTRUE(all.equal(a, b)))` | Compare decimal numbers with a tolerance | [Write]{.level-w} |
 | `inherits(try(f(bad), silent = TRUE), "try-error")` | `TRUE` if `f(bad)` stops with an error | [Write]{.level-w} |
-| `Rscript --vanilla script.R` | Run a script in a fresh session from the terminal | [Write]{.level-w} |
+| `Rscript --vanilla script.R` | Run a script in a fresh session from the terminal | [Read]{.level-r} |
 | `print()` and `cat()` inside a function | Show intermediate values | [Read]{.level-r} |
 | `traceback()`, `browser()`, breakpoints | Show the chain of calls after an error; pause inside a function | [Read]{.level-r} |
 
@@ -116,7 +116,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 - [ ] Write a function with arguments, defaults and a return value. ([Concepts](concepts.qmd#writing-functions))
 - [ ] Explain why a function should get everything it needs through its arguments. ([Concepts](concepts.qmd#scope-what-a-function-can-see))
 - [ ] Make a function refuse wrong input with `stopifnot()`, `stop()` or `match.arg()`. ([Concepts](concepts.qmd#checking-the-input))
-- [ ] Apply a function to each element of a list with `sapply()`, and to each row of a matrix with `apply()`. ([Concepts](concepts.qmd#the-apply-family-one-function-for-each-element))
+- [ ] Read and predict a `sapply()` call over the elements of a list, and an `apply()` call over the rows of a matrix. ([Concepts](concepts.qmd#the-apply-family-one-function-for-each-element))
 - [ ] Write tests with independently worked-out answers, at the boundary and for empty input, and check that a test can fail. ([Concepts](concepts.qmd#testing-functions))
 - [ ] Describe how you would find the cause of an error inside a function. ([Concepts](concepts.qmd#debugging))
 - [ ] Run a script with `Rscript --vanilla` and read its output. ([Concepts](concepts.qmd#running-a-script-from-the-terminal))

@@ -28,10 +28,10 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `points()`, `lines()`, `text()`, `abline(h =, v =, a =, b =)` | Add to the current plot | [Write]{.level-w} |
 | `legend("topright", legend =, col =, pch =, bty = "n")` | Add a legend | [Write]{.level-w} |
 | `col`, `pch`, `cex`, `lty`, `lwd`, `main`, `xlab`, `ylab`, `xlim`, `ylim`, `log = "y"` | Colour, symbol, size, line type and width, titles, axis range, log axis | [Write]{.level-w} |
-| `hist(x, breaks = )` | Histogram; try several bin numbers | [Write]{.level-w} |
-| `boxplot(y ~ g, data = d)` | Box plots by group | [Write]{.level-w} |
-| `stripchart(y ~ g, data = d, vertical = TRUE, method = "jitter", add = TRUE)` | Every value, on top of a box plot | [Write]{.level-w} |
-| `barplot(table(x))` | Bars from counts | [Write]{.level-w} |
+| `hist(x, breaks = )` | Histogram; try several bin numbers | [Read]{.level-r} |
+| `boxplot(y ~ g, data = d)` | Box plots by group | [Read]{.level-r} |
+| `stripchart(y ~ g, data = d, vertical = TRUE, method = "jitter", add = TRUE)` | Every value, on top of a box plot | [Read]{.level-r} |
+| `barplot(table(x))` | Bars from counts | [Read]{.level-r} |
 | `cols[d$group]` | One colour per row from a named colour vector | [Write]{.level-w} |
 | `old <- par(mfrow = c(1, 2), mar = ...)`; `par(old)` | Grid of plots and margins; restore afterwards | [Read]{.level-r} |
 | `layout(matrix(...))` | Grid with panels of different sizes | [Read]{.level-r} |
@@ -55,8 +55,8 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `facet_wrap(~ g)`, `facet_grid(rows ~ cols)`, `scales = "free_y"` | Small multiples | [Write]{.level-w} |
 | `coord_cartesian(ylim = )` / `scale_y_continuous(limits = )` | Zoom keeping all data / remove data outside the limits | [Read]{.level-r} |
 | `coord_flip()` | Swap the axes | [Read]{.level-r} |
-| `labs(x =, y =, colour =, title =, caption =)` | Titles and legend titles | [Write]{.level-w} |
-| `theme_bw(base_size = )`, `theme(legend.position = "top")`, `element_blank()` | Appearance of everything that is not data | [Write]{.level-w} |
+| `labs(x =, y =, colour =, title =, caption =)` | Titles and legend titles | [Read]{.level-r} |
+| `theme_bw(base_size = )`, `theme(legend.position = "top")`, `element_blank()` | Appearance of everything that is not data | [Read]{.level-r} |
 | `geom_tile(aes(fill = v))`, `pheatmap::pheatmap()` | Heatmaps | [Read]{.level-r} |
 | `p1 + p2`, `p1 / p2`, `plot_layout(guides = "collect")`, `plot_annotation(tag_levels = "A")` | Combine plots with patchwork | [Read]{.level-r} |
 | `plotly::ggplotly(p)` | Interactive version for the web | [Aware]{.level-a} |

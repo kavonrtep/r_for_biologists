@@ -15,7 +15,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `x <- value` | Assign a value to the name `x` | [Write]{.level-w} |
 | `# text` | Comment: ignored by R | [Write]{.level-w} |
 | `ls()`, `rm(x)` | List objects; remove an object | [Write]{.level-w} |
-| `?name`, `help(name)`, `??"topic"`, `example(name)`, `args(name)` | Help page; search help; run examples; show arguments | [Write]{.level-w} |
+| `?name`, `help(name)`, `??"topic"`, `example(name)`, `args(name)` | Help page; search help; run examples; show arguments | [Read]{.level-r} |
 | `install.packages("pkg")`, `BiocManager::install("pkg")` | Install a package from CRAN or Bioconductor, once per environment | [Read]{.level-r} |
 | `library(pkg)`, `pkg::fun()` | Load a package in this session; call one function from a package | [Read]{.level-r} |
 | `getwd()` | Show the working directory | [Aware]{.level-a} |
@@ -34,10 +34,10 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 
 | Code | What it does | Level |
 |---|---|---|
-| `typeof()`, `class()` | Storage type; kind of object | [Write]{.level-w} |
-| `is.numeric()`, `is.character()`, `is.logical()` | Test a type | [Write]{.level-w} |
+| `typeof()`, `class()` | Storage type; kind of object | [Read]{.level-r} |
+| `is.numeric()`, `is.character()`, `is.logical()` | Test a type | [Read]{.level-r} |
 | `as.numeric()`, `as.integer()`, `as.character()`, `as.logical()` | Convert; impossible values become `NA` with a warning | [Write]{.level-w} |
-| `14L` | An integer rather than a double | [Write]{.level-w} |
+| `14L` | An integer rather than a double | [Read]{.level-r} |
 
 Implicit coercion order: logical → integer → double → character. `TRUE` counts as 1 and `FALSE` as 0.
 
@@ -50,7 +50,7 @@ Implicit coercion order: logical → integer → double → character. `TRUE` co
 | `seq_len(n)`, `seq_along(x)` | `1, ..., n`; positions of `x` (safe for length 0) | [Write]{.level-w} |
 | `rep(x, times = )`, `rep(x, each = )` | Repeat the whole vector; repeat each element | [Write]{.level-w} |
 | `c(a = 1, b = 2)`, `names(x)` | Named elements; get or set names | [Write]{.level-w} |
-| `x - 0.04`, `a / b` | Element-wise arithmetic; shorter vector is recycled | [Write]{.level-w} |
+| `x - 0.04`, `a / b` | Element-wise arithmetic; shorter vector is recycled | [Read]{.level-r} |
 
 ### Indexing and comparisons
 
@@ -72,10 +72,10 @@ Implicit coercion order: logical → integer → double → character. `TRUE` co
 
 | Code | What it does | Level |
 |---|---|---|
-| `sum()`, `mean()`, `median()`, `sd()`, `min()`, `max()`, `range()` | Summaries | [Write]{.level-w} |
+| `sum()`, `mean()`, `median()`, `sd()`, `min()`, `max()`, `range()` | Summaries | [Read]{.level-r} |
 | `sum(cond)`, `mean(cond)` | Count; proportion of `TRUE` | [Write]{.level-w} |
-| `which.max()`, `which.min()` | Position of the largest or smallest value | [Write]{.level-w} |
-| `sort()`, `rev()`, `diff()`, `cumsum()` | Order; reverse; differences between neighbours; running total | [Write]{.level-w} |
+| `which.max()`, `which.min()` | Position of the largest or smallest value | [Read]{.level-r} |
+| `sort()`, `rev()`, `diff()`, `cumsum()` | Order; reverse; differences between neighbours; running total | [Read]{.level-r} |
 | `NA`, `is.na(x)`, `mean(x, na.rm = TRUE)` | Missing value; test for it; ignore it in a summary | [Write]{.level-w} |
 | `NaN`, `Inf`, `NULL` | Undefined result; infinity; no value at all | [Read]{.level-r} |
 

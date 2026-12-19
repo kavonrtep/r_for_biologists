@@ -28,7 +28,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 1 Concepts guide](../lessons/01-r-fundamentals/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+These exercises practise the [module 1 Concepts guide](../lessons/01-r-fundamentals/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 Each exercise starts with its own fresh objects, so you can do them in any order, but they are arranged from simple to harder. When an exercise asks you to **predict**, decide on your answer before running anything. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -63,7 +63,7 @@ interval
 
 ## Subtract the blank
 
-**Core** · *Write · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading.
+**Core** · *Read · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: subtract_blank
@@ -317,7 +317,7 @@ mean(od, na.rm = TRUE)
 
 ## Find an argument in the help page
 
-*Write · getting help.* Open the help page for `seq` (run `?seq` in a new line, or in Positron). Find the argument that sets **how many** values the result has, and use it to create five evenly spaced values from 0 to 1.
+*Read · getting help.* Open the help page for `seq` (run `?seq` in a new line, or in Positron). Find the argument that sets **how many** values the result has, and use it to create five evenly spaced values from 0 to 1.
 
 ```{webr}
 #| exercise: help_seq

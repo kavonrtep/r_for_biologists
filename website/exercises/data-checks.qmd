@@ -27,7 +27,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 2 Concepts guide](../lessons/02-data-structures/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+These exercises practise the [module 2 Concepts guide](../lessons/02-data-structures/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 Each exercise starts with its own objects, so you can do them in any order. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -117,7 +117,7 @@ sum(is.na(od))
 
 ## Select a matrix cell
 
-**Core** · *Write · matrices.* Return the read count of `geneB` in sample `aba_1`. 
+**Core** · *Read · matrices.* Return the read count of `geneB` in sample `aba_1`. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: matrix_cell
@@ -149,7 +149,7 @@ counts["geneB", "aba_1"]
 
 ## Total reads per sample
 
-*Write · matrices.* Return the total number of reads in each sample (the library sizes). 
+*Read · matrices.* Return the total number of reads in each sample (the library sizes). 
 
 ```{webr}
 #| exercise: library_size
@@ -181,7 +181,7 @@ colSums(counts)
 
 ## Repair the list error
 
-*Write · lists.* This code fails with *non-numeric argument to binary operator*. Change the brackets so that it returns 20. 
+*Read · lists.* This code fails with *non-numeric argument to binary operator*. Change the brackets so that it returns 20. 
 
 ```{webr}
 #| exercise: list_element
@@ -327,7 +327,7 @@ setdiff(sheet, measured)
 
 ## Restore the leading zeros
 
-*Write · text.* A spreadsheet stored these sample numbers without zeros. Rebuild the three-character IDs `"001"`, `"007"`, `"012"`. 
+*Read · text.* A spreadsheet stored these sample numbers without zeros. Rebuild the three-character IDs `"001"`, `"007"`, `"012"`. 
 
 ```{webr}
 #| exercise: leading_zeros
@@ -355,7 +355,7 @@ sprintf("%03d", number)
 
 ## Clean padded identifiers
 
-*Write · text.* Two IDs have stray spaces. Clean them so that all three are found in the sheet. 
+*Read · text.* Two IDs have stray spaces. Clean them so that all three are found in the sheet. 
 
 ```{webr}
 #| exercise: trim_ids

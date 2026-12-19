@@ -36,7 +36,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 5 Concepts guide](../lessons/05-visualization/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. The plot appears, and a message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (9 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+These exercises practise the [module 5 Concepts guide](../lessons/05-visualization/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. The plot appears, and a message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (9 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 The page loads `dplyr`, `ggplot2` and `patchwork` when it starts, which takes up to half a minute. Each exercise creates its own small table, so you can do them in any order. Before you run anything, predict what the plot will show. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -70,7 +70,7 @@ answer
 
 ## Set the histogram bins
 
-*Write · base graphics.* Draw a histogram of yeast colony areas with bins 0.1 mm² wide, from 0.6 to 1.6 mm². The code returns the number of bins.
+*Read · base graphics.* Draw a histogram of yeast colony areas with bins 0.1 mm² wide, from 0.6 to 1.6 mm². The code returns the number of bins.
 
 ```{webr}
 #| exercise: hist_bins
@@ -104,7 +104,7 @@ length(h$counts)
 
 ## A box plot from a formula
 
-**Core** · *Write · base graphics.* Draw a box plot of the γH2AX signal `gh2ax` split by `genotype`. `boxplot()` returns the statistics it drew; the code shows the medians.
+**Core** · *Read · base graphics.* Draw a box plot of the γH2AX signal `gh2ax` split by `genotype`. `boxplot()` returns the statistics it drew; the code shows the medians. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: box_formula
@@ -522,7 +522,7 @@ seedling_means |> summarise(mean = mean(gh2ax), se = sd(gh2ax) / sqrt(n()))
 
 ## An axis title with its unit
 
-**Core** · *Write · labels.* Give the y axis the title `"γH2AX (a.u.)"` and remove the x axis title (`NULL`).
+**Core** · *Read · labels.* Give the y axis the title `"γH2AX (a.u.)"` and remove the x axis title (`NULL`). This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: axis_units

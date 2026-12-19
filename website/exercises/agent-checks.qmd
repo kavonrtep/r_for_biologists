@@ -27,7 +27,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 7 Concepts guide](../lessons/07-agentic-development/concepts.qmd). Work in **manual** mode: the point is to build the checking skills that you will use on an agent's work, so do them without an assistant. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (7 of them, about 30 minutes) are the required path. The others are extra practice.
+These exercises practise the [module 7 Concepts guide](../lessons/07-agentic-development/concepts.qmd). Do these with no assistant at all, not even to explain an error message: this is stricter than manual mode, because the point is to build the checking skills that you will use on an agent's work. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (7 of them, about 30 minutes) are the required path. The others are extra practice.
 
 ## Which part runs the command?
 
@@ -398,7 +398,7 @@ flagged
 
 ## A key in the script
 
-*Write · secrets.* Before committing, find the line numbers of a script that contain something that looks like an API key: `sk-` followed by at least 20 letters or digits.
+*Read · secrets.* Before committing, find the line numbers of a script that contain something that looks like an API key: `sk-` followed by at least 20 letters or digits.
 
 ```{webr}
 #| exercise: secret_scan

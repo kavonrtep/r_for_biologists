@@ -12,8 +12,8 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 
 | Code or idea | What it means | Level |
 |---|---|---|
-| tidy data | Each variable a column, each observation a row, each value a cell | [Write]{.level-w} |
-| wide / long | Measurements spread across columns / one row per measurement | [Write]{.level-w} |
+| tidy data | Each variable a column, each observation a row, each value a cell | [Read]{.level-r} |
+| wide / long | Measurements spread across columns / one row per measurement | [Read]{.level-r} |
 | <code>x &#124;&gt; f(y)</code> | `f(x, y)`: pass the result on the left as the first argument | [Write]{.level-w} |
 | `x %>% f(y)` | The older magrittr pipe; same idea | [Read]{.level-r} |
 | tibble | Data frame that prints its size and column types and never changes names | [Read]{.level-r} |
@@ -30,10 +30,10 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `mutate(df, new = expr)` | Add or replace columns; never changes the number of rows | [Write]{.level-w} |
 | `if_else(cond, yes, no, missing = )` | Two outcomes per row; strict about types | [Write]{.level-w} |
 | `case_when(cond ~ value, ..., .default = )` | Several outcomes; first `TRUE` condition wins | [Write]{.level-w} |
-| `arrange(df, a, desc(b))` | Sort rows; `NA` last | [Write]{.level-w} |
-| `distinct(df, a, b)` | Unique rows or combinations | [Write]{.level-w} |
-| `count(df, a, b)` | Number of rows per combination | [Write]{.level-w} |
-| `slice_head()`, `slice_max(df, x, n = 3)`, `slice_sample()` | Pick rows by position or value | [Write]{.level-w} |
+| `arrange(df, a, desc(b))` | Sort rows; `NA` last | [Read]{.level-r} |
+| `distinct(df, a, b)` | Unique rows or combinations | [Read]{.level-r} |
+| `count(df, a, b)` | Number of rows per combination | [Read]{.level-r} |
+| `slice_head()`, `slice_max(df, x, n = 3)`, `slice_sample()` | Pick rows by position or value | [Read]{.level-r} |
 | `pull(df, a)` | Extract one column as a vector | [Write]{.level-w} |
 
 ### Groups
@@ -54,8 +54,8 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `pivot_longer(df, cols, names_to = , values_to = )` | Columns to rows; rows = rows × gathered columns | [Write]{.level-w} |
 | `names_prefix = "d"`, `names_transform = as.integer` | Clean the names while pivoting | [Write]{.level-w} |
 | `pivot_wider(df, names_from = , values_from = )` | Rows to columns; the other columns must identify each row | [Write]{.level-w} |
-| `separate_wider_delim(df, col, delim = "_", names = )` | Split one column into several | [Write]{.level-w} |
-| `unite(df, "new", a, b, sep = "-")` | Glue columns together | [Write]{.level-w} |
+| `separate_wider_delim(df, col, delim = "_", names = )` | Split one column into several | [Read]{.level-r} |
+| `unite(df, "new", a, b, sep = "-")` | Glue columns together | [Read]{.level-r} |
 
 ### Joins
 
@@ -73,10 +73,10 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 
 | Code | What it does | Level |
 |---|---|---|
-| `str_trim()`, `str_to_upper()`, `str_to_lower()` | Clean spaces and case | [Write]{.level-w} |
-| `str_detect(x, pattern)` | `TRUE` if the pattern occurs; use in `filter()` | [Write]{.level-w} |
-| `str_replace()`, `str_replace_all()`, `str_remove()` | Change or remove matches | [Write]{.level-w} |
-| `str_extract()`, `str_split()`, `str_sub()`, `str_pad()`, `str_c()`, `str_length()` | Extract, split, cut, pad, join, measure | [Write]{.level-w} |
+| `str_trim()`, `str_to_upper()`, `str_to_lower()` | Clean spaces and case | [Read]{.level-r} |
+| `str_detect(x, pattern)` | `TRUE` if the pattern occurs; use in `filter()` | [Read]{.level-r} |
+| `str_replace()`, `str_replace_all()`, `str_remove()` | Change or remove matches | [Read]{.level-r} |
+| `str_extract()`, `str_split()`, `str_sub()`, `str_pad()`, `str_c()`, `str_length()` | Extract, split, cut, pad, join, measure | [Read]{.level-r} |
 | <code>^ $ . [ ] \\d \\w + * ? {n} &#124; ( )</code> | Regular expression building blocks | [Read]{.level-r} |
 | `"\\."` | A literal dot: escape with two backslashes in an R string | [Read]{.level-r} |
 | `ymd()`, `dmy()`, `as.integer(date2 - date1)` | Read dates; days between dates | [Read]{.level-r} |

@@ -363,7 +363,8 @@ Built on 19 December 2026: a Concepts guide that builds a package from nothing i
 | Package anatomy: `DESCRIPTION`, `NAMESPACE`, `R/`, `man/`, `tests/`, `inst/`, `data/` | W | ✓ | — | Which are generated and must never be edited |
 | The development loop: `usethis::create_package`, `use_r`, `devtools::load_all`, `document`, `test`, `check`, `install` | W | ✓ | — | `load_all()` for the loop; a fresh session is the real test |
 | roxygen2 documentation; `@export`, `@param`, `@return`, `@examples` | W | ✓ | — | `@return` as a scientific claim; `@inheritParams` |
-| Exports and namespaces; `pkg::fun` inside packages; Imports vs Suggests | W | ✓ | — | Why package code must not call `library()`; guarded Suggests |
+| Exports and namespaces; `pkg::fun` inside packages | R | ✓ | — | `@export` itself is written under roxygen2; `NAMESPACE` is generated. Why package code must not call `library()` |
+| Imports vs Suggests | W | ✓ | — | Guarded Suggests with `requireNamespace()`; students declare their own dependencies in the assignment |
 | testthat: `test_that`, expectations, test-driven changes, fixtures | W | ✓ | — | Expected value worked out by hand, before the function |
 | `R CMD check`: reading errors, warnings and notes | R | ✓ | — | The three failures students meet first |
 | Including example data and a README | R | ✓ | — | `inst/extdata` and `system.file()` |

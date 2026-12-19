@@ -27,7 +27,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 3 Concepts guide](../lessons/03-functions-testing/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+These exercises practise the [module 3 Concepts guide](../lessons/03-functions-testing/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 Before you run anything, predict the result by hand. Most of these exercises are about a value at a boundary, and the point is to decide it before R does. Each exercise starts with its own objects, so you can do them in any order. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -455,7 +455,7 @@ answer
 
 ## Summarise each element of a list
 
-**Core** · *Write · sapply().* The plates have different numbers of wells. Return the mean of each plate.
+**Core** · *Read · sapply().* The plates have different numbers of wells. Return the mean of each plate. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: plate_means
@@ -483,7 +483,7 @@ sapply(plates, mean)
 
 ## Apply a function to each row
 
-*Write · apply().* Find the highest count of each gene (each row).
+*Read · apply().* Find the highest count of each gene (each row).
 
 ```{webr}
 #| exercise: row_max

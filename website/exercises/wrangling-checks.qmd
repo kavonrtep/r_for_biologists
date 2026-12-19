@@ -34,7 +34,7 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
-These exercises practise the [module 4 Concepts guide](../lessons/04-data-wrangling/concepts.qmd). Work in **manual** mode: no assistant, but R help and the course pages are allowed. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+These exercises practise the [module 4 Concepts guide](../lessons/04-data-wrangling/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 The page loads `dplyr`, `tidyr`, `stringr` and `lubridate` when it starts, which takes a little while. Each exercise creates its own small table, so you can do them in any order. Before you run anything, predict how many rows the result will have. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 
@@ -231,7 +231,7 @@ field |>
 
 ## Count the design
 
-*Write · count.* Check the experimental design: count the plants for each combination of genotype and treatment.
+*Read · count.* Check the experimental design: count the plants for each combination of genotype and treatment.
 
 ```{webr}
 #| exercise: count_design
@@ -419,7 +419,7 @@ means |>
 
 ## Split a sample name into its parts
 
-*Write · separate_wider_delim.* The sample names pack condition, time and replicate into one string. Split them at the right character.
+*Read · separate_wider_delim.* The sample names pack condition, time and replicate into one string. Split them at the right character.
 
 ```{webr}
 #| exercise: split_names
@@ -542,7 +542,7 @@ visits |> left_join(sheet_ok, by = "plant", relationship = "many-to-one") |> nro
 
 ## Clean inconsistent identifiers
 
-**Core** · *Write · stringr.* The field log contains the same plant codes typed in different ways. Make them match the plant sheet, which uses `P01`, `P02` and `P03`.
+**Core** · *Read · stringr.* The field log contains the same plant codes typed in different ways. Make them match the plant sheet, which uses `P01`, `P02` and `P03`. This is a Read concept: you may look at the Concepts guide while you do it.
 
 ```{webr}
 #| exercise: clean_ids
@@ -570,7 +570,7 @@ str_to_upper(str_trim(ids))
 
 ## Anchor a pattern
 
-*Write · regular expressions.* Flag the control probes, whose names **start** with `AFFX`. The third probe is a gene probe whose name merely contains `AFFX`, so it must not be flagged.
+*Read · regular expressions.* Flag the control probes, whose names **start** with `AFFX`. The third probe is a gene probe whose name merely contains `AFFX`, so it must not be flagged.
 
 ```{webr}
 #| exercise: anchor_pattern
@@ -598,7 +598,7 @@ str_detect(probes, "^AFFX")
 
 ## Days after sowing
 
-*Write · dates.* The plants were sown on 23 February 2026. Convert the imaging dates to days after sowing, as whole numbers.
+*Read · dates.* The plants were sown on 23 February 2026. Convert the imaging dates to days after sowing, as whole numbers.
 
 ```{webr}
 #| exercise: days_after
@@ -626,7 +626,7 @@ as.integer(ymd(imaged) - ymd("2026-02-23"))
 
 ## Translate a filter into base R
 
-*Write · base R equivalents.* Complete the base R version of `filter(field, d21 > 30)$plant`. It must not return a row of `NA`s for the unmeasured plant.
+*Read · base R equivalents.* Complete the base R version of `filter(field, d21 > 30)$plant`. It must not return a row of `NA`s for the unmeasured plant.
 
 ```{webr}
 #| exercise: base_filter

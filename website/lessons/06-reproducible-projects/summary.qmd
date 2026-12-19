@@ -27,7 +27,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 |---|---|---|
 | `getwd()`, `list.files("data", recursive = TRUE)`, `file.exists()` | Find out why a path fails | [Write]{.level-w} |
 | `file.path("data", "raw", "plots.csv")`, `basename()`, `dirname()` | Build and take apart paths | [Write]{.level-w} |
-| `Rscript --vanilla scripts/x.R` | Run a script in a fresh session, from the project folder | [Write]{.level-w} |
+| `Rscript --vanilla scripts/x.R` | Run a script in a fresh session, from the project folder | [Read]{.level-r} |
 | `args <- commandArgs(trailingOnly = TRUE)` | Arguments after the script name, as text | [Write]{.level-w} |
 | `stop("Usage: ...", call. = FALSE)`, `message()` | Clear error; progress to standard error | [Write]{.level-w} |
 | `dir.create(outdir, recursive = TRUE, showWarnings = FALSE)` | Make the output folder | [Write]{.level-w} |

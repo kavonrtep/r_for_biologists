@@ -16,12 +16,12 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `factor(x, levels = c(...))` | Categories with fixed levels; the first level is the reference | [Write]{.level-w} |
 | `levels()`, `relevel(f, ref = "...")`, `droplevels()` | Show levels; change the reference level; remove unused levels | [Write]{.level-w} |
 | `as.numeric(as.character(f))` | Convert a factor of numbers to the numbers, not the level codes | [Write]{.level-w} |
-| `matrix(values, nrow =, byrow =, dimnames =)` | Build a matrix (filled column by column by default) | [Write]{.level-w} |
-| `m[row, col]`, `m[, "name"]`, `m[i, , drop = FALSE]` | Index a matrix; keep the dimensions | [Write]{.level-w} |
+| `matrix(values, nrow =, byrow =, dimnames =)` | Build a matrix (filled column by column by default) | [Read]{.level-r} |
+| `m[row, col]`, `m[, "name"]`, `m[i, , drop = FALSE]` | Index a matrix; keep the dimensions | [Read]{.level-r} |
 | `dim()`, `nrow()`, `ncol()`, `rownames()`, `colnames()`, `t()` | Dimensions, names, transpose | [Write]{.level-w} |
-| `rowSums()`, `colSums()`, `rowMeans()`, `colMeans()`, `cbind()`, `rbind()` | Row and column summaries; join columns or rows | [Write]{.level-w} |
-| `list(name = value, ...)` | A container for elements of any type | [Write]{.level-w} |
-| `l["a"]`, `l[["a"]]`, `l$a`, `l$a <- NULL` | A smaller list; the element itself; the same; remove an element | [Write]{.level-w} |
+| `rowSums()`, `colSums()`, `rowMeans()`, `colMeans()`, `cbind()`, `rbind()` | Row and column summaries; join columns or rows | [Read]{.level-r} |
+| `list(name = value, ...)` | A container for elements of any type | [Read]{.level-r} |
+| `l["a"]`, `l[["a"]]`, `l$a`, `l$a <- NULL` | A smaller list; the element itself; the same; remove an element | [Read]{.level-r} |
 | `data.frame(col = values, ...)` | A table: one vector per column, all of the same length | [Write]{.level-w} |
 | `df$col`, `df[rows, cols]`, `df[df$x > 1, ]`, `subset(df, x > 1, select = c(a, b))` | Extract a column; select rows and columns | [Write]{.level-w} |
 | `df$new <- ...`, `df$col[condition] <- value` | Add a column; change selected values | [Write]{.level-w} |
@@ -35,9 +35,9 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 | `head()`, `tail()`, `summary()`, `names()` | First and last rows; per-column summary; column names | [Write]{.level-w} |
 | `unique()`, `table(a)`, `table(a, b)` | Distinct values; counts; a design table | [Write]{.level-w} |
 | `sort(x)`, `order(x)`, `df[order(df$a, -df$b), ]`, `rev()` | Sorted values; sorting positions; sort rows; reverse | [Write]{.level-w} |
-| `paste()`, `paste0()`, `paste(x, collapse = ", ")` | Join text, with or without a space; collapse a vector | [Write]{.level-w} |
-| `nchar()`, `trimws()`, `toupper()`, `tolower()`, `substr(x, start, stop)` | Length; remove outer spaces; change case; extract part | [Write]{.level-w} |
-| `sprintf("%03d", n)`, `sprintf("%.1f", x)` | Pad integers with zeros; format decimals | [Write]{.level-w} |
+| `paste()`, `paste0()`, `paste(x, collapse = ", ")` | Join text, with or without a space; collapse a vector | [Read]{.level-r} |
+| `nchar()`, `trimws()`, `toupper()`, `tolower()`, `substr(x, start, stop)` | Length; remove outer spaces; change case; extract part | [Read]{.level-r} |
+| `sprintf("%03d", n)`, `sprintf("%.1f", x)` | Pad integers with zeros; format decimals | [Read]{.level-r} |
 
 ### Files and paths
 
@@ -52,7 +52,7 @@ The level shows what you must be able to do: [Write]{.level-w} write it yourself
 
 | Code | What it does | Level |
 |---|---|---|
-| `readLines(file, n = 5)` | Look at the raw lines before importing | [Write]{.level-w} |
+| `readLines(file, n = 5)` | Look at the raw lines before importing | [Read]{.level-r} |
 | `read.table()`, `read.csv()`, `read.csv2()`, `read.delim()` | Read delimited text; differ in separator, decimal and header defaults | [Write]{.level-w} |
 | `sep`, `header`, `dec`, `comment.char`, `skip`, `na.strings`, `colClasses`, `col.names` | The import settings to check every time | [Write]{.level-w} |
 | `write.csv(df, file, row.names = FALSE)`, `write.table(df, file, sep = "\t", row.names = FALSE)` | Write CSV or TSV without a row-number column | [Write]{.level-w} |

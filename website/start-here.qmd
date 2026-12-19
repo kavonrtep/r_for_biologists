@@ -63,10 +63,10 @@ Later in the course you will use coding agents to write larger amounts of code. 
 | Label | You must be able to… | Example |
 |---|---|---|
 | **Write** | Write the code yourself, without an assistant, predict its result and fix it. | Select the rows of a data frame where a measurement exceeds a threshold. |
-| **Read** | Explain what the code does, predict its output, spot a wrong assumption and make a small change. You do not need to write it from memory. | Explain why a `left_join()` produced more rows than the input table. |
+| **Read** | Explain what the code does, predict its output, spot a wrong assumption and make a small change. You do not need to write it from memory: when a task asks you to use a Read concept, you may look it up in R help, the Concepts guide and the summary. | Explain why a `left_join()` produced more rows than the input table. |
 | **Aware** | Know what it is for, when to use it and where to find out more. | Know that `tryCatch()` handles errors and when that is useful. |
 
-Every concept is explained in full, whatever its label. The label tells you how it will be practised and assessed: **Write** concepts appear in the practical exam without AI assistance, and **Read** concepts in the code-review exercises and your project defense.
+Every concept is explained in full, whatever its label. The label tells you how it will be practised and assessed: **Write** concepts appear in the practical exam, where you produce the code without AI assistance, and **Read** concepts in the code-review exercises and your project defense, where you may consult references. Practice exercises and assignments sometimes ask you to write code for a Read concept; that is practice, and looking things up is expected.
 
 ## Working with AI assistants
 

@@ -28,7 +28,7 @@ One page to come back to. Each row is labelled [Write]{.level-w} (you should be 
 | `start(x)`, `end(x)`, `width(x)` | the coordinates | [Write]{.level-w} |
 | `seqnames(x)`, `strand(x)` | chromosome and strand, as `Rle` | [Write]{.level-w} |
 | `mcols(x)`, `x$column` | the metadata columns | [Write]{.level-w} |
-| `x[i]`, `sort(x)`, `length(x)` | subset, sort, count | [Write]{.level-w} |
+| `x[i]`, `sort(x)`, `length(x)` | subset, sort, count | [Read]{.level-r} |
 | `seqinfo(x)`, `seqlevels(x)`, `seqlengths(x)` | what R knows about the chromosomes | [Read]{.level-r} |
 
 `x$start` is `NULL`: `start` is part of the range, not a metadata column. `x[i, ]` is an error: a `GRanges` has one dimension.
@@ -53,7 +53,7 @@ All of these are strand-aware except `shift()`, `narrow()` and `restrict()`. For
 | Code | What it does | Level |
 |---|---|---|
 | `reduce(x)` | merge overlapping and touching intervals | [Read]{.level-r} |
-| `sum(width(reduce(x)))` | bases covered, counted once | [Write]{.level-w} |
+| `sum(width(reduce(x)))` | bases covered, counted once | [Read]{.level-r} |
 | `disjoin(x)` | cut at every boundary | [Read]{.level-r} |
 | `gaps(x)` | the stretches between | [Read]{.level-r} |
 | `coverage(x)` | depth at each base, as an `Rle` | [Read]{.level-r} |
