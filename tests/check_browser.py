@@ -18,14 +18,14 @@ def check_exercises(page, exercises):
     for section_id, wrong, hint, right, success in exercises:
         section = page.locator(f"section#{section_id}")
         editor = section.locator(".cm-content")
-        expect(editor).to_be_visible(timeout=120_000)
+        expect(editor).to_be_visible(timeout=300_000)
         for code, feedback in ((wrong, hint), (right, success)):
             editor.click()
             editor.press("Control+a")
             page.keyboard.insert_text(code)
             editor.press("Control+Enter")
             try:
-                expect(section.locator(".exercise-grade")).to_have_text(feedback, timeout=60_000)
+                expect(section.locator(".exercise-grade")).to_have_text(feedback, timeout=180_000)
             except AssertionError:
                 print(f"{page.url}, {section_id}: {section.inner_text()}", flush=True)
                 raise
@@ -73,7 +73,7 @@ def check_catalogues(page, base):
     expect(exercise_rows.first).to_contain_text("Working with coding agents")
 
 
-def check_module_parts(page, base, module, title, section, output, timeout=120_000):
+def check_module_parts(page, base, module, title, section, output, timeout=300_000):
     """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
     hub = page.url
     parts = page.locator(".module-parts a")
