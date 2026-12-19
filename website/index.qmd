@@ -7,6 +7,16 @@ Learn to turn a biological question into an R analysis you can run, test, and ex
 
 The course is for biology students with little or no programming experience. You need a computer on which you can install software. A modern web browser is enough for the first exercises.
 
+## Why R? {#why-r}
+
+Eight pictures from real biological data, each made with a few lines of R: cells in a root tip, the origin of replication in a genome, waves of a virus, a mutation that ruins a protein. **[Open the slides](why-r.qmd).**
+
+::: {.front-strip}
+[![](assets/front/06-single-cell.png){fig-alt="Two UMAP plots of 1,980 root cells, one coloured by lineage and one by MYB36 expression"}](why-r.qmd)
+
+[![](assets/front/05-gc-skew.png){fig-alt="Cumulative GC skew along the E. coli genome, marking the origin and terminus of replication"}](why-r.qmd)
+:::
+
 ## Start here
 
 New to the course? Read **[how the course works](start-here.qmd)** first. It explains the weekly rhythm, what each part of a module is for, and what you are expected to write yourself. Then [set up your computer](setup/index.qmd) and begin [module 1](lessons/01-r-fundamentals.qmd).

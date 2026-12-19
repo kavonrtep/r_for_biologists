@@ -177,3 +177,10 @@ main a[href$=".zip"]::before {
   .lc-illustration { width: 7rem; }
   .map-illustration, .listing-illustration { display: none; }
 }
+
+/* Front-page strip of motivation figures */
+.front-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0 1.6rem; align-items: center; }
+.front-strip p { margin: 0; }
+.front-strip img { width: 100%; height: auto; border: 1px solid var(--sage-2); border-radius: 0.4rem; background: #fff; }
+.front-strip a:hover img { border-color: var(--leaf-2); }
+@media (max-width: 800px) { .front-strip { grid-template-columns: 1fr; } }

@@ -224,6 +224,7 @@ website:
             href: projects/capstones.qmd
   navbar:
     left:
+      - why-r.qmd
       - start-here.qmd
       - lessons/index.qmd
       - exercises/index.qmd

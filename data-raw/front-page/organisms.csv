@@ -1,0 +1,14 @@
+organism,topt_c,proteome,group
+Colwellia psychrerythraea,8,UP000000547,Bacteria
+Psychrobacter arcticus,22,UP000000546,Bacteria
+Shewanella frigidimarina,22,UP000000684,Bacteria
+Listeria monocytogenes,37,UP000000817,Bacteria
+Escherichia coli,37,UP000000625,Bacteria
+Bacillus subtilis,37,UP000001570,Bacteria
+Geobacillus stearothermophilus,60,UP001654350,Bacteria
+Thermus thermophilus,68,UP000000532,Bacteria
+Thermotoga maritima,80,UP000008183,Bacteria
+Saccharolobus solfataricus,80,UP000001974,Archaea
+Aquifex aeolicus,85,UP000000798,Bacteria
+Methanocaldococcus jannaschii,85,UP000000805,Archaea
+Pyrococcus furiosus,100,UP000001013,Archaea
