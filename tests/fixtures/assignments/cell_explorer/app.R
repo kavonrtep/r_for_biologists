@@ -47,7 +47,7 @@ server <- function(input, output, session) {
       coord_equal() +
       theme_minimal()
   })
-  output$summary <- renderTable(summary_table(), digits = c(0, 0, 0, 1, 3))
+  output$summary <- renderTable(display_summary(summary_table()))
   output$download <- downloadHandler(
     filename = function() paste0(input$gene, "_by_lineage.csv"),
     content = function(file) write.csv(summary_table(), file, row.names = FALSE)

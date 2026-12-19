@@ -181,7 +181,7 @@ With aligned cells, the map has 81.4% of endodermis cells expressing, like the t
 
 ## Step 4: one filter, three outputs
 
-Now move the slider. Damaged cells have a high mitochondrial fraction, and a cutoff of 5% removes them.
+Now move the slider. A high mitochondrial fraction is a common sign of a damaged cell, so a cutoff of 5% is a usual quality filter. It is an indicator, not a diagnosis: here it removes 109 cells, 33 of them from the root cap and only 4 from the endodermis, so it also changes the mix of cell types.
 
 ```{webr}
 testServer(flawed_server, {
@@ -269,7 +269,7 @@ testServer(fixed_server, {
 })
 ```
 
-With damaged cells removed, 216 endodermis cells remain and 81.9% of them express MYB36; no other lineage reaches 1%. The `stopifnot()` lines are the beginning of a test file: the cell count, the agreement between table and selection, a number worked out independently, and the download matching the screen.
+With the cells above 5% removed, 216 endodermis cells remain and 81.9% of them express MYB36; no other lineage reaches 1%. The `stopifnot()` lines are the beginning of a test file: the cell count, the agreement between table and selection, a number worked out independently, and the download matching the screen.
 
 Here is the map the repaired server draws. Compare it with the screenshot:
 
@@ -292,9 +292,15 @@ The filter fault would have gone into a methods section: "cells with more than 5
 
 ## What to report
 
-> In the root-tip explorer, MYB36 (AT5G57620) is detected in 81.9% of 216 endodermis cells and in less than 1% of cells of every other lineage, after removing cells with more than 5% mitochondrial reads (1,871 of 1,980 cells kept; data from Oliva and Lister 2025). An earlier version of the app paired the count matrix with the cell table by position, although the two were in different orders; its map showed MYB36 in 6–12% of cells of every lineage. The repaired app aligns cells by identifier when the data are loaded, computes the map, the table and the download from one reactive selection, and offers genes by identifier, because some symbols (RPL16, H3.1) belong to more than one gene. A server test checks the cell count, the agreement of table and selection, the endodermis value and the download.
+> In the root-tip explorer, MYB36 (AT5G57620) is detected in 81.9% of 216 endodermis cells and in less than 1% of cells of every other lineage, after removing cells with more than 5% mitochondrial reads (1,871 of 1,980 cells kept; data from one pooled sample in Oliva and Lister 2025, 220 cells per lineage sampled for teaching). An earlier version of the app paired the count matrix with the cell table by position, although the two were in different orders; its map showed MYB36 in 6–12% of cells of every lineage. The repaired app aligns cells by identifier when the data are loaded, computes the map, the table and the download from one reactive selection, and offers genes by identifier, because some symbols (RPL16, H3.1) belong to more than one gene. A server test checks the cell count, the agreement of table and selection, the endodermis value and the download.
 
-The paragraph names the data and the filter, gives the number with its denominator, and says what was wrong with the earlier version — a figure from it may already be in someone's slides.
+The paragraph names the data and the filter, gives the number with its denominator, and says what was wrong with the earlier version — a figure from it may already be in someone's slides. It does not say how common endodermis cells are in a root: the subset has 220 cells of each lineage by design, all from one pooled sample.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: the filter removes two expressing endodermis cells, yet the percentage rises from 81.4% to 81.9%. How?
+
+Before the filter, 179 of 220 endodermis cells express MYB36 (81.4%). The filter removes four endodermis cells: two that express it and two that do not, leaving 177 of 216 (81.9%). Removing equal numbers from both groups raises the share of the larger group, because 2 of 4 removed is 50%, well below the 81.4% it is taken from. A percentage moves with its denominator as well as its numerator; always report both.
+:::
 
 ::: {.callout-tip collapse="true"}
 ## Check yourself: Kim says "but the table was right, so the app was mostly fine". Is it?

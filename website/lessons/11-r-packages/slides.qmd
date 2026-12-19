@@ -74,7 +74,7 @@ The genome is 100,000 bases. One assembly claims 111,450.
 
 | Minutes | What |
 |---|---|
-| 10 | Clone `11-contig-stats`, run its setup check; questions on module 10 |
+| 10 | Clone `11-contig-stats`, run its setup check; assignment task 1: look at the four assemblies, keep the N-run lengths |
 | 25 | Key ideas: anatomy, the loop, tests first, `R CMD check` |
 | 20 | Start your package: assignment tasks 2 and 3, up to the first failing test |
 | 25 | Case study in pairs: a package whose tests pass and whose answer is wrong |

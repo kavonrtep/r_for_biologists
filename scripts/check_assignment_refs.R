@@ -146,6 +146,6 @@ in_copy("cell-explorer", function() {
   stopifnot(inherits(shinyAppDir("."), "shiny.appobj"))   # the starter app builds as received
   file.copy(file.path(fixtures, "cell_explorer", c("app.R", "R", "tests")), ".", recursive = TRUE, overwrite = TRUE)
   res <- as.data.frame(testthat::test_dir("tests/testthat", reporter = "silent", stop_on_failure = TRUE))
-  stopifnot(sum(res$failed) == 0, sum(res$nb) >= 13)
+  stopifnot(sum(res$failed) == 0, sum(res$nb) >= 38)
 })
 cat("Module 12 reference: MYB36 at <= 5% mitochondrial reads keeps 1871 cells; endodermis 216 cells, 81.9% expressing.\n")

@@ -36,3 +36,11 @@ lineage_summary <- function(values) {
     row.names = NULL
   )
 }
+
+# The table on screen shows text formatted to the stated precision, so that a
+# small mean (0.004) is not shown as 0.00; the download keeps the numbers.
+display_summary <- function(summary) {
+  summary$pct_expressing <- sprintf("%.1f", summary$pct_expressing)
+  summary$mean_expression <- sprintf("%.3f", summary$mean_expression)
+  summary
+}

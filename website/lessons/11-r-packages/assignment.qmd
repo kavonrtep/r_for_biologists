@@ -12,7 +12,7 @@ The deliverable is not a script that prints a table. It is a **package** that an
 |---|---|
 | **Starter** | Your assignment repository `11-contig-stats` on the course server. It contains the [Compare four draft assemblies](../../projects/contig-stats.qmd) starter, committed as received. |
 | **Assistance** | Tasks 1, 2, 3, 4, 8 and 9: **manual** (the course pages and R help are allowed). Tasks 5 and 6: **agent** (OpenCode implements within the scope you give; you review, test and commit, and you supply every expected value yourself). Task 7: **tutor** (an assistant may explain roxygen syntax; you write the text). |
-| **You hand in** | The `contigstats/` package directory with `R/`, `tests/`, `man/`, `NAMESPACE` and `DESCRIPTION`; `notes.md`; and the updated `README.md`, in at least five commits, pushed before the deadline. The built tarball and `*.Rcheck/` are *not* committed. |
+| **You hand in** | The `contigstats/` package directory with `R/`, `tests/`, `man/`, `NAMESPACE` and `DESCRIPTION`; `notes.md`; the updated `README.md`; and `scripts/compare.R` if you took the task 6 shortcut, in at least five commits, pushed before the deadline. The built tarball and `*.Rcheck/` are *not* committed. |
 | **Without an agent** | Tasks 5 and 6 can be written by hand, and that is a full answer, not a reduced one. Keep the same evidence: the scope you set before writing, the tests that had to pass, the result of running them, your decision, and a line in `notes.md` saying that you worked without an assistant. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. Task 10 and *going further* are optional. If you are short of time, protect the **minimum submission**: a package with tested `contig_lengths()`, `record_lengths()` and `assembly_summary()`, documented, checked and installed (tasks 2–5, 7 and 8), plus the verdict (task 9) with the comparison done in a short script instead of task 6 (see [the shortcut](#task-6-gap_summary-and-compare_assemblies-agent)). |
 
@@ -45,7 +45,7 @@ For each of the four assemblies, report in `notes.md`:
 - the number of runs of `N`, the length of the longest run, and how many runs are 10 bases or longer;
 - which files have **gaps**, and which have only **ambiguous bases**.
 
-`regmatches(x, gregexpr("[Nn]+", x))` gives you the runs. Then answer: one of the four files has a total length larger than the group's estimate of the genome. Which, by how much, and what does that tell you before you compute anything?
+`regmatches(x, gregexpr("[Nn]+", x))` gives you the runs. **Keep the run lengths** of each file, in `notes.md` or in a short script: task 6 uses them as an independent count of the gap bases. Then answer: one of the four files has a total length larger than the group's estimate of the genome. Which, by how much, and what does that tell you before you compute anything?
 
 ## Task 2: make the package (manual)
 
@@ -114,14 +114,14 @@ Give the agent the tests and the input contract, not the algorithm. Review the d
 
 Run it on the four files and put the table in `notes.md`. Then run the same comparison over `record_lengths()` instead of `contig_lengths()` and put that table next to it.
 
-**Shortcut if you are short of time.** Skip the two functions and write the comparison as a short script, `scripts/compare.R`, that calls your installed package: `lapply()` over the four files, `assembly_summary(contig_lengths(path))` for each, `do.call(rbind, ...)`, and the same again with `record_lengths()`. Do task 8 first so the package is installed. The three checks below still apply.
+**Shortcut if you are short of time.** Skip the two functions and write the comparison as a short script, `scripts/compare.R`, that calls your installed package: `lapply()` over the four files, `assembly_summary(contig_lengths(path))` for each, `do.call(rbind, ...)`, and the same again with `record_lengths()`. Do task 8 first so the package is installed. The script must print the same two tables as the full route, contigs and records, and the verdict in task 9 is the same. The three checks below still apply.
 
 ::: {.callout-note}
 ## Check your own result before you believe it
 
 Three things must hold, and each is one line of `stopifnot()`:
 
-1. For every assembly, the contig bases plus the gap bases equal the record bases. If a total moves when you only divided something up, you are losing data.
+1. For every assembly, the contig bases plus the gap bases equal the record bases. Take the gap bases from the run lengths you kept in task 1 — the sum of the runs of at least `min_gap` — not from your package: gap bases computed as record bases minus contig bases would make this check pass whatever the code does. If a total moves when you only divided something up, you are losing data.
 2. Only one of the four files contains gaps.
 3. Two of the four assemblies have exactly the same multiset of contig lengths. Work out which two. Equal lengths are a strong hint but not a proof that the contigs are the same: how would you check the sequences themselves? (The [case study](case-study.qmd#step-7-the-ranking-again) shows one way.)
 :::
@@ -155,7 +155,7 @@ cd ~
 Rscript --vanilla -e 'contigstats::compare_assemblies(list.files("~/11-contig-stats/data/raw", pattern = "[.]fasta$", full.names = TRUE))'
 ```
 
-If you took the task 6 shortcut, call `contigstats::assembly_summary(contigstats::contig_lengths(...))` on one of the files instead, or run `Rscript --vanilla ~/11-contig-stats/scripts/compare.R` from your home folder. That command is the test that matters: it runs outside the project, in a session that never loaded your source, the way a colleague would run it. Record its output in `notes.md`, and any check message you decided to accept, with your reason.
+If you took the task 6 shortcut, run `Rscript --vanilla ~/11-contig-stats/scripts/compare.R` from your home folder instead; it must print the same two tables. That command is the test that matters: it runs outside the project, in a session that never loaded your source, the way a colleague would run it. Record its output in `notes.md`, and any check message you decided to accept, with your reason.
 
 ## Task 9: the verdict (manual)
 
@@ -177,11 +177,11 @@ Add a `genome_size` argument to `assembly_summary()` that adds an `ng50_bp` colu
 ## Success criteria
 
 - [ ] `devtools::check()` reports no errors and no warnings.
-- [ ] `contigstats::compare_assemblies()` runs in a fresh session, outside the project, after `devtools::install()`.
+- [ ] The comparison runs in a fresh session, outside the project, after `devtools::install()`: `contigstats::compare_assemblies()`, or on the shortcut route `Rscript --vanilla ~/11-contig-stats/scripts/compare.R` calling the installed package. Either route gives both tables and the verdict.
 - [ ] A test was committed before the function it tests, and its expected values were worked out by hand.
 - [ ] Tests cover the exact-half boundary, a tie, a single contig, refused input, and the `min_gap` threshold (a run one shorter than it, a run exactly at it, and an explicit override).
 - [ ] Every exported function has `@param` for every argument, a `@return`, and an example that runs.
-- [ ] The three checks in task 6 are in the code as `stopifnot()`, not only in prose.
+- [ ] The three checks in task 6 are in the code as `stopifnot()`, not only in prose, and the gap bases in the first check come from the run lengths counted in task 1.
 - [ ] `notes.md` gives both tables, the verdict, and a log of each step: the scope you set, the test that checked it, the result and your decision (with an agent or without).
 - [ ] `NAMESPACE` and `man/` were generated, not edited.
 

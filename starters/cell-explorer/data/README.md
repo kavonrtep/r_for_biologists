@@ -1,6 +1,6 @@
 # Data
 
-Real single-cell RNA-seq data from one root-tip sample of *Arabidopsis thaliana* Col-0, a subset made for this course. Do not edit these files.
+Real single-cell RNA-seq data from one sample of pooled root tips of *Arabidopsis thaliana* Col-0, a subset made for this course: 220 cells were taken from each of the nine lineages, so the numbers of cells per lineage reflect the sampling, not the root. Do not edit these files.
 
 ## root_counts.rds
 

@@ -7,7 +7,7 @@ catalogue_order: 11
 
 **Intermediate · 2 hours · Manual, agent and tutor modes.** Four simulated assemblies of the same 200 kb genome: accurate long reads, noisy long reads, short reads, and the short-read contigs scaffolded with runs of `N`. Build a package called `contigstats` from nothing with `usethis`, write a failing test from a hand-worked example before each function exists, separate a gap from an ambiguous base, summarise contigs rather than FASTA records, document every function with roxygen, get `R CMD check` clean, install the package, and call it from a fresh session. Then answer the question the group actually asked: which assembly is the most contiguous, and why does ranking the files as they come give a different answer? You need the skills from [module 11](../lessons/11-r-packages.qmd), and the testing from [module 3](../lessons/03-functions-testing.qmd).
 
-[Download the starter, version 0.1.1 (ZIP)](../downloads/contig-stats-0.1.1.zip) · [SHA-256 checksum](../downloads/contig-stats-0.1.1.zip.sha256)
+[Download the starter, version 0.1.2 (ZIP)](../downloads/contig-stats-0.1.2.zip) · [SHA-256 checksum](../downloads/contig-stats-0.1.2.zip.sha256)
 
 In the course this starter is already in your assignment repository `11-contig-stats` on the course server; see the [module 11 assignment](../lessons/11-r-packages/assignment.qmd). To work on your own computer, extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and then follow `TASKS.md`. It needs the packages `devtools`, `usethis`, `roxygen2` and `testthat`.
 

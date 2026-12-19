@@ -4,15 +4,15 @@ subtitle: "Module 12 · Assignment"
 description: "Build a Shiny app on real single-cell RNA-seq data: test the calculations as plain functions first, then add a gene picker keyed by identifier, the expression map, a table per lineage from one reactive selection, filters with validation, a download, server tests with testServer and a manual test plan."
 ---
 
-In the [case study](case-study.qmd) you repaired an explorer that showed one gene in two contradictory ways. In this assignment you build one that cannot: on the full root-tip data of module 8 — 1,583 genes in 1,980 cells — with the calculations in tested functions, one reactive selection behind every output, and a test that pins the numbers. Your question while you build it is the module's question: **when the app shows a number, how do you know it is right?** Allow about 2 hours.
+In the [case study](case-study.qmd), which you do in class, you repair an explorer that showed one gene in two contradictory ways. In this assignment you build one that cannot: on the full root-tip data of module 8 — 1,583 genes in 1,980 cells — with the calculations in tested functions, one reactive selection behind every output, and a test that pins the numbers. Your question while you build it is the module's question: **when the app shows a number, how do you know it is right?** Allow about 2 hours.
 
 | | |
 |---|---|
 | **Starter** | Your assignment repository `12-cell-explorer` on the course server. It contains the [Root-tip cell explorer](../../projects/cell-explorer.qmd) starter, committed as received. |
-| **Assistance** | Tasks 1, 2, 3 and 5: **manual** (the course pages and R help are allowed). Tasks 4 and 6: **collaborator** (an assistant may write code you specify; you decide what it must do, test it and explain it). Task 7: **tutor** (an assistant may explain bslib with its own examples; you write the layout and the test plan). Task 8, optional: **agent** (OpenCode implements within the scope you give; you review and test). |
+| **Assistance** | Tasks 1, 2, 3, 5 and 9: **manual** (the course pages and R help are allowed). Tasks 4 and 6: **collaborator** (an assistant may write code you specify; you decide what it must do, test it and explain it). Task 7: **tutor** (an assistant may explain bslib with its own examples; you check the layout and write the test plan). Task 8, optional: **agent** (OpenCode implements within the scope you give; you review and test). |
 | **You hand in** | `app.R`, `R/explorer.R`, `tests/testthat/setup.R`, `tests/testthat/test-explorer.R`, `tests/testthat/test-server.R`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. |
 | **Without an assistant** | Every collaborator and agent task can be done by hand, and that is a full answer. Keep the same evidence: what you specified before writing, the test that had to pass and its result, and a line in `notes.md` saying you worked without an assistant. |
-| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. Task 8 and *going further* are optional. |
+| **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. A good submission at the limit is a working map and table driven by one selection (tasks 2–4), a passing server test of the filtered result (task 5) and a short biological interpretation in `notes.md`; say in your notes which of tasks 6 and 7 you did not reach. Task 8 and *going further* are optional. |
 
 ## Get the repository and run the app
 
@@ -62,6 +62,8 @@ Rscript -e 'testthat::test_dir("tests/testthat")'
 
 They fail until the functions exist; write the functions until they pass. In `app.R`, replace the three lines that read the data with `explorer <- load_explorer_data("data")`, and adapt the plot to use `explorer$cells`. Commit the tests and the functions separately, tests first.
 
+**In class** you have 20 minutes for task 1 and the start of task 2: draw the graph and get **one** hand-worked test passing (for example the expression of the cell with 2 molecules). After class, resume at the first unfinished part of task 2.
+
 ## Task 3: the gene and the map (manual)
 
 Add a gene picker to the sidebar. There are 1,583 genes, which is too many to send to the browser at once, so create the input empty and fill it from the server, which sends only the names that match what the user types:
@@ -86,10 +88,10 @@ Add two inputs: `checkboxGroupInput("lineages", …)` with every lineage selecte
 Then add:
 
 - a reactive `summary_table()` that returns `lineage_summary(selected())`, and stops with `validate(need(...))` and a plain message when no cells are selected ([validation](concepts.qmd#validation-req-validate-and-need));
-- `output$summary`, which renders `summary_table()`;
+- `output$summary`, which renders `summary_table()` with the percentage to one decimal and the mean to three. `renderTable()` has only one `digits` setting for all numeric columns, so format the two columns yourself for display, for example with `sprintf("%.3f", ...)` in a small function in `R/explorer.R`; keep `summary_table()` itself numeric, because the download uses it;
 - `output$kept`, a line such as `1871 of 1980 cells shown`, from `selected()`.
 
-You may ask an assistant to write the code. Specify first, in `notes.md`: which reactive each output reads, and what the app shows with no lineage ticked. Then check: untick every lineage — the app shows your message, not an error. Set the slider to 5 — the map, the line and the table all describe the same cells. Commit.
+You may ask an assistant to write the code. Specify first, in `notes.md`: which reactive each output reads, and what the app shows with no lineage ticked. Then check: untick every lineage — the app shows your message, not an error. Set the slider to 5 — the map, the line and the table all describe the same cells. Look at the xylem row: 0.5% of its cells express MYB36, so its mean must not show as zero. Commit.
 
 ## Task 5: pin the numbers with `testServer()` (manual)
 
@@ -98,7 +100,7 @@ Work out one result outside the app. In an R session, with your own functions an
 Write `tests/testthat/test-server.R` that runs your server with those inputs and checks the same three numbers ([testing a server](concepts.qmd#testing-a-server-with-testserver)):
 
 ```r
-test_that("MYB36 after removing damaged cells matches the hand check", {
+test_that("MYB36 at most 5% mitochondrial reads matches the hand check", {
   testServer(shinyAppDir("../.."), {
     session$setInputs(gene = "AT5G57620", lineages = c("cortex", "endodermis", ...),
                       max_mito = 5)
@@ -108,19 +110,19 @@ test_that("MYB36 after removing damaged cells matches the hand check", {
 })
 ```
 
-`shinyAppDir("../..")` loads your `app.R` from two folders up. Write out all nine lineage names; the test should not depend on how the app builds its list. Add a second test that no lineage selected gives your message: `expect_error(output$summary, "your message")`. Run all tests with `Rscript -e 'library(shiny); testthat::test_dir("tests/testthat")'`. Commit.
+`shinyAppDir("../..")` loads your `app.R` from two folders up. Write out all nine lineage names; the test should not depend on how the app builds its list. Check the screen as well as the numbers behind it: `expect_match(output$summary, "0.004")` (the xylem mean) fails if the displayed table rounds it away. Add a second test that no lineage selected gives your message: `expect_error(output$summary, "your message")`. Run all tests with `Rscript -e 'library(shiny); testthat::test_dir("tests/testthat")'`. Commit.
 
 ## Task 6: download what is on the screen (collaborator)
 
 Add `downloadButton("download", …)` to the sidebar and `output$download <- downloadHandler(...)`: the file name contains the gene identifier, and the content writes `summary_table()` with `write.csv()` ([downloads](concepts.qmd#downloads)). The download must call the same reactive as the table, not compute anything itself.
 
-Extend your server test: `read.csv(output$download)` has 9 rows, and its `cells` column equals that of `summary_table()`. Then download the file from the running app with the slider at 5 and check by eye that it matches the table. Commit.
+Extend your server test so that it would fail for a download that ignores the filters. In one `testServer()` session, change the slider, then select a single lineage, then change the gene, and after each step compare `read.csv(output$download)` with `summary_table()` column by column: lineage, cells, percentage and mean. With no lineage selected, the download must fail with your message instead of writing a file (`expect_error(output$download, ...)`). Then download the file from the running app with the slider at 5 and compare it with the table on the screen. Commit.
 
-## Task 7: layout and a manual test plan (tutor)
+## Task 7: check the layout and a manual test plan (tutor)
 
-Arrange the app with bslib: `page_sidebar()` with the controls in the `sidebar()`, and the map and the table in two `card()`s with headers, side by side with `layout_columns()` ([layout with bslib](concepts.qmd#layout-with-bslib)). An assistant may explain bslib functions with its own examples; you write the layout.
+The starter already arranges the app with bslib: `page_sidebar()` with the controls in the `sidebar()`, and the map and the table in two `card()`s side by side with `layout_columns()` ([layout with bslib](concepts.qmd#layout-with-bslib)). Check that your controls sit in the sidebar in a sensible order, that the cards have clear headers, and that the app still reads well with the browser window half as wide. An assistant may explain bslib functions with its own examples; you make any changes.
 
-A server test cannot see what the user sees. In `notes.md`, write a **manual test plan** of at least five checks, each with what to do and what to expect, and run it. Include at least: a marker with a known pattern; the two genes named RPL16, which must appear as two separate choices with different maps; a gene that has no symbol; no lineage ticked; and a download with the slider moved. Record the result of each check.
+A server test cannot see what the user sees. In `notes.md`, write a **manual test plan** of at least five checks, each with what to do and what to expect, and run it. Include at least: a marker with a known pattern; the two genes named RPL16, which must appear as two separate choices with different maps; a gene that has no symbol; no lineage ticked; a download with the slider moved; and stopping and restarting the app. Record the result of each check.
 
 ## Task 8, optional: an event-driven comparison (agent)
 
@@ -132,13 +134,23 @@ Start `opencode` in the project folder. Give it the scope in one request: which 
 
 In `README.md`, write how to run the app and the tests, and the numbers your server test checks. Add an **AI-use statement**: which tools you used, for which tasks, and how you checked the results. Commit and push.
 
+## What the data can and cannot show
+
+Write the short biological interpretation in `notes.md`, and answer three questions in it:
+
+- The cells come from **one sample** of pooled root tips, and the course took **220 cells from each lineage** on purpose. What does the explorer tell you about where a gene is expressed, and what can it not tell you — about how common each cell type is in a root, or about differences between plants?
+- The mitochondrial fraction is a **quality indicator**, not a diagnosis. The 5% cutoff removes 109 cells, 33 of them from the root cap and only 4 from the endodermis. What else would you want to know before calling those cells damaged?
+- With the cutoff at 5%, the fraction of endodermis cells expressing MYB36 rises from 81.4% to 81.9%, although the number of expressing endodermis cells falls from 179 to 177. How can both be true?
+
 ## Success criteria
 
 - `Rscript -e 'library(shiny); testthat::test_dir("tests/testthat")'` passes from a fresh clone; the function tests use values worked out by hand, and the server test checks 1,871 cells, 216 endodermis cells and 81.9%.
 - The cells are aligned by `cell_id` once, when the data are loaded, and the app stops at start-up if the alignment fails.
 - The map, the cell count, the table and the download all read `selected()` (directly or through `summary_table()`); no render function filters cells.
 - The gene picker returns gene identifiers; the two RPL16 genes are separate choices.
-- With no lineage ticked the app shows a message, not an error.
+- The table on the screen shows the percentage to one decimal and the mean to three; the server test checks the displayed xylem mean and compares the download with the table after a change of filter, lineage and gene.
+- With no lineage ticked the app shows a message, not an error, and the download fails with the same message.
+- `notes.md` answers the three questions about what the data can show.
 - `notes.md` has the reactive graph, the specifications you gave before collaborator tasks, and the manual test plan with results.
 - The AI-use statement says what was used and how it was checked.
 

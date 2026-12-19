@@ -106,7 +106,7 @@ projects:
       - data/raw/candidates.csv
       - scripts/check_setup.R
   - id: contig-stats
-    version: 0.1.1
+    version: 0.1.2
     files:
       - README.md
       - TASKS.md
@@ -160,7 +160,7 @@ projects:
       - review/draft_import.R
       - scripts/check_setup.R
   - id: cell-explorer
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md

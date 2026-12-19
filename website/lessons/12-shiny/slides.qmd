@@ -60,7 +60,7 @@ Today: how an app turns a moved slider into a new answer, and how to check that 
 |---|---|
 | 10 | Clone `12-cell-explorer`, run its setup check and start the app; questions on module 11 |
 | 25 | Key ideas: UI and server, the reactive graph, one selection, validation, `testServer()` |
-| 20 | Draw the reactive graph and start the tested functions: assignment tasks 1 and 2 |
+| 20 | Draw the reactive graph and get one hand-worked test passing: assignment task 1 and the start of task 2 |
 | 25 | Case study in pairs: the map and the table disagree |
 | 10 | Discussion |
 
@@ -338,12 +338,12 @@ A **manual test plan**, run after every substantial change:
 
 ## Your turn: plan and test first (20 min) {.smaller}
 
-In your `12-cell-explorer` repository, assignment tasks 1 and 2:
+In your `12-cell-explorer` repository, assignment task 1 and the start of task 2. The goal for today is **one** passing test; after class, resume at the first unfinished part of task 2.
 
 1. Read `app.R` and find the UI, the server and `shinyApp()`.
 2. In `notes.md`, draw the reactive graph you will build: `gene`, `lineages`, `max_mito` → `selected()` → `summary_table()` → `umap`, `kept`, `summary`, `download`. Commit.
 3. Work two values by hand: a cell with 2 molecules and `total_counts` = 4000; a lineage of two cells with counts 2 and 0.
-4. Write `tests/testthat/setup.R` and `test-explorer.R`; run them and watch them fail:
+4. Write `tests/testthat/setup.R` and one test in `test-explorer.R`; watch it fail, then write `gene_values()` until it passes:
 
 ```bash
 Rscript -e 'testthat::test_dir("tests/testthat")'

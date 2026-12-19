@@ -1,6 +1,6 @@
 # Root-tip cell explorer
 
-Module 12 assignment of R for Biologists. The folder holds real single-cell RNA-seq data from one *Arabidopsis* root-tip sample (the same data as module 8: 1,583 genes in 1,980 cells, with the cell lineages assigned by the authors of the data) and the first lines of a Shiny app. You turn it into an explorer: choose a gene, see where it is expressed on the cell map and in which lineages, filter the cells, and download the numbers shown — with tests that prove the numbers are right. The tasks are in `TASKS.md` and on the course website.
+Module 12 assignment of R for Biologists. The folder holds real single-cell RNA-seq data from one pooled sample of *Arabidopsis* root tips (the same data as module 8: 1,583 genes in 1,980 cells, 220 taken from each lineage for teaching, with the cell lineages assigned by the authors of the data) and the first lines of a Shiny app. You turn it into an explorer: choose a gene, see where it is expressed on the cell map and in which lineages, filter the cells, and download the numbers shown — with tests that prove the numbers are right. The tasks are in `TASKS.md` and on the course website.
 
 Start in a terminal, in this folder:
 

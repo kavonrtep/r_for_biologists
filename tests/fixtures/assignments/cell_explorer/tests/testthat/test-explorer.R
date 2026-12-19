@@ -27,3 +27,10 @@ test_that("genes that share a symbol stay separate choices", {
   expect_equal(unname(ch), c("AT1", "AT2", "AT3"))
   expect_equal(names(ch), c("H3.1 (AT1)", "H3.1 (AT2)", "AT3"))
 })
+
+test_that("the displayed table keeps three decimals for small means", {
+  shown <- display_summary(data.frame(lineage = "xylem", cells = 216L,
+                                      pct_expressing = 0.5, mean_expression = 0.004))
+  expect_equal(shown$pct_expressing, "0.5")
+  expect_equal(shown$mean_expression, "0.004")
+})
