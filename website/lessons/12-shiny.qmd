@@ -61,7 +61,7 @@ Review an app that changes its plot after filtering but still reports the origin
 
 ### Build a first interface around your installed package
 
-Use the `r-course` environment and the installed package from [module 11](11-r-packages.qmd#turn-a-requirement-into-a-failing-test). In a new directory save the following as `app.R`. Run `shiny::runApp(".")` from an R console in that directory. The data are fixed so you can trace one user-controlled quantity all the way to the table.
+Use the `r-course` environment and the installed `assemblyQC` package from the [module 11 extra practice](11-r-packages.qmd#optional-extra-practice). In a new directory save the following as `app.R`. Run `shiny::runApp(".")` from an R console in that directory. The data are fixed so you can trace one user-controlled quantity all the way to the table.
 
 ```{.r}
 library(shiny)

@@ -1,94 +1,95 @@
 ---
 aliases:
   - 10-r-packages.html
-title: Package assembly statistics
+title: "R packages"
 lesson_id: r-packages
-description: Specify and test an assembly metric against a hand calculation.
-minutes: 30
+description: "Turn working functions into an installable R package: DESCRIPTION and dependencies, R/ and the rules its code must follow, roxygen2 documentation and generated NAMESPACE, testthat, the load_all–test–document–check loop, R CMD check, example data, versions and NEWS, a command-line wrapper, and assembly contiguity metrics as the worked problem."
+minutes: 270
+module: true
 prerequisites:
-- genomic-ranges
+  - genomic-ranges
 objectives:
-  - Trace an exported calculation through the package source, help, and tests.
-  - Write a failing test from a hand-calculated expected result, then implement the change.
-  - Build, check, and install the package, and call it in a fresh R session.
-status: draft
+  - Build a package from nothing with usethis, and say what belongs in each of its directories.
+  - Fill in DESCRIPTION, and decide whether a dependency is an Imports or a Suggests.
+  - Write roxygen comments that generate the help pages and the NAMESPACE exports.
+  - "Run the development loop: load_all, test, document, check, install."
+  - Write a test from a hand-worked example before the function it tests exists.
+  - Read R CMD check output and fix what it reports.
+  - Compute N50, L50 and NG50, and measure contigs rather than FASTA records.
+  - Choose a version number for a fix, an addition and a breaking change.
+status: review
 ---
 
-N50 is a length. Sort contig lengths from largest to smallest and accumulate them until the cumulative length reaches half the total. L50 counts the contigs in that prefix.
+**A colleague's package says the worst of three assemblies is the best, and all twelve of its tests pass.** Tests do not make software correct; they make a promise checkable, and only the promises someone thought to write down. This module turns the functions you have been rewriting all term into an installable, documented, tested package — and uses a real measurement error to show what a package gives you that a folder of scripts cannot, and what it still cannot give you.
 
-## Move from a script to a package
+You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and [module 6](06-reproducible-projects.qmd) for project structure and git. The Concepts guide, the practice and the case study build, document, load and test a package **in your browser**. Only `R CMD build`, `check` and `INSTALL` need a terminal, and those you run on the course server in the assignment, with `conda activate r-course`.
 
-A script performs a sequence of actions when you run it. A package gives functions stable names, documents their inputs and outputs, and bundles tests with the implementation. This lets a command-line script and an interactive app call the same scientific calculation. In `assemblyQC::assembly_stats(x)`, `assemblyQC` names the package and `::` selects an exported function. Installing the package makes that function available in a fresh R session.
+## Parts of this module
 
-| In the teaching package | What to look for |
-|---|---|
-| `DESCRIPTION` | Package name, version and dependencies |
-| `R/metrics.R` | The function body and its argument documentation |
-| `NAMESPACE` | The functions available to callers |
-| `tests/testthat/` | Inputs with independently known answers |
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](11-r-packages/concepts.qmd)**
 
-## Start with a hand calculation that can test the function
+Why a package; its anatomy; DESCRIPTION; the rules code in `R/` must follow; roxygen2; NAMESPACE and exports; Imports against Suggests; the development loop; testthat; the assembly metrics and their boundary cases; `R CMD check`; example data and README; versions and NEWS; a command-line wrapper; pkgdown; packages with an assistant. Fifteen runnable cells. About 60 min.
+:::
+::: {}
+**2 · [Practice](../exercises/package-checks.qmd)**
 
-Suppose a file lists four contigs of lengths 6, 5, 3, and 2 bases. Together they span 16 bases. To find the length at which at least half the total span is covered, accumulate lengths from largest to smallest. Six alone falls short of 8. Six plus five reaches 11, so the second contig is the crossing. Its length is **N50 = 5 bases** and its rank is **L50 = 2 contigs**.
+Sixteen browser exercises with instant feedback, from package layout and dependencies to N50 at the exact half, splitting a scaffold at its gaps, and a version number after a rename — plus an investigate task where a passing test hides a GC-content bug, and local tasks on the server. About 45 min, partly in class.
+:::
+::: {}
+**3 · [Case study](11-r-packages/case-study.qmd)**
+
+The package says the worst assembly is the best. Read someone else's package, find the fault with a fact from outside the software, hand-work a toy, write the failing test, implement, document, and watch the ranking reverse. Worked through in class.
+:::
+::: {}
+**4 · [Assignment](11-r-packages/assignment.qmd)**
+
+Build `contigstats` from nothing: tests before code, gaps told apart from ambiguous bases, roxygen on every export, a clean `R CMD check`, installed and called from a fresh session, and a verdict on four draft assemblies. About 2 hours.
+:::
+::: {}
+**5 · [Summary](11-r-packages/summary.qmd)**
+
+Cheat sheet for anatomy, DESCRIPTION, roxygen, the loop, testthat and the metrics; what to check before believing a package result; messages to recognise; a self-check list.
+:::
+::: {}
+**6 · [Slides](11-r-packages/slides.qmd)**
+
+The slides used in class: key ideas and prediction questions. Useful for revision.
+:::
+:::
+
+## Your week
+
+| When | What to do | Time |
+|---|---|---|
+| **Before class** | Read the [Concepts guide](11-r-packages/concepts.qmd) and run its examples — it builds a package from nothing in your browser. Concentrate on the [Write]{.level-w} sections. | 60 min |
+| **In class** | Clone the `11-contig-stats` repository and run its setup check; questions on module 10 (10 min). Key ideas with the [slides](11-r-packages/slides.qmd): predict, then discuss (25 min). [Practice exercises](../exercises/package-checks.qmd) on your own (20 min). [Case study](11-r-packages/case-study.qmd) in pairs (25 min). Discussion: the package's tests all passed — what test would have caught the bug, and why did nobody write it? (10 min) | 90 min |
+| **After class** | Finish the **Core** [practice exercises](../exercises/package-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](11-r-packages/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](11-r-packages/summary.qmd). The other exercises, task 10 and the *going further* tasks are optional. | 2 hours |
+
+## A first look
+
+Two ways to measure the same scaffold. Both run, and both return a number.
 
 ```r
-bp <- c(6, 5, 3, 2)
-data.frame(rank = seq_along(bp), length_bp = bp, covered_bp = cumsum(bp))
-# covered_bp: 6, 11, 14, 16
+scaffold <- paste0("ACGTACGTAC", strrep("N", 20), "ACGTA")
+
+nchar(scaffold)
+# [1] 35
+
+pieces <- unlist(strsplit(scaffold, "[Nn]{10,}"))
+nchar(pieces[nchar(pieces) > 0])
+# [1] 10  5
 ```
 
-Read the cumulative column and predict the result if the shortest contig were omitted. Using the [assembly workshop and installation instructions](../projects/assembly-qc.qmd), compare `assemblyQC::assembly_stats(bp)` with your hand calculation. A test such as `stopifnot(assemblyQC::n50(bp) == 5)` records the expected value independently of the algorithm. The next example examines the exact-half boundary.
+The first says this record is 35 bases long. It is — as a record. But 20 of those characters are a scaffolder's estimate of a distance it could not sequence, and the assembler determined 15 bases here, in two contigs. Rank three assemblies by the first number and the one with the most gaps wins. In the case study, that is exactly what a published-looking package does, and it takes a fact from outside the software — the genome is about 100,000 bases, and the winning assembly claims 111,450 — to notice.
 
-## Worked example
+## Optional extra practice
 
-```r
-lengths <- c(2, 8, 10)
-ordered <- sort(lengths, decreasing = TRUE)
-crossing <- which(cumsum(ordered) >= sum(ordered) / 2)[1]
-c(N50 = ordered[crossing], L50 = crossing)
-# N50 L50
-#  10   1
-```
+An earlier version of this module shipped a small teaching package called `assemblyQC`, with a command-line script and a second project that calls it over several assemblies. It covers the same loop on a different code base, and module 12 builds its Shiny interface on it. Download the [assembly workshop](../downloads/assembly-workshop-0.1.1.zip) ([checksum](../downloads/assembly-workshop-0.1.1.zip.sha256)), open it in Positron and follow its README, or see the [project page](../projects/assembly-qc.qmd). It is optional, and it is not marked.
 
-## Manual practice
+## Where this leads
 
-Calculate both metrics for lengths 4, 4, 4 and for a single contig. Explain how you chose the crossing at exactly half.
-
-## Review the reasoning
-
-An implementation computes the median contig length. Find an input on which that equals N50 and one on which it differs.
-
-## Apply it
-
-### Turn a requirement into a failing test
-
-Download and extract the [assembly workshop](../downloads/assembly-workshop-0.1.1.zip). Open its folder in Positron and follow the README to run the setup check. Use the `r-course` environment; it contains the packages that the README lists. The [assembly starter](../projects/assembly-qc.qmd) supplies a small length table if you want to compare the package with your CLI.
-
-A colleague wants the longest contig in the same one-row summary as total length and N50. Call the new column `longest_bp`. Start in the `assemblyQC/` directory inside your workshop folder. Add this case to `tests/testthat/test-metrics.R`. Why does the example put the longest contig second?
-
-```{.r}
-test_that("the summary reports the longest input contig in bases", {
-  result <- assembly_stats(c(3, 11, 6, 8))
-  expect_equal(result$longest_bp, 11)
-  expect_equal(result$total_bp, 28)
-})
-```
-
-From the package directory run `Rscript -e 'testthat::test_local()'`. Read the failed expectation. Which part of the promised output is already present? Open `R/metrics.R`, find the validated lengths in descending order, and add the column to the returned data frame. Rerun the tests. The original exact-half test compares the entire row, so extend its expected data frame with `longest_bp = 10` in the same column position. Keep its four original expected values and rerun. Add a second case of your own for a single contig. If you ask an agent to review the change, give it the input contract and your tests, then explain its suggested diff in your own words.
-
-### Make the change available to a second R session
-
-Update the roxygen `@return` text and add an `@examples` call for your changed output. From the package directory run `Rscript -e 'roxygen2::roxygenise()'`. Then run these commands from the workshop root, the parent directory of `assemblyQC/`.
-
-```bash
-R CMD build assemblyQC
-R CMD check --no-manual assemblyQC_0.1.0.tar.gz
-R CMD INSTALL assemblyQC_0.1.0.tar.gz
-Rscript --vanilla -e 'print(assemblyQC::assembly_stats(c(3, 11, 6, 8)))'
-```
-
-Look for 4 contigs, 28 total bases, N50 of 8 bp, L50 of 2, and a longest contig of 11 bp. Explain why a longer contig alone cannot establish that its sequence was assembled correctly. Keep the installed package for the next lesson.
-
-To see how a caller applies the same package function to more than one assembly, open the README in the workshop’s `assembly-comparison/` directory and follow its commands from a clean session. Predict which output changes when the cutoff moves from 1 to 5 bp.
+[Module 12](12-shiny.qmd) puts an interface on a package: the functions stay where they are, and Shiny only calls them. Everything you install from CRAN or Bioconductor has the structure in this module, so reading a package's `R/` and `tests/` to find out what it actually does — rather than what its documentation says — is now something you can do. For a capstone, a package is how a method becomes something a colleague can install, cite and check, and the version number is how anyone can say which code produced which figure.
 
 Original lecture material · [N50 and L50 in the original CLI lecture](https://kavonrtep.github.io/r_intro/08_RMarkdown_CLI/notes/command_line_scripts.html)

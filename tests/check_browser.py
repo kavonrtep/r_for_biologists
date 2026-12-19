@@ -35,10 +35,10 @@ def check_catalogues(page, base):
     page.goto(base + "projects/")
     filter_input = page.get_by_placeholder("Filter")
     project_rows = page.locator("tbody.list tr")
-    expect(project_rows).to_have_count(13)
+    expect(project_rows).to_have_count(14)
     expect(project_rows.first).to_contain_text("Compare two growth curves")
     filter_input.press_sequentially("intermediate")
-    expect(project_rows).to_have_count(6)
+    expect(project_rows).to_have_count(7)
     expect(project_rows.first).to_contain_text("CRISPR editing efficiency")
     filter_input.fill("")
     filter_input.press_sequentially("threshold rule")
@@ -575,6 +575,55 @@ def check_browser(engine, base):
             bundle.extractall(workspace)
         subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
                        cwd=Path(workspace) / "variant-annotation", check=True)
+
+    page.goto(base + "lessons/")
+    page.locator("tbody.list tr").nth(10).get_by_role("link").first.click()
+    expect(page).to_have_url(base + "lessons/11-r-packages.html")
+    context = page.locator("#lesson-context")
+    expect(context).to_contain_text("Module 11")
+    expect(context).not_to_contain_text("First draft")
+    check_module_parts(page, base, "11-r-packages", "R packages",
+                       "description-the-packages-identity-card",
+                       "Package: asmqc", timeout=300_000)
+    page.locator(".module-parts").get_by_role("link", name="Case study").click()
+    # The package ranks the scaffolded assembly first, on gaps counted as sequence.
+    expect(page.locator("section#step-1-the-ranking"))\
+        .to_contain_text("24722", timeout=300_000)
+    page.go_back()
+    page.locator(".module-parts").get_by_role("link", name="Practice").click()
+    expect(page).to_have_url(base + "exercises/package-checks.html")
+    n50 = ("lengths <- c(9, 8, 5, 3, 3, 2)\n"
+           "ordered <- sort(lengths, decreasing = TRUE)\n")
+    n50_tail = ("half <- sum(lengths) / 2\n"
+                "position <- which(running >= half)[1]\n"
+                "c(n50 = ordered[position], l50 = position)")
+    gaps = 'scaffold <- paste0("ACGTACGTAC", strrep("N", 15), "ACGTNACGTACGT")\n'
+    gaps_tail = "\nnchar(pieces[nchar(pieces) > 0])"
+    check_exercises(page, [
+        ("n50-by-hand",
+         n50 + "running <- cumsum(sort(lengths))\n" + n50_tail,
+         "Not quite: the answer is N50 8, L50 2. Use cumsum() on the sorted lengths "
+         "and compare with sum(lengths) / 2.",
+         n50 + "running <- cumsum(ordered)\n" + n50_tail,
+         "Correct: N50 is 8 kb and L50 is 2. The total is 30, half is 15, and 9 + 8 = 17 "
+         "is the first running total to reach it."),
+        ("a-scaffold-is-not-a-contig",
+         gaps + 'pieces <- unlist(strsplit(scaffold, "N"))' + gaps_tail,
+         "Not quite: the answer is 10 and 13. Split on a run of at least ten N, "
+         "written [Nn]{10,}, so the single N survives.",
+         gaps + 'pieces <- unlist(strsplit(scaffold, "[Nn]{10,}"))' + gaps_tail,
+         "Correct: 10 and 13. The ambiguous base stays inside the second contig, so the "
+         "two contigs account for all 23 determined bases."),
+    ])
+    page.get_by_role("link", name="module overview").click()
+    page.locator(".module-parts").get_by_role("link", name="Assignment").click()
+    page.locator("main").get_by_role("link", name="Compare four draft assemblies").click()
+    downloaded = download_starter(page, base, "contig-stats-0.1.0.zip")
+    with tempfile.TemporaryDirectory(prefix="student project ") as workspace:
+        with ZipFile(downloaded) as bundle:
+            bundle.extractall(workspace)
+        subprocess.run(["Rscript", "--vanilla", "scripts/check_setup.R"],
+                       cwd=Path(workspace) / "contig-stats", check=True)
 
     check_catalogues(page, base)
     check_lesson_navigation(page, base)

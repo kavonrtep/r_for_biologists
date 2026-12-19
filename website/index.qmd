@@ -56,7 +56,7 @@ The course is being expanded. Each module will have a full Concepts guide, pract
 
 | Module | Topic | Current material |
 |---|---|---|
-| 11 | ![](assets/modules/11-r-packages.svg){.map-illustration}R packages | First draft: [Package assembly statistics](lessons/11-r-packages.qmd) |
+| 11 | ![](assets/modules/11-r-packages.svg){.map-illustration}R packages | Full module: [R packages](lessons/11-r-packages.qmd) |
 | 12 | ![](assets/modules/12-shiny.svg){.map-illustration}Interactive applications with Shiny | First draft: [Connect a filter to assembly metrics](lessons/12-shiny.qmd) |
 
 ### Capstone

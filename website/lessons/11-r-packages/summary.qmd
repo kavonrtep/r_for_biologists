@@ -1,0 +1,158 @@
+---
+title: "Summary: R packages"
+subtitle: "Module 11 · Summary"
+description: "Cheat sheet for building an R package: the anatomy, DESCRIPTION fields, roxygen tags, the development loop, testthat, R CMD check, versioning, assembly contiguity metrics, the messages you will see and what they mean."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## What a package is made of
+
+| Path | What it holds | Level |
+|---|---|---|
+| `DESCRIPTION` | the package's name, version, author, licence and dependencies | [Write]{.level-w} |
+| `NAMESPACE` | what is exported and what is imported — **generated** | [Read]{.level-r} |
+| `R/` | the function definitions, and nothing else | [Write]{.level-w} |
+| `man/` | the help pages as `.Rd` — **generated** | [Read]{.level-r} |
+| `tests/testthat/` | one `test-<topic>.R` per group of behaviour | [Write]{.level-w} |
+| `inst/extdata/` | data files the installed package must carry | [Read]{.level-r} |
+| `data/` | R objects available to users, as `.rda` | [Aware]{.level-a} |
+| `vignettes/` | long-form documentation, rendered at build | [Aware]{.level-a} |
+| `src/` | compiled C or C++ | [Aware]{.level-a} |
+| `NEWS.md` | what changed in each version | [Read]{.level-r} |
+
+[Write]{.level-w} A file in `R/` defines functions. It must not call `library()`, print, read a file or change options when the package loads.
+
+## DESCRIPTION
+
+| Field | What goes in it | Level |
+|---|---|---|
+| `Package` | the name: letters, digits and dots, starting with a letter | [Write]{.level-w} |
+| `Version` | `major.minor.patch` | [Write]{.level-w} |
+| `Title` | one line, title case, no full stop | [Write]{.level-w} |
+| `Description` | a paragraph of full sentences | [Write]{.level-w} |
+| `Authors@R` | `person("Given", "Family", email =, role = c("aut", "cre"))` | [Write]{.level-w} |
+| `License` | `MIT + file LICENSE`, `GPL-3` and so on | [Read]{.level-r} |
+| `Imports` | packages your code cannot run without | [Write]{.level-w} |
+| `Suggests` | packages for tests, vignettes and optional features | [Write]{.level-w} |
+| `Depends: R (>= 4.1)` | the oldest R you promise to work on | [Read]{.level-r} |
+| `Config/testthat/edition: 3` | use the current testthat behaviour | [Read]{.level-r} |
+
+[Write]{.level-w} Imports or Suggests? If removing the package stops a user's ordinary call from working, it is an Imports. If it only stops your tests or an optional extra, it is a Suggests, and the code that uses it must be guarded with `requireNamespace()`.
+
+## roxygen comments
+
+| Tag | What it does | Level |
+|---|---|---|
+| first line | the title of the help page | [Write]{.level-w} |
+| `@param name` | one per argument, all of them | [Write]{.level-w} |
+| `@return` | the type and shape of what comes back | [Write]{.level-w} |
+| `@examples` | code that runs during `R CMD check` | [Write]{.level-w} |
+| `@export` | adds `export(name)` to `NAMESPACE` | [Write]{.level-w} |
+| `@inheritParams other_fun` | reuse another function's `@param` text | [Read]{.level-r} |
+| `@seealso`, `@family` | cross-links between help pages | [Read]{.level-r} |
+| `@importFrom pkg fun` | import one function instead of using `::` | [Read]{.level-r} |
+| `\dontrun{}` | an example that is shown but not run | [Read]{.level-r} |
+
+[Write]{.level-w} `@return` is a scientific claim, not a formality. "A numeric vector" is not enough; "the length of every contig in bases, gaps excluded" is.
+
+## The development loop
+
+| Code | What it does | Level |
+|---|---|---|
+| `usethis::create_package("name")` | the skeleton | [Write]{.level-w} |
+| `usethis::use_mit_license()` | `LICENSE` and the DESCRIPTION field | [Write]{.level-w} |
+| `usethis::use_testthat()` | the test scaffolding | [Write]{.level-w} |
+| `usethis::use_test("topic")` | a new test file | [Write]{.level-w} |
+| `devtools::load_all()` | load the source, without installing | [Write]{.level-w} |
+| `devtools::document()` | regenerate `NAMESPACE` and `man/` | [Write]{.level-w} |
+| `devtools::test()` | run the tests | [Write]{.level-w} |
+| `devtools::check()` | the full `R CMD check` | [Write]{.level-w} |
+| `devtools::install()` | install it for real | [Write]{.level-w} |
+| `usethis::use_news_md()` | start `NEWS.md` | [Read]{.level-r} |
+| `pkgdown::build_site()` | a documentation website | [Aware]{.level-a} |
+
+[Write]{.level-w} `load_all()` is for the loop; `install()` plus a fresh session is the test that matters. A function defined at the console masks the package's function of the same name, so a stale object in your workspace can make a broken package look fixed.
+
+## testthat
+
+| Code | What it checks | Level |
+|---|---|---|
+| `test_that("sentence", { ... })` | groups the expectations and names the failure | [Write]{.level-w} |
+| `expect_equal(x, y)` | equal within tolerance | [Write]{.level-w} |
+| `expect_identical(x, y)` | equal including type | [Write]{.level-w} |
+| `expect_true(x)`, `expect_false(x)` | a condition | [Write]{.level-w} |
+| `expect_error(f(), "text")` | it refuses, with that message | [Write]{.level-w} |
+| `expect_warning(f())` | it warns | [Read]{.level-r} |
+| `expect_length(x, n)`, `expect_named(x)` | shape and names | [Read]{.level-r} |
+| `expect_snapshot(f())` | the output as it was last time | [Aware]{.level-a} |
+| `skip_on_cran()`, `skip_if_not_installed()` | skip where it cannot run | [Aware]{.level-a} |
+
+[Write]{.level-w} The expected value is worked out by hand, before the function exists. A value read off the function you have just written tells you what the function does, not what it should do.
+
+## Assembly contiguity
+
+| Term | What it means | Level |
+|---|---|---|
+| contig | a stretch the assembler determined base by base | [Write]{.level-w} |
+| scaffold | contigs ordered and oriented, joined by runs of `N` | [Write]{.level-w} |
+| gap | a long run of `N`: an estimated distance, no bases determined | [Write]{.level-w} |
+| ambiguous base | a single `N` the assembler could not call, inside a contig | [Write]{.level-w} |
+| N50 | the length at which the running total, longest first, reaches half the assembly | [Write]{.level-w} |
+| L50 | how many contigs that took | [Write]{.level-w} |
+| NG50 | the same against half the **genome**, so incomplete assemblies compare fairly | [Read]{.level-r} |
+| auN | the area under the N*x* curve: contiguity without a single cut-off | [Aware]{.level-a} |
+| BUSCO | completeness measured by expected single-copy genes | [Aware]{.level-a} |
+
+[Write]{.level-w} Measure contigs, not FASTA records. A contiguity number taken over records rewards scaffolding, which adds order rather than sequence.
+
+## Before you believe a package result
+
+- `devtools::check()` is clean, not just `devtools::test()`.
+- The package was installed and called from a **fresh** session, outside its own directory.
+- Every exported function has `@param` for every argument and a `@return` that says what the value means.
+- Each test's expected value came from somewhere other than the function it tests.
+- The tests include the boundary, a tie, the single-element case and input that must be refused.
+- A total that should be conserved is asserted in the code, not only checked once by eye.
+- Lengths are summed as doubles.
+
+## Messages and symptoms
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `could not find function "f"` after `library(pkg)` | `f` is not exported | add `@export` and `document()` |
+| `object 'f' not found` inside the package | a typo, or the file is not in `R/` | check the file name and `load_all()` |
+| `checking for missing documentation entries ... WARNING` | an exported function has no roxygen | document it |
+| `Undocumented arguments in documentation object` | a `@param` is missing or misnamed | one `@param` per argument, spelled as in the signature |
+| `no visible binding for global variable` | a bare column name, often from dplyr | use `.data$col` or declare it |
+| `Error in loadNamespace(...) there is no package called 'x'` | a dependency is missing from DESCRIPTION | add it to `Imports` |
+| `cannot open file '...': No such file or directory` during check | an example or test reads a file that is not in the package | use `tempfile()` or `system.file()` |
+| `f masks pkg::f` | a stale object in your workspace | `rm(f)`, then `load_all()` again |
+| `integer overflow in 'cumsum'` | a running total of integer lengths | `cumsum(as.numeric(x))` |
+| `Non-standard license specification` | the `License` field is free text | use a standard string and `use_mit_license()` |
+| tests pass under `test()`, fail under `check()` | the test depended on your working directory | build the data the test needs inside the test |
+
+## Can you…?
+
+- [Name every directory of a package and say what belongs in it?](concepts.qmd#what-a-package-is-made-of)
+- [Decide whether a dependency is an Imports or a Suggests?](concepts.qmd#imports-against-suggests)
+- [Write roxygen comments that generate a complete help page?](concepts.qmd#roxygen2-documentation-written-next-to-the-code)
+- [Say what `@export` changes, and what it does not?](concepts.qmd#namespace-exports-and)
+- [Run the loop: load_all, test, document, check?](concepts.qmd#the-development-loop)
+- [Write a test from a hand-worked example before the function exists?](concepts.qmd#testthat-the-tests-that-travel-with-the-code)
+- [Compute N50 and L50, and say which boundary case a test must cover?](concepts.qmd#the-assembly-metrics-this-module-works-with)
+- [Tell a gap from an ambiguous base, and measure contigs rather than records?](concepts.qmd#the-assembly-metrics-this-module-works-with)
+- [Explain why a package's total length is the check that catches a splitting bug?](case-study.qmd)
+- [Choose the next version number after a fix and after a rename?](concepts.qmd#versions-and-news)
+- [Say what `R CMD check` adds over running your tests?](concepts.qmd#r-cmd-check-what-a-reviewer-would-run)
+
+## Further reading
+
+- Wickham & Bryan, [R Packages](https://r-pkgs.org/), 2nd edition — the book this module compresses. Chapters 1 to 10 cover everything here.
+- [Writing R Extensions](https://cran.r-project.org/doc/manuals/R-exts.html) — the official specification, and what `R CMD check` enforces.
+- [testthat documentation](https://testthat.r-lib.org/) and [roxygen2 documentation](https://roxygen2.r-lib.org/).
+- Rhie et al. (2021), "Towards complete and error-free genome assemblies of all vertebrate species", *Nature* 592:737 — what contiguity metrics do and do not say about an assembly.
+
+## Sources
+
+The four assemblies and the `asmqc` package are invented for this course; `data-raw/module-11/make_assemblies.R` in the course repository generates the data. The metric definitions follow the usual assembly literature; the gap convention of ten or more `N` is a common default, not a standard.

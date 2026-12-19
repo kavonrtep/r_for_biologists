@@ -186,7 +186,22 @@ website:
                 href: lessons/10-genomic-ranges/slides.qmd
       - section: Research software
         contents:
-          - auto: "lessons/*1[1-2]-*.qmd"
+          - text: "11 · R packages"
+            href: lessons/11-r-packages.qmd
+            contents:
+              - text: Concepts
+                href: lessons/11-r-packages/concepts.qmd
+              - text: Practice
+                href: exercises/package-checks.qmd
+              - text: Case study
+                href: lessons/11-r-packages/case-study.qmd
+              - text: Assignment
+                href: lessons/11-r-packages/assignment.qmd
+              - text: Summary
+                href: lessons/11-r-packages/summary.qmd
+              - text: Slides
+                href: lessons/11-r-packages/slides.qmd
+          - auto: "lessons/12-*.qmd"
       - section: Capstone
         contents:
           - text: Capstone briefs
