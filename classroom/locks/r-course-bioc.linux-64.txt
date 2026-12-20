@@ -230,6 +230,7 @@ https://conda.anaconda.org/bioconda/linux-64/bioconductor-biobase-2.70.0-r45h01b
 https://conda.anaconda.org/bioconda/linux-64/bioconductor-edger-4.8.2-r45h262fe30_1.conda#a0452c3175aa33d87707eeea88ed5458
 https://conda.anaconda.org/bioconda/linux-64/bioconductor-rhdf5-2.54.1-r45h882589e_0.conda#30c3d773c2f018af674637529e096537
 https://conda.anaconda.org/bioconda/linux-64/bioconductor-s4vectors-0.48.1-r45h262fe30_0.conda#48a75a28b0644e25d60ee5fb99a44c07
+https://conda.anaconda.org/bioconda/linux-64/bioconductor-sparsematrixstats-1.22.0-r45ha27e39d_0.conda#66f12ff5bd5cc7e687559edd69f29529
 https://conda.anaconda.org/conda-forge/linux-64/r-ape-5.8_1-r45h1fcd065_3.conda#0f30ee1537eae6387a9901a84e23a876
 https://conda.anaconda.org/conda-forge/noarch/r-callr-3.7.6-r45hacb3a79_3.conda#7b8f03f696c0544d6c554341ee211a62
 https://conda.anaconda.org/conda-forge/linux-64/r-dqrng-0.3.2-r45hfa9885e_3.conda#595d2f76cc6f99cc6b23a0a56832d881
