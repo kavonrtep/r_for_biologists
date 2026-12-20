@@ -4,8 +4,13 @@
 execute:
   freeze: auto
 
+metadata-files:
+  - _version.yml
+
 project:
   type: website
+  # Writes _version.yml (not in git) with the version shown in the footer.
+  pre-render: ../scripts/write_version.py
   output-dir: _site
   resources:
     - downloads/**
@@ -23,7 +28,7 @@ website:
   search: true
   page-navigation: true
   page-footer:
-    center: "© 2026 R for Biologists contributors · [Original code: MIT](https://github.com/kavonrtep/r_for_biologists/blob/main/LICENSES/MIT.txt) · [Lessons and synthetic data: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+    center: "Author: Petr Novak · {{< meta course-version >}} · © 2026 R for Biologists contributors · [Original code: MIT](https://github.com/kavonrtep/r_for_biologists/blob/main/LICENSES/MIT.txt) · [Lessons and synthetic data: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
   sidebar:
     id: lessons
     title: Lessons

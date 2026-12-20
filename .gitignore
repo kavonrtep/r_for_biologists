@@ -13,3 +13,4 @@ website/_extensions/r-wasm/
 .conda-bioc/
 website/_freeze/
 .check-state/
+website/_version.yml

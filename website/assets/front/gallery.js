@@ -1,4 +1,5 @@
-// Front-page figure gallery: arrows and dots for a scroll-snap track.
+// Front-page figure gallery: arrows and dots for a scroll-snap track. The arrows
+// wrap around: next after the last figure shows the first, and back again.
 // Without JavaScript the track still scrolls and every figure is reachable.
 (function () {
   "use strict";
@@ -10,12 +11,18 @@
     var arrows = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-arrow"));
     if (!slides.length) return;
 
+    // A slide's position inside the track's scrolled content. offsetLeft is
+    // measured from the page, not the track, and is wrong by the page margin.
+    function leftOf(slide) {
+      return slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    }
+
     function current() {
       var middle = track.scrollLeft + track.clientWidth / 2;
       var best = 0;
       var smallest = Infinity;
       slides.forEach(function (slide, index) {
-        var centre = slide.offsetLeft + slide.offsetWidth / 2;
+        var centre = leftOf(slide) + slide.offsetWidth / 2;
         var distance = Math.abs(centre - middle);
         if (distance < smallest) {
           smallest = distance;
@@ -26,9 +33,9 @@
     }
 
     function show(index) {
-      var slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
+      var slide = slides[(index % slides.length + slides.length) % slides.length];
       track.scrollTo({
-        left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
+        left: leftOf(slide) - (track.clientWidth - slide.offsetWidth) / 2,
         behavior: "smooth"
       });
     }
@@ -38,11 +45,6 @@
       dots.forEach(function (dot, i) {
         dot.classList.toggle("is-current", i === index);
         dot.setAttribute("aria-selected", i === index ? "true" : "false");
-      });
-      arrows.forEach(function (arrow) {
-        var step = Number(arrow.dataset.step);
-        var atEnd = (step < 0 && index === 0) || (step > 0 && index === slides.length - 1);
-        arrow.disabled = atEnd;
       });
     }
 
