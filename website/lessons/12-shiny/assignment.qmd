@@ -116,13 +116,13 @@ test_that("MYB36 at most 5% mitochondrial reads matches the hand check", {
 
 Add `downloadButton("download", …)` to the sidebar and `output$download <- downloadHandler(...)`: the file name contains the gene identifier, and the content writes `summary_table()` with `write.csv()` ([downloads](concepts.qmd#downloads)). The download must call the same reactive as the table, not compute anything itself.
 
-Extend your server test so that it would fail for a download that ignores the filters. In one `testServer()` session, change the slider, then select a single lineage, then change the gene, and after each step compare `read.csv(output$download)` with `summary_table()` column by column: lineage, cells, percentage and mean. With no lineage selected, the download must fail with your message instead of writing a file (`expect_error(output$download, ...)`). Then download the file from the running app with the slider at 5 and compare it with the table on the screen. Commit.
+Extend your server test so that it would fail for a download that ignores the filters. In one `testServer()` session, change the slider, then select a single lineage, then change the gene, and after each step compare `read.csv(output$download)` with `summary_table()` column by column: lineage, cells, percentage and mean. With no lineage selected, the download must fail with your message instead of writing a file (`expect_error(output$download, ...)`). In the app, hide the button while no lineage is ticked, so that nobody can press it: wrap it in `conditionalPanel("input.lineages && input.lineages.length > 0", downloadButton(...))`, whose condition is JavaScript that the browser checks. Then download the file from the running app with the slider at 5 and compare it with the table on the screen. Commit.
 
 ## Task 7: check the layout and a manual test plan (tutor)
 
 The starter already arranges the app with bslib: `page_sidebar()` with the controls in the `sidebar()`, and the map and the table in two `card()`s side by side with `layout_columns()` ([layout with bslib](concepts.qmd#layout-with-bslib)). Check that your controls sit in the sidebar in a sensible order, that the cards have clear headers, and that the app still reads well with the browser window half as wide. An assistant may explain bslib functions with its own examples; you make any changes.
 
-A server test cannot see what the user sees. In `notes.md`, write a **manual test plan** of at least five checks, each with what to do and what to expect, and run it. Include at least: a marker with a known pattern; the two genes named RPL16, which must appear as two separate choices with different maps; a gene that has no symbol; no lineage ticked; a download with the slider moved; and stopping and restarting the app. Record the result of each check.
+A server test cannot see what the user sees. In `notes.md`, write a **manual test plan** of at least six checks, each with what to do and what to expect, and run it. Include at least: a marker with a known pattern; the two genes named RPL16, which must appear as two separate choices with different maps; a gene that has no symbol; no lineage ticked; a download with the slider moved; and stopping and restarting the app. Record the result of each check.
 
 ## Task 8, optional: an event-driven comparison (agent)
 
@@ -146,12 +146,14 @@ Write the short biological interpretation in `notes.md`, and answer three questi
 
 - `Rscript -e 'library(shiny); testthat::test_dir("tests/testthat")'` passes from a fresh clone; the function tests use values worked out by hand, and the server test checks 1,871 cells, 216 endodermis cells and 81.9%.
 - The cells are aligned by `cell_id` once, when the data are loaded, and the app stops at start-up if the alignment fails.
+**If you stopped at the time limit**, the criteria marked *if you reached task 6* or *task 7* do not count against you; say in your notes which tasks you did not reach.
+
 - The map, the cell count, the table and the download all read `selected()` (directly or through `summary_table()`); no render function filters cells.
 - The gene picker returns gene identifiers; the two RPL16 genes are separate choices.
-- The table on the screen shows the percentage to one decimal and the mean to three; the server test checks the displayed xylem mean and compares the download with the table after a change of filter, lineage and gene.
-- With no lineage ticked the app shows a message, not an error, and the download fails with the same message.
+- The table on the screen shows the percentage to one decimal and the mean to three; the server test checks the displayed xylem mean and compares the download with the table after a change of filter, lineage and gene (if you reached task 6).
+- With no lineage ticked the app shows a message, not an error; the download button is hidden and the download fails with the same message in the server test (if you reached task 6).
 - `notes.md` answers the three questions about what the data can show.
-- `notes.md` has the reactive graph, the specifications you gave before collaborator tasks, and the manual test plan with results.
+- `notes.md` has the reactive graph, the specifications you gave before collaborator tasks, and the manual test plan with results (if you reached task 7).
 - The AI-use statement says what was used and how it was checked.
 
 ## Going further

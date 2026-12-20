@@ -12,13 +12,13 @@ Each brief is a starting point, not a specification: you write that yourself in 
 - **the first result**, small enough to check by hand or against an independent source;
 - **the assumption** most likely to be changed in your defense.
 
-The four briefs are of comparable difficulty. Choose by subject, not by what looks easiest. You may also [use your own research question](../capstone/index.qmd#choose-a-question), agreed with the instructor in week 8.
+The four briefs are designed to need the same kinds of evidence: an import with a real input contract, one hand-checked result, a confounder that matters biologically, and an assumption worth changing live. They have not yet been timed with students, and getting the data is quicker for some than for others. If getting the data turns out to take most of your time, tell the instructor in week 8: a smaller sample with a stated reason is acceptable, and the evidence asked for stays the same. Choose by subject, not by what looks easiest. You may also [use your own research question](../capstone/index.qmd#choose-a-question), agreed with the instructor in week 8.
 
 | Brief | Data | Modules it leans on |
 |---|---|---|
-| [Lineage markers in the root tip](#how-specific-are-the-known-markers-of-root-cell-types) | The module 12 single-cell subset, or the full published sample | 2, 4, 5, 8, 12 |
-| [Assembly contiguity in one species](#how-much-does-the-assembly-method-change-the-contiguity-of-one-genome) | Genome assemblies from NCBI | 9, 11 |
-| [Proteome composition and growth temperature](#does-proteome-composition-predict-an-organisms-growth-temperature) | UniProt reference proteomes and TEMPURA | 4, 5, 8, 9 |
+| [Lineage markers in the root tip](#how-specific-are-the-known-markers-of-root-cell-types) | The single-cell subset of modules 8 and 12, or the full published sample | 2, 4, 5, 8 |
+| [Assembly contiguity in one species](#how-much-does-the-assembly-method-change-the-contiguity-of-one-genome) | Genome assemblies from NCBI | 3, 9 (11 optional) |
+| [Proteome composition and growth temperature](#is-proteome-composition-associated-with-an-organisms-growth-temperature) | UniProt reference proteomes and TEMPURA | 4, 5, 8, 9 |
 | [SARS-CoV-2 clade succession](#do-sars-cov-2-clades-replace-each-other-in-waves) | Nextstrain open metadata | 2, 4, 5, 8 |
 
 ---
@@ -29,13 +29,23 @@ The four briefs are of comparable difficulty. Choose by subject, not by what loo
 
 A result that would contradict the hypothesis: the well-known markers are no more lineage-specific than genes picked at random with the same overall expression.
 
-**Data.** The nine-lineage subset in the [cell explorer starter](cell-explorer.qmd) (1,980 cells, 1,583 genes), or the full sample from the published atlas: Oliva and Lister (2025), [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0. One row is one cell. The lineage labels are the authors', assigned by comparison with a reference atlas, not an independent ground truth: that is a limitation to state, not a flaw to hide.
+**Data.** The nine-lineage subset of the root-tip atlas that you used in module 8; the same files are in the [cell explorer starter](cell-explorer.qmd) (1,980 cells, 1,583 genes). You do not need Shiny for this brief. Or use the full sample from the published atlas: Oliva and Lister (2025), [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0. One row is one cell. The lineage labels are the authors', assigned by comparison with a reference atlas, not an independent ground truth: that is a limitation to state, not a flaw to hide.
 
-**First result.** Define specificity before you compute it. One workable definition: the fraction of cells expressing the gene in its best lineage, divided by the mean fraction across all nine. Work one gene out by hand from a small table of counts, then check your function against the case study: at most 5% mitochondrial reads, *MYB36* (AT5G57620) is detected in 81.9% of the 216 endodermis cells and in almost no xylem cells.
+**First result.** Define specificity before you compute it. One workable definition: the fraction of cells expressing the gene in its best lineage, divided by the mean fraction across all nine lineages. Work out its range before you use it. A gene detected equally in every lineage scores **1**; a gene detected in one lineage only scores **9**, the number of lineages; a gene detected nowhere has no score, because the mean is zero. A threshold such as "above 0.8" therefore means nothing on this scale: decide what a high score is from the range and say why.
 
-**Checks to include.** A gene expressed equally everywhere should score the lowest possible specificity; a gene in one lineage only should score the highest. A gene detected in no cell must not divide by zero. Compare the 19 known markers with a matched random set of the same expression level, and say how you matched them.
+The ratio alone answers only one of three questions, so report three things for every marker:
 
-**What to watch for.** Not every famous marker performs well here. *WOX5* marks the quiescent centre, a few cells, and in this subset its highest fraction is about 12% in cortex: too few of its own cells survived the sampling. A marker can be right in the literature and useless in your sample.
+1. the score: how concentrated the detection is;
+2. the best lineage and its detection fraction: how often the marker is actually seen there;
+3. whether the best lineage is the one the literature expects. Build that table of expected lineages yourself, with a source for each marker, before you look at the results.
+
+Check your function against the case study. Match the count matrix's columns to the cell table by cell ID, keep cells with at most 5% mitochondrial reads (1,871 cells), and count a cell as expressing a gene if it has at least one count. *MYB36* (AT5G57620) is then detected in 177 of the 216 endodermis cells, 81.9%, and scores about 8.6.
+
+**Checks to include.** A gene detected equally everywhere scores exactly 1 and a gene detected in one lineage scores exactly 9, both on small tables you make up. A gene detected in no cell returns `NA` with a message, not an error and not `NaN`: one of the 19 known markers in the subset, *FEZ*, is such a gene. The result must not change when the cells are reordered.
+
+**The random comparison.** Compare the known markers with genes of the same overall detection that are not known markers. The subset is not a random sample of genes: it was built from highly variable genes and from the strongest data-driven markers of each cell type, so even a "random" gene from it is more specific than a typical *Arabidopsis* gene. Say which genes were eligible (at least: exclude the 19 known markers and the mitochondrial genes), how you matched them on detection, and limit your conclusion to this selected gene set. A result from the full atlas need not match.
+
+**What to watch for.** Concentration, frequency and correct identification can disagree. *WOX5* marks the quiescent centre. Here it scores about 8.7, nearly as high as *MYB36*, but its best lineage is cortex, where only 24 of 200 cells express it. None of the nine lineage labels is quiescent centre, so *WOX5* has no expected lineage in this sample at all. Why that is (the sample, the labelling, or too few cells) is a hypothesis to state, not something the subset can show. A marker can be right in the literature and still not tell you what you think in your data.
 
 **Assumption to defend.** "Expressing" means at least one molecule detected. Change it to at least two, or to a normalised cutoff, and explain what happens to specificity and why detection in single-cell data depends on how deeply each cell was sequenced.
 
@@ -47,11 +57,13 @@ A result that would contradict the hypothesis: the well-known markers are no mor
 
 A result that would contradict the hypothesis: contig N50 and scaffold N50 rank the assemblies the same way, so scaffolding adds nothing to the comparison.
 
+Keep two observations apart. The ranking can stay stable while N50 changes a lot, so report both: how much each statistic moves when the same files are measured two ways, and whether the order changes. And assemblies of different strains or ecotypes differ biologically as well as technically, so a difference between two assemblies is not by itself an effect of the assembly method.
+
 **Data.** Assemblies of one species from NCBI, via [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/). Choose a species with a small genome and several assemblies of different quality: *Saccharomyces cerevisiae*, *Escherichia coli* or *Arabidopsis thaliana* ecotypes. Take four to six assemblies and record each accession, its assembly level and its submitter. Assembly data at NCBI are in the public domain; cite the accession and the submitting group. Record the download date: an accession is stable, but the list of assemblies for a species is not.
 
-**First result.** Use your module 11 package: `contig_lengths()`, `record_lengths()` and `assembly_summary()`. For one assembly, check your number against the one NCBI reports in its assembly report. For *S. cerevisiae* GCA_002807125.1, for example, NCBI gives 304 scaffolds with a scaffold N50 of 114,510 bases, and splitting those scaffolds at runs of 10 or more N gives 367 contigs with a contig N50 of 83,767 bases. Disagreement with NCBI is informative: find out whether it is your gap threshold, your file (genomic versus chromosome-level) or your N50 rule.
+**First result.** Write ordinary functions with tests, as in module 3: the lengths of the records, the lengths of the contigs after splitting at runs of `N`, and N50. You do not need a package. If you build the module 11 package, comparing its output with your functions is an optional extra for week 11. For one assembly, check your number against the one NCBI reports in its assembly report. For *S. cerevisiae* GCA_002807125.1, for example, NCBI gives 304 scaffolds with a scaffold N50 of 114,510 bases, and splitting those scaffolds at runs of 10 or more N gives 367 contigs with a contig N50 of 83,767 bases. Disagreement with NCBI is informative: find out whether it is your gap threshold, your file (genomic versus chromosome-level) or your N50 rule.
 
-**Checks to include.** The three checks from the module 11 assignment: contig bases plus gap bases equal record bases, with the gap bases summed from the N runs; the gap-free assemblies really have no runs; two assemblies that share a multiset of contig lengths are flagged. Add a check that your summary is unchanged when the records are shuffled.
+**Checks to include.** Contig bases plus gap bases equal record bases, with the gap bases summed from the runs of `N` that you split at, not computed as a difference. An assembly counts as gap-free if it has no run of at least `min_gap` `N`; a shorter ambiguous run is not a gap and must not fail this check. Two assemblies that share the same set of contig lengths are flagged. Your summary is unchanged when the records are shuffled.
 
 **What to watch for.** A high N50 is not a good assembly. It measures length, not correctness: an assembly that wrongly joins two regions has a better N50 than the correct one.
 
@@ -59,20 +71,20 @@ A result that would contradict the hypothesis: contig N50 and scaffold N50 rank 
 
 ---
 
-## Does proteome composition predict an organism's growth temperature?
+## Is proteome composition associated with an organism's growth temperature?
 
-**Question.** Proteins of heat-loving organisms must stay folded at temperatures that would denature ours. Does that constraint leave a signal in the bulk amino acid composition of a proteome, strong enough to predict an organism's optimal growth temperature from sequence alone?
+**Question.** Proteins of heat-loving organisms must stay folded at temperatures that would denature ours. Does that constraint leave a signal in the bulk amino acid composition of a proteome? Is composition associated with optimal growth temperature across organisms, and how much of the association survives the confounders? This is a question about association. Predicting the temperature of an organism from its proteome would need a test on organisms the analysis has not seen, which is beyond this brief.
 
 A result that would contradict the hypothesis: composition varies as much between organisms with similar temperatures as between organisms at opposite ends of the range.
 
 **Data.** Two sources, both of which you download and document:
 
 - **UniProt reference proteomes**: one FASTA per organism, from [rest.uniprot.org](https://rest.uniprot.org/). Record the proteome identifier (such as `UP000000625`), the release, and the date. CC BY 4.0.
-- **TEMPURA**, a curated table of optimal growth temperatures for about 9,000 prokaryotes: Sauer and Wang (2019), [doi:10.1264/jsme2.ME19073](https://doi.org/10.1264/jsme2.ME19073), distributed at [togodb.org/db/tempura](https://togodb.org/db/tempura). It is **CC BY-NC 3.0**: free for this course, not for commercial use. You must accept its licence to download it, which is itself worth a line in your provenance notes.
+- **TEMPURA**, a curated table of growth temperatures for 8,639 prokaryotic strains: Sato, Okano, Kimura and Honda (2020), *Microbes and Environments* 35(3), [doi:10.1264/jsme2.ME20074](https://doi.org/10.1264/jsme2.ME20074), distributed at [togodb.org/db/tempura](https://togodb.org/db/tempura). Its terms are **CC BY-NC 3.0**: sharing with attribution is allowed for non-commercial purposes. Record the terms shown to you at download, and check them against your intended use before you make the repository public. If the download needs a browser and a licence click, a [retrieval record](../capstone/index.qmd#where-the-data-come-from) with the steps, the date and a checksum is acceptable.
 
-Choose 15 to 30 organisms, spread across the temperature range and across at least three phyla, with no genus used twice. One row is one organism, not one protein.
+Choose 15 to 30 organisms, spread across the temperature range and across at least three phyla, with no genus used twice. One row is one organism, not one protein. TEMPURA lists strains and UniProt lists proteomes, so document how each row was matched: the strain in TEMPURA, the proteome's organism and strain in UniProt, and what you did when they were not the same strain.
 
-**First result.** The fraction of each of the 20 residues in each proteome. Check one by hand: take a short protein from the FASTA, count its residues yourself, and test your counting function against it. Then test the known signal, the combined fraction of I, V, Y, W, R, E and L. In five proteomes spanning the range it rises clearly with temperature:
+**First result.** The fraction of each of the 20 residues in each proteome. Check one by hand: take a short protein from the FASTA, count its residues yourself, and test your counting function against it. Then test the known signal, the combined fraction of I, V, Y, W, R, E and L. In five proteomes spanning the range it rises with temperature (Pearson's *r* ≈ 0.91 over these five, which is far too few to rely on):
 
 | Organism | Optimal temperature | IVYWREL |
 |---|---:|---:|
@@ -84,7 +96,7 @@ Choose 15 to 30 organisms, spread across the temperature range and across at lea
 
 **Checks to include.** The 20 fractions of each proteome must sum to 1 (decide what to do with the non-standard letters X, U, B and Z before you see them). Your counter must give the same answer for a sequence split across lines. One organism's result must not change when the others are removed.
 
-**What to watch for.** The confounders are the point of the brief. Genome GC content pushes composition on its own: *Thermus thermophilus*, GC-rich, has the lowest isoleucine and lysine of these five despite growing at 68 °C. Closely related organisms share composition for reasons that have nothing to do with temperature, so a correlation computed over 20 organisms from three genera measures relatedness as much as physics.
+**What to watch for.** The confounders are the point of the brief. Genome GC content pushes composition on its own: *Thermus thermophilus*, GC-rich, has the lowest isoleucine and lysine of these five despite growing at 68 °C. Closely related organisms share composition for reasons that have nothing to do with temperature, so a correlation computed over 20 organisms from three genera measures relatedness as much as physics. State the claim as an association in the organisms you chose.
 
 **Assumption to defend.** One observation is one organism. Change the set, dropping one clade or adding a second species of a genus already present, and show how much the correlation moves. Say what that instability means for the claim.
 
@@ -100,11 +112,13 @@ A result that would contradict the hypothesis: clades overlap broadly in time, w
 
 **First result.** Sequences per clade per month. Check it by hand: filter to one clade and one month, count the rows yourself, and compare. Then look at each clade's first and last month and its share of the month in which it peaks.
 
-**Checks to include.** Every row's date must parse, and rows with an incomplete date (`2021-03`, or a year alone) must be handled deliberately, not dropped silently: count them and say so. Monthly shares within a month must sum to 1. A clade present in one month only must still appear in your table.
+Define **dominance** once, in the specification, and use that definition everywhere: for example, a clade dominates a month if it has the largest share of that month's sequences and at least half of them. A wave is then a run of consecutive months dominated by one clade.
+
+**Checks to include.** Every row's date must parse, and rows with an incomplete date must be handled by a rule you state, not dropped silently. A month-only date (`2021-03`) can go into a monthly analysis but cannot be placed in a week; a year alone fits neither. Count each kind and report the counts. Monthly shares within a month must sum to 1. A clade present in one month only must still appear in your table.
 
 **What to watch for.** This is sequencing effort, not infections. Countries sequence at wildly different rates and change those rates over time, so a clade's share of sequences is not its share of cases. The sample is also unbalanced by region: in a recent build, North America and Europe supply about four fifths of the rows, Oceania fewer than twenty. Any claim about "the world" is a claim about who sequenced.
 
-**Assumption to defend.** The unit of time, and whether to pool regions. Change months to weeks, or compute the waves within one region rather than globally, and explain what changes and what that says about the apparent sharpness of a replacement.
+**Assumption to defend.** The unit of time, and whether to pool regions. Change months to weeks, or compute the waves within one region rather than globally, and explain what changes and what that says about the apparent sharpness of a replacement. Change one thing at a time: when you compare weeks with months, use the same rows for both (only those with a full date), or report how many rows the weekly analysis lost. Otherwise you have changed two assumptions at once.
 
 ---
 

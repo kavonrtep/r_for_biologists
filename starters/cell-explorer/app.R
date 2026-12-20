@@ -19,7 +19,10 @@ ui <- page_sidebar(
     "The controls come here: a gene (task 3), the lineages and a quality filter",
     "(task 4), and a download button (task 6)."
   ),
+  # Side by side on a wide screen, stacked below 1,200 pixels, where the
+  # sidebar leaves too little room for the table.
   layout_columns(
+    col_widths = breakpoints(sm = 12, xl = c(6, 6)),
     card(card_header("Expression on the UMAP"), plotOutput("umap")),
     card(card_header("By lineage"), tableOutput("summary"))
   )

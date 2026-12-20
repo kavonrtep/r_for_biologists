@@ -13,9 +13,14 @@ ui <- page_sidebar(
     checkboxGroupInput("lineages", "Lineages", choices = lineages, selected = lineages),
     sliderInput("max_mito", "Maximum mitochondrial %", min = 0, max = 20,
                 value = 20, step = 0.5),
-    downloadButton("download", "Download the table")
+    # Hidden while no lineage is ticked: the condition is JavaScript.
+    conditionalPanel("input.lineages && input.lineages.length > 0",
+                     downloadButton("download", "Download the table"))
   ),
+  # Side by side on a wide screen, stacked below 1,200 pixels, where the
+  # sidebar leaves too little room for the table.
   layout_columns(
+    col_widths = breakpoints(sm = 12, xl = c(6, 6)),
     card(card_header("Expression on the UMAP"), plotOutput("umap")),
     card(card_header("By lineage"), textOutput("kept"), tableOutput("summary"))
   )

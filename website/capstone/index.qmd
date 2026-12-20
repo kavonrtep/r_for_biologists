@@ -43,8 +43,8 @@ The capstone is marked on the science and the evidence, not on size. A short ana
 
 Start with the [capstone briefs](../projects/capstones.qmd). Each brief gives a question, a public data set, a first result to check, and an assumption to change in the defense:
 
-- **Lineage markers in the root tip.** Single-cell data from module 12.
-- **Genome assemblies of one species.** Your module 11 package on real assemblies from NCBI.
+- **Lineage markers in the root tip.** The single-cell data of modules 8 and 12.
+- **Genome assemblies of one species.** Real assemblies from NCBI, measured with your own tested functions.
 - **Proteome composition and growth temperature.** UniProt proteomes and a curated temperature table.
 - **SARS-CoV-2 clade succession.** Open genome metadata from Nextstrain.
 
@@ -92,7 +92,7 @@ Write the test before you ask an assistant for the implementation. The test is y
 
 ## Where the data come from
 
-[Read]{.level-r}
+[Write]{.level-w}
 
 A result is only as reproducible as its data. For every file you did not create yourself, record in the README:
 
@@ -101,28 +101,30 @@ A result is only as reproducible as its data. For every file you did not create 
 - **what you may do with it**: the licence or access terms, and what they require. Most data in the briefs are CC BY 4.0, which requires attribution. The TEMPURA temperature table is CC BY-NC 3.0, which also forbids commercial use. Restricted data, such as patient data or unpublished data from your lab, may not go into the repository at all;
 - **a checksum**: `tools::md5sum("data/raw/metadata.tsv.xz")` in R, or `sha256sum` in the terminal. If the file changes, the checksum shows it.
 
-Keep raw data in `data/raw/` and never edit it; write everything derived into `data/derived/` or `results/` from code. If the raw data are too large to commit (more than about 50 MB) or restricted, commit the script that downloads them and the checksum of what it downloaded. If your reviewer cannot have the data, make a small synthetic file with the same columns and the same awkward cases, so the code can still be run and checked.
+Keep raw data in `data/raw/` and never edit it; write everything derived into `data/derived/` or `results/` from code. You do not have to commit the raw data themselves. If they are too large (more than about 50 MB), restricted, or their terms do not allow you to share them, commit a **retrieval record** instead: the script that downloads them, or, where the source needs a browser and a licence click, the exact steps you followed, the date, and the checksum of what you got. A retrieval record counts as the week 7 milestone. If your reviewer cannot have the data at all, make a small synthetic file with the same columns and the same awkward cases, so the code can still be run and checked; arrange it by week 10, before your reviewer first clones the repository.
 
 ## Milestones
 
-The capstone is spread over seven weeks, not done at the end. Each milestone is small, and each produces evidence that someone else can look at. Push it to your repository by the start of the class that week.
+The capstone is spread over seven weeks, not done at the end. Each milestone is small, and each produces evidence that someone else can look at.
 
-| Week | Evidence to push | Who looks at it |
-|---:|---|---|
-| 6 | The question, the data source, and a first specification in the README. | You; bring questions to the week 7 class. |
-| 7 | The raw data in `data/raw/` with provenance and a checksum; one test of the first result, failing. | You. |
-| 8 | Scope agreed: the instructor reads the specification and replies by the week 9 class. | The instructor. |
-| 9 | Import and input checks working; the first result's test passes. | You. |
-| 10 | The main analysis and its figure, with tests of the boundary and failure cases. | You. |
-| 11 | **Peer reproduction**: a named classmate clones your repository and follows the README, outside class, by the week 12 class. | Your reviewer, using the [feedback sheet](../assessment/index.qmd#practice-feedback-sheet). |
-| 12 | The report finished; the defense rehearsed with your reviewer, outside class. | Your reviewer. |
-| Final session | The defense. | The instructor. |
+**How to read the table.** The week is the week in which you do the work. Its evidence is due **before the next class**: week 6 work is pushed before the week 7 class, and so on. The hours add up to the 20 hours of the capstone, on top of the weekly 3 hours.
 
-**If a reproduction fails**, that is the milestone doing its job. Your reviewer records the first step that failed and opens an issue in your repository. You fix it and ask for one more run before the final session. Tell the instructor if your reviewer cannot run it at all, for example because the data are restricted, and agree a synthetic input instead.
+| Week | Hours | Evidence pushed before the next class | Who looks at it |
+|---:|---:|---|---|
+| 6 | 2 | A private repository shared with the instructor; the question; a data source you have confirmed you can access; a first specification in the README. | You; bring questions to the week 7 class. |
+| 7 | 2 | The raw data in `data/raw/`, or a [retrieval record](#where-the-data-come-from), with source, version, terms and checksum; one test of the first result, failing. | You. |
+| 8 | 2 | **Ask for approval** by opening an issue called *Scope for approval* within three days of the week 8 class. Before the week 9 class: the observation unit stated, one boundary case written down, and a small import trial that reads the first rows. | The instructor, who replies in the issue within three days of your request, so you have the week 9 work to act on it. |
+| 9 | 4 | The import and its input checks working; the first result's test passing; a first draft of the methods in words. | You. The instructor names your reviewer this week. |
+| 10 | 4 | The main result and its figure, with tests of the boundary and failure cases; a README a classmate can follow. Invite your reviewer to the repository; your reviewer confirms in an issue that they can clone it. | Your reviewer (access only). |
+| 11 | 2 | **Peer reproduction**: your reviewer clones the repository into a fresh folder, follows the README, and records in an issue either the first step that failed or that the result matched. Leave time to repair. | Your reviewer, using the [feedback sheet](../assessment/index.qmd#practice-feedback-sheet). |
+| 12 | 4 | The report finished; a second reproduction if the first one failed; the four-part defense rehearsed with your reviewer **at least two days before the final session**. | Your reviewer. |
+| Final session | | The defense. | The instructor. |
+
+**If a reproduction fails**, that is the milestone doing its job. Your reviewer records the first step that failed in an issue. You fix it and ask for one more run in week 12. Tell the instructor if your reviewer cannot run it at all, for example because the data are restricted, and use the synthetic input instead.
 
 **If a week slips**, say so at the next class instead of catching up silently. The point of the milestones is to find a problem with the question or the data in week 8, not in week 12.
 
-The 20 hours are roughly: 2 for the question and specification, 2 for data and provenance, 10 for the analysis and its tests, 3 for the report, 1 for reproducing a classmate's project, and 2 for rehearsal.
+The 20 hours are roughly: 2 for the question and specification, 2 for data and provenance, 2 for agreeing the scope and a first import, 8 for the analysis and its tests, 2 for the reproduction in both directions, and 4 for the report and the rehearsal.
 
 ## Assistance
 
@@ -151,7 +153,7 @@ The defense is in the final session. The instructor announces the length and the
 1. **Reproduce the result.** Your reviewer, or the instructor, clones the repository into a fresh folder and runs the command in the README. Note the expected output, its units, and any step that relied on your own R session.
 2. **Trace one result.** The examiner picks one row of a table or one point of a figure. You show the raw observation it came from, the steps that transformed it, and the check that confirms it. Then explain one limitation of what it means biologically.
 3. **Change one assumption live.** The examiner chooses an assumption from your specification: a threshold, a filter, a grouping. **Predict the effect first, out loud**, then make the change and run it. Explain any difference between the prediction and the result. Each brief names the assumption most likely to be asked about.
-4. **Account for one decision.** Show one commit, its diff, and the test that checks it. Say what you decided, what assistance you used, and one suggestion you checked and kept, changed, or declined.
+4. **Account for one decision.** Show one commit, its diff, and the test that checks it. Say what you decided and what assistance you used. If an assistant helped, name one of its suggestions that you checked and kept, changed, or declined. If you worked without one, name an alternative you considered yourself and why you chose against it.
 
 Use the [feedback sheet](../assessment/index.qmd#practice-feedback-sheet) in the rehearsal: your reviewer records one result reproduced and one point to improve. The weights and pass criteria of the capstone and the defense are on the [assessment page](../assessment/index.qmd), once the instructor confirms them.
 

@@ -403,7 +403,7 @@ Taught on [the capstone page](../website/capstone/index.qmd) and the [briefs](..
 | Writing a project specification: question, input contract, outputs, first result, failure case | W | ✓ | LP | A seven-row table on the capstone page, with a worked miniature specification and its two tests |
 | Data provenance and access terms: source, version, licence, checksum | W | ✓ | LX | Raised from R: every brief requires it, and the TEMPURA table (CC BY-NC) and the daily Nextstrain build make it a real decision |
 | Choosing a question that the data could contradict | W | ✓ | LP | |
-| Defending a result: explaining code, assumptions and limitations | W | ✓ | LP | Four-part defense; parts 1 and 2 rehearsed with a peer in week 12 |
+| Defending a result: explaining code, assumptions and limitations | W | ✓ | LP | Four-part defense; all four parts rehearsed with the reviewer in week 12, at least two days before the final session |
 | Making a small independent modification live | W | ✓ | — | Each brief names the assumption most likely to be changed |
 | Reproducing a classmate's analysis from its README | W | ✓ | — | Week 11 milestone, with a retry window if it fails |
 
@@ -426,18 +426,14 @@ Extension modules follow the same contract as core modules, but they are self-pa
 
 ## Gap summary
 
-| Module | Main gaps against the legacy course and this inventory |
-|---|---|
-| 01 | Coercion, `seq` and `rep`, recycling, NA, help pages, packages, base plot, IDE orientation |
-| 02 | Matrices, lists in depth, factors, import settings, RDS, string basics, sorting, paths |
-| 03 | The apply family, `ifelse`, `while` and `break`, debugging tools, nested loops, biological application |
-| 04 | `arrange`, `count`, `case_when`, `pivot_wider`, other joins, regular expressions, worked real-data pipeline |
-| 05 | Base histograms and boxplots, `par` and layouts, most geoms, coordinates, themes, combining plots, heatmaps |
-| 06 | New module. Shell, Git model and recovery, `.gitignore`, CLI scripts, Quarto features and environments are mostly absent |
-| 07 | New module. Agent internals, context limits, security and a worked agent case study are absent |
-| 08 | Simulation, correlation, clustering, PCA mechanics, linear models with factors |
-| 09 | `translate`, alignment, BSgenome and `getSeq`, S4 help, GC-profile case study |
-| 10 | GRanges construction and operations, nearest features, GRangesList, `rtracklayer`, peak-annotation case study |
-| 11 | The usethis and devtools development loop, package anatomy, check output |
-| 12 | Closed on 19 December 2026 (single-cell explorer) |
-| E1–E9 | Not started. E1, E2 and E3 can reuse legacy topics and need new data. |
+The gaps listed here on 14 December 2026 (against the single-page drafts of that date) are closed in every core module: each module's table above marks every W and R concept ✓ with the place it is taught. The review note of each module in `docs/reviews/` has the coverage table.
+
+| Module | Gaps closed | Instructor review |
+|---|---|---|
+| 01 | 15 December 2026 | Approved |
+| 02–05 | 15–16 December 2026 | Open |
+| 06–07 | 16–17 December 2026 (new modules) | Open |
+| 08–10 | 17–18 December 2026 | Open |
+| 11–12 | 19 December 2026 | Open |
+| Capstone | 19 December 2026, corrected 20 December 2026 | Open |
+| E1–E10 | Not started, except as recorded in the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). E1, E2 and E3 reuse legacy topics with new data. | — |

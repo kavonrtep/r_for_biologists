@@ -454,7 +454,7 @@ $ cat ~/.ssh/id_ed25519.pub                  # the public key: safe to share
 - **`~/.ssh/config`** saves typing: with an entry `Host course` giving the address, your account and the key file, `ssh course` is enough.
 - **Port forwarding** makes a program running on the server reachable from your browser: `ssh -L 8000:localhost:8000 course` forwards port 8000, which you use to preview a Shiny app in module 12.
 
-**GitHub** hosts Git repositories online. For the capstone you create a **private** repository there and invite the instructor. Add your public key under *Settings → SSH and GPG keys* and clone with the SSH address (`git@github.com:ACCOUNT/REPOSITORY.git`). Check with `ssh -T git@github.com`, which greets you by account name. Do not push data that you are not allowed to share, even to a private repository.
+**GitHub** hosts Git repositories online. For the capstone you create a **private** repository there and invite the instructor, and in week 10 your reviewer (*Settings → Collaborators*). Add your public key under *Settings → SSH and GPG keys* and clone with the SSH address (`git@github.com:ACCOUNT/REPOSITORY.git`). Check with `ssh -T git@github.com`, which greets you by account name. Do not push data that you are not allowed to share, even to a private repository.
 
 ## Quarto reports
 
