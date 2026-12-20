@@ -42,4 +42,5 @@ dependencies:
   - bioconductor-scuttle
   - bioconductor-scran
   - bioconductor-scater
+  - bioconductor-sparsematrixstats
   - bioconductor-bluster

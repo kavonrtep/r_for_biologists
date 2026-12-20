@@ -1,0 +1,294 @@
+---
+title: "Case study: what does SHORT-ROOT change in the root?"
+subtitle: "Extension E10 · Case study"
+description: "Compare shr-2 mutant and wild-type Arabidopsis roots with single-cell RNA-seq: check quality per sample, map the cells, measure cell-type composition with replicate samples, see why a whole-root comparison and a cell-level test mislead, test pseudobulk profiles within cell types, and find the genes that betray a batch confounded with the genotype."
+resources:
+  - data/root_mutant_counts.rds
+  - data/root_mutant_cells.csv
+  - data/root_mutant_genes.csv
+  - data/pseudobulk_counts.rds
+  - data/pseudobulk_samples.csv
+  - data/pseudobulk_genes.csv
+---
+
+This case study compares mutant and wild-type roots cell type by cell type. A colleague's first analysis found 3,000 changed genes; the real effect of the mutation is both larger and simpler than that list, and several of the genes are not about the mutation at all. The code ran when this page was built; run it yourself on the course server (`conda activate r-course-bioc`) in a folder with the six files below. Read from top to bottom and answer each **Predict** prompt before you read on. Allow about 45 minutes.
+
+```{r}
+#| include: false
+suppressPackageStartupMessages({
+  library(SingleCellExperiment)
+  library(scuttle)
+  library(scran)
+  library(scater)
+  library(bluster)
+  library(edgeR)
+})
+theme_set(theme_bw(base_size = 11))
+```
+
+## The question
+
+The *Arabidopsis* root has two ground-tissue layers around the stele: the **cortex** outside and the **endodermis** inside, whose Casparian strip seals the water path into the stele. Both come from one stem cell, which divides asymmetrically. The transcription factor **SHORT-ROOT (SHR)** is made in the stele and moves one cell layer outwards, where it switches on **SCARECROW (SCR)**; together they drive that division and give the inner layer its endodermal identity. *shr* mutants have a single ground-tissue layer with cortex features, and SHR's influence reaches back into the stele too.
+
+Shahan et al. (2022) profiled roots of the wild type and of the *shr-2* and *scr-4* mutants, several samples each, by single-cell RNA-seq. This case study uses five wild-type and two *shr-2* samples; the [assignment](assignment.qmd) uses the two *scr-4* samples.
+
+> Which cell types does the loss of SHR remove or change, and which genes change *within* a cell type?
+
+The data are real (GEO series GSE152766, nine samples). The course made two files from them:
+
+- **cell-level data**: 400 cells drawn at random from each sample (3,600 cells), with 2,181 genes: the 2,000 most variable, known markers, and the mitochondrial and plastid genes. Each cell has quality metrics computed on all genes, and a **reference label**: the root-tip lineage of module 8 whose mean profile it correlates with best.
+- **pseudobulk counts**: for every sample and reference label, the summed counts of *all* cells that passed quality control (about 70,000 cells), for all 22,797 genes with at least 20 counts.
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/root_mutant_cells.csv")
+preview_csv("data/root_mutant_genes.csv")
+preview_csv("data/pseudobulk_samples.csv")
+```
+
+## Step 1: load the cells and check quality per sample
+
+```{r}
+counts <- readRDS("data/root_mutant_counts.rds")
+cells <- read.csv("data/root_mutant_cells.csv")
+genes <- read.csv("data/root_mutant_genes.csv")
+stopifnot(identical(colnames(counts), cells$cell_id),
+          identical(rownames(counts), genes$gene_id))
+sce <- SingleCellExperiment(list(counts = counts), colData = cells, rowData = genes)
+table(sce$sample, sce$genotype)
+```
+
+**Predict.** The samples differ in depth and in their typical mitochondrial fraction. If you flag outliers with one set of thresholds for all nine, will each sample lose a similar share of its cells?
+
+```{r}
+aggregate(cbind(total_counts, detected_genes, pct_mito) ~ sample + genotype, data = cells, FUN = median)
+qc_all <- perCellQCFilters(colData(sce), sum.field = "total_counts",
+                           detected.field = "detected_genes", sub.fields = "pct_mito")
+qc_by <- perCellQCFilters(colData(sce), sum.field = "total_counts",
+                          detected.field = "detected_genes", sub.fields = "pct_mito",
+                          batch = sce$sample)
+data.frame(one_threshold = tapply(qc_all$discard, sce$sample, sum),
+           per_sample = tapply(qc_by$discard, sce$sample, sum))
+```
+
+The median library ranges from 3,753 UMIs (sc_40) to 10,957 (sc_25). With one set of thresholds, the samples with higher typical mitochondrial fractions (sc_31 and sc_36) lose 47 and 48 cells and the cleanest sample (sc_37) loses 7: the filter mostly sorts samples, not cells. Per-sample thresholds judge each cell against its own sample and remove 13–42 cells from each. We use the per-sample filter. The pseudobulk file was made with a simpler fixed rule (at least 500 genes and under 5% mitochondrial UMIs), which removed 2% of cells.
+
+```{r}
+sce <- sce[, !qc_by$discard]
+ncol(sce)
+```
+
+## Step 2: map the cells
+
+Normalise, choose variable genes *within* samples (`block`), and compute PCA and UMAP as in the Concepts guide:
+
+```{r}
+sizeFactors(sce) <- sce$total_counts / mean(sce$total_counts)
+sce <- logNormCounts(sce)
+dec <- modelGeneVar(sce, block = sce$sample)
+hvg <- getTopHVGs(dec, n = 1000)
+set.seed(2026)
+sce <- fixedPCA(sce, subset.row = hvg, rank = 20)
+sce <- runUMAP(sce, dimred = "PCA")
+```
+
+**Predict.** If SHR is needed to make the endodermis, what will the *shr-2* cells look like on the map?
+
+```{r}
+#| fig-height: 4
+#| fig-width: 10
+sce$genotype <- factor(sce$genotype, levels = c("WT", "shr-2", "scr-4"))
+plotReducedDim(sce[, sce$genotype != "scr-4"], "UMAP", colour_by = "ref_lineage",
+               other_fields = "genotype", point_size = 0.5) +
+  facet_wrap(~ genotype) + labs(colour = "reference label")
+```
+
+Most of the map is shared: root cap, epidermis, cortex and procambium cells sit in the same places in both genotypes. The endodermis island (and much of the pericycle and xylem) is present only in the wild type. The labels and the map agree:
+
+```{r}
+table(sce$ref_lineage, sce$genotype)[, c("WT", "shr-2")]
+```
+
+## Step 3: composition, sample by sample
+
+The cell-level file has 400 cells per sample. For proportions, use the cell numbers behind the pseudobulk file, which counts every cell:
+
+```{r}
+pb <- readRDS("data/pseudobulk_counts.rds")
+pb_samples <- read.csv("data/pseudobulk_samples.csv")
+pb_genes <- read.csv("data/pseudobulk_genes.csv")
+stopifnot(identical(colnames(pb), pb_samples$column))
+
+n <- xtabs(n_cells ~ sample + lineage, data = pb_samples)
+pct <- round(100 * prop.table(n, 1), 1)
+genotype_of <- setNames(pb_samples$genotype, pb_samples$sample)
+pct[order(genotype_of[rownames(pct)]), ]
+```
+
+```{r}
+#| fig-height: 3.5
+long <- as.data.frame(as.table(pct))
+names(long) <- c("sample", "lineage", "percent")
+long$genotype <- factor(genotype_of[as.character(long$sample)], levels = c("WT", "shr-2", "scr-4"))
+ggplot(long[long$genotype != "scr-4", ], aes(lineage, percent, colour = genotype)) +
+  geom_point(position = position_dodge(width = 0.5), size = 2) +
+  labs(x = NULL, y = "% of cells in the sample", title = "Each point is one sample")
+```
+
+In all five wild-type samples, 11–14% of cells are endodermis. In both *shr-2* samples, the endodermis is 0.1% or less: 8 cells out of about 6,400 and 1 out of about 8,800. The xylem and the phloem pole pericycle fall almost as sharply, to 0.5% or less, and the root cap rises; the cortex is larger, as expected if the single ground-tissue layer has cortex identity. These differences are far outside the spread of the wild-type replicates. The root cap's share also varies a lot between wild-type samples (15–30%), probably because of how much root tip was cut, so its rise in the mutant needs more caution.
+
+## Step 4: the colleague's whole-root comparison
+
+A colleague summed all cells of each sample, as if it were bulk RNA-seq, and ran edgeR:
+
+```{r}
+use <- pb_samples$genotype %in% c("WT", "shr-2")
+bulk <- sapply(split(pb_samples$column[use], pb_samples$sample[use]),
+               function(cols) rowSums(pb[, cols, drop = FALSE]))
+geno <- factor(genotype_of[colnames(bulk)], levels = c("WT", "shr-2"))
+
+test_edger <- function(m, group) {
+  y <- DGEList(m, group = group)
+  y <- y[filterByExpr(y, group = group), , keep.lib.sizes = FALSE]
+  y <- normLibSizes(y)
+  design <- model.matrix(~ group)
+  fit <- glmQLFit(estimateDisp(y, design), design)
+  tab <- topTags(glmQLFTest(fit, coef = 2), n = Inf)$table
+  tab$symbol <- pb_genes$symbol[match(rownames(tab), pb_genes$gene_id)]
+  tab
+}
+whole <- test_edger(bulk, geno)
+sum(whole$FDR < 0.05)
+endodermis_genes <- c(CASP1 = "AT2G36100", MYB36 = "AT5G57620", SCR = "AT3G54220",
+                      MGP = "AT1G03840", SHR = "AT4G37650")
+round(whole[endodermis_genes, c("logFC", "FDR")], 3)
+```
+
+**Predict.** CASP1 is 2^9 ≈ 500 times lower in the mutant. Does SHR switch CASP1 off in cells that would otherwise make it?
+
+No: the cells that make CASP1 are not there. A whole-root comparison mixes *which cells* with *what each cell does*. Of the 3,069 genes, many simply mark the missing endodermis, xylem and pericycle (or the expanded cortex and root cap). Bulk RNA-seq of these roots would give the same misleading list. Single-cell data let us separate the two, but only if we compare **within** cell types.
+
+## Step 5: are cells the replicates?
+
+A tempting comparison within a cell type is a Wilcoxon test of mutant cells against wild-type cells, here on the cortex cells of the cell-level file:
+
+```{r}
+cell_test <- function(keep, group) {
+  lc <- as.matrix(logcounts(sce)[, keep])
+  lc <- lc[rowSums(counts(sce)[, keep] > 0) >= 10, ]
+  p <- apply(lc, 1, function(v) suppressWarnings(wilcox.test(v[group], v[!group])$p.value))
+  c(cells_a = sum(!group), cells_b = sum(group), genes = nrow(lc),
+    significant = sum(p.adjust(p, "BH") < 0.05))
+}
+cortex <- sce$ref_lineage == "cortex" & sce$genotype %in% c("WT", "shr-2")
+cell_test(cortex, sce$genotype[cortex] == "shr-2")
+```
+
+**Predict.** Split the five **wild-type** samples into two groups (sc_51 and sc_40 against the other three). No genotype differs. How many genes will the same test call significant? How many will a pseudobulk test call?
+
+```{r}
+wt_cortex <- sce$ref_lineage == "cortex" & sce$genotype == "WT"
+cell_test(wt_cortex, sce$sample[wt_cortex] %in% c("sc_51", "sc_40"))
+
+cols <- pb_samples$column[pb_samples$genotype == "WT" & pb_samples$lineage == "cortex"]
+split_group <- factor(ifelse(pb_samples$sample[match(cols, pb_samples$column)] %in% c("sc_51", "sc_40"),
+                             "A", "B"))
+null_pb <- test_edger(pb[, cols], split_group)
+sum(null_pb$FDR < 0.05)
+```
+
+Between mutant and wild-type cortex, the cell-level test calls 1,084 of 1,791 genes significant. Between two groups of wild-type plants it still finds 34; pseudobulk finds none. Here the subset has only a few hundred cortex cells; with all the cells, the cell-level count would be in the thousands, because every extra cell makes the p-values smaller while the plant-to-plant differences stay the same. From here on, the replicate is the sample.
+
+## Step 6: pseudobulk within cell types
+
+Each pseudobulk column is one sample and one cell type. First check how many cells stand behind each:
+
+```{r}
+n[c("sc_52", "sc_53"), c("endodermis", "xylem", "ppp", "cortex")]
+```
+
+The *shr-2* endodermis "samples" are 8 and 1 cells. They cannot be compared with wild-type endodermis made of 775–1,560 cells; drop pseudobulk columns with fewer than 20 cells. Now test the cortex:
+
+```{r}
+cols <- pb_samples$column[use & pb_samples$lineage == "cortex" & pb_samples$n_cells >= 20]
+cortex_pb <- test_edger(pb[, cols], factor(genotype_of[pb_samples$sample[match(cols, pb_samples$column)]],
+                                           levels = c("WT", "shr-2")))
+sum(cortex_pb$FDR < 0.05)
+round(cortex_pb[intersect(endodermis_genes, rownames(cortex_pb)), c("logFC", "logCPM", "FDR")], 3)
+```
+
+**Predict.** CASP1 and MYB36 are endodermis genes, yet they come out strongly "down" in the *shr-2* cortex. Why might wild-type cortex contain them at all?
+
+Compare their level in the wild-type cortex with their level in the wild-type endodermis:
+
+```{r}
+level <- cpm(pb)
+wt_cols <- pb_samples$genotype == "WT"
+round(sapply(c(cortex = "cortex", endodermis = "endodermis", epidermis = "epidermis"), function(l)
+  rowMeans(level[endodermis_genes[c("CASP1", "MYB36")], wt_cols & pb_samples$lineage == l])), 1)
+```
+
+In the wild type, CASP1 in the "cortex" is well under 1% of its level in the endodermis, and it is present in the epidermis too. That is **ambient RNA** from the very abundant endodermis transcripts, and perhaps a few endodermis cells labelled as cortex. In *shr-2* there is no endodermis to leak from, so the signal vanishes. A drop in a gene that belongs to a missing cell type is a composition effect seen through contamination, not regulation in the cortex.
+
+## Step 7: genes that change everywhere
+
+Test the five largest cell types and look for genes significant in all of them:
+
+```{r}
+lineages <- c("cortex", "epidermis", "rootcap", "procambium", "xpp")
+per_lineage <- lapply(lineages, function(l) {
+  cols <- pb_samples$column[use & pb_samples$lineage == l & pb_samples$n_cells >= 20]
+  test_edger(pb[, cols], factor(genotype_of[pb_samples$sample[match(cols, pb_samples$column)]],
+                                levels = c("WT", "shr-2")))
+})
+names(per_lineage) <- lineages
+sapply(per_lineage, function(t) sum(t$FDR < 0.05))
+everywhere <- Reduce(intersect, lapply(per_lineage, function(t) rownames(t)[t$FDR < 0.05]))
+length(everywhere)
+```
+
+**Predict.** SHR acts in the stele and the ground tissue. What would make 63 genes change in the same direction in the root cap and the epidermis as well?
+
+Some may be real systemic effects of a short, abnormal root. But look at the samples themselves:
+
+```{r}
+whole_log <- cpm(bulk, log = TRUE)
+whole_log <- whole_log[rowMeans(whole_log) > 3, ]
+round(cor(whole_log), 2)
+round(cpm(bulk)["AT2G15555", ], 1)
+```
+
+The two *shr-2* samples correlate 0.99 with each other and less with any wild-type sample. Wild-type samples also fall into two groups (sc_30, sc_31 and sc_51 against sc_37 and sc_40), which look like two batches of processing. A gene such as AT2G15555 has 34–38 counts per million in both mutant samples and essentially none in any wild-type (or *scr-4*) sample, in every cell type. Whether the two *shr-2* samples were grown, dissected or sequenced together is not recorded in GEO. **The genotype may be confounded with a batch**, and genes that change in every cell type are the first suspects. No statistical method can separate the two with this design; only mutant and wild-type samples processed side by side can.
+
+## What to report
+
+> The *shr-2* root lacks the endodermis: 11–14% of cells in five wild-type samples, 0.1% or less in two mutant samples (Shahan et al. 2022, GSE152766). The xylem and the phloem pole pericycle are reduced from 3–5% to 0.5% or less of cells, and the cortex is larger. Endodermis genes such as CASP1 and MYB36 are 100–500 times lower in whole-root profiles because the cells that express them are missing, not because they are repressed elsewhere. Within cell types, pseudobulk tests (edgeR, samples as replicates, cell types with at least 20 cells per sample) find hundreds to thousands of genes changed, but 63 change in all five large cell types, including the root cap, and the two mutant samples resemble each other more than any wild-type sample. Until mutant and wild-type roots are processed in the same batches, changes within cell types should be treated as candidates.
+
+## Check yourself
+
+::: {.callout-tip collapse="true"}
+## Why does every extra cell make the cell-level test worse?
+
+The cell-level test asks whether mutant and wild-type *cells* differ, and with thousands of cells it detects any difference at all, including the differences between the particular plants that were sampled. The pseudobulk test asks whether the *samples* differ more than samples of one genotype differ from each other. More cells make each pseudobulk profile more precise, but do not add replicates.
+:::
+
+::: {.callout-tip collapse="true"}
+## Why test cortex against cortex, rather than all cells?
+
+Because the mutant has different proportions of cell types. A sum over all cells changes whenever the proportions change, even if no cell changes its expression. Within one cell type, the comparison is about what those cells do.
+:::
+
+::: {.callout-tip collapse="true"}
+## What experiment would settle whether the 63 genes are a batch effect?
+
+Grow, dissect and sequence mutant and wild-type plants together, in at least two batches that each contain both genotypes, and include the batch in the design (`~ batch + genotype`), as in E1. Genes that still change in every cell type would then be candidates for a real systemic effect.
+:::
+
+## Sources
+
+- Shahan, R., Hsu, C.-W., Nolan, T. M. et al. (2022) A single-cell *Arabidopsis* root atlas reveals developmental trajectories in wild-type and cell identity mutants. *Developmental Cell* 57, 543–560. Data: [GEO GSE152766](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152766).
+- Helariutta, Y. et al. (2000) The SHORT-ROOT gene controls radial patterning of the *Arabidopsis* root through radial signaling. *Cell* 101, 555–567.
+- Squair, J. W. et al. (2021) Confronting false discoveries in single-cell differential expression. *Nature Communications* 12, 5692.
+- How the course files were made: `data-raw/e10-single-cell/` in the course repository.

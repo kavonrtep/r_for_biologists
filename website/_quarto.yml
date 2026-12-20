@@ -289,6 +289,19 @@ website:
                 href: lessons/e4-git-collaboration/assignment.qmd
               - text: Summary
                 href: lessons/e4-git-collaboration/summary.qmd
+          - section: "E10 · Single-cell RNA-seq"
+            href: lessons/e10-single-cell.qmd
+            contents:
+              - text: Concepts
+                href: lessons/e10-single-cell/concepts.qmd
+              - text: Practice
+                href: exercises/singlecell-checks.qmd
+              - text: Case study
+                href: lessons/e10-single-cell/case-study.qmd
+              - text: Assignment
+                href: lessons/e10-single-cell/assignment.qmd
+              - text: Summary
+                href: lessons/e10-single-cell/summary.qmd
   navbar:
     left:
       - start-here.qmd

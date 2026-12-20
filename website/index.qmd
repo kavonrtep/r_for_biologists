@@ -138,7 +138,7 @@ Take these after the core modules, or earlier when your capstone needs them. Eac
 | E7 | How R works: environments, classes, evaluation |
 | E8 | Working with large data |
 | E9 | Advanced Shiny |
-| E10 | Single-cell RNA-seq with Bioconductor |
+| E10 | [Single-cell RNA-seq with Bioconductor](lessons/e10-single-cell.qmd) |
 
 ## Projects you will build
 

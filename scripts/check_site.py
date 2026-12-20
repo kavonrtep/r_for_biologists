@@ -16,8 +16,10 @@ ASSETS = FIGURES | {".tsv", ".csv", ".fa", ".fasta", ".nwk", ".yml", ".bed", ".g
 # The home-page figure gallery ships one small script of its own.
 ASSET_SCRIPTS = {"assets/front/gallery.js"}
 # A teaching R package can be served as a lesson resource for webR to load.
-# Scripts that a lesson offers for download next to its data.
-LESSON_SCRIPTS = {"lessons/e4-git-collaboration/data/make_lab_repo.sh"}
+# Scripts and binary data that a lesson offers for download next to its data.
+LESSON_SCRIPTS = {"lessons/e4-git-collaboration/data/make_lab_repo.sh",
+                  "lessons/e10-single-cell/data/root_mutant_counts.rds",
+                  "lessons/e10-single-cell/data/pseudobulk_counts.rds"}
 PACKAGE_SOURCE = {".r", ".rd", ".md"}
 PACKAGE_FILES = {"DESCRIPTION", "NAMESPACE", "LICENSE"}
 SITE_LIBS = {".css", ".js", ".map", ".woff", ".woff2"} | FIGURES

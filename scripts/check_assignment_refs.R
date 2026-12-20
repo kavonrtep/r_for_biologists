@@ -206,3 +206,20 @@ in_copy("primer-ci", function() {
             nrow(env$tests_final) == 6, all(env$tests_final$failed == 0), !any(env$tests_final$error))
 })
 cat("E4 reference: the letter-case test fails on main (RD29A_R and PP2A_R at 31.3 C, then 51.8 and 53.8 C); tm_salt of DREB2A_F 98.5 C on Ana's branch, 48.7 C fixed; Ben's merge conflicts in two files, and Accept Both breaks the tests; six tests pass at the end.\n")
+
+in_copy("root-mutants", function() {
+  setup <- capture.output(source("scripts/check_setup.R", local = new.env()))
+  stopifnot(identical(setup, "The data are present: 3600 cells, 2181 genes, 9 samples."))
+  env <- new.env()
+  suppressMessages(suppressWarnings(invisible(capture.output(
+    sys.source(file.path(fixtures, "root_mutants.R"), envir = env)))))
+  stopifnot(identical(as.vector(env$discarded), c(40L, 15L, 13L, 34L, 37L, 35L, 15L)),
+            identical(env$endo_pct$WT, c(11, 14.1)), identical(env$endo_pct$`scr-4`, c(2.1, 2.2)),
+            sum(env$cortex$FDR < 0.05) == 2676, sum(env$endodermis$FDR < 0.05) == 6194,
+            round(env$cortex["AT5G57620", "logFC"], 1) == 3.9, env$cortex["AT5G57620", "FDR"] < 0.01,
+            round(env$endodermis["AT3G54220", "logFC"], 1) == -3.3,
+            env$n_cell_level == 1304, length(env$everywhere) == 31,
+            env$sample_cor["sc_25", "sc_36"] == 0.96,
+            all(file.exists(c("results/umap.png", "results/composition.png", "results/cortex_scr4_vs_wt.csv"))))
+})
+cat("E10 reference: endodermis 11-14.1% of wild-type cells, 2.1-2.2% in scr-4; cortex 2676 genes (MYB36 up 3.9 log2), endodermis 6194 (SCR down 3.3); 1304 by the cell-level test; 31 genes in all five large cell types.\n")

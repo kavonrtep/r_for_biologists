@@ -1,0 +1,493 @@
+---
+title: "Concepts: single-cell RNA-seq"
+subtitle: "Extension E10 · Concepts guide"
+description: "Analyse single-cell RNA-seq counts with SingleCellExperiment, scuttle, scran and scater: droplets, barcodes and UMIs, sparse matrices, the SingleCellExperiment object, quality control and what it removes, normalisation, variable genes, PCA, graph-based clustering, UMAP and what it does not show, marker genes and annotation, cell-type composition, and pseudobulk differential expression with the plant, not the cell, as the replicate."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/root_slice.csv
+webr:
+  packages: [Matrix]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{r}
+#| include: false
+suppressPackageStartupMessages({
+  library(SingleCellExperiment)
+  library(scuttle)
+  library(scran)
+  library(scater)
+  library(bluster)
+  library(Matrix)
+})
+theme_set(theme_bw(base_size = 11))
+```
+
+A bulk RNA-seq sample is a smoothie: thousands of cells blended, and one number per gene. Single-cell RNA-seq gives one count profile per cell. That shows what a smoothie hides. Which cell types are there, in what proportions, and which genes each one expresses. It also brings new problems. The counts are tiny and mostly zero, the cells are not independent replicates, and the most famous picture, the UMAP, is easy to over-read.
+
+This guide follows the standard Bioconductor workflow (the book *Orchestrating Single-Cell Analysis with Bioconductor*, OSCA) with the packages **SingleCellExperiment**, **scuttle**, **scran**, **scater** and **bluster**, and finishes with pseudobulk testing in **edgeR**. You need [module 8](../08-statistics-reporting.qmd) for normalisation, PCA, distances and clustering, and [extension E1](../e1-rna-seq.qmd) for count models and differential expression.
+
+Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. Work through the [Write]{.level-w} sections first and run their examples; they are the required path.
+
+**Two kinds of code box.** The Bioconductor single-cell packages do not run in the browser. The boxes with a **Run code** button run in your browser and use base R and the Matrix package, to show *what the steps compute* on a small slice of cells. The grey boxes without a button were run when this page was built, with scran 1.38 and scater 1.38, and show *how you call them*. Run those yourself on the course server: `conda activate r-course-bioc`, then start R.
+
+**The data are real.** They are the root-tip cells you met in module 8: a subset of one *Arabidopsis* Col-0 root-tip sample from Oliva and Lister (2025), 1,980 cells (220 from each of nine lineages the authors identified) and 1,583 genes. Each cell carries the authors' lineage label, which lets us check what our own analysis finds. The browser boxes use a slice of 160 cells and 40 genes from four lineages.
+
+```{r}
+counts <- readRDS("../../assets/root-atlas/root_counts.rds")
+cells <- read.csv("../../assets/root-atlas/root_cells.csv")
+genes <- read.csv("../../assets/root-atlas/root_genes.csv")
+dim(counts)
+```
+
+## From droplets to a count matrix
+
+[Aware]{.level-a}
+
+The most common method (10x Genomics Chromium) works like this:
+
+1. Root tips are digested with cell-wall enzymes to release **protoplasts**. This takes about an hour and stresses the cells; genes that respond to the digestion are a known artefact, and some cell types release more easily than others.
+2. A microfluidic chip wraps single protoplasts in oil droplets, each with a gel bead. Every bead carries millions of primers with the same **cell barcode** (which droplet) and a random **UMI** (unique molecular identifier: which molecule).
+3. Inside the droplet, mRNA is reverse-transcribed and tagged. The droplets are broken, everything is sequenced together, and the barcodes sort the reads back to cells.
+4. **Cell Ranger** or **STARsolo** align the reads and count, for each barcode and gene, the number of *distinct UMIs*. PCR copies of one molecule share a UMI, so they count once.
+
+The result is a genes × barcodes matrix of UMI counts. Two things in it are not cells:
+
+- **Empty droplets.** Most barcodes caught no cell, only free-floating RNA. Cell callers keep the barcodes with many more UMIs than the background; the matrices you download are usually already "filtered" to those.
+- **Ambient RNA.** Every droplet, including those with a cell, also caught some of the free RNA released by broken cells. Highly expressed genes of an abundant cell type therefore show up at low levels in every other cell. Remember this when a marker gene appears where it should not.
+
+**Doublets** are droplets that caught two cells. They look like a cell with an unusually large library and a mixture of two identities. Tools such as **scDblFinder** score them by comparing each barcode with simulated mixtures. They are not in the course environment, and the data here were already cleaned by their authors.
+
+## Sparse matrices
+
+[Read]{.level-r}
+
+**What.** Most entries of a single-cell matrix are zero, because each cell yields only a few thousand UMIs spread over tens of thousands of genes. A **sparse matrix** (class `dgCMatrix` from the Matrix package) stores only the non-zero values and their positions.
+
+```{r}
+class(counts)
+mean(counts != 0)                       # fraction of entries that are not zero
+format(object.size(counts), units = "MB")
+format(object.size(as.matrix(counts)), units = "MB")
+```
+
+Only 23% of entries are non-zero here, because these genes were chosen as variable and marker genes. In a whole transcriptome of 25,000 genes it is often under 5%, and the dense copy of a 50,000-cell sample would need about 10 GB. The browser shows the same structure on the slice:
+
+```{webr}
+library(Matrix)
+slice <- read.csv("data/root_slice.csv", check.names = FALSE)
+m <- t(as.matrix(slice[, -(1:3)]))        # genes in rows, cells in columns
+colnames(m) <- slice$cell
+sm <- Matrix(m, sparse = TRUE)
+class(sm)
+sm[c("SMB", "MYB36", "COBL9"), 1:6]       # dots are zeros that are not stored
+mean(sm != 0)
+```
+
+**When it fails.** Functions that do not know about sparse matrices silently convert them to dense ones. `as.matrix()`, `apply()` and arithmetic that turns zeros into non-zeros (`log(x)`, `x - mean(x)`) all do. On a real sample that can exhaust the memory of the server. Use the Matrix versions (`colSums()`, `rowMeans()` and `%*%` all work on sparse matrices), and leave log-transformation and centring to the packages, which do them carefully.
+
+## The SingleCellExperiment object
+
+[Write]{.level-w}
+
+**What.** A `SingleCellExperiment` holds a count matrix together with everything that describes it, and keeps them in step:
+
+| Part | Holds | Get it with |
+|---|---|---|
+| assays | matrices with genes in rows and cells in columns: `counts`, later `logcounts` | `counts(sce)`, `logcounts(sce)`, `assay(sce, "counts")` |
+| `colData` | one row per cell: sample, labels, QC metrics, clusters | `colData(sce)`, `sce$sample` |
+| `rowData` | one row per gene: ID, symbol, flags | `rowData(sce)` |
+| reduced dimensions | cells × components matrices: PCA, UMAP | `reducedDim(sce, "PCA")` |
+
+**Why.** In module 8 you kept a count matrix and a cell table side by side, and had to check that column *j* and row *j* were the same cell. Here a subset by cells or genes subsets everything together, so they cannot drift apart. It is the same idea as the `DESeqDataSet` of E1, which is built on the same foundation (`SummarizedExperiment`).
+
+**How.**
+
+```{r}
+sce <- SingleCellExperiment(
+  assays = list(counts = counts),
+  colData = cells,
+  rowData = genes
+)
+sce
+```
+
+The printout lists each part. Columns of `colData` are reached with `$`, and subsetting uses `[genes, cells]`:
+
+```{r}
+table(sce$lineage)
+endo <- sce[, sce$lineage == "endodermis"]
+dim(endo)
+counts(endo)[rowData(endo)$symbol %in% c("MYB36", "CASP1", "SCR"), 1:5]
+```
+
+**When it fails.** `SingleCellExperiment()` checks the dimensions (the message is about the length of the row names, because the cell table's rows must match the matrix columns), but not the order:
+
+```{r}
+#| error: true
+SingleCellExperiment(assays = list(counts = counts), colData = cells[1:100, ])
+```
+
+A cell table of the right length in the wrong order is accepted, and every label lands on the wrong cell. When the counts have column names, compare them with the IDs before you build the object: `stopifnot(identical(colnames(counts), cells$cell_id))`. Here they match, because the subset was built that way.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what does `sce[, sce$total_counts > 2000]` return?
+
+A smaller `SingleCellExperiment` with only the cells whose library has more than 2,000 UMIs. Its counts, its `colData` and any reduced dimensions are all cut to those cells in the same order. The genes are unchanged.
+:::
+
+## Quality control
+
+[Write]{.level-w}
+
+**What.** Three numbers per cell describe its quality:
+
+- **library size**, the total UMIs (`total_counts`);
+- **detected genes**, the number of genes with at least one UMI;
+- **mitochondrial fraction**, the percentage of UMIs from mitochondrial genes (`ATMG…` in *Arabidopsis*). In plants, also look at the **plastid** fraction (`ATCG…`), which is high in damaged or green cells.
+
+**Why.** A broken protoplast loses its cytoplasmic mRNA through the torn membrane, but keeps the mRNA inside its mitochondria. It ends up with a small library, few genes and a high mitochondrial fraction. Such cells form their own clusters and distort normalisation.
+
+**How.** `scuttle::perCellQCMetrics()` computes the three numbers. These were already calculated on all 22,179 genes of the original sample and stored in the cell table, because our subset lacks most genes. `perCellQCFilters()` then flags cells that are **outliers**: more than three median absolute deviations (MADs) from the median, on a log scale for library size and detected genes.
+
+```{r}
+qc <- perCellQCFilters(colData(sce), sum.field = "total_counts",
+                       detected.field = "detected_genes", sub.fields = "pct_mito")
+colSums(as.matrix(qc))
+attr(qc$high_pct_mito, "thresholds")
+```
+
+No cell is flagged for its library size or number of genes; 255 cells are flagged for more than 3.2% mitochondrial UMIs. A threshold from MADs adapts to each dataset, which a fixed number, such as the 5% or 10% often quoted for human cells, does not.
+
+```{r}
+#| fig-height: 3.5
+plotColData(sce, x = "lineage", y = "pct_mito", colour_by = I(qc$discard)) +
+  labs(colour = "discard")
+```
+
+**When it fails.** Now look at *which* cells would go:
+
+```{r}
+table(sce$lineage, discard = qc$discard)
+```
+
+The filter removes 77 of the 220 root-cap cells but only 6 endodermis cells. Root-cap cells are being shed and are naturally richer in mitochondrial transcripts. A filter that looks neutral can remove most of a cell type. Always tabulate the discarded cells against clusters or labels before you accept a threshold, and prefer a looser one when a whole population would go. When samples differ in depth, compute the thresholds per sample with `perCellQCFilters(..., batch = sample)`, or a deep sample makes every shallow one look bad.
+
+Here we accept the filter, knowing that the root cap is now under-represented:
+
+```{r}
+sce <- sce[, !qc$discard]
+ncol(sce)
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a cluster of cells with 1,000 UMIs, 600 genes and 12% mitochondrial reads
+
+It is probably damaged cells rather than a new cell type, especially if its markers are mitochondrial or stress genes. Check whether it shares the markers of a neighbouring cluster at lower levels. If it does, these are broken cells of that type, and they can go.
+:::
+
+## Normalisation
+
+[Write]{.level-w}
+
+**What.** Cells differ in library size for technical reasons: capture efficiency and sequencing depth. Normalisation divides each cell's counts by a **size factor** proportional to its library size, then takes `log2(x + 1)` to give **log-normalised expression** (`logcounts`).
+
+**Why.** Without it, the biggest difference between cells is their depth. The browser shows this on the slice, where library sizes range over two orders of magnitude:
+
+```{webr}
+lib <- slice$total_counts
+range(lib)
+
+raw_pca <- prcomp(t(m))
+cor(raw_pca$x[, 1], lib)                 # first PC on raw counts follows depth
+
+size_factor <- lib / mean(lib)
+lognorm <- log2(t(t(m) / size_factor) + 1)
+norm_pca <- prcomp(t(lognorm))
+cor(norm_pca$x[, 1], lib)                # after normalisation, much less
+```
+
+```{webr}
+#| fig-height: 4
+cols <- c(cortex = "#c2873a", endodermis = "#5a7d3a", epidermis = "#3a6d8c", rootcap = "#8c3a5a")
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+plot(raw_pca$x[, 1:2], col = cols[slice$lineage], pch = 19, cex = 0.6, main = "raw counts")
+plot(norm_pca$x[, 1:2], col = cols[slice$lineage], pch = 19, cex = 0.6, main = "log-normalised")
+legend("topright", legend = names(cols), col = cols, pch = 19, cex = 0.7, bty = "n")
+```
+
+On raw counts, the first component is library size and the lineages overlap. After normalisation, they separate.
+
+**How.** In scuttle, the size factors are library sizes scaled to a mean of 1 (`librarySizeFactors()`), and `logNormCounts()` divides and logs. The library size must be the total over *all* genes, which here is the `total_counts` column, not the column sums of our gene subset:
+
+```{r}
+sizeFactors(sce) <- sce$total_counts / mean(sce$total_counts)
+sce <- logNormCounts(sce)
+assayNames(sce)
+summary(sizeFactors(sce))
+```
+
+[Read]{.level-r} scran's **deconvolution** method (`quickCluster()` then `computeSumFactors()`) pools cells to compute factors that, like DESeq2's median of ratios, are not fooled when one cell type expresses a few genes very strongly. Use it on whole-transcriptome data; it needs all genes, so it is not used on this subset.
+
+**When it fails.** Log-normalised values of cells with very different depths are not quite comparable: the `+ 1` pulls small values towards zero more in shallow cells. This is mild for clustering, but it is one reason why differential expression between conditions should use counts, as in the last section.
+
+## Highly variable genes
+
+[Write]{.level-w}
+
+**What.** Most genes vary between cells only through counting noise. **Highly variable genes** (HVGs) vary more than their mean expression predicts, which usually means they differ between cell types or states.
+
+**Why.** Using only HVGs for PCA and clustering removes thousands of genes that add noise and no structure. It also speeds up every later step.
+
+**How.** `modelGeneVar()` fits a trend of variance against mean across all genes, the variance expected from noise, and splits each gene's variance into a technical part (`tech`, on the trend) and a biological part (`bio`, above it). `getTopHVGs()` takes the genes with the largest `bio`.
+
+```{r}
+dec <- modelGeneVar(sce)
+top <- dec[order(dec$bio, decreasing = TRUE), ]
+head(data.frame(symbol = rowData(sce)[rownames(top), "symbol"],
+                round(as.data.frame(top[, c("mean", "total", "tech", "bio")]), 2)), 6)
+hvg <- getTopHVGs(dec, n = 800)
+length(hvg)
+```
+
+`getTopHVGs()` returns at most 800 genes, and only those whose biological component is positive: 727 here.
+
+```{r}
+#| fig-height: 3.5
+fit <- metadata(dec)
+ggplot(as.data.frame(dec), aes(mean, total)) +
+  geom_point(size = 0.6, colour = "grey50") +
+  geom_point(data = as.data.frame(dec[hvg, ]), size = 0.6, colour = "#3a6d8c") +
+  stat_function(fun = fit$trend, colour = "#c2873a", linewidth = 1) +
+  labs(x = "mean log-expression", y = "variance", title = "Blue: the chosen genes; orange: the noise trend")
+```
+
+The numbers of HVGs (500, 1,000, 2,000) are a judgement call; the results should not change much between them. When cells come from several samples, pass `block = sample` so that a difference between samples is not mistaken for biology.
+
+## Principal component analysis
+
+[Write]{.level-w}
+
+**What.** PCA, from module 8, condenses the 727 HVGs into a few components that keep most of the structure. Each later step, the neighbour graph, clustering and UMAP, uses the first 10–50 components instead of the genes.
+
+**Why.** Distances on 30 components are faster to compute and less noisy than distances on 727 genes, because the later components, which mostly hold noise, are dropped.
+
+**How.**
+
+```{r}
+set.seed(101)
+sce <- fixedPCA(sce, subset.row = hvg, rank = 30)
+reducedDimNames(sce)
+round(attr(reducedDim(sce, "PCA"), "percentVar")[1:10], 1)
+```
+
+```{r}
+#| fig-height: 3.5
+plotReducedDim(sce, "PCA", colour_by = "lineage", point_size = 0.6)
+```
+
+The first two components explain only 24% of the variance between them, and already separate the root cap, the epidermis and the ground tissue from the stele. The stele lineages need later components, which is why the next step uses 30, not 2. **How many?** Somewhere around the bend in the percent-variance curve is the usual answer; `getDenoisedPCs()` in scran estimates it from the technical variance. Results rarely depend much on the exact number between 10 and 50.
+
+`fixedPCA()` uses an approximate method (irlba) with a random start, so set a seed for reproducible components.
+
+## Graph-based clustering
+
+[Write]{.level-w}
+
+**What.** Module 8 clustered cells with hierarchical clustering and k-means. Single-cell analyses usually build a **graph**: each cell is connected to its *k* nearest neighbours in PCA space, edges are weighted by the neighbours two cells share (a shared nearest-neighbour, SNN, graph), and a **community detection** algorithm (Louvain or Leiden) finds groups of cells that are more connected to each other than to the rest.
+
+**Why.** Graphs scale to hundreds of thousands of cells, find clusters of any shape, and do not need the number of clusters in advance.
+
+**How.** `clusterCells()` with a parameter object from bluster:
+
+```{r}
+set.seed(102)
+sce$cluster <- clusterCells(sce, use.dimred = "PCA",
+                            BLUSPARAM = SNNGraphParam(k = 15, cluster.fun = "louvain"))
+table(cluster = sce$cluster, lineage = sce$lineage)
+```
+
+Most clusters are one lineage. Two are worth a closer look: the endodermis split in two (a real difference between younger and older cells, or noise?), and one cluster mixes phloem pole pericycle with xylem pole pericycle.
+
+**When it fails.** There is no right number of clusters. The parameter *k* (and the resolution, in Leiden) decides how finely the graph is cut:
+
+```{r}
+for (k in c(5, 15, 50)) {
+  set.seed(102)
+  cl <- clusterCells(sce, use.dimred = "PCA", BLUSPARAM = SNNGraphParam(k = k, cluster.fun = "louvain"))
+  cat("k =", k, ":", nlevels(cl), "clusters; agreement with the authors' lineages (ARI)",
+      round(pairwiseRand(cl, sce$lineage, mode = "index", adjusted = TRUE), 2), "\n")
+}
+```
+
+Smaller *k* gives more, smaller clusters. The **adjusted Rand index** (ARI) measures the agreement between two groupings: 1 is identical, 0 is no better than chance. It is highest at the middle value here, but that is because we have the authors' labels to compare with; in a new dataset you do not. Treat clusters as a working hypothesis: choose a resolution that answers your question, then check each cluster with marker genes. A cluster that has no markers of its own is probably not a separate cell type.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why does the clustering depend on `set.seed()`?
+
+Louvain visits the cells in a random order, and `fixedPCA()` starts from random vectors. Different seeds can split or merge borderline clusters. Set a seed, and if a conclusion depends on one small cluster, check that it survives a few other seeds.
+:::
+
+## UMAP and t-SNE
+
+[Aware]{.level-a}
+
+**What.** **UMAP** and **t-SNE** squeeze the PCA components into two dimensions for a picture. They try to keep each cell's nearest neighbours near it.
+
+```{r}
+#| fig-height: 3.5
+set.seed(103)
+sce <- runUMAP(sce, dimred = "PCA", n_neighbors = 15)
+plotReducedDim(sce, "UMAP", colour_by = "lineage", point_size = 0.6)
+```
+
+**When it fails.** UMAP keeps neighbours, and almost nothing else:
+
+- **Distances between clusters mean little.** Two islands far apart are not necessarily more different than two that touch.
+- **Sizes and densities mean nothing.** A tight blob is not a more homogeneous cell type; UMAP expands and shrinks regions as it needs.
+- **The picture depends on settings.** `n_neighbors` and the random seed change the layout:
+
+```{r}
+#| fig-height: 3.5
+set.seed(103)
+alt <- runUMAP(sce, dimred = "PCA", n_neighbors = 5, name = "UMAP5")
+plotReducedDim(alt, "UMAP5", colour_by = "lineage", point_size = 0.6) +
+  labs(title = "The same cells, n_neighbors = 5")
+```
+
+Use UMAP to *show* clusters and gene expression, never to *find* or measure them. Cluster on the PCA (or the graph), and compute distances there. The authors' own UMAP of the whole sample is in the cell table (`umap_1`, `umap_2`), and module 12's app draws it.
+
+## Marker genes and annotation
+
+[Write]{.level-w}
+
+**What.** **Marker genes** are expressed more in one cluster than in the others. **Annotation** gives each cluster a cell-type name, from markers known in the literature, from data-driven markers, or by comparison with a labelled reference.
+
+**How: known markers.** Look first at genes whose expression pattern is known from reporter lines:
+
+```{r}
+#| fig-height: 4.5
+known <- c(SMB = "AT1G79580", COBL9 = "AT5G49270", MYB36 = "AT5G57620",
+           SCR = "AT3G54220", APL = "AT1G79430", VND7 = "AT1G71930")
+plotExpression(sce, features = unname(known), x = "cluster", colour_by = "cluster",
+               ncol = 2, point_size = 0.4) +
+  facet_wrap(~ Feature, ncol = 2, labeller = as_labeller(setNames(names(known), known))) +
+  theme(legend.position = "none")
+```
+
+SMB marks the root cap, COBL9 the epidermis (root hair cells), MYB36 and SCR the endodermis, APL the phloem and VND7 the xylem. Each is high in one or two clusters, which is how those clusters get their names.
+
+**How: data-driven markers.** `scoreMarkers()` compares each cluster with every other cluster and summarises the effect sizes per gene. The **AUC** column is the probability that a random cell of this cluster has higher expression than a random cell of another: 0.5 means no difference, 1 means perfect separation. `mean.AUC` averages it over the other clusters.
+
+```{r}
+mk <- scoreMarkers(sce, sce$cluster)
+endo_cluster <- names(which.max(table(sce$cluster[sce$lineage == "endodermis"])))
+top_endo <- mk[[endo_cluster]]
+top_endo <- top_endo[order(top_endo$mean.AUC, decreasing = TRUE), ]
+data.frame(symbol = rowData(sce)[rownames(top_endo), "symbol"],
+           mean_AUC = round(top_endo$mean.AUC, 2))[1:8, ]
+```
+
+These are the strongest markers of the larger endodermis cluster. Data-driven markers often include genes with no known role in that cell type; that is how new markers are found, but a cluster is safer to name when known markers agree.
+
+[Read]{.level-r} **Reference-based annotation** compares each cell with labelled cells from a published atlas, for example by correlating it with the mean profile of each reference cell type (the idea behind the **SingleR** package). The case study labels mutant roots this way, using these cells as the reference.
+
+**When it fails.**
+
+- **Markers are relative.** "Up in cluster 3" means up compared with the other clusters *in this dataset*. A marker of cortex against root cap may not separate cortex from endodermis.
+- **p-values from `findMarkers()` are not evidence.** The clusters were defined from the same expression, so genes will differ between them by construction. Use the effect sizes to rank, not the p-values to decide.
+- **Ambient RNA** puts a little of every abundant transcript in every cell; a gene detected at low levels everywhere and high in one cluster is still a marker of that cluster.
+
+## Cell-type composition
+
+[Read]{.level-r}
+
+**What.** The proportion of each cell type in each sample.
+
+```{r}
+round(100 * prop.table(table(sce$cluster)), 1)
+```
+
+**Why.** A mutant or a treatment can change which cells are there, not only what they express. A missing cell type changes the expression of the whole tissue, and a bulk RNA-seq experiment cannot tell the two apart.
+
+**When it fails.** Proportions in a single-cell sample are biased: protoplasting releases some cell types better than others, quality control removes some more (the root cap above), and our subset took 220 cells of each lineage on purpose. A change *between conditions* is still informative when every sample went through the same steps, and when there are replicate samples to show how much proportions vary anyway. Compare proportions sample by sample, not by pooling the cells of each condition.
+
+## Cells are not replicates: pseudobulk
+
+[Write]{.level-w}
+
+**What.** To ask whether a gene changes between conditions (a mutant against the wild type, a treatment against a control), **sum the counts of each cell type within each sample** into one **pseudobulk** profile, and test the pseudobulk profiles with a bulk method such as edgeR or DESeq2. The replicate is the **plant (or sample)**, not the cell.
+
+**Why.** Cells from one plant share that plant's genotype, growth conditions, dissection and library. They differ from the cells of another plant of the *same* genotype for all those reasons. A test that treats 1,000 cells as 1,000 independent replicates mistakes that plant-to-plant variation for an effect of the condition. The browser simulation below makes the point with genes that do *not* differ between genotypes: three wild-type and three mutant plants, 200 cells each, with plant-to-plant variation and no genotype effect.
+
+```{webr}
+set.seed(10)
+one_gene <- function(n_plants = 3, n_cells = 200, plant_sd = 0.4) {
+  plant <- rep(seq_len(2 * n_plants), each = n_cells)
+  genotype <- rep(c("WT", "mutant"), each = n_plants * n_cells)
+  plant_level <- rnorm(2 * n_plants, mean = 1, sd = plant_sd)  # no genotype effect
+  y <- rpois(length(plant), exp(plant_level[plant]))
+  p_cells <- wilcox.test(y[genotype == "WT"], y[genotype == "mutant"])$p.value
+  per_plant <- tapply(y, plant, mean)
+  p_plants <- t.test(per_plant[1:n_plants], per_plant[-(1:n_plants)])$p.value
+  c(cells = p_cells, plants = p_plants)
+}
+p <- replicate(300, one_gene())
+rowMeans(p < 0.05)   # fraction of genes called significant at p < 0.05
+```
+
+**Predict.** With no true difference, about 5% of genes should have p < 0.05. Which of the two tests gives that?
+
+Testing plants gives about 5%, as it should. Testing cells calls most of the genes significant, all of them false. More cells make it worse, not better: change `n_cells` to 20 and then to 1000 and run it again. Set `plant_sd = 0` (plants identical) and both tests behave, because the problem is the plant-to-plant variation that the cell-level test ignores.
+
+**How.** `scuttle::aggregateAcrossCells()` sums counts by any combination of `colData` columns; edgeR then tests the pseudobulk samples as in E1:
+
+```{r}
+#| eval: false
+pb <- aggregateAcrossCells(sce, ids = colData(sce)[, c("sample", "cell_type")])
+pb_cortex <- pb[, pb$cell_type == "cortex"]
+
+library(edgeR)
+y <- DGEList(counts(pb_cortex), samples = as.data.frame(colData(pb_cortex)))
+genotype <- factor(y$samples$genotype, levels = c("WT", "mutant"))
+y <- y[filterByExpr(y, group = genotype), , keep.lib.sizes = FALSE]
+y <- normLibSizes(y)
+design <- model.matrix(~ genotype)
+fit <- glmQLFit(estimateDisp(y, design), design)
+topTags(glmQLFTest(fit, coef = 2))
+```
+
+This code is not run here, because the root-tip data have one sample only. **With one sample per condition, no test between conditions is possible**, however many cells there are. The [case study](case-study.qmd) runs it on mutant and wild-type roots with replicate samples.
+
+**When it fails.**
+
+- Test **within a cell type**. Pseudobulk of a whole root mixes changes in composition with changes in expression.
+- Drop pseudobulk samples made of very few cells (under 10–20); their counts are too small to trust.
+- The design must still be balanced: if all mutant samples were processed on one day and all wild-type samples on another, the batch and the genotype cannot be separated, exactly as in E1.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a paper reports 3,000 genes changed in mutant root hair cells, from one mutant and one wild-type sample with 5,000 cells each
+
+The test must have used cells as replicates. With one sample per genotype, there is no estimate of how much two plants of the same genotype differ, so none of the 3,000 genes is supported as a genotype effect. The data still show *which* genes differ between those two samples, a hypothesis for an experiment with replicates.
+:::
+
+## Sources
+
+- Amezquita, R. A. et al. (2020) Orchestrating single-cell analysis with Bioconductor. *Nature Methods* 17, 137–145; and the online book [*OSCA*](https://bioconductor.org/books/release/OSCA/).
+- Lun, A. T. L., McCarthy, D. J. and Marioni, J. C. (2016) A step-by-step workflow for low-level analysis of single-cell RNA-seq data with Bioconductor. *F1000Research* 5, 2122.
+- Squair, J. W. et al. (2021) Confronting false discoveries in single-cell differential expression. *Nature Communications* 12, 5692.
+- Crowell, H. L. et al. (2020) muscat detects subpopulation-specific state transitions from multi-sample multi-condition single-cell transcriptomics data. *Nature Communications* 11, 6077.
+- Chari, T. and Pachter, L. (2023) The specious art of single-cell genomics. *PLoS Computational Biology* 19, e1011288.
+- Data: Oliva, M. and Lister, R. (2025) [*Single-cell atlas of the Arabidopsis root tip*](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0; subset by this course (`data-raw/root-atlas/`).

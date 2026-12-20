@@ -1,0 +1,412 @@
+---
+title: "E10 practice: single-cell RNA-seq"
+exercise_id: singlecell-checks
+lesson_id: single-cell
+objectives:
+  - "Line up a cell table with the columns of a count matrix and check it"
+  - "Normalise counts by library size and log-transform them"
+  - "Flag quality outliers with a median absolute deviation rule and see which cells they remove"
+  - "Sum cells into pseudobulk profiles per sample and drop profiles made of too few cells"
+  - "Compare cell-type composition sample by sample"
+  - "Recognise a design in which the genotype is confounded with a batch"
+minutes: 40
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: review
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [Matrix]
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [E10 Concepts guide](../lessons/e10-single-cell/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (6 of them, about 25 minutes) are the required path. They use base R and the Matrix package, because the Bioconductor single-cell packages do not run in the browser: they practise what those packages compute and the steps around them that most often go wrong. All numbers are invented.
+
+## Line up the cell table
+
+**Core** · *Write · `match()`.* The count matrix has columns `c1`–`c4`; the cell table arrived sorted by cell type. Reorder `cells` so that its rows follow `colnames(m)`, and return its `type` column.
+
+```{webr}
+#| exercise: align_cells
+m <- matrix(c(3, 0, 9, 1, 0, 7, 2, 2), nrow = 2,
+            dimnames = list(c("SMB", "MYB36"), c("c1", "c2", "c3", "c4")))
+cells <- data.frame(cell = c("c2", "c4", "c1", "c3"),
+                    type = c("endodermis", "endodermis", "rootcap", "rootcap"))
+cells <- cells[______, ]
+stopifnot(identical(cells$cell, colnames(m)))
+cells$type
+```
+
+::: {.hint exercise="align_cells"}
+`match(colnames(m), cells$cell)` gives, for each count column, the row of the table that describes it.
+:::
+
+```{webr}
+#| exercise: align_cells
+#| check: true
+ok <- identical(as.character(.result), c("rootcap", "endodermis", "rootcap", "endodermis"))
+list(correct = ok, message = if (ok) "Correct: c1 and c3 are root cap (SMB high), c2 and c4 endodermis (MYB36 high). In sorted order, the table would have called c1 endodermis." else "Not quite. The rows should follow colnames(m): use match(colnames(m), cells$cell) as the row index.")
+```
+
+```{webr}
+#| exercise: align_cells
+#| solution: true
+m <- matrix(c(3, 0, 9, 1, 0, 7, 2, 2), nrow = 2,
+            dimnames = list(c("SMB", "MYB36"), c("c1", "c2", "c3", "c4")))
+cells <- data.frame(cell = c("c2", "c4", "c1", "c3"),
+                    type = c("endodermis", "endodermis", "rootcap", "rootcap"))
+cells <- cells[match(colnames(m), cells$cell), ]
+stopifnot(identical(cells$cell, colnames(m)))
+cells$type
+```
+
+## Normalise by library size
+
+**Core** · *Write · size factors and `log2(x + 1)`.* Four cells have the library sizes in `lib`. Compute size factors scaled to a mean of 1, divide the CASP1 counts by them, and return `log2(normalised + 1)`, rounded to 2 decimals.
+
+```{webr}
+#| exercise: lognorm
+lib <- c(2000, 4000, 8000, 2000)
+casp1 <- c(4, 8, 16, 0)
+size_factor <- ______
+round(log2(casp1 / size_factor + 1), 2)
+```
+
+::: {.hint exercise="lognorm"}
+A size factor proportional to the library size, with a mean of 1: `lib / mean(lib)`.
+:::
+
+```{webr}
+#| exercise: lognorm
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(3.17, 3.17, 3.17, 0)))
+list(correct = ok, message = if (ok) "Correct: after normalisation the first three cells express CASP1 at the same level; the raw counts differed only because of depth." else "Not quite. Use size_factor <- lib / mean(lib); the mean library is 4000.")
+```
+
+```{webr}
+#| exercise: lognorm
+#| solution: true
+lib <- c(2000, 4000, 8000, 2000)
+casp1 <- c(4, 8, 16, 0)
+size_factor <- lib / mean(lib)
+round(log2(casp1 / size_factor + 1), 2)
+```
+
+## A threshold from the median absolute deviation
+
+**Core** · *Write · `median()` and `mad()`.* Flag cells whose mitochondrial percentage is more than three median absolute deviations above the median. Return the number of flagged cells.
+
+```{webr}
+#| exercise: mad_threshold
+pct_mito <- c(0.4, 0.6, 0.5, 0.8, 0.3, 0.7, 0.5, 0.6, 4.2, 9.5, 0.4, 0.9)
+threshold <- median(pct_mito) + ______ * mad(pct_mito)
+sum(pct_mito > threshold)
+```
+
+::: {.hint exercise="mad_threshold"}
+Three MADs: `median(pct_mito) + 3 * mad(pct_mito)`. `mad()` already includes the usual scaling constant.
+:::
+
+```{webr}
+#| exercise: mad_threshold
+#| check: true
+ok <- identical(as.integer(.result), 2L)
+list(correct = ok, message = if (ok) "Correct: the threshold is about 1.5%, so the cells at 4.2% and 9.5% are flagged. The rule adapts to the data rather than using a fixed number." else "Not quite. Multiply mad(pct_mito) by 3; two cells lie far above the others.")
+```
+
+```{webr}
+#| exercise: mad_threshold
+#| solution: true
+pct_mito <- c(0.4, 0.6, 0.5, 0.8, 0.3, 0.7, 0.5, 0.6, 4.2, 9.5, 0.4, 0.9)
+threshold <- median(pct_mito) + 3 * mad(pct_mito)
+sum(pct_mito > threshold)
+```
+
+## Which cell type does the filter remove?
+
+**Core** · *Read · `table()` and `prop.table()`.* `discard` marks the cells a quality filter would remove. Compute the share of each type that would be discarded, and return the name of the type that loses the largest share.
+
+```{webr}
+#| exercise: discard_share
+type <- rep(c("cortex", "endodermis", "rootcap"), times = c(40, 30, 30))
+discard <- c(rep(c(TRUE, FALSE), times = c(3, 37)),
+             rep(c(TRUE, FALSE), times = c(1, 29)),
+             rep(c(TRUE, FALSE), times = c(12, 18)))
+share <- prop.table(table(type, discard), margin = ______)[, "TRUE"]
+names(which.max(share))
+```
+
+::: {.hint exercise="discard_share"}
+Proportions within each row (each type) use `margin = 1`.
+:::
+
+```{webr}
+#| exercise: discard_share
+#| check: true
+ok <- identical(as.character(.result), "rootcap")
+list(correct = ok, message = if (ok) "Correct: the filter would remove 40% of the root cap, against under 10% of the other types. Check such a table before accepting a threshold." else "Not quite. With margin = 1 each row sums to 1; which type has the largest TRUE share?")
+```
+
+```{webr}
+#| exercise: discard_share
+#| solution: true
+type <- rep(c("cortex", "endodermis", "rootcap"), times = c(40, 30, 30))
+discard <- c(rep(c(TRUE, FALSE), times = c(3, 37)),
+             rep(c(TRUE, FALSE), times = c(1, 29)),
+             rep(c(TRUE, FALSE), times = c(12, 18)))
+share <- prop.table(table(type, discard), margin = 1)[, "TRUE"]
+names(which.max(share))
+```
+
+## Sum cells into pseudobulk profiles
+
+**Core** · *Write · `sapply()` over `split()`.* Sum the counts of the cells of each sample into one column per sample, so that the result has genes in rows and samples in columns. Return the result.
+
+```{webr}
+#| exercise: pseudobulk_sum
+m <- matrix(c(2, 0, 1, 3, 0, 1, 4, 0, 2, 2, 1, 1), nrow = 2,
+            dimnames = list(c("SCR", "MYB36"), paste0("c", 1:6)))
+sample <- c("WT1", "WT1", "WT2", "WT2", "mut1", "mut1")
+pb <- sapply(split(colnames(m), sample), function(cols) ______)
+pb
+```
+
+::: {.hint exercise="pseudobulk_sum"}
+For each group of column names, sum each row: `rowSums(m[, cols, drop = FALSE])`.
+:::
+
+```{webr}
+#| exercise: pseudobulk_sum
+#| check: true
+target <- matrix(c(3, 3, 3, 3, 4, 1), nrow = 2, dimnames = list(c("SCR", "MYB36"), c("mut1", "WT1", "WT2")))
+ok <- is.matrix(.result) && isTRUE(all.equal(.result[, c("mut1", "WT1", "WT2")], target, check.attributes = FALSE)) &&
+  identical(rownames(.result), c("SCR", "MYB36"))
+list(correct = ok, message = if (ok) "Correct: one column per sample, ready for a bulk method such as edgeR. split() orders the samples alphabetically, so check the column names before you build the design." else "Not quite. Each column should be the row sums of that sample's cells: rowSums(m[, cols, drop = FALSE]).")
+```
+
+```{webr}
+#| exercise: pseudobulk_sum
+#| solution: true
+m <- matrix(c(2, 0, 1, 3, 0, 1, 4, 0, 2, 2, 1, 1), nrow = 2,
+            dimnames = list(c("SCR", "MYB36"), paste0("c", 1:6)))
+sample <- c("WT1", "WT1", "WT2", "WT2", "mut1", "mut1")
+pb <- sapply(split(colnames(m), sample), function(cols) rowSums(m[, cols, drop = FALSE]))
+pb
+```
+
+## Drop profiles made of too few cells
+
+**Core** · *Write · logical indexing.* `pb_samples` describes the endodermis pseudobulk columns. Keep only the columns made of at least 20 cells, and return their names.
+
+```{webr}
+#| exercise: min_cells
+pb_samples <- data.frame(column = c("WT1.endo", "WT2.endo", "WT3.endo", "mut1.endo", "mut2.endo"),
+                         n_cells = c(812, 640, 955, 8, 1))
+keep <- pb_samples$column[______]
+keep
+```
+
+::: {.hint exercise="min_cells"}
+A logical vector: `pb_samples$n_cells >= 20`.
+:::
+
+```{webr}
+#| exercise: min_cells
+#| check: true
+ok <- identical(as.character(.result), c("WT1.endo", "WT2.endo", "WT3.endo"))
+list(correct = ok, message = if (ok) "Correct: the two mutant columns of 8 and 1 cells go. That leaves no mutant endodermis to test, which is the result: the cell type is missing." else "Not quite. Keep the rows with n_cells >= 20.")
+```
+
+```{webr}
+#| exercise: min_cells
+#| solution: true
+pb_samples <- data.frame(column = c("WT1.endo", "WT2.endo", "WT3.endo", "mut1.endo", "mut2.endo"),
+                         n_cells = c(812, 640, 955, 8, 1))
+keep <- pb_samples$column[pb_samples$n_cells >= 20]
+keep
+```
+
+## Composition sample by sample
+
+*Read · `prop.table()` by row.* `n` holds the number of cells of each type in four samples. Compute the percentage of endodermis in each sample, rounded to 1 decimal.
+
+```{webr}
+#| exercise: composition
+n <- matrix(c(300, 40, 260, 400,
+              280, 36, 300, 384,
+              410, 1, 290, 299,
+              450, 2, 270, 278), nrow = 4, byrow = TRUE,
+            dimnames = list(c("WT1", "WT2", "mut1", "mut2"), c("cortex", "endodermis", "epidermis", "other")))
+pct <- 100 * prop.table(n, ______)
+round(pct[, "endodermis"], 1)
+```
+
+::: {.hint exercise="composition"}
+Each sample is a row, so `margin = 1`.
+:::
+
+```{webr}
+#| exercise: composition
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(4, 3.6, 0.1, 0.2)))
+list(correct = ok, message = if (ok) "Correct: 3.6 to 4% in the wild type, 0.1 to 0.2% in the mutant. The difference is far larger than the spread between the two wild-type samples." else "Not quite. Use prop.table(n, 1) so that each sample sums to 100%.")
+```
+
+```{webr}
+#| exercise: composition
+#| solution: true
+n <- matrix(c(300, 40, 260, 400,
+              280, 36, 300, 384,
+              410, 1, 290, 299,
+              450, 2, 270, 278), nrow = 4, byrow = TRUE,
+            dimnames = list(c("WT1", "WT2", "mut1", "mut2"), c("cortex", "endodermis", "epidermis", "other")))
+pct <- 100 * prop.table(n, 1)
+round(pct[, "endodermis"], 1)
+```
+
+## The biological part of the variance
+
+*Read · variable genes.* `dec` holds, for five genes, the total variance of log-expression and the part expected from noise at that mean (`tech`). Compute the biological part and return the names of the two genes with the largest.
+
+```{webr}
+#| exercise: hvg
+dec <- data.frame(gene = c("UBQ10", "SMB", "GASA1", "ACT2", "COBL9"),
+                  mean = c(5.1, 1.2, 4.6, 4.9, 0.9),
+                  total = c(0.8, 3.1, 10.4, 0.9, 2.2),
+                  tech = c(0.7, 1.6, 4.6, 0.8, 1.4))
+dec$bio <- ______
+head(dec$gene[order(dec$bio, decreasing = TRUE)], 2)
+```
+
+::: {.hint exercise="hvg"}
+The biological part is what is left above the noise: `dec$total - dec$tech`.
+:::
+
+```{webr}
+#| exercise: hvg
+#| check: true
+ok <- identical(as.character(.result), c("GASA1", "SMB"))
+list(correct = ok, message = if (ok) "Correct: GASA1 and SMB vary most beyond noise. The housekeeping genes UBQ10 and ACT2 have high means but little biological variance." else "Not quite. bio is total minus tech; sort it in decreasing order.")
+```
+
+```{webr}
+#| exercise: hvg
+#| solution: true
+dec <- data.frame(gene = c("UBQ10", "SMB", "GASA1", "ACT2", "COBL9"),
+                  mean = c(5.1, 1.2, 4.6, 4.9, 0.9),
+                  total = c(0.8, 3.1, 10.4, 0.9, 2.2),
+                  tech = c(0.7, 1.6, 4.6, 0.8, 1.4))
+dec$bio <- dec$total - dec$tech
+head(dec$gene[order(dec$bio, decreasing = TRUE)], 2)
+```
+
+## A sparse matrix
+
+*Read · Matrix.* Turn `m` into a sparse matrix and return the fraction of its entries that are not zero.
+
+```{webr}
+#| exercise: sparse
+library(Matrix)
+m <- matrix(0, nrow = 50, ncol = 20)
+m[cbind(c(1, 5, 9, 12, 30, 41, 41, 50), c(2, 2, 7, 11, 15, 3, 19, 20))] <- c(3, 1, 8, 2, 1, 4, 1, 6)
+sm <- Matrix(m, sparse = ______)
+mean(sm != 0)
+```
+
+::: {.hint exercise="sparse"}
+`Matrix(m, sparse = TRUE)` gives a `dgCMatrix`.
+:::
+
+```{webr}
+#| exercise: sparse
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 0.008)) && exists("sm", envir = .envir_result) &&
+  inherits(get("sm", envir = .envir_result), "sparseMatrix")
+list(correct = ok, message = if (ok) "Correct: 8 of 1,000 entries are not zero, and only those 8 are stored." else "Not quite. Use sparse = TRUE, then mean(sm != 0).")
+```
+
+```{webr}
+#| exercise: sparse
+#| solution: true
+library(Matrix)
+m <- matrix(0, nrow = 50, ncol = 20)
+m[cbind(c(1, 5, 9, 12, 30, 41, 41, 50), c(2, 2, 7, 11, 15, 3, 19, 20))] <- c(3, 1, 8, 2, 1, 4, 1, 6)
+sm <- Matrix(m, sparse = TRUE)
+mean(sm != 0)
+```
+
+## Is the genotype confounded with a batch?
+
+*Read · `table()`.* Four samples were processed in two batches. Tabulate genotype against batch, and return `TRUE` if every batch contains both genotypes (so the batch can go in the design), `FALSE` otherwise.
+
+```{webr}
+#| exercise: confounded
+samples <- data.frame(sample = c("WT1", "WT2", "mut1", "mut2"),
+                      genotype = c("WT", "WT", "mutant", "mutant"),
+                      batch = c("day1", "day1", "day2", "day2"))
+tab <- table(samples$genotype, samples$batch)
+tab
+all(tab ______ 0)
+```
+
+::: {.hint exercise="confounded"}
+Every cell of the table must contain at least one sample: `all(tab > 0)`.
+:::
+
+```{webr}
+#| exercise: confounded
+#| check: true
+ok <- identical(.result, FALSE)
+list(correct = ok, message = if (ok) "Correct: each batch holds only one genotype, so the two cannot be separated. No method fixes this after the experiment; process both genotypes in each batch." else "Not quite. Use all(tab > 0); here two cells of the table are empty.")
+```
+
+```{webr}
+#| exercise: confounded
+#| solution: true
+samples <- data.frame(sample = c("WT1", "WT2", "mut1", "mut2"),
+                      genotype = c("WT", "WT", "mutant", "mutant"),
+                      batch = c("day1", "day1", "day2", "day2"))
+tab <- table(samples$genotype, samples$batch)
+tab
+all(tab > 0)
+```
+
+## Investigate: when do cells behave like replicates?
+
+*Not graded.* The simulation from the [Concepts guide](../lessons/e10-single-cell/concepts.qmd#cells-are-not-replicates-pseudobulk) tests genes with no genotype effect. Change `plant_sd` (the variation between plants) and `n_cells`, and watch the false-positive rate of each test. When does the cell-level test behave? Why would that situation almost never occur in a real experiment?
+
+```{webr}
+set.seed(10)
+plant_sd <- 0.4
+n_cells <- 200
+one_gene <- function() {
+  plant <- rep(1:6, each = n_cells)
+  genotype <- rep(c("WT", "mutant"), each = 3 * n_cells)
+  level <- rnorm(6, mean = 1, sd = plant_sd)
+  y <- rpois(length(plant), exp(level[plant]))
+  per_plant <- tapply(y, plant, mean)
+  c(cells = wilcox.test(y[genotype == "WT"], y[genotype == "mutant"])$p.value,
+    plants = t.test(per_plant[1:3], per_plant[4:6])$p.value)
+}
+p <- replicate(200, one_gene())
+rowMeans(p < 0.05)
+```
+
+## Local practice
+
+On the course server (`conda activate r-course-bioc`), with the files of the [E10 case study](../lessons/e10-single-cell/case-study.qmd):
+
+1. Rerun the case study with 500 and 2,000 variable genes instead of 1,000. Does the map change? Do the cluster numbers?
+2. Run `perCellQCFilters()` with and without `batch = sample` and tabulate the discarded cells against `ref_lineage`. Which cell types does each version remove most?
+3. Cluster the cells with `SNNGraphParam(k = 10)` and `k = 30`, and compare each with `ref_lineage` using `pairwiseRand()`.
+4. Make pseudobulk profiles yourself from the cell-level file with `aggregateAcrossCells()`, for the cortex only, and compare their library sizes with those in `pseudobulk_samples.csv`. Why are they so much smaller?

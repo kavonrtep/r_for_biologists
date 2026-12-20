@@ -184,6 +184,21 @@ projects:
       - data/samples.csv
       - data/genes.csv
       - scripts/check_setup.R
+  - id: root-mutants
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/root_mutant_counts.rds
+      - data/root_mutant_cells.csv
+      - data/root_mutant_genes.csv
+      - data/pseudobulk_counts.rds
+      - data/pseudobulk_samples.csv
+      - data/pseudobulk_genes.csv
+      - scripts/check_setup.R
   - id: gene-family-tree
     version: 0.1.0
     files:

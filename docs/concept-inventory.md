@@ -525,6 +525,29 @@ Written 20 December 2026 ([review note](reviews/module-e4.md)). Git does not run
 | Forks and contributing | A | ✓ | — | |
 | Tags, releases, archiving with a DOI | A | ✓ | — | |
 
+### E10 · Single-cell RNA-seq with Bioconductor
+
+Written 20 December 2026 ([decision 0006](decisions/0006-genomics-focus-modules-8-12.md), [review note](reviews/module-e10.md)). The Bioconductor single-cell packages do not run in webR, so, as in E1, the Concepts guide pairs browser examples in base R and Matrix with package calls run at render time. The Concepts guide uses the module 8 root-tip subset (Oliva and Lister 2025); the case study and the assignment use nine real samples of wild-type, *shr-2* and *scr-4* roots from Shahan et al. (2022, GEO GSE152766), with cell labels transferred from the root-tip subset. No legacy material: the module is new.
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Droplets, cell barcodes, UMIs, empty droplets, ambient RNA, protoplasting artefacts | A | ✓ | — | Ambient RNA returns in the case study (CASP1 in wild-type cortex) |
+| Doublets and their detection (scDblFinder) | A | ✓ | — | Not in the course environment |
+| Sparse matrices (`dgCMatrix`), what makes them dense | R | ✓ | — | |
+| `SingleCellExperiment`: assays, `colData`, `rowData`, reduced dimensions, subsetting; checking the order | W | ✓ | — | |
+| QC metrics: library size, detected genes, mitochondrial and plastid fraction; MAD outliers; per-sample thresholds; tabulating what a filter removes | W | ✓ | — | The root cap loses 77 of 220 cells to the mitochondrial filter |
+| Normalisation: library-size factors, `logNormCounts()`; deconvolution | W | ✓ | — | Deconvolution at Read |
+| Highly variable genes: `modelGeneVar()`, `getTopHVGs()`, blocking by sample | W | ✓ | — | |
+| PCA on variable genes; how many components | W | ✓ | — | |
+| Graph-based clustering (SNN, Louvain), the effect of *k*, ARI | W | ✓ | — | ARI at Read |
+| UMAP and t-SNE: what distances and sizes do not mean | A | ✓ | — | |
+| Marker genes: known markers, `scoreMarkers()` and AUC; why marker p-values are circular | W | ✓ | — | |
+| Reference-based annotation | R | ✓ | — | The case study's labels |
+| Cell-type composition per sample | R | ✓ | — | |
+| Pseudobulk differential expression with edgeR; cells are not replicates; minimum cells per profile | W | ✓ | — | Browser simulation, then real wild type against wild type |
+| Composition against expression: whole-tissue comparisons of mutants | R | ✓ | — | Case study step 4 |
+| Genotype confounded with a batch; genes changed in every cell type | R | ✓ | — | Case study step 7 |
+
 ## Gap summary
 
 The gaps listed here on 14 December 2026 (against the single-page drafts of that date) are closed in every core module: each module's table above marks every W and R concept ✓ with the place it is taught. The review note of each module in `docs/reviews/` has the coverage table.
@@ -541,4 +564,5 @@ The gaps listed here on 14 December 2026 (against the single-page drafts of that
 | E2 | 20 December 2026 | Open |
 | E3 | 20 December 2026 | Open |
 | E4 | 20 December 2026 | Open |
-| E5–E10 | Not started; see the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). | — |
+| E10 | 20 December 2026 | Open |
+| E5–E9 | Not started; see the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). | — |

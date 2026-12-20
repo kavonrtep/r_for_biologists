@@ -43,3 +43,13 @@ dependencies:
   - bioconductor-ggtree
   - bioconductor-gviz
   - bioconductor-trackviewer
+  # E10 (single cell): SingleCellExperiment, scater, scran and edgeR run when
+  # the site is built
+  - bioconductor-singlecellexperiment
+  - bioconductor-scuttle
+  - bioconductor-scater
+  - bioconductor-scran
+  - bioconductor-sparsematrixstats
+  - bioconductor-bluster
+  - bioconductor-edger
+  - r-uwot

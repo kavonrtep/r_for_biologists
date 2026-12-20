@@ -1,0 +1,101 @@
+---
+title: "Summary: single-cell RNA-seq"
+subtitle: "Extension E10 · Summary"
+description: "Cheat sheet for single-cell RNA-seq with SingleCellExperiment, scuttle, scran, scater, bluster and edgeR: the object, quality control, normalisation, variable genes, PCA, clustering, UMAP, markers and annotation, composition and pseudobulk testing, the checks before believing a result, and the messages you will see."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## The object
+
+| Code | What it does | Level |
+|---|---|---|
+| `stopifnot(identical(colnames(counts), cells$cell_id))` | check the order before combining counts and cell table | [Write]{.level-w} |
+| `sce <- SingleCellExperiment(list(counts = counts), colData = cells, rowData = genes)` | counts, cell table and gene table kept in step | [Write]{.level-w} |
+| `counts(sce)`, `logcounts(sce)`, `colData(sce)`, `rowData(sce)`, `sce$sample` | the parts | [Write]{.level-w} |
+| `sce[, sce$genotype == "WT"]` | subset cells (or genes) and everything with them | [Write]{.level-w} |
+| `reducedDim(sce, "PCA")`, `reducedDimNames(sce)` | stored PCA and UMAP coordinates | [Read]{.level-r} |
+| `Matrix(m, sparse = TRUE)`, class `dgCMatrix` | store only the non-zero counts | [Read]{.level-r} |
+
+## Quality control and normalisation
+
+| Code | What it does | Level |
+|---|---|---|
+| `perCellQCMetrics(sce, subsets = list(mito = is_mito))` | library size, detected genes, mitochondrial % | [Read]{.level-r} |
+| `perCellQCFilters(colData(sce), sum.field =, detected.field =, sub.fields =, batch = sample)` | flag cells more than 3 MADs out, per sample | [Write]{.level-w} |
+| `table(sce$cluster, qc$discard)` | which cells the filter removes | [Write]{.level-w} |
+| `sizeFactors(sce) <- lib / mean(lib)`; `logNormCounts(sce)` | normalise by library size, then `log2(x + 1)` | [Write]{.level-w} |
+| `quickCluster()`, `computeSumFactors()` | deconvolution size factors for whole-transcriptome data | [Read]{.level-r} |
+| scDblFinder | score doublets | [Aware]{.level-a} |
+
+## Structure
+
+| Code | What it does | Level |
+|---|---|---|
+| `dec <- modelGeneVar(sce, block = sce$sample)`; `getTopHVGs(dec, n = 1000)` | variance above the noise trend; the most variable genes | [Write]{.level-w} |
+| `set.seed(1); sce <- fixedPCA(sce, subset.row = hvg, rank = 20)` | PCA on the variable genes | [Write]{.level-w} |
+| `clusterCells(sce, use.dimred = "PCA", BLUSPARAM = SNNGraphParam(k = 15, cluster.fun = "louvain"))` | graph-based clusters | [Write]{.level-w} |
+| `pairwiseRand(a, b, mode = "index", adjusted = TRUE)` | agreement between two groupings (ARI) | [Read]{.level-r} |
+| `runUMAP(sce, dimred = "PCA")`; `plotReducedDim(sce, "UMAP", colour_by = "cluster")` | a picture of the neighbours; not for distances | [Aware]{.level-a} |
+| `plotExpression(sce, features, x = "cluster")` | expression of chosen genes per cluster | [Read]{.level-r} |
+| `scoreMarkers(sce, sce$cluster)`; sort by `mean.AUC` | data-driven markers ranked by effect size | [Write]{.level-w} |
+
+## Between conditions
+
+| Code | What it does | Level |
+|---|---|---|
+| `prop.table(table(sce$sample, sce$cell_type), 1)` | composition per sample | [Read]{.level-r} |
+| `aggregateAcrossCells(sce, ids = colData(sce)[, c("sample", "cell_type")])` | pseudobulk: sum cells per sample and cell type | [Write]{.level-w} |
+| `pb[, pb$ncells >= 20]` | drop pseudobulk profiles of too few cells | [Write]{.level-w} |
+| `DGEList()`, `filterByExpr()`, `normLibSizes()`, `glmQLFit()`, `glmQLFTest()` | edgeR on pseudobulk, samples as replicates | [Read]{.level-r} |
+
+## Before you believe a result
+
+- The cell table was matched to the count columns by ID, and the match was checked.
+- The quality filter was tabulated against clusters; no cell type was removed by accident.
+- Clusters were named from markers, and known markers agree.
+- Distances, sizes and densities were read from the PCA or the clusters, not from the UMAP.
+- Composition was compared sample by sample, with the spread between replicates.
+- Every test between conditions used pseudobulk profiles within one cell type, with samples as replicates.
+- Genes that change in every cell type were checked against the processing batches.
+
+## Messages and symptoms
+
+| Message or symptom | What it usually means |
+|---|---|
+| `invalid rownames length` from `SingleCellExperiment()` | The cell table has a different number of rows from the matrix's columns. |
+| `Failed to find a colVars() method for dgCMatrix objects` | sparseMatrixStats is not installed; it is in the course's Bioconductor environment. |
+| `cannot allocate vector of size ...` | A sparse matrix was made dense by `as.matrix()`, `apply()` or arithmetic. |
+| `getTopHVGs()` returns fewer genes than `n` | Only genes with a positive biological component are returned. |
+| A cluster with low library sizes and high mitochondrial % | Damaged cells, not a new cell type. |
+| A marker of one cell type detected at low levels everywhere | Ambient RNA, or a few mislabelled cells. |
+| Thousands of significant genes between two samples | Cells were used as replicates; use pseudobulk. |
+| Different clusters after rerunning | No seed was set before PCA or clustering. |
+
+## Can you…?
+
+- [ ] say what a cell barcode, a UMI and an empty droplet are? ([Concepts](concepts.qmd#from-droplets-to-a-count-matrix))
+- [ ] build a `SingleCellExperiment` and prove that the cell table matches the counts? ([Concepts](concepts.qmd#the-singlecellexperiment-object))
+- [ ] flag low-quality cells and check which cell types the filter removes? ([Concepts](concepts.qmd#quality-control))
+- [ ] explain why the first component of raw counts follows library size? ([Concepts](concepts.qmd#normalisation))
+- [ ] choose variable genes and compute a PCA from them? ([Concepts](concepts.qmd#highly-variable-genes), [PCA](concepts.qmd#principal-component-analysis))
+- [ ] cluster cells on a graph and explain why there is no right number of clusters? ([Concepts](concepts.qmd#graph-based-clustering))
+- [ ] say what a UMAP does and does not show? ([Concepts](concepts.qmd#umap-and-t-sne))
+- [ ] name a cluster from known and data-driven markers? ([Concepts](concepts.qmd#marker-genes-and-annotation))
+- [ ] explain why cells are not replicates, and make and test pseudobulk profiles? ([Concepts](concepts.qmd#cells-are-not-replicates-pseudobulk), [case study](case-study.qmd#step-5-are-cells-the-replicates))
+- [ ] separate a change in composition from a change in expression? ([Case study](case-study.qmd#step-4-the-colleagues-whole-root-comparison))
+- [ ] report a mutant comparison with its limits? ([Case study](case-study.qmd#what-to-report))
+
+## Further reading
+
+- *Orchestrating Single-Cell Analysis with Bioconductor* ([OSCA](https://bioconductor.org/books/release/OSCA/)): the basics, the advanced chapters on multi-sample comparisons, and the workflows.
+- Luecken, M. D. and Theis, F. J. (2019) Current best practices in single-cell RNA-seq analysis: a tutorial. *Molecular Systems Biology* 15: e8746. [doi:10.15252/msb.20188746](https://doi.org/10.15252/msb.20188746)
+- Heumos, L. et al. (2023) Best practices for single-cell analysis across modalities. *Nature Reviews Genetics* 24: 550–572. [doi:10.1038/s41576-023-00586-w](https://doi.org/10.1038/s41576-023-00586-w)
+- Seurat (R) and Scanpy (Python) do the same steps with different objects; the concepts carry over.
+
+## Sources
+
+- Amezquita, R. A. et al. (2020) *Nature Methods* 17: 137–145, [doi:10.1038/s41592-019-0654-x](https://doi.org/10.1038/s41592-019-0654-x).
+- Squair, J. W. et al. (2021) *Nature Communications* 12: 5692, [doi:10.1038/s41467-021-25960-2](https://doi.org/10.1038/s41467-021-25960-2).
+- Concepts guide data: Oliva and Lister (2025), [*Single-cell atlas of the Arabidopsis root tip*](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0, subset by this course (`data-raw/root-atlas/`). Case study and assignment data: Shahan et al. (2022), *Developmental Cell* 57: 543–560, GEO [GSE152766](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152766), processed by this course (`data-raw/e10-single-cell/`).
+- This module has no counterpart in the original course; it was added for this course (decision 0006 in `docs/decisions/` of the course repository).

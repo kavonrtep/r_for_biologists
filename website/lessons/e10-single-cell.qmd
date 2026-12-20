@@ -1,0 +1,129 @@
+---
+title: "Single-cell RNA-seq with Bioconductor"
+lesson_id: single-cell
+description: "Self-study extension: analyse single-cell RNA-seq with SingleCellExperiment, scuttle, scran, scater and edgeR. Droplets, barcodes and UMIs, sparse matrices, the SingleCellExperiment object, quality control and what it removes, normalisation, variable genes, PCA, graph-based clustering, UMAP and its limits, marker genes and annotation, cell-type composition, and pseudobulk differential expression with samples as replicates, on real Arabidopsis root data."
+minutes: 270
+module: true
+prerequisites:
+  - statistics-reporting
+  - rna-seq
+objectives:
+  - Build a SingleCellExperiment and prove that its cell table matches the counts.
+  - Flag low-quality cells per sample, and check which cell types a filter removes.
+  - Normalise by library size, choose variable genes and compute a PCA.
+  - Cluster cells on a neighbour graph and name clusters from known and data-driven markers.
+  - Say what a UMAP shows and what it does not.
+  - Compare cell-type composition between conditions sample by sample.
+  - Test genes between conditions with pseudobulk profiles within cell types, with samples as replicates.
+status: review
+---
+
+**A mutant root shows 3,000 changed genes, and the gene most "repressed", by 500-fold, belongs to a cell type that the mutant does not make. Testing cells instead of plants finds differences even between plants of the same genotype.** Single-cell RNA-seq measures thousands of cells one by one. It shows which cell types a tissue contains and what each one expresses, which no bulk experiment can. It also brings its own ways to be wrong: a quality filter that removes a cell type, a UMAP read as a map of distances, and cells treated as replicates. This module teaches the standard Bioconductor workflow and those traps, on real *Arabidopsis* root data.
+
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 8](08-statistics-reporting.qmd) for normalisation, PCA and clustering (its assignment already clusters these root cells), and [extension E1](e1-rna-seq.qmd) for count models and differential expression. The Bioconductor single-cell packages do not run in the browser, so the Concepts guide shows the ideas with browser examples in base R and the package calls as code that ran when the page was built. Run them yourself on the course server in the Bioconductor environment: `conda activate r-course-bioc`.
+
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](e10-single-cell/concepts.qmd)**
+
+[Self-study]{.part-tag} [90 min]{.part-tag}
+
+[The Bioconductor workflow, step by step, and how each step fails.]{.part-lead}
+
+- Droplets, UMIs and sparse matrices
+- `SingleCellExperiment`
+- Quality control and normalisation
+- Variable genes, PCA, clustering
+- UMAP, markers and annotation
+- Pseudobulk: cells are not replicates
+
+[Browser examples plus package output]{.part-foot}
+:::
+::: {}
+**2 · [Practice](../exercises/singlecell-checks.qmd)**
+
+[Self-study]{.part-tag} [25 min Core]{.part-tag}
+
+[Ten exercises on what the packages compute.]{.part-lead}
+
+- Cell table in count order
+- Size factors and a MAD threshold
+- Pseudobulk sums and a minimum of cells
+- A confounded design
+
+[Plus an investigation and local tasks]{.part-foot}
+:::
+::: {}
+**3 · [Case study](e10-single-cell/case-study.qmd)**
+
+[Self-study]{.part-tag} [45 min]{.part-tag}
+
+[What does SHORT-ROOT change in the root?]{.part-lead}
+
+- Quality per sample
+- A missing cell type
+- Composition against replicates
+- Cells against samples
+- A batch behind the genotype
+:::
+::: {}
+**4 · [Assignment](e10-single-cell/assignment.qmd)**
+
+[Optional]{.part-tag} [2 hours]{.part-tag}
+
+[What is left of the ground tissue in *scr-4*?]{.part-lead}
+
+- Map and composition
+- Pseudobulk in the cortex
+- A layer with mixed identity
+
+[Downloadable starter, not handed in]{.part-foot}
+:::
+::: {}
+**5 · [Summary](e10-single-cell/summary.qmd)**
+
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- The object and quality control
+- Structure: genes, PCA, clusters, markers
+- Between conditions
+- Messages and what they mean
+:::
+:::
+
+## How to work through it
+
+| Step | What to do | Time |
+|---|---|---|
+| **1** | Read the [Concepts guide](e10-single-cell/concepts.qmd) and run its browser examples. Concentrate on the [Write]{.level-w} sections. | 90 min |
+| **2** | Do the **Core** [practice exercises](../exercises/singlecell-checks.qmd). | 25 min |
+| **3** | Work through the [case study](e10-single-cell/case-study.qmd); run its code on the server and answer each Predict prompt before reading on. | 45 min |
+| **4** | Optional: the [assignment](e10-single-cell/assignment.qmd) on the *scr-4* mutant. | 2 hours |
+| **5** | Check yourself with the [summary](e10-single-cell/summary.qmd). | 15 min |
+
+## A first look
+
+The number of cells of each type in two wild-type and two *shr-2* root samples, as percentages of each sample:
+
+```r
+n <- rbind(WT_1 = c(endodermis = 1560, cortex = 1779, other = 7693),
+           WT_2 = c(1022, 1443, 6864),
+           shr_1 = c(8, 1426, 5004),
+           shr_2 = c(1, 1826, 6984))
+round(100 * prop.table(n, 1), 1)
+#       endodermis cortex other
+# WT_1        14.1   16.1  69.7
+# WT_2        11.0   15.5  73.6
+# shr_1        0.1   22.1  77.7
+# shr_2        0.0   20.7  79.3
+```
+
+The mutant makes almost no endodermis. Any gene of the endodermis will therefore look strongly "down" in a comparison of whole roots, even if no cell changed what it does. Single-cell data can separate the two, if every comparison is made within a cell type and with samples, not cells, as replicates. The [case study](e10-single-cell/case-study.qmd) works through these samples.
+
+## Where this leads
+
+Single-cell and single-nucleus RNA-seq are now routine in plant and animal biology, and the same ideas carry over to spatial transcriptomics and single-cell ATAC-seq. With this module you can read the methods of a single-cell paper critically, analyse a dataset from GEO with the Bioconductor tools, and design an experiment with enough replicate samples. [Module 12](12-shiny.qmd) builds an explorer app on the root-tip data, and the OSCA book continues with trajectories, data integration across samples and multi-condition designs.

@@ -1,0 +1,69 @@
+---
+title: "Assignment: what is left of the ground tissue in scr-4?"
+subtitle: "Extension E10 · Optional assignment"
+description: "Repeat the single-cell analysis of the case study on scr-4 mutant roots: filter per sample, map the cells, measure composition against wild-type replicates, test pseudobulk profiles of the cortex and of the remaining endodermis-like cells, compare with a cell-level test, and look for signs of a batch."
+---
+
+In the [case study](case-study.qmd), the loss of SHORT-ROOT removed the endodermis almost completely. SCARECROW (SCR) is the transcription factor that SHR switches on in the ground tissue; it also keeps SHR in the nucleus there and drives the asymmetric division that makes two layers. *scr* mutants have a single ground-tissue layer too, but earlier studies with reporter lines found that this layer carries **both** cortex and endodermis features. Single-cell data can test that cell by cell. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | The [Root cell types in *shr* and *scr* mutants](../../projects/root-mutants.qmd) starter. Download it, extract it, and make it a Git repository (`git init`, `git add .`, `git commit -m "Add the files as received"`). This assignment is optional and is not handed in. |
+| **Software** | SingleCellExperiment, scuttle, scran, scater, edgeR and ggplot2. On the course server: `conda activate r-course-bioc`, then `Rscript --vanilla scripts/check_setup.R`. |
+| **Assistance** | **Collaborator** mode: an assistant may write code you have specified; you decide what it must do, check every number it reports and explain it. Working without an assistant is a full answer. |
+| **Result** | `scripts/analysis.R`, which runs from the project folder and writes `results/`; `notes.md` with your answers; `README.md` with the command that rebuilds everything and an AI-use statement. |
+| **Stop point** | About 2 hours. If you reach them, stop and write in `notes.md` where you stopped. |
+
+## The data
+
+The same six files as the case study, described in `data/README.md`: 3,600 cells × 2,181 genes from nine samples, and pseudobulk counts per sample and reference label from all cells. Use the five wild-type samples and the two *scr-4* samples (`sc_25`, `sc_36`).
+
+## Task 1: load, check and filter
+
+Build a `SingleCellExperiment` of the wild-type and *scr-4* cells, after checking with `stopifnot()` that the count columns and the cell table are in the same order ([the object](concepts.qmd#the-singlecellexperiment-object)). Flag outliers with `perCellQCFilters()` per sample (`batch = sample`) and remove them ([quality control](concepts.qmd#quality-control)).
+
+In `notes.md`: how many cells did each sample lose? Would a single set of thresholds for all samples have treated them differently?
+
+## Task 2: map the cells
+
+Normalise with the library sizes in `total_counts`, choose 1,000 variable genes within samples, compute 20 principal components and a UMAP, and draw the UMAP coloured by `ref_lineage` with one panel per genotype. Save it as `results/umap.png`.
+
+In `notes.md`: which parts of the map are missing or thinner in *scr-4*? Where do the *scr-4* cells labelled endodermis lie?
+
+## Task 3: composition with replicates
+
+From `pseudobulk_samples.csv`, compute the percentage of each lineage in each sample and plot it with one point per sample (`results/composition.png`) ([composition](concepts.qmd#cell-type-composition)).
+
+In `notes.md`: which lineages differ between the genotypes by more than the wild-type samples differ among themselves? Compare with *shr-2* in the case study: is the endodermis gone, or reduced?
+
+## Task 4: pseudobulk within cell types
+
+Test *scr-4* against the wild type with edgeR in the **cortex** and in the **endodermis**, using only pseudobulk columns with at least 20 cells ([pseudobulk](concepts.qmd#cells-are-not-replicates-pseudobulk)). Save the cortex table as `results/cortex_scr4_vs_wt.csv`. Look up MYB36, CASP1, SCR, SCL3 and MGP in both tables.
+
+In `notes.md`: what happens to the endodermis genes MYB36 and CASP1 in the *scr-4* cortex, and to SCR in the cells labelled endodermis? Does this support a single layer with mixed identity? Why could the result for CASP1 in the cortex still be partly ambient RNA, and what would you check?
+
+## Task 5: cells against samples
+
+Run a Wilcoxon test of *scr-4* against wild-type cortex cells in the cell-level file, as in step 5 of the case study, and count the genes with an adjusted p-value under 0.05.
+
+In `notes.md`: how does this compare with the pseudobulk count from task 4, and why should a reader trust the pseudobulk count more, even though both use the same cells?
+
+## Task 6: signs of a batch, and the report
+
+Test the five largest cell types (cortex, epidermis, root cap, procambium, xylem pole pericycle) and count the genes significant in all five. Compute the correlations between whole-sample profiles (log CPM of the summed counts).
+
+In `notes.md`: do the two *scr-4* samples resemble each other more than any wild-type sample, as the *shr-2* samples did? Which of your findings would survive if the genotype turned out to be confounded with a batch, and which would not? Finish with a "What to report" paragraph like the one in the case study. In `README.md`, write the command that rebuilds everything and an **AI-use statement**.
+
+## Success criteria
+
+- `Rscript --vanilla scripts/analysis.R` runs from a fresh copy of the folder and writes the two figures and the CSV.
+- Cells are filtered per sample, and the order of counts and cell table is checked with `stopifnot()`.
+- Composition is compared sample by sample, with the wild-type spread stated.
+- Every test between genotypes uses pseudobulk profiles within one cell type, with columns of fewer than 20 cells dropped.
+- `notes.md` reports MYB36, CASP1 and SCR with fold changes and adjusted p-values, and separates findings that depend on the absence of a batch effect from those that do not.
+
+## Going further
+
+- NRT2.6 (`AT3G45060`) and bHLH039 (`AT3G56980`) are among the top cortex genes here, and NRT2.6 was also top in *shr-2*. Both respond to nutrient status (nitrate and iron). Look up both in every cell type and both mutants. Is it more likely a batch, or a consequence of a root without a working endodermal barrier? What experiment would tell?
+- Cluster the *scr-4* cortex and endodermis cells together (only those cells, new variable genes and PCA). Do they form one group with mixed markers, or two groups?
+- Compare the two kinds of label: cluster all cells with `clusterCells()` and tabulate clusters against `ref_lineage`. Where do they disagree, and which would you trust for mutant cells that may have no wild-type equivalent?
