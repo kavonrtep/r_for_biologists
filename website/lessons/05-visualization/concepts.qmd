@@ -27,6 +27,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/05-visualization` on the course server, ready to run in Positron ([how](../05-visualization.qmd#in-positron)).
+
 A figure is often the first, and sometimes the only, part of an analysis that other people look at. This guide shows two ways to draw figures in R: **base graphics**, which draws a plot step by step like a pen on paper, and **ggplot2**, which describes a plot as data mapped to visual properties. Along the way it asks the question behind every good figure: *what does each mark represent, and does the reader see the observations behind a summary?* Allow about an hour.
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session. This page loads `ggplot2`, which is large, so the first box can take half a minute; after that, plots appear in a second or two.

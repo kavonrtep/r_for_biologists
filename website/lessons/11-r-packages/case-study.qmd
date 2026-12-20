@@ -31,6 +31,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/11-r-packages` on the course server, ready to run in Positron ([how](../11-r-packages.qmd#in-positron)).
+
 Your group sequenced a small bacterial genome three ways and wants to know which assembly to carry forward. A colleague, Jana, has written a package called **asmqc** that reports the usual contiguity numbers, and she has used it to produce a ranking. She is a careful person: the package has documentation, it has tests, and the tests pass.
 
 Her table puts the scaffolded short-read assembly first, ahead of the long-read one. That is a surprising result — long reads usually win on contiguity — and the group is about to base a month of work on it.

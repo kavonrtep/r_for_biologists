@@ -111,6 +111,10 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 | **After class** | Finish the **core** [practice exercises](../exercises/project-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](06-reproducible-projects/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](06-reproducible-projects/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Create a private GitHub repository and share it with the instructor. Choose your question, confirm that you can access the data, and write the first [specification](../capstone/index.qmd#write-a-specification-you-can-check) in the README. Push before the week 7 class. | 2 hours (from the capstone allowance, not the weekly 3 hours) |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/06-reproducible-projects` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 6` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/06-reproducible-projects.zip).
+
 ## A first look
 
 The module builds towards a script like this one: it takes its inputs from the command line, checks them, says what it did, and writes its outputs where the project's layout says, so that `Rscript --vanilla` can run it from a fresh clone.

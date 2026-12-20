@@ -102,6 +102,10 @@ This is a **self-study extension module**: there is no class session, and you ca
 | **4** | Optional: the [assignment](e3-genomic-visualization/assignment.qmd), on the course server. | 2 hours |
 | **5** | Check yourself with the [summary](e3-genomic-visualization/summary.qmd). | 15 min |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e3-genomic-visualization` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e3` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e3-genomic-visualization.zip).
+
 ## A first look
 
 A minus-strand gene with four exons, listed as a genome file lists them: from left to right.

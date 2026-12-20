@@ -21,6 +21,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/e2-phylogenetics` on the course server, ready to run in Positron ([how](../e2-phylogenetics.qmd#in-positron)).
+
 A phylogenetic tree is a hypothesis about history: which sequences, genes or species share a more recent common ancestor with which. In molecular biology you meet trees constantly. You use one to decide whether two genes in different species are the "same" gene, to place a new isolate among known strains, to see whether a trait arose once or several times, or to check whether a gene family expanded in one lineage. This guide teaches you to read trees correctly, to handle them as R objects with **ape**, to build a simple one from an alignment, and to draw them with metadata using **ggtree**.
 
 Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. Work through the [Write]{.level-w} sections first and run their examples; they are the required path. The code boxes share one R session.

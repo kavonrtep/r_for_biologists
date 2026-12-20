@@ -17,6 +17,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/07-agentic-development` on the course server, ready to run in Positron ([how](../07-agentic-development.qmd#in-positron)).
+
 A coding agent can read your project, write R code, run it and fix its own errors, in minutes. It is also confidently wrong often enough that nothing it produces can be accepted without a check. This module is about getting a correct analysis out of an agent and **proving** that it is correct. The question behind every section is: *how do you get a correct analysis from an agent, and how do you show that it is correct?* Allow about an hour.
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. **R code boxes** run in your browser and share one R session. **Terminal commands** (grey boxes starting with `$`) and agent sessions do not run in the browser: you try them on the course server, where the [case study](case-study.qmd) and the assignment use OpenCode.

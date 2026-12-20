@@ -113,6 +113,10 @@ You need [module 8](08-statistics-reporting.qmd) for the summaries and plots, an
 | **After class** | Finish the **core** [practice exercises](../exercises/sequence-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](09-sequence-analysis/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](09-sequence-analysis/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Act on the scope reply. Get the import and the input checks working, make the first test pass, and draft the methods in words. The instructor names your reviewer this week. | 4 hours (from the capstone allowance, not the weekly 3 hours) |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/09-sequence-analysis` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 9` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/09-sequence-analysis.zip).
+
 ## A first look
 
 A short coding sequence, read on both strands and in three frames. Everything here runs, and only one answer is the protein.

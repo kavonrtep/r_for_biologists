@@ -25,6 +25,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/e3-genomic-visualization` on the course server, ready to run in Positron ([how](../e3-genomic-visualization.qmd#in-positron)).
+
 A colleague made a CRISPR line to delete one exon of a gene, sequenced RNA from it, and concluded from a coverage plot that the deletion did not work. Before the line is thrown away, you check the plot. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before you read on. Allow about 45 minutes.
 
 ## The question

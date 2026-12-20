@@ -19,6 +19,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/02-data-structures` on the course server, ready to run in Positron ([how](../02-data-structures.qmd#in-positron)).
+
 Module 1 worked with single vectors. Real data have more shape: a table of samples with a name, a genotype, a treatment and a measurement; a matrix of read counts for genes in samples; a list that bundles an experiment's settings with its results. This guide explains the structures R uses for these, and how data get from a file into R and back out again without losing anything on the way. Allow about an hour.
 
 As in module 1, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}, the code boxes run R in your browser and share one session, and you can edit and rerun every box. The first box takes a little longer this time, because the page also loads the `readr` package.

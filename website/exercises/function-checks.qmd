@@ -27,6 +27,8 @@ live:
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/03-functions-testing` on the course server, ready to run in Positron ([how](../lessons/03-functions-testing.qmd#in-positron)).
+
 These exercises practise the [module 3 Concepts guide](../lessons/03-functions-testing/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. A message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 Before you run anything, predict the result by hand. Most of these exercises are about a value at a boundary, and the point is to decide it before R does. Each exercise starts with its own objects, so you can do them in any order. If the browser runtime does not start, use the [local practice](#local-practice) at the end.

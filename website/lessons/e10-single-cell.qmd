@@ -105,6 +105,10 @@ This is a **self-study extension module**: there is no class session, and you ca
 | **4** | Optional: the [assignment](e10-single-cell/assignment.qmd) on the *scr-4* mutant. | 2 hours |
 | **5** | Check yourself with the [summary](e10-single-cell/summary.qmd). | 15 min |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e10-single-cell` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e10` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e10-single-cell.zip).
+
 ## A first look
 
 The number of cells of each type in two wild-type and two *shr-2* root samples, as percentages of each sample:

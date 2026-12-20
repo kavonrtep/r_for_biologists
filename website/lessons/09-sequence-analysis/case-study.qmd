@@ -26,6 +26,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/09-sequence-analysis` on the course server, ready to run in Positron ([how](../09-sequence-analysis.qmd#in-positron)).
+
 This case study takes two genomes from file to a figure that compares them. On the way, the sequence names do not match the coordinate table, and one easy mistake quietly erases the main result. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 20 minutes; in class, if time runs short, the last step is finished together.
 
 ::: {.callout-note}

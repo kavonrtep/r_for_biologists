@@ -105,6 +105,10 @@ You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the p
 | **In class** | Clone the `02-genotyping` repository; questions about module 1 (10 min). Discussion of the key ideas with the [slides](02-data-structures/slides.qmd): predict the result of wrong import settings and broken keys (30 min). Practice exercises on your own (15 min). [Case study](02-data-structures/case-study.qmd) in pairs (25 min). Discussion: what must a cleaning script report? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/data-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](02-data-structures/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](02-data-structures/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/02-data-structures` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 2` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/02-data-structures.zip).
+
 ## A first look
 
 The module builds towards a few lines like these. By the end of the Concepts guide you will be able to say what every argument protects against:

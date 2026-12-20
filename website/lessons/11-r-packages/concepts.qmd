@@ -18,6 +18,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/11-r-packages` on the course server, ready to run in Positron ([how](../11-r-packages.qmd#in-positron)).
+
 You have written functions since [module 3](../03-functions-testing.qmd), tested them, and run them from scripts. Every time you started a new analysis you copied them, or sourced them from a folder, and hoped the copy was the current one. A **package** ends that. It gives your functions a name, documentation that `?` can find, tests that travel with the code, and a declared list of what they need in order to run. Another person installs it and calls `yourpkg::your_function()`.
 
 This guide builds a small package from nothing, in your browser, and runs the same development loop you will use on the server. Allow about 60 minutes.

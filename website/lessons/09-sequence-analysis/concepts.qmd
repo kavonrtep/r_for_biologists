@@ -21,6 +21,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/09-sequence-analysis` on the course server, ready to run in Positron ([how](../09-sequence-analysis.qmd#in-positron)).
+
 A DNA sequence is a string of letters, and R can store it in a character vector. For a handful of primers that is enough. For a chromosome, a set of 30,000 promoters or a protein database it is not: you need to reverse-complement, translate, search with mismatches, count k-mers and extract windows, on objects that may be hundreds of megabytes. **Biostrings** gives you classes and functions that do all of that, and it is the foundation that the rest of Bioconductor's genomics packages are built on. This guide teaches those classes and the operations you will use for the rest of the course. Allow about an hour.
 
 Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session.

@@ -105,6 +105,10 @@ You need [module 2](02-data-structures.qmd). You can do the Concepts guide, the 
 | **In class** | Clone the `03-cpg-islands` repository; questions about module 2 (10 min). Discussion of the key ideas with the [slides](03-functions-testing/slides.qmd): predict decisions, loops and boundary cases (30 min). [Practice exercises](../exercises/function-checks.qmd) on your own (15 min). [Case study](03-functions-testing/case-study.qmd) in pairs (25 min). Discussion: what makes a test convincing? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/function-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](03-functions-testing/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](03-functions-testing/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/03-functions-testing` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 3` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/03-functions-testing.zip).
+
 ## A first look
 
 The module builds towards a few lines like these: a rule written once, tests that decide what it must do at its boundary, and one call that applies it to every gene.

@@ -19,6 +19,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/03-functions-testing` on the course server, ready to run in Positron ([how](../03-functions-testing.qmd#in-positron)).
+
 This case study turns a gene-by-sample count table into a list of salt-responsive genes. Every rule in the analysis is a small function, and every function gets a test before it touches the real data. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ## The question

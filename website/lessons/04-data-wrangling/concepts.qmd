@@ -24,6 +24,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/04-data-wrangling` on the course server, ready to run in Positron ([how](../04-data-wrangling.qmd#in-positron)).
+
 Modules 2 and 3 used base R: square brackets to choose rows and columns, `aggregate()` and `tapply()` for group summaries, `merge()` to combine tables. This guide introduces the **tidyverse**, a family of packages that does the same jobs with a small set of verbs that read almost like a sentence: *take the plants, keep the drought ones, group them by genotype, and compute the mean width*. More importantly, it introduces **tidy data**, a way of laying out a table that makes those verbs, and plots, work without fighting the layout. Allow about an hour.
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session, and you can edit and rerun every box. The page loads four packages, so the first box takes a little longer than in earlier modules.

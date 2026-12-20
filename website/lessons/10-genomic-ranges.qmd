@@ -114,6 +114,10 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 | **After class** | Finish the **core** [practice exercises](../exercises/interval-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](10-genomic-ranges/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](10-genomic-ranges/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Finish the main analysis and its figure, with tests of the boundary and failure cases from your specification, and a README a classmate can follow. Invite your reviewer to the repository and ask them to confirm in an issue that they can clone it. | 4 hours (from the capstone allowance, not the weekly 3 hours) |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/10-genomic-ranges` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 10` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/10-genomic-ranges.zip).
+
 ## A first look
 
 One gene on the minus strand, and its promoter found two ways. Both lines run.

@@ -24,6 +24,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/e1-rna-seq` on the course server, ready to run in Positron ([how](../e1-rna-seq.qmd#in-positron)).
+
 An RNA-seq experiment ends, for the purposes of this guide, with a table of numbers: for every gene and every sample, how many sequencing reads were assigned to that gene. The question is almost always the same one. *Which genes change between my conditions, and by how much?* Module 8 answered it with t-tests on log-transformed values and a correction for multiple testing. That works roughly, but it throws away what we know about how counts behave. **DESeq2** models the counts themselves, and this guide explains what it does, why, and where it goes wrong.
 
 Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. Work through the [Write]{.level-w} sections first and run their examples; they are the required path.

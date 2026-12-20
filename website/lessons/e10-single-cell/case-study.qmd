@@ -11,6 +11,8 @@ resources:
   - data/pseudobulk_genes.csv
 ---
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/e10-single-cell` on the course server, ready to run in Positron ([how](../e10-single-cell.qmd#in-positron)).
+
 This case study compares mutant and wild-type roots cell type by cell type. A colleague's first analysis found 3,000 changed genes; the real effect of the mutation is both larger and simpler than that list, and several of the genes are not about the mutation at all. The code ran when this page was built; run it yourself on the course server (`conda activate r-course-bioc`) in a folder with the six files below. Read from top to bottom and answer each **Predict** prompt before you read on. Allow about 45 minutes.
 
 ```{r}

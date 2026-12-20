@@ -22,6 +22,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/08-statistics-reporting` on the course server, ready to run in Positron ([how](../08-statistics-reporting.qmd#in-positron)).
+
 This case study takes an RNA-seq experiment from the expression table to a list of heat-responsive genes. On the way, a PCA shows that the strongest pattern in the data is not the treatment, and the statistical model has to account for it. The code boxes share one R session and use only base R; read from top to bottom and answer each **Predict** prompt before looking. Allow about 20 minutes; in class, if time runs short, the last step is finished together.
 
 ## The question

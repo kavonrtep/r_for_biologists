@@ -25,6 +25,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/e2-phylogenetics` on the course server, ready to run in Positron ([how](../e2-phylogenetics.qmd#in-positron)).
+
 A colleague studies a small gene family and has sent you a tree with a surprising conclusion. Before anyone writes it into a paper, you check it. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before you read on. The first box loads ape and ggtree and may take up to a minute. Allow about 45 minutes.
 
 ## The question

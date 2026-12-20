@@ -8,6 +8,8 @@ resources:
   - data/genes.csv
 ---
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/e1-rna-seq` on the course server, ready to run in Positron ([how](../e1-rna-seq.qmd#in-positron)).
+
 This case study takes a cold-stress RNA-seq experiment from the count table to a reported list of cold-responsive genes. Three mistakes are waiting in the data, each of which gives a result that looks fine. The code ran when this page was built; run it yourself on the course server (`conda activate r-course-bioc`) in a folder with the three files below. Read from top to bottom and answer each **Predict** prompt before you read on. Allow about 45 minutes.
 
 ```{r}

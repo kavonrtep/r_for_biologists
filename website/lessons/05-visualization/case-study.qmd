@@ -26,6 +26,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/05-visualization` on the course server, ready to run in Positron ([how](../05-visualization.qmd#in-positron)).
+
 This case study starts with a figure that appears in many papers, a bar chart of means with small error bars, and replaces it step by step with one that shows what was measured. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. The page loads ggplot2, so the first box takes a little while. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ## The question

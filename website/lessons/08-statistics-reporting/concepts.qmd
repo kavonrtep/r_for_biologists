@@ -21,6 +21,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/08-statistics-reporting` on the course server, ready to run in Positron ([how](../08-statistics-reporting.qmd#in-positron)).
+
 Every experiment in molecular biology ends with numbers that vary: Ct values from replicate plants, luminescence from seedlings, counts of reads in thousands of genes. Statistics answers two questions about such numbers. **Is a difference larger than the variation between replicates?** And **how large is it, and how sure are we?** The first half of this guide covers both for one measurement at a time. The second half moves to data with thousands of measurements per sample, as in RNA-seq, and to the tools for exploring them: distances, clustering, heatmaps and principal component analysis (PCA). Allow about an hour.
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session and use only base R, so they start quickly.

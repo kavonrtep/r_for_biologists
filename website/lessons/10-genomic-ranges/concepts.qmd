@@ -21,6 +21,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/10-genomic-ranges` on the course server, ready to run in Positron ([how](../10-genomic-ranges.qmd#in-positron)).
+
 Most genomics questions are questions about intervals. Which peaks sit in a promoter? Which reads fall in this exon? How far is this variant from the nearest gene? How much of the genome do these repeats cover? Each one is a stretch of a named sequence, sometimes with a direction, and the work is comparing such stretches with each other.
 
 You could do all of it with `data.frame`s and comparisons of `start` and `end`. People do, and they get it wrong, because three things are easy to lose: the convention the numbers are written in, the chromosome, and the strand. **GenomicRanges** gives you an object that carries all three and operations that respect them. This guide teaches that object and those operations. Allow about an hour.

@@ -117,6 +117,10 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 | **After class** | Do the **Core** [practice exercises](../exercises/shiny-checks.qmd) (about 30 min). Continue the [assignment](12-shiny/assignment.qmd) from the first unfinished part of task 2 and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](12-shiny/summary.qmd). The other exercises, task 8 and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Finish the report, ask for a second reproduction if the first failed, and rehearse all four parts of [the defense](../capstone/index.qmd#rehearse-the-defense-with-a-clean-copy) with your reviewer at least two days before the final session. | 4 hours (from the capstone allowance, not the weekly 3 hours) |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/12-shiny` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 12` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/12-shiny.zip).
+
 ## A first look
 
 Two outputs of one app, written separately. Both run, and both are reasonable on their own.

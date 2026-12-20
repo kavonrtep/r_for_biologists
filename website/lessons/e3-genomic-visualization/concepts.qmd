@@ -21,6 +21,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/e3-genomic-visualization` on the course server, ready to run in Positron ([how](../e3-genomic-visualization.qmd#in-positron)).
+
 Most genomic results are positions: where reads pile up, where a transcription factor binds, where a variant sits, where a deletion starts. The way to look at such results is a **track figure**: several panels stacked above one shared genomic axis, each showing one kind of data. You see one in every genome browser and in most genomics papers. This guide teaches you to build them yourself in R, with ggplot2 and patchwork, which run in this page, and with the Bioconductor packages Gviz and trackViewer, which are made for the job. It also covers the mistakes that make a track figure say something the data do not.
 
 Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. You need [module 5](../05-visualization.qmd) for ggplot2 and [module 10](../10-genomic-ranges.qmd) for genomic ranges and coordinate systems. The code boxes share one R session.

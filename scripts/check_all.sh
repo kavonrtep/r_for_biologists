@@ -63,6 +63,7 @@ step "Assignment references" Rscript --vanilla scripts/check_assignment_refs.R
 
 [ -x .venv-test/bin/python ] || scripts/setup_test_env.sh
 step "Package starters" python3 scripts/build_projects.py --target pages
+step "Practice folders" python3 scripts/build_practice.py --verify
 step "Variant chain report" Rscript --vanilla scripts/check_variant_chain.R --render
 render_site() {
   if [ -d website/_freeze ] && state changed freeze; then

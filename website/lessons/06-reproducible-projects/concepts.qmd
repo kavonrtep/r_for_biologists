@@ -19,6 +19,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/06-reproducible-projects` on the course server, ready to run in Positron ([how](../06-reproducible-projects.qmd#in-positron)).
+
 Modules 1 to 5 taught you to analyse data in R. This module is about everything around the analysis that decides whether anyone can trust it and run it again: where the files live, how a script is started, how changes are recorded, and how the numbers get into a report. The question behind every section is: *can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?* Allow about an hour.
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. Two kinds of code appear here. **R code boxes** run in your browser and share one R session, as in earlier modules. **Terminal commands** (in grey boxes starting with `$`) do not run in the browser: they are typed in a terminal, for example in Positron or in an SSH session on the course server. Try them there; the [case study](case-study.qmd) walks through them step by step.

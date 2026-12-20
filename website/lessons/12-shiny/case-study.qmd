@@ -25,6 +25,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/12-shiny` on the course server, ready to run in Positron ([how](../12-shiny.qmd#in-positron)).
+
 Kim, a postdoc in your group, has built a Shiny app to explore the root-tip single-cell data you clustered in module 8. You choose a gene, and the app shows its expression on the authors' map of the cells and summarises it per lineage. Kim is presenting at the lab meeting tomorrow and sends you a screenshot with one question: **is MYB36 specific to the endodermis?**
 
 ![Kim's explorer with MYB36 selected. The map is coloured by the gene's normalised expression; the table summarises the same gene per lineage.](images/explorer-flawed.png){fig-alt="A Shiny app with a sidebar holding a gene picker set to MYB36, a slider for the maximum mitochondrial percentage and a download button. The map in the middle shows cells grouped in many clusters, with the few bright cells scattered over almost all of them. The table on the right lists nine lineages with 220 cells each; endodermis has 81.4 per cent expressing cells, every other lineage below one per cent."}

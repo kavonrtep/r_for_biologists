@@ -22,6 +22,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/e4-git-collaboration` on the course server, ready to run in Positron ([how](../e4-git-collaboration.qmd#in-positron)).
+
 ```{r}
 #| include: false
 Sys.setenv(BASH_ENV = normalizePath("_git_env.sh"))

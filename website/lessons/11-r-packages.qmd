@@ -117,6 +117,10 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 | **After class** | Do the **Core** [practice exercises](../exercises/package-checks.qmd) (about 30 min). Continue the [assignment](11-r-packages/assignment.qmd) from task 4 and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](11-r-packages/summary.qmd). The other exercises, task 10 and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | [Peer reproduction](../capstone/index.qmd#milestones): clone your reviewer's repository into a fresh folder, follow their README, and record in an issue the first step that failed or that the result matched. Yours is reproduced in the same way; repair what failed. | 2 hours (from the capstone allowance, not the weekly 3 hours) |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/11-r-packages` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 11` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/11-r-packages.zip).
+
 ## A first look
 
 Two ways to measure the same scaffold. Both run, and both return a number.

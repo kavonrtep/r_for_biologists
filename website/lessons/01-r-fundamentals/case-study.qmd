@@ -17,6 +17,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/01-r-fundamentals` on the course server, ready to run in Positron ([how](../01-r-fundamentals.qmd#in-positron)).
+
 This case study applies the [Concepts guide](concepts.qmd) to a small but realistic question. Read it from top to bottom. The code boxes run R in your browser and share one session, so later boxes use objects created earlier. Before each result, there is a **Predict** prompt: write your answer down before you look. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ## The question

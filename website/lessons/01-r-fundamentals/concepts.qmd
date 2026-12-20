@@ -17,6 +17,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/01-r-fundamentals` on the course server, ready to run in Positron ([how](../01-r-fundamentals.qmd#in-positron)).
+
 This guide explains every idea that module 1 uses. Read it before class, and come back to it whenever an exercise or the case study surprises you. It is written so that you can learn the topic on your own if you miss a class. Allow about an hour.
 
 **How to read it.** Each section starts with a label that says what you must be able to do with the concept (see [Start here](../../start-here.qmd#what-you-are-expected-to-do-yourself)):

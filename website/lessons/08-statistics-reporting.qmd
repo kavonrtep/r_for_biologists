@@ -115,6 +115,10 @@ You need [module 5](05-visualization.qmd) for plots and [module 7](07-agentic-de
 | **After class** | Finish the **core** [practice exercises](../exercises/statistics-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](08-statistics-reporting/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](08-statistics-reporting/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Open an issue called *Scope for approval* within three days of this class; the instructor replies there within three days. Before the week 9 class, state the observation unit, write down one boundary case, and push a small import trial. See the [milestones](../capstone/index.qmd#milestones). | 2 hours (from the capstone allowance, not the weekly 3 hours) |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/08-statistics-reporting` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 8` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/08-statistics-reporting.zip).
+
 ## A first look
 
 The first question of every analysis: what is *n*? Four control and four heat-treated plants were each measured in three qPCR wells. The same data give two very different p-values, depending on what is treated as a replicate.

@@ -64,6 +64,21 @@ def check_downloads(site, errors):
         if (archive.stat().st_size != record["bytes"] or digest != record["sha256"]
                 or checksum_file.read_text().split() != [digest, name]):
             errors.append(f"Download size or checksum mismatch for {name}")
+    practice = manifest.parent / "practice" / "manifest.json"
+    if not practice.is_file():
+        errors.append("Missing downloads/practice/manifest.json")
+        return expected
+    expected.add("practice/manifest.json")
+    for record in json.loads(practice.read_text(encoding="utf-8")):
+        name = record["filename"]
+        archive = practice.parent / name
+        if name != f'{record["module"]}.zip' or not archive.is_file():
+            errors.append(f"Missing or misnamed practice folder {name}")
+            continue
+        with archive.open("rb") as stream:
+            if file_digest(stream, "sha256").hexdigest() != record["sha256"]:
+                errors.append(f"Practice folder checksum mismatch for {name}")
+        expected.add(f"practice/{name}")
     return expected
 
 
@@ -75,6 +90,8 @@ def public_file(path, downloads):
     section = path.parts[0]
     suffix = path.suffix.lower()
     if section == "downloads":
+        if len(path.parts) == 3 and path.parts[1] == "practice":
+            return "/".join(path.parts[1:]) in downloads
         return len(path.parts) == 2 and path.name in downloads
     if section == "assets":
         return suffix in ASSETS or path.as_posix() in ASSET_SCRIPTS

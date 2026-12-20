@@ -84,7 +84,8 @@ Early modules are mostly manual. Agent work increases from [module 7](lessons/07
 
 ## Where you work
 
-- **In the browser.** Practice exercises, and the examples in rewritten Concepts guides, run R in your browser. Nothing is saved between visits, so copy anything you want to keep into a script.
+- **In the browser.** Practice exercises, and the examples in rewritten Concepts guides, run R in your browser. Nothing is saved between visits.
+- **The same code in Positron.** Every module's Concepts guide, practice exercises and case study are also R scripts with their data, already in the `practice` folder of your home on the course server, so that you can work in Positron and keep your changes. Each module page explains how, under *In Positron*.
 - **On the course server.** You open Positron on the computer in front of you, at the university or at home, and it connects to the course server, where R and your projects are. Each assignment has its own Git repository on the server, which you copy into your home folder with `git clone` and hand in with `git push`. Each project contains its data, instructions and a setup check, and does not depend on this website. From module 6 and for the capstone you will also use GitHub. If you want R on your own computer as well, the setup guide explains how to install it.
 
 ## Assessment

@@ -22,6 +22,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/e10-single-cell` on the course server, ready to run in Positron ([how](../e10-single-cell.qmd#in-positron)).
+
 ```{r}
 #| include: false
 suppressPackageStartupMessages({

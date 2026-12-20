@@ -45,6 +45,7 @@ jobs:
           python scripts/check_examples.py
           (cd examples/field-traits && Rscript --vanilla tests/check.R)
           python scripts/build_projects.py --target pages
+          python scripts/build_practice.py --verify
           quarto render website
           python scripts/check_site.py --site website/_site
       # Chromium only, to keep a deploy short. Both browsers run for every

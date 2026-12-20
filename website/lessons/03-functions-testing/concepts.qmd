@@ -17,6 +17,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/03-functions-testing` on the course server, ready to run in Positron ([how](../03-functions-testing.qmd#in-positron)).
+
 In modules 1 and 2 every line of code ran once, from top to bottom. Real analyses need more. They make decisions ("flag this sample if its reading is above the threshold"), repeat work ("do this for every gene"), and reuse rules ("use the same normalisation in every script"). This guide explains the three tools for that: **control flow** (`if`, loops), **functions**, and **iteration** with the apply family. It ends with the habit that makes all of them trustworthy: **testing** a function against answers you worked out independently. Allow about an hour.
 
 As before, each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. The code boxes share one R session; you can edit and rerun every box.

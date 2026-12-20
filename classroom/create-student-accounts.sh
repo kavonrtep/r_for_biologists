@@ -15,7 +15,9 @@
 #   3. installs the public key in the account's ~/.ssh/authorized_keys,
 #   4. writes Positron settings that point at the course R installations, and makes the
 #      account's terminals start with the r-course environment (via ~/.bashrc),
-#   5. writes OUTDIR/<name>.zip containing the private key, the connection details, the
+#   5. copies the practice folders into ~/practice, if install-practice.sh has installed
+#      them (course-practice all),
+#   6. writes OUTDIR/<name>.zip containing the private key, the connection details, the
 #      server's host key and the client setup scripts.
 # Passphrases are written to OUTDIR/passphrases.tsv (mode 600). Give each student the ZIP
 # and the passphrase through different channels.
@@ -159,6 +161,10 @@ EOF
     if ! grep -qsF "$shellrc" "$home/.bashrc"; then
       echo "[ -f $shellrc ] && . $shellrc" >> "$home/.bashrc"
       chown "$user:" "$home/.bashrc"
+    fi
+    # The practice folders (install-practice.sh), ready in ~/practice from the first login.
+    if [[ -x /usr/local/bin/course-practice && -d /srv/r-course/practice ]]; then
+      runuser -u "$user" -- env HOME="$home" /usr/local/bin/course-practice all --quiet
     fi
   fi
 

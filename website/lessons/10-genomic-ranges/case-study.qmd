@@ -25,6 +25,8 @@ resources:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/10-genomic-ranges` on the course server, ready to run in Positron ([how](../10-genomic-ranges.qmd#in-positron)).
+
 A colleague has run a ChIP-seq experiment for a transcription factor in the teaching genome and sent you the peak calls. The question is the one everybody asks first:
 
 > **Does this factor bind at promoters?**

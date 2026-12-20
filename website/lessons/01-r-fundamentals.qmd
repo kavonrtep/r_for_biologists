@@ -105,6 +105,10 @@ You need no previous programming experience. You can do the Concepts guide, the 
 | **In class** | Connect to the server, clone the assignment repository and open it in Positron (15 min). Discussion of the key ideas with the [slides](01-r-fundamentals/slides.qmd): predict and debug short examples (25 min). First practice exercises on your own (15 min). [Case study](01-r-fundamentals/case-study.qmd) in pairs (25 min). Discussion: why is a crossing an interval, and what does the missing reading change? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/growth-vectors.qmd) that you did not finish in class (about 15 min). Do the [assignment](01-r-fundamentals/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](01-r-fundamentals/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/01-r-fundamentals` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 1` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/01-r-fundamentals.zip).
+
 ## A first look
 
 The whole module builds towards a few lines like these. By the end of the Concepts guide you will be able to read every part of them, and to say what they leave out:

@@ -111,6 +111,10 @@ You need [module 6](06-reproducible-projects.qmd) and your personal e-INFRA API 
 | **After class** | Finish the **core** [practice exercises](../exercises/agent-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](07-agentic-development/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](07-agentic-development/summary.qmd). The other exercises, the live run of the case study and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Put the raw data in `data/raw/`, or commit a [retrieval record](../capstone/index.qmd#where-the-data-come-from) instead, with source, version, terms and checksum. Write one [failing test](../capstone/index.qmd#write-a-specification-you-can-check) of the result you worked out by hand. Push before the week 8 class. | 2 hours (from the capstone allowance, not the weekly 3 hours) |
 
+## In Positron
+
+Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/07-agentic-development` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 7` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/07-agentic-development.zip).
+
 ## A first look
 
 The module is built around one habit: before any code exists, write down what the right answer is for an input small enough to check by hand. Then any implementation, yours or an agent's, can be tested against it.

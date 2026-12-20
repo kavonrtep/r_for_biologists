@@ -28,6 +28,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/04-data-wrangling` on the course server, ready to run in Positron ([how](../04-data-wrangling.qmd#in-positron)).
+
 This case study turns three small tables, the way they come from a genotyping lab and a genome browser, into one tidy table and a comparison of alleles. Most of the work is not the comparison. It is making sure that every genotype call is attached to the right accession and the right SNP, exactly once. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before looking. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ## The question

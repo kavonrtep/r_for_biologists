@@ -22,6 +22,8 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
+[In Positron]{.part-tag} This page's code is `concepts.R` in `~/practice/12-shiny` on the course server, ready to run in Positron ([how](../12-shiny.qmd#in-positron)).
+
 In [module 8](../08-statistics-reporting.qmd) you explored 1,980 cells from an Arabidopsis root tip with code: you picked a marker gene, typed its ID, ran the script and looked at the result. A **Shiny app** puts that loop behind a few controls. A colleague who does not write R chooses a gene from a list, ticks the lineages they care about, moves a slider for the mitochondrial filter, and sees the map and the table change. This module builds such an explorer.
 
 An app is easy to make and easy to get wrong in a way nobody notices. It shows a number, and the number looks plausible. The question this module keeps asking is: **how do you know the number is right, and that every output on the screen shows the same selection of cells?** The answer is mostly not about Shiny. It is the habits of the last eleven modules: align data by identifier, keep the calculation in tested functions, and check a result against a value worked out by hand. Allow about an hour.
