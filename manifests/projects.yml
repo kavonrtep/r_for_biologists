@@ -1,6 +1,6 @@
 projects:
   - id: bacterial-growth
-    version: 0.1.1
+    version: 0.1.2
     files:
       - README.md
       - TASKS.md
@@ -68,7 +68,7 @@ projects:
       - summary.csv
       - scripts/check_setup.R
   - id: root-cells
-    version: 0.1.1
+    version: 0.1.2
     files:
       - README.md
       - TASKS.md
@@ -80,7 +80,7 @@ projects:
       - data/root_genes.csv
       - scripts/check_setup.R
   - id: guide-design
-    version: 0.1.1
+    version: 0.1.2
     files:
       - README.md
       - TASKS.md
@@ -146,7 +146,7 @@ projects:
       - tests/test_fold_change.R
       - scripts/check_setup.R
   - id: crispr-editing
-    version: 0.2.0
+    version: 0.2.1
     files:
       - README.md
       - TASKS.md
