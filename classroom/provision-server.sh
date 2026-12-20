@@ -8,8 +8,9 @@
 # rebuilding the R environments.
 #
 # Steps, each safe to repeat:
-#   1. apt: upgrade all packages; install git, curl, ca-certificates, unzip, zip, at, tmux
-#      and acl
+#   1. apt: upgrade all packages; install git, curl, ca-certificates, unzip, zip, at, tmux,
+#      acl and locales, and generate the UTF-8 locales SSH clients send (en_US, en_GB,
+#      cs_CZ, sk_SK)
 #      (at schedules the deadline record of collect-assignment.sh; tmux keeps a terminal
 #      session alive after a disconnection; acl gives the instructor access to pushes); remove Docker, which
 #      the course does not use (it was found on the first server, origin unknown);
@@ -38,7 +39,16 @@ step "1. System packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get -y -qq -o Dpkg::Options::=--force-confold full-upgrade
-apt-get install -y -qq git curl ca-certificates unzip zip at tmux acl
+apt-get install -y -qq git curl ca-certificates unzip zip at tmux acl locales
+# SSH clients (Positron, macOS Terminal) send the laptop's LANG and LC_*, and sshd accepts
+# them. A locale the server has not generated gives "setlocale: cannot change locale"
+# warnings in every shell and makes R fall back to C. Generate the ones students use.
+for loc in en_US.UTF-8 en_GB.UTF-8 cs_CZ.UTF-8 sk_SK.UTF-8; do
+  sed -i "s/^# *\(${loc} UTF-8\)/\1/" /etc/locale.gen
+  grep -q "^${loc} UTF-8" /etc/locale.gen || echo "${loc} UTF-8" >> /etc/locale.gen
+done
+locale-gen >/dev/null
+locale -a | grep -iE '^(en_us|en_gb|cs_cz|sk_sk)\.utf-?8$'
 installed=$(dpkg-query -W -f='${binary:Package} ${db:Status-Status}\n' $UNUSED 2>/dev/null | awk '$2=="installed"{print $1}' || true)
 if [[ -n "$installed" ]]; then
   echo "removing unused packages: $installed"
