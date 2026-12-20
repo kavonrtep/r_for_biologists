@@ -38,7 +38,7 @@ Every concept of the inventory row (`SingleCellExperiment` structure; QC metrics
 
 1. **Data.** The case study uses Shahan et al. (2022) rather than more of the Oliva and Lister atlas. *Answered 20 December 2026: acceptable.*
 2. **Labels.** Course-made labels by correlation with the root-tip subset, rather than the authors' annotation. *Answered 20 December 2026: acceptable.*
-3. **Server.** Install `sparseMatrixStats` on the server (`install-course-environments.sh`, then export the lock), before students use E10 or module 8's scran steps.
+3. **Server.** `sparseMatrixStats` installed on the server on 20 December 2026 (server log).
 4. No slides (as in E1–E4).
 
 ## Checks
