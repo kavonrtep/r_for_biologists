@@ -56,7 +56,7 @@ tmp=$(mktemp -d); chmod 755 "$tmp"; printf '%s\n%s\n' "$A" "$B" > "$tmp/students
 check "record the hand-in at the cutoff" as "$STAFF" "$REPO/classroom/collect-assignment.sh 01-growth $tmp/students.txt --record /tmp/journey-record-$$.tsv"
 check "the record has the student's push" grep -q "$(as "$A" 'git -C ~/01-growth rev-parse HEAD' 2>/dev/null)" "/tmp/journey-record-$$.tsv"
 check "export the recorded commit for marking" as "$STAFF" "$REPO/classroom/collect-assignment.sh 01-growth $tmp/students.txt --accepted /tmp/journey-record-$$.tsv --export /tmp/journey-export-$$ && test -s /tmp/journey-export-$$/$A/interpretation.md"
-check "push feedback to the student's repository" as "$STAFF" "rm -rf /tmp/journey-fb-$$ && git clone -q $GIT/$A/01-growth.git /tmp/journey-fb-$$ && cd /tmp/journey-fb-$$ && echo 'Good start.' > FEEDBACK.md && git add FEEDBACK.md && git -c user.name=Instructor -c user.email=staff@invalid commit -qm 'Feedback' && git push -q"
+check "push feedback to the student's repository" as "$STAFF" "rm -rf /tmp/journey-fb-$$ && git clone -q $GIT/$A/01-growth.git /tmp/journey-fb-$$ && cd /tmp/journey-fb-$$ && echo Good start, \$(date +%s). > FEEDBACK.md && git add FEEDBACK.md && git -c user.name=Instructor -c user.email=staff@invalid commit -qm 'Feedback' && git push -q"
 check "the student pulls the feedback" as "$A" 'cd ~/01-growth && git pull -q && test -s FEEDBACK.md'
 rm -rf "$tmp" /tmp/journey-record-$$.tsv /tmp/journey-export-$$ /tmp/journey-fb-$$
 
