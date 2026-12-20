@@ -31,7 +31,7 @@ cd ~/07-crispr-editing
 Rscript --vanilla scripts/check_setup.R
 ```
 
-If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/07-crispr-editing.git ~/07-crispr-editing` (replace `ACCOUNT` with your account name).
+If the folder is missing, clone it first: `git clone /srv/r-course/git/$USER/07-crispr-editing.git ~/07-crispr-editing`.
 
 Look for "The data are present: 12 samples, 2 lanes each, 4 guides." Read `README.md`, `TASKS.md` and `data/README.md`, and look at both data files. Check that OpenCode starts in this folder (`opencode`, then quit); if it reports a problem with `~/.e-infra-key`, see the [setup page](../../setup/index.qmd).
 

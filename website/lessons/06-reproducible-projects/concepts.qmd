@@ -427,7 +427,7 @@ If the file is committed: `git restore data/raw/genes.tsv`. `git diff` first sho
 
 [Read]{.level-r}
 
-A repository can be copied. A *remote* is another copy that yours knows about, usually called `origin`: on the course server, your assignment repositories at `/srv/r-course/git/ACCOUNT/`; for your own projects, a repository on GitHub.
+A repository can be copied. A *remote* is another copy that yours knows about, usually called `origin`: on the course server, your assignment repositories at `/srv/r-course/git/$USER/` (`$USER` is your account name, which the shell fills in); for your own projects, a repository on GitHub.
 
 | Command | What it does |
 |---|---|

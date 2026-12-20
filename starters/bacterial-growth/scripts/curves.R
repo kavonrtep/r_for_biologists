@@ -6,6 +6,10 @@
 # R and run the whole script from the top (or Rscript --vanilla scripts/curves.R in
 # a terminal): it must recreate growth.png and print the same times.
 
+if (!file.exists("data/growth.tsv")) {
+  stop("R cannot see data/growth.tsv from ", getwd(), ". Open the 01-growth folder ",
+       "itself in Positron (File > Open Folder), then run the script again.")
+}
 growth <- read.delim("data/growth.tsv")
 minutes_a <- growth$minutes[growth$replicate == "A"]
 od_a      <- growth$od600[growth$replicate == "A"]

@@ -97,11 +97,11 @@ The server has two course environments. An environment is a folder containing a 
 
 In the remote window, open the interpreter menu at the top right and choose the R whose path contains `envs/r-course`. Choose `envs/r-course-bioc` when you work on modules 9 and 10. In a server terminal, `r-course` is active from the start; run `conda activate r-course-bioc` to switch.
 
-Tell Git who you are. Run this once in a server terminal. Git records this name and email with each commit you make.
+Git records a name and an e-mail with each commit you make. Your account already has them: your name, and your account name at the server. You can see them, or change them, in a server terminal:
 
 ```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@example.org"
+git config --global user.name                       # shows the name
+git config --global user.name "Your Preferred Name" # changes it
 ```
 
 ## Create a GitHub account {#github}
@@ -221,7 +221,8 @@ unzip bacterial-growth-0.1.3.zip
 | The terminal reports `Rscript: command not found` | Run `conda activate r-course` in that terminal. |
 | `opencode` stops with `bad file reference` and `.e-infra-key does not exist` | Your API key file is missing on the server. Save it as described in [Register for the course AI service](#ai-service). |
 | A package loads in the terminal but not in Positron, or the reverse | Run `R.home()` and `.libPaths()` in both sessions. If they differ, select the `r-course` interpreter in Positron. [More on library paths](../reference/r-workflow.qmd) |
-| A file cannot be found | Run `getwd()`. Open the project folder itself in Positron, not a folder above it. |
+| `cannot open file 'data/…': No such file or directory` | Positron has a folder above the project open, so R looks for `data/` in the wrong place. Run `getwd()`: it must end with the project's name, such as `01-growth`. Open the project folder itself with **File → Open Folder**. |
+| `install.packages()` asks about a "personal library", or fails with "not writable" | The course packages are already installed in the shared environment, and students cannot change it. Check first that you selected the right R (`r-course-bioc` for modules 9 and 10 and the extensions); `library(pkg)` then works. If a package is really missing, ask the instructor instead of installing it, so that everyone keeps the same versions. If a coding agent proposes to install a package, refuse and ask. |
 
 ## Install R on your own computer (optional) {#local}
 

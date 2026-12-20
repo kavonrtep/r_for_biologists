@@ -39,7 +39,7 @@ cd ~/09-guide-design
 Rscript --vanilla scripts/check_setup.R
 ```
 
-If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/09-guide-design.git ~/09-guide-design` (replace `ACCOUNT` with your account name).
+If the folder is missing, clone it first: `git clone /srv/r-course/git/$USER/09-guide-design.git ~/09-guide-design`.
 
 Look for "The data are present: PDS3_sim 3000 bp, CDS 801-2000, background 120000 bp." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. The Bioconductor environment must be active, or `library(Biostrings)` fails.
 

@@ -15,13 +15,7 @@ In this assignment you repeat the reasoning of the [case study](case-study.qmd) 
 
 ## Set up your assignment repository
 
-::: {.callout-note}
-## Demonstrated in the first class
-
-The instructor shows these steps in the first class. Detailed written instructions will be added here.
-:::
-
-Each assignment has its own Git repository on the course server, already containing the starter files. Only you and the instructor can see it. In outline:
+Each assignment has its own Git repository on the course server, already containing the starter files. Only you and the instructor can see it. The instructor also shows these steps in the first class.
 
 1. In Positron, [connect to the course server](../../setup/index.qmd#connect).
 2. Your repository is already copied (*cloned*) into your home folder as `~/01-growth`. Open that folder in Positron with **File → Open Folder**, and read `README.md`, `TASKS.md` and `data/README.md`.
@@ -87,7 +81,7 @@ You may ask an assistant in tutor mode to question your reasoning or to explain 
 
 `git log --oneline` should show at least two commits: the starter commit and yours. A **commit** is a snapshot of your files that you can return to; **pushing** copies your commits to the assignment repository, where the instructor can see them. Module 6 explains Git in detail. The instructor's feedback arrives as a commit in the same repository: run `git pull` to get it.
 
-If `~/01-growth` is missing (for example, you deleted it), clone it again in a server terminal, replacing `ACCOUNT` with your account name: `git clone /srv/r-course/git/ACCOUNT/01-growth.git ~/01-growth`.
+If `~/01-growth` is missing (for example, you deleted it), clone it again in a server terminal: `git clone /srv/r-course/git/$USER/01-growth.git ~/01-growth`.
 
 ## Success criteria
 

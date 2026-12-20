@@ -24,7 +24,7 @@ conda activate r-course
 Rscript --vanilla scripts/check_setup.R
 ```
 
-If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/12-cell-explorer.git ~/12-cell-explorer` (replace `ACCOUNT` with your account name).
+If the folder is missing, clone it first: `git clone /srv/r-course/git/$USER/12-cell-explorer.git ~/12-cell-explorer`.
 
 Look for "The data are present: 1583 genes, 1980 cells." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. Open the folder in Positron, start R in it, and run the app:
 

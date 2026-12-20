@@ -43,7 +43,7 @@ cd ~/10-variant-annotation
 Rscript --vanilla scripts/check_setup.R
 ```
 
-If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/10-variant-annotation.git ~/10-variant-annotation` (replace `ACCOUNT` with your account name).
+If the folder is missing, clone it first: `git clone /srv/r-course/git/$USER/10-variant-annotation.git ~/10-variant-annotation`.
 
 Look for "The data are present: 5 chromosomes, 700,000 bp, 197 genes, 38 calls, 3 candidates." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. The Bioconductor environment must be active, or `library(GenomicRanges)` fails.
 

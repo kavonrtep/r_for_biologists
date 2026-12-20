@@ -90,8 +90,8 @@ Render it with `quarto render report.qmd` and read the result. The report descri
 Write `README.md`: what the project is, the folder layout, the software needed, and the exact commands, in order, that rebuild the results and the report, with the numbers to expect. Commit and push. Then clone your own repository into a new folder and follow your README there, literally:
 
 ```bash
-git clone /srv/r-course/git/ACCOUNT/06-plastid-ddpcr.git /tmp/ACCOUNT-check
-cd /tmp/ACCOUNT-check
+git clone /srv/r-course/git/$USER/06-plastid-ddpcr.git /tmp/$USER-check
+cd /tmp/$USER-check
 ```
 
 Note in `notes.md` whether everything worked the first time, and what you had to fix. Fix the README or the code in your working copy (not in the check folder), commit, push, and delete the check folder.

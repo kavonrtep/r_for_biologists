@@ -36,7 +36,7 @@ cd ~/11-contig-stats
 Rscript --vanilla scripts/check_setup.R
 ```
 
-If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/11-contig-stats.git ~/11-contig-stats` (replace `ACCOUNT` with your account name).
+If the folder is missing, clone it first: `git clone /srv/r-course/git/$USER/11-contig-stats.git ~/11-contig-stats`.
 
 Look for "The data are present: 4 assemblies, 141 records, 745,570 bases." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`.
 
