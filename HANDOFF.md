@@ -14,7 +14,7 @@ Updated 20 December 2026. The current phase is M2R, content depth ([PRD section 
 
 One shared university OpenStack instance, reachable only over the university VPN. It is configured only from scripts in `classroom/` run from `/srv/r-course/course`, and every change is logged in the [server log](docs/server-log.md). Students connect with Positron Remote SSH and hand in through Git repositories on the server, then GitHub from module 6 ([decision 0003](docs/decisions/0003-assignment-hand-in.md)). OpenCode is the coding agent ([decision 0005](docs/decisions/0005-coding-agent.md)).
 
-Tested from the command line on 18 December: the student journey, hand-in, a load test with 20 students, per-user limits and OpenCode. Still to do: the Positron and Windows client tests, Shiny port forwarding on a student account, a snapshot restore, the backup server, assignment repositories for modules 9–12, phangorn, Gviz and trackViewer in `r-course-bioc` (already in `website/assets/environments/r-course-bioc.yml`), and the real student list (which also removes the test accounts and the instructor's e-INFRA key).
+Tested from the command line on 18 December: the student journey, hand-in, a load test with 20 students, per-user limits and OpenCode. On 20 December: assignment repositories for modules 9–12, phangorn, Gviz and trackViewer in `r-course-bioc`, and Shiny port forwarding (`classroom/tests/shiny-forward.sh`; other accounts can reach a running app on 127.0.0.1). Still to do, by the instructor: the Positron and Windows client tests, a snapshot restore, the backup server, and the real student list (which also removes the test accounts and the instructor's e-INFRA key).
 
 ## Decisions to revisit
 

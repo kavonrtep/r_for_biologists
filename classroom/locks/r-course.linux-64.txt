@@ -225,14 +225,14 @@ https://conda.anaconda.org/conda-forge/noarch/r-rematch2-2.1.2-r45hacb3a79_6.con
 https://conda.anaconda.org/conda-forge/noarch/r-rmarkdown-2.32-r45hacb3a79_1.conda#0f5bcbc1e5eba97210bad1c2092c10a3
 https://conda.anaconda.org/conda-forge/linux-64/r-roxygen2-8.1.0-r45h3697838_0.conda#06c754b60f1a800ae060e1c1e5be599a
 https://conda.anaconda.org/conda-forge/noarch/r-shiny-1.14.0-r45h9cad52b_1.conda#2cd229f88f0acc45da1e572c81453972
-https://conda.anaconda.org/conda-forge/noarch/r-usethis-3.2.1-r45hc72bb7e_1.conda#dcbfbae5c448a2e54f37457f16075468
+https://conda.anaconda.org/conda-forge/noarch/r-usethis-3.2.1-r45h9cad52b_2.conda#42347a09560c1d96138476e90c55408f
 https://conda.anaconda.org/conda-forge/linux-64/r-vroom-1.7.1-r45hfa9885e_1.conda#f0bf757c04a9a2fe7d728a30661ab1e5
 https://conda.anaconda.org/conda-forge/noarch/r-htmlwidgets-1.6.4-r45h785f33e_4.conda#6f767715f90e7caf17af72959bfcb11e
 https://conda.anaconda.org/conda-forge/noarch/r-miniui-0.1.2-r45hacb3a79_2.conda#6da469a2894ca3352abafb5eff77b9a7
 https://conda.anaconda.org/conda-forge/noarch/r-pak-0.11.2-r45hacb3a79_0.conda#bdea45b061e345c48c3db4cbd00ed975
 https://conda.anaconda.org/conda-forge/noarch/r-pkgdown-2.2.1-r45hc72bb7e_0.conda#132e89bb110b7e3b0d20fbfdfcf6a01f
 https://conda.anaconda.org/conda-forge/linux-64/r-readr-2.2.0-r45hfa9885e_1.conda#0b5dbffc35f673de7e9956034777827d
-https://conda.anaconda.org/conda-forge/linux-64/r-readxl-1.6.0-r45h305bd6a_0.conda#f245416eb42d7809737370d26c453a5e
+https://conda.anaconda.org/conda-forge/linux-64/r-readxl-1.6.0-r45h305bd6a_1.conda#93249dfacf61f634cb58048e5b389ba5
 https://conda.anaconda.org/conda-forge/linux-64/r-tidyr-1.3.2-r45hfa9885e_1.conda#23c5d5e7787f498a6a92777ee61c3f9b
 https://conda.anaconda.org/conda-forge/noarch/r-waldo-0.6.2-r45hacb3a79_2.conda#7179ec6fe023da3fd7638023dde7366c
 https://conda.anaconda.org/conda-forge/noarch/r-broom-1.0.13-r45hacb3a79_1.conda#8fdc1f74e93cf03da443bbc90d991f63

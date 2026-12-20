@@ -35,11 +35,11 @@ Then create the student accounts and assignment repositories as in [vps-requirem
 | Per-user limits | `/etc/systemd/system/user-.slice.d/50-r-course.conf`: MemoryMax 8G, CPUQuota 400%, TasksMax 1024, no swap; exempt: debian, petr | `set-user-limits.sh` (`provision-server.sh` step 3b) |
 | Docker | Removed 18 December 2026 (installed before the course setup, not by the instructor, never used) | `provision-server.sh` step 1 removes it |
 | Miniforge | 26.9.4-2 in `/opt/miniforge` (conda 26.9.4, mamba 2.9.0) | `install-course-environments.sh` |
-| R environments | `r-course` (236 packages), `r-course-bioc` (298 packages), as in `classroom/locks/` | `install-course-environments.sh` |
+| R environments | `r-course` (236 packages), `r-course-bioc` (344 packages, with phangorn, Gviz and trackViewer), as in `classroom/locks/` | `install-course-environments.sh` |
 | Quarto | 1.11.9 (Debian package) | `install-course-environments.sh --quarto 1.11.9` |
 | OpenCode | 1.19.6 in `/opt/opencode/1.19.6`, linked from `/usr/local/bin/opencode`; `/etc/opencode/opencode.json` | `install-opencode.sh` |
 | Accounts | `debian` (image default, sudo, fallback only); `petr` (instructor, sudo, staff group); test students `rtest01`-`rtest03` (list `/root/students-test.txt`, bundles in `/root/r-course-keys`); load-test accounts `rload01`-`rload20` (list `/root/load-test.txt`, keys without passphrase in `/root/r-course-test-keys`) | image; `add-staff-account.sh`; `create-student-accounts.sh` |
-| Assignment repositories | All eight modules for rtest01-rtest03 in `/srv/r-course/git/` | `create-assignment-repos.sh` |
+| Assignment repositories | Modules 01–12 for rtest01-rtest03 in `/srv/r-course/git/` (the extension assignments are not handed in) | `create-assignment-repos.sh` |
 | Staff group | `r-course-staff`: petr; sudo rule `/etc/sudoers.d/r-course-petr` | `add-staff-account.sh` |
 | Keys and bundles | `/root/r-course-keys/` (rtest01 bundle and passphrase) | `create-student-accounts.sh` |
 | Repository checkout | `/srv/r-course/course`; owned by root, so update it with `sudo git -C /srv/r-course/course pull` | `git clone` (first step of a rebuild) |
@@ -75,3 +75,11 @@ Times are UTC (the server clock). Entries before 18 December were reconstructed 
 - **16:59, Claude.** `git pull` (ead4feb); `provision-server.sh --system-only`: MaxStartups 100:30:300 (ssh reloaded), 2 maths threads per R process, per-user limits (then with MemoryHigh 6G). Load test again: 20 of 20, peak 17.4 GB, load 21, 24 s.
 - **17:00, Claude.** `tests/limit-test.sh /root/r-course-test-keys rload01 rload02`: the 12 GB R session hung at the 6 GB MemoryHigh (no swap) instead of stopping; stopped it by hand (`pkill -u rload01`). Removed MemoryHigh (default now off) and ran `set-user-limits.sh`. Test again: the 12 GB session is stopped at 8 GB within seconds, the other student's R is unaffected, and the student can start R again.
 - **17:04-17:09, Claude.** OpenCode terminal interface as rtest01 in tmux, in a clone of `07-crispr-editing`: asked before a shell command and before writing `scripts/hello.R` (change shown); refused to commit and push, citing the starter's AGENTS.md, also when told the instructor allowed it. Closed the session and deleted the clone.
+
+### 20 December 2026
+
+- **13:20, Claude.** `sudo git pull` in `/srv/r-course/course` (f1b1062). `create-assignment-repos.sh` for 09-guide-design, 10-variant-annotation, 11-contig-stats and 12-cell-explorer with `/root/students-test.txt` (12 repositories; rtest01-rtest03 now have all twelve modules).
+- **13:20, Claude.** `install-course-environments.sh --skip-system` (no Quarto change). `r-course-bioc` gained phangorn 2.12.1, Gviz 1.54.0 and trackViewer 1.46.0 for extension modules E2 and E3, with their dependencies (298 → 344 packages); `r-course` got two package rebuilds (usethis, readxl, same versions). Checked as rtest01: phangorn, Gviz, trackViewer, ggtree and DESeq2 load. Lock files exported to `classroom/locks/`. Log: `/tmp/env-update.log`.
+- **13:25, Claude.** New test `classroom/tests/shiny-forward.sh /root/r-course-test-keys rload01 rload02` (85e157e, fixed in three follow-up commits): the module 12 starter app, started with `shiny::runApp()` in rload01's SSH session, opens through an `ssh -L` forward, including Shiny's JavaScript. Finding: an app listens on 127.0.0.1, so another account on the server (rload02) can open it too. Acceptable for course apps on synthetic and public data; students should not put private data in an app on the server.
+- **13:25, Claude.** `tests/student-journey.sh rtest02 rtest03 petr`: all checks passed. Its feedback step failed once on rerun (the same text was already committed); it now writes a unique line (32775fb).
+
