@@ -695,9 +695,10 @@ def check_browser(engine, base):
     browser.close()
 
 
-def check_browsers(base):
+def check_browsers(base, engines=("chromium", "firefox")):
     with sync_playwright() as pw:
-        for engine in (pw.chromium, pw.firefox):
+        for name in engines:
+            engine = getattr(pw, name)
             check_browser(engine, base)
             print(f"{engine.name}: verified student journey at {base}", flush=True)
 
@@ -705,9 +706,12 @@ def check_browsers(base):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", help="Test a published site instead of the local render")
+    parser.add_argument("--engine", choices=["chromium", "firefox", "both"], default="both",
+                        help="Browser to run the journey in (default: both, one after the other)")
     args = parser.parse_args()
+    engines = ("chromium", "firefox") if args.engine == "both" else (args.engine,)
     if args.base_url:
-        check_browsers(args.base_url.rstrip("/") + "/")
+        check_browsers(args.base_url.rstrip("/") + "/", engines)
         raise SystemExit(0)
 
     with tempfile.TemporaryDirectory() as root:
@@ -716,5 +720,5 @@ if __name__ == "__main__":
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             Thread(target=server.serve_forever, daemon=True).start()
             base = f"http://127.0.0.1:{server.server_port}/r_for_biologists/"
-            check_browsers(base)
+            check_browsers(base, engines)
             server.shutdown()

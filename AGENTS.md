@@ -13,6 +13,7 @@ Follow the build contract in section 12.4. Run these commands from the repositor
 1. `scripts/check_all.sh` takes a few seconds. It lints the sources (`scripts/lint_content.py`), validates metadata, checks every exercise's hidden solution against its check (`scripts/check_exercises.py`), and runs the R examples.
 2. `scripts/check_all.sh full` also packages the starters, renders the site, and checks links, anchors, archives and slide overflow.
 3. `scripts/check_all.sh browser` also runs the student-journey browser test. Run `scripts/setup_test_env.sh` once to create `.venv-test`.
+   Add `--engine chromium` while working; run both browsers (the default) before publishing. Add `--resume` to skip every step that already passed on the same inputs: after a fix, only the steps that depend on the changed files run again, and if only page text changed, only those pages are rendered. Step state is kept in `.check-state/`; the site renders with Quarto's freeze (`website/_freeze/`), which is discarded when data or settings under `website/` change.
 4. Use `quarto preview website` to inspect lessons while editing. Use `.venv-test/bin/python tests/screenshot.py` to capture rendered sections or slides for review.
 5. Run `scripts/publish.sh [site paths]` to push `main`, run the Pages deploy, and check the published pages.
 

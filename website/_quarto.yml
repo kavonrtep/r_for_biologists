@@ -1,3 +1,9 @@
+# Reuse each page's R output until the page changes (website/_freeze/, not in
+# git). scripts/check_all.sh discards it when data or settings change; CI has
+# no freeze directory and always runs everything.
+execute:
+  freeze: auto
+
 project:
   type: website
   output-dir: _site

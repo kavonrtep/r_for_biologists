@@ -61,7 +61,8 @@ The canonical example is module 02: `website/lessons/02-data-structures.qmd` and
 - After edits a hook lints each page automatically; fix what it reports.
 - While writing: `scripts/check_all.sh` (seconds: lint, metadata, exercise solutions, R examples).
 - Before committing a part: `scripts/check_all.sh full` (render, site links, slide overflow).
-- Before publishing: `scripts/check_all.sh browser` (adds the 3-4 minute student journey in Chromium and Firefox).
+- Before publishing: `scripts/check_all.sh browser` (adds the student journey, about 6 minutes per browser, in Chromium and Firefox).
+- After fixing a failure, add `--resume`: steps whose inputs did not change are skipped, and a text-only page edit renders only that page. While iterating, `--engine chromium` halves the browser step.
 - Visual review: `.venv-test/bin/python tests/screenshot.py OUTDIR lessons/NN-topic/case-study.html#section-id lessons/NN-topic/slides.html@5`, then Read the PNGs.
 - Check that every number quoted in prose matches the R output.
 

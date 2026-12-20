@@ -11,3 +11,5 @@ website/_extensions/r-wasm/
 .playwright-mcp/
 .venv-test/
 .conda-bioc/
+website/_freeze/
+.check-state/
