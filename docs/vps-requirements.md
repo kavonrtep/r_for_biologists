@@ -47,10 +47,11 @@ Run these steps as root from the checkout in `/srv/r-course/course`. Steps 1, 2 
    ./classroom/create-student-accounts.sh --host SERVER-NAME students.txt /root/r-course-keys
    ```
 
-   For each student it creates a locked-password account with a private home, an ed25519 key pair with a random passphrase, the `authorized_keys` entry, and Positron settings that list the two course R installations. It writes one ZIP per student and `passphrases.tsv`. Each ZIP contains the private key, `connection.txt`, the server's host key, the client setup scripts and a README. Run it again with new names to add students. Use `--force` to issue a new key for a student who lost theirs; the old key stops working and keys the student added themselves are kept.
+   For each student it creates a locked-password account with a private home, an ed25519 key pair with a random passphrase, the `authorized_keys` entry, Positron settings that list the two course R installations, a Git name and e-mail (so that the first commit works), and, once step 4b has run, the practice folders in `~/practice`. It writes one ZIP per student and `passphrases.tsv`. Each ZIP contains the private key, `connection.txt`, the server's host key, the client setup scripts and a README. Run it again with new names to add students. Use `--force` to issue a new key for a student who lost theirs; the old key stops working and keys the student added themselves are kept.
 4. **Coding agent.** Run `./classroom/install-opencode.sh`. It installs one pinned OpenCode release for all users (1.19.6, the SHA-256 is checked against the digest in the script; the release binaries are on GitHub under `anomalyco/opencode`, formerly `sst/opencode`) and the course configuration as `/etc/opencode/opencode.json`.
 
    OpenCode reads `/etc/opencode/opencode.json` for every user without further setup. Until a student has saved `~/.e-infra-key`, `opencode` refuses to start with "bad file reference". It defines the e-INFRA provider with CERIT's model aliases (`coder` by default), reads each student's key from `~/.e-infra-key`, and sets the permission rules that module 7 teaches: ask before edits and commands, allow read-only Git, refuse commits, pushes, recursive deletes and reading keys; the Plan agent cannot edit. Turn off automatic updates; recheck the model names in the [CERIT list](https://docs.cerit.io/en/docs/ai-as-a-service/llm-models) each term.
+   **4b. Practice folders.** Run `./classroom/install-practice.sh` before creating the accounts. It downloads the practice ZIPs of the published website (each module's Concepts guide, case study and practice page as R scripts with their data), unpacks them into `/srv/r-course/practice`, and installs the student command `course-practice`. Rerun it after each website publish with the student list, `./classroom/install-practice.sh /root/students.txt`, to bring every student's `~/practice` up to date: files a student has not changed are replaced, a changed file is kept and the new version saved next to it as `NAME.new.R`. `--modules 03,e10` limits the update.
 5. **Instructor accounts.** For each instructor, copy their SSH public key to the server and run `./classroom/add-staff-account.sh --sudo --name "Full Name" ACCOUNT KEY.pub`. The account logs in with that key only, belongs to `r-course-staff` and, with `--sudo`, may use `sudo` without a password. Leave the image's default user only as a fallback login.
 6. **Distribute.** Send each ZIP through a university channel that reaches only that student, for example the LMS or university email. Give the passphrase separately, in class or on paper. Keep `/root/r-course-keys` on the server only, or delete it once the class has connected.
 6. **Check one account** before the class, from a Windows computer in the classroom and from a Linux computer, by following the student steps on the [setup page](../website/setup/index.qmd).
@@ -66,8 +67,8 @@ Each assignment is handed in through a private Git repository per student on the
    sudo ./classroom/create-assignment-repos.sh 01-growth starters/bacterial-growth students.txt
    ```
 
-   This creates `/srv/r-course/git/<account>/01-growth.git` with the starter as its first commit. Existing repositories are left unchanged, so you can rerun it after adding a student.
-3. Students clone it in a server terminal: `git clone /srv/r-course/git/ACCOUNT/01-growth.git ~/01-growth`, work, commit and `git push`.
+   This creates `/srv/r-course/git/<account>/01-growth.git` with the starter as its first commit, and clones it into the student's home as `~/01-growth`, so that students only open the folder in Positron. Existing repositories and folders are left unchanged, so you can rerun it after adding a student (`--no-clone` skips the clone).
+3. Students open `~/01-growth`, work, commit and `git push`. A student who deleted the folder clones it again: `git clone /srv/r-course/git/ACCOUNT/01-growth.git ~/01-growth`.
 4. At the deadline, record what each student has pushed. Commit times come from the student's computer and do not show when a push arrived, so the record made at the cutoff is the evidence. Run it by hand, or schedule it with `at`:
 
    ```bash
@@ -93,11 +94,12 @@ The server was tested with test accounts on 18 December 2026 ([server log](serve
 cd /srv/r-course/course && sudo git pull
 sudo ./classroom/remove-accounts.sh /root/load-test.txt          # the 20 load-test accounts
 sudo ./classroom/remove-accounts.sh /root/students-test.txt      # rtest01-03, with the e-INFRA key
+sudo ./classroom/install-practice.sh                            # practice folders and course-practice
 sudo ./classroom/create-student-accounts.sh --host SERVER-NAME /root/students.txt /root/r-course-keys
 sudo ./classroom/create-assignment-repos.sh 01-growth starters/bacterial-growth /root/students.txt
 ```
 
-Then send the ZIPs and passphrases (step 6 of [Prepare the server](#prepare-the-server)), create each later module's repositories in the week before its class, and record every step in the server log. Keep one test account (for example `rtest01`) if you want to try the student steps yourself during the term; it needs its own repositories.
+Then send the ZIPs and passphrases (step 6 of [Prepare the server](#prepare-the-server)), create each later module's repositories in the week before its class, rerun `install-practice.sh /root/students.txt` after each website publish, and record every step in the server log. Keep one test account (for example `rtest01`) if you want to try the student steps yourself during the term; it needs its own repositories.
 
 ## Per-user limits
 

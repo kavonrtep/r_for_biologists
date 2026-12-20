@@ -56,7 +56,7 @@ Four bars, tiny error bars. How many **nuclei**, and how many **seedlings**, are
 
 ## Plan for today
 
-1. Clone the `05-nanopore-run` repository; questions on module 4 (10 min)
+1. Open the `05-nanopore-run` folder in Positron (it is already in your home); questions on module 4 (10 min)
 2. Key ideas: predict, then run (30 min)
 3. Practice exercises (15 min)
 4. Case study in pairs: does *atm* block the DNA-damage signal? (25 min)

@@ -33,7 +33,7 @@ By the end: say *when* — and *how precisely the data can say so*.
 
 ## Plan for today
 
-1. Connect to the server, clone the assignment repository (15 min)
+1. Connect to the server, open the assignment folder `01-growth` (15 min)
 2. Key ideas: predict, then run (25 min)
 3. Practice exercises (15 min)
 4. Case study in pairs (25 min)

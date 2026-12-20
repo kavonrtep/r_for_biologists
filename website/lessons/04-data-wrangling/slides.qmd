@@ -47,7 +47,7 @@ What is **one row** of this table? By the end: one row per plant and day, joined
 
 ## Plan for today
 
-1. Clone the `04-cold-expression` repository; questions on module 3 (10 min)
+1. Open the `04-cold-expression` folder in Positron (it is already in your home); questions on module 3 (10 min)
 2. Key ideas: predict, then run (30 min)
 3. Practice exercises (15 min)
 4. Case study in pairs: which SNP goes with low expression of *CYPT*? (25 min)

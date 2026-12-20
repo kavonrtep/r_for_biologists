@@ -72,7 +72,7 @@ Two simulated genomes, one method, two different shapes.
 
 ## Plan for today
 
-1. Clone the `09-guide-design` repository; questions on module 8 (10 min)
+1. Open the `09-guide-design` folder in Positron (it is already in your home); questions on module 8 (10 min)
 2. Key ideas: predict, then run (35 min)
 3. Practice exercises (15 min)
 4. Case study in pairs: GC content around the TSS (20 min)

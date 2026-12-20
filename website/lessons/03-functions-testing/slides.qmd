@@ -33,7 +33,7 @@ Kept or not? By the end: write the rule once, **test it at its boundary**, and r
 
 ## Plan for today
 
-1. Clone the `03-cpg-islands` repository; questions on module 2 (10 min)
+1. Open the `03-cpg-islands` folder in Positron (it is already in your home); questions on module 2 (10 min)
 2. Key ideas: predict, then run (30 min)
 3. Practice exercises (15 min)
 4. Case study in pairs: which genes respond to salt? (25 min)

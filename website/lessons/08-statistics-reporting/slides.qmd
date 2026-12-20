@@ -67,7 +67,7 @@ Left: is heat significant? Right: is PC1 the heat response?
 
 ## Plan for today
 
-1. Clone the `08-root-cells` repository; questions on module 7 (10 min)
+1. Open the `08-root-cells` folder in Positron (it is already in your home); questions on module 7 (10 min)
 2. Key ideas: predict, then run (35 min)
 3. Practice exercises (15 min)
 4. Case study in pairs: which genes respond to heat? (20 min)

@@ -47,7 +47,7 @@ The parent and three EMS lines, 22 variants. Which files, commands and software 
 
 ## Plan for today
 
-1. Clone the `06-plastid-ddpcr` repository; questions on module 5 (10 min)
+1. Open the `06-plastid-ddpcr` folder in Positron (it is already in your home); questions on module 5 (10 min)
 2. Key ideas: the shell, paths, Git, reports; predict, then try (30 min)
 3. Practice exercises (15 min)
 4. Case study in pairs, in the terminal: rebuild the variant report from a fresh copy (25 min)

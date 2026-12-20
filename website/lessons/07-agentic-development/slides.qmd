@@ -57,7 +57,7 @@ Same data, same plants. The code on the left ran without an error.
 
 ## Plan for today
 
-1. Clone the `07-crispr-editing` repository; check that OpenCode starts; questions on module 6 (10 min)
+1. Open the `07-crispr-editing` folder in Positron (it is already in your home); check that OpenCode starts; questions on module 6 (10 min)
 2. Key ideas: how agents work, plans, tests, review, safety; predict, then discuss (30 min)
 3. Practice exercises (15 min)
 4. Case study in pairs: check an agent's qPCR analysis (25 min)

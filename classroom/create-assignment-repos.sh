@@ -15,22 +15,26 @@
 # own group, because Linux drops the set-group-ID bit when someone outside the staff group
 # changes a directory's mode, and the instructor can no longer read them (found by
 # classroom/tests/student-journey.sh). Needs the acl package (provision-server.sh).
-# Students then run:
+# It also clones each repository into the student's home as ~/<ASSIGNMENT>, so that the
+# student only opens that folder in Positron and hands in with `git push`. A folder that
+# already exists is left alone. Existing repositories are left unchanged. A student whose
+# folder is missing can clone it:
 #   git clone GIT_ROOT/<student>/<ASSIGNMENT>.git ~/<ASSIGNMENT>
-# and hand in with `git push`. Existing repositories are left unchanged.
 #
 # Options:
 #   --repair         Reset the owners, modes and ACLs of existing repositories instead of
 #                    skipping them.
 #   --git-root DIR   Where repositories live (default /srv/r-course/git).
 #   --staff GROUP    Group of instructors (default r-course-staff; created if missing).
-#   --no-chown       Do not change owners (testing as an ordinary user).
+#   --no-chown       Do not change owners (testing as an ordinary user); implies --no-clone.
+#   --no-clone       Do not clone the repositories into the students' homes.
 set -euo pipefail
 
 GIT_ROOT=/srv/r-course/git
 STAFF=r-course-staff
 CHOWN=1
 REPAIR=0
+CLONE=1
 die() { echo "error: $*" >&2; exit 1; }
 
 while [[ $# -gt 0 ]]; do
@@ -39,6 +43,7 @@ while [[ $# -gt 0 ]]; do
     --staff) STAFF=$2; shift 2 ;;
     --no-chown) CHOWN=0; shift ;;
     --repair) REPAIR=1; shift ;;
+    --no-clone) CLONE=0; shift ;;
     -h|--help) sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 0 ;;
     -*) die "unknown option $1" ;;
     *) break ;;
@@ -65,6 +70,16 @@ set_access() {
   find "$repo" -type d -exec setfacl -d -m "u:$user:rwX,g:$STAFF:rwX,o::-" {} +
 }
 
+[[ $CHOWN -eq 1 ]] || CLONE=0
+clone_home() {   # clone the repository into the student's home, as the student
+  local user=$1 repo=$2 home
+  [[ $CLONE -eq 1 ]] || return 0
+  home=$(getent passwd "$user" | cut -d: -f6)
+  if [[ -e "$home/$ASSIGNMENT" ]]; then echo "  ~$user/$ASSIGNMENT exists, left alone"; return 0; fi
+  runuser -u "$user" -- env HOME="$home" git clone --quiet "$repo" "$home/$ASSIGNMENT" &&
+    echo "  cloned into ~$user/$ASSIGNMENT"
+}
+
 mkdir -p "$GIT_ROOT"
 chmod 755 "$GIT_ROOT"
 seed=$(mktemp -d)
@@ -83,6 +98,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
     else
       echo "skip $user: $repo exists"
     fi
+    clone_home "$user" "$repo"
     continue
   fi
   mkdir -p "$GIT_ROOT/$user"
@@ -101,6 +117,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
     set_access "$user" "$repo"
   fi
   echo "created $repo"
+  clone_home "$user" "$repo"
   count=$((count + 1))
 done < "$STUDENTS"
 echo "$count repositories created for $ASSIGNMENT."
