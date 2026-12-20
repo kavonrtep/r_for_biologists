@@ -424,6 +424,35 @@ Extension modules follow the same contract as core modules, but they are self-pa
 | E8 `large-data` | Memory, profiling, data.table vs dplyr, Arrow and DuckDB for larger-than-memory data | — |
 | E9 `advanced-shiny` | Shiny modules, `bindCache`, testing with shinytest2, Shinylive export | — |
 
+### E1 · Differential expression with DESeq2
+
+Written 20 December 2026 ([review note](reviews/module-e1.md)). DESeq2 does not run in webR (its dependency `locfit` has no WebAssembly build), so the Concepts guide pairs browser examples in base R with DESeq2 code evaluated at render time.
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| From reads to a count matrix (QC, alignment, counting, tximport) | A | ✓ | L06 | |
+| Why raw counts; library size and composition | R | ✓ | L06 | |
+| Aligning the sample sheet with the count columns; DESeq2's row-name check | W | ✓ | L06 | The case study's misaligned sheet gives 50 genes, 49 false |
+| Size factors by the median of ratios | R | ✓ | L06 | Computed by hand in webR, equal to DESeq2's |
+| Poisson, negative binomial, dispersion and its shrinkage | R | ✓ | — | |
+| `DESeqDataSetFromMatrix()` and the design formula; model matrix | W | ✓ | L06 | |
+| Reference level (`factor(levels =)`, `relevel()`) | W | ✓ | L06 | |
+| Pre-filtering low counts | W | ✓ | L06 | |
+| The steps of `DESeq()`; `sizeFactors()`, `plotDispEsts()` | R | ✓ | L06 | |
+| Reading `results()`: columns, `alpha`, `NA` in `padj` (zero counts, outliers, independent filtering) | R | ✓ | L06 | |
+| Counting significant genes with `NA` | W | ✓ | — | |
+| Contrasts and `resultsNames()` | R | ✓ | L06 | |
+| Blocking a batch (`~ batch + condition`); confounded designs | R | ✓ | L06 | The legacy `~ type + condition` example, rebuilt as chamber runs |
+| `lfcThreshold` against filtering on fold change | R | ✓ | — | Assignment task 5 |
+| Fold-change shrinkage (`lfcShrink`) | A | ✓ | — | |
+| VST, `blind`; values for plots only | R | ✓ | L06 | |
+| PCA of samples (`plotPCA`) | R | ✓ | L06 | The legacy MDS and pairs plots are replaced by PCA alone |
+| MA and volcano plots with ggplot2 | W | ✓ | L06 | |
+| Heatmaps of selected genes, row scaling, export | R | ✓ | L06 | |
+| Annotation by left join; duplicates; `org.*.eg.db` and `mapIds()` | R | ✓ | L06 | |
+| Technical against biological replicates; `collapseReplicates()` | R | ✓ | — | |
+| Interactive plots (plotly, heatmaply); edgeR and limma-voom; pseudobulk | A | ✓ | L06 | |
+
 ## Gap summary
 
 The gaps listed here on 14 December 2026 (against the single-page drafts of that date) are closed in every core module: each module's table above marks every W and R concept ✓ with the place it is taught. The review note of each module in `docs/reviews/` has the coverage table.
@@ -436,4 +465,5 @@ The gaps listed here on 14 December 2026 (against the single-page drafts of that
 | 08–10 | 17–18 December 2026 | Open |
 | 11–12 | 19 December 2026 | Open |
 | Capstone | 19 December 2026, corrected 20 December 2026 | Open |
-| E1–E10 | Not started, except as recorded in the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). E1, E2 and E3 reuse legacy topics with new data. | — |
+| E1 | 20 December 2026 | Open |
+| E2–E10 | Not started, except as recorded in the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). E2 and E3 reuse legacy topics with new data. | — |

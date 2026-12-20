@@ -223,6 +223,21 @@ website:
             href: capstone/index.qmd
           - text: Capstone briefs
             href: projects/capstones.qmd
+      - section: Extension modules
+        contents:
+          - section: "E1 · Differential expression with DESeq2"
+            href: lessons/e1-rna-seq.qmd
+            contents:
+              - text: Concepts
+                href: lessons/e1-rna-seq/concepts.qmd
+              - text: Practice
+                href: exercises/rnaseq-checks.qmd
+              - text: Case study
+                href: lessons/e1-rna-seq/case-study.qmd
+              - text: Assignment
+                href: lessons/e1-rna-seq/assignment.qmd
+              - text: Summary
+                href: lessons/e1-rna-seq/summary.qmd
   navbar:
     left:
       - start-here.qmd

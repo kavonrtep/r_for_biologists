@@ -172,6 +172,18 @@ projects:
       - data/root_cells.csv
       - data/root_genes.csv
       - scripts/check_setup.R
+  - id: airway-dex
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/counts.csv
+      - data/samples.csv
+      - data/genes.csv
+      - scripts/check_setup.R
   - id: assembly-qc
     version: 0.1.1
     files:

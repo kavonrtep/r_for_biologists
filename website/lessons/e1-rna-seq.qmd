@@ -1,0 +1,129 @@
+---
+title: "Differential expression with DESeq2"
+lesson_id: rna-seq
+description: "Self-study extension: analyse RNA-seq counts with DESeq2. Why raw counts, aligning the sample sheet, size factors, dispersion and the negative binomial, the design formula and reference level, filtering, reading results and adjusted p-values, contrasts, blocking a batch, VST and PCA, MA and volcano plots, heatmaps and annotation."
+minutes: 270
+module: true
+prerequisites:
+  - statistics-reporting
+objectives:
+  - Explain why DESeq2 models raw counts, and what a size factor and a dispersion are.
+  - Align a sample sheet with a count matrix and prove that the two match.
+  - Write a design formula, set the reference level, and read the direction of a comparison from resultsNames().
+  - Read a DESeq2 results table, including missing adjusted p-values, and report effect sizes with the evidence.
+  - Decide when a batch can be blocked in the design and when it is confounded.
+  - Look at the samples in a PCA before trusting a gene list.
+  - Make MA and volcano plots and an annotated results table.
+status: review
+---
+
+**A sample sheet sorted in a spreadsheet turns a cold-stress experiment into a comparison of two growth-chamber runs, and DESeq2 reports 50 significant genes without a warning.** RNA-seq gives counts, and counts have their own statistics: the number of reads tells you how much to trust a measurement, and replicates vary more than sampling alone predicts. DESeq2 models exactly that. This module teaches what it computes and why, and the handful of steps around it, such as the sample order, the reference level and the design, where a correct program gives a wrong answer.
+
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 8](08-statistics-reporting.qmd) for hypothesis tests, multiple testing, linear models and PCA, and [module 4](04-data-wrangling.qmd) for joins. DESeq2 does not run in the browser, so the Concepts guide shows the ideas with browser examples in base R and the DESeq2 calls as code that ran when the page was built. Run DESeq2 yourself on the course server in the Bioconductor environment: `conda activate r-course-bioc`.
+
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](e1-rna-seq/concepts.qmd)**
+
+[Self-study]{.part-tag} [90 min]{.part-tag}
+
+[What DESeq2 computes, and how each step can go wrong.]{.part-lead}
+
+- Raw counts and size factors
+- Dispersion and the negative binomial
+- Design formula and reference level
+- Results, `padj` and contrasts
+- Blocking a batch
+- VST, PCA, MA and volcano plots
+
+[Browser examples plus DESeq2 output]{.part-foot}
+:::
+::: {}
+**2 · [Practice](../exercises/rnaseq-checks.qmd)**
+
+[Self-study]{.part-tag} [20 min Core]{.part-tag}
+
+[Nine exercises on the steps around DESeq2.]{.part-lead}
+
+- Sample order and reference level
+- A size factor by hand
+- Counting with missing `padj`
+- A confounded design
+
+[Plus an investigation and local tasks]{.part-foot}
+:::
+::: {}
+**3 · [Case study](e1-rna-seq/case-study.qmd)**
+
+[Self-study]{.part-tag} [45 min]{.part-tag}
+
+[Which genes respond to cold?]{.part-lead}
+
+- A sorted sample sheet
+- The wrong reference
+- A chamber run found in the PCA, then blocked
+- A check against known cold genes
+:::
+::: {}
+**4 · [Assignment](e1-rna-seq/assignment.qmd)**
+
+[Optional]{.part-tag} [2 hours]{.part-tag}
+
+[Dexamethasone in airway smooth muscle cells: real data.]{.part-lead}
+
+- Donors in the design
+- Genes confirmed by qPCR
+- Significant against twofold
+
+[Downloadable starter, not handed in]{.part-foot}
+:::
+::: {}
+**5 · [Summary](e1-rna-seq/summary.qmd)**
+
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- Inputs, model and results
+- Plots
+- Checks before believing a gene list
+- Messages and what they mean
+:::
+:::
+
+## How to work through it
+
+| Step | What to do | Time |
+|---|---|---|
+| **1** | Read the [Concepts guide](e1-rna-seq/concepts.qmd) and run its browser examples. Concentrate on the [Write]{.level-w} sections. | 90 min |
+| **2** | Do the **Core** [practice exercises](../exercises/rnaseq-checks.qmd). | 20 min |
+| **3** | Work through the [case study](e1-rna-seq/case-study.qmd); run its code on the server and answer each Predict prompt before reading on. | 45 min |
+| **4** | Optional: the [assignment](e1-rna-seq/assignment.qmd) on real data. | 2 hours |
+| **5** | Check yourself with the [summary](e1-rna-seq/summary.qmd). | 15 min |
+
+## A first look
+
+Two sample sheets, the same eight samples. Only one of them describes the count columns.
+
+```r
+count_columns <- c("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08")
+sheet <- data.frame(
+  sample = c("S02", "S04", "S06", "S08", "S01", "S03", "S05", "S07"),
+  condition = rep(c("cold", "control"), each = 4)
+)
+
+sheet$condition                                   # what DESeq2 would use, in this order
+# [1] "cold"    "cold"    "cold"    "cold"    "control" "control" "control" "control"
+sheet$condition[match(count_columns, sheet$sample)]
+# [1] "control" "cold"    "control" "cold"    "control" "cold"    "control" "cold"
+```
+
+Read with `read.csv()`, the sheet has row names `1` to `8`, and DESeq2 has nothing to compare against the count columns. The first version labels S01 as cold. The [case study](e1-rna-seq/case-study.qmd) shows what that does to the result.
+
+## Where this leads
+
+Every bulk RNA-seq paper you read uses a model like this one: DESeq2, edgeR or limma-voom. You can now ask the questions that matter about them: was the reference what the authors say, was the batch in the design, and are the fold changes reported with the p-values? The single-cell extension (E10) uses DESeq2 again for **pseudobulk** comparisons, where the counts of all cells of one type in one sample are summed, because cells are not independent replicates. For a capstone, any comparison of expression between conditions starts here.
+
+Original lecture material · [Analysis of differential gene expression with DESeq2](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html)

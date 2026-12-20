@@ -1,0 +1,77 @@
+---
+title: "Assignment: which genes does dexamethasone switch on?"
+subtitle: "Extension E1 · Optional assignment"
+description: "Analyse real RNA-seq counts from airway smooth muscle cells of four donors treated with dexamethasone: align the samples, set the reference, compare designs with and without the donor, check the result against genes confirmed by qPCR, and separate significance from a twofold change."
+---
+
+The [case study](case-study.qmd) used simulated counts, so its answers could be checked against the simulation. This assignment uses **real data**, where the answer is not known in advance. What you can check it against is what other experiments found.
+
+Glucocorticoids such as dexamethasone are the standard treatment for asthma, and part of their effect is on the smooth muscle around the airways. Himes and colleagues (2014) took airway smooth muscle cells from four donors, split each donor's cells into two cultures, treated one with 1 µM dexamethasone for 18 hours and left the other untreated, and sequenced all eight. They confirmed several responding genes by qPCR, and they reported a gene not previously known to respond, *CRISPLD2*. Your job is to repeat the core of their analysis and decide how far your result agrees with theirs. Allow about 2 hours.
+
+| | |
+|---|---|
+| **Starter** | The [Dexamethasone in airway smooth muscle cells](../../projects/airway-dex.qmd) starter. Download it, extract it, and make it a Git repository (`git init`, `git add .`, `git commit -m "Add the files as received"`). This assignment is optional and is not handed in. |
+| **Software** | DESeq2, ggplot2 and pheatmap. On the course server: `conda activate r-course-bioc`, then `Rscript --vanilla scripts/check_setup.R`. |
+| **Assistance** | **Collaborator** mode: an assistant may write code you have specified; you decide what it must do, check every number it reports and explain it. Working without an assistant is a full answer. |
+| **Result** | `scripts/analysis.R`, which runs from the project folder and writes `results/`; `notes.md` with your answers; `README.md` with the command that rebuilds everything and an AI-use statement. |
+| **Stop point** | About 2 hours. If you reach them, stop and write in `notes.md` where you stopped. |
+
+## The data
+
+| File | One row is |
+|---|---|
+| `data/counts.csv` | a gene: `gene_id` (Ensembl), then read counts for the eight samples, named by their SRA run |
+| `data/samples.csv` | a sample: `run`, `cell_line` (the donor) and `treatment` (`trt` or `untrt`) |
+| `data/genes.csv` | a gene: `gene_id`, `symbol`, `biotype` and `chromosome` |
+
+The course kept the 22,369 genes with at least 10 reads in total; you do not need to filter again.
+
+## Task 1: line up the samples and set the reference
+
+Read the three files, put the sample sheet in the order of the count columns by `run`, set its row names, and check the order with `stopifnot()` ([Concepts](concepts.qmd#line-up-the-sample-sheet-with-the-counts)). Make `treatment` a factor with `untrt` as the reference ([the reference level](concepts.qmd#the-reference-level)).
+
+In `notes.md`: what would the default reference have been, and what would that have done to every fold change?
+
+## Task 2: two designs
+
+Fit `~ treatment` and `~ cell_line + treatment`. For each, check `resultsNames()` and count the genes with `padj < 0.05` at `alpha = 0.05`.
+
+In `notes.md`: which design finds more genes? The two cultures of a donor share that donor's genetics, age and history. Explain, in terms of what each model counts as noise, why the second design is more sensitive. Is this the same idea as a paired t-test in module 8?
+
+## Task 3: look at the samples
+
+Compute `vst(dds, blind = TRUE)` and plot the first two principal components with colour for treatment and shape for cell line. Save it as `results/pca.png` ([PCA of the samples](concepts.qmd#pca-of-the-samples)).
+
+In `notes.md`: what separates the samples on PC1, and what on PC2? Does the plot support the choice of design in task 2?
+
+## Task 4: check against independent evidence
+
+Join the symbols to the results with a left join, and check that the number of rows does not change ([adding gene names](concepts.qmd#adding-gene-names)). Look up the five genes the authors confirmed by qPCR, *DUSP1*, *FKBP5*, *KLF15*, *TSC22D3* and *PER1*, and *CRISPLD2*. Save the annotated results, sorted by `padj`, as `results/dex_results.csv`.
+
+In `notes.md`: are all six significant, and are they up or down? qPCR on the same RNA is not fully independent of RNA-seq: what does agreement show, and what does it not?
+
+## Task 5: significance and size
+
+Count the significant genes that change at least twofold (`abs(log2FoldChange) >= 1`). Then run `results(dds, lfcThreshold = 1, alpha = 0.05)` and count the genes with `padj < 0.05` again.
+
+In `notes.md`: why are the two numbers so different? The first asks "is there any change, and is the estimate at least twofold?"; what does the second ask? Which one would you report as "genes that change more than twofold"?
+
+## Task 6: figures and wrap-up
+
+- A volcano plot, `results/volcano.png`, with the six genes from task 4 labelled (`geom_text()` on a subset is enough) and a note in the caption if you capped the y-axis ([MA and volcano plots](concepts.qmd#ma-and-volcano-plots)).
+- A heatmap of the 30 most significant genes, with row scaling and the treatment and cell line as column annotation, `results/heatmap.png` ([heatmaps](concepts.qmd#heatmaps-of-selected-genes)).
+- In `README.md`, the command that rebuilds everything, and an **AI-use statement**: which tools you used, for which tasks, and how you checked the results.
+
+## Success criteria
+
+- `Rscript --vanilla scripts/analysis.R` runs from a fresh copy of the folder and writes the CSV and the three figures.
+- The sample sheet is matched by `run` and checked with `stopifnot()`; `untrt` is the reference, and `resultsNames()` shows `treatment_trt_vs_untrt`.
+- The donor is in the design, and `notes.md` explains why with the numbers from task 2.
+- The join keeps the number of rows, and the six genes are reported with their fold changes and adjusted p-values.
+- `notes.md` explains the difference between the two counts in task 5.
+
+## Going further
+
+- Run `lfcShrink(dds, coef = "treatment_trt_vs_untrt", type = "apeglm")` and draw the MA plot before and after. Which genes move most, and why?
+- The full data set has 63,677 genes. Which kinds of gene (`biotype`) make up most of the significant ones?
+- Read the abstract of [Himes et al. (2014)](https://doi.org/10.1371/journal.pone.0099625). They report 316 differentially expressed genes with an older method and different thresholds. Which thresholds in your analysis bring you closest, and what does that say about comparing gene counts between papers?

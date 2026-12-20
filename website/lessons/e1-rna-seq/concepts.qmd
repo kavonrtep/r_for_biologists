@@ -1,0 +1,520 @@
+---
+title: "Concepts: differential expression with DESeq2"
+subtitle: "Extension E1 · Concepts guide"
+description: "Analyse RNA-seq counts with DESeq2: why raw counts, aligning the sample sheet, size factors by the median of ratios, the negative binomial and dispersion, the DESeqDataSet and design formula, the reference level, filtering, reading results and adjusted p-values, contrasts, blocking a batch, shrinkage, the variance-stabilising transformation, PCA, MA and volcano plots, heatmaps and annotation."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/salt_counts.csv
+  - data/salt_samples.csv
+  - data/salt_results.csv
+webr:
+  packages: [ggplot2, pheatmap]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+An RNA-seq experiment ends, for the purposes of this guide, with a table of numbers: for every gene and every sample, how many sequencing reads were assigned to that gene. The question is almost always the same one. *Which genes change between my conditions, and by how much?* Module 8 answered it with t-tests on log-transformed values and a correction for multiple testing. That works roughly, but it throws away what we know about how counts behave. **DESeq2** models the counts themselves, and this guide explains what it does, why, and where it goes wrong.
+
+Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. Work through the [Write]{.level-w} sections first and run their examples; they are the required path.
+
+**Two kinds of code box.** DESeq2 does not run in the browser: one of the packages it needs has no browser version. The boxes with a **Run code** button run in your browser and use base R, ggplot2 and pheatmap, to show *what DESeq2 computes*. The grey boxes without a button were run when this page was built, with DESeq2 1.50, and show *how you call it*. Run those yourself on the course server: `conda activate r-course-bioc`, then start R.
+
+The examples use a small simulated experiment: rice roots, three kept in control solution and three in 150 mM NaCl for 6 hours, with 1,000 genes. The identifiers are invented (`OsS0001` …) and so are the counts, so we know which genes really respond.
+
+## From reads to a count matrix
+
+[Aware]{.level-a}
+
+The steps before R happen on the command line, usually on a cluster:
+
+1. **Sequencing** produces FASTQ files: millions of short reads per sample, each with base qualities.
+2. **Quality control** (FastQC, MultiQC) checks base quality, adapter content and duplication.
+3. **Alignment** to the genome (STAR, HISAT2) gives BAM files; or **pseudo-alignment** to the transcriptome (Salmon, kallisto) gives estimated counts per transcript directly.
+4. **Counting** (featureCounts, HTSeq-count, or `tximport` for Salmon output) gives one number per gene per sample.
+
+The result is the **count matrix**: genes in rows, samples in columns, whole numbers. With it comes the **sample sheet** (DESeq2 calls it `colData`): one row per sample, with the condition, the batch and anything else you know. Everything in this guide starts from those two tables.
+
+## Why raw counts
+
+[Read]{.level-r}
+
+**What.** DESeq2 wants the **raw integer counts**, not values that were already normalised (CPM, RPKM, TPM) or log-transformed.
+
+**Why.** A count carries information that a normalised value has lost: how much evidence there is. Ten reads and ten thousand reads can give the same CPM in different libraries, but 10 reads is a noisy measurement and 10,000 is a precise one. DESeq2's model uses the size of the count to judge how much to trust it. Give it CPM and it cannot.
+
+```{webr}
+counts <- read.csv("data/salt_counts.csv")
+samples <- read.csv("data/salt_samples.csv")
+dim(counts)
+head(counts, 3)
+samples
+colSums(counts[, -1])   # library size: total reads per sample
+```
+
+The libraries differ almost two-fold in size: R2 has 255,448 reads and R5 has 590,025. A gene with the same expression in both would get more than twice as many reads in R5. That is the first thing a comparison has to remove.
+
+**When it fails.** If a collaborator sends you a table of decimals, ask for the counts. A table of TPM values run through `DESeqDataSetFromMatrix()` stops with an error about non-integer values. Rounding TPM to get past the error gives wrong results silently.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why not divide by the library size?
+
+Dividing by the total (counts per million) is the simplest normalisation, and module 8 used it. It fails when a few genes change a lot. If salt switches on 60 genes strongly, they take a bigger share of the reads, and every *other* gene's share falls, so the unchanged genes look down-regulated. The next section's method is built to resist this.
+:::
+
+## Line up the sample sheet with the counts
+
+[Write]{.level-w}
+
+**What.** Column *j* of the count matrix and row *j* of the sample sheet must describe the same sample. Nothing in a plain matrix enforces this.
+
+**Why.** If they are shifted, every sample is analysed under someone else's label. Each statistic is still computed correctly, so nothing errors, but the result is about the wrong comparison.
+
+**How.** Put the sample sheet in the order of the count columns with `match()`, then *check*:
+
+```{webr}
+m <- as.matrix(counts[, -1])
+rownames(m) <- counts$gene_id
+
+sheet <- samples[c(4, 1, 5, 2, 6, 3), ]   # as if someone sorted the spreadsheet
+sheet$sample
+
+sheet <- sheet[match(colnames(m), sheet$sample), ]
+rownames(sheet) <- sheet$sample
+stopifnot(identical(rownames(sheet), colnames(m)))
+sheet
+```
+
+**When it fails.** DESeq2 checks the order *only if the sample sheet has row names*. With row names that disagree, it stops:
+
+```{r}
+#| message: false
+#| error: true
+library(DESeq2)
+toy <- matrix(c(5L, 8L, 2L, 9L, 4L, 7L, 3L, 6L), nrow = 2,
+              dimnames = list(c("g1", "g2"), c("A", "B", "C", "D")))
+sheet_named <- data.frame(group = c("x", "y", "x", "y"), row.names = c("B", "A", "C", "D"))
+DESeqDataSetFromMatrix(toy, sheet_named, design = ~ group)
+```
+
+A sheet read with `read.csv()` has row names `1`, `2`, `3`…, and then DESeq2 has nothing to compare: it accepts the sheet in whatever order it arrived. In the [case study](case-study.qmd), that turns a cold experiment into a comparison of two chamber runs. Always align by ID and `stopifnot()` it yourself.
+
+## Size factors: the median of ratios
+
+[Read]{.level-r}
+
+**What.** A **size factor** is one number per sample that says how much more (or less) sequencing that sample got, in a way that is not fooled by a few strongly changing genes. Counts are divided by it before samples are compared.
+
+**How DESeq2 computes it**, in four steps you can do by hand:
+
+1. For each gene, take the **geometric mean** of its counts over all samples: a pseudo-reference sample. Genes with a zero anywhere drop out, because the geometric mean is then zero.
+2. For each sample, divide each gene's count by that reference: a ratio per gene.
+3. The size factor of the sample is the **median** of those ratios.
+4. Divide each sample's counts by its size factor to get **normalised counts**.
+
+```{webr}
+log_m <- log(m)
+log_geo_mean <- rowMeans(log_m)          # -Inf for genes with a zero
+usable <- is.finite(log_geo_mean)
+sum(usable)
+
+size_factors <- apply(m[usable, ], 2, function(x) exp(median(log(x) - log_geo_mean[usable])))
+round(size_factors, 3)
+round(colSums(m) / mean(colSums(m)), 3)  # total-count scaling, for comparison
+```
+
+**Predict** before you compare the two rows: which samples will disagree most, and in which direction?
+
+The salt samples (R4–R6) have extra reads from the genes that salt switches on. Total-count scaling counts those reads as "more sequencing"; the median ratio ignores them, because most genes do not change and the median sits among the unchanged genes. DESeq2's own `estimateSizeFactors()` gives 1.067, 0.633, 1.491, 0.985, 1.313 and 0.807, the same numbers as the box above.
+
+**When it fails.** The median of ratios assumes that **most genes do not change**. If the treatment changes most of the transcriptome in one direction (a global shutdown, or comparing very different tissues), the median is no longer a neutral reference. Then you need spike-in controls or a deliberate choice of reference genes.
+
+## Counts are noisy in a particular way
+
+[Read]{.level-r}
+
+**What.** Repeat a measurement and a count changes. How much it changes depends on the mean, and in a known way.
+
+- If the only noise were **sampling reads**, counts would follow a **Poisson distribution**, whose variance equals its mean.
+- Biological replicates differ for biological reasons as well: one plant is a little more stressed than another. The variance is then larger than the mean. The **negative binomial** distribution adds one parameter for this, the **dispersion** α: variance = μ + α·μ².
+
+```{webr}
+set.seed(1)
+mu <- 200
+poisson <- rpois(1000, mu)
+negbin <- rnbinom(1000, mu = mu, size = 1 / 0.1)   # dispersion 0.1
+c(mean_pois = mean(poisson), var_pois = var(poisson),
+  mean_nb = mean(negbin), var_nb = var(negbin), expected_nb = mu + 0.1 * mu^2)
+```
+
+A dispersion of 0.1 means a typical biological variation of about √0.1 ≈ 32% between replicates. For a count of 200, the Poisson variance is 200, but the negative binomial variance is 4,200.
+
+**Why it matters.** With three replicates you cannot estimate the variance of each gene reliably on its own. DESeq2 **borrows strength across genes**: it fits a trend of dispersion against mean over all genes, then moves each gene's estimate towards the trend (*shrinkage*). A gene with a wild estimate from three samples is pulled back to what genes of similar expression usually show.
+
+Plot the mean against the variance of the normalised counts within the control group:
+
+```{webr}
+norm <- sweep(m, 2, size_factors, "/")
+ctrl <- norm[, 1:3]
+keep <- rowMeans(ctrl) > 1
+plot(rowMeans(ctrl)[keep], apply(ctrl[keep, ], 1, var), log = "xy", pch = 16, cex = 0.4,
+     col = "#00000060", xlab = "mean (normalised count)", ylab = "variance")
+abline(0, 1, col = "firebrick", lwd = 2)   # variance = mean: Poisson
+```
+
+Almost every point lies above the red line: more variance than Poisson, and increasingly so for highly expressed genes. That is the overdispersion the negative binomial models.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why are biological replicates essential?
+
+The dispersion is estimated from the differences between replicates of the same condition. Technical replicates (the same RNA sequenced twice) show only Poisson-like sampling noise, so the dispersion looks small and the test far too confident. Sum technical replicates into one sample (DESeq2's `collapseReplicates()` does it), and count only independent biological units as replicates, as in module 8.
+:::
+
+## The DESeqDataSet and the design formula
+
+[Write]{.level-w}
+
+**What.** DESeq2 keeps the counts, the sample sheet and the model together in one object, a `DESeqDataSet`. You build it with `DESeqDataSetFromMatrix()`, giving three things:
+
+- `countData`: the integer matrix, genes in rows, samples in columns;
+- `colData`: the sample sheet, **in the same order**, with sample IDs as row names;
+- `design`: a formula naming the columns of `colData` that explain the counts.
+
+```{r}
+#| message: false
+counts <- read.csv("data/salt_counts.csv")
+m <- as.matrix(counts[, -1])
+rownames(m) <- counts$gene_id
+sheet <- read.csv("data/salt_samples.csv")
+sheet <- sheet[match(colnames(m), sheet$sample), ]
+rownames(sheet) <- sheet$sample
+sheet$treatment <- factor(sheet$treatment, levels = c("control", "salt"))
+
+dds <- DESeqDataSetFromMatrix(countData = m, colData = sheet, design = ~ treatment)
+dds
+```
+
+The printout says what is inside: 1,000 rows (genes) and 6 columns (samples), with `counts` as the only assay so far.
+
+**The design formula** is the same idea as `lm()` in module 8. `~ treatment` says: the expected count of each gene depends on the treatment. `~ batch + treatment` says: on the batch and on the treatment; DESeq2 tests the **last** term by default. You can see what a formula means by looking at its **model matrix**, which works in the browser:
+
+```{webr}
+sheet$treatment <- factor(sheet$treatment, levels = c("control", "salt"))
+model.matrix(~ treatment, data = sheet)
+```
+
+The intercept column is the baseline: control. `treatmentsalt` is 1 for the salt samples, so its coefficient is the change from control to salt. DESeq2 estimates one such coefficient per gene, on the log₂ scale: the **log₂ fold change**.
+
+**When it fails.** The formula refers to columns of `colData`; a typo gives `object 'treatmnet' not found`. A column of numbers (such as a batch coded 1, 2, 3) is treated as a slope unless you make it a factor first, with a warning from DESeq2.
+
+## The reference level
+
+[Write]{.level-w}
+
+**What.** The first level of the factor is the **reference**: the denominator of every fold change.
+
+**Why it bites.** R orders factor levels alphabetically unless you say otherwise. `"cold"` comes before `"control"`, and `"knockout"` before `"wildtype"`, so the default reference is often the treatment, and every fold change has the wrong sign.
+
+```{webr}
+f <- factor(c("control", "cold", "control", "cold"))
+levels(f)                                  # cold first: cold is the reference
+levels(relevel(f, ref = "control"))
+levels(factor(f, levels = c("control", "cold")))
+```
+
+**How.** Set the levels explicitly, before building the `DESeqDataSet` or at least before `DESeq()`, as in the box above with `factor(..., levels = c("control", "salt"))`. DESeq2 warns if the last variable of the design has a level called "control" that is not the reference, but only if it is literally called "control". Check `resultsNames()` (below): the name `treatment_salt_vs_control` states the direction.
+
+## Filter genes with almost no reads
+
+[Write]{.level-w}
+
+**What.** Remove genes whose counts are too low to test before running the model.
+
+**Why.** A gene with three reads over six samples cannot show a significant change. Keeping it costs time and memory, and it adds tests to the multiple-testing correction for no possible gain. (DESeq2 also filters on its own when adjusting p-values, as explained under *Reading the results*, but the explicit filter keeps the object small.)
+
+```{webr}
+total <- rowSums(m)
+sum(total < 10)
+hist(log10(total + 1), breaks = 40, main = "", xlab = "log10(total count + 1)")
+```
+
+```{r}
+keep <- rowSums(counts(dds)) >= 10
+table(keep)
+dds <- dds[keep, ]
+```
+
+Twelve genes go. A common alternative is to require a minimum count in at least as many samples as the smallest group: `rowSums(counts(dds) >= 10) >= 3`. Report which rule you used.
+
+## What `DESeq()` does
+
+[Read]{.level-r}
+
+One call runs the whole model:
+
+```{r}
+dds <- DESeq(dds)
+```
+
+The messages name the steps:
+
+1. **Size factors**: the median of ratios, as computed by hand above.
+2. **Dispersions**: a gene-wise estimate for each gene, a fitted trend against the mean, and a final estimate shrunk towards the trend.
+3. **Model fitting**: a negative-binomial generalised linear model per gene, with the design formula, giving a log₂ fold change and its standard error.
+4. **Testing**: a **Wald test** of whether each coefficient is zero.
+
+```{r}
+round(sizeFactors(dds), 3)
+plotDispEsts(dds)
+```
+
+The dispersion plot shows the three kinds of estimate: black for gene-wise, red for the trend, blue for the final, shrunken values. Circled points are genes whose own variation is so far above the trend that they keep their own estimate.
+
+## Reading the results
+
+[Read]{.level-r}
+
+`results()` extracts one comparison as a table, one row per gene:
+
+```{r}
+res <- results(dds, alpha = 0.05)
+head(res[order(res$padj), ], 4)
+summary(res)
+```
+
+| Column | Meaning |
+|---|---|
+| `baseMean` | Mean of the normalised counts over all samples. |
+| `log2FoldChange` | Estimated change from reference to the other level, log₂: 1 is a doubling, −1 a halving, 3 is eightfold. |
+| `lfcSE` | Its standard error. |
+| `stat` | The Wald statistic, `log2FoldChange / lfcSE`. |
+| `pvalue` | The p-value of that test, for this gene alone. |
+| `padj` | Adjusted for testing all genes (Benjamini–Hochberg, as in module 8): the false discovery rate if you call this gene and every gene with a smaller p-value. |
+
+`alpha = 0.05` sets the false discovery rate that `summary()` reports and that DESeq2's filtering aims for. Use the same threshold when you count significant genes: `sum(res$padj < 0.05, na.rm = TRUE)`.
+
+**Missing values are not errors.** `padj` (and sometimes `pvalue`) can be `NA`, for three reasons:
+
+- all counts are zero: no test is possible;
+- the gene has an **extreme outlier** count (Cook's distance), and DESeq2 declines to trust the test;
+- **independent filtering**: genes with a mean count too low to ever reach significance are left out of the adjustment, which increases the power for the rest. `metadata(res)$filterThreshold` shows the cut-off.
+
+Here none are `NA`, because the explicit filter already removed the low genes. In the case study, without blocking, 78 are.
+
+**When it fails.** `res$padj < 0.05` contains `NA`, and `res[res$padj < 0.05, ]` then has rows full of `NA`. Use `which()` or `!is.na()`, or `subset(as.data.frame(res), padj < 0.05)`.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: is a gene with padj = 1e-30 strongly regulated?
+
+Not necessarily. A tiny p-value says the change is *certain*, not that it is *large*: a highly expressed gene measured precisely can have a 10% change with an enormous statistic. Always read `log2FoldChange` beside `padj`. A common report is "padj < 0.05 and |log₂FC| ≥ 1", or better, `results(dds, lfcThreshold = 1)`, which tests the hypothesis that the change exceeds twofold.
+:::
+
+## Contrasts and `resultsNames()`
+
+[Read]{.level-r}
+
+**What.** A model with more than two groups, or more than one factor, has several coefficients. `results()` returns the last term's comparison against the reference by default; any other comparison needs a **contrast**.
+
+```{r}
+resultsNames(dds)
+res_named <- results(dds, name = "treatment_salt_vs_control")
+res_contrast <- results(dds, contrast = c("treatment", "salt", "control"))
+all.equal(res_named$log2FoldChange, res_contrast$log2FoldChange)
+```
+
+`contrast = c(factor, numerator, denominator)` reads as "factor: numerator versus denominator". With three treatments (`control`, `salt`, `drought`) you could ask for `c("treatment", "drought", "salt")` without refitting. Reversing the two levels reverses the sign of every fold change and leaves the p-values unchanged.
+
+## Blocking a batch in the design
+
+[Read]{.level-r}
+
+**What.** When samples were processed in groups (sequencing runs, growth chambers, days, donors), the group often shifts many genes a little. Put it in the formula **before** the variable of interest: `~ batch + treatment`. The model then compares treatments *within* batches.
+
+**Why.** The batch's variation is no longer counted as noise, so the test becomes more sensitive. In the [case study](case-study.qmd), blocking on the chamber run raises the number of significant genes from 281 to 348.
+
+**When it fails.**
+
+- **Confounding.** If every control was in batch 1 and every treated sample in batch 2, batch and treatment are the same column, and no model can separate them. DESeq2 stops with *the model matrix is not full rank*. The fix is in the experimental design, not in R.
+- **Batch you did not record.** You can only block what is in the sample sheet. The PCA (below) is how you find out that something unrecorded is there.
+
+```{webr}
+design <- data.frame(batch = factor(c("b1", "b1", "b2", "b2")),
+                     treatment = factor(c("control", "salt", "control", "salt")))
+model.matrix(~ batch + treatment, data = design)
+
+confounded <- data.frame(batch = factor(c("b1", "b1", "b2", "b2")),
+                         treatment = factor(c("control", "control", "salt", "salt")))
+mm <- model.matrix(~ batch + treatment, data = confounded)
+mm
+qr(mm)$rank   # 2 independent columns out of 3: batch and treatment are the same
+```
+
+## Shrinking fold changes
+
+[Aware]{.level-a}
+
+A gene with few reads can show a huge fold change by chance: 2 reads against 0 is "infinite". For ranking genes by effect or for plotting, `lfcShrink()` pulls uncertain fold changes towards zero and leaves well-measured ones nearly unchanged:
+
+```r
+res_shrunk <- lfcShrink(dds, coef = "treatment_salt_vs_control", type = "apeglm")
+```
+
+The p-values are not changed. Use the shrunken values for MA plots and rankings, and say so in the methods. The `apeglm` package is needed for `type = "apeglm"`; it is installed in the course's Bioconductor environment on the server.
+
+## Transformations for plots: VST
+
+[Read]{.level-r}
+
+**What.** Plots and distances need values where a difference means the same thing for every gene. Raw counts do not: their variance grows with the mean. `log2(count + 1)` overcorrects at low counts, where the +1 dominates. The **variance-stabilising transformation** (`vst()`) gives values on a log₂-like scale whose variance is roughly constant across the range.
+
+```{r}
+vsd <- varianceStabilizingTransformation(dds, blind = TRUE)
+round(head(assay(vsd), 3), 2)
+```
+
+`vst()` is the usual call: a faster version that fits the transformation on a random subset of 1,000 genes. This small example has only 988 genes left after filtering, so `vst()` would stop with *less than 'nsub' rows*; `varianceStabilizingTransformation()` uses all genes and gives the same kind of values. With a real data set, use `vst()`.
+
+**`blind`.** With `blind = TRUE` the transformation ignores the design: use it for quality control, when you want to see the samples without assuming anything. With `blind = FALSE` it uses the design to estimate the dispersion trend: use it for figures of the final result.
+
+**When it fails.** VST values are for **plots and clustering only**. Never run t-tests on them, and never give them to `DESeqDataSetFromMatrix()`: the model needs counts.
+
+## PCA of the samples
+
+[Read]{.level-r}
+
+Before any gene list, look at the samples. A PCA of the VST values (module 8) shows the main patterns of variation:
+
+```{r}
+#| fig-height: 3.5
+plotPCA(vsd, intgroup = "treatment")
+```
+
+**How to read it.** If the treatment is the strongest effect, the groups separate on PC1, as here. If they separate on PC2 behind something else, that something else, often a batch, is the biggest source of variation: find out what it is and whether it belongs in the design. A single sample far from its group may be a swap or a failed library; check the sample sheet and the quality metrics before deciding.
+
+`plotPCA()` uses the 500 most variable genes by default (`ntop`), and `returnData = TRUE` gives the coordinates for your own ggplot.
+
+## MA and volcano plots
+
+[Write]{.level-w}
+
+Two plots summarise a results table. You make them with ggplot2 from the results as a data frame. The browser boxes read the results that DESeq2 produced for this experiment:
+
+```{webr}
+library(ggplot2)
+res <- read.csv("data/salt_results.csv")
+res$significant <- !is.na(res$padj) & res$padj < 0.05
+table(res$significant)
+```
+
+**The MA plot**: mean expression (A, log scale) against log₂ fold change (M). It shows whether the changes depend on expression level, and where the significant genes are.
+
+```{webr}
+ggplot(res, aes(baseMean, log2FoldChange, colour = significant)) +
+  geom_point(size = 0.8) +
+  scale_x_log10() +
+  geom_hline(yintercept = 0) +
+  scale_colour_manual(values = c(`FALSE` = "grey65", `TRUE` = "firebrick")) +
+  labs(x = "mean of normalised counts", y = "log2 fold change (salt / control)") +
+  theme_minimal()
+```
+
+At low expression the cloud of non-significant genes fans out: few reads, uncertain fold changes. A gene with a fold change of 3 at a mean count of 5 can be non-significant while a fold change of 1 at a mean of 5,000 is significant.
+
+**The volcano plot**: log₂ fold change against −log₁₀ of the p-value. Effect on one axis, evidence on the other.
+
+```{webr}
+res$direction <- ifelse(!res$significant, "n.s.",
+                        ifelse(res$log2FoldChange > 0, "up", "down"))
+ggplot(res, aes(log2FoldChange, -log10(padj), colour = direction)) +
+  geom_point(size = 0.8) +
+  geom_vline(xintercept = c(-1, 1), linetype = "dashed") +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+  scale_colour_manual(values = c(down = "steelblue", n.s. = "grey65", up = "firebrick")) +
+  labs(x = "log2 fold change (salt / control)", y = "-log10 adjusted p-value") +
+  theme_minimal()
+```
+
+**When it fails.** Genes with `padj = NA` disappear from the volcano plot with a warning about removed rows. Say how many. A `padj` of exactly 0 (below the smallest number R can store) gives an infinite y value: cap it, and say so in the legend.
+
+## Heatmaps of selected genes
+
+[Read]{.level-r}
+
+A heatmap shows a few dozen genes across all samples. Two choices decide what it shows:
+
+- **Which genes.** The most significant ones, or a set chosen in advance (a pathway). A heatmap of genes chosen *because* they differ will always look convincing; it illustrates a result but it is not evidence for it.
+- **Scaling.** With `scale = "row"` each gene is centred and scaled across samples (a z-score), so colour shows *relative* expression of that gene. Without it, highly expressed genes dominate the colour.
+
+```{webr}
+norm <- sweep(m, 2, size_factors, "/")
+top <- head(res$gene_id[order(res$padj)], 20)
+mat <- log2(norm[top, ] + 1)
+annotation <- data.frame(treatment = samples$treatment, row.names = samples$sample)
+pheatmap::pheatmap(mat, scale = "row", annotation_col = annotation,
+                   show_rownames = FALSE, fontsize = 9)
+```
+
+On the server, use VST values from `assay(vsd)` instead of `log2(norm + 1)`. To save the figure, give `pheatmap()` a `filename` argument (for example `filename = "heatmap.png", width = 6, height = 6`), or wrap it in `png()` … `dev.off()` as in module 5.
+
+## Adding gene names
+
+[Read]{.level-r}
+
+The results carry identifiers. For a report you add symbols and descriptions from an annotation table, with a **left join**, so that no result is lost (module 4):
+
+```{webr}
+annot <- data.frame(gene_id = c("OsS0001", "OsS0002", "OsS0002"),
+                    symbol = c("SALT1", "NHX1", "NHX1-like"))
+small <- res[res$gene_id %in% c("OsS0001", "OsS0002", "OsS0003"), c("gene_id", "log2FoldChange", "padj")]
+merged <- merge(small, annot, by = "gene_id", all.x = TRUE)
+merged
+nrow(small); nrow(merged)
+```
+
+**When it fails.** One identifier with two symbols duplicates a result row; three genes became four rows above. Count the rows before and after every join, and decide what to do with duplicates (keep the first, or paste the symbols together) before counting significant genes.
+
+For real organisms, Bioconductor annotation packages map identifiers: `AnnotationDbi::mapIds(org.At.tair.db, keys = ids, keytype = "TAIR", column = "SYMBOL", multiVals = "first")` for *Arabidopsis*, `org.Hs.eg.db` for human. `multiVals = "first"` keeps the result one row per gene, by choosing for you.
+
+## Interactive plots and other tools
+
+[Aware]{.level-a}
+
+`plotly::ggplotly()` turns a ggplot volcano plot into one where hovering shows the gene, and `heatmaply` does the same for heatmaps; both write HTML files you can share. **edgeR** and **limma-voom** are the two other standard packages for the same problem, with different models and largely similar results. For single-cell data, cells are not replicates: sum the counts per sample and cell type (*pseudobulk*) and use DESeq2 on the sums, as the single-cell extension (E10) explains.
+
+## Summary
+
+| Concept | Level | The one thing to remember |
+|---|---|---|
+| Raw counts | R | DESeq2 needs integer counts; normalised values lose the evidence. |
+| Aligning the sample sheet | W | `match()` by ID and `stopifnot()`; DESeq2 checks only row names. |
+| Size factors | R | Median of ratios: robust to a few strongly changing genes. |
+| Dispersion | R | Replicate variation beyond Poisson, shrunk towards a trend. |
+| Design formula | W | Columns of the sample sheet; the last term is tested. |
+| Reference level | W | Set factor levels explicitly; check `resultsNames()`. |
+| Filtering | W | Drop genes too low to test; report the rule. |
+| Results and `padj` | R | Read the fold change with the adjusted p-value; `NA` has reasons. |
+| Contrasts | R | `c(factor, numerator, denominator)`. |
+| Blocking | R | `~ batch + treatment`; impossible when confounded. |
+| Shrinkage | A | `lfcShrink()` for ranking and plots. |
+| VST | R | For plots and distances, never for tests. |
+| PCA | R | Look at the samples before the genes. |
+| MA and volcano plots | W | Effect against expression; effect against evidence. |
+| Heatmaps | R | Chosen genes and row scaling decide the picture. |
+| Annotation | R | Left join; count rows before and after. |
+
+## Sources
+
+- Love, Huber and Anders (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. *Genome Biology* 15: 550. [doi:10.1186/s13059-014-0550-8](https://doi.org/10.1186/s13059-014-0550-8)
+- The [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html), especially the sections on factor levels, independent filtering and the "Frequently asked questions".
+- Love et al. [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html), a longer worked example.
+- Original course lecture: [Analysis of differential gene expression with DESeq2](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html), which used the *pasilla* data.

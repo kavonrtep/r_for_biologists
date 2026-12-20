@@ -1,0 +1,105 @@
+---
+title: "Summary: differential expression with DESeq2"
+subtitle: "Extension E1 · Summary"
+description: "Cheat sheet for DESeq2: the inputs, the design and reference level, the steps of DESeq(), reading results and adjusted p-values, contrasts, blocking, transformations and plots, the checks before believing a gene list, and the messages you will see."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## Inputs
+
+| Code | What it does | Level |
+|---|---|---|
+| `m <- as.matrix(counts[, -1]); rownames(m) <- counts$gene_id` | the count matrix: genes × samples, raw integers | [Write]{.level-w} |
+| `sheet <- sheet[match(colnames(m), sheet$sample), ]` | the sample sheet in count order | [Write]{.level-w} |
+| `rownames(sheet) <- sheet$sample; stopifnot(identical(rownames(sheet), colnames(m)))` | so that you, and DESeq2, can check the order | [Write]{.level-w} |
+| `sheet$condition <- factor(sheet$condition, levels = c("control", "cold"))` | the reference level first | [Write]{.level-w} |
+| `collapseReplicates(dds, groupby)` | sum technical replicates into one sample | [Aware]{.level-a} |
+
+## Model
+
+| Code | What it does | Level |
+|---|---|---|
+| `DESeqDataSetFromMatrix(countData = m, colData = sheet, design = ~ run + condition)` | the `DESeqDataSet`; the last term is tested | [Write]{.level-w} |
+| `dds <- dds[rowSums(counts(dds)) >= 10, ]` | drop genes too low to test | [Write]{.level-w} |
+| `dds <- DESeq(dds)` | size factors, dispersions, model, Wald tests | [Read]{.level-r} |
+| `sizeFactors(dds)`, `counts(dds, normalized = TRUE)` | median-of-ratios factors and normalised counts | [Read]{.level-r} |
+| `plotDispEsts(dds)` | gene-wise, trend and final dispersions | [Read]{.level-r} |
+| `model.matrix(~ batch + condition, sheet)`, `qr(mm)$rank` | what a design means; whether it can be estimated | [Read]{.level-r} |
+
+## Results
+
+| Code | What it does | Level |
+|---|---|---|
+| `results(dds, alpha = 0.05)` | the last term against the reference | [Read]{.level-r} |
+| `resultsNames(dds)` | the coefficients, with their direction in the name | [Read]{.level-r} |
+| `results(dds, contrast = c("condition", "cold", "control"))` | factor, numerator, denominator | [Read]{.level-r} |
+| `summary(res)` | up, down, outliers, low counts at `alpha` | [Read]{.level-r} |
+| `sum(res$padj < 0.05, na.rm = TRUE)` | count significant genes; `NA` means not tested | [Write]{.level-w} |
+| `results(dds, lfcThreshold = 1)` | test for a change larger than twofold | [Read]{.level-r} |
+| `lfcShrink(dds, coef = ..., type = "apeglm")` | shrunken fold changes for ranking and plots | [Aware]{.level-a} |
+
+| Column | Meaning |
+|---|---|
+| `baseMean` | mean normalised count over all samples |
+| `log2FoldChange` | log₂(other / reference); 1 = twofold up, −1 = twofold down |
+| `lfcSE`, `stat` | standard error; `stat = log2FoldChange / lfcSE` |
+| `pvalue`, `padj` | per gene; adjusted for all tested genes (Benjamini–Hochberg) |
+
+## Plots
+
+| Code | What it shows | Level |
+|---|---|---|
+| `vst(dds, blind = TRUE)` | log₂-like values with stable variance, for plots only | [Read]{.level-r} |
+| `plotPCA(vsd, intgroup = c("condition", "run"), returnData = TRUE)` | samples on the main axes of variation | [Read]{.level-r} |
+| `ggplot(res_df, aes(baseMean, log2FoldChange)) + scale_x_log10()` | MA plot | [Write]{.level-w} |
+| `ggplot(res_df, aes(log2FoldChange, -log10(padj)))` | volcano plot | [Write]{.level-w} |
+| `pheatmap(assay(vsd)[top, ], scale = "row", annotation_col = ann)` | heatmap of chosen genes, scaled per gene | [Read]{.level-r} |
+| `merge(res_df, genes, by = "gene_id", all.x = TRUE)` | add symbols; count rows before and after | [Read]{.level-r} |
+
+## Before you believe a gene list
+
+- The sample sheet was matched to the count columns by ID, and the match was checked.
+- `resultsNames()` names the comparison you meant, in the direction you meant.
+- The PCA was looked at; anything that separates samples apart from the condition is either in the design or explained.
+- Replicates are independent biological units; technical replicates were summed.
+- Genes you know must respond do respond, in the right direction.
+- Effect sizes are reported with the adjusted p-values, and the thresholds are stated.
+- The design, reference, filter and DESeq2 version are in the methods.
+
+## Messages and symptoms
+
+| Message or symptom | What it usually means |
+|---|---|
+| `rownames of the colData ... are not in the same order as the colnames of the countData` | The sheet's row names disagree with the count columns. Reorder with `match()`. |
+| `some values in assay are not integers` | You gave it normalised values or estimates. Use raw counts, or `tximport` for Salmon output. |
+| `it appears that the last variable in the design formula ... has a factor level, 'control', which is not the reference level` | The reference is wrong; set the factor levels. |
+| `the model matrix is not full rank` | Two terms in the design are the same (confounded), or a level has no samples. |
+| `the design formula contains one or more numeric variables` | A batch coded as numbers; make it a factor. |
+| Many `NA` in `padj` | Independent filtering of low-count genes, or outliers; see `summary(res)`. |
+| Few or no significant genes where many were expected | Check the sample order, the reference and the PCA before blaming the biology. |
+| `Removed n rows containing missing values` on a volcano plot | Genes with `padj = NA`; say how many. |
+
+## Can you…?
+
+- [ ] say why DESeq2 needs raw counts? ([Concepts](concepts.qmd#why-raw-counts))
+- [ ] align a sample sheet with the count columns and prove it? ([Concepts](concepts.qmd#line-up-the-sample-sheet-with-the-counts))
+- [ ] compute a size factor by the median of ratios on paper? ([Concepts](concepts.qmd#size-factors-the-median-of-ratios))
+- [ ] explain dispersion and why DESeq2 borrows information across genes? ([Concepts](concepts.qmd#counts-are-noisy-in-a-particular-way))
+- [ ] write a design formula and set the reference level? ([Concepts](concepts.qmd#the-deseqdataset-and-the-design-formula), [reference](concepts.qmd#the-reference-level))
+- [ ] explain why `padj` can be `NA`, and count significant genes correctly? ([Concepts](concepts.qmd#reading-the-results))
+- [ ] decide when a batch can be blocked, and when it cannot? ([Concepts](concepts.qmd#blocking-a-batch-in-the-design))
+- [ ] make an MA and a volcano plot from a results table? ([Concepts](concepts.qmd#ma-and-volcano-plots))
+- [ ] report a differential expression result with design, thresholds and effect sizes? ([Case study](case-study.qmd#what-to-report))
+
+## Further reading
+
+- The [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html), with its frequently asked questions.
+- The [rnaseqGene workflow](https://bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html): from reads to results on the airway data.
+- Conesa et al. (2016). A survey of best practices for RNA-seq data analysis. *Genome Biology* 17: 13. [doi:10.1186/s13059-016-0881-8](https://doi.org/10.1186/s13059-016-0881-8)
+
+## Sources
+
+- Love, Huber and Anders (2014), *Genome Biology* 15: 550, [doi:10.1186/s13059-014-0550-8](https://doi.org/10.1186/s13059-014-0550-8).
+- The case study and Concepts data are simulated for this course; the scripts are in `data-raw/e1-rna-seq/` in the course repository. The assignment data are from Himes et al. (2014), *PLoS ONE* 9: e99625, CC BY 4.0, via the Bioconductor package `airway`.
+- Rewritten from the original course lecture [Analysis of differential gene expression with DESeq2](https://kavonrtep.github.io/r_intro/06_DESeq2/notes/deseq2.html) and its assignment 7.

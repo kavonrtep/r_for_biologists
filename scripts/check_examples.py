@@ -1,7 +1,7 @@
 """Run worked R examples in a fresh session with temporary outputs.
 
 Lesson pages: every ```r block. Module parts (Concepts guides and case studies in
-website/lessons/NN-topic/): every {webr} block that is not an exercise, in page order and
+website/lessons/NN-topic/ and eN-topic/): every {webr} block that is not an exercise, in page order and
 in one session, as the browser runs them, with the page's `resources` files copied
 into the working folder. A block marked `#| error: true` must contain at
 least one line that fails; its lines run one at a time from text, so that a deliberate
@@ -41,13 +41,14 @@ def expect_error(block):
     return f"failed <- FALSE\n{calls}if (!failed) stop('expected an error in: ', {json.dumps(lines[-1])})\n"
 
 
-for page in sorted(Path("website/lessons").glob("[0-9]*.qmd")):
+lessons = Path("website/lessons")
+for page in sorted(lessons.glob("[0-9]*.qmd")) + sorted(lessons.glob("e[0-9]*.qmd")):
     blocks = re.findall(r"^```r\n(.*?)^```$", page.read_text(), re.M | re.S)
     if not blocks:
         raise ValueError(f"{page}: no worked R example")
     run(page, "\n".join(blocks))
 
-for page in sorted(Path("website/lessons").glob("[0-9]*/*.qmd")):
+for page in sorted(lessons.glob("[0-9]*/*.qmd")) + sorted(lessons.glob("e[0-9]*/*.qmd")):
     code = []
     for block in re.findall(r"^```\{webr\}\n(.*?)^```$", page.read_text(), re.M | re.S):
         if re.search(r"^#\| *exercise:", block, re.M):

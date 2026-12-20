@@ -125,11 +125,11 @@ Every module has an overview page with a Concepts guide, practice, a case study,
 
 ### Extension modules for self-study
 
-Take these after the core modules, or earlier when your capstone needs them. They are planned and will be added after the core modules are complete.
+Take these after the core modules, or earlier when your capstone needs them. Each has a Concepts guide, practice, a case study, an optional assignment and a summary, and no class session. The others are planned.
 
 | Module | Topic |
 |---|---|
-| E1 | Differential expression with DESeq2. A small worked example is already in the [course repository](https://github.com/kavonrtep/r_for_biologists/tree/main/examples/plant-counts). |
+| E1 | [Differential expression with DESeq2](lessons/e1-rna-seq.qmd) |
 | E2 | Phylogenetic trees with ape, treeio and ggtree |
 | E3 | Genome tracks and genomic visualisation |
 | E4 | Collaboration with GitHub: branches, pull requests, continuous integration |

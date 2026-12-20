@@ -1,0 +1,227 @@
+---
+title: "Case study: which genes respond to cold?"
+subtitle: "Extension E1 · Case study"
+description: "Analyse a cold-stress RNA-seq experiment with DESeq2: align a sorted sample sheet, set the reference level, find the chamber run in a PCA and block it in the design, check the result against known cold-marker genes, and report it."
+resources:
+  - data/counts.csv
+  - data/samples.csv
+  - data/genes.csv
+---
+
+This case study takes a cold-stress RNA-seq experiment from the count table to a reported list of cold-responsive genes. Three mistakes are waiting in the data, each of which gives a result that looks fine. The code ran when this page was built; run it yourself on the course server (`conda activate r-course-bioc`) in a folder with the three files below. Read from top to bottom and answer each **Predict** prompt before you read on. Allow about 45 minutes.
+
+```{r}
+#| include: false
+suppressPackageStartupMessages(library(DESeq2))
+library(ggplot2)
+```
+
+## The question
+
+When *Arabidopsis* is moved to 4 °C, the CBF transcription factors (CBF1, CBF2, CBF3) are induced within an hour. They switch on the **COR** (cold-regulated) genes such as *COR15A*, *COR47*, *KIN1* and *RD29A*, whose products protect membranes and proteins and build up freezing tolerance over the following days.
+
+A colleague grew seedlings in a growth chamber for 10 days and then moved half of them to 4 °C for 24 hours. The chamber holds only two trays, so the experiment was run four times, with one control and one cold tray each time: eight samples, `S01` to `S08`, in four **runs**. RNA was sequenced and reads were counted per gene.
+
+> Which genes change expression after 24 hours of cold, and by how much?
+
+The data are simulated for this course: 4,000 genes, with invented identifiers apart from the eight cold markers named above, which keep their real AGI codes. Because the data are simulated, the true answer is known, and the case study can show what each mistake costs.
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/counts.csv")
+preview_csv("data/samples.csv")
+preview_csv("data/genes.csv")
+```
+
+## Step 1: line up the samples
+
+```{r}
+counts <- read.csv("data/counts.csv")
+samples <- read.csv("data/samples.csv")
+m <- as.matrix(counts[, -1])
+rownames(m) <- counts$gene_id
+dim(m)
+colnames(m)
+samples
+```
+
+**Predict.** If you passed `samples` to `DESeqDataSetFromMatrix()` as it is, which condition would sample `S01` be given?
+
+The sample sheet was sorted by condition in a spreadsheet: the four cold samples first. Its rows are not in the order of the count columns, and because `read.csv()` gives it row names `1` to `8`, DESeq2 has nothing to check them against. Here is what happens if nobody notices:
+
+```{r}
+wrong <- samples
+wrong$condition <- factor(wrong$condition, levels = c("control", "cold"))
+dds_wrong <- DESeqDataSetFromMatrix(m, wrong, design = ~ condition)
+dds_wrong <- DESeq(dds_wrong[rowSums(counts(dds_wrong)) >= 10, ], quiet = TRUE)
+res_wrong <- results(dds_wrong, alpha = 0.05)
+data.frame(sample = colnames(m), labelled_as = wrong$condition, actually = samples$condition[match(colnames(m), samples$sample)])
+sum(res_wrong$padj < 0.05, na.rm = TRUE)
+res_wrong["AT2G42540", c("log2FoldChange", "padj")]   # COR15A
+```
+
+The analysis runs without a warning and reports `r sum(res_wrong$padj < 0.05, na.rm = TRUE)` significant genes. But the "cold" group is S01 to S04, which are runs 1 and 2, and the "control" group is runs 3 and 4. This is a comparison of chamber runs. *COR15A*, the strongest cold gene in the experiment, is not significant (adjusted p-value `r signif(res_wrong["AT2G42540", "padj"], 2)`), because each "group" contains two real cold samples and two real controls. Every gene list from this would be about the chamber, not the cold.
+
+Align by ID and check it:
+
+```{r}
+sheet <- samples[match(colnames(m), samples$sample), ]
+rownames(sheet) <- sheet$sample
+stopifnot(identical(rownames(sheet), colnames(m)))
+sheet
+```
+
+## Step 2: choose the reference
+
+```{r}
+levels(factor(sheet$condition))
+```
+
+**Predict.** With these default levels, will the fold change of *COR15A* be positive or negative?
+
+```{r}
+sheet_default <- sheet
+sheet_default$condition <- factor(sheet_default$condition)
+dds_default <- DESeqDataSetFromMatrix(m, sheet_default, design = ~ condition)
+dds_default <- DESeq(dds_default[rowSums(counts(dds_default)) >= 10, ], quiet = TRUE)
+resultsNames(dds_default)
+round(results(dds_default)["AT2G42540", "log2FoldChange"], 2)
+```
+
+"cold" sorts before "control", so cold became the reference and every fold change is control relative to cold: *COR15A* comes out at `r round(results(dds_default)["AT2G42540", "log2FoldChange"], 2)`, strongly "down". DESeq2 printed a warning here, because a level is literally called "control"; with "4C" and "22C", or "treated" and "mock", it would not have. The name `condition_control_vs_cold` tells you the direction. Fix the levels and keep them fixed:
+
+```{r}
+sheet$condition <- factor(sheet$condition, levels = c("control", "cold"))
+sheet$run <- factor(sheet$run)
+```
+
+## Step 3: filter and fit the simple model
+
+```{r}
+dds1 <- DESeqDataSetFromMatrix(m, sheet, design = ~ condition)
+keep <- rowSums(counts(dds1)) >= 10
+table(keep)
+dds1 <- DESeq(dds1[keep, ], quiet = TRUE)
+res1 <- results(dds1, alpha = 0.05)
+summary(res1)
+```
+
+The filter removes `r sum(!keep)` genes that have almost no reads. The simple model finds `r sum(res1$padj < 0.05, na.rm = TRUE)` genes at an FDR of 5%, and `r sum(is.na(res1$padj))` genes have no adjusted p-value because of independent filtering.
+
+## Step 4: look at the samples
+
+```{r}
+#| fig-height: 3.5
+vsd <- vst(dds1, blind = TRUE)
+pca <- plotPCA(vsd, intgroup = c("condition", "run"), returnData = TRUE)
+pct <- round(100 * attr(pca, "percentVar"))
+ggplot(pca, aes(PC1, PC2, colour = condition, shape = run)) +
+  geom_point(size = 3) +
+  labs(x = paste0("PC1: ", pct[1], "% of variance"), y = paste0("PC2: ", pct[2], "% of variance")) +
+  theme_minimal()
+```
+
+**Predict** before reading on: what separates the samples on PC1, and what on PC2?
+
+Cold separates the samples cleanly on PC1 (`r pct[1]`% of the variance): the treatment is the strongest effect, which is what you hope to see. On PC2 (`r pct[2]`%), the control and cold sample of the same run sit at the same height: run 3 at the top, run 4 at the bottom. The run shifts many genes a little in both of its samples. In the simple model that shift is counted as noise between replicates.
+
+The experiment was designed for this: each run has one sample of each condition, so the run can be put in the model and the comparison made *within* runs.
+
+```{r}
+dds2 <- DESeqDataSetFromMatrix(m, sheet, design = ~ run + condition)
+dds2 <- DESeq(dds2[keep, ], quiet = TRUE)
+resultsNames(dds2)
+res2 <- results(dds2, alpha = 0.05)
+summary(res2)
+```
+
+Blocking on the run raises the number of significant genes from `r sum(res1$padj < 0.05, na.rm = TRUE)` to `r sum(res2$padj < 0.05, na.rm = TRUE)`. Because the data are simulated, we can say what that means: of the 500 genes that truly respond, the simple model found 280 and the blocked model 336; the number of false calls rose from 1 to 12, which is within the 5% false discovery rate asked for. (These four numbers come from the simulation's answer key, which is not part of the student files.)
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why was blocking possible here?
+
+Because every run contains both conditions. If runs 1 and 2 had been all control and runs 3 and 4 all cold, run and condition would be confounded: the model matrix would not be full rank, and no analysis could tell a cold effect from a chamber effect. Balance in the design is what makes the correction possible.
+:::
+
+## Step 5: check the result against what is known
+
+A gene list is only as believable as its checks. The eight cold markers are an independent check: they must come out strongly up.
+
+```{r}
+markers <- c(CBF1 = "AT4G25490", CBF2 = "AT4G25470", CBF3 = "AT4G25480", COR15A = "AT2G42540",
+             COR47 = "AT1G20440", KIN1 = "AT5G15960", RD29A = "AT5G52310", ERD10 = "AT1G20450")
+check <- data.frame(symbol = names(markers),
+                    log2FC = round(res2[markers, "log2FoldChange"], 2),
+                    padj = signif(res2[markers, "padj"], 2))
+check
+stopifnot(all(check$log2FC > 1), all(check$padj < 0.05))
+```
+
+All eight are up, from `r min(check$log2FC)` (*ERD10*) to `r max(check$log2FC)` (*COR15A*) on the log₂ scale: *COR15A* is about `r round(2^max(check$log2FC))`-fold higher in the cold. Had the reference been wrong, this check would have failed with every sign reversed. Had the samples been misaligned, *COR15A* would not have been significant.
+
+**Effect size beside significance.**
+
+```{r}
+sig <- subset(as.data.frame(res2), padj < 0.05)
+c(up = sum(sig$log2FoldChange > 0), down = sum(sig$log2FoldChange < 0),
+  at_least_twofold = sum(abs(sig$log2FoldChange) >= 1))
+```
+
+## Step 6: plot and annotate
+
+```{r}
+#| fig-height: 4
+plot_df <- as.data.frame(res2)
+plot_df$direction <- ifelse(is.na(plot_df$padj) | plot_df$padj >= 0.05, "n.s.",
+                            ifelse(plot_df$log2FoldChange > 0, "up", "down"))
+plot_df$capped <- pmin(-log10(plot_df$padj), 50)
+ggplot(plot_df, aes(log2FoldChange, capped, colour = direction)) +
+  geom_point(size = 0.8) +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+  scale_colour_manual(values = c(down = "steelblue", n.s. = "grey65", up = "firebrick")) +
+  labs(x = "log2 fold change (cold / control)", y = "-log10 adjusted p-value (capped at 50)") +
+  theme_minimal()
+```
+
+The markers are so significant that their adjusted p-values reach 10⁻³⁰⁰, which would squash every other gene against the x-axis; the y-axis is capped at 50, and the label says so.
+
+Now add the symbols for the report:
+
+```{r}
+genes <- read.csv("data/genes.csv")
+res_df <- data.frame(gene_id = rownames(res2), as.data.frame(res2))
+annotated <- merge(res_df, genes, by = "gene_id", all.x = TRUE)
+c(before = nrow(res_df), after = nrow(annotated))
+genes[duplicated(genes$gene_id) | duplicated(genes$gene_id, fromLast = TRUE), ]
+```
+
+**Predict:** where does the extra row come from? The annotation file lists *COR47* twice, so the join duplicated its result. Counting significant genes after this join would give one too many. Remove exact duplicates from the annotation first, then join again:
+
+```{r}
+genes <- genes[!duplicated(genes), ]
+annotated <- merge(res_df, genes, by = "gene_id", all.x = TRUE)
+stopifnot(nrow(annotated) == nrow(res_df))
+head(annotated[order(annotated$padj), c("gene_id", "symbol", "baseMean", "log2FoldChange", "padj")], 5)
+```
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what if the duplicate had two different symbols?
+
+`!duplicated(genes)` removes only identical rows. If one identifier had two different symbols, you would have to decide: keep the first, or paste both into one string with `aggregate(symbol ~ gene_id, genes, paste, collapse = "/")`. Whichever you choose, the row count after the join must equal the row count before it.
+:::
+
+## What to report
+
+> RNA was sequenced from eight pools of 10-day-old seedlings, one control and one cold-treated (24 h, 4 °C) pool in each of four growth-chamber runs. Reads were counted per gene; 17 of 4,000 genes with fewer than 10 reads in total were removed. Differential expression was tested with DESeq2 1.50 using the design `~ run + condition`, with control as the reference level. At a false discovery rate of 5%, 348 genes changed (224 up and 124 down in the cold), 278 of them at least twofold. All eight known cold-response genes tested were induced, from 2.5 log₂ units (*ERD10*) to 6.2 (*COR15A*). Samples separated by condition on the first principal component (71% of the variance) and by chamber run on the second (8%).
+
+The report names the design, the reference, the filter and the software version, and it gives effect sizes as well as a count. It also says that the chamber run was blocked, which a reader needs in order to repeat the analysis.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what can this experiment not show?
+
+It is one time point, so it cannot separate early CBF targets from later secondary responses. Each sample is a pool of seedlings, so it cannot say anything about variation between individual plants. And a change in mRNA is not a change in protein or in freezing tolerance; that needs a different experiment.
+:::
+
+The [assignment](assignment.qmd) repeats this analysis on a real data set, where the answer is not known in advance.

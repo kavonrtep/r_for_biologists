@@ -1,0 +1,352 @@
+---
+title: "E1 practice: differential expression"
+exercise_id: rnaseq-checks
+lesson_id: rna-seq
+objectives:
+  - "Align a sample sheet with the columns of a count matrix and check it"
+  - "Set the reference level of a factor so that fold changes have the intended sign"
+  - "Compute a size factor by the median of ratios"
+  - "Count significant genes correctly when adjusted p-values are missing"
+  - "Recognise a confounded design and a join that duplicates results"
+minutes: 40
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: review
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [E1 Concepts guide](../lessons/e1-rna-seq/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (5 of them, about 20 minutes) are the required path. They use base R only, because DESeq2 does not run in the browser: they practise the steps around DESeq2 that most often go wrong. All counts are invented.
+
+## Put the sample sheet in count order
+
+**Core** · *Write · `match()`.* The count matrix has columns `S1`–`S4`; the sample sheet arrived sorted by condition. Reorder `sheet` so that its rows follow `colnames(m)`, and return its `condition` column.
+
+```{webr}
+#| exercise: align_sheet
+m <- matrix(c(10, 50, 12, 48, 30, 5, 28, 6), nrow = 2,
+            dimnames = list(c("g1", "g2"), c("S1", "S2", "S3", "S4")))
+sheet <- data.frame(sample = c("S2", "S4", "S1", "S3"),
+                    condition = c("cold", "cold", "control", "control"))
+sheet <- sheet[______, ]
+stopifnot(identical(sheet$sample, colnames(m)))
+sheet$condition
+```
+
+::: {.hint exercise="align_sheet"}
+`match(colnames(m), sheet$sample)` gives, for each count column, the row of the sheet that describes it.
+:::
+
+```{webr}
+#| exercise: align_sheet
+#| check: true
+ok <- identical(as.character(.result), c("control", "cold", "control", "cold"))
+list(correct = ok, message = if (ok) "Correct: S1 and S3 are control, S2 and S4 cold. Used in its sorted order, the sheet would have labelled S1 as cold." else "Not quite. The rows should follow colnames(m): use match(colnames(m), sheet$sample) as the row index.")
+```
+
+```{webr}
+#| exercise: align_sheet
+#| solution: true
+m <- matrix(c(10, 50, 12, 48, 30, 5, 28, 6), nrow = 2,
+            dimnames = list(c("g1", "g2"), c("S1", "S2", "S3", "S4")))
+sheet <- data.frame(sample = c("S2", "S4", "S1", "S3"),
+                    condition = c("cold", "cold", "control", "control"))
+sheet <- sheet[match(colnames(m), sheet$sample), ]
+stopifnot(identical(sheet$sample, colnames(m)))
+sheet$condition
+```
+
+## Make control the reference
+
+**Core** · *Write · factor levels.* Turn `genotype` into a factor whose **first** level is `"wildtype"`, so that fold changes are mutant relative to wild type. Return its levels.
+
+```{webr}
+#| exercise: reference_level
+genotype <- c("wildtype", "myb36", "wildtype", "myb36")
+genotype <- factor(genotype, levels = ______)
+levels(genotype)
+```
+
+::: {.hint exercise="reference_level"}
+Give the levels in the order you want: `c("wildtype", "myb36")`. The default would put `"myb36"` first, because it sorts first.
+:::
+
+```{webr}
+#| exercise: reference_level
+#| check: true
+ok <- identical(.result, c("wildtype", "myb36"))
+list(correct = ok, message = if (ok) "Correct: wildtype is the reference, and a positive log2 fold change will mean higher in myb36." else "Not quite: the levels should be c('wildtype', 'myb36'), with the reference first.")
+```
+
+```{webr}
+#| exercise: reference_level
+#| solution: true
+genotype <- c("wildtype", "myb36", "wildtype", "myb36")
+genotype <- factor(genotype, levels = c("wildtype", "myb36"))
+levels(genotype)
+```
+
+## Count the genes that survive the filter
+
+*Write · `rowSums()`.* Keep the genes with at least 10 reads in total over all samples. How many are kept? Store the logical vector in `keep` and return `sum(keep)`.
+
+```{webr}
+#| exercise: filter_low
+counts <- matrix(c(0, 0, 0, 0,
+                   3, 2, 4, 0,
+                   5, 1, 2, 2,
+                   120, 98, 140, 101,
+                   0, 0, 11, 0), nrow = 5, byrow = TRUE,
+                 dimnames = list(paste0("g", 1:5), paste0("S", 1:4)))
+keep <- ______
+sum(keep)
+```
+
+::: {.hint exercise="filter_low"}
+`rowSums(counts) >= 10`. Work out each row's total by hand first: 0, 9, 10, 459, 11.
+:::
+
+```{webr}
+#| exercise: filter_low
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 3))
+list(correct = ok, message = if (ok) "Correct: g3, g4 and g5 are kept. g3 has exactly 10 reads, and >= keeps it; g5 has all 11 reads in one sample, which this filter does not notice." else "Not quite: the totals are 0, 9, 10, 459 and 11, so three genes reach 10.")
+```
+
+```{webr}
+#| exercise: filter_low
+#| solution: true
+counts <- matrix(c(0, 0, 0, 0,
+                   3, 2, 4, 0,
+                   5, 1, 2, 2,
+                   120, 98, 140, 101,
+                   0, 0, 11, 0), nrow = 5, byrow = TRUE,
+                 dimnames = list(paste0("g", 1:5), paste0("S", 1:4)))
+keep <- rowSums(counts) >= 10
+sum(keep)
+```
+
+## A size factor by hand
+
+**Core** · *Read · median of ratios.* Four genes, two samples. Sample B was sequenced twice as deeply as A, but gene `g4` is also strongly induced in B. Compute B's size factor by the median of ratios: the geometric mean of each gene is the pseudo-reference, and the size factor is the median of count / reference.
+
+```{webr}
+#| exercise: size_factor
+m <- cbind(A = c(g1 = 100, g2 = 50, g3 = 10, g4 = 20),
+           B = c(g1 = 200, g2 = 100, g3 = 20, g4 = 400))
+reference <- exp(rowMeans(log(m)))
+ratios_B <- m[, "B"] / reference
+______
+```
+
+::: {.hint exercise="size_factor"}
+`median(ratios_B)`. Three genes give the same ratio, √2 ≈ 1.414; only `g4` differs, and the median ignores it.
+:::
+
+```{webr}
+#| exercise: size_factor
+#| check: true
+ok <- is.numeric(.result) && length(.result) == 1 && abs(.result - sqrt(2)) < 1e-6
+list(correct = ok, message = if (ok) "Correct: 1.414 for B and 0.707 for A, a ratio of exactly 2, as sequenced. Total-count scaling would make B four times deeper than A (720 against 180 reads), because g4's induction adds reads." else "Not quite: the answer is median(ratios_B), which is sqrt(2) = 1.414.")
+```
+
+```{webr}
+#| exercise: size_factor
+#| solution: true
+m <- cbind(A = c(g1 = 100, g2 = 50, g3 = 10, g4 = 20),
+           B = c(g1 = 200, g2 = 100, g3 = 20, g4 = 400))
+reference <- exp(rowMeans(log(m)))
+ratios_B <- m[, "B"] / reference
+median(ratios_B)
+```
+
+## How many-fold?
+
+*Read · the log₂ scale.* A gene has `log2FoldChange = -2.5` with control as the reference. By what factor is it lower in the treatment? Return the positive factor, for example `3` for "three times lower".
+
+```{webr}
+#| exercise: fold_factor
+lfc <- -2.5
+______
+```
+
+::: {.hint exercise="fold_factor"}
+A log₂ fold change of −2.5 means the treatment has 2^−2.5 times the control level. "Times lower" is the inverse: `2^2.5`.
+:::
+
+```{webr}
+#| exercise: fold_factor
+#| check: true
+ok <- is.numeric(.result) && abs(.result - 2^2.5) < 0.01
+list(correct = ok, message = if (ok) "Correct: about 5.66 times lower. On the log2 scale, -2.5 and +2.5 are the same size of change in opposite directions." else "Not quite: the factor is 2^2.5, about 5.66.")
+```
+
+```{webr}
+#| exercise: fold_factor
+#| solution: true
+lfc <- -2.5
+2^abs(lfc)
+```
+
+## Count significant genes with missing values
+
+**Core** · *Write · `NA` in `padj`.* Count the genes with an adjusted p-value below 0.05. Some `padj` values are `NA`, as DESeq2 produces for filtered genes.
+
+```{webr}
+#| exercise: count_sig
+padj <- c(0.001, NA, 0.2, 0.04, NA, 0.049, 0.06, 1e-12)
+______
+```
+
+::: {.hint exercise="count_sig"}
+`sum(padj < 0.05)` gives `NA`, because a comparison with `NA` is `NA`. Add `na.rm = TRUE`, or count with `which()`.
+:::
+
+```{webr}
+#| exercise: count_sig
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 4))
+list(correct = ok, message = if (ok) "Correct: four genes. A missing padj means not tested, not significant." else "Not quite: four values are below 0.05 (0.001, 0.04, 0.049 and 1e-12). Use sum(padj < 0.05, na.rm = TRUE).")
+```
+
+```{webr}
+#| exercise: count_sig
+#| solution: true
+padj <- c(0.001, NA, 0.2, 0.04, NA, 0.049, 0.06, 1e-12)
+sum(padj < 0.05, na.rm = TRUE)
+```
+
+## Label genes for a volcano plot
+
+*Write · `ifelse()`.* Label each gene `"up"`, `"down"` or `"n.s."`: up or down if `padj < 0.05` (and not missing), by the sign of the fold change; otherwise `"n.s."`.
+
+```{webr}
+#| exercise: volcano_labels
+res <- data.frame(log2FoldChange = c(2.1, -1.4, 0.3, 3.0, -0.2),
+                  padj = c(0.001, 0.02, 0.6, NA, 0.04))
+significant <- !is.na(res$padj) & res$padj < 0.05
+res$direction <- ifelse(!significant, "n.s.", ______)
+res$direction
+```
+
+::: {.hint exercise="volcano_labels"}
+For the significant genes, the label depends on the sign: `ifelse(res$log2FoldChange > 0, "up", "down")`.
+:::
+
+```{webr}
+#| exercise: volcano_labels
+#| check: true
+ok <- identical(.result, c("up", "down", "n.s.", "n.s.", "down"))
+list(correct = ok, message = if (ok) "Correct. The fourth gene has a large fold change but no padj: it was not tested, so it is not significant." else "Not quite: the expected labels are up, down, n.s., n.s., down.")
+```
+
+```{webr}
+#| exercise: volcano_labels
+#| solution: true
+res <- data.frame(log2FoldChange = c(2.1, -1.4, 0.3, 3.0, -0.2),
+                  padj = c(0.001, 0.02, 0.6, NA, 0.04))
+significant <- !is.na(res$padj) & res$padj < 0.05
+res$direction <- ifelse(!significant, "n.s.", ifelse(res$log2FoldChange > 0, "up", "down"))
+res$direction
+```
+
+## Can this design be blocked?
+
+**Core** · *Read · confounding.* Four samples were sequenced in two batches. Build the model matrix of `~ batch + treatment` and return its **rank** with `qr(mm)$rank`. A full-rank matrix has a rank equal to its number of columns.
+
+```{webr}
+#| exercise: confounded
+design <- data.frame(batch = factor(c("b1", "b1", "b2", "b2")),
+                     treatment = factor(c("mock", "mock", "salt", "salt")))
+mm <- model.matrix(~ batch + treatment, data = design)
+______
+```
+
+::: {.hint exercise="confounded"}
+`qr(mm)$rank`. Compare it with `ncol(mm)`: here every mock sample is in b1 and every salt sample in b2.
+:::
+
+```{webr}
+#| exercise: confounded
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 2))
+list(correct = ok, message = if (ok) "Correct: rank 2 with 3 columns. Batch and treatment are the same column, so DESeq2 would stop with 'the model matrix is not full rank'. Only a balanced design can fix this." else "Not quite: the rank is 2, one less than the 3 columns, because batch and treatment are identical.")
+```
+
+```{webr}
+#| exercise: confounded
+#| solution: true
+design <- data.frame(batch = factor(c("b1", "b1", "b2", "b2")),
+                     treatment = factor(c("mock", "mock", "salt", "salt")))
+mm <- model.matrix(~ batch + treatment, data = design)
+qr(mm)$rank
+```
+
+## A join that adds rows
+
+*Read · annotation.* Predict, then check: how many rows does the joined table have?
+
+```{webr}
+#| exercise: join_rows
+res <- data.frame(gene_id = c("g1", "g2", "g3"), log2FoldChange = c(1.2, -0.5, 2.0))
+annot <- data.frame(gene_id = c("g1", "g2", "g2", "g4"),
+                    symbol = c("CBF1", "COR47", "COR47", "XYZ1"))
+joined <- merge(res, annot, by = "gene_id", all.x = TRUE)
+______
+```
+
+::: {.hint exercise="join_rows"}
+`nrow(joined)`. `g2` appears twice in the annotation, so its result is repeated; `g3` has no symbol but is kept by `all.x = TRUE`; `g4` has no result and is dropped.
+:::
+
+```{webr}
+#| exercise: join_rows
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 4))
+list(correct = ok, message = if (ok) "Correct: four rows from three results, because g2 is duplicated. Remove duplicate annotation rows before joining, and check that the row count does not change." else "Not quite: the join gives 4 rows. g2 appears twice in the annotation.")
+```
+
+```{webr}
+#| exercise: join_rows
+#| solution: true
+res <- data.frame(gene_id = c("g1", "g2", "g3"), log2FoldChange = c(1.2, -0.5, 2.0))
+annot <- data.frame(gene_id = c("g1", "g2", "g2", "g4"),
+                    symbol = c("CBF1", "COR47", "COR47", "XYZ1"))
+joined <- merge(res, annot, by = "gene_id", all.x = TRUE)
+nrow(joined)
+```
+
+## Investigate: when the median of ratios fails
+
+*Ungraded.* The median of ratios assumes that most genes do not change. Simulate 100 genes and two samples with the same sequencing depth, then switch on more and more genes fourfold in sample B. At what fraction of induced genes does B's size factor stop being 1? What does that mean for the unchanged genes?
+
+```{webr}
+set.seed(3)
+base <- rexp(100, 1 / 200) + 10
+for (fraction in c(0.1, 0.3, 0.5, 0.7)) {
+  induced <- seq_len(round(100 * fraction))
+  B <- base; B[induced] <- 4 * B[induced]
+  m <- cbind(A = base, B = B)
+  reference <- exp(rowMeans(log(m)))
+  cat(fraction, round(median(m[, "B"] / reference) / median(m[, "A"] / reference), 2), "\n")
+}
+```
+
+## Local practice
+
+On the course server, in the Bioconductor environment (`conda activate r-course-bioc`), repeat these with DESeq2 itself:
+
+- Build a `DESeqDataSet` from the case study's files with the sample sheet in its sorted order but with row names set, and read DESeq2's error.
+- Fit `~ condition` and `~ run + condition`, and compare `resultsNames()` and the number of genes with `padj < 0.05`.
+- Run `results(dds, lfcThreshold = 1)` and compare the count with filtering `abs(log2FoldChange) >= 1` after the default test. Which is stricter, and why?

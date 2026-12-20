@@ -149,3 +149,13 @@ in_copy("cell-explorer", function() {
   stopifnot(sum(res$failed) == 0, sum(res$nb) >= 38)
 })
 cat("Module 12 reference: MYB36 at <= 5% mitochondrial reads keeps 1871 cells; endodermis 216 cells, 81.9% expressing.\n")
+
+in_copy("airway-dex", function() {
+  invisible(capture.output(source("scripts/check_setup.R", local = new.env())))
+  env <- new.env()
+  suppressMessages(invisible(capture.output(sys.source(file.path(fixtures, "airway_dex.R"), envir = env))))
+  stopifnot(env$n_simple == 2713, env$n_blocked == 4030, identical(env$pct, c(41, 26)),
+            all(env$known_tab$log2FoldChange > 2.5), all(env$known_tab$padj < 1e-15),
+            env$n_twofold == 999, env$n_lfc1 == 243, file.exists("results/dex_results.csv"))
+})
+cat("E1 reference: 2713 genes with ~ treatment, 4030 with ~ cell_line + treatment; the six confirmed genes up 2.6 to 4.5 log2 units; 999 significant and twofold, 243 by lfcThreshold = 1.\n")
