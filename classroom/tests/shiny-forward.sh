@@ -39,7 +39,7 @@ if grep -q "Root-tip cell explorer" <<<"$page"; then
 else
   echo "FAIL: no app page through the tunnel; app log:"; sed 's/^/   /' /tmp/shiny-forward.log; fail=1
 fi
-js=$(grep -oE 'shiny-[0-9.]+/shiny\.min\.js|shared/shiny\.min\.js' <<<"$page" | head -1)
+js=$(grep -oE 'src="[^"]*shiny(\.min)?\.js"' <<<"$page" | head -1 | sed 's/^src="//; s/"$//')
 if [[ -n $js ]] && curl -fsS -o /dev/null "http://127.0.0.1:$LOCAL/$js"; then
   echo "PASS: Shiny's JavaScript loads through the tunnel ($js)"
 else
