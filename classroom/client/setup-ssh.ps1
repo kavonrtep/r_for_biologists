@@ -80,6 +80,21 @@ while ($old.Count -gt 0 -and -not $old[0].Trim()) { $old = @($old | Select-Objec
 if ($old.Count -gt 0) { $block += ''; $block += $old }
 Write-Text $config (($block -join "`n") + "`n")
 
+# Positron: do not ask whether to trust each folder. Without trust, a folder opens in
+# restricted mode and R does not start, which students otherwise meet on every project.
+$pset = Join-Path $env:APPDATA 'Positron\User\settings.json'
+$trust = '"security.workspace.trust.enabled": false'
+if (-not (Test-Path $pset) -or -not "$(Get-Content -Raw $pset)".Trim()) {
+  New-Item -ItemType Directory -Force -Path (Split-Path $pset) | Out-Null
+  Write-Text $pset ("{`n  $trust`n}`n")
+} elseif ((Get-Content -Raw $pset) -notmatch '"security\.workspace\.trust\.enabled"') {
+  Copy-Item -Force $pset "$pset.bak"
+  $text = Get-Content -Raw $pset
+  $i = $text.IndexOf('{')
+  Write-Text $pset ($text.Substring(0, $i + 1) + "`n  $trust," + $text.Substring($i + 1))
+}
+Write-Host "Positron will open folders without asking whether to trust them ($pset)."
+
 Write-Host "Done. The key is in $key and the host '$alias' is in $config."
 Write-Host "Test the connection in this terminal (type the passphrase when asked):"
 Write-Host "    ssh $alias"

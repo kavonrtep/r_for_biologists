@@ -50,7 +50,7 @@ Extract the ZIP into your **university home drive** (the network drive you see o
 
 Do this once on each computer you use. If a university computer forgets your settings when you log out, repeat it after you log in. It takes less than a minute.
 
-1. Open Positron. Choose **File → Open Folder** and open the extracted key folder.
+1. Open Positron. Choose **File → Open Folder** and open the extracted key folder. If Positron asks whether you trust the authors of the files in this folder, choose **Yes, I trust the authors**. This is the only time it asks.
 2. Open a terminal with **Terminal → New Terminal**. Its working folder is the key folder.
 3. Run the setup script:
 
@@ -68,7 +68,7 @@ bash setup-ssh.sh
 ```
 :::
 
-The script copies the private key into the `.ssh` folder of your user account on this computer, allows only you to read it, records the server's identity, and adds an entry named `r-course` to the SSH configuration file `.ssh/config`. It prints `Done.` when it finishes.
+The script copies the private key into the `.ssh` folder of your user account on this computer, allows only you to read it, records the server's identity, and adds an entry named `r-course` to the SSH configuration file `.ssh/config`. It also tells Positron not to ask, for every folder you open, whether you trust its authors: a folder you do not trust opens in *restricted mode*, in which R does not start. It prints `Done.` when it finishes.
 
 4. Test the connection in the same terminal:
 
@@ -221,6 +221,7 @@ unzip bacterial-growth-0.1.3.zip
 | The terminal reports `Rscript: command not found` | Run `conda activate r-course` in that terminal. |
 | `opencode` stops with `bad file reference` and `.e-infra-key does not exist` | Your API key file is missing on the server. Save it as described in [Register for the course AI service](#ai-service). |
 | A package loads in the terminal but not in Positron, or the reverse | Run `R.home()` and `.libPaths()` in both sessions. If they differ, select the `r-course` interpreter in Positron. [More on library paths](../reference/r-workflow.qmd) |
+| A folder opens in *Restricted Mode* (a banner at the top), and the R console does not start | Positron asked whether you trust the folder and the answer was no, or the setup script has not run on this computer. Click the banner and choose **Trust**, or run the setup script again (step 3 above) and reload the window. |
 | `cannot open file 'data/…': No such file or directory` | Positron has a folder above the project open, so R looks for `data/` in the wrong place. Run `getwd()`: it must end with the project's name, such as `01-growth`. Open the project folder itself with **File → Open Folder**. |
 | `install.packages()` asks about a "personal library", or fails with "not writable" | The course packages are already installed in the shared environment, and students cannot change it. Check first that you selected the right R (`r-course-bioc` for modules 9 and 10 and the extensions); `library(pkg)` then works. If a package is really missing, ask the instructor instead of installing it, so that everyone keeps the same versions. If a coding agent proposes to install a package, refuse and ask. |
 

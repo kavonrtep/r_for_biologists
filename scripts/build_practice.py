@@ -29,19 +29,71 @@ BLANK = "______"
 WIDTH = 88
 
 
-def comment(text, prefix="# "):
-    """Markdown paragraph to wrapped R comment lines."""
+def _inline(text):
     text = re.sub(r"\[([^\]]+)\]\{\.[\w-]+\}", r"\1", text)           # [Write]{.level-w}
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)                 # links
     text = text.replace("**", "").replace("\\", "")
-    text = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?!\w)", r"\1", text)      # *italic*
+    return re.sub(r"(?<![\w*])\*([^*\n]+)\*(?!\w)", r"\1", text)      # *italic*
+
+
+ITEM = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
+
+
+def comment(text, prefix="# "):
+    """Markdown to R comment lines that keep its shape: paragraphs, list items (one per
+    line, with a hanging indent), headings, code blocks and tables."""
+    width = WIDTH - len(prefix)
     out = []
-    for para in re.split(r"\n\s*\n", text.strip()):
-        para = " ".join(line.strip() for line in para.splitlines())
+
+    def wrap(words, first, rest):
+        # Keep short inline code on one line: protect its spaces while wrapping.
+        words = re.sub(r"`[^`]{1,40}`", lambda m: m.group(0).replace(" ", "\x00"), words)
+        lines = textwrap.wrap(words, width, initial_indent=first, subsequent_indent=rest,
+                              break_on_hyphens=False) or [first.rstrip()]
+        return [line.replace("\x00", " ") for line in lines]
+
+    for block in re.split(r"\n\s*\n", text.strip("\n")):
+        lines = [line for line in block.splitlines() if not line.strip().startswith(":::")]
+        if not any(line.strip() for line in lines):
+            continue
+        para = []
+        if lines[0].lstrip().startswith("```"):                         # code block
+            out += ["  " + line for line in lines if not line.lstrip().startswith("```")]
+        elif all(line.lstrip().startswith("|") for line in lines):     # table
+            out += [_inline(line) for line in lines if not re.match(r"^\s*\|[-:| ]+\|\s*$", line)]
+        elif re.match(r"^#{1,6} ", lines[0]):                          # heading
+            title = _inline(lines[0].lstrip("#").strip())
+            out += [title, "-" * min(len(title), width)]
+            para = lines[1:]
+        elif any(ITEM.match(line) for line in lines):                  # list
+            items, lead = [], []
+            for line in lines:
+                m = ITEM.match(line)
+                if m:
+                    items.append([m.group(1), m.group(2), m.group(3).strip()])
+                elif items:
+                    items[-1][2] += " " + line.strip()
+                else:
+                    lead.append(line.strip())
+            if lead:
+                out += wrap(_inline(" ".join(lead)), "", "")
+            wrapped = []
+            for indent, marker, body in items:
+                first = indent + marker + " "
+                wrapped.append(wrap(_inline(body), first, " " * len(first)))
+            spaced = any(len(w) > 1 for w in wrapped)
+            for i, w in enumerate(wrapped):
+                if spaced and i:
+                    out.append("")
+                out += w
+        else:
+            para = lines
         if para:
-            out += textwrap.wrap(para, WIDTH - len(prefix), break_on_hyphens=False) or [""]
-            out.append("")
-    return [prefix + line if line else "#" for line in out[:-1]]
+            out += wrap(_inline(" ".join(line.strip() for line in para)), "", "")
+        out.append("")
+    while out and out[-1] == "":
+        out.pop()
+    return [prefix + line if line.strip() else "#" for line in out]
 
 
 def blocks(text):
@@ -128,7 +180,7 @@ def page_script(page, data, title, url):
     meta, _ = front_matter(text)
     for name in meta.get("resources") or []:
         data.resource(page.parent, name)
-    out = [f"# {title}", f"# {meta.get('title', '')}", f"# The page: {url}", "#",
+    out = [f"# {title}", f"# {meta.get('title', '')}", "# The page:", f"#   {url}", "#",
            "# Run the code section by section (Ctrl+Enter runs the current line or selection)",
            "# and read the page alongside. Paths are relative to this folder: open the folder",
            "# in Positron with File > Open Folder, or setwd() to it.", ""]
@@ -138,7 +190,10 @@ def page_script(page, data, title, url):
     for kind, *rest in blocks(text):
         if kind == "heading":
             level, heading = rest
-            out += ["", ("# " if level == 2 else "## ") + heading + " ----", ""]
+            if len(heading) > 60 or heading.startswith("Check yourself"):
+                out += [""] + comment(heading) + [""]          # a question, not a section
+            else:
+                out += ["", ("# " if level == 2 else "## ") + heading + " ----", ""]
         elif kind == "prose":
             para = rest[0].strip()
             if re.match(r"^\*\*(Predict|Check yourself)", para):
@@ -172,7 +227,7 @@ def practice_scripts(page, data, title, url):
     for name in meta.get("resources") or []:
         data.resource(page.parent, name)
     packages = (meta.get("webr") or {}).get("packages") or []
-    head = [f"# {title}", f"# {meta.get('title', '')}", f"# The page: {url}", "#",
+    head = [f"# {title}", f"# {meta.get('title', '')}", "# The page:", f"#   {url}", "#",
             "# Replace each `______` and run the whole check(\"id\", { ... }) call: select it, or put",
             "# the cursor on its first line and press Ctrl+Enter. check() runs your code, prints the",
             "# result and says whether it is correct. The solutions are on the page, hidden.", "",
@@ -184,7 +239,7 @@ def practice_scripts(page, data, title, url):
     for kind, *rest in blocks(text):
         if kind == "heading":
             current = rest[1]
-            out += ["", "# " + current + " ----", ""]
+            out += ["", *comment(current + " ----"), ""]
             prose_after_heading = []
         elif kind == "prose":
             para = rest[0]
@@ -222,7 +277,7 @@ def practice_scripts(page, data, title, url):
             continue
         eid = m.group(1)
         entry = exercises[eid]
-        body = re.sub(r"(?<![`\w])_{3,}(?![`\w])", "`" + BLANK + "`", entry.get("code", ""))
+        body = re.sub(r"""(?<![`\w"'])_{3,}(?![`\w"'])""", "`" + BLANK + "`", entry.get("code", ""))
         if parses(body):
             lines.append(f'check("{eid}", {{')
             lines += ["  " + l if l else "" for l in body.split("\n")]

@@ -6,6 +6,7 @@
 #
 # It copies the private key to ~/.ssh, records the server's host key, and adds a
 # "r-course" entry to ~/.ssh/config. Running it again replaces the earlier entry.
+# It also turns off Positron's folder-trust prompt (security.workspace.trust.enabled).
 set -euo pipefail
 
 BUNDLE=${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}
@@ -57,6 +58,22 @@ OLD=$(awk -v b="$BEGIN" -v e="$END" '$0==b{skip=1} !skip{print} $0==e{skip=0}' "
 } > "$CONFIG.tmp"
 mv "$CONFIG.tmp" "$CONFIG"
 chmod 600 "$CONFIG"
+
+# Positron: do not ask whether to trust each folder. Without trust, a folder opens in
+# restricted mode and R does not start, which students otherwise meet on every project.
+case "$(uname -s)" in
+  Darwin) PSET="$HOME/Library/Application Support/Positron/User/settings.json" ;;
+  *)      PSET="${XDG_CONFIG_HOME:-$HOME/.config}/Positron/User/settings.json" ;;
+esac
+TRUST='"security.workspace.trust.enabled": false'
+if [[ ! -s "$PSET" ]]; then
+  mkdir -p "$(dirname "$PSET")"
+  printf '{\n  %s\n}\n' "$TRUST" > "$PSET"
+elif ! grep -q '"security.workspace.trust.enabled"' "$PSET"; then
+  cp "$PSET" "$PSET.bak"
+  awk -v t="$TRUST" '!done && /\{/ { sub(/\{/, "{\n  " t ","); done = 1 } { print }' "$PSET.bak" > "$PSET"
+fi
+echo "Positron will open folders without asking whether to trust them ($PSET)."
 
 echo "Done. The key is in $KEY and the host '$ALIAS' is in $CONFIG."
 echo "Test the connection in this terminal (type the passphrase when asked):"
