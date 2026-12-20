@@ -35,12 +35,15 @@ The starter holds a **simulated** draft assembly: five chromosomes totalling 700
 
 ## Get the repository
 
+Your repository is already in your home folder on the course server, as `~/10-variant-annotation`. Open it in Positron with **File → Open Folder**, then in its terminal:
+
 ```bash
 conda activate r-course-bioc
-git clone /srv/r-course/git/ACCOUNT/10-variant-annotation.git ~/10-variant-annotation
 cd ~/10-variant-annotation
 Rscript --vanilla scripts/check_setup.R
 ```
+
+If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/10-variant-annotation.git ~/10-variant-annotation` (replace `ACCOUNT` with your account name).
 
 Look for "The data are present: 5 chromosomes, 700,000 bp, 197 genes, 38 calls, 3 candidates." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. The Bioconductor environment must be active, or `library(GenomicRanges)` fails.
 
@@ -82,7 +85,7 @@ Use a promoter window of 1000 bases upstream, strand-aware, and say so in the co
 
 ## Task 4: test it (manual)
 
-Write `tests/test-annotate.R` using `stopifnot()`. Include at least:
+Open `tests/test-annotate.R`: it is ready, with a section for this task and a hint. Write the tests in it using `stopifnot()`. Include at least:
 
 - the variant you worked out by hand in task 2;
 - one variant in a gene on the minus strand;

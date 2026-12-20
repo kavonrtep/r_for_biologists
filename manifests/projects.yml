@@ -1,6 +1,6 @@
 projects:
   - id: bacterial-growth
-    version: 0.1.2
+    version: 0.1.3
     files:
       - README.md
       - TASKS.md
@@ -10,8 +10,9 @@ projects:
       - data/growth.tsv
       - scripts/check_setup.R
       - scripts/explore.R
+      - scripts/curves.R
   - id: tdna-genotyping
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -21,8 +22,9 @@ projects:
       - data/raw/families.tsv
       - data/raw/pcr_scores.csv
       - scripts/check_setup.R
+      - scripts/clean_genotypes.R
   - id: cpg-islands
-    version: 0.1.1
+    version: 0.1.2
     files:
       - README.md
       - TASKS.md
@@ -31,8 +33,9 @@ projects:
       - data/README.md
       - data/raw/contig_7.fa
       - scripts/check_setup.R
+      - scripts/cpg.R
   - id: cold-expression
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -43,8 +46,9 @@ projects:
       - data/raw/probe_annotation.csv
       - data/raw/samples.csv
       - scripts/check_setup.R
+      - scripts/cold.R
   - id: nanopore-run
-    version: 0.1.1
+    version: 0.1.2
     files:
       - README.md
       - TASKS.md
@@ -54,8 +58,9 @@ projects:
       - data/raw/barcodes.csv
       - data/raw/run_log.csv
       - scripts/check_setup.R
+      - scripts/nanopore.R
   - id: plastid-ddpcr
-    version: 0.1.0
+    version: 0.1.1
     files:
       - README.md
       - TASKS.md
@@ -67,8 +72,9 @@ projects:
       - samples.csv
       - summary.csv
       - scripts/check_setup.R
+      - scripts/copy_number_outline.R
   - id: root-cells
-    version: 0.1.2
+    version: 0.1.3
     files:
       - README.md
       - TASKS.md
@@ -79,8 +85,9 @@ projects:
       - data/root_cells.csv
       - data/root_genes.csv
       - scripts/check_setup.R
+      - scripts/cluster_cells.R
   - id: guide-design
-    version: 0.1.2
+    version: 0.1.3
     files:
       - README.md
       - TASKS.md
@@ -92,8 +99,10 @@ projects:
       - data/raw/background_genome.fa
       - data/raw/guides_tested.csv
       - scripts/check_setup.R
+      - R/find_guides.R
+      - scripts/find_guides.R
   - id: variant-annotation
-    version: 0.1.1
+    version: 0.1.2
     files:
       - README.md
       - TASKS.md
@@ -105,8 +114,12 @@ projects:
       - data/raw/calls.tsv
       - data/raw/candidates.csv
       - scripts/check_setup.R
+      - R/annotate.R
+      - notes.md
+      - scripts/annotate.R
+      - tests/test-annotate.R
   - id: contig-stats
-    version: 0.1.2
+    version: 0.1.3
     files:
       - README.md
       - TASKS.md
@@ -118,6 +131,8 @@ projects:
       - data/raw/asm_illumina.fasta
       - data/raw/asm_scaffolded.fasta
       - scripts/check_setup.R
+      - notes.md
+      - scripts/n_runs.R
   - id: variant-report
     version: 0.1.0
     files:
@@ -146,7 +161,7 @@ projects:
       - tests/test_fold_change.R
       - scripts/check_setup.R
   - id: crispr-editing
-    version: 0.2.1
+    version: 0.2.2
     files:
       - README.md
       - TASKS.md
@@ -159,8 +174,9 @@ projects:
       - data/raw/ampcount_release_notes.txt
       - review/draft_import.R
       - scripts/check_setup.R
+      - tests/test_editing.R
   - id: cell-explorer
-    version: 0.1.2
+    version: 0.1.3
     files:
       - README.md
       - TASKS.md
@@ -172,6 +188,11 @@ projects:
       - data/root_cells.csv
       - data/root_genes.csv
       - scripts/check_setup.R
+      - R/explorer.R
+      - notes.md
+      - tests/testthat/setup.R
+      - tests/testthat/test-explorer.R
+      - tests/testthat/test-server.R
   - id: airway-dex
     version: 0.1.0
     files:

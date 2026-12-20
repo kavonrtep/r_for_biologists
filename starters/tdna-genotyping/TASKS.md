@@ -2,6 +2,15 @@
 
 Work in **manual** mode for tasks 1–5 (R help and the course pages are allowed). Task 6 is **tutor** mode: an assistant may question your reasoning or explain an error, but you write the text.
 
+Your code goes in `scripts/clean_genotypes.R`, the script you hand in. It is ready for you: it has a section for each task below, with the task, space for your code and a hint.
+
+Each task names its **assistance mode**, what an AI assistant may do (R help and the course pages are always allowed):
+
+- **Manual**: you do everything; an assistant may only explain an error message.
+- **Tutor**: you write the code; an assistant may explain concepts and errors and give hints, but not write the solution.
+- **Collaborator**: you specify and check; an assistant may write functions or tests you asked for.
+- **Agent**: a coding agent changes the project under your supervision (module 7).
+
 1. **Look before importing.** Print the first lines of both raw files with `readLines()`. In `notes.md`, write for each file: the separator, whether there is a header, which lines to skip, how missing values are written, and which columns must stay text.
 2. **Import.** In `scripts/clean_genotypes.R`, read both files with every relevant setting stated. Check each with `str()`, and make sure that family identifiers are text and counts are numbers.
 3. **Check and fix the identifiers.** Family identifiers are two-character text, `"01"` to `"12"`. Tabulate the alleles in the family table, find duplicated families in the scores, and compare the family identifiers of the two files with `setdiff()` in both directions. Fix each problem in code with a comment saying why; follow `data/README.md` where it tells you how. Finish with `stopifnot()` checks that both tables have 12 unique, matching family identifiers.

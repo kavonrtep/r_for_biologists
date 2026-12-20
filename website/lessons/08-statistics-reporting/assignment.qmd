@@ -28,11 +28,14 @@ The course took 220 random cells from each of the authors' nine lineages and 1,5
 
 ## Get the repository
 
+Your repository is already in your home folder on the course server, as `~/08-root-cells`. Open it in Positron with **File → Open Folder**, then in its terminal:
+
 ```bash
-git clone /srv/r-course/git/ACCOUNT/08-root-cells.git ~/08-root-cells
 cd ~/08-root-cells
 Rscript --vanilla scripts/check_setup.R
 ```
+
+If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/08-root-cells.git ~/08-root-cells` (replace `ACCOUNT` with your account name).
 
 Look for "The data are present: 1583 genes, 1980 cells." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. In R, load the counts with `library(Matrix)` and `readRDS("data/root_counts.rds")`.
 
@@ -54,7 +57,7 @@ Add at least two rules of your own to `AGENTS.md`, for example about where the l
 
 Start `opencode` in the project folder. First ask for `R/normalise.R` only, and run your test with `Rscript tests/test_normalise.R`.
 
-Then ask for `scripts/cluster_cells.R`, one step at a time, following your plan:
+Then work through `scripts/cluster_cells.R`, which has a section for each step below, with space for the code and a hint. Ask for one step at a time, following your plan:
 
 1. align the cell table to the matrix by `cell_id`, with a `stopifnot()` check;
 2. remove the cells above your cutoff;

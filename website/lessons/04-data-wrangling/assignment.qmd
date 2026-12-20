@@ -21,19 +21,13 @@ The experiment: plants kept at 22 °C or moved to 4 °C, harvested after 6 and 2
 
 ## Get the repository
 
-Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
-
-```bash
-git clone /srv/r-course/git/ACCOUNT/04-cold-expression.git ~/04-cold-expression
-```
-
-Open `~/04-cold-expression` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 400 probes in 12 samples."
+Your repository is already in your home folder on the course server, as `~/04-cold-expression` (if it is missing, clone it as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository)). Open `~/04-cold-expression` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 400 probes in 12 samples."
 
 Write all code in `scripts/cold.R` and your notes in `notes.md`. Do not edit the files in `data/raw/`. After every step that can change the number of rows, check that number with `stopifnot()` against what the design says it must be.
 
 ## Task 1: read and inspect (manual)
 
-The import is given, so that your two hours go on the transformations. Start `scripts/cold.R` with these lines and run them:
+The import is given, so that your two hours go on the transformations. Open `scripts/cold.R`. It already starts with these lines and has a section for each task, with space for your code and a hint to use if you get stuck. Run the lines:
 
 ```r
 library(readr)

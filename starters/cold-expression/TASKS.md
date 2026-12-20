@@ -2,7 +2,14 @@
 
 Work in **manual** mode for tasks 1–7 and 9 (R help and the course pages are allowed; an assistant may explain an error message but not write code). Task 8 is **collaborator** mode: an assistant may write the plotting code, and you check that each plot shows what it claims.
 
-Put all code in `scripts/cold.R`, so that `Rscript --vanilla scripts/cold.R` runs it from top to bottom. Use `readr`, `dplyr`, `tidyr` and `stringr`. After every step that can change the number of rows, check the number with `stopifnot()` against what the design says it must be.
+Each task names its **assistance mode**, what an AI assistant may do (R help and the course pages are always allowed):
+
+- **Manual**: you do everything; an assistant may only explain an error message.
+- **Tutor**: you write the code; an assistant may explain concepts and errors and give hints, but not write the solution.
+- **Collaborator**: you specify and check; an assistant may write functions or tests you asked for.
+- **Agent**: a coding agent changes the project under your supervision (module 7).
+
+Put all code in `scripts/cold.R`, so that `Rscript --vanilla scripts/cold.R` runs it from top to bottom. It is the script you hand in, and it is ready for you: it loads the packages, reads the three files and has a section for each task below, with the task, space for your code and a hint. Use `readr`, `dplyr`, `tidyr` and `stringr`. After every step that can change the number of rows, check the number with `stopifnot()` against what the design says it must be.
 
 1. **Read and inspect.** Read the three files with `read_csv()`. For each, write in `notes.md` what one row is and how many rows and columns it has. Count the control probes with `str_detect()` and a pattern anchored at the start of the name.
 

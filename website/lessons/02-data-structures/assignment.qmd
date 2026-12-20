@@ -29,13 +29,7 @@ Four heterozygous plants of each allele were allowed to self-pollinate, and abou
 
 ## Get the repository
 
-Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
-
-```bash
-git clone /srv/r-course/git/ACCOUNT/02-genotyping.git ~/02-genotyping
-```
-
-Open `~/02-genotyping` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "Both raw files are present."
+Your repository is already in your home folder on the course server, as `~/02-genotyping` (if it is missing, clone it as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository)). Open `~/02-genotyping` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "Both raw files are present."
 
 The project has two raw files in `data/raw/`. **Do not edit them**, not even to fix an obvious mistake: every change happens in your script.
 
@@ -48,7 +42,7 @@ Print the first lines of both files with `readLines()`. In `notes.md`, write for
 
 ## Task 2: import (manual)
 
-Create `scripts/clean_genotypes.R`. Read both files with every relevant setting stated, so that family identifiers are text and counts are numbers. Check each table with `str()`. If a count column is `chr`, find the value that caused it with `unique()` and fix your import, not the data.
+Open `scripts/clean_genotypes.R`. It has a section for each task, with space for your code and a hint to use if you get stuck. Read both files with every relevant setting stated, so that family identifiers are text and counts are numbers. Check each table with `str()`. If a count column is `chr`, find the value that caused it with `unique()` and fix your import, not the data.
 
 ## Task 3: check and fix the identifiers (manual)
 

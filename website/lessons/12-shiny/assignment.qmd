@@ -16,12 +16,15 @@ In the [case study](case-study.qmd), which you do in class, you repair an explor
 
 ## Get the repository and run the app
 
+Your repository is already in your home folder on the course server, as `~/12-cell-explorer`. Open it in Positron with **File → Open Folder**, then in its terminal:
+
 ```bash
-git clone /srv/r-course/git/ACCOUNT/12-cell-explorer.git ~/12-cell-explorer
 cd ~/12-cell-explorer
 conda activate r-course
 Rscript --vanilla scripts/check_setup.R
 ```
+
+If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/12-cell-explorer.git ~/12-cell-explorer` (replace `ACCOUNT` with your account name).
 
 Look for "The data are present: 1583 genes, 1980 cells." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. Open the folder in Positron, start R in it, and run the app:
 
@@ -39,7 +42,7 @@ In `notes.md`, draw the reactive graph of the app you are going to build, like t
 
 ## Task 2: calculations first, tests first (manual)
 
-Create `R/explorer.R`. Shiny loads every file in `R/` before `app.R`, and your tests can load it without starting the app ([separating analysis from interface](concepts.qmd#separating-the-analysis-from-the-interface)). Write four functions:
+Open `R/explorer.R`: it is ready, with a section and a hint for each function. Shiny loads every file in `R/` before `app.R`, and your tests can load it without starting the app ([separating analysis from interface](concepts.qmd#separating-the-analysis-from-the-interface)). Write four functions:
 
 - `load_explorer_data(dir = "data")` reads the three files, **puts the cell table in the order of the matrix columns with `match()`**, checks the result with `stopifnot(identical(...))` for both the cells and the genes, and returns a list with `counts`, `cells` and `genes`.
 - `gene_values(counts, cells, gene_id)` returns the cell table with two new columns: `count`, the raw count of that gene, and `expression`, `log1p(count / total_counts * 10000)`. It stops if the cells are not in the order of the matrix columns.
@@ -48,13 +51,13 @@ Create `R/explorer.R`. Shiny loads every file in `R/` before `app.R`, and your t
 
 Work two values by hand first. A cell with `total_counts` = 4000 has 2 molecules of a gene: what is its `expression`? And a lineage of two cells, one with a count of 2 and one with 0: what is its `pct_expressing`?
 
-Then write `tests/testthat/setup.R`, which loads your functions for the tests:
+Then look at `tests/testthat/setup.R`, which is ready and loads your functions for the tests:
 
 ```r
 source("../../R/explorer.R")
 ```
 
-and `tests/testthat/test-explorer.R`, with a matrix of 2 genes × 3 cells, two lineages and different library sizes, and `expect_equal()` against the values you worked out. Include a test that `gene_values()` refuses cells in the wrong order (`expect_error()`), and one that two genes with the same symbol remain two separate choices. Run the tests from the project folder:
+and write `tests/testthat/test-explorer.R` (ready to fill in), with a matrix of 2 genes × 3 cells, two lineages and different library sizes, and `expect_equal()` against the values you worked out. Include a test that `gene_values()` refuses cells in the wrong order (`expect_error()`), and one that two genes with the same symbol remain two separate choices. Run the tests from the project folder:
 
 ```bash
 Rscript -e 'testthat::test_dir("tests/testthat")'
@@ -97,7 +100,7 @@ You may ask an assistant to write the code. Specify first, in `notes.md`: which 
 
 Work out one result outside the app. In an R session, with your own functions and without Shiny, compute for MYB36 and a maximum mitochondrial percentage of 5: the number of cells kept, and the number of endodermis cells and the percentage of them expressing MYB36. You should get 1,871 cells, 216 endodermis cells and 81.9%.
 
-Write `tests/testthat/test-server.R` that runs your server with those inputs and checks the same three numbers ([testing a server](concepts.qmd#testing-a-server-with-testserver)):
+In `tests/testthat/test-server.R` (ready, with this outline), write a test that runs your server with those inputs and checks the same three numbers ([testing a server](concepts.qmd#testing-a-server-with-testserver)):
 
 ```r
 test_that("MYB36 at most 5% mitochondrial reads matches the hand check", {

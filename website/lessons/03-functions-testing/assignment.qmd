@@ -23,13 +23,7 @@ The contig you will scan is 10,000 bases long and simulated for teaching.
 
 ## Get the repository
 
-Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
-
-```bash
-git clone /srv/r-course/git/ACCOUNT/03-cpg-islands.git ~/03-cpg-islands
-```
-
-Open `~/03-cpg-islands` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The sequence file is present: 167 sequence lines."
+Your repository is already in your home folder on the course server, as `~/03-cpg-islands` (if it is missing, clone it as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository)). Open `~/03-cpg-islands` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The sequence file is present: 167 sequence lines."
 
 Write all code in `scripts/cpg.R` and your notes in `notes.md`. Do not edit `data/raw/contig_7.fa`.
 

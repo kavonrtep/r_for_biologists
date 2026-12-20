@@ -100,3 +100,8 @@ if __name__ == "__main__":
         output.mkdir(parents=True, exist_ok=True)
         for artifact in stage.iterdir():
             shutil.copyfile(artifact, output / artifact.name)
+    # Remove archives of earlier versions, so that only the current ones are published.
+    current = {record["filename"] for record in manifest}
+    for old in output.glob("*.zip*"):
+        if old.name.removesuffix(".sha256") not in current:
+            old.unlink()

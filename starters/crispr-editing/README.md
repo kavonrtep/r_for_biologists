@@ -19,8 +19,10 @@ crispr-editing/
 │   └── raw/          amplicon_counts.csv, samples.csv (read-only)
 ├── review/
 │   └── draft_import.R   a draft for the route without an agent (TASKS.md)
-└── scripts/
-    └── check_setup.R
+├── scripts/
+│   └── check_setup.R
+└── tests/
+    └── test_editing.R   your tests: a template that you fill in in task 3
 ```
 
 ## Commands

@@ -2,11 +2,20 @@
 
 You are the scientist in charge; a coding agent writes most of the code. Tasks 1–3 and 7 are **manual** (no assistant writes them; the course pages and R help are allowed). Tasks 4–6 are **agent** mode: OpenCode implements one step at a time, and you review, test and commit. Work in a terminal on the course server, in this folder. Commit after each task. Keep a log in `notes.md` (create it in task 1).
 
+Each task names its **assistance mode**, what an AI assistant may do (R help and the course pages are always allowed):
+
+- **Manual**: you do everything; an assistant may only explain an error message.
+- **Tutor**: you write the code; an assistant may explain concepts and errors and give hints, but not write the solution.
+- **Collaborator**: you specify and check; an assistant may write functions or tests you asked for.
+- **Agent**: a coding agent changes the project under your supervision (module 7).
+
+The files you write yourself are ready for you to fill in: `PLAN.md` for task 1, the end of `AGENTS.md` for task 2, and `tests/test_editing.R` for task 3, which has a section for each promise, with space for your code and a hint. The code in `R/` and `scripts/` comes from the agent in tasks 4 to 6, under your review.
+
 1. **Start and plan.** Run `Rscript --vanilla scripts/check_setup.R`. Read `data/README.md` and look at both data files. Complete `PLAN.md`: the question, the unit of replication, the inputs with the kind of values each column must hold, the method in small steps, the outputs, and success criteria that a script can test. Work one toy example by hand and put it in the plan: one sample was sequenced on two lanes, with 1000 reads of which 600 had an indel, and 3000 reads of which 1200 had an indel. What is the sample's editing efficiency in percent? What would you get if you averaged the two lanes' percentages instead, and which is right?
 
 2. **Rules.** Add at least three rules of your own to `AGENTS.md`, under the comment at the end: for example about count data, the unit of replication, and how corrections to data must be made and reported. Keep rules that apply to every request; the current request belongs in your prompt.
 
-3. **Tests before code.** Write `tests/test_editing.R`, which sources the functions in `R/` and checks:
+3. **Tests before code.** Fill in `tests/test_editing.R`, which sources the functions in `R/` and checks:
    - your toy example with `sample_efficiency()` (expected value from task 1);
    - the cleaned lane table returned by `read_counts()`: all counts are whole numbers and not negative, no lane has more indel reads than total reads, and all 12 samples are present. Do not fix the number of rows before you have looked at the data.
    - the result of `guide_summary()`: 4 guides, 3 transfections each.

@@ -31,12 +31,15 @@ The starter holds a **simulated** *PDS3* locus of 3,000 bases, with one uninterr
 
 ## Get the repository
 
+Your repository is already in your home folder on the course server, as `~/09-guide-design`. Open it in Positron with **File → Open Folder**, then in its terminal:
+
 ```bash
 conda activate r-course-bioc
-git clone /srv/r-course/git/ACCOUNT/09-guide-design.git ~/09-guide-design
 cd ~/09-guide-design
 Rscript --vanilla scripts/check_setup.R
 ```
+
+If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/09-guide-design.git ~/09-guide-design` (replace `ACCOUNT` with your account name).
 
 Look for "The data are present: PDS3_sim 3000 bp, CDS 801-2000, background 120000 bp." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`. The Bioconductor environment must be active, or `library(Biostrings)` fails.
 
@@ -48,11 +51,11 @@ Read the locus with `readDNAStringSet()`, cut the coding sequence out with `subs
 
 Take the first 120 bases of the coding sequence and print them. By eye, find every `NGG` on the plus strand and every `CCN` on the plus strand. For one site of each strand write in `notes.md`: the protospacer read 5' to 3' **on its own strand**, its PAM, and the position of the cut in locus coordinates.
 
-Then write `R/find_guides.R` with a function `pam_sites(dna, strand)` that returns a data frame with one row per site: `strand`, `proto_start`, `proto_end`, `pam_start`, `cut_after` (the last base before the cut) and `protospacer`. Write `tests/test_guides.R` first or alongside, checking it against your two hand-worked sites and against a short sequence you invent whose number of sites you know. The tests fail until the function exists.
+Then fill in `pam_sites(dna, strand)` in `R/find_guides.R`, which is ready for you with the contract and a hint: it returns a data frame with one row per site: `strand`, `proto_start`, `proto_end`, `pam_start`, `cut_after` (the last base before the cut) and `protospacer`. Write `tests/test_guides.R` first or alongside, checking it against your two hand-worked sites and against a short sequence you invent whose number of sites you know. The tests fail until the function is written.
 
 ## Task 3: the candidate table (agent)
 
-Start `opencode` and ask for `scripts/find_guides.R` in steps, following your plan. It should: use `pam_sites()` on both strands; keep only sites whose protospacer lies entirely inside the coding sequence; write every minus-strand protospacer and PAM reverse-complemented, as the guide reads them; add GC content and a `TTTT` flag; and write `results/candidate_guides.csv`.
+Start `opencode` and work through the task 3 section of `scripts/find_guides.R`, which is ready for you with space for the code and a hint. Ask for one step at a time, following your plan. The code should: use `pam_sites()` on both strands; keep only sites whose protospacer lies entirely inside the coding sequence; write every minus-strand protospacer and PAM reverse-complemented, as the guide reads them; add GC content and a `TTTT` flag; and write `results/candidate_guides.csv`.
 
 Review every diff before you accept it ([searching with ambiguity codes](concepts.qmd#searching-for-a-pattern)). Check in particular:
 

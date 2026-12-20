@@ -12,7 +12,7 @@ The deliverable is not a script that prints a table. It is a **package** that an
 |---|---|
 | **Starter** | Your assignment repository `11-contig-stats` on the course server. It contains the [Compare four draft assemblies](../../projects/contig-stats.qmd) starter, committed as received. |
 | **Assistance** | Tasks 1, 2, 3, 4, 8 and 9: **manual** (the course pages and R help are allowed). Tasks 5 and 6: **agent** (OpenCode implements within the scope you give; you review, test and commit, and you supply every expected value yourself). Task 7: **tutor** (an assistant may explain roxygen syntax; you write the text). |
-| **You hand in** | The `contigstats/` package directory with `R/`, `tests/`, `man/`, `NAMESPACE` and `DESCRIPTION`; `notes.md`; the updated `README.md`; and `scripts/compare.R` if you took the task 6 shortcut, in at least five commits, pushed before the deadline. The built tarball and `*.Rcheck/` are *not* committed. |
+| **You hand in** | The `contigstats/` package directory with `R/`, `tests/`, `man/`, `NAMESPACE` and `DESCRIPTION`; `notes.md` and `scripts/n_runs.R`; the updated `README.md`; and `scripts/compare.R` if you took the task 6 shortcut, in at least five commits, pushed before the deadline. The built tarball and `*.Rcheck/` are *not* committed. |
 | **Without an agent** | Tasks 5 and 6 can be written by hand, and that is a full answer, not a reduced one. Keep the same evidence: the scope you set before writing, the tests that had to pass, the result of running them, your decision, and a line in `notes.md` saying that you worked without an assistant. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. Task 10 and *going further* are optional. If you are short of time, protect the **minimum submission**: a package with tested `contig_lengths()`, `record_lengths()` and `assembly_summary()`, documented, checked and installed (tasks 2–5, 7 and 8), plus the verdict (task 9) with the comparison done in a short script instead of task 6 (see [the shortcut](#task-6-gap_summary-and-compare_assemblies-agent)). |
 
@@ -28,12 +28,15 @@ Scaffolding is useful — knowing the order of contigs is real information — b
 
 ## Set up
 
+Your repository is already in your home folder on the course server, as `~/11-contig-stats`. Open it in Positron with **File → Open Folder**, then in its terminal:
+
 ```bash
 conda activate r-course
-git clone /srv/r-course/git/ACCOUNT/11-contig-stats.git ~/11-contig-stats
 cd ~/11-contig-stats
 Rscript --vanilla scripts/check_setup.R
 ```
+
+If the folder is missing, clone it first: `git clone /srv/r-course/git/ACCOUNT/11-contig-stats.git ~/11-contig-stats` (replace `ACCOUNT` with your account name).
 
 Look for "The data are present: 4 assemblies, 141 records, 745,570 bases." Read `README.md`, `TASKS.md`, `AGENTS.md` and `data/README.md`.
 
@@ -45,7 +48,7 @@ For each of the four assemblies, report in `notes.md`:
 - the number of runs of `N`, the length of the longest run, and how many runs are 10 bases or longer;
 - which files have **gaps**, and which have only **ambiguous bases**.
 
-`regmatches(x, gregexpr("[Nn]+", x))` gives you the runs. **Keep the run lengths** of each file, in `notes.md` or in a short script: task 6 uses them as an independent count of the gap bases. Then answer: one of the four files has a total length larger than the group's estimate of the genome. Which, by how much, and what does that tell you before you compute anything?
+`regmatches(x, gregexpr("[Nn]+", x))` gives you the runs. **Keep the run lengths** of each file, in `scripts/n_runs.R` (it is ready, with a section for this task and a hint) or in `notes.md`: task 6 uses them as an independent count of the gap bases. Then answer: one of the four files has a total length larger than the group's estimate of the genome. Which, by how much, and what does that tell you before you compute anything?
 
 ## Task 2: make the package (manual)
 

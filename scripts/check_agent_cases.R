@@ -53,10 +53,11 @@ in_copy("crispr-editing", function() {
   stopifnot(round(draft$mean_efficiency[draft$guide == "g2"], 1) == 22.5,
             round(draft$mean_efficiency[draft$guide == "g3"], 1) == 88.1,
             draft$n[draft$guide == "g3"] == 6, draft$n[draft$guide == "g1"] == 4)
-  dir.create("R")
-  dir.create("tests")
-  file.copy(file.path(fixtures, "crispr_editing.R"), "R/editing.R")
-  file.copy(file.path(fixtures, "crispr_test_editing.R"), "tests/test_editing.R")
+  dir.create("R", showWarnings = FALSE)
+  dir.create("tests", showWarnings = FALSE)
+  file.copy(file.path(fixtures, "crispr_editing.R"), "R/editing.R", overwrite = TRUE)
+  # The starter ships a template at tests/test_editing.R; the reference test replaces it.
+  file.copy(file.path(fixtures, "crispr_test_editing.R"), "tests/test_editing.R", overwrite = TRUE)
   res <- run("tests/test_editing.R")
   stopifnot(res$status == 0, grepl("All tests passed", res$output))
   suppressPackageStartupMessages(library(dplyr))

@@ -2,7 +2,15 @@
 
 Work in **manual** mode for tasks 1–5 and 7–9 (R help and the course pages are allowed; an assistant may explain an error message but not write code). Task 6 is **compare** mode: an assistant may write a second implementation of a function you have already written and tested, and your tests decide whether it is right.
 
-Put all code in `scripts/cpg.R`, so that `Rscript --vanilla scripts/cpg.R` runs it from top to bottom.
+Each task names its **assistance mode**, what an AI assistant may do (R help and the course pages are always allowed):
+
+- **Manual**: you do everything; an assistant may only explain an error message.
+- **Tutor**: you write the code; an assistant may explain concepts and errors and give hints, but not write the solution.
+- **Collaborator**: you specify and check; an assistant may write functions or tests you asked for.
+- **Compare**: you write your own version and its tests first; an assistant then writes a second, independent version, and your tests judge both.
+- **Agent**: a coding agent changes the project under your supervision (module 7).
+
+Put all code in `scripts/cpg.R`, so that `Rscript --vanilla scripts/cpg.R` runs it from top to bottom. It is the script you hand in, and it is ready for you: it reads the sequence and has a section for each task below, with the task, space for your code and a hint.
 
 **Tasks 5 and 6 are optional.** One correct, preallocated, tested loop (task 4) and its interpretation are what is required. Skip tasks 5 and 6 if you are short of time; tasks 7–9 do not depend on them.
 

@@ -30,13 +30,7 @@ The data are simulated for teaching.
 
 ## Get the repository
 
-Clone your repository on the course server, as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository) (replace `ACCOUNT` with your account name):
-
-```bash
-git clone /srv/r-course/git/ACCOUNT/05-nanopore-run.git ~/05-nanopore-run
-```
-
-Open `~/05-nanopore-run` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 96 barcodes and 73 hours of pore counts."
+Your repository is already in your home folder on the course server, as `~/05-nanopore-run` (if it is missing, clone it as in [module 1](../01-r-fundamentals/assignment.qmd#set-up-your-assignment-repository)). Open `~/05-nanopore-run` in Positron with **File → Open Folder**, read `README.md`, `TASKS.md` and `data/README.md`, and run `Rscript --vanilla scripts/check_setup.R` in the terminal. Look for "The data are present: 96 barcodes and 73 hours of pore counts."
 
 Write all code in `scripts/nanopore.R` and your notes in `notes.md`. Do not edit the files in `data/raw/`. Every figure is written to `results/` by the script, never saved by hand from the Plots pane.
 

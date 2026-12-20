@@ -21,10 +21,9 @@ In this experiment, four *Arabidopsis* accessions were grown together. Leaf 5 wa
 
 ## Get the repository
 
-Clone your repository on the course server (replace `ACCOUNT` with your account name) and look at it in a terminal:
+Your repository is already in your home folder on the course server, as `~/06-plastid-ddpcr`. Open it in Positron and look at it in a terminal:
 
 ```bash
-git clone /srv/r-course/git/ACCOUNT/06-plastid-ddpcr.git ~/06-plastid-ddpcr
 cd ~/06-plastid-ddpcr
 Rscript --vanilla scripts/check_setup.R
 ```
@@ -47,7 +46,7 @@ Create `data/raw/`, `scripts/` and `results/` with `mkdir -p`. Move the two data
 
 ## Task 3: make the script run from a clean session (manual)
 
-Edit `scripts/copy_number.R` so that `Rscript --vanilla scripts/copy_number.R`, run from the project folder, works and gives the right answer:
+Edit `scripts/copy_number.R` so that `Rscript --vanilla scripts/copy_number.R`, run from the project folder, works and gives the right answer. The starter contains `scripts/copy_number_outline.R`: a section for each requirement below, with space for your code and a hint to use if you get stuck. Copy its sections into the script as you rewrite, and delete the outline when you are done.
 
 - no `setwd()`, `rm(list = ls())` or `save.image()`; every path relative to the project folder;
 - exclude the well with a missing value and the failed wells so that no row of missing values appears, and report with `message()` how many wells were excluded (expect 3 of 144);

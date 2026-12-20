@@ -2,7 +2,14 @@
 
 Work in **manual** mode for tasks 1–5 and 8 (R help and the course pages are allowed; an assistant may explain an error message but not write code). Tasks 6 and 7 are **collaborator** mode: an assistant may write the code for colours, themes, the layout and saving, and you check that every panel still shows the same observations.
 
-Put all code in `scripts/nanopore.R`, so that `Rscript --vanilla scripts/nanopore.R` runs it from top to bottom and writes every figure to `results/`. Use `readr`, `dplyr`, `tidyr` and `ggplot2` (and `patchwork` for the optional task 7).
+Each task names its **assistance mode**, what an AI assistant may do (R help and the course pages are always allowed):
+
+- **Manual**: you do everything; an assistant may only explain an error message.
+- **Tutor**: you write the code; an assistant may explain concepts and errors and give hints, but not write the solution.
+- **Collaborator**: you specify and check; an assistant may write functions or tests you asked for.
+- **Agent**: a coding agent changes the project under your supervision (module 7).
+
+Put all code in `scripts/nanopore.R`, so that `Rscript --vanilla scripts/nanopore.R` runs it from top to bottom and writes every figure to `results/`. It is the script you hand in, and it is ready for you: it loads the packages and has a section for each task below, with the task, space for your code and a hint. Use `readr`, `dplyr`, `tidyr` and `ggplot2` (and `patchwork` for the optional task 7).
 
 **Required:** tasks 1–4 and 8, and three figure files: `results/hours_base.png` (task 2), `results/length_time.png` (task 3) and `results/reached_fraction.png` (task 4). **Tasks 5, 6 and 7 are optional**; do them only if tasks 1–4 went quickly.
 
