@@ -1,27 +1,26 @@
 # R for Biologists handoff
 
-Updated 14 December 2026. **Use the local Positron installation for current work.** The instructor has deferred learner timing and student VPS provisioning.
+Updated 20 December 2026. The current phase is M2R, content depth ([PRD section 16](PRD_R_for_Biologists.md#m2r--content-depth-and-orientation-p1-added-in-v11)). The [implementation plan](IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation) has one row per ticket with its review status.
 
 ## Resume here
 
-The [capstone briefs](website/projects/capstones.qmd) are linked from modules 6 and 12. The [assembly comparison](examples/assembly-comparison/README.md) runs offline with the installed teaching package and supplies hand-checked results and a plot for two minimum lengths. The [growth project](website/projects/growth-report.qmd) continues from the released starter to a Quarto report. Learner timing and student VPS provisioning remain deferred. The [implementation plan](IMPLEMENTATION_PLAN.md#delivery-record) records outstanding classroom decisions.
+- **Core course.** Twelve modules in the full module contract: hub, Concepts guide with runnable webR examples, practice, case study, assignment with a starter, summary and slides. Modules 1–7 are the foundations, data analysis and research computing. Modules 8–12 follow the genomics thread of [decision 0006](docs/decisions/0006-genomics-focus-modules-8-12.md): real root-tip single-cell data in 8 and 12, Biostrings and GenomicRanges in webR in 9 and 10, and a package in 11. Module 01 is approved; 02–12 wait for the instructor's review.
+- **Capstone.** A [separate page](website/capstone/index.qmd) with one calendar (weeks 6–12, 20 hours, evidence due before the next class) and four [briefs](website/projects/capstones.qmd) on real public data: root-tip markers, NCBI assemblies, UniProt proteomes with TEMPURA temperatures, and Nextstrain clades. Corrected on 20 December after the [review of b6a94a0](docs/reviews/course-review-2026-12-19-b6a94a0-response.md).
+- **Extension modules.** E1–E3 are the next content work (ticket B27); E4–E10 follow on demand (B28). See the implementation plan for their state.
+- **Releases.** Starters are versioned in `manifests/projects.yml` and released with a `course-vX.Y.Z` tag and the **Release versioned student projects** workflow. `course-v0.2.0` held modules 1–11; later releases are listed on [GitHub](https://github.com/kavonrtep/r_for_biologists/releases).
+- **Checks.** `scripts/check_all.sh` (quick), `full` (render, links, slides, package) and `browser` (student journey). Publish with `scripts/publish.sh`.
 
-The student-facing update brings searchable project and exercise catalogues, direct starter pages, and student setup and debugging guides. Lessons show their objectives, prerequisites, review status, and activity estimates. The lesson sidebar groups all 12 modules and provides previous and next links. Lessons 6–9 pair optional tutor or collaborator work with independent checks. Modules 4–6 share a five-plant exercise that goes from two TSV downloads to an audited join, a faceted figure, and a paired Quarto report. [Lessons](website/lessons/index.qmd) · [Projects](website/projects/index.qmd) · [Student setup](website/setup/index.qmd) · [Reference](website/reference/index.qmd)
+## Classroom server
 
-The teaching preview includes paired model diagnostics, multiple testing, a simulated DESeq2 walkthrough, and hand-checked FASTA, interval, and tree exercises. Modules 10–11 use a standalone assembly workshop download with an editable package, the app, and the command-line comparison. Deployment validates the contents and size of the public site. The [instructor review](docs/teaching-release-review.md) gathers the decisions still needed for a classroom release. Learner timing, the student VPS check, and pilot-driven enhancements remain deferred.
+One shared university OpenStack instance, reachable only over the university VPN. It is configured only from scripts in `classroom/` run from `/srv/r-course/course`, and every change is logged in the [server log](docs/server-log.md). Students connect with Positron Remote SSH and hand in through Git repositories on the server, then GitHub from module 6 ([decision 0003](docs/decisions/0003-assignment-hand-in.md)). OpenCode is the coding agent ([decision 0005](docs/decisions/0005-coding-agent.md)).
 
-## Verified work
-
-- **Lecture content.** Each module introduces its programming or analysis concepts with an example before the main task. The [lecture guide](website/reference/original-lessons.qmd) maps the current sequence to the original classroom presentations. Review the expanded lessons against the original 90-minute class scope when planning instruction.
-
-- **Published course.** Chromium and Firefox ran all nine foundational exercises on GitHub Pages. The downloaded growth ZIP matched its checksum and passed setup and Git checks outside the repository. Publishing from `main` uses manual workflow dispatch. [Course site](https://kavonrtep.github.io/r_for_biologists/) · [Hosted test run](https://github.com/kavonrtep/r_for_biologists/actions/runs/49226070254)
-- **Foundations.** Lessons 1–5 rendered locally. The walkthrough checked threshold selection, a CSV round trip, boundary tests, the effect of a duplicated join key, and PNG export. All nine foundational exercise graders accepted a correct answer and rejected an incorrect value in R. [Walkthrough and proposed time boxes](docs/student-environment-pilot.md#foundational-lesson-walkthrough)
-- **Advanced materials.** Lessons 6–12 are drafted. Both starter archives are at 0.1.1. The published release ZIPs match their Pages copies and checksums, and both passed setup after fresh extraction. [Starter release](https://github.com/kavonrtep/r_for_biologists/releases/tag/course-v0.1.1) CI has checked the Bioconductor examples, assemblyQC package, and Shiny server behavior. Original code uses MIT. Original lessons and synthetic data use CC BY 4.0. [Release status](IMPLEMENTATION_PLAN.md#delivery-record) · [License scope](LICENSE.md)
+Tested from the command line on 18 December: the student journey, hand-in, a load test with 20 students, per-user limits and OpenCode. Still to do: the Positron and Windows client tests, Shiny port forwarding on a student account, a snapshot restore, the backup server, assignment repositories for modules 9–12, and the real student list (which also removes the test accounts and the instructor's e-INFRA key).
 
 ## Decisions to revisit
 
-| Item | When to resume |
+| Item | State |
 |---|---|
-| Learner timing | Deferred until a learner is available. Course development can proceed. Use the original course as the planning reference for the expected student level. Each lesson occupied a 90-minute class, with occasional homework. |
-| Student VPS | After provisioning, repeat the pilot over Positron Remote SSH. The planned Debian baseline is 4 vCPU, 8 GiB RAM, and about 80 GB free SSD. [VPS acceptance guide](docs/vps-requirements.md) |
-| Teaching release | Instructor review remains open for pacing, grading, and private submission. [Assessment practice](website/assessment/index.qmd) |
+| Module sign-off | Modules 02–12 and the capstone are at `review`. Each review note in `docs/reviews/` ends with questions for the instructor. |
+| Assessment | Weights, the week 6 checkpoint and its slot, defense length, reviewer pairing, accommodations and private submission: [draft weights](docs/assessment-weights-draft.md), [teaching release review](docs/teaching-release-review.md). |
+| Learner timing | No learner has been timed. The 2-hour stop points and the capstone hours are design targets. |
+| Classroom release | Waits for module sign-off, the student environment pilot and the assessment decisions. |
