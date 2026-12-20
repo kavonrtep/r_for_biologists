@@ -34,9 +34,12 @@ dependencies:
   - r-devtools
   - r-usethis
   # Extension modules: DESeq2 runs when the site is built (E1); ape and
-  # ggtree run in the examples and exercise checks (E2)
+  # ggtree run in the examples and exercise checks (E2); Gviz and trackViewer
+  # run when the site is built (E3)
   - bioconductor-deseq2
   - r-ape
   - r-phangorn
   - bioconductor-treeio
   - bioconductor-ggtree
+  - bioconductor-gviz
+  - bioconductor-trackviewer

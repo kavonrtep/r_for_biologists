@@ -173,3 +173,16 @@ in_copy("gene-family-tree", function() {
             file.exists("results/ntl_tree.nwk"), file.exists("results/ntl_tree.png"))
 })
 cat("E2 reference: clades I and II under both roots; AtNTL3 is the ortholog of SlNTL2; least support 94/200 (Arabidopsis with grape, clade I) and 192/200 (clade II); SbNTL2b has no data.\n")
+
+in_copy("locus-figure", function() {
+  invisible(capture.output(source("scripts/check_setup.R", local = new.env())))
+  env <- new.env()
+  suppressMessages(invisible(capture.output(sys.source(file.path(fixtures, "locus_figure.R"), envir = env))))
+  stopifnot(env$n_genes == 6, env$n_exons == 15, env$lead$position == 20035000,
+            identical(env$nearest_by_body, "ATPP2C-L"), identical(env$promoter_gene, "ATLRR4"),
+            env$genes$upstream_of_tss[env$genes$name == "ATLRR4"] == 1200,
+            env$atac_at_lead[["root"]] > 5 * env$atac_at_lead[["leaf"]],
+            env$rna["root", "ATLRR4"] > 50, env$rna["root", "ATPP2C-L"] < 2,
+            file.exists("results/locus.png"), file.exists("results/zoom.png"))
+})
+cat("E3 reference: lead variant at Chr5:20,035,000; nearest gene ATPP2C-L (301 bp), but 1,200 bp upstream of ATLRR4, in a root-only ATAC peak; ATLRR4 is the root-expressed gene.\n")

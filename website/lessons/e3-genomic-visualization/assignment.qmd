@@ -1,0 +1,83 @@
+---
+title: "Assignment: which gene does the root-length variant act on?"
+subtitle: "Extension E3 · Optional assignment"
+description: "Build a track figure of an association signal from GFF3 genes, ATAC-seq and RNA-seq bedGraphs and association results, measure distances by strand, and decide between the nearest gene and the gene whose promoter the lead variant sits in."
+---
+
+The [case study](case-study.qmd) checked one gene in two samples. A locus figure combines several kinds of data, from files in different formats and coordinate conventions, on one axis. In this assignment you build one and use it to answer a question that comes up after every association study. Allow about 2 hours.
+
+An association study of root length in *Arabidopsis* accessions found a strong signal on chromosome 5. The lead variant is between two genes. The first explanation people reach for is "the nearest gene". You have the genes, chromatin accessibility (ATAC-seq) and expression (RNA-seq) in roots and leaves, and the association results for the 80 kb around the signal.
+
+| | |
+|---|---|
+| **Starter** | The [A locus figure](../../projects/locus-figure.qmd) starter. Download it, extract it, and make it a Git repository (`git init`, `git add .`, `git commit -m "Add the files as received"`). This assignment is optional and is not handed in. |
+| **Software** | ggplot2 and patchwork; Gviz for the optional part of task 6. On the course server: `conda activate r-course-bioc`, then `Rscript --vanilla scripts/check_setup.R`. |
+| **Assistance** | **Collaborator** mode: an assistant may write code you have specified; you decide what it must do, check every coordinate conversion and explain the result. Working without an assistant is a full answer. |
+| **Result** | `scripts/analysis.R`, which runs from the project folder and writes `results/locus.png` and `results/zoom.png`; `notes.md` with your answers; `README.md` with the command that rebuilds everything and an AI-use statement. |
+| **Stop point** | About 2 hours. If you reach it, stop and write in `notes.md` where you stopped. |
+
+## The data
+
+| File | Format | Contents |
+|---|---|---|
+| `data/genes.gff3` | GFF3, 1-based | genes, mRNAs and exons of six genes |
+| `data/atac_root.bedGraph`, `data/atac_leaf.bedGraph` | bedGraph, 0-based | ATAC-seq signal in 50-bp bins, counts per million |
+| `data/rna_root.bedGraph`, `data/rna_leaf.bedGraph` | bedGraph, 0-based | RNA-seq coverage in 50-bp bins, counts per million |
+| `data/association.csv` | CSV | variants with position and p-value for root length |
+
+ATAC-seq marks open chromatin, where regulatory proteins can bind; open regions upstream of a gene often contain its promoter and enhancers.
+
+## Task 1: genes from the GFF3
+
+Read `genes.gff3` with `read.delim(..., header = FALSE, comment.char = "#")` and name the nine columns. Make a table of genes (ID, name, start, end, strand) and a table of exons, each with the name of its gene. The link is in the `attributes` column: an exon's `Parent` is an mRNA, and the mRNA's `Parent` is the gene. Check that every exon found its gene.
+
+In `notes.md`: how many genes and exons are there, and which genes are on the minus strand?
+
+## Task 2: signal tracks
+
+Read the four bedGraph files, convert their starts to 1-based ([positions on an axis](concepts.qmd#genomic-positions-on-an-axis)), and check that every bin is 50 bases wide. Combine them into one long table with columns for assay and tissue.
+
+## Task 3: the locus figure
+
+Stack, on one x axis covering the whole region ([stacking tracks](concepts.qmd#stacking-tracks-with-patchwork)):
+
+- the gene models with names and strand ([gene models](concepts.qmd#gene-models-and-strand));
+- ATAC signal for root and leaf, on one y scale;
+- RNA signal for root and leaf, on one y scale;
+- −log10(p) of the association, with the lead variant marked ([values along a chromosome](concepts.qmd#values-and-densities-along-a-chromosome)).
+
+Label the axis in Mb with the chromosome and the genome build (TAIR10). Save it as `results/locus.png`.
+
+In `notes.md`: describe in two sentences what the figure shows around the association peak.
+
+## Task 4: the lead variant and its genes
+
+Find the lead variant. For each gene, compute the distance from the variant to the gene body (0 if inside it) and the distance **upstream of the transcription start site**, by strand: for a plus-strand gene the start is its `start`, and upstream means smaller positions; for a minus-strand gene the start is its `end`, and upstream means larger positions.
+
+In `notes.md`: which gene is nearest to the variant? In which gene's promoter region (within 2 kb upstream of the start) does it lie?
+
+## Task 5: the evidence
+
+Report the ATAC signal at the lead variant in root and leaf, and the mean RNA signal over the exons of the two genes from task 4 in root and leaf.
+
+In `notes.md`: which gene is the better candidate for an effect on root length, and why? An association study finds variants that are **correlated** with the trait, and nearby variants are correlated with each other. What evidence would you still need before calling the gene causal?
+
+## Task 6: zoom and wrap-up
+
+Make a second figure, 10 kb around the lead variant, with the variant marked in every track by a dashed line ([zooming](concepts.qmd#zooming-and-highlighting)). Save it as `results/zoom.png`. Optional: draw the same zoom with Gviz ([Gviz](concepts.qmd#track-plots-with-gviz)), reading the bedGraphs into `DataTrack`s.
+
+Write in `README.md` the command that rebuilds every result, and add an **AI-use statement**: which tools you used, for which tasks, and how you checked the results. Commit.
+
+## Success criteria
+
+- `Rscript --vanilla scripts/analysis.R` runs from a fresh copy of the project and writes both figures.
+- Every bedGraph start is converted, with a width check in the code.
+- All tracks of each figure share one x range, and compared samples share one y scale.
+- Distances upstream of the start follow each gene's strand.
+- `notes.md` separates what the figure shows from what it would take to prove causality.
+
+## Going further
+
+- Import the files with `rtracklayer::import()` instead of `read.delim()`, and compare the coordinates you get.
+- Shade the 2-kb promoter regions of all genes in every track (strand-aware: `GenomicRanges::promoters()`).
+- Add a track of the variants coloured by their correlation with the lead variant, as association plots usually show. What data would you need for it?

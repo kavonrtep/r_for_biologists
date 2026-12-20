@@ -1,0 +1,126 @@
+---
+title: "Genome tracks in R"
+lesson_id: genomic-visualization
+description: "Self-study extension: draw genomic data along coordinates. Track figures, genomic axes, feature and gene-model tracks with strand, coverage normalised by library size, aligned stacks with patchwork, zooms, values and densities along a chromosome, Gviz and trackViewer, and the mistakes that make track figures lie."
+minutes: 270
+module: true
+prerequisites:
+  - genomic-ranges
+objectives:
+  - Label a genomic axis with positions, chromosome and genome build, and convert BED and bedGraph coordinates.
+  - Draw feature tracks and gene models with their strand, and number exons from the 5′ end.
+  - Normalise coverage by library size and compare samples on one scale.
+  - Stack tracks with patchwork so that they share exactly one x range, and add zooms and highlights.
+  - Show values and feature densities along a chromosome.
+  - Read and adapt track figures made with Gviz and trackViewer.
+status: review
+---
+
+**A colleague counts the exons of a minus-strand gene from the left, compares raw coverage between libraries of different depth, and concludes that a CRISPR deletion that worked has failed.** Genomic results are positions, and the way to look at them is a track figure: gene models, coverage, peaks and variants stacked on one genomic axis. Such a figure is persuasive, and it is only as good as its alignment, its scales and its strand. This module teaches you to build track figures in R that cannot mislead in these ways, and to read the ones made with the specialised Bioconductor packages.
+
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 5](05-visualization.qmd) for ggplot2 and [module 10](10-genomic-ranges.qmd) for genomic ranges and coordinate conventions. The Concepts guide, the case study and the practice run in the browser with ggplot2, patchwork and GenomicRanges; Gviz and trackViewer do not run in the browser, so their examples ran when the page was built. On the course server, everything is in the Bioconductor environment: `conda activate r-course-bioc`.
+
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](e3-genomic-visualization/concepts.qmd)**
+
+[Self-study]{.part-tag} [90 min]{.part-tag}
+
+[How to build track figures, and how each part can mislead.]{.part-lead}
+
+- Genomic axes and coordinates
+- Features, gene models and strand
+- Coverage and normalisation
+- Aligned stacks and zooms
+- Gviz and trackViewer
+
+[Browser examples plus Gviz output]{.part-foot}
+:::
+::: {}
+**2 · [Practice](../exercises/track-checks.qmd)**
+
+[Self-study]{.part-tag} [20 min Core]{.part-tag}
+
+[Eight exercises on the decisions behind a track figure.]{.part-lead}
+
+- Exons by strand
+- BED to 1-based
+- Normalising coverage
+- One x range for all tracks
+
+[Plus an investigation and local tasks]{.part-foot}
+:::
+::: {}
+**3 · [Case study](e3-genomic-visualization/case-study.qmd)**
+
+[Self-study]{.part-tag} [45 min]{.part-tag}
+
+[Did the CRISPR deletion remove exon 3?]{.part-lead}
+
+- Exon numbers on the minus strand
+- Guides from a BED file
+- Raw against normalised coverage
+- An aligned figure and a zoom
+:::
+::: {}
+**4 · [Assignment](e3-genomic-visualization/assignment.qmd)**
+
+[Optional]{.part-tag} [2 hours]{.part-tag}
+
+[Which gene does a root-length variant act on?]{.part-lead}
+
+- GFF3 and bedGraph files
+- ATAC-seq, RNA-seq and association tracks
+- Distances by strand
+- Nearest gene against promoter
+
+[Downloadable starter, not handed in]{.part-foot}
+:::
+::: {}
+**5 · [Summary](e3-genomic-visualization/summary.qmd)**
+
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- Coordinates and tracks
+- Stacks, zooms and densities
+- Gviz and trackViewer
+- Checks before showing a figure
+:::
+:::
+
+## How to work through it
+
+| Step | What to do | Time |
+|---|---|---|
+| **1** | Read the [Concepts guide](e3-genomic-visualization/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 90 min |
+| **2** | Do the **Core** [practice exercises](../exercises/track-checks.qmd). | 20 min |
+| **3** | Work through the [case study](e3-genomic-visualization/case-study.qmd), and answer each Predict prompt before reading on. | 45 min |
+| **4** | Optional: the [assignment](e3-genomic-visualization/assignment.qmd), on the course server. | 2 hours |
+| **5** | Check yourself with the [summary](e3-genomic-visualization/summary.qmd). | 15 min |
+
+## A first look
+
+A minus-strand gene with four exons, listed as a genome file lists them: from left to right.
+
+```r
+exons <- data.frame(start = c(5000, 5600, 6200, 7100),
+                    end   = c(5300, 5900, 6500, 7400),
+                    strand = "-")
+
+rank(exons$start)    # numbered from the left, as they appear on the page
+# [1] 1 2 3 4
+rank(-exons$start)   # numbered from the 5' end, as the transcript is read
+# [1] 4 3 2 1
+```
+
+On the minus strand, transcription runs from right to left, so "exon 1" is the rightmost box. A guide, a primer or a deletion designed for "exon 2" from the left lands in exon 3. The [case study](e3-genomic-visualization/case-study.qmd) shows what that does to a conclusion.
+
+## Where this leads
+
+Every genomics paper has track figures, and you can now ask the questions that matter about them: do the tracks share one axis, are the samples normalised and on one scale, and which way is the gene read? For your own work, the same skills make the figures for a CRISPR allele, a ChIP-seq or ATAC-seq peak, or an association locus. Look at data interactively in IGV first, then make the figure in R, where it is reproducible. [E1](e1-rna-seq.qmd) gives the statistics behind expression differences that a coverage track only shows.
+
+Original lecture material · [Genomic data visualization](https://kavonrtep.github.io/r_intro/11_Genomic_Visualization/notes/Genomic_Data_Visualization.html)

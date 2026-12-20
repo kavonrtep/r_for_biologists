@@ -1,0 +1,238 @@
+---
+title: "Case study: did the CRISPR deletion remove exon 3?"
+subtitle: "Extension E3 · Case study"
+description: "Check a colleague's conclusion that a CRISPR exon deletion failed: number the exons of a minus-strand gene correctly, place the guides from a BED file, normalise RNA-seq coverage by library size, build an aligned track figure with a zoom, and quantify coverage per exon."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/exons.csv
+  - data/guides.bed
+  - data/coverage.csv
+  - data/libraries.csv
+webr:
+  packages: [ggplot2, patchwork]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+A colleague made a CRISPR line to delete one exon of a gene, sequenced RNA from it, and concluded from a coverage plot that the deletion did not work. Before the line is thrown away, you check the plot. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before you read on. Allow about 45 minutes.
+
+## The question
+
+*ATPK7* (an invented *Arabidopsis* kinase gene) has six exons. Exon 3, 117 bp long, encodes part of the kinase's active site, and the lab wanted a line without it. Two guides were designed in the introns on either side of exon 3, to cut out the exon with its flanking intron sequence. Leaf RNA from the wild type and from the CRISPR line was sequenced, and the reads were mapped to the genome.
+
+The colleague's note:
+
+> *Exon 3 is clearly still there in the mutant: the third exon has as much coverage as in the wild type, and the whole gene even has about 1.7 times more reads. The deletion failed, and if anything the gene is up-regulated.*
+
+> Did the deletion remove exon 3, and is *ATPK7* still expressed?
+
+The files describe a 15-kb region of chromosome 3 with *ATPK7* and its two neighbours. The data are simulated, so the true answer is known.
+
+| File | Contents |
+|---|---|
+| `exons.csv` | one row per exon: `gene`, `strand`, `exon` (number from the 5′ end, as in the annotation), `start`, `end`, `width` (1-based) |
+| `guides.bed` | the two guides, in BED format (0-based starts) |
+| `coverage.csv` | read depth in 10-bp bins: `chrom`, `start`, `end`, `wild_type`, `mutant` |
+| `libraries.csv` | mapped reads in each library |
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/exons.csv")
+preview_csv("data/coverage.csv")
+```
+
+## Step 1: which exon is exon 3?
+
+```{webr}
+library(ggplot2)
+library(patchwork)
+exons <- read.csv("data/exons.csv")
+pk7 <- exons[exons$gene == "ATPK7", ]
+pk7
+```
+
+**Predict.** *ATPK7* is on the minus strand. The colleague's figure numbered the boxes from left to right. Which of the annotation's exons did they call "the third exon"?
+
+```{webr}
+pk7$left_to_right <- rank(pk7$start)
+pk7[, c("exon", "left_to_right", "start", "end", "width")]
+```
+
+The annotation numbers exons from the 5′ end. On the minus strand, transcription runs from right to left, so exon 1 is the **rightmost** box. The third box from the left is exon 4, not exon 3. The colleague looked at the wrong exon.
+
+Draw the gene model with the annotation's numbers on it, so that no one else makes the mistake:
+
+```{webr}
+#| fig-height: 2.2
+gene_span <- data.frame(start = min(exons$start[exons$gene == "ATPK7"]),
+                        end = max(exons$end[exons$gene == "ATPK7"]))
+genes <- do.call(rbind, lapply(split(exons, exons$gene), function(e)
+  data.frame(gene = e$gene[1], strand = e$strand[1], start = min(e$start), end = max(e$end))))
+genes$x_from <- ifelse(genes$strand == "+", genes$start, genes$end)
+genes$x_to <- ifelse(genes$strand == "+", genes$end, genes$start)
+
+gene_track <- ggplot() +
+  geom_segment(data = genes, aes(x = x_from, xend = x_to, y = 0.5, yend = 0.5),
+               arrow = arrow(length = unit(2, "mm")), colour = "grey40") +
+  geom_rect(data = exons, aes(xmin = start, xmax = end + 1, ymin = 0.2, ymax = 0.8,
+                              fill = gene == "ATPK7" & exon == 3), show.legend = FALSE) +
+  geom_text(data = exons[exons$gene == "ATPK7", ], aes(x = (start + end) / 2, y = 1, label = exon), size = 3) +
+  geom_text(data = genes, aes(x = (start + end) / 2, y = 1.35, label = paste0(gene, " (", strand, ")")),
+            size = 3, fontface = "italic") +
+  scale_fill_manual(values = c(`FALSE` = "steelblue", `TRUE` = "firebrick")) +
+  scale_y_continuous(limits = c(0, 1.5), breaks = NULL) +
+  labs(x = NULL, y = NULL) + theme_minimal()
+gene_track
+```
+
+## Step 2: where are the guides?
+
+The guides are in a BED file, which has no header and 0-based starts.
+
+```{webr}
+guides <- read.delim("data/guides.bed", header = FALSE,
+                     col.names = c("chrom", "start", "end", "name", "score", "strand"))
+guides$start <- guides$start + 1          # BED is 0-based, half-open; now 1-based, closed
+guides$width <- guides$end - guides$start + 1
+stopifnot(all(guides$width == 20))
+ex3 <- pk7[pk7$exon == 3, ]
+c(left_guide_to_exon = ex3$start - guides$end[1] - 1,
+  exon_to_right_guide = guides$start[2] - ex3$end - 1)
+```
+
+Both guides are in the introns flanking exon 3: 131 bp to its left and 119 bp to its right on the genome. On the minus strand, the left guide is on the 3′ side of the exon, in intron 3. The width check confirms the conversion: a 20-nt guide is 20 bases wide only after adding 1 to the BED start.
+
+## Step 3: raw coverage
+
+```{webr}
+coverage <- read.csv("data/coverage.csv")
+libraries <- read.csv("data/libraries.csv")
+libraries
+in_pk7 <- coverage$start >= gene_span$start & coverage$end <= gene_span$end
+round(sum(coverage$mutant[in_pk7]) / sum(coverage$wild_type[in_pk7]), 2)
+```
+
+The colleague's "1.7 times more reads" is right, for raw reads. **Predict** before running the next box: the mutant library has 36.7 million mapped reads, the wild type 20.4 million. What happens to the ratio after normalising?
+
+```{webr}
+coverage$wild_type_pm <- coverage$wild_type / (libraries$mapped_reads[libraries$sample == "wild_type"] / 1e6)
+coverage$mutant_pm <- coverage$mutant / (libraries$mapped_reads[libraries$sample == "mutant"] / 1e6)
+round(sum(coverage$mutant_pm[in_pk7]) / sum(coverage$wild_type_pm[in_pk7]), 2)
+```
+
+Per million mapped reads, the mutant has 0.94 times the wild type's coverage over *ATPK7*. The mutant library is 1.8 times deeper, and that explains the apparent up-regulation.
+
+## Step 4: an aligned track figure
+
+Put the gene model, the guides and the normalised coverage of both samples on one axis. The coverage goes into long format, one row per bin and sample, so that both samples share one y scale.
+
+```{webr}
+#| fig-height: 5.5
+long <- rbind(
+  data.frame(start = coverage$start, sample = "wild type", depth = coverage$wild_type_pm),
+  data.frame(start = coverage$start, sample = "mutant", depth = coverage$mutant_pm))
+long$sample <- factor(long$sample, levels = c("wild type", "mutant"))
+
+coverage_track <- ggplot(long, aes(start, depth)) +
+  geom_area(fill = "grey30") +
+  facet_wrap(~ sample, ncol = 1) +
+  labs(x = "Chr3 position", y = "reads per million") + theme_minimal()
+guide_track <- ggplot(guides) +
+  geom_rect(aes(xmin = start, xmax = end + 1, ymin = 0, ymax = 1), fill = "darkorange", colour = "darkorange") +
+  geom_text(aes(x = ifelse(name == "g_left", start - 40, end + 40), y = 0.5, label = name,
+                hjust = ifelse(name == "g_left", 1, 0)), size = 3) +
+  scale_y_continuous(limits = c(0, 1), breaks = NULL) + labs(x = NULL, y = NULL) + theme_minimal()
+
+region <- c(1203500, 1210500)
+exon3_box <- annotate("rect", xmin = ex3$start, xmax = ex3$end + 1, ymin = -Inf, ymax = Inf,
+                      fill = "firebrick", alpha = 0.15)
+gene_track / guide_track / coverage_track +
+  plot_layout(heights = c(1.2, 0.6, 3)) &
+  coord_cartesian(xlim = region) &
+  exon3_box &
+  scale_x_continuous(labels = function(x) paste(x / 1e6, "Mb"))
+```
+
+In the wild type, all six exons are covered. In the mutant, five are covered at the same height, and exon 3, shaded, has none. The guides sit just outside it.
+
+**What if the tracks had not been aligned?** If the coverage were drawn in its own plot over its own range (the whole 15-kb file), its x axis would run from 1.200 to 1.215 Mb while the gene model runs from 1.2035 to 1.2105 Mb. *ATPK7*'s six coverage blocks would then sit in a different place from its six boxes, and the gap of exon 3 would appear under the wrong exon. The shared `coord_cartesian()` is what makes the shaded column mean anything.
+
+## Step 5: coverage per exon
+
+A figure shows the pattern; a table gives the numbers.
+
+```{webr}
+mid <- coverage$start + 4.5
+exon_mean <- function(column) {
+  sapply(seq_len(nrow(pk7)), function(i)
+    mean(coverage[[column]][mid >= pk7$start[i] & mid <= pk7$end[i]]))
+}
+per_exon <- data.frame(exon = pk7$exon,
+                       wild_type = round(exon_mean("wild_type_pm"), 2),
+                       mutant = round(exon_mean("mutant_pm"), 2))
+per_exon$ratio <- round(per_exon$mutant / per_exon$wild_type, 2)
+per_exon[order(per_exon$exon), ]
+```
+
+Exon 3 keeps 2% of its wild-type coverage, which is the intronic background level; the other five exons keep 93% to 103%. The colleague's "third exon" (exon 4) has a ratio of 1.03, which is why it looked intact.
+
+## Step 6: zoom on the deletion
+
+```{webr}
+#| fig-height: 4.5
+zoom <- c(ex3$start - 300, ex3$end + 300)
+gene_track / guide_track / coverage_track +
+  plot_layout(heights = c(1.2, 0.6, 3)) &
+  coord_cartesian(xlim = zoom) &
+  exon3_box &
+  scale_x_continuous(labels = scales::label_comma())
+```
+
+At this scale you can see that the wild-type coverage starts and stops at the exon's boundaries, that the mutant has nothing over the exon, and that both guides lie in the intron on either side.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: coverage per million and the bins
+
+Why does dividing by mapped reads make the samples comparable here, and when would it not be enough?
+
+Here the deletion changes one 117-bp exon out of a whole transcriptome, so total mapped reads are a fair measure of library size. If one condition changed the expression of many highly expressed genes, the total would shift, and a method that assumes most genes are unchanged, such as DESeq2's median of ratios ([E1](../e1-rna-seq/concepts.qmd)), would be better.
+:::
+
+## What it means
+
+The deletion worked: exon 3 is missing from the mutant's mRNA, and the gene is still expressed at almost the wild-type level (0.94). The colleague's conclusion came from two mistakes, counting exons from the left on a minus-strand gene and comparing raw coverage between libraries of different depth. Each made the result look like the opposite of what it is.
+
+**Predict** before reading on: is this line a knockout?
+
+Not necessarily. Exon 3 is 117 bp long, a multiple of three (39 codons), so if the exon is skipped cleanly, the reading frame is kept, and the protein lacks 39 amino acids of its kinase domain but is otherwise complete. Whether that protein works needs another experiment: an activity assay, a western blot, or a phenotype compared with a frameshift allele. Reads that span the new junction between exons 2 and 4 would show directly how the remaining exons are spliced; a genome browser such as IGV shows them as a **sashimi plot**.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what would a frameshift look like in the coverage?
+
+If the deleted exon were not a multiple of three, the reading frame after it would change, a premature stop codon would usually follow, and nonsense-mediated decay would often reduce the whole transcript. The coverage of the remaining exons would then be clearly lower in the mutant, not 93% to 103% of the wild type.
+:::
+
+## What to report
+
+> RNA-seq coverage of *ATPK7* (minus strand; exons numbered from the 5′ end as in the annotation) was compared between the wild type and the CRISPR line after normalising each library to reads per million mapped reads (20.4 and 36.7 million). Exon 3 (117 bp) retains 2% of its wild-type coverage, the intronic background level, while exons 1, 2 and 4–6 retain 93–103%; over the whole gene, the mutant has 0.94 times the wild-type coverage. The deletion of exon 3 is therefore present in the transcript, and the gene remains expressed. Because exon 3 is 39 codons long, an in-frame protein lacking part of the kinase domain is expected; protein function was not tested.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what should the figure in the paper show?
+
+The aligned stack from step 4, with exons numbered on the gene model, the strand shown, the guides marked, both samples normalised on one y scale, and the axis labelled with the chromosome and the genome build. The zoom from step 6 can go beside it. The table from step 5 belongs in the text or the supplement.
+:::
+
+The [assignment](assignment.qmd) builds a locus figure from several kinds of data, with less help.

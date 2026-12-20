@@ -478,6 +478,28 @@ Written 20 December 2026 ([review note](reviews/module-e2.md)). ape and ggtree r
 | `gheatmap()`; the tip-order trap; `pivot_wider()` dropping tips | R | ✓ | L12 | Case study draws the trap with base R |
 | Maximum likelihood and Bayesian methods | A | ✓ | — | |
 
+### E3 · Genome tracks in R
+
+Written 20 December 2026 ([review note](reviews/module-e3.md)). ggplot2, patchwork and GenomicRanges run in webR; Gviz and trackViewer do not (a dependency fails to load), so their examples are evaluated at render time. The legacy CpG-island and Hi-C examples are replaced by a CRISPR exon deletion (case study) and an association locus (assignment), both simulated.
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| What a track figure is; the shared axis | R | ✓ | L11 | |
+| Genomic positions on an axis; kb/Mb labels; chromosome and build; 0- and 1-based input | W | ✓ | L11 | Builds on module 10 |
+| Feature tracks (`geom_rect`, `end + 1`); stacking overlaps (`disjointBins`) | W | ✓ | L11 | The legacy `AnnotationTrack` of CpG islands, rebuilt in ggplot2 and kept in Gviz |
+| Gene models and strand; exon numbering from the 5′ end | W | ✓ | L11 | The case study's central problem |
+| Data tracks; library-size normalisation; one y scale; log with zeros | W | ✓ | L11 | |
+| Coverage from ranges (`coverage`, `Rle`, binning) | R | ✓ | — | |
+| Stacking with patchwork; `coord_cartesian` with `&` | W | ✓ | — | The misaligned stack shown deliberately |
+| Zooming and highlighting | W | ✓ | L11 | The legacy zoom to base level, via `SequenceTrack` at Read |
+| Values and densities along a chromosome (Manhattan-style points, windows) | W | ✓ | — | |
+| Gviz: axis, annotation, gene-region, data (types), sequence, highlight, ideogram tracks; `plotTracks(from, to)`; display parameters | R | ✓ | L11 | Render-time; `ucscChromosomeNames` |
+| trackViewer lollipop plots | R | ✓ | L11 | |
+| Interaction data (Hi-C, TADs, loops) with trackViewer | A | ✓ | L11 | Lowered from the legacy example: few course projects produce interaction data |
+| Ideograms, karyoploteR, circos | A | ✓ | L11 | |
+| Genome browsers (IGV, JBrowse, igvR) | A | ✓ | — | |
+| Mistakes that make track figures lie | R | ✓ | — | |
+
 ## Gap summary
 
 The gaps listed here on 14 December 2026 (against the single-page drafts of that date) are closed in every core module: each module's table above marks every W and R concept ✓ with the place it is taught. The review note of each module in `docs/reviews/` has the coverage table.
@@ -492,4 +514,5 @@ The gaps listed here on 14 December 2026 (against the single-page drafts of that
 | Capstone | 19 December 2026, corrected 20 December 2026 | Open |
 | E1 | 20 December 2026 | Open |
 | E2 | 20 December 2026 | Open |
-| E2–E10 | Not started, except as recorded in the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). E2 and E3 reuse legacy topics with new data. | — |
+| E3 | 20 December 2026 | Open |
+| E4–E10 | Not started; see the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). | — |

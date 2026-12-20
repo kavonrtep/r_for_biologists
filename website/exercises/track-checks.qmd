@@ -1,0 +1,299 @@
+---
+title: "E3 practice: genome tracks"
+exercise_id: track-checks
+lesson_id: genomic-visualization
+objectives:
+  - "Number the exons of a minus-strand gene from its 5' end"
+  - "Convert BED intervals to 1-based coordinates"
+  - "Normalise coverage by library size before comparing samples"
+  - "Give stacked tracks one shared x range"
+  - "Label genomic axes and count features in windows"
+minutes: 35
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: review
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [ggplot2]
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [E3 Concepts guide](../lessons/e3-genomic-visualization/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (5 of them, about 20 minutes) are the required path. Every exercise has its own small data, and all of it is invented.
+
+## Number exons by strand
+
+**Core** · *Write · gene models.* A minus-strand gene has four exons, given here from left to right. Return their exon numbers, counted from the 5′ end of the gene, in the same order as the rows.
+
+```{webr}
+#| exercise: exon_numbers
+exons <- data.frame(start = c(5000, 5600, 6200, 7100), end = c(5300, 5900, 6500, 7400))
+exon_number <- rank(______)
+exon_number
+```
+
+::: {.hint exercise="exon_numbers"}
+On the minus strand, the rightmost exon (largest start) is exon 1. `rank(-exons$start)` gives 1 to the largest start.
+:::
+
+```{webr}
+#| exercise: exon_numbers
+#| check: true
+ok <- isTRUE(all(.result == c(4, 3, 2, 1)))
+list(correct = ok, message = if (ok) "Correct: 4, 3, 2, 1. The leftmost box is the last exon of a minus-strand gene." else "Not quite: for a minus-strand gene, the rightmost exon is exon 1, so the answer is 4, 3, 2, 1. Use rank(-exons$start).")
+```
+
+```{webr}
+#| exercise: exon_numbers
+#| solution: true
+exons <- data.frame(start = c(5000, 5600, 6200, 7100), end = c(5300, 5900, 6500, 7400))
+exon_number <- rank(-exons$start)
+exon_number
+```
+
+## BED to 1-based
+
+**Core** · *Write · coordinates.* These lines come from a BED file. Convert the starts to 1-based, closed coordinates and return the width of each interval.
+
+```{webr}
+#| exercise: bed_width
+bed <- data.frame(chrom = "Chr1", start = c(999, 4499), end = c(1020, 4520))
+bed$start <- ______
+bed$width <- bed$end - bed$start + 1
+bed$width
+```
+
+::: {.hint exercise="bed_width"}
+BED starts are 0-based: add 1. A 1-based closed interval from 1000 to 1020 has 21 bases.
+:::
+
+```{webr}
+#| exercise: bed_width
+#| check: true
+ok <- isTRUE(all(.result == c(21, 21)))
+list(correct = ok, message = if (ok) "Correct: both intervals are 21 bases. BED end minus BED start gives the same width; after converting the start, the +1 is needed." else "Not quite: add 1 to the BED start; each interval is then 21 bases wide.")
+```
+
+```{webr}
+#| exercise: bed_width
+#| solution: true
+bed <- data.frame(chrom = "Chr1", start = c(999, 4499), end = c(1020, 4520))
+bed$start <- bed$start + 1
+bed$width <- bed$end - bed$start + 1
+bed$width
+```
+
+## Normalise coverage
+
+**Core** · *Write · data tracks.* Two samples have this coverage over a gene, and these library sizes. Compute the ratio of sample B to sample A in reads per million.
+
+```{webr}
+#| exercise: normalise
+depth <- data.frame(a = c(40, 55, 61, 48), b = c(70, 104, 99, 91))
+mapped <- c(a = 15e6, b = 30e6)
+a_pm <- depth$a / (mapped["a"] / 1e6)
+b_pm <- ______
+unname(round(sum(b_pm) / sum(a_pm), 2))
+```
+
+::: {.hint exercise="normalise"}
+Do the same for B: `depth$b / (mapped["b"] / 1e6)`.
+:::
+
+```{webr}
+#| exercise: normalise
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 0.89))
+list(correct = ok, message = if (ok) "Correct: 0.89. Raw, sample B has 1.79 times the reads of A; per million it has slightly fewer." else "Not quite: divide B by 30 (million) as A was divided by 15; the ratio is 0.89.")
+```
+
+```{webr}
+#| exercise: normalise
+#| solution: true
+depth <- data.frame(a = c(40, 55, 61, 48), b = c(70, 104, 99, 91))
+mapped <- c(a = 15e6, b = 30e6)
+a_pm <- depth$a / (mapped["a"] / 1e6)
+b_pm <- depth$b / (mapped["b"] / 1e6)
+unname(round(sum(b_pm) / sum(a_pm), 2))
+```
+
+## One x range for all tracks
+
+**Core** · *Write · aligning tracks.* Zoom this coverage plot to the region from 2,000 to 4,000 **without removing** the rectangles that cross the edges. Return the plot.
+
+```{webr}
+#| exercise: shared_range
+library(ggplot2)
+bins <- data.frame(start = seq(1000, 5000, by = 250), depth = c(2, 3, 8, 9, 12, 11, 10, 4, 3, 2, 8, 9, 7, 3, 2, 2, 1))
+p <- ggplot(bins) + geom_rect(aes(xmin = start, xmax = start + 250, ymin = 0, ymax = depth))
+p + ______
+```
+
+::: {.hint exercise="shared_range"}
+`coord_cartesian(xlim = c(2000, 4000))` zooms without dropping data. `xlim()` would remove the bars that cross the edges.
+:::
+
+```{webr}
+#| exercise: shared_range
+#| check: true
+lims <- tryCatch(.result$coordinates$limits$x, error = function(e) NULL)
+ok <- inherits(.result, "ggplot") && isTRUE(all.equal(as.numeric(lims), c(2000, 4000)))
+list(correct = ok, message = if (ok) "Correct: coord_cartesian() zooms the view; in a patchwork stack, add it with & to every track." else "Not quite: use coord_cartesian(xlim = c(2000, 4000)), not xlim() or scale limits, which drop data outside the range.")
+```
+
+```{webr}
+#| exercise: shared_range
+#| solution: true
+library(ggplot2)
+bins <- data.frame(start = seq(1000, 5000, by = 250), depth = c(2, 3, 8, 9, 12, 11, 10, 4, 3, 2, 8, 9, 7, 3, 2, 2, 1))
+p <- ggplot(bins) + geom_rect(aes(xmin = start, xmax = start + 250, ymin = 0, ymax = depth))
+p + coord_cartesian(xlim = c(2000, 4000))
+```
+
+## Find the deleted exon
+
+**Core** · *Read · coverage per exon.* Mean coverage per million in each exon of a gene, for a wild type and a mutant. Which exon (by its number) is missing in the mutant? Return the number.
+
+```{webr}
+#| exercise: deleted_exon
+per_exon <- data.frame(exon = 1:5, wild_type = c(6.1, 5.4, 7.2, 4.9, 5.8), mutant = c(5.9, 5.6, 0.2, 5.1, 5.5))
+per_exon$ratio <- per_exon$mutant / per_exon$wild_type
+______
+```
+
+::: {.hint exercise="deleted_exon"}
+`per_exon$exon[which.min(per_exon$ratio)]`.
+:::
+
+```{webr}
+#| exercise: deleted_exon
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 3))
+list(correct = ok, message = if (ok) "Correct: exon 3 keeps 3% of its coverage; the others keep 95% to 104%." else "Not quite: compute the ratio for each exon and take the exon with the smallest one, exon 3.")
+```
+
+```{webr}
+#| exercise: deleted_exon
+#| solution: true
+per_exon <- data.frame(exon = 1:5, wild_type = c(6.1, 5.4, 7.2, 4.9, 5.8), mutant = c(5.9, 5.6, 0.2, 5.1, 5.5))
+per_exon$ratio <- per_exon$mutant / per_exon$wild_type
+per_exon$exon[which.min(per_exon$ratio)]
+```
+
+## Label the axis in megabases
+
+*Write · genomic axes.* Write a labelling function that turns positions in base pairs into text such as `"1.5 Mb"`, for `scale_x_continuous(labels = )`.
+
+```{webr}
+#| exercise: mb_labels
+to_mb <- function(x) ______
+to_mb(c(1500000, 2e6, 23250000))
+```
+
+::: {.hint exercise="mb_labels"}
+`paste(x / 1e6, "Mb")`.
+:::
+
+```{webr}
+#| exercise: mb_labels
+#| check: true
+ok <- identical(.result, c("1.5 Mb", "2 Mb", "23.25 Mb"))
+list(correct = ok, message = if (ok) "Correct. Use it as scale_x_continuous(labels = to_mb), and put the chromosome and build in the axis title." else "Not quite: divide by 1e6 and paste ' Mb', giving 1.5 Mb, 2 Mb and 23.25 Mb.")
+```
+
+```{webr}
+#| exercise: mb_labels
+#| solution: true
+to_mb <- function(x) paste(x / 1e6, "Mb")
+to_mb(c(1500000, 2e6, 23250000))
+```
+
+## Count features in windows
+
+*Write · density along a chromosome.* Count these insertion sites in 1-Mb windows from 0 to 5 Mb. Return the counts as a plain vector, one per window.
+
+```{webr}
+#| exercise: windows
+sites <- c(120000, 450000, 980000, 1300000, 2100000, 2150000, 2200000, 2210000, 3900000, 4700000)
+window <- cut(sites, breaks = ______)
+as.vector(table(window))
+```
+
+::: {.hint exercise="windows"}
+`breaks = seq(0, 5e6, by = 1e6)` gives five windows. `table()` of a factor counts every level, including empty windows.
+:::
+
+```{webr}
+#| exercise: windows
+#| check: true
+ok <- isTRUE(all(.result == c(3, 1, 4, 1, 1))) && length(.result) == 5
+list(correct = ok, message = if (ok) "Correct: 3, 1, 4, 1, 1. The cluster near 2.2 Mb stands out." else "Not quite: use breaks = seq(0, 5e6, by = 1e6); the counts are 3, 1, 4, 1, 1.")
+```
+
+```{webr}
+#| exercise: windows
+#| solution: true
+sites <- c(120000, 450000, 980000, 1300000, 2100000, 2150000, 2200000, 2210000, 3900000, 4700000)
+window <- cut(sites, breaks = seq(0, 5e6, by = 1e6))
+as.vector(table(window))
+```
+
+## Zeros on a log scale
+
+*Read · scales.* Coverage has zeros in the introns. Transform it so that a log scale keeps them: return `log10` of the depth plus one.
+
+```{webr}
+#| exercise: log_zero
+depth <- c(0, 0, 9, 99, 999, 0)
+______
+```
+
+::: {.hint exercise="log_zero"}
+`log10(depth + 1)`. `log10(0)` is `-Inf`, which ggplot2 drops with a warning.
+:::
+
+```{webr}
+#| exercise: log_zero
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), c(0, 0, 1, 2, 3, 0)))
+list(correct = ok, message = if (ok) "Correct: 0, 0, 1, 2, 3, 0. Say log10(depth + 1) in the axis title." else "Not quite: log10(depth + 1) gives 0, 0, 1, 2, 3, 0.")
+```
+
+```{webr}
+#| exercise: log_zero
+#| solution: true
+depth <- c(0, 0, 9, 99, 999, 0)
+log10(depth + 1)
+```
+
+## Investigate: misaligned tracks
+
+*Ungraded.* Stack two tracks with patchwork without shared limits and look at where the features fall; then add `& coord_cartesian(xlim = c(0, 10000))`. patchwork is not loaded on this page, so the two tracks are drawn as facets of one plot here, first with free x scales, then with fixed ones. Which version would mislead a reader?
+
+```{webr}
+library(ggplot2)
+tracks <- rbind(data.frame(track = "genes", start = c(1000, 6000), end = c(3000, 9000)),
+                data.frame(track = "peaks", start = c(6200, 8100), end = c(6600, 8500)))
+p <- ggplot(tracks) + geom_rect(aes(xmin = start, xmax = end, ymin = 0, ymax = 1)) +
+  facet_wrap(~ track, ncol = 1)
+p + facet_wrap(~ track, ncol = 1, scales = "free_x")
+p
+```
+
+## Local practice
+
+On the course server, in the Bioconductor environment (`conda activate r-course-bioc`):
+
+- Rebuild the case study's figure with Gviz: a `GenomeAxisTrack`, a `GeneRegionTrack`, an `AnnotationTrack` for the guides and a `DataTrack` with both samples normalised, between `from = 1203500` and `to = 1210500`.
+- Add a `HighlightTrack` around exon 3.
+- Draw a lollipop plot of five invented mutations in a 300-amino-acid protein with one domain.

@@ -195,6 +195,21 @@ projects:
       - data/ntl_alignment.fasta
       - data/ntl_genes.csv
       - scripts/check_setup.R
+  - id: locus-figure
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/genes.gff3
+      - data/atac_root.bedGraph
+      - data/atac_leaf.bedGraph
+      - data/rna_root.bedGraph
+      - data/rna_leaf.bedGraph
+      - data/association.csv
+      - scripts/check_setup.R
   - id: assembly-qc
     version: 0.1.1
     files:

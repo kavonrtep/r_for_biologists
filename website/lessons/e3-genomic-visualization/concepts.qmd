@@ -1,0 +1,401 @@
+---
+title: "Concepts: genome tracks in R"
+subtitle: "Extension E3 · Concepts guide"
+description: "Draw genomic data along coordinates in R: what a track figure is, genomic positions on an axis, feature tracks, gene models and strand, coverage tracks and library-size normalisation, coverage from ranges, stacking aligned tracks with patchwork, zooming and highlighting, values and densities along a chromosome, Gviz track plots, trackViewer lollipop plots, ideograms, interaction data, genome browsers, and the mistakes that make track figures lie."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [ggplot2, patchwork, GenomicRanges]
+  repos: [https://bioc.r-universe.dev, https://cran.r-universe.dev]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 3.5
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Most genomic results are positions: where reads pile up, where a transcription factor binds, where a variant sits, where a deletion starts. The way to look at such results is a **track figure**: several panels stacked above one shared genomic axis, each showing one kind of data. You see one in every genome browser and in most genomics papers. This guide teaches you to build them yourself in R, with ggplot2 and patchwork, which run in this page, and with the Bioconductor packages Gviz and trackViewer, which are made for the job. It also covers the mistakes that make a track figure say something the data do not.
+
+Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. You need [module 5](../05-visualization.qmd) for ggplot2 and [module 10](../10-genomic-ranges.qmd) for genomic ranges and coordinate systems. The code boxes share one R session.
+
+::: {.callout-note}
+## The first code box takes a while
+
+ggplot2, patchwork and GenomicRanges are downloaded into your browser the first time. Gviz and trackViewer do not run in the browser: their examples ran when the page was built, and you can run them on the course server with `conda activate r-course-bioc`.
+:::
+
+## What a track figure is
+
+[Read]{.level-r}
+
+**What.** A track figure has one horizontal axis, a stretch of a chromosome, and several **tracks** stacked above it. Typical tracks are:
+
+- an **axis** with the coordinates;
+- **features**: boxes for genes, peaks, guides, repeats;
+- **gene models**: exons as boxes joined by introns, with the direction of transcription;
+- **data**: a value at each position or window, such as read coverage, methylation or a test statistic.
+
+**Why.** Genomic data only make sense in context. A coverage peak means something when you can see that it sits on an exon; a variant matters when you can see that it falls in a promoter. The shared axis is what lets the eye go from one track to the next.
+
+**When it fails.** A track figure is only as honest as its alignment. If two panels do not share exactly the same coordinates, the eye connects things that are not at the same place. Most of this guide is about building tracks so that this cannot happen.
+
+## Genomic positions on an axis
+
+[Write]{.level-w}
+
+**What.** On a track figure, the x axis is a position on one chromosome, in base pairs. Positions in GRanges, GFF and VCF files are **1-based and closed**: the first base of the chromosome is 1, and a feature from 101 to 200 includes both ends and is 100 bp long. BED and bedGraph files are **0-based and half-open**; add 1 to their start when you read them ([module 10](../10-genomic-ranges.qmd)).
+
+**How.** Large numbers on an axis are hard to read. Label in kilobases or megabases:
+
+```{webr}
+library(ggplot2)
+reads <- data.frame(position = seq(1204000, 1210000, by = 50))
+reads$depth <- 20 + 15 * sin(reads$position / 400)
+p <- ggplot(reads, aes(position, depth)) + geom_line()
+p + scale_x_continuous(labels = function(x) paste(x / 1e6, "Mb"))
+```
+
+`scales::label_number(scale = 1e-6, suffix = " Mb")` does the same with control over the digits. In the axis title, give the chromosome and the genome build, for example "Chr3 position (TAIR10)": a position means nothing without them.
+
+**When it fails.** Coordinates from two genome builds (for example GRCh37 and GRCh38 in human, or TAIR9 and TAIR10) can differ by thousands of bases. Two files drawn on one axis must use the same build. Chromosome names must also match: `Chr3`, `chr3` and `3` are different names to R.
+
+## A feature track
+
+[Write]{.level-w}
+
+**What.** A feature track draws intervals: a start and an end, often with a label or a category. In ggplot2, `geom_rect()` draws a box from `xmin` to `xmax`, and `geom_segment()` draws a line.
+
+```{webr}
+features <- data.frame(name = c("peak1", "repeat", "CpG island", "peak2"),
+                       start = c(700, 3100, 5900, 6750),
+                       end = c(950, 3500, 6300, 6950),
+                       type = c("ChIP peak", "repeat", "CpG island", "ChIP peak"))
+feature_track <- ggplot(features) +
+  geom_rect(aes(xmin = start, xmax = end + 1, ymin = 0, ymax = 1, fill = type)) +
+  geom_text(aes(x = (start + end) / 2, y = 1.4, label = name), size = 3) +
+  scale_y_continuous(limits = c(0, 1.7), breaks = NULL) +
+  labs(x = NULL, y = NULL, fill = NULL) + theme_minimal()
+feature_track
+```
+
+Why `end + 1`? A 1-based closed interval from 700 to 950 covers 251 bases, which is drawn as a box from the left edge of the first base to the right edge of the last. At the scale of a gene it makes no difference; zoomed to single bases, it does.
+
+**When it fails.** Many short features close together overlap, and the later ones hide the earlier ones. Stack them in rows: compute a row for each feature so that no two in a row overlap (`GenomicRanges::disjointBins()` does exactly this), and map the row to `ymin` and `ymax`.
+
+## Gene models and strand
+
+[Write]{.level-w}
+
+**What.** A gene model shows the exons as boxes and the introns as thin lines between them. The **strand** says which way the gene is transcribed: a gene on the plus strand runs left to right, a gene on the minus strand right to left. Arrows on the introns, or an arrow at the 5′ end, show it.
+
+```{webr}
+exons <- data.frame(gene = rep(c("GENE1", "GENE2"), c(3, 4)),
+                    strand = rep(c("+", "-"), c(3, 4)),
+                    start = c(1000, 1600, 2300, 4000, 4700, 5300, 6100),
+                    end   = c(1300, 1900, 2800, 4400, 4900, 5600, 6600))
+genes <- data.frame(gene = c("GENE1", "GENE2"), strand = c("+", "-"))
+genes$start <- tapply(exons$start, exons$gene, min)[genes$gene]
+genes$end <- tapply(exons$end, exons$gene, max)[genes$gene]
+genes$x_from <- ifelse(genes$strand == "+", genes$start, genes$end)
+genes$x_to <- ifelse(genes$strand == "+", genes$end, genes$start)
+
+gene_track <- ggplot() +
+  geom_segment(data = genes, aes(x = x_from, xend = x_to, y = 0.5, yend = 0.5),
+               arrow = arrow(length = unit(2, "mm")), colour = "grey40") +
+  geom_rect(data = exons, aes(xmin = start, xmax = end + 1, ymin = 0.2, ymax = 0.8),
+            fill = "steelblue") +
+  geom_text(data = genes, aes(x = (start + end) / 2, y = 1.1, label = paste(gene, strand)), size = 3) +
+  scale_y_continuous(limits = c(0, 1.3), breaks = NULL) + labs(x = NULL, y = NULL) + theme_minimal()
+gene_track
+```
+
+**Exon numbers follow the transcript, not the page.** Exon 1 is at the 5′ end of the gene. On the minus strand, that is the **rightmost** exon:
+
+```{webr}
+exons$exon <- ave(exons$start, exons$gene, FUN = function(s) rank(s))
+minus <- exons$strand == "-"
+exons$exon[minus] <- ave(-exons$start[minus], exons$gene[minus], FUN = rank)
+exons
+```
+
+**When it fails.** Counting exons from the left on a minus-strand gene is a common and serious mistake: "exon 2" then names a different exon, and a primer, a guide or a deletion lands somewhere else. Number exons from the annotation (GFF files and transcript databases give the exon rank) or by strand as above, and label them on the figure. The [case study](case-study.qmd) turns on this mistake.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a minus-strand gene has exons at 100–200, 400–500 and 900–1000. Which is exon 1, and where is the start codon?
+
+Exon 1 is 900–1000, the rightmost, because transcription runs from right to left. The start codon is in exon 1 (or later, if the 5′ UTR is long), near its right end, not near position 100.
+:::
+
+## Data tracks: coverage and other values
+
+[Write]{.level-w}
+
+**What.** A data track shows a number along the genome: read depth, a ChIP-seq signal, the fraction of methylated cytosines, a conservation score. The data come per base or per **window** (bin), for example the mean depth in each 10-bp or 1-kb bin, as in a bedGraph or bigWig file.
+
+**How.** Draw values in bins with `geom_area()`, `geom_col()` or `geom_step()`; a step or area shows that the value is constant over the bin.
+
+```{webr}
+set.seed(1)
+bins <- data.frame(start = seq(900, 6800, by = 20))
+in_exon <- sapply(bins$start, function(s) any(s >= exons$start & s <= exons$end))
+bins$sample_a <- round(ifelse(in_exon, 80, 2) * rgamma(nrow(bins), 10, 10))
+bins$sample_b <- round(ifelse(in_exon, 150, 4) * rgamma(nrow(bins), 10, 10))
+ggplot(bins, aes(start, sample_a)) + geom_area(fill = "grey30") +
+  labs(x = NULL, y = "reads") + theme_minimal()
+```
+
+**Normalise before comparing samples.** Raw depth depends on how many reads a library has. Sample B above has about twice as many reads in total; on a raw scale it looks twice as expressed. Divide by the library size, usually in millions of mapped reads, to get depth **per million**:
+
+```{webr}
+library_size <- c(sample_a = 12e6, sample_b = 23e6)
+bins$a_pm <- bins$sample_a / (library_size["sample_a"] / 1e6)
+bins$b_pm <- bins$sample_b / (library_size["sample_b"] / 1e6)
+round(c(raw_ratio = sum(bins$sample_b) / sum(bins$sample_a),
+        normalised_ratio = sum(bins$b_pm) / sum(bins$a_pm)), 2)
+```
+
+**When it fails.** Comparing raw coverage between samples is the commonest error in track figures: a deeper library looks "up-regulated" everywhere. Two more: tracks with **different y scales** placed side by side invite a comparison of heights that means nothing, so use one scale for samples you compare (with patchwork, see below, or `facet_wrap(scales = "fixed")`); and a **log scale** hides zeros (`log(0)` is `-Inf`), so use `log10(x + 1)` and say so.
+
+## Coverage from ranges
+
+[Read]{.level-r}
+
+**What.** If you have the reads (or any features) as genomic ranges, `coverage()` counts how many cover each base. The result is a **run-length encoding** (`Rle`): instead of one number per base, it stores each value once with the number of bases it lasts, which is compact for long stretches of the same depth.
+
+```{webr}
+library(GenomicRanges)
+set.seed(2)
+starts <- c(sample(1000:1250, 40, replace = TRUE), sample(1600:1850, 25, replace = TRUE))
+aligned <- GRanges("Chr3", IRanges(start = starts, width = 50))
+depth <- coverage(aligned)$Chr3
+depth
+depth_df <- data.frame(start = start(depth), end = end(depth), value = runValue(depth))
+ggplot(depth_df) + geom_rect(aes(xmin = start, xmax = end + 1, ymin = 0, ymax = value)) +
+  coord_cartesian(xlim = c(950, 1950)) + labs(x = NULL, y = "reads") + theme_minimal()
+```
+
+`start()`, `end()` and `runValue()` turn the runs into rows ready for `geom_rect()`. To summarise into windows, `tileGenome()` or `GenomicRanges::binnedAverage()` give the mean in each bin. On the course server, `rtracklayer::import()` reads BAM coverage, bedGraph and bigWig files directly into these objects.
+
+## Stacking tracks with patchwork
+
+[Write]{.level-w}
+
+**What.** patchwork puts ggplot2 plots together: `/` stacks them, `|` puts them side by side, and `plot_layout(heights = )` sets the relative heights.
+
+**How.** The tracks must share **exactly** the same x range. Set it once with `coord_cartesian(xlim = )` and apply it to all of them with `&`, which adds a layer to every plot in the stack:
+
+```{webr}
+#| fig-height: 5
+library(patchwork)
+coverage_track <- ggplot(bins) +
+  geom_area(aes(start, a_pm), fill = "grey30") +
+  labs(x = NULL, y = "reads per\nmillion") + theme_minimal()
+region <- c(800, 7000)
+gene_track / coverage_track / feature_track +
+  plot_layout(heights = c(1, 2, 1)) &
+  coord_cartesian(xlim = region) &
+  scale_x_continuous(labels = function(x) paste(x / 1000, "kb"))
+```
+
+Every panel now runs from 0.8 to 7 kb, whatever its own data cover.
+
+**When it fails.** Without the shared limits, each plot chooses its own range from its data, and the panels no longer line up. Suppose the coverage was exported only for the region of the second gene, as often happens when you ask a colleague for "the coverage around GENE2":
+
+```{webr}
+#| fig-height: 3.5
+gene2_only <- ggplot(bins[bins$start > 3800, ]) +
+  geom_area(aes(start, a_pm), fill = "grey30") +
+  labs(x = NULL, y = "reads per\nmillion") + theme_minimal()
+gene_track / gene2_only + plot_layout(heights = c(1, 2))
+```
+
+The coverage panel stretches its 3.8–6.8 kb across the full width, so GENE2's four exons appear under both genes, and GENE1 seems expressed in a pattern it does not have. The axis labels show the problem, but readers look at the shapes. Always set the limits for all tracks together, and keep the axis labels on at least the bottom track.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why coord_cartesian() and not xlim() or scale_x_continuous(limits =)?
+
+`xlim()` and `limits =` **remove** data outside the range before drawing. A box that starts before the left edge is dropped entirely, and an area loses its edge points. `coord_cartesian()` only zooms the view, so features that cross the edge are drawn, cut at the border.
+:::
+
+## Zooming and highlighting
+
+[Write]{.level-w}
+
+**What.** A track figure usually shows a gene or a locus, and then a zoom into the part that matters: a deleted exon, a variant, a guide site. Mark the region in the overview, and draw the zoom as a separate stack with its own limits.
+
+```{webr}
+#| fig-height: 4.5
+zoom <- c(5200, 5700)
+overview <- (gene_track / coverage_track) &
+  coord_cartesian(xlim = region) &
+  annotate("rect", xmin = zoom[1], xmax = zoom[2], ymin = -Inf, ymax = Inf,
+           fill = "gold", alpha = 0.3)
+detail <- (gene_track / coverage_track) & coord_cartesian(xlim = zoom)
+overview | detail
+```
+
+`annotate("rect", ..., ymin = -Inf, ymax = Inf)` shades the full height of every panel it is added to. Zoomed to single bases, add the sequence as text (`geom_text()` with one letter per position) or use Gviz's `SequenceTrack` (below).
+
+## Values and densities along a chromosome
+
+[Write]{.level-w}
+
+**What.** Some data are points along a whole chromosome: variants, peaks, insertion sites, association test results. Two common views:
+
+- **Points** at their positions, with a value on the y axis, such as −log₁₀ of a p-value (a Manhattan plot, here for one chromosome).
+- **Density**: the number of features per window, to show where they cluster.
+
+```{webr}
+#| fig-height: 4.5
+set.seed(3)
+variants <- data.frame(position = sort(c(runif(300, 0, 23e6), rnorm(60, 15.2e6, 2e5))))
+variants$p <- ifelse(abs(variants$position - 15.2e6) < 3e5, 10^-runif(nrow(variants), 2, 9),
+                     runif(nrow(variants)))
+manhattan <- ggplot(variants, aes(position, -log10(p))) +
+  geom_point(size = 0.8, alpha = 0.6) +
+  geom_hline(yintercept = -log10(5e-8), linetype = "dashed", colour = "firebrick") +
+  labs(x = NULL, y = "-log10(p)") + theme_minimal()
+density <- ggplot(variants, aes(position)) +
+  geom_histogram(binwidth = 5e5, boundary = 0, fill = "grey40") +
+  labs(x = "Chr3 position", y = "variants\nper 500 kb") + theme_minimal()
+manhattan / density & scale_x_continuous(labels = function(x) paste(x / 1e6, "Mb"))
+```
+
+`geom_histogram(binwidth = , boundary = 0)` counts features in windows that start at 0. To count in windows yourself, `cut(position, breaks = seq(0, chromosome_length, by = 5e5))` with `table()`, or `countOverlaps(tileGenome(...), features)` in GenomicRanges.
+
+**When it fails.** A density can reflect **where you could look**, not biology: fewer variants near a centromere may only mean that reads do not map there. The window size changes the picture; try two and say which you show. With many points, overplotting hides the density; use transparency, smaller points, or the histogram.
+
+## Track plots with Gviz
+
+[Read]{.level-r}
+
+**What.** Gviz is a Bioconductor package built for track figures. Each track is an object, and `plotTracks()` draws a list of them on one axis between `from` and `to`. The track types:
+
+| Track | Draws |
+|---|---|
+| `GenomeAxisTrack()` | the coordinate axis |
+| `AnnotationTrack()` | features as boxes, from ranges |
+| `GeneRegionTrack()` | gene models, from a table or a transcript database |
+| `DataTrack()` | values, with `type =` `"l"` (line), `"histogram"`, `"heatmap"`, `"p"`, `"mountain"`; several samples with `groups =` |
+| `SequenceTrack()` | the bases, readable when zoomed in |
+| `IdeogramTrack()` | the chromosome with its bands, downloaded from UCSC |
+| `HighlightTrack()` | a shaded region across chosen tracks |
+
+Gviz does not run in the browser. This example ran when the page was built, with the gene models and coverage of the [case study](case-study.qmd):
+
+```{r}
+#| message: false
+#| fig-width: 8
+#| fig-height: 4.5
+library(Gviz)
+library(GenomicRanges)
+options(ucscChromosomeNames = FALSE)   # allow "Chr3" instead of UCSC's "chr3"
+exons <- read.csv("data/exons.csv")
+coverage <- read.csv("data/coverage.csv")
+
+axis <- GenomeAxisTrack()
+models <- GeneRegionTrack(
+  data.frame(chromosome = "Chr3", start = exons$start, end = exons$end, strand = exons$strand,
+             gene = exons$gene, exon = paste0(exons$gene, ".", exons$exon),
+             transcript = exons$gene, symbol = exons$gene),
+  genome = "TAIR10", chromosome = "Chr3", name = "Genes", transcriptAnnotation = "symbol")
+reads <- GRanges("Chr3", IRanges(coverage$start, coverage$end),
+                 wild_type = coverage$wild_type, mutant = coverage$mutant)
+depth <- DataTrack(reads, genome = "TAIR10", name = "Reads", type = "l",
+                   groups = c("wild_type", "mutant"))
+plotTracks(list(axis, models, depth), from = 1200000, to = 1215000)
+```
+
+**How to change it.** Display parameters go into the track or into `plotTracks()`: `col`, `fill`, `fontsize`, `background.title`, `type`, `ylim`. `displayPars(track)` lists them, and `?settings` documents them. `plotTracks(..., from =, to =)` zooms; `extend.left` and `extend.right` add margin.
+
+**When to use it.** Gviz is quick when the data are already in Bioconductor objects or files (it reads BAM, bigWig and GFF directly), and its gene models and ideograms are ready-made. ggplot2 with patchwork gives you full control over every element, and you already know its grammar. Both are fine; the alignment rules are the same.
+
+**When it fails.** `IdeogramTrack()` and tracks built from a genome name download data from UCSC, so they need the internet and a genome UCSC knows; for other genomes, set `options(ucscChromosomeNames = FALSE)` as above and supply the data yourself. The raw coverage in this example is not normalised: the mutant's library is 1.8 times deeper, which is why its exons look higher. The case study corrects that.
+
+## Lollipop plots with trackViewer
+
+[Read]{.level-r}
+
+**What.** A lollipop plot shows mutations along a gene or protein: one stick per position, its height the number of times it was seen, its colour the kind of change, above a bar with the domains. trackViewer draws it with `lolliplot()`, from two sets of ranges: the mutations and the features.
+
+```{r}
+#| message: false
+#| fig-width: 8
+#| fig-height: 3.5
+library(trackViewer)
+mutations <- GRanges("ATPK7", IRanges(c(48, 102, 177, 210, 260, 301, 350), width = 1,
+                     names = c("R48H", "G102R", "G177D", "Q210*", "W260*", "P301L", "S350F")))
+mutations$score <- c(1, 3, 2, 1, 4, 2, 1)
+mutations$color <- ifelse(grepl("\\*", names(mutations)), "firebrick", "grey60")
+domains <- GRanges("ATPK7", IRanges(c(1, 60, 330), c(450, 290, 380),
+                   names = c("ATPK7", "kinase", "C-terminal")))
+domains$fill <- c("grey90", "steelblue", "darkorange")
+domains$height <- c(0.02, 0.05, 0.05)
+lolliplot(mutations, domains, ranges = GRanges("ATPK7", IRanges(1, 450)))
+```
+
+The coordinates here are amino-acid positions in the protein, not genome positions: the "chromosome" is the protein. Red marks the stop-gained changes. trackViewer also draws dandelion plots for many mutations at one place, and genome-browser-style tracks with `viewTracks()`.
+
+## Interaction data and genome-wide views
+
+[Aware]{.level-a}
+
+**Interaction data.** Hi-C and similar experiments measure which parts of a chromosome touch each other. They are drawn as a heatmap of contact frequency, usually rotated 45° into a triangle above the genomic axis, where topologically associating domains (TADs) appear as dark triangles; loops between two sites are drawn as arcs. trackViewer (`viewTracks()` with interaction data from the InteractionSet package) and the HiCExperiment and plotgardener packages draw them. The original course lecture had an example; it is left at Aware here because few molecular-biology projects in this course produce interaction data.
+
+**Genome-wide views.** An **ideogram** draws whole chromosomes with their cytogenetic bands, and data on top of them (karyoploteR, Gviz's `IdeogramTrack`). A **circos plot** arranges chromosomes in a circle and draws links between them (circlize); it is striking but hard to read quantitatively, so use it for a few clear links, such as structural rearrangements.
+
+## Genome browsers
+
+[Aware]{.level-a}
+
+For looking at data rather than making a figure, an interactive **genome browser** is faster: you scroll and zoom, and it reads BAM, bigWig, BED and VCF files directly. **IGV** (Integrative Genomics Viewer) runs on your computer or in a web page; **JBrowse 2** and the UCSC and Ensembl browsers run in the web. From R, igvR and the JBrowseR package open data in a browser. A good habit: look at a locus in IGV, then make the publication figure in R, where it is reproducible.
+
+## Mistakes that make track figures lie
+
+[Read]{.level-r}
+
+| Mistake | What it looks like | How to prevent it |
+|---|---|---|
+| Tracks with different x ranges | Features seem to line up that are kilobases apart | One `coord_cartesian(xlim =)` applied with `&` |
+| Raw coverage between samples | The deeper library looks up-regulated | Divide by library size; one y scale for compared samples |
+| Exons counted from the left | "Exon 2" names the wrong exon on a minus-strand gene | Number by strand, or take the rank from the annotation |
+| BED starts used as 1-based | Every feature one base to the left | Add 1 to BED and bedGraph starts |
+| Mixed genome builds or chromosome names | Data in the wrong place, or missing | Check the build of every file; compare `seqlevels()` |
+| Free y scales on compared panels | Differences that are not there | Same scale, or say clearly that scales differ |
+| Log scale with zeros | Gaps where depth is 0 | `log10(x + 1)`, stated in the axis title |
+| Overplotting many points | A dense block that hides where most points are | Transparency, smaller points, or a density track |
+
+## Summary
+
+| Concept | Level | The one thing to remember |
+|---|---|---|
+| Track figures | R | One axis, many tracks; the alignment is the message. |
+| Positions on an axis | W | Label in kb or Mb, with chromosome and build. |
+| Feature tracks | W | `geom_rect(xmin = start, xmax = end + 1)`; stack overlapping features. |
+| Gene models and strand | W | Exon 1 is at the 5′ end, the rightmost exon on the minus strand. |
+| Data tracks | W | Normalise by library size before comparing samples. |
+| Coverage from ranges | R | `coverage()` gives an `Rle`; `runValue()` and friends make rows. |
+| Stacking with patchwork | W | `&  coord_cartesian(xlim = )` for all tracks. |
+| Zooming and highlighting | W | `annotate("rect", ymin = -Inf, ymax = Inf)`. |
+| Values and densities | W | Points for values, windows for density; mappability matters. |
+| Gviz | R | Track objects and `plotTracks(from =, to =)`. |
+| trackViewer | R | `lolliplot(mutations, features)`. |
+| Interaction data, ideograms, circos | A | Specialist views; know they exist. |
+| Genome browsers | A | IGV to look, R to make the figure. |
+| Mistakes | R | Check the alignment, the scale and the strand. |
+
+## Sources
+
+- Hahne and Ivanek (2016). Visualizing genomic data using Gviz and Bioconductor. *Methods in Molecular Biology* 1418: 335–351. [doi:10.1007/978-1-4939-3578-9_16](https://doi.org/10.1007/978-1-4939-3578-9_16)
+- Ou and Zhu (2019). trackViewer: a Bioconductor package for interactive and integrative visualization of multi-omics data. *Nature Methods* 16: 453–454. [doi:10.1038/s41592-019-0430-y](https://doi.org/10.1038/s41592-019-0430-y)
+- Lawrence et al. (2013). Software for computing and annotating genomic ranges. *PLoS Computational Biology* 9: e1003118. [doi:10.1371/journal.pcbi.1003118](https://doi.org/10.1371/journal.pcbi.1003118)
+- Pedersen. [patchwork documentation](https://patchwork.data-imaginist.com/).
+- Robinson et al. (2011). Integrative Genomics Viewer. *Nature Biotechnology* 29: 24–26. [doi:10.1038/nbt.1754](https://doi.org/10.1038/nbt.1754)
+- Original course lecture: [Genomic data visualization](https://kavonrtep.github.io/r_intro/11_Genomic_Visualization/notes/Genomic_Data_Visualization.html).

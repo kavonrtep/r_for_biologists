@@ -33,6 +33,9 @@ dependencies:
   - r-phangorn
   - bioconductor-treeio
   - bioconductor-ggtree
+  # Genome tracks (extension E3)
+  - bioconductor-gviz
+  - bioconductor-trackviewer
   # Single-cell RNA-seq (extension E10)
   - r-matrix
   - bioconductor-singlecellexperiment

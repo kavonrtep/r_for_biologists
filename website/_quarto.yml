@@ -251,6 +251,19 @@ website:
                 href: lessons/e2-phylogenetics/assignment.qmd
               - text: Summary
                 href: lessons/e2-phylogenetics/summary.qmd
+          - section: "E3 · Genome tracks"
+            href: lessons/e3-genomic-visualization.qmd
+            contents:
+              - text: Concepts
+                href: lessons/e3-genomic-visualization/concepts.qmd
+              - text: Practice
+                href: exercises/track-checks.qmd
+              - text: Case study
+                href: lessons/e3-genomic-visualization/case-study.qmd
+              - text: Assignment
+                href: lessons/e3-genomic-visualization/assignment.qmd
+              - text: Summary
+                href: lessons/e3-genomic-visualization/summary.qmd
   navbar:
     left:
       - start-here.qmd

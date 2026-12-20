@@ -1,0 +1,102 @@
+---
+title: "Summary: genome tracks in R"
+subtitle: "Extension E3 · Summary"
+description: "Cheat sheet for track figures in R: coordinates and axis labels, feature, gene-model and data tracks, coverage from ranges, aligning tracks with patchwork, zooming, values and densities along a chromosome, Gviz and trackViewer, the checks before showing a track figure, and the messages you will see."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## Coordinates and axes
+
+| Code | What it does | Level |
+|---|---|---|
+| `bed$start <- bed$start + 1` | BED and bedGraph starts to 1-based, closed | [Write]{.level-w} |
+| `stopifnot(all(x$end - x$start + 1 == 50))` | check the width after converting | [Write]{.level-w} |
+| `scale_x_continuous(labels = function(x) paste(x / 1e6, "Mb"))` | readable genomic positions | [Write]{.level-w} |
+| `labs(x = "Chr3 position (TAIR10)")` | chromosome and genome build on the axis | [Write]{.level-w} |
+| `read.delim(file, header = FALSE, comment.char = "#")` | GFF3 and BED without rtracklayer | [Write]{.level-w} |
+| `rtracklayer::import("file.bw")` | read bigWig, bedGraph, BED, GFF into ranges | [Read]{.level-r} |
+
+## Tracks with ggplot2
+
+| Code | What it draws | Level |
+|---|---|---|
+| `geom_rect(aes(xmin = start, xmax = end + 1, ymin = 0, ymax = 1))` | features as boxes | [Write]{.level-w} |
+| `geom_segment(aes(x = from, xend = to), arrow = arrow())` | introns and the direction of transcription | [Write]{.level-w} |
+| `rank(-start)` for minus-strand exons | exon numbers from the 5′ end | [Write]{.level-w} |
+| `geom_area()`, `geom_step()`, `geom_col()` | coverage and other values in bins | [Write]{.level-w} |
+| `depth / (mapped_reads / 1e6)` | reads per million, to compare samples | [Write]{.level-w} |
+| `facet_wrap(~ sample, ncol = 1)` | several samples on one y scale | [Write]{.level-w} |
+| `GenomicRanges::disjointBins(gr)` | rows for overlapping features | [Read]{.level-r} |
+| `coverage(gr)`, `runValue()`, `start()`, `end()` | coverage from ranges, as rows | [Read]{.level-r} |
+
+## Putting tracks together
+
+| Code | What it does | Level |
+|---|---|---|
+| `a / b / c + plot_layout(heights = c(1, 2, 1))` | stack tracks | [Write]{.level-w} |
+| `... & coord_cartesian(xlim = region)` | one x range for every track, without dropping data | [Write]{.level-w} |
+| `annotate("rect", xmin =, xmax =, ymin = -Inf, ymax = Inf, alpha = 0.2)` | highlight a region in every track | [Write]{.level-w} |
+| `geom_vline(xintercept = pos, linetype = "dashed")` | mark a position | [Write]{.level-w} |
+| `overview | detail` | an overview beside a zoom | [Write]{.level-w} |
+| `geom_histogram(binwidth = 5e5, boundary = 0)`, `cut()` + `table()` | features per window | [Write]{.level-w} |
+
+## Gviz and trackViewer
+
+| Code | What it does | Level |
+|---|---|---|
+| `GenomeAxisTrack()`, `AnnotationTrack()`, `GeneRegionTrack()` | axis, features, gene models | [Read]{.level-r} |
+| `DataTrack(gr, type = "l", groups = )` | values; types `"l"`, `"histogram"`, `"heatmap"`, `"mountain"` | [Read]{.level-r} |
+| `SequenceTrack()`, `HighlightTrack()`, `IdeogramTrack()` | bases, a shaded region, the chromosome | [Read]{.level-r} |
+| `plotTracks(list(...), from =, to =)` | draw the tracks on one axis | [Read]{.level-r} |
+| `options(ucscChromosomeNames = FALSE)` | allow names such as `Chr3` | [Read]{.level-r} |
+| `lolliplot(mutations, features)` | mutations along a protein or gene | [Read]{.level-r} |
+| Hi-C triangles, karyoploteR, circlize, IGV, JBrowse | interaction data, genome-wide views, browsers | [Aware]{.level-a} |
+
+## Before you show a track figure
+
+- Every track covers exactly the same coordinates, set once for all of them.
+- Every BED and bedGraph start was converted, and the widths were checked.
+- All files use the same genome build and chromosome names.
+- Exons are numbered from the 5′ end, and the strand is visible.
+- Samples that are compared are normalised and share one y scale.
+- Zeros survive the scale (`log10(x + 1)`, stated).
+- The axis names the chromosome and the build, and the zoom region is marked in the overview.
+
+## Messages and symptoms
+
+| Message or symptom | What it usually means |
+|---|---|
+| `Removed n rows containing missing values` with `xlim()` | Data outside the limits were dropped; use `coord_cartesian(xlim =)`. |
+| Features that seem to line up but do not | The tracks have different x ranges. |
+| One sample's coverage higher everywhere | Raw counts from a deeper library; normalise. |
+| A feature one base off when zoomed in | A 0-based start used as 1-based, or `xmax = end` instead of `end + 1`. |
+| Data missing from one track | Chromosome names differ (`Chr3`, `chr3`, `3`), or a different build. |
+| `Removed n rows containing non-finite values` on a log scale | `log10(0)`; use `log10(x + 1)`. |
+| Gviz renames `Chr3` to `chr3`, and tracks from files do not match | Gviz applies UCSC names; set `options(ucscChromosomeNames = FALSE)`. |
+| Coordinates written as `2e+07` in an output file | Set `options(scipen = 100)` before writing. |
+
+## Can you…?
+
+- Label a genomic axis in Mb with chromosome and build? ([positions](concepts.qmd#genomic-positions-on-an-axis))
+- Draw features and gene models with strand? ([feature track](concepts.qmd#a-feature-track), [gene models](concepts.qmd#gene-models-and-strand))
+- Number the exons of a minus-strand gene? ([gene models](concepts.qmd#gene-models-and-strand))
+- Normalise coverage before comparing samples? ([data tracks](concepts.qmd#data-tracks-coverage-and-other-values))
+- Turn ranges into a coverage track? ([coverage from ranges](concepts.qmd#coverage-from-ranges))
+- Stack tracks that are guaranteed to line up? ([patchwork](concepts.qmd#stacking-tracks-with-patchwork))
+- Zoom and highlight a region? ([zooming](concepts.qmd#zooming-and-highlighting))
+- Show values and densities along a chromosome? ([values and densities](concepts.qmd#values-and-densities-along-a-chromosome))
+- Read a Gviz or trackViewer script and change it? ([Gviz](concepts.qmd#track-plots-with-gviz), [trackViewer](concepts.qmd#lollipop-plots-with-trackviewer))
+
+## Further reading
+
+- The [Gviz user guide](https://bioconductor.org/packages/Gviz/) (vignette), with every track type and display parameter.
+- The [trackViewer vignettes](https://bioconductor.org/packages/trackViewer/): lollipop, dandelion and interaction plots.
+- The [patchwork documentation](https://patchwork.data-imaginist.com/), especially "Controlling layouts".
+- The [karyoploteR tutorial](https://bernatgel.github.io/karyoploter_tutorial/) for whole-genome views.
+
+## Sources
+
+- Hahne and Ivanek (2016). Visualizing genomic data using Gviz and Bioconductor. *Methods in Molecular Biology* 1418: 335–351. [doi:10.1007/978-1-4939-3578-9_16](https://doi.org/10.1007/978-1-4939-3578-9_16)
+- Ou and Zhu (2019). trackViewer. *Nature Methods* 16: 453–454. [doi:10.1038/s41592-019-0430-y](https://doi.org/10.1038/s41592-019-0430-y)
+- Lawrence et al. (2013). Software for computing and annotating genomic ranges. *PLoS Computational Biology* 9: e1003118. [doi:10.1371/journal.pcbi.1003118](https://doi.org/10.1371/journal.pcbi.1003118)
