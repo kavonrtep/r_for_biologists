@@ -1,0 +1,113 @@
+---
+title: "Summary: phylogenetic trees in R"
+subtitle: "Extension E2 · Summary"
+description: "Cheat sheet for trees in R: reading and writing Newick, the phylo object, plotting with ape, rooting, ladderizing and pruning, common ancestors and clades, distance trees and the bootstrap, orthologs and paralogs, ggtree with metadata and heatmaps, the checks before believing a tree, and the messages you will see."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## Reading and writing trees
+
+| Code | What it does | Level |
+|---|---|---|
+| `read.tree("tree.nwk")`, `read.tree(text = "((A,B),C);")` | read Newick from a file or a string | [Write]{.level-w} |
+| `write.tree(tree, "tree.nwk")` | write Newick | [Write]{.level-w} |
+| `read.nexus("tree.nex")` | read Nexus | [Aware]{.level-a} |
+| `treeio::read.beast()`, `read.raxml()`, `read.nhx()` | trees with annotations, as `treedata` | [Aware]{.level-a} |
+| `read.FASTA("aln.fasta")` | an alignment as `DNAbin` | [Read]{.level-r} |
+
+## The phylo object
+
+| Code | What it gives | Level |
+|---|---|---|
+| `tree$tip.label` | tip names; tip `i` is node `i` | [Read]{.level-r} |
+| `tree$edge`, `tree$edge.length` | one row per branch: parent, child; and its length | [Read]{.level-r} |
+| `Ntip(tree)`, `tree$Nnode` | number of tips and internal nodes; the root is `Ntip(tree) + 1` | [Read]{.level-r} |
+| `is.rooted(tree)`, `is.ultrametric(tree)` | rooted? all tips equally far from the root? | [Read]{.level-r} |
+| `cophenetic(tree)` | path length between every pair of tips | [Read]{.level-r} |
+
+## Changing a tree
+
+| Code | What it does | Level |
+|---|---|---|
+| `root(tree, outgroup = "PpPRL", resolve.root = TRUE)` | root on an outgroup, with a two-way root | [Write]{.level-w} |
+| `phangorn::midpoint(tree)` | root at the midpoint of the longest path | [Read]{.level-r} |
+| `ladderize(tree)` | tidy the drawing; the tree is unchanged | [Write]{.level-w} |
+| `drop.tip(tree, tips)`, `keep.tip(tree, tips)` | prune; check `setdiff(tips, tree$tip.label)` first | [Write]{.level-w} |
+| `getMRCA(tree, tips)` | node number of the most recent common ancestor | [Write]{.level-w} |
+| `extract.clade(tree, node)` | the subtree below a node | [Write]{.level-w} |
+| `is.monophyletic(tree, tips)` | do these tips form a clade on their own? | [Write]{.level-w} |
+| `all.equal(tree1, tree2)`, `dist.topo(tree1, tree2)` | same tree? how different? | [Read]{.level-r} |
+
+## Building a tree
+
+| Code | What it does | Level |
+|---|---|---|
+| `dist.dna(aln, model = "K80")` | pairwise distances corrected for repeated substitutions | [Read]{.level-r} |
+| `nj(d)` | neighbour-joining tree (unrooted) | [Read]{.level-r} |
+| `boot.phylo(tree, as.matrix(aln), FUN, B = 100)` | bootstrap: how often each clade reappears | [Read]{.level-r} |
+| `phangorn::pml()`, `optim.pml()`, `modelTest()` | maximum likelihood | [Aware]{.level-a} |
+| `chronos(tree)` | a rough time tree from a substitution tree | [Aware]{.level-a} |
+
+## Drawing
+
+| Code | What it does | Level |
+|---|---|---|
+| `plot(tree, type = "phylogram", cex = 0.8)` | the base ape plot; also `"cladogram"`, `"fan"`, `"unrooted"` | [Write]{.level-w} |
+| `tip.color = cols[match(tree$tip.label, meta$gene)]` | colours in tip order, by name | [Write]{.level-w} |
+| `add.scale.bar()`, `nodelabels()`, `tiplabels()` | scale bar and labels on a drawn tree | [Write]{.level-w} |
+| `ggtree(tree) + geom_tiplab() + theme_tree2()` | the tree as ggplot layers | [Read]{.level-r} |
+| `ggtree(tree) %<+% info` | join a data frame by its first column, the tip labels | [Read]{.level-r} |
+| `geom_nodelab()`, `geom_hilight(node =)`, `geom_cladelab(node =, label =)` | support, highlighted and labelled clades | [Read]{.level-r} |
+| `gheatmap(p, matrix)` | heatmap beside the tree, rows matched by row names | [Read]{.level-r} |
+
+## Before you believe a tree
+
+- The alignment was checked, and the names in it match the names in your tables.
+- The outgroup was chosen from evidence outside the tree, or the tree is shown unrooted.
+- No conclusion about "older" or "ancestral" rests on a midpoint root with one long branch.
+- Groups called clades were tested with `is.monophyletic()` on the rooted tree.
+- Orthology was read from the clade structure, with the duplications named, not from gene names.
+- Support was computed and reported, and low-support nodes are not used for conclusions.
+- Data drawn beside the tree were matched to tips by name, and missing tips are visible.
+- The methods name the distance or model, the tree method, the root and the number of replicates.
+
+## Messages and symptoms
+
+| Message or symptom | What it usually means |
+|---|---|
+| `no semicolon(s) [end(s) of tree] found`, and the result is `NULL` | The Newick string lacks its final `;`. |
+| `numbers of left and right parentheses in Newick string not equal` | A parenthesis is missing or extra. |
+| `the specified outgroup is not monophyletic` | The outgroup tips do not form a clade on the unrooted tree; use fewer tips, or one. |
+| `infinite values are not allowed in the distance matrix` | Some sequences are too divergent for the model; check the alignment, or use `model = "raw"`. |
+| `drop.tip()` leaves a tip you meant to remove, without a message | A name is misspelt; compare with `setdiff()`. |
+| `unmatched tip labels` from `keep.tip()` | A name you asked to keep is not in the tree. |
+| `Some trees were rooted: topological distances may be spurious` | `dist.topo()` on rooted trees; `unroot()` both first, or compare rooted clades yourself. |
+| A tip without colour or heatmap row in ggtree | Its label is missing from the data frame or the matrix row names. |
+| A heatmap that suggests a pattern the data do not have | Rows in table order beside a tree in its own order. |
+
+## Can you…?
+
+- Write a small tree in Newick and read it back? ([Newick](concepts.qmd#the-newick-format))
+- Find the root node number and the branch above a tip? ([the phylo object](concepts.qmd#the-phylo-object))
+- Colour tips from a table in a different order? ([plotting](concepts.qmd#plotting-a-tree-with-ape))
+- Root a tree with an outgroup, and say why that outgroup? ([rooting](concepts.qmd#rooted-and-unrooted-trees))
+- Explain when midpoint rooting misleads? ([midpoint rooting](concepts.qmd#midpoint-rooting))
+- Prune a tree and be sure every tip you named was removed? ([pruning](concepts.qmd#pruning-tips))
+- Extract a clade and test whether a group is one? ([common ancestors](concepts.qmd#common-ancestors-and-clades))
+- Build a distance tree and add bootstrap support? ([building a tree](concepts.qmd#building-a-tree-from-sequences), [bootstrap](concepts.qmd#bootstrap-support))
+- Tell an ortholog from a paralog on a rooted gene tree? ([gene trees](concepts.qmd#gene-trees-orthologs-and-paralogs))
+- Draw a tree with ggtree, with data joined by tip label and a heatmap? ([ggtree](concepts.qmd#drawing-trees-with-ggtree), [metadata](concepts.qmd#attaching-metadata-to-tips), [heatmaps](concepts.qmd#heatmaps-beside-a-tree))
+
+## Further reading
+
+- The [ggtree book](https://yulab-smu.top/treedata-book/) by Guangchuang Yu: trees with data, from import to publication figures.
+- Paradis (2012). *Analysis of Phylogenetics and Evolution with R*, 2nd edition. Springer. The ape author's book.
+- Baum and Smith (2013). *Tree Thinking: An Introduction to Phylogenetic Biology*. Roberts and Company. How to read trees correctly.
+- The [phangorn vignettes](https://cran.r-project.org/package=phangorn) for maximum likelihood in R.
+
+## Sources
+
+- Paradis and Schliep (2019). ape 5.0. *Bioinformatics* 35: 526–528. [doi:10.1093/bioinformatics/bty633](https://doi.org/10.1093/bioinformatics/bty633)
+- Yu, Smith, Zhu, Guan and Lam (2017). ggtree: an R package for visualization and annotation of phylogenetic trees with their covariates and other associated data. *Methods in Ecology and Evolution* 8: 28–36. [doi:10.1111/2041-210X.12628](https://doi.org/10.1111/2041-210X.12628)
+- Schliep (2011). phangorn. *Bioinformatics* 27: 592–593. [doi:10.1093/bioinformatics/btq706](https://doi.org/10.1093/bioinformatics/btq706)

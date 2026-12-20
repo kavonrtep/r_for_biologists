@@ -1,0 +1,449 @@
+---
+title: "Concepts: phylogenetic trees in R"
+subtitle: "Extension E2 · Concepts guide"
+description: "Read, build and draw phylogenetic trees in R: what a tree says, Newick and Nexus, the phylo object and its node numbering, plotting with ape, rooting with an outgroup and why midpoint rooting can fail, ladderizing, pruning, most recent common ancestors and clades, distance trees and bootstrap support, orthologs and paralogs, branch lengths and time, ggtree, attaching metadata, and heatmaps beside a tree."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [ape, ggtree, ggplot2]
+  repos: [https://bioc.r-universe.dev, https://cran.r-universe.dev]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+A phylogenetic tree is a hypothesis about history: which sequences, genes or species share a more recent common ancestor with which. In molecular biology you meet trees constantly. You use one to decide whether two genes in different species are the "same" gene, to place a new isolate among known strains, to see whether a trait arose once or several times, or to check whether a gene family expanded in one lineage. This guide teaches you to read trees correctly, to handle them as R objects with **ape**, to build a simple one from an alignment, and to draw them with metadata using **ggtree**.
+
+Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. Work through the [Write]{.level-w} sections first and run their examples; they are the required path. The code boxes share one R session.
+
+::: {.callout-note}
+## The first code box takes a while
+
+ape and ggtree are downloaded into your browser the first time. Allow up to a minute; after that everything is fast. On the course server they are installed in the Bioconductor environment: `conda activate r-course-bioc`.
+:::
+
+## What a tree says
+
+[Read]{.level-r}
+
+**What.** A tree has **tips** (also called leaves: the sequences or species you have), **internal nodes** (inferred common ancestors you do not have) and **branches** (also called edges) joining them. A **clade** is a node with everything that descends from it.
+
+**How to read it.** Relatedness is read from **shared ancestors**, not from how close two tips are drawn. Two tips are more closely related to each other than to a third if they share a common ancestor that the third does not descend from.
+
+```{webr}
+library(ape)
+tree <- read.tree(text = "(Carica:0.40,(Brassica:0.18,(Capsella:0.10,(A_lyrata:0.04,A_thaliana:0.05):0.04):0.05):0.15);")
+par(mfrow = c(1, 2), mar = c(1, 1, 1, 1))
+plot(tree, cex = 0.8)
+plot(rotateConstr(tree, rev(tree$tip.label)), cex = 0.8)
+```
+
+The two drawings are the **same tree**. Rotating the branches around any node changes the order of the tips on the page but not one relationship. *Arabidopsis thaliana* is as closely related to *Brassica* in the right panel as in the left, although it is drawn next to *Carica* on the right. The tip order on the page means nothing.
+
+**Branch lengths.** In this drawing the horizontal length of each branch is proportional to the amount of change along it, usually substitutions per site. Vertical lines only connect branches and have no length.
+
+**When it fails.** Reading a tree along the tips ("*A. thaliana* is next to *Carica*, so they are related") is the most common mistake in reading trees, and it is easy to make with a large figure. Always find the node that two tips share.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: is Capsella more closely related to A. thaliana or to A. lyrata?
+
+Equally. *A. thaliana* and *A. lyrata* share a common ancestor that *Capsella* does not descend from, and *Capsella* joins both of them at the same, deeper node. The two *Arabidopsis* species are each other's closest relatives.
+:::
+
+## The Newick format
+
+[Write]{.level-w}
+
+**What.** Trees are stored as text. **Newick** writes a tree with nested parentheses: each pair of parentheses is a clade, names are tips, a number after a colon is the length of the branch above, and the string ends with a semicolon.
+
+```
+((A:0.1,B:0.2):0.05,C:0.3);
+```
+
+reads as: A and B form a clade, whose stem has length 0.05; together with C they form the whole tree.
+
+**How.** `read.tree()` reads Newick from a file, or from a string with `text =`. `write.tree()` writes it.
+
+```{webr}
+small <- read.tree(text = "((A:0.1,B:0.2):0.05,C:0.3);")
+small
+write.tree(small)
+plot(small)
+```
+
+A label after a closing parenthesis names the internal node; programs often store bootstrap support there: `((A,B)95,C);`.
+
+**When it fails.** A missing semicolon is not an error: `read.tree()` warns and returns `NULL`, and the error comes later, from whatever uses the tree. An unbalanced parenthesis does stop it.
+
+```{webr}
+no_semicolon <- read.tree(text = "((A:0.1,B:0.2):0.05,C:0.3")
+is.null(no_semicolon)
+```
+
+```{webr}
+#| error: true
+read.tree(text = "((A:0.1,B:0.2:0.05,C:0.3);")
+```
+
+Spaces and some characters in names (`:`, `,`, `(`, `)`, `;`) break the format, and programs replace spaces with underscores, so names change on the way. Check that `tree$tip.label` matches the names in your other tables.
+
+## Nexus and other tree formats
+
+[Aware]{.level-a}
+
+**Nexus** files (`.nex`, `.tre`, `.trees`) wrap Newick trees in blocks, often with a translation table from numbers to names; read them with `read.nexus()`. Programs such as BEAST, MrBayes and RAxML add annotations (support, dates, rates) in formats such as NHX or extended Newick; the **treeio** package reads them (`read.beast()`, `read.nhx()`, `read.raxml()`) into a `treedata` object that keeps the annotations with the tree.
+
+## The phylo object
+
+[Read]{.level-r}
+
+**What.** ape stores a tree as a list of class `phylo` with four main parts:
+
+- `tip.label`: the names of the tips, a character vector;
+- `edge`: a two-column matrix, one row per branch, giving its **parent** node and its **child** node;
+- `edge.length`: the branch lengths, in the same order as the rows of `edge`;
+- `Nnode`: the number of internal nodes.
+
+**Node numbering.** Tips are numbered `1` to `n` in the order of `tip.label`. Internal nodes are numbered from `n + 1`, and **in a rooted tree the root is always `n + 1`**.
+
+```{webr}
+str(tree)
+Ntip(tree)
+tree$tip.label
+cbind(tree$edge, length = tree$edge.length)
+```
+
+**Predict.** Which row of `edge` is the branch leading to *A. thaliana*? Find tip number 5 in the second column.
+
+```{webr}
+plot(tree, cex = 0.8, label.offset = 0.01)
+nodelabels(frame = "circle", cex = 0.7, bg = "white")
+tiplabels(frame = "none", adj = -0.4, cex = 0.7, col = "firebrick")
+```
+
+**Why it matters.** Many functions take or return node numbers: `getMRCA()`, `extract.clade()`, `nodelabels()`. You need to know which number is which.
+
+**When it fails.** Node numbers are **not stable**. Rooting, pruning or ladderizing a tree renumbers its nodes. Never save a node number and reuse it on a modified tree. Recompute it from tip names with `getMRCA()`.
+
+## Plotting a tree with ape
+
+[Write]{.level-w}
+
+`plot()` on a `phylo` object calls `plot.phylo()`. The arguments you will use most:
+
+| Argument | Effect |
+|---|---|
+| `type` | `"phylogram"` (default), `"cladogram"`, `"fan"`, `"unrooted"`, `"radial"` |
+| `cex` | size of the tip labels |
+| `tip.color` | colour of each tip label, in `tip.label` order |
+| `edge.color`, `edge.width` | colour and width of each branch, in `edge` order |
+| `show.tip.label` | `FALSE` to hide labels in a large tree |
+| `no.margin` | `TRUE` to use the whole plotting area |
+
+```{webr}
+par(mfrow = c(1, 2), mar = c(1, 1, 1, 1))
+colours <- ifelse(grepl("^A_", tree$tip.label), "firebrick", "grey30")
+plot(tree, tip.color = colours, cex = 0.8)
+add.scale.bar(cex = 0.7)
+plot(tree, type = "unrooted", cex = 0.7, lab4ut = "axial")
+```
+
+`add.scale.bar()` adds a bar in branch-length units; `axisPhylo()` adds an axis instead. `tiplabels()`, `nodelabels()` and `edgelabels()` put text or symbols on the drawn tree.
+
+**When it fails.** `tip.color` must be in the order of `tree$tip.label`, which is not necessarily the order of your metadata table. Build the colour vector from the tip labels, with `match()`, never from the rows of a table.
+
+## Rooted and unrooted trees
+
+[Write]{.level-w}
+
+**What.** Most methods that build trees from sequences give an **unrooted** tree: they find which tips group together, but not where the oldest split is, so they cannot tell you the direction of time. A **rooted** tree adds that direction. Many questions need it: "which genes form a clade" depends on where the root is.
+
+**How.** Root with an **outgroup**: a sequence that you know, from other evidence, branched off before all the others. For plant genes, a moss or alga copy is a typical outgroup for flowering plants.
+
+```{webr}
+unrooted <- read.tree(text = "(A:0.1,B:0.2,(C:0.3,(D:0.1,E:0.15):0.1):0.05);")
+is.rooted(unrooted)
+rooted <- root(unrooted, outgroup = "E", resolve.root = TRUE)
+is.rooted(rooted)
+par(mfrow = c(1, 2), mar = c(1, 1, 2, 1))
+plot(unrooted, type = "unrooted", main = "unrooted")
+plot(rooted, main = "rooted on E")
+```
+
+`resolve.root = TRUE` makes the root a proper split into two branches. `outgroup` can be several tips: `root(tree, outgroup = c("D", "E"))`, which must form a clade on the unrooted tree.
+
+**When it fails.** An outgroup that is too distant has a long branch that can attach in the wrong place. An outgroup that is actually inside the group of interest roots the tree wrongly without any warning. Choose it from independent knowledge (the species tree), not from the tree you are rooting.
+
+## Midpoint rooting
+
+[Read]{.level-r}
+
+**What.** Without an outgroup, a common choice is to put the root at the **midpoint of the longest path** between two tips. `phangorn::midpoint()` does this.
+
+**Why it can fail.** Midpoint rooting assumes that all lineages evolve at roughly the same rate. A gene that evolves fast after a duplication has a long branch, the longest path ends at its tip, and the midpoint falls on that branch: the fast gene then looks like the oldest lineage in the tree.
+
+phangorn does not run in the browser, so this example ran when the page was built:
+
+```{r}
+#| message: false
+library(ape)
+library(phangorn)
+gene_tree <- read.tree(text = "(moss:0.20,(g1:0.05,g2:0.06):0.10,(g3:0.04,g4_fast:0.90):0.08);")
+par(mfrow = c(1, 2), mar = c(1, 1, 2, 1))
+plot(root(gene_tree, "moss", resolve.root = TRUE), main = "outgroup: moss")
+plot(midpoint(gene_tree), main = "midpoint")
+```
+
+With the outgroup, `g4_fast` is a fast-evolving relative of `g3`. With the midpoint, it is sister to everything, moss included. The [case study](case-study.qmd) meets this exact problem in a real-looking gene family.
+
+## Ladderizing and rotating
+
+[Write]{.level-w}
+
+`ladderize()` rotates every node so that the smaller clade is drawn on one side, which gives a tidy staircase and makes large trees easier to read. It changes the drawing, not the tree.
+
+```{webr}
+messy <- read.tree(text = "((((A,B),C),D),(E,(F,(G,H))));")
+par(mfrow = c(1, 2), mar = c(1, 1, 2, 1))
+plot(messy, main = "as read")
+plot(ladderize(messy), main = "ladderized")
+all.equal(messy, ladderize(messy))   # the same relationships
+```
+
+`all.equal()` on two `phylo` objects compares their topology and branch lengths, not the drawing. `rotateConstr()` and `rotate()` give finer control, for example to order tips like a heatmap.
+
+## Pruning tips
+
+[Write]{.level-w}
+
+`drop.tip(tree, tips)` removes tips; `keep.tip(tree, tips)` keeps only the ones named. Branch lengths are merged where a node disappears, so the distances between the remaining tips are unchanged.
+
+```{webr}
+pruned <- drop.tip(tree, c("Carica", "Brassica"))
+pruned$tip.label
+kept <- keep.tip(tree, c("A_thaliana", "A_lyrata", "Carica"))
+plot(kept)
+```
+
+**When it fails.** A misspelt name is not an error for `drop.tip()`: it silently drops the tips it finds and ignores the rest. `keep.tip()` stops with `unmatched tip labels`. Check with `setdiff(tips, tree$tip.label)` before pruning. Dropping the outgroup of a rooted tree keeps a root, but its position is no longer supported by evidence.
+
+## Common ancestors and clades
+
+[Write]{.level-w}
+
+**What.** The **most recent common ancestor** (MRCA) of a set of tips is the youngest node from which all of them descend. Its descendants form the smallest clade that contains them all.
+
+**How.**
+
+- `getMRCA(tree, tips)`: the node number of the MRCA;
+- `extract.clade(tree, node)`: the subtree below that node, as a new tree;
+- `is.monophyletic(tree, tips)`: `TRUE` if the tips form a clade on their own, with no other tip inside it.
+
+```{webr}
+node <- getMRCA(tree, c("A_thaliana", "Capsella"))
+node
+clade <- extract.clade(tree, node)
+clade$tip.label
+is.monophyletic(tree, c("A_thaliana", "A_lyrata"))
+is.monophyletic(tree, c("A_thaliana", "Capsella"))   # A_lyrata is inside their clade
+```
+
+**When it fails.** The MRCA of a set that is **not** monophyletic still exists, and `extract.clade()` returns every tip below it, including ones you did not ask for. Test `is.monophyletic()` before you call a group a clade. All three functions depend on the root, so root the tree first.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why does is.monophyletic depend on the root?
+
+On an unrooted tree, every split divides the tips into two groups, and either group could be the clade depending on where the root goes. Rooting decides which side is the descendant side. ape treats an unrooted tree as if rooted at its first node, which is arbitrary.
+:::
+
+## Building a tree from sequences
+
+[Read]{.level-r}
+
+**What.** A simple tree is built in three steps:
+
+1. **Align** the sequences, so that each column holds homologous positions (MAFFT, MUSCLE or Clustal, outside R, or `msa` in Bioconductor).
+2. Compute a **distance** between every pair: the proportion of differing sites, corrected for multiple substitutions at the same site by a substitution model.
+3. Build a tree that fits the distances, with **neighbour joining** (`nj()`).
+
+```{webr}
+seqs <- c(s1 = "ACGTACGTTAGCATGCATCGATCGGCTAGCTAACGTTGCA",
+          s2 = "ACGTATGTTAGCATGCATCGATCGGCTAGCCAACGTTGCA",
+          s3 = "ACATATGTTAGTATGCATCAATCGACTAGCCAACGTCGCA",
+          s4 = "GCATATGTCAGTATGTATCAATCGACTGGCCAACGTCGCA")
+aln <- as.DNAbin(strsplit(tolower(seqs), ""))
+dist.dna(aln, model = "raw")       # proportion of differing sites
+dist.dna(aln, model = "K80")       # corrected for repeated substitutions
+plot(nj(dist.dna(aln, model = "K80")), type = "unrooted")
+```
+
+The corrected distance is always at least the raw one, and the gap widens as sequences diverge: two sequences that differ at 40% of sites have had more than 40 substitutions per 100 sites, because some sites changed twice. **K80** (Kimura's two-parameter model) allows transitions and transversions to occur at different rates; **JC69** treats all changes alike.
+
+**When it fails.** A bad alignment gives a confident wrong tree. When sequences are so divergent that the corrected distance is infinite (more than 75% differing sites under JC69), `nj()` stops. Distance methods are fast and good for a first look. For a publication, use maximum likelihood (see the last section).
+
+## Bootstrap support
+
+[Read]{.level-r}
+
+**What.** The **bootstrap** asks how much a clade depends on the particular sites in your alignment. Resample the alignment columns with replacement many times, build a tree from each resample, and count how often each clade of the original tree reappears.
+
+```{webr}
+set.seed(1)
+build <- function(x) nj(dist.dna(x, model = "JC69"))
+original <- build(aln)
+support <- boot.phylo(original, as.matrix(aln), build, B = 100, quiet = TRUE)
+support
+plot(original, type = "unrooted")
+```
+
+`boot.phylo()` returns one count per internal node, out of `B`. Show it with `nodelabels(support)`.
+
+**How to read it.** Support above about 70% is conventionally taken as a well-supported clade. Bootstrap support measures **consistency** of the signal across sites, not the probability that the clade is true. A systematic error such as long-branch attraction can give 100% support to a wrong clade.
+
+## Gene trees: orthologs and paralogs
+
+[Read]{.level-r}
+
+**What.** A tree of genes from several species is a **gene tree**, and it can differ from the species tree. Two genes are:
+
+- **orthologs** if they diverged at a **speciation**: the "same" gene in two species;
+- **paralogs** if they diverged at a **duplication**: two copies within a lineage.
+
+**Why it matters.** Function is most likely to be shared between orthologs. If a gene was duplicated before rice and *Arabidopsis* diverged, each species has two copies, and the rice copy in one clade is orthologous to the *Arabidopsis* copy in the same clade, not to the other one, even if its name is similar.
+
+**How to see it.** After rooting, a node whose two sides both contain genes from the same species is a duplication. A node that splits species from each other, matching the species tree, is a speciation. In the [case study](case-study.qmd), one duplication before the monocot–eudicot split gives two clades, and a younger duplication in *Arabidopsis* gives a third gene.
+
+**When it fails.** Gene loss, incomplete genomes and wrong rooting all change which genes look orthologous. Best reciprocal BLAST hits are a quick guess at orthology that fails exactly when there are recent duplications.
+
+## Branch lengths and time
+
+[Read]{.level-r}
+
+**What.** Branch lengths from a distance or likelihood tree are in **substitutions per site**. They are not times: a fast-evolving gene has long branches without being older. A **time tree** has branch lengths in years (or days). It comes from a dating program, such as BEAST or TreeTime, which combines a model of how rates vary with calibrations, such as fossil dates or the sampling dates of pathogen isolates. `chronos()` in ape does a simple version.
+
+**How to read one in R.** In a tree whose tips were sampled at different dates, the tips are not aligned, and the x axis should show calendar time. ggtree does this with `mrsd`, the **most recent sampling date**: the tip furthest from the root is placed at that date, and everything else is counted back from it.
+
+```{webr}
+isolates <- read.tree(text = "((i1:1.5,i2:2.0):1.0,((i3:0.5,i4:1.2):0.8,i5:2.6):0.4);")
+max(node.depth.edgelength(isolates))    # root to the furthest tip, in the tree's units
+ggtree::ggtree(isolates, mrsd = "2024-06-30") + ggtree::geom_tiplab() + ggtree::theme_tree2()
+```
+
+**When it fails.** `mrsd` assumes the branch lengths are in **years**. Given a tree in substitutions per site, it still draws dates, which are meaningless: a root-to-tip depth of 0.05 becomes "about 18 days before the last sample". Before using `mrsd`, check the units: the root-to-tip depth (`max(node.depth.edgelength(tree))`) should be close to the time span you expect from the data. A dating program's output usually states its units; if it does not, ask.
+
+A tree in which every tip is the same distance from the root is **ultrametric** (`is.ultrametric()`), as in a time tree of living species sampled at the same time. `cophenetic(tree)` gives the path length between every pair of tips.
+
+## Drawing trees with ggtree
+
+[Read]{.level-r}
+
+**What.** ggtree draws a `phylo` object with ggplot2's grammar: a tree is a set of points (nodes) with x and y coordinates, connected by lines, and everything else is layers.
+
+```{webr}
+library(ggtree)
+library(ggplot2)
+p <- ggtree(tree) +
+  geom_tiplab(size = 3.5) +
+  geom_nodepoint(colour = "grey50") +
+  theme_tree2() +
+  xlim(0, 0.7)
+p
+```
+
+| Layer | Adds |
+|---|---|
+| `geom_tiplab()` | tip labels |
+| `geom_tippoint()`, `geom_nodepoint()` | points at tips or internal nodes |
+| `geom_nodelab()` | internal node labels, such as bootstrap support |
+| `geom_hilight(node =)` | a shaded box behind a clade |
+| `geom_cladelab(node =, label =)` | a bar and label beside a clade |
+| `theme_tree2()`, `geom_treescale()` | an x axis, or a scale bar, for branch lengths |
+
+`ggtree(tree, layout = "circular")` (also `"rectangular"`, `"slanted"`, `"unrooted"`) changes the layout. `xlim()` makes room for long labels.
+
+## Attaching metadata to tips
+
+[Read]{.level-r}
+
+**What.** ggtree joins a data frame to the tree with the operator `%<+%`. The **first column** of the data frame must contain the tip labels; the other columns become available as aesthetics.
+
+```{webr}
+info <- data.frame(label = tree$tip.label,
+                   genus = c("Carica", "Brassica", "Capsella", "Arabidopsis", "Arabidopsis"),
+                   perennial = c(TRUE, FALSE, FALSE, TRUE, FALSE))
+ggtree(tree) %<+% info +
+  geom_tiplab(aes(colour = genus), size = 3.5, offset = 0.01) +
+  geom_tippoint(aes(shape = perennial), size = 2.5) +
+  xlim(0, 0.75)
+```
+
+A numeric column works the same way: `aes(colour = trait)` gives a colour gradient. The join is by name, so the row order of `info` does not matter. That is the reason to use it instead of building colour vectors by hand. A label that is missing from the table gives `NA` for that tip, not an error, so check `setdiff(tree$tip.label, info$label)`.
+
+In treeio, `as.treedata()` or `full_join(tree, info, by = "label")` stores the tree and its data in one `treedata` object, which ggtree draws in the same way.
+
+## Heatmaps beside a tree
+
+[Read]{.level-r}
+
+**What.** A common figure puts a matrix of values (expression, presence or absence of genes, mutations) next to the tree, one row per tip. `gheatmap(p, matrix)` does this, **matching rows to tips by the row names of the matrix**.
+
+```{webr}
+expr <- data.frame(root = c(2, 9, 7, 8, 8), leaf = c(8, 3, 4, 2, 3),
+                   row.names = c("Carica", "Brassica", "Capsella", "A_lyrata", "A_thaliana"))
+p <- ggtree(tree) + geom_tiplab(size = 3.5) + xlim(0, 0.9)
+gheatmap(p, expr, offset = 0.25, width = 0.3, colnames_angle = 0, colnames_offset_y = -0.3) +
+  scale_fill_gradient(low = "white", high = "darkgreen", name = "expression")
+```
+
+**When it fails.** The tip-order trap. A heatmap drawn separately (with `pheatmap()` or `image()`) next to a tree uses the **row order of the table**, while the tree uses its own drawing order. The rows end up beside the wrong tips, and nothing warns you. `gheatmap()` avoids that by matching names, but only if the row names *are* the tip labels: a matrix with row names `1`, `2`, `3` is drawn empty. Data in long format (one row per gene and sample, or per strain and mutation) must be made wide first, with `tidyr::pivot_wider()`, and a tip with no rows at all then has no row in the matrix: add it back as `NA` or 0 deliberately. If you draw a heatmap yourself, reorder its rows to the tree's drawing order first:
+
+```{webr}
+drawing_order <- get_taxa_name(p)   # tips from top to bottom as drawn
+drawing_order
+expr[drawing_order, ]
+```
+
+## Maximum likelihood and other methods
+
+[Aware]{.level-a}
+
+**Maximum likelihood** finds the tree and branch lengths under which the alignment is most probable, given a substitution model. In R, phangorn does it (`pml()` and `optim.pml()`, with `modelTest()` to choose the model); for large data sets, IQ-TREE or RAxML-NG on the command line are faster, and their output trees are read with `read.tree()`. **Bayesian** methods (MrBayes, BEAST) give posterior probabilities for clades and, with dates, time trees. All of them start from the same alignment, and none rescues a bad one.
+
+## Summary
+
+| Concept | Level | The one thing to remember |
+|---|---|---|
+| Reading a tree | R | Relatedness is shared ancestry; tip order on the page means nothing. |
+| Newick | W | `read.tree(text = )`, `write.tree()`; names change when they contain spaces. |
+| Nexus, NHX, treeio | A | `read.nexus()`; treeio keeps annotations. |
+| The phylo object | R | `edge`, `tip.label`, `edge.length`, `Nnode`; the root is `Ntip + 1`. |
+| Plotting with ape | W | Colours in `tip.label` order, built with `match()`. |
+| Rooting | W | `root(tree, outgroup, resolve.root = TRUE)` from independent knowledge. |
+| Midpoint rooting | R | Fails when one lineage evolves fast. |
+| Ladderizing | W | Changes the drawing, not the tree. |
+| Pruning | W | `drop.tip()`, `keep.tip()`; check names first. |
+| MRCA and clades | W | `getMRCA()`, `extract.clade()`, `is.monophyletic()`; root first. |
+| Distance trees | R | Align, `dist.dna(model = "K80")`, `nj()`. |
+| Bootstrap | R | Consistency across sites, not probability of truth. |
+| Orthologs and paralogs | R | Speciation or duplication; root before deciding. |
+| Branch lengths and time | R | Substitutions are not years; check units before `mrsd`. |
+| ggtree | R | A tree as ggplot layers. |
+| Metadata | R | `%<+%` joins by tip label. |
+| Heatmaps beside trees | R | Match rows to tips by name, never by order. |
+
+## Sources
+
+- Paradis and Schliep (2019). ape 5.0: an environment for modern phylogenetics and evolutionary analyses in R. *Bioinformatics* 35: 526–528. [doi:10.1093/bioinformatics/bty633](https://doi.org/10.1093/bioinformatics/bty633)
+- Yu (2022). *Data Integration, Manipulation and Visualization of Phylogenetic Trees*. CRC Press; free online as the [ggtree book](https://yulab-smu.top/treedata-book/).
+- Schliep (2011). phangorn: phylogenetic analysis in R. *Bioinformatics* 27: 592–593. [doi:10.1093/bioinformatics/btq706](https://doi.org/10.1093/bioinformatics/btq706)
+- Baum, Smith and Donovan (2005). The tree-thinking challenge. *Science* 310: 979–980. [doi:10.1126/science.1117727](https://doi.org/10.1126/science.1117727)
+- Original course lecture: [Phylogenetic analysis in R with ape and treeio](https://kavonrtep.github.io/r_intro/12_Phylogenetics/notes/Phylogenetics.html).

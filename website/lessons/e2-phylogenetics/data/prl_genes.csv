@@ -1,0 +1,14 @@
+"gene","species","group","root","leaf","flower","pollen"
+"AtPRL1","Arabidopsis thaliana","eudicot",68.4,4.4,10.9,1.1
+"AtPRL2","Arabidopsis thaliana","eudicot",6.7,50.6,24.5,1.9
+"AtPRL3","Arabidopsis thaliana","eudicot",0.5,0.9,2.9,196.8
+"OsPRL1","Oryza sativa","monocot",127.4,4.9,8.5,0.9
+"OsPRL2","Oryza sativa","monocot",4.8,49.5,14.7,2.1
+"PpPRL","Physcomitrium patens","moss",38.5,16.5,10.7,3.3
+"PtPRL1","Populus trichocarpa","eudicot",87.6,5.3,6.2,1.3
+"PtPRL2","Populus trichocarpa","eudicot",7.4,63.9,14.5,1.6
+"SlPRL1","Solanum lycopersicum","eudicot",83.9,7.5,6.1,0.9
+"SlPRL2","Solanum lycopersicum","eudicot",6.3,57.5,14.3,1.9
+"SmPRL","Selaginella moellendorffii","lycophyte",24.6,35,9.8,3.3
+"ZmPRL1","Zea mays","monocot",93.4,8,6.8,1
+"ZmPRL2","Zea mays","monocot",6,49.7,15.4,1.4

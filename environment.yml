@@ -37,5 +37,6 @@ dependencies:
   # ggtree run in the examples and exercise checks (E2)
   - bioconductor-deseq2
   - r-ape
+  - r-phangorn
   - bioconductor-treeio
   - bioconductor-ggtree

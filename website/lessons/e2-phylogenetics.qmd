@@ -1,0 +1,129 @@
+---
+title: "Phylogenetic trees in R"
+lesson_id: phylogenetics
+description: "Self-study extension: read, build and draw phylogenetic trees in R with ape and ggtree. Reading a tree, Newick, the phylo object, rooting with an outgroup and why midpoint rooting fails, clades and common ancestors, distance trees and bootstrap support, orthologs and paralogs, and drawing trees with metadata and heatmaps."
+minutes: 270
+module: true
+prerequisites:
+  - visualization
+objectives:
+  - Read relatedness from a tree by shared ancestry, not by the order of the tips.
+  - Read and write trees in the Newick format, and find tips, nodes and the root in a phylo object.
+  - Root a tree with an outgroup chosen from independent evidence, and explain when midpoint rooting misleads.
+  - Extract clades, prune tips and test whether a group is monophyletic.
+  - Build a distance tree from an alignment and add bootstrap support.
+  - Tell orthologs from paralogs on a rooted gene tree.
+  - Draw a tree with ggtree, with data joined by tip label and a heatmap beside it.
+status: review
+---
+
+**A program roots a gene-family tree at its midpoint, one fast-evolving gene ends up on the wrong side of the root, and the youngest gene in the family becomes "the ancestral copy".** Trees are how molecular biologists decide which genes in two species are the same gene, where a new isolate belongs, and when a family expanded. A tree is easy to draw and easy to misread. This module teaches you to read trees correctly, to handle them as R objects, to build a simple one, and to check the decisions, such as the root, the support and the match between tips and data, on which every conclusion rests.
+
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 5](05-visualization.qmd) for ggplot2 and [module 4](04-data-wrangling.qmd) for joins. The Concepts guide, the case study and the practice run in the browser with ape and ggtree; a few phangorn examples ran when the page was built. On the course server, everything is in the Bioconductor environment: `conda activate r-course-bioc`.
+
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](e2-phylogenetics/concepts.qmd)**
+
+[Self-study]{.part-tag} [90 min]{.part-tag}
+
+[How to read, handle, build and draw trees, and how each step fails.]{.part-lead}
+
+- Reading a tree and Newick
+- The phylo object
+- Rooting, midpoint rooting
+- Clades and common ancestors
+- Distance trees and the bootstrap
+- ggtree with data and heatmaps
+
+[Browser examples]{.part-foot}
+:::
+::: {}
+**2 · [Practice](../exercises/tree-checks.qmd)**
+
+[Self-study]{.part-tag} [20 min Core]{.part-tag}
+
+[Nine exercises on trees as R objects.]{.part-lead}
+
+- Newick and node numbers
+- Rooting and clades
+- Pruning and colouring by name
+- Orthologs and paralogs
+
+[Plus an investigation and local tasks]{.part-foot}
+:::
+::: {}
+**3 · [Case study](e2-phylogenetics/case-study.qmd)**
+
+[Self-study]{.part-tag} [45 min]{.part-tag}
+
+[Which *Arabidopsis* gene is the rice gene's ortholog?]{.part-lead}
+
+- A midpoint root on a fast gene
+- Rebuilding and rooting with an outgroup
+- Orthologs, paralogs and support
+- Expression beside the tree
+:::
+::: {}
+**4 · [Assignment](e2-phylogenetics/assignment.qmd)**
+
+[Optional]{.part-tag} [2 hours]{.part-tag}
+
+[The tree of a nitrate-responsive gene family.]{.part-lead}
+
+- Choosing an outgroup
+- Names that mislead
+- Bootstrap support
+- Data matched by name
+
+[Downloadable starter, not handed in]{.part-foot}
+:::
+::: {}
+**5 · [Summary](e2-phylogenetics/summary.qmd)**
+
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- Reading, changing and building trees
+- Drawing with ape and ggtree
+- Checks before believing a tree
+- Messages and what they mean
+:::
+:::
+
+## How to work through it
+
+| Step | What to do | Time |
+|---|---|---|
+| **1** | Read the [Concepts guide](e2-phylogenetics/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 90 min |
+| **2** | Do the **Core** [practice exercises](../exercises/tree-checks.qmd). | 20 min |
+| **3** | Work through the [case study](e2-phylogenetics/case-study.qmd), and answer each Predict prompt before reading on. | 45 min |
+| **4** | Optional: the [assignment](e2-phylogenetics/assignment.qmd), on the course server. | 2 hours |
+| **5** | Check yourself with the [summary](e2-phylogenetics/summary.qmd). | 15 min |
+
+## A first look
+
+The same five-gene tree, rooted two ways.
+
+```r
+library(ape)
+tree <- read.tree(text = "(moss:0.20,(g1:0.05,g2:0.06):0.10,(g3:0.04,g4_fast:0.90):0.08);")
+by_outgroup <- root(tree, outgroup = "moss", resolve.root = TRUE)
+by_midpoint <- phangorn::midpoint(tree)
+
+is.monophyletic(by_outgroup, c("g3", "g4_fast"))
+# [1] TRUE
+is.monophyletic(by_midpoint, c("g3", "g4_fast"))
+# [1] FALSE
+```
+
+Rooted on the moss gene, `g4_fast` is a fast-evolving relative of `g3`. Rooted at the midpoint, it is sister to everything else, moss included, and looks like the oldest gene in the tree. Nothing in the tree itself says which is right; the [case study](e2-phylogenetics/case-study.qmd) shows how to decide.
+
+## Where this leads
+
+Any paper that names an ortholog, places a new strain, or claims a gene family expanded rests on a tree, and you can now ask the questions that matter: how was it rooted, how well supported are the clades the claim uses, and were the data matched to the right tips? For a capstone, the clade-dynamics brief and any comparison of genes across species start here. For publication trees, the next steps are maximum likelihood (phangorn or IQ-TREE) and, for dated trees, BEAST.
+
+Original lecture material · [Phylogenetic analysis in R](https://kavonrtep.github.io/r_intro/12_Phylogenetics/notes/Phylogenetics.html)

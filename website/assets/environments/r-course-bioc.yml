@@ -30,6 +30,7 @@ dependencies:
   # Expression and phylogenetics (extensions E1-E2)
   - bioconductor-deseq2
   - r-ape
+  - r-phangorn
   - bioconductor-treeio
   - bioconductor-ggtree
   # Single-cell RNA-seq (extension E10)

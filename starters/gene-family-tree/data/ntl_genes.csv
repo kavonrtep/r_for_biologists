@@ -1,0 +1,18 @@
+"gene_model","species","group","root_log2fc","shoot_log2fc"
+"AtNTL1.1","Arabidopsis thaliana","eudicot",3.37,1.52
+"AtNTL2.1","Arabidopsis thaliana","eudicot",3.75,1.5
+"AtNTL3.1","Arabidopsis thaliana","eudicot",0.3,1.56
+"MpNTL.1","Marchantia polymorpha","liverwort",0.74,0.36
+"OsNTL1.1","Oryza sativa","monocot",3.34,0.5
+"OsNTL2a.1","Oryza sativa","monocot",-0.1,1.35
+"OsNTL2b.1","Oryza sativa","monocot",-0.1,1.33
+"SmNTL.1","Selaginella moellendorffii","lycophyte",0.17,0.51
+"SlNTL1.1","Solanum lycopersicum","eudicot",3.2,1.29
+"SlNTL2.1","Solanum lycopersicum","eudicot",0.07,1.75
+"SbNTL1.1","Sorghum bicolor","monocot",3.79,1.52
+"SbNTL2a.1","Sorghum bicolor","monocot",0.76,1.68
+"VvNTL1.1","Vitis vinifera","eudicot",2.74,0
+"VvNTL2.1","Vitis vinifera","eudicot",-0.3,1.67
+"ZmNTL1.1","Zea mays","monocot",2.88,0.91
+"ZmNTL2a.1","Zea mays","monocot",-0.1,1.5
+"ZmNTL2b.1","Zea mays","monocot",0.42,1.47

@@ -1,0 +1,332 @@
+---
+title: "E2 practice: phylogenetic trees"
+exercise_id: tree-checks
+lesson_id: phylogenetics
+objectives:
+  - "Write and read trees in the Newick format"
+  - "Find tips, internal nodes and the root in a phylo object"
+  - "Root a tree with an outgroup and test whether a group is a clade"
+  - "Extract a clade, prune tips safely, and colour tips by name"
+  - "Tell orthologs from paralogs on a rooted gene tree"
+minutes: 40
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: review
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [ape]
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [E2 Concepts guide](../lessons/e2-phylogenetics/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (5 of them, about 20 minutes) are the required path. Each exercise builds its own small tree, so you can do them in any order. The trees are invented.
+
+## Write a tree in Newick
+
+**Core** · *Write · Newick.* Write the Newick string for this tree: `A` and `B` form a clade; `C` joins them; `D` is the outgroup and joins everything else at the root. No branch lengths are needed.
+
+```{webr}
+#| exercise: write_newick
+newick <- "______"
+tree <- read.tree(text = newick)
+c(tips = Ntip(tree), AB = is.monophyletic(tree, c("A", "B")), ABC = is.monophyletic(tree, c("A", "B", "C")))
+```
+
+::: {.hint exercise="write_newick"}
+Work from the inside out: `(A,B)` is the first clade; `((A,B),C)` adds C; then add D at the top level and end with a semicolon.
+:::
+
+```{webr}
+#| exercise: write_newick
+#| check: true
+ok <- isTRUE(all(.result == c(4, 1, 1)))
+list(correct = ok, message = if (ok) "Correct: (((A,B),C),D); or an equivalent rotation such as (D,(C,(B,A)));" else "Not quite: you need four tips, with (A,B) and ((A,B),C) both clades, for example (((A,B),C),D); with the semicolon.")
+```
+
+```{webr}
+#| exercise: write_newick
+#| solution: true
+newick <- "(((A,B),C),D);"
+tree <- read.tree(text = newick)
+c(tips = Ntip(tree), AB = is.monophyletic(tree, c("A", "B")), ABC = is.monophyletic(tree, c("A", "B", "C")))
+```
+
+## Tips, nodes and the root
+
+*Read · the phylo object.* For this rooted tree, return a vector with the number of tips, the number of internal nodes, and the node number of the root.
+
+```{webr}
+#| exercise: count_nodes
+tree <- read.tree(text = "((g1,g2),((g3,g4),g5),g6);")
+tree <- root(tree, outgroup = "g6", resolve.root = TRUE)
+c(tips = Ntip(tree), nodes = ______, root = ______)
+```
+
+::: {.hint exercise="count_nodes"}
+`tree$Nnode` gives the internal nodes. In a rooted tree, the root is always node `Ntip(tree) + 1`.
+:::
+
+```{webr}
+#| exercise: count_nodes
+#| check: true
+ok <- isTRUE(all(.result == c(6, 5, 7)))
+list(correct = ok, message = if (ok) "Correct: 6 tips, 5 internal nodes (a fully resolved rooted tree has n - 1), and the root is node 7." else "Not quite: the answer is c(6, 5, 7). Use tree$Nnode and Ntip(tree) + 1.")
+```
+
+```{webr}
+#| exercise: count_nodes
+#| solution: true
+tree <- read.tree(text = "((g1,g2),((g3,g4),g5),g6);")
+tree <- root(tree, outgroup = "g6", resolve.root = TRUE)
+c(tips = Ntip(tree), nodes = tree$Nnode, root = Ntip(tree) + 1)
+```
+
+## Root with an outgroup
+
+**Core** · *Write · `root()`.* Root this unrooted gene tree on the moss gene `PpX`, with a proper two-way root, and check whether the flowering-plant genes form a clade.
+
+```{webr}
+#| exercise: root_outgroup
+unrooted <- read.tree(text = "(AtX:0.1,(OsX:0.12,ZmX:0.1):0.05,(PpX:0.3,SmX:0.25):0.08);")
+rooted <- root(unrooted, outgroup = ______, resolve.root = ______)
+c(rooted = is.rooted(rooted), angiosperms = is.monophyletic(rooted, c("AtX", "OsX", "ZmX")))
+```
+
+::: {.hint exercise="root_outgroup"}
+`outgroup = "PpX"` and `resolve.root = TRUE`.
+:::
+
+```{webr}
+#| exercise: root_outgroup
+#| check: true
+ok <- isTRUE(all(.result))
+list(correct = ok, message = if (ok) "Correct: rooted on the moss gene, the three flowering-plant genes form a clade, as the species tree says they should." else "Not quite: use root(unrooted, outgroup = 'PpX', resolve.root = TRUE); both values should then be TRUE.")
+```
+
+```{webr}
+#| exercise: root_outgroup
+#| solution: true
+unrooted <- read.tree(text = "(AtX:0.1,(OsX:0.12,ZmX:0.1):0.05,(PpX:0.3,SmX:0.25):0.08);")
+rooted <- root(unrooted, outgroup = "PpX", resolve.root = TRUE)
+c(rooted = is.rooted(rooted), angiosperms = is.monophyletic(rooted, c("AtX", "OsX", "ZmX")))
+```
+
+## Extract a clade
+
+**Core** · *Write · `getMRCA()` and `extract.clade()`.* Extract the smallest clade that contains `Bra1` and `Cap1`, and return its tip labels, sorted.
+
+```{webr}
+#| exercise: extract_clade
+tree <- read.tree(text = "((((Ath1,Aly1),Cap1),Bra1),(Ath2,Bra2));")
+node <- getMRCA(tree, ______)
+clade <- extract.clade(tree, node)
+sort(clade$tip.label)
+```
+
+::: {.hint exercise="extract_clade"}
+`getMRCA(tree, c("Bra1", "Cap1"))`. The clade contains everything below that node, including tips you did not name.
+:::
+
+```{webr}
+#| exercise: extract_clade
+#| check: true
+ok <- identical(as.character(.result), c("Aly1", "Ath1", "Bra1", "Cap1"))
+list(correct = ok, message = if (ok) "Correct: four tips. The MRCA of Bra1 and Cap1 is also the ancestor of Ath1 and Aly1." else "Not quite: the clade is Aly1, Ath1, Bra1 and Cap1. Use getMRCA(tree, c('Bra1', 'Cap1')).")
+```
+
+```{webr}
+#| exercise: extract_clade
+#| solution: true
+tree <- read.tree(text = "((((Ath1,Aly1),Cap1),Bra1),(Ath2,Bra2));")
+node <- getMRCA(tree, c("Bra1", "Cap1"))
+clade <- extract.clade(tree, node)
+sort(clade$tip.label)
+```
+
+## A group that is not a clade
+
+*Read · `is.monophyletic()`.* In the same tree, are the three "1" genes from Brassicaceae (`Ath1`, `Cap1`, `Bra1`) a clade? Return `is.monophyletic()` for them.
+
+```{webr}
+#| exercise: not_clade
+tree <- read.tree(text = "((((Ath1,Aly1),Cap1),Bra1),(Ath2,Bra2));")
+______
+```
+
+::: {.hint exercise="not_clade"}
+`is.monophyletic(tree, c("Ath1", "Cap1", "Bra1"))`. Look at what else descends from their common ancestor.
+:::
+
+```{webr}
+#| exercise: not_clade
+#| check: true
+ok <- identical(.result, FALSE)
+list(correct = ok, message = if (ok) "Correct: FALSE. Aly1 descends from the same ancestor, so the three are not a clade on their own." else "Not quite: the answer is FALSE, because Aly1 is inside their clade.")
+```
+
+```{webr}
+#| exercise: not_clade
+#| solution: true
+tree <- read.tree(text = "((((Ath1,Aly1),Cap1),Bra1),(Ath2,Bra2));")
+is.monophyletic(tree, c("Ath1", "Cap1", "Bra1"))
+```
+
+## Prune safely
+
+**Core** · *Write · `drop.tip()` and `setdiff()`.* You want to remove the two *Brassica* genes, but the list has a typo. First find the names that are not in the tree with `setdiff()`; then fix the list so that the pruned tree has four tips.
+
+```{webr}
+#| exercise: prune_safely
+tree <- read.tree(text = "((((Ath1,Aly1),Cap1),Bra1),(Ath2,Bra2));")
+to_drop <- c("Bra1", "Bra_2")
+print(setdiff(to_drop, tree$tip.label))
+to_drop <- ______
+pruned <- drop.tip(tree, to_drop)
+Ntip(pruned)
+```
+
+::: {.hint exercise="prune_safely"}
+`setdiff()` prints `"Bra_2"`: the tree calls it `"Bra2"`. Use `c("Bra1", "Bra2")`.
+:::
+
+```{webr}
+#| exercise: prune_safely
+#| check: true
+ok <- isTRUE(all.equal(as.numeric(.result), 4))
+list(correct = ok, message = if (ok) "Correct: four tips left. With the typo, drop.tip() would have kept Bra2 without a word." else "Not quite: the pruned tree should have four tips. Fix the second name to 'Bra2'.")
+```
+
+```{webr}
+#| exercise: prune_safely
+#| solution: true
+tree <- read.tree(text = "((((Ath1,Aly1),Cap1),Bra1),(Ath2,Bra2));")
+to_drop <- c("Bra1", "Bra_2")
+print(setdiff(to_drop, tree$tip.label))
+to_drop <- c("Bra1", "Bra2")
+pruned <- drop.tip(tree, to_drop)
+Ntip(pruned)
+```
+
+## Colour tips by name
+
+**Core** · *Write · `match()`.* The metadata table is in a different order from the tips. Build `tip_colours`, one colour per tip **in `tree$tip.label` order**, from the table's `colour` column.
+
+```{webr}
+#| exercise: tip_colours
+tree <- read.tree(text = "((AtX,OsX),(PpX,SmX));")
+meta <- data.frame(gene = c("PpX", "AtX", "SmX", "OsX"),
+                   colour = c("darkgreen", "firebrick", "steelblue", "darkorange"))
+tip_colours <- meta$colour[______]
+tip_colours
+```
+
+::: {.hint exercise="tip_colours"}
+`match(tree$tip.label, meta$gene)` gives, for each tip in order, its row in the table.
+:::
+
+```{webr}
+#| exercise: tip_colours
+#| check: true
+ok <- identical(.result, c("firebrick", "darkorange", "darkgreen", "steelblue"))
+list(correct = ok, message = if (ok) "Correct: AtX red, OsX orange, PpX green, SmX blue. meta$colour as it is would have coloured AtX green." else "Not quite: use meta$colour[match(tree$tip.label, meta$gene)].")
+```
+
+```{webr}
+#| exercise: tip_colours
+#| solution: true
+tree <- read.tree(text = "((AtX,OsX),(PpX,SmX));")
+meta <- data.frame(gene = c("PpX", "AtX", "SmX", "OsX"),
+                   colour = c("darkgreen", "firebrick", "steelblue", "darkorange"))
+tip_colours <- meta$colour[match(tree$tip.label, meta$gene)]
+tip_colours
+```
+
+## A corrected distance
+
+*Read · substitution models.* Two sequences differ at 30% of sites. Under the Jukes–Cantor model the corrected distance is d = −¾ ln(1 − ⁴⁄₃ p). Compute it.
+
+```{webr}
+#| exercise: jc_distance
+p <- 0.30
+______
+```
+
+::: {.hint exercise="jc_distance"}
+`-3/4 * log(1 - 4/3 * p)`. `log()` in R is the natural logarithm.
+:::
+
+```{webr}
+#| exercise: jc_distance
+#| check: true
+ok <- is.numeric(.result) && abs(.result - (-0.75 * log(1 - 0.4))) < 1e-4
+list(correct = ok, message = if (ok) "Correct: about 0.383 substitutions per site. Some sites changed more than once, so the true distance is larger than the 0.30 you can see." else "Not quite: -3/4 * log(1 - 4/3 * 0.30) is about 0.383.")
+```
+
+```{webr}
+#| exercise: jc_distance
+#| solution: true
+p <- 0.30
+-3/4 * log(1 - 4/3 * p)
+```
+
+## Ortholog or paralog?
+
+*Read · gene trees.* In this rooted tree, a duplication before rice and *Arabidopsis* split gave two clades. Which *Arabidopsis* gene is the ortholog of `OsB`? Return its name as a string.
+
+```{webr}
+#| exercise: ortholog
+tree <- read.tree(text = "(PpX,((AtA,OsA),((AtB1,AtB2),OsB)));")
+plot(tree)
+answer <- "______"
+answer
+```
+
+::: {.hint exercise="ortholog"}
+Find the clade that contains `OsB`. It contains two *Arabidopsis* genes from a duplication within *Arabidopsis*: both are orthologs of `OsB` (co-orthologs). `AtA` is in the other clade. Give either `"AtB1"` or `"AtB2"`, or both as `"AtB1 and AtB2"`.
+:::
+
+```{webr}
+#| exercise: ortholog
+#| check: true
+ok <- is.character(.result) && grepl("AtB", .result) && !grepl("AtA", .result)
+list(correct = ok, message = if (ok) "Correct: AtB1 and AtB2 are both co-orthologs of OsB, from a duplication in Arabidopsis after the species split. AtA is a paralog of OsB." else "Not quite: OsB is in the clade with AtB1 and AtB2. AtA belongs to the other duplicate clade, so it is a paralog of OsB.")
+```
+
+```{webr}
+#| exercise: ortholog
+#| solution: true
+tree <- read.tree(text = "(PpX,((AtA,OsA),((AtB1,AtB2),OsB)));")
+plot(tree)
+answer <- "AtB1 and AtB2"
+answer
+```
+
+## Investigate: midpoint rooting by hand
+
+*Ungraded.* Midpoint rooting puts the root halfway along the longest path between two tips. Find that path in the tree below with `cophenetic()`, and compare its half-length with the length of the fast gene's own branch. Then make the branch shorter (0.3) and repeat. When does the midpoint leave the fast branch?
+
+```{webr}
+tree <- read.tree(text = "(moss:0.20,(g1:0.05,g2:0.06):0.10,(g3:0.04,g4_fast:0.90):0.08);")
+d <- cophenetic(tree)
+pair <- which(d == max(d), arr.ind = TRUE)[1, ]
+c(rownames(d)[pair], half = max(d) / 2)
+tree$edge.length[tree$edge[, 2] == which(tree$tip.label == "g4_fast")]
+```
+
+## Local practice
+
+On the course server, in the Bioconductor environment (`conda activate r-course-bioc`):
+
+- Root the case study's tree with `phangorn::midpoint()` and with the outgroup, and compare them with `all.equal()` and `dist.topo()`.
+- Draw the case study's tree with ggtree in a circular layout, with `geom_hilight()` on the *PRL1* clade.
+- Save a ladderized tree with `write.tree()` and read it back. Are the node numbers the same as before ladderizing?

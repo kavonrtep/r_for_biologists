@@ -453,6 +453,31 @@ Written 20 December 2026 ([review note](reviews/module-e1.md)). DESeq2 does not 
 | Technical against biological replicates; `collapseReplicates()` | R | ✓ | — | |
 | Interactive plots (plotly, heatmaply); edgeR and limma-voom; pseudobulk | A | ✓ | L06 | |
 
+### E2 · Phylogenetic trees in R
+
+Written 20 December 2026 ([review note](reviews/module-e2.md)). ape and ggtree run in webR (ggtree from the Bioconductor and CRAN r-universe repositories); phangorn does not (its dependency `fastmatch` fails to load), so its examples are evaluated at render time. The legacy virus examples (L12 assignments, LX) are replaced by two invented plant gene families with simulated sequences, so the true tree is known.
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Reading a tree: shared ancestry, rotation, branch lengths | R | ✓ | — | Tree-thinking; the most common misreading is by tip order |
+| Newick: read and write, strings and files | W | ✓ | L12 | Missing semicolon gives `NULL` with a warning |
+| Nexus, NHX, BEAST output; treeio and `treedata` | A | ✓ | L12 | |
+| `phylo` structure: edge matrix, tip labels, branch lengths, node numbering, root at `Ntip + 1` | R | ✓ | L12 | Numbered diagram with `nodelabels()`/`tiplabels()` |
+| Plotting with ape: types, colours in tip order, scale bar, labels | W | ✓ | L12 | `match()` for colours by name |
+| Rooting with an outgroup; `resolve.root` | W | ✓ | L12 | |
+| Midpoint rooting and why it fails with a fast lineage | R | ✓ | — | The case study's central problem |
+| Ladderizing and rotating | W | ✓ | L12 | |
+| Pruning: `drop.tip()`, `keep.tip()`, misspelt names | W | ✓ | L12 | |
+| MRCA, `extract.clade()`, `is.monophyletic()` | W | ✓ | L12 | |
+| Building a distance tree: alignment, `dist.dna()` models, `nj()` | R | ✓ | — | New; the legacy lecture started from finished trees |
+| Bootstrap support (`boot.phylo`) and what it does not measure | R | ✓ | — | |
+| Orthologs and paralogs on a rooted gene tree | R | ✓ | — | Case study and assignment |
+| Time trees, `mrsd`, checking branch-length units | R | ✓ | L12 | Raised from the PRD's list; the legacy units check is kept |
+| ggtree: layers, layouts, highlight and clade labels | R | ✓ | L12 | |
+| Attaching metadata: `%<+%`, `full_join` to `treedata`; continuous traits | R | ✓ | L12 | |
+| `gheatmap()`; the tip-order trap; `pivot_wider()` dropping tips | R | ✓ | L12 | Case study draws the trap with base R |
+| Maximum likelihood and Bayesian methods | A | ✓ | — | |
+
 ## Gap summary
 
 The gaps listed here on 14 December 2026 (against the single-page drafts of that date) are closed in every core module: each module's table above marks every W and R concept ✓ with the place it is taught. The review note of each module in `docs/reviews/` has the coverage table.
@@ -466,4 +491,5 @@ The gaps listed here on 14 December 2026 (against the single-page drafts of that
 | 11–12 | 19 December 2026 | Open |
 | Capstone | 19 December 2026, corrected 20 December 2026 | Open |
 | E1 | 20 December 2026 | Open |
+| E2 | 20 December 2026 | Open |
 | E2–E10 | Not started, except as recorded in the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). E2 and E3 reuse legacy topics with new data. | — |

@@ -238,6 +238,19 @@ website:
                 href: lessons/e1-rna-seq/assignment.qmd
               - text: Summary
                 href: lessons/e1-rna-seq/summary.qmd
+          - section: "E2 · Phylogenetic trees"
+            href: lessons/e2-phylogenetics.qmd
+            contents:
+              - text: Concepts
+                href: lessons/e2-phylogenetics/concepts.qmd
+              - text: Practice
+                href: exercises/tree-checks.qmd
+              - text: Case study
+                href: lessons/e2-phylogenetics/case-study.qmd
+              - text: Assignment
+                href: lessons/e2-phylogenetics/assignment.qmd
+              - text: Summary
+                href: lessons/e2-phylogenetics/summary.qmd
   navbar:
     left:
       - start-here.qmd

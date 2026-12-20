@@ -1,0 +1,74 @@
+---
+title: "Assignment: the tree of a nitrate-responsive gene family"
+subtitle: "Extension E2 · Optional assignment"
+description: "Build, root and read the tree of an invented gene family in eight land plants: justify an outgroup, compare it with midpoint rooting, find orthologs when the gene names mislead, measure bootstrap support, and draw the tree with expression data matched by name."
+---
+
+The [case study](case-study.qmd) checked someone else's tree. In this assignment you build one yourself and make each decision: which outgroup, which genes are orthologs, how much the tree can be trusted, and how to attach data to it. Allow about 2 hours.
+
+The *NTL* family (invented) is a family of nitrate-responsive transporter-like genes. You have its coding sequences from eight land plants, and a table, from another group, of how strongly each gene responds when nitrate is added to nitrogen-starved plants. A tomato lab has found that *SlNTL2* matters for shoot nitrate use and asks you which *Arabidopsis* gene to study.
+
+| | |
+|---|---|
+| **Starter** | The [A gene-family tree](../../projects/gene-family-tree.qmd) starter. Download it, extract it, and make it a Git repository (`git init`, `git add .`, `git commit -m "Add the files as received"`). This assignment is optional and is not handed in. |
+| **Software** | ape, phangorn, ggtree and ggplot2. On the course server: `conda activate r-course-bioc`, then `Rscript --vanilla scripts/check_setup.R`. |
+| **Assistance** | **Collaborator** mode: an assistant may write code you have specified; you decide what it must do, choose the outgroup, check every result and explain it. Working without an assistant is a full answer. |
+| **Result** | `scripts/analysis.R`, which runs from the project folder and writes `results/`; `notes.md` with your answers; `README.md` with the command that rebuilds everything and an AI-use statement. |
+| **Stop point** | About 2 hours. If you reach it, stop and write in `notes.md` where you stopped. |
+
+## The data
+
+| File | Contents |
+|---|---|
+| `data/ntl_alignment.fasta` | 18 aligned coding sequences, 900 sites each, in alphabetical order |
+| `data/ntl_genes.csv` | one row per gene model: `gene_model`, `species`, `group`, `root_log2fc`, `shoot_log2fc` |
+
+Gene names start with a species code: `At` *Arabidopsis*, `Sl` tomato, `Vv` grape, `Os` rice, `Zm` maize, `Sb` sorghum, `Sm` *Selaginella* (a lycophyte) and `Mp` *Marchantia* (a liverwort). Numbers were given in the order the genes were described, not by their relationships.
+
+## Task 1: build and root
+
+Read the alignment and check the number of sequences and sites. Compute Kimura two-parameter distances, build a neighbour-joining tree ([building a tree](concepts.qmd#building-a-tree-from-sequences)), and root it with an outgroup ([rooting](concepts.qmd#rooted-and-unrooted-trees)). Ladderize it, check `is.rooted()`, and save it with `write.tree()` as `results/ntl_tree.nwk`.
+
+In `notes.md`: which outgroup did you choose, and what evidence outside this tree justifies the choice?
+
+## Task 2: midpoint against outgroup
+
+Root the unrooted tree with `phangorn::midpoint()` as well ([midpoint rooting](concepts.qmd#midpoint-rooting)). Under both roots, test with `is.monophyletic()` whether the flowering-plant genes form two clades (call them I and II), and whether the liverwort and lycophyte genes form a clade together.
+
+In `notes.md`: what do the two roots agree on, and where do they differ? Why does midpoint rooting behave better here than in the case study? Which root would you need more data to decide between, and what data?
+
+## Task 3: orthologs and paralogs
+
+Which *Arabidopsis* gene is the ortholog of tomato *SlNTL2* ([orthologs and paralogs](concepts.qmd#gene-trees-orthologs-and-paralogs))? Show it with `getMRCA()` and `extract.clade()`. Then find the two duplications younger than the one that separates clades I and II: in which lineage did each happen, and which genes did each produce?
+
+In `notes.md`: why is *AtNTL2* not the ortholog of *SlNTL2*, despite the name? What would you tell the tomato lab?
+
+## Task 4: support
+
+Run a bootstrap with 200 replicates ([bootstrap support](concepts.qmd#bootstrap-support)). Set a seed first, use the same distance, tree method and rooting as in task 1, and store the support as `tree$node.label`. List the two clades with the lowest support.
+
+In `notes.md`: why are those two nodes less supported than the rest? Does this weaken your answer to task 3?
+
+## Task 5: the tree with its data
+
+Read `data/ntl_genes.csv` and match it to the tips. Before joining, compare the names in both directions with `setdiff()`; fix what you can and report what you cannot ([attaching metadata](concepts.qmd#attaching-metadata-to-tips)). Draw the tree with ggtree: tip labels coloured by group, bootstrap support on the internal nodes (`geom_nodelab()`), and a heatmap of the two log2 fold changes beside it ([heatmaps beside a tree](concepts.qmd#heatmaps-beside-a-tree)). Save it as `results/ntl_tree.png`.
+
+In `notes.md`: which clade responds to nitrate in roots, and which in shoots? One gene has no data. What would you predict for it, and why is that a prediction, not a result?
+
+## Task 6: wrap-up
+
+Write in `README.md` the command that rebuilds every result, and add an **AI-use statement**: which tools you used, for which tasks, and how you checked the results. Commit.
+
+## Success criteria
+
+- `Rscript --vanilla scripts/analysis.R` runs from a fresh copy of the project and writes `results/ntl_tree.nwk` and `results/ntl_tree.png`.
+- The outgroup is justified by evidence outside the tree.
+- The orthology answer comes from the clade structure and names the duplications.
+- The figure shows every tip with its own data, and the gene without data is visible as missing, not hidden.
+- `notes.md` answers each question in a few sentences.
+
+## Going further
+
+- Build a maximum-likelihood tree with phangorn (`pml()`, `optim.pml(..., optNni = TRUE)`) and compare it with yours with `dist.topo()`.
+- Make the ggtree figure circular and highlight clades I and II with `geom_hilight()`.
+- Translate the alignment with `trans()` and build a tree from the protein sequences. Do the clades change?

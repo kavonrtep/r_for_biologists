@@ -1,0 +1,206 @@
+---
+title: "Case study: which Arabidopsis gene is the rice gene's ortholog?"
+subtitle: "Extension E2 · Case study"
+description: "Check a colleague's gene-family tree that makes a fast-evolving Arabidopsis gene the oldest member of the family: test it against the species tree, rebuild it from the alignment, root it with an outgroup, read orthologs and paralogs, add bootstrap support, and draw expression beside the tree without the tip-order trap."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/prl_alignment.fasta
+  - data/prl_genes.csv
+  - data/prl_colleague_tree.nwk
+webr:
+  packages: [ape, ggtree, ggplot2]
+  repos: [https://bioc.r-universe.dev, https://cran.r-universe.dev]
+  cell-options:
+    autorun: true
+    fig-width: 7
+    fig-height: 4.5
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+A colleague studies a small gene family and has sent you a tree with a surprising conclusion. Before anyone writes it into a paper, you check it. The code boxes share one R session; read from top to bottom and answer each **Predict** prompt before you read on. The first box loads ape and ggtree and may take up to a minute. Allow about 45 minutes.
+
+## The question
+
+The *PRL* family (invented for this course) has one gene in the moss *Physcomitrium patens* and the lycophyte *Selaginella moellendorffii*, two in most flowering plants, and three in *Arabidopsis thaliana*: *AtPRL1*, *AtPRL2* and *AtPRL3*. Your group works on rice *OsPRL1*, a gene expressed in roots, and wants to study its *Arabidopsis* counterpart, where mutants are easy to get.
+
+> Which *Arabidopsis* gene is the ortholog of rice *OsPRL1*, and what is *AtPRL3*?
+
+The colleague aligned the coding sequences of all 13 genes, built a tree and sent it with this note: *"AtPRL3 is the ancestral PRL gene — it is sister to the whole family, older even than the moss gene. AtPRL2 is its closest relative, so AtPRL2 must be the best functional match for OsPRL1 as well."*
+
+The files are the alignment (720 bases per gene), a table of the genes with their expression in four organs (TPM), and the colleague's tree. The sequences and expression values are simulated, so the true history is known.
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/prl_genes.csv")
+```
+
+## Step 1: look at the colleague's tree
+
+```{webr}
+library(ape)
+colleague <- read.tree("data/prl_colleague_tree.nwk")
+colleague
+is.rooted(colleague)
+plot(colleague, cex = 0.8)
+add.scale.bar(cex = 0.7)
+```
+
+The tree is rooted, and *AtPRL3* is indeed alone on one side of the root. Its branch is long: much longer than any other.
+
+**Predict.** Land plants evolved in the order mosses, then lycophytes, then flowering plants, and within flowering plants monocots (rice, maize) and eudicots (*Arabidopsis*, poplar, tomato) split later. If this tree were right, where would the moss and *Selaginella* genes have to come from?
+
+```{webr}
+is.monophyletic(colleague, c("PpPRL", "SmPRL"))
+is.monophyletic(colleague, c("PpPRL", "SmPRL", "AtPRL1", "PtPRL1", "SlPRL1", "OsPRL1", "ZmPRL1"))
+```
+
+In the colleague's tree, the moss and lycophyte genes form a clade **nested among the flowering-plant genes**, closer to *PRL1* than *PRL1* is to *PRL2*. For that to be true, the *PRL1*/*PRL2* duplication would have to predate the origin of land plants, and mosses and lycophytes would both have lost one copy. That is possible, but it is a strong claim, and a simpler explanation is a misplaced root.
+
+## Step 2: where did the root come from?
+
+The tree has no outgroup in it: nothing tells the program where the oldest split is. The colleague's program rooted it at the **midpoint** of the longest path between two tips.
+
+```{webr}
+d_tree <- cophenetic(colleague)
+longest <- which(d_tree == max(d_tree), arr.ind = TRUE)[1, ]
+rownames(d_tree)[longest]
+round(max(d_tree), 3)
+round(colleague$edge.length[colleague$edge[, 2] == which(colleague$tip.label == "AtPRL3")], 3)
+```
+
+The longest path runs from *AtPRL3* to the moss gene *PpPRL*, 1.322 substitutions per site. Half of it is 0.661, and *AtPRL3*'s own branch is 0.661 long in the rooted tree: the midpoint fell on that branch. Midpoint rooting assumes that all lineages evolved at similar rates. One gene that evolved fast breaks the assumption, and the fast gene then looks like the oldest.
+
+## Step 3: rebuild the tree from the alignment
+
+```{webr}
+aln <- read.FASTA("data/prl_alignment.fasta")
+aln
+d <- dist.dna(aln, model = "K80")
+round(as.matrix(d)["OsPRL1", c("AtPRL1", "AtPRL2", "AtPRL3")], 3)
+nj_tree <- nj(d)
+is.rooted(nj_tree)
+```
+
+Neighbour joining gives an unrooted tree. The distances already hint at the answer: *OsPRL1* differs from *AtPRL1* by about 0.25 substitutions per site, from *AtPRL2* by 0.48, and from *AtPRL3* by 1.24.
+
+**Root it with an outgroup chosen from independent knowledge.** Mosses branched off before all other land plants in this sample, so the moss gene is the natural outgroup:
+
+```{webr}
+rooted <- root(nj_tree, outgroup = "PpPRL", resolve.root = TRUE)
+rooted <- ladderize(rooted)
+plot(rooted, cex = 0.8)
+add.scale.bar(cex = 0.7)
+```
+
+## Step 4: read orthologs and paralogs
+
+```{webr}
+prl1 <- c("AtPRL1", "PtPRL1", "SlPRL1", "OsPRL1", "ZmPRL1")
+prl2 <- c("AtPRL2", "AtPRL3", "PtPRL2", "SlPRL2", "OsPRL2", "ZmPRL2")
+c(PRL1 = is.monophyletic(rooted, prl1), PRL2 = is.monophyletic(rooted, prl2))
+c(PRL1 = is.monophyletic(colleague, prl1), PRL2 = is.monophyletic(colleague, prl2))
+```
+
+With the outgroup root, the flowering-plant genes form two clades, *PRL1* and *PRL2*, each containing monocot and eudicot genes. **The node joining them is a duplication** that happened before monocots and eudicots split; each clade then follows the species tree. In the colleague's tree, *PRL2* is not a clade at all.
+
+```{webr}
+clade_1 <- extract.clade(rooted, getMRCA(rooted, prl1))
+clade_1$tip.label
+at_clade <- extract.clade(rooted, getMRCA(rooted, c("AtPRL2", "AtPRL3")))
+at_clade$tip.label
+```
+
+The answers to the question:
+
+- **The ortholog of *OsPRL1* is *AtPRL1*.** They are in the same clade, separated by a speciation.
+- ***AtPRL2* and *AtPRL3* are paralogs** from a duplication in the *Arabidopsis* lineage, after it split from poplar and tomato. Together they are co-orthologs of *OsPRL2*.
+- ***AtPRL3* is the youngest gene in the family, not the oldest.** After the duplication it evolved much faster than its sister copy, which is common when one copy takes on a new role.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why is "AtPRL2 is AtPRL3's closest relative" true in both trees, but the conclusion drawn from it wrong?
+
+The two trees agree on the unrooted relationships near *AtPRL3*: rerooting does not change which tips are neighbours, only the direction of time. The colleague's error was to read *ancestry* (older, ancestral) from a root that had no evidence behind it, and then to read orthology from a name and a neighbour instead of from the clade structure.
+:::
+
+## Step 5: how well supported is it?
+
+```{webr}
+set.seed(1)
+build <- function(x) root(nj(dist.dna(x, model = "K80")), outgroup = "PpPRL", resolve.root = TRUE)
+support <- boot.phylo(rooted, as.matrix(aln), build, B = 100, quiet = TRUE)
+plot(rooted, cex = 0.8)
+nodelabels(support, frame = "none", adj = c(1.2, -0.4), cex = 0.7, col = "firebrick")
+```
+
+**Predict** before reading on: which nodes will have the lowest support, and why?
+
+Every clade is recovered in all 100 resamples except one: *AtPRL1* with poplar *PtPRL1*, at 93. It sits on a short branch: few substitutions happened on it, so few alignment columns support it, and some resamples lose it. Note what is *not* low: the long *AtPRL3* branch does not reduce support for its pairing with *AtPRL2*. Support measures how consistently the sites agree, not whether the root is right: every resample here was rooted on the moss gene, and a midpoint-rooted bootstrap would support the colleague's tree just as consistently.
+
+## Step 6: draw expression beside the tree
+
+The colleague's table has expression in four organs. Join it to the tree by gene name, and draw a heatmap beside it. `gheatmap()` places the heatmap `offset` units to the right of the deepest tip; ggplot2 prints two messages because the heatmap replaces existing fill and y scales, and they can be ignored.
+
+```{webr}
+library(ggtree)
+library(ggplot2)
+genes <- read.csv("data/prl_genes.csv")
+head(genes, 3)
+
+p <- ggtree(rooted) %<+% genes +
+  geom_tiplab(aes(colour = group), size = 3.2, offset = 0.01) +
+  scale_colour_manual(values = c(eudicot = "firebrick", monocot = "darkorange3",
+                                 lycophyte = "steelblue", moss = "darkgreen"), name = NULL)
+expr <- log10(as.matrix(genes[, c("root", "leaf", "flower", "pollen")]) + 1)
+rownames(expr) <- genes$gene
+gheatmap(p, expr, offset = 0.2, width = 0.4, colnames_angle = 45, colnames_offset_y = -0.4,
+         font.size = 3) +
+  scale_fill_gradient(low = "white", high = "darkgreen", name = "log10(TPM + 1)") +
+  ylim(-1, NA)   # room for the column names below the tree
+```
+
+The pattern follows the clades: *PRL1* genes are root genes in every species, *PRL2* genes leaf genes, and *AtPRL3* is expressed almost only in pollen. Expression agrees with the rooted tree: *AtPRL1*, not *AtPRL2*, shares *OsPRL1*'s root expression.
+
+**The trap.** The table is in alphabetical order, and the tree is not. Here is the same heatmap drawn with base R next to the tree, using the table as it is:
+
+```{webr}
+layout(matrix(1:2, nrow = 1), widths = c(2, 1))
+par(mar = c(2, 1, 1, 0))
+plot(rooted, cex = 0.8)
+par(mar = c(2, 0, 1, 1))
+image(t(expr[nrow(expr):1, ]), axes = FALSE, col = hcl.colors(20, "Greens", rev = TRUE))
+axis(1, at = seq(0, 1, length.out = 4), labels = colnames(expr), cex.axis = 0.7)
+```
+
+**Predict:** which row is beside *OsPRL1*? The rows are in the table's order, not the tree's, so the heatmap is beside the wrong genes and suggests patterns that are not there. Nothing warns you. `gheatmap()` matched rows to tips by the row names. If you draw the heatmap yourself, reorder it to the tree's drawing order first:
+
+```{webr}
+is_tip <- rooted$edge[, 2] <= Ntip(rooted)
+drawn <- rooted$tip.label[rev(rooted$edge[is_tip, 2])]   # top to bottom as plotted
+expr_in_tree_order <- expr[drawn, ]
+stopifnot(identical(rownames(expr_in_tree_order), drawn))
+head(expr_in_tree_order, 3)
+```
+
+## What to report
+
+> We aligned the coding sequences of 13 *PRL* genes from seven land plants (720 sites) and built a neighbour-joining tree from Kimura two-parameter distances with ape 5.8, rooted with the *Physcomitrium patens* gene as outgroup. Flowering-plant *PRL* genes fall into two clades, *PRL1* and *PRL2*, from a duplication before the divergence of monocots and eudicots (bootstrap support from 100 replicates shown on the tree). *AtPRL1* is the ortholog of rice *OsPRL1*; both are expressed mainly in roots. *AtPRL2* and *AtPRL3* arose by a duplication within the *Arabidopsis* lineage; *AtPRL3* has a long branch, consistent with accelerated evolution after duplication, and is expressed almost only in pollen. Midpoint rooting places the root on the *AtPRL3* branch and was not used.
+
+The report names the method, the model, the outgroup and why, and it says what was not done and why. A reader can now judge the claim.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: what would make this conclusion stronger?
+
+A maximum-likelihood tree with a model chosen from the data; more species, especially an early-diverging flowering plant such as *Amborella*, to place the duplication more precisely; synteny (whether *AtPRL1* and *OsPRL1* sit in conserved chromosomal neighbourhoods); and, for function, a complementation test of the *Arabidopsis* mutant with the rice gene.
+:::
+
+The [assignment](assignment.qmd) applies the same steps to a second gene family, with less help.

@@ -159,3 +159,17 @@ in_copy("airway-dex", function() {
             env$n_twofold == 999, env$n_lfc1 == 243, file.exists("results/dex_results.csv"))
 })
 cat("E1 reference: 2713 genes with ~ treatment, 4030 with ~ cell_line + treatment; the six confirmed genes up 2.6 to 4.5 log2 units; 999 significant and twofold, 243 by lfcThreshold = 1.\n")
+
+in_copy("gene-family-tree", function() {
+  invisible(capture.output(source("scripts/check_setup.R", local = new.env())))
+  env <- new.env()
+  suppressMessages(invisible(capture.output(sys.source(file.path(fixtures, "gene_family_tree.R"), envir = env))))
+  stopifnot(env$n_seq == 18, env$n_sites == 900,
+            identical(unname(env$mono), c(TRUE, TRUE, TRUE, TRUE, FALSE, TRUE)),
+            identical(env$at_ortholog_sl2, "AtNTL3"), env$at_dup, env$grass_a, env$grass_b,
+            identical(env$support_tab$support[1:2], c(94, 192)),
+            identical(env$support_tab$tips[1:2], c("AtNTL1,AtNTL2,VvNTL1", "AtNTL3,VvNTL2")),
+            identical(env$missing_from_table, "SbNTL2b"),
+            file.exists("results/ntl_tree.nwk"), file.exists("results/ntl_tree.png"))
+})
+cat("E2 reference: clades I and II under both roots; AtNTL3 is the ortholog of SlNTL2; least support 94/200 (Arabidopsis with grape, clade I) and 192/200 (clade II); SbNTL2b has no data.\n")

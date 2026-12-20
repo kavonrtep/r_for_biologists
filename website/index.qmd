@@ -130,7 +130,7 @@ Take these after the core modules, or earlier when your capstone needs them. Eac
 | Module | Topic |
 |---|---|
 | E1 | [Differential expression with DESeq2](lessons/e1-rna-seq.qmd) |
-| E2 | Phylogenetic trees with ape, treeio and ggtree |
+| E2 | [Phylogenetic trees in R](lessons/e2-phylogenetics.qmd) |
 | E3 | Genome tracks and genomic visualisation |
 | E4 | Collaboration with GitHub: branches, pull requests, continuous integration |
 | E5 | Analysis pipelines with targets |

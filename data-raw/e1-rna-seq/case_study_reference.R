@@ -86,16 +86,3 @@ cat("up", sum(sig$log2FoldChange > 0), "down", sum(sig$log2FoldChange < 0), "\n"
 # Independent filtering and outliers.
 cat("NA pvalue (all-zero or outlier):", sum(is.na(res2$pvalue)), " NA padj only:", sum(is.na(res2$padj) & !is.na(res2$pvalue)), "\n")
 cat("filter threshold (mean count):", round(metadata(res2)$filterThreshold, 2), "\n")
-
-# Tables for the browser examples (webR cannot run DESeq2).
-out <- data.frame(gene_id = rownames(res2),
-                  baseMean = round(res2$baseMean, 1),
-                  log2FoldChange = round(res2$log2FoldChange, 3),
-                  lfcSE = round(res2$lfcSE, 3),
-                  pvalue = signif(res2$pvalue, 3),
-                  padj = signif(res2$padj, 3))
-write.csv(out, file.path(d, "results.csv"), row.names = FALSE)
-top <- head(order(res2$padj), 30)
-v <- round(assay(vsd)[top, ], 2)
-write.csv(data.frame(gene_id = rownames(v), v, check.names = FALSE), file.path(d, "vst_top30.csv"), row.names = FALSE)
-cat("wrote results.csv and vst_top30.csv\n")
