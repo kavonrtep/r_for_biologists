@@ -500,6 +500,31 @@ Written 20 December 2026 ([review note](reviews/module-e3.md)). ggplot2, patchwo
 | Genome browsers (IGV, JBrowse, igvR) | A | ✓ | — | |
 | Mistakes that make track figures lie | R | ✓ | — | |
 
+### E4 · Collaborating with Git and GitHub
+
+Written 20 December 2026 ([review note](reviews/module-e4.md)). Git does not run in webR, so the Git examples are bash chunks evaluated at render time in two clones of a local bare repository that stands in for GitHub (fixed dates and no personal settings, so the hashes are stable). The practice uses R on what Git shows: status messages, conflicted files, diffs, workflow YAML, logs. No legacy material: the module is new, as planned in the PRD.
+
+| Concept | Level | Now | Legacy | Notes |
+|---|---|---|---|---|
+| Why a shared repository rather than shared files | R | ✓ | — | |
+| GitHub remotes: SSH and HTTPS addresses, `origin`, `remote add`, `push -u`, `ssh -T` | W | ✓ | — | Builds on the SSH key of module 6 |
+| `fetch`, `pull`, `push`; ahead, behind and diverged; a rejected push; never `--force` | W | ✓ | — | `status` compares with the last fetch |
+| Branches: create, switch, list, push, delete; naming | W | ✓ | — | Module 6 had the concept at Read |
+| Fast-forward and merge commits; the GitHub button always makes a merge commit | W | ✓ | — | |
+| Merge conflicts: markers, resolving as a content decision, combining both sides, `--abort`, `diff --check`; what Accept Current/Incoming/Both do | W | ✓ | — | The case study's central problem; the assignment's conflict breaks the file under Accept Both |
+| Checking a merge: `diff main...BRANCH`, `HEAD^1`, first-parent diffs; combined diffs; `log -S` skips merges | R | ✓ | — | |
+| Rebase; squash and rebase merges | A | ✓ | — | |
+| Pull requests: description, small scope, drafts, `Fixes #N`, updating with new commits | W | ✓ | — | |
+| Code review: what to check in which order, removed lines, results before and after, reviewing agent-written changes | W | ✓ | — | Links module 7 |
+| Issues and reprex bug reports | R | ✓ | — | |
+| GitHub Actions: workflow anatomy, triggers, steps, exit codes, `stop_on_failure`, reading a failed log, `use_github_action()`; YAML `on` read as true | W | ✓ | — | |
+| What a green check proves; value tests | R | ✓ | — | |
+| Branch protection and required checks | R | ✓ | — | |
+| Secrets and files never pushed; revoke first; Actions secrets | R | ✓ | — | |
+| History: `log -S`, `blame`, `show BRANCH:FILE`, `revert`, `revert -m 1` | R | ✓ | — | |
+| Forks and contributing | A | ✓ | — | |
+| Tags, releases, archiving with a DOI | A | ✓ | — | |
+
 ## Gap summary
 
 The gaps listed here on 14 December 2026 (against the single-page drafts of that date) are closed in every core module: each module's table above marks every W and R concept ✓ with the place it is taught. The review note of each module in `docs/reviews/` has the coverage table.
@@ -515,4 +540,5 @@ The gaps listed here on 14 December 2026 (against the single-page drafts of that
 | E1 | 20 December 2026 | Open |
 | E2 | 20 December 2026 | Open |
 | E3 | 20 December 2026 | Open |
-| E4–E10 | Not started; see the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). | — |
+| E4 | 20 December 2026 | Open |
+| E5–E10 | Not started; see the [implementation plan](../IMPLEMENTATION_PLAN.md#current-phase-m2r--content-depth-and-orientation). | — |

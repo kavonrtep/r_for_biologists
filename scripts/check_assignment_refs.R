@@ -186,3 +186,23 @@ in_copy("locus-figure", function() {
             file.exists("results/locus.png"), file.exists("results/zoom.png"))
 })
 cat("E3 reference: lead variant at Chr5:20,035,000; nearest gene ATPP2C-L (301 bp), but 1,200 bp upstream of ATLRR4, in a root-only ATAC peak; ATLRR4 is the root-expressed gene.\n")
+
+in_copy("primer-ci", function() {
+  setup <- capture.output(source("scripts/check_setup.R", local = new.env()))
+  stopifnot(identical(setup, c("The data are present: 8 primers, 4 tests.", "Next: bash scripts/make_history.sh")))
+  env <- new.env()
+  suppressMessages(invisible(capture.output(sys.source(file.path(fixtures, "primer_ci.R"), envir = env))))
+  tm_after <- setNames(env$tm_changed$tm_after, env$tm_changed$name)
+  final <- env$final
+  stopifnot(identical(env$branches, c("gc-clamp", "main", "salt-correction")),
+            identical(env$failed_on_main, "gc_content does not depend on letter case"),
+            all(env$report_before$tm[env$report_before$name %in% c("RD29A_R", "PP2A_R")] == 31.3),
+            identical(tm_after[c("RD29A_R", "PP2A_R")], c(RD29A_R = 51.8, PP2A_R = 53.8)),
+            env$tm_salt_buggy == 98.5,
+            identical(env$conflicted, c("R/primers.R", "tests/testthat/test-primers.R")),
+            !env$accept_both_parses,
+            nrow(final) == 8, setequal(names(final), c("name", "length", "gc", "tm", "tm_salt", "clamp")),
+            final$tm_salt[final$name == "DREB2A_F"] == 48.7,
+            nrow(env$tests_final) == 6, all(env$tests_final$failed == 0), !any(env$tests_final$error))
+})
+cat("E4 reference: the letter-case test fails on main (RD29A_R and PP2A_R at 31.3 C, then 51.8 and 53.8 C); tm_salt of DREB2A_F 98.5 C on Ana's branch, 48.7 C fixed; Ben's merge conflicts in two files, and Accept Both breaks the tests; six tests pass at the end.\n")

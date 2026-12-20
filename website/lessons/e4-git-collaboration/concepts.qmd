@@ -1,0 +1,514 @@
+---
+title: "Concepts: collaborating with Git and GitHub"
+subtitle: "Extension E4 · Concepts guide"
+description: "Work on one repository with other people: GitHub and SSH remotes, fetch, pull and push, ahead and behind, branches, fast-forward and merge commits, merge conflicts and how to resolve them, checking what a merge changed, rebase, pull requests, code review, issues, GitHub Actions for tests, what a green check does and does not prove, branch protection, secrets, finding when a line changed, reverting, forks and releases."
+engine: knitr
+---
+
+```{r}
+#| include: false
+# Every bash chunk sources _git_env.sh: fixed dates and no personal Git settings.
+Sys.setenv(BASH_ENV = normalizePath("_git_env.sh"))
+unlink("_demo", recursive = TRUE)
+dir.create("_demo/github/root-lab", recursive = TRUE)
+```
+
+In module 6 you used Git alone: you committed, looked at the history and went back to an earlier version. Research code is rarely written alone. A lab shares an analysis, a student and a supervisor work on one thesis repository, and a capstone is reviewed by a classmate. This guide is about working on one repository with other people through GitHub: keeping copies in step, working on branches, merging, resolving conflicts, proposing changes as pull requests, reviewing them, and letting GitHub run your tests on every change. It also covers what can go wrong, because most collaboration errors pass silently: the history looks tidy and the tests are green, and a colleague's fix has vanished.
+
+Each section is labelled [Write]{.level-w}, [Read]{.level-r} or [Aware]{.level-a}. This is a self-study module: allow about 90 minutes. You need [module 6](../06-reproducible-projects.qmd) for commits, the history and SSH keys.
+
+::: {.callout-note}
+## How the examples on this page were made
+
+The Git commands on this page ran when the page was built, in two copies of one small repository: `you` and `sam`, a colleague. A local repository stands in for GitHub, so the address `git@github.com:root-lab/qpcr-primers.git` works without a network. Every command is the one you would type, and you can repeat them in a terminal on the course server with two clones of any repository you own. The commit hashes are the ones you see here only because the dates were fixed; yours will differ.
+:::
+
+```{bash}
+#| include: false
+cd _demo
+git init -q --bare github/root-lab/qpcr-primers.git
+git clone -q git@github.com:root-lab/qpcr-primers.git seed 2>/dev/null
+cd seed
+git config user.name "Kim Lee"; git config user.email kim@root-lab.example
+cat > primers.csv <<'EOF'
+gene,forward,reverse,efficiency
+ACT2,GCACCCTGTTCTTCTTACCG,AACCCTCGTAGATTGGCACA,1.98
+UBQ10,GGTTCGTACCTTTGTCCAAGC,CCTCCTTCTTTGGTCTGCGA,1.94
+PP2A,TAACGTGGCCAAAATGATGC,GTTCTCCACAACCGCTTGGT,1.91
+EOF
+printf '# qPCR primers of the root lab\n\nOne row per primer pair, with the amplification efficiency from a standard curve.\n' > README.md
+git add . && git commit -q -m "Add the reference primer table"
+git push -q origin main
+cd .. && rm -rf seed
+```
+
+## Why share a repository, not files
+
+[Read]{.level-r}
+
+**What.** When several people work on one analysis, there are two ways to share it. One is to send files: `analysis_v3_Ana_final.R` by email, a shared folder where everyone edits the same copy. The other is a shared **repository**: everyone has a full copy with the whole history, works and commits in their own copy, and exchanges commits through one copy that everyone can reach, usually on GitHub.
+
+**Why.** A shared repository records who changed what, when and why; it lets two people work at the same time and combine their work line by line; and it never loses a version. Sending files does none of this. Two people who edit copies of the same script end up with two scripts, and someone merges them by eye, which is where fixes get lost.
+
+**When it fails.** A shared repository does not prevent mistakes; it makes them visible and recoverable. The most common way to lose work with Git is not a Git error but a person choosing the wrong side of a conflict, or merging a change nobody read. The rest of this guide is about those decisions.
+
+## GitHub and SSH remotes
+
+[Write]{.level-w}
+
+**What.** A **remote** is another copy of the repository that your copy knows by name and address. When you clone a repository, Git calls the copy you cloned from `origin`. On GitHub, each repository has two kinds of address: HTTPS (`https://github.com/root-lab/qpcr-primers.git`), which asks for a token, and SSH (`git@github.com:root-lab/qpcr-primers.git`), which uses the key you added to your GitHub account in module 6. Use the SSH address.
+
+```{bash}
+cd _demo
+git clone git@github.com:root-lab/qpcr-primers.git you
+cd you
+git remote -v
+git log --oneline
+```
+
+`git remote -v` lists the remotes, one line for fetching and one for pushing. The log shows the one commit Kim made when she created the repository.
+
+**How.** To start a repository on GitHub: create an empty repository on the website (no README, so that it has no commits), then connect your existing local repository and send your commits:
+
+``` sh
+git remote add origin git@github.com:YOUR-NAME/primer-check.git
+git push -u origin main
+```
+
+`-u` (short for `--set-upstream`) records that your `main` follows `origin/main`, so that later a plain `git push` and `git pull` know where to go. To check that your SSH key works, run `ssh -T git@github.com`; it answers with your user name.
+
+**When it fails.**
+
+- `Permission denied (publickey)`: GitHub did not accept a key. Check that `ssh -T git@github.com` greets you, and that the remote address starts with `git@github.com:`, not `https://`.
+- `Repository not found` for a repository that exists: it is private and your account has no access. The owner must add you as a collaborator (repository **Settings → Collaborators**).
+- `remote origin already exists`: the repository already has an `origin`. Look at it with `git remote -v` and change it with `git remote set-url origin NEW-ADDRESS`.
+
+```{bash}
+#| include: false
+cd _demo
+git clone -q git@github.com:root-lab/qpcr-primers.git sam 2>/dev/null
+git -C sam config user.name "Sam Novak"; git -C sam config user.email sam@root-lab.example
+git -C you config user.name "You"; git -C you config user.email you@root-lab.example
+```
+
+## Fetch, pull and push: keeping copies in step
+
+[Write]{.level-w}
+
+**What.** Your copy and the copy on GitHub change independently. Three commands move commits between them:
+
+- `git fetch` downloads new commits from the remote and updates `origin/main`, your copy's record of where `main` is on GitHub. It does not change your files.
+- `git pull` is `git fetch` followed by `git merge origin/main`: it downloads and combines the new commits with yours.
+- `git push` uploads your new commits. GitHub accepts them only if they **build on** what it already has.
+
+Sam improves the README and pushes:
+
+```{bash}
+cd _demo/sam
+printf '\nEfficiencies are from a five-point standard curve; see the lab notebook.\n' >> README.md
+git commit -am "Say where the efficiencies come from"
+git push
+```
+
+Meanwhile, you add a primer pair for DREB2A, the gene the lab is measuring:
+
+```{bash}
+cd _demo/you
+echo "DREB2A,CAGACGGAGTCACTGGATGA,TCCTCTTCCTCGAACTCAGC,1.96" >> primers.csv
+git commit -am "Add the DREB2A primer pair"
+git status
+```
+
+`git status` says your branch is **ahead** of `origin/main` by one commit, and says nothing about Sam's commit. It compares with the last state you fetched, not with GitHub as it is now. Fetch, and ask again:
+
+```{bash}
+cd _demo/you
+git fetch
+git status
+```
+
+Now your copy and GitHub have **diverged**: you have a commit GitHub lacks, and GitHub has one you lack. A push is refused:
+
+```{bash}
+#| error: true
+cd _demo/you
+git push
+```
+
+Pull, which merges Sam's commit with yours, and push again:
+
+```{bash}
+cd _demo/you
+git pull
+git push
+git log --oneline --graph
+```
+
+The graph shows the two lines of work joined by a **merge commit**. Sam's commit and yours changed different files, so Git combined them without asking.
+
+**When.** Pull before you start work, and pull before you push. Push when a piece of work is finished and committed, at least at the end of each working session: a commit that only exists on your laptop is not backed up and nobody else can see it.
+
+**When it fails.**
+
+- `Updates were rejected because the remote contains work that you do not have locally`: someone pushed first. `git pull`, check the result, `git push`. Never answer with `git push --force`, which replaces the history on GitHub with yours and deletes your colleague's commits there.
+- `Your local changes would be overwritten by merge`: you have uncommitted changes in a file the pull would change. Commit them first (or `git stash`, pull, `git stash pop`).
+- `fatal: Need to specify how to reconcile divergent branches`: Git was not told whether `pull` should merge or rebase. Run `git config --global pull.rebase false` once to make it merge, as on this page.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: `git status` says "Your branch is up to date with 'origin/main'". Can you be sure that nobody has pushed since?
+
+No. `origin/main` is your copy's record of GitHub at your last `fetch` or `pull`. Status compares with that record and does not contact GitHub. Run `git fetch` first; then status tells you how far ahead or behind you are.
+:::
+
+## Branches for each piece of work
+
+[Write]{.level-w}
+
+**What.** A **branch** is a movable name for a line of commits. `main` is the branch everyone shares. For a change that takes more than one commit, or that someone should look at before it is shared, you make a new branch, commit on it, and merge it into `main` when it is ready.
+
+```{bash}
+cd _demo/you
+git switch -c remeasure-ubq10
+sed -i 's/^UBQ10,\(.*\),1.94$/UBQ10,\1,1.89/' primers.csv
+git commit -am "Update the UBQ10 efficiency from the new standard curve"
+git log --oneline --graph --all
+```
+
+`git switch -c NAME` creates a branch from where you are and moves to it (older guides use `git checkout -b NAME`). Your new commit is on `remeasure-ubq10`; `main` has not moved. Send the branch to GitHub so that others can see it:
+
+```{bash}
+cd _demo/you
+git push -u origin remeasure-ubq10
+```
+
+**How.** The everyday commands:
+
+| Command | What it does |
+|---|---|
+| `git switch -c NAME` | create a branch here and move to it |
+| `git switch NAME` | move to an existing branch; your files change to its version |
+| `git branch` | list local branches; `*` marks the current one |
+| `git branch -a` | also list the branches on the remote, as `remotes/origin/...` |
+| `git log --oneline --graph --all` | all branches as a graph |
+| `git push -u origin NAME` | send a new branch and track it |
+| `git branch -d NAME` | delete a branch that has been merged |
+
+Name branches after the work, in lowercase with hyphens: `remeasure-ubq10`, `fix-plate-layout`, `add-heatmap`.
+
+**When it fails.** `git switch` refuses to move when you have uncommitted changes that the other branch would overwrite: commit them first. A branch that lives for weeks drifts away from `main`, and merging it becomes hard; keep branches short, and bring `main` into a long branch now and then with `git merge main`.
+
+## Merging: fast-forward and merge commits
+
+[Write]{.level-w}
+
+**What.** To merge a branch into `main`, switch to `main` and run `git merge BRANCH`. What Git then does depends on the history:
+
+- If `main` has not moved since the branch started, Git simply moves `main` forward to the branch's last commit: a **fast-forward**. No new commit is made.
+- If both have new commits, Git makes a **merge commit** with two parents, which combines both lines.
+
+Meanwhile Sam has also made a branch, changed the UBQ10 efficiency (the old value was a typing error, he says), and his branch has been merged into `main` on GitHub:
+
+```{bash}
+cd _demo/sam
+git pull -q
+git switch -c fix-ubq10-typo
+sed -i 's/^UBQ10,\(.*\),1.94$/UBQ10,\1,1.97/' primers.csv
+git commit -qam "Correct the UBQ10 efficiency: 1.97, not 1.94"
+git switch -q main
+git merge fix-ubq10-typo
+git push -q
+```
+
+Sam's merge was a fast-forward: `main` had not moved since he made his branch.
+
+**When.** Merge when the work on the branch is finished, reviewed and tested. On GitHub you usually merge with the button on a pull request (below), which always makes a merge commit, so that the history shows where each piece of work came in.
+
+## Merge conflicts
+
+[Write]{.level-w}
+
+**What.** Git combines two lines of work line by line. When both changed **the same lines** of a file (or neighbouring lines) in different ways, it cannot know which version is right. It stops, marks the place in the file, and asks you to decide. That is a **merge conflict**. You and Sam both changed the UBQ10 line. Bring `main` into your branch to find out:
+
+```{bash}
+#| error: true
+cd _demo/you
+git pull origin main
+```
+
+```{bash}
+#| error: true
+cd _demo/you
+git status
+cat primers.csv
+```
+
+Between `<<<<<<< HEAD` and `=======` is your version (HEAD is the branch you are on); between `=======` and `>>>>>>> ...` is the version you are merging in. Everything outside the markers merged without trouble.
+
+**How.** To resolve a conflict:
+
+1. Open each conflicted file (`git status` lists them as "both modified") and find the markers.
+2. Decide what the lines should be. That can be your version, theirs, or a combination, and it is a decision about the science, not about Git. Here the question is which efficiency is right; the lab notebook says that the new standard curve gave 1.89 and the "typo" was the old curve's value. Talk to the other person when you are not sure.
+3. Edit the file so that it contains exactly the lines you want, and delete all three marker lines.
+4. Check: run the code, run the tests, read the diff.
+5. `git add` the file and `git commit` to finish the merge.
+
+```{bash}
+cd _demo/you
+# What you would do in an editor: delete the three marker lines and Sam's line.
+sed -i '/^<<<<<<< /d; /^=======$/d; /^>>>>>>> /d; /^UBQ10,.*,1.97$/d' primers.csv
+cat primers.csv
+git add primers.csv
+git commit -m "Merge main: keep the UBQ10 efficiency from the new curve (1.89)"
+git log --oneline --graph --all
+```
+
+Positron and other editors show conflicts with buttons such as **Accept Current Change**, **Accept Incoming Change** and **Accept Both Changes**. They are shortcuts for step 3, not for step 2: each button keeps whole blocks of lines without looking at what they mean.
+
+**When it fails.**
+
+- **Accept Both** on a changed line leaves two versions of it: two UBQ10 rows here, or two definitions of the same function in a script, where R silently uses the second.
+- **Accept Current** (or Incoming) for the whole conflict drops the other person's change to every line inside the markers, even the ones that had nothing to do with yours. Their commit is still in the history, so nothing warns you; this is what happens in the [case study](case-study.qmd).
+- A marker left in the file: an R script with `<<<<<<<` in it fails with `unexpected input`, pointing at `<<`, when it is sourced; a CSV file reads without an error and gains a row of nonsense. Search for markers before committing: `git diff --check` lists them.
+- You are lost in the middle of a merge: `git merge --abort` puts everything back as it was before the merge.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: in a conflict, you choose Accept Both Changes on the line `reference = "ACT2"` against `reference = c("UBQ10", "PP2A")`. What does the function do afterwards?
+
+Both lines stay, one after the other. If they are two versions of the function header, the file no longer parses: R stops with `repeated formal argument 'reference'` or `unexpected symbol` when you source it, which at least is loud. If the conflict covered two complete versions of the function, R defines it twice and keeps the second one without any message. Either way, the result is decided by line order, not by anyone's decision. Edit the lines yourself.
+:::
+
+## Checking what a merge changed
+
+[Read]{.level-r}
+
+**What.** After a merge, especially one with a conflict, look at what it did to the branch you merged into. A merge commit has two parents: `HEAD^1`, the branch you were on, and `HEAD^2`, the branch you merged. Comparing the merge with its first parent shows everything the merge brought in:
+
+```{bash}
+cd _demo/you
+git diff HEAD^1 HEAD
+```
+
+**How.** Useful commands:
+
+| Command | What it shows |
+|---|---|
+| `git diff main...BRANCH` | what BRANCH changed since it left main (three dots); what a pull request will bring in |
+| `git diff HEAD^1 HEAD` | what the last merge changed on the current branch |
+| `git show --diff-merges=first-parent MERGE` | the same for any merge commit |
+| `git log --merges --oneline` | only merge commits |
+
+**When it fails.** `git show MERGE` without the option shows a **combined diff**, with two columns of `+` and `-`, one per parent. It leaves out every part of a file where the result equals one of the parents, which is exactly what choosing one side of a conflict produces, and what it does show is hard to read. `git log -p` and `git log -S` go further and skip merges altogether. Add `--diff-merges=first-parent` whenever you look for a change that may have come in, or gone out, with a merge.
+
+## Rebase
+
+[Aware]{.level-a}
+
+`git rebase main`, run on a branch, takes the branch's commits and replays them on top of the current `main`, as if the branch had started there. The history becomes a straight line without merge commits. Rebase **rewrites** commits: they get new hashes. That is harmless for a branch only you have, and harmful for a branch others have pulled, because their copies still have the old commits. Rule: never rebase commits you have pushed to a branch that someone else uses. `git pull --rebase` does the same for your unpushed commits, and some labs prefer it. On GitHub, **Squash and merge** and **Rebase and merge** are the same ideas applied when a pull request is merged.
+
+## Pull requests
+
+[Write]{.level-w}
+
+**What.** A **pull request** (PR) is a proposal on GitHub to merge one branch into another, usually a work branch into `main`. It shows the commits and the combined diff, has a description and a discussion, collects reviews, and shows the results of automatic checks. When it is approved, someone presses **Merge pull request**.
+
+**Why.** A pull request makes a change visible before it reaches `main`: someone else reads it, the tests run on it, and the discussion stays attached to the change, so a year later `git log` leads you to why it was made.
+
+**How.**
+
+1. Push your branch: `git push -u origin remeasure-ubq10`. GitHub then offers **Compare & pull request**.
+2. Choose the base (`main`) and the branch to merge.
+3. Write a title that says what the change does, and a description that answers what the reviewer needs to know:
+
+```markdown
+New standard curve for UBQ10 (lab notebook p. 41, 12 November): efficiency 1.89,
+previously 1.94 from the 2024 curve.
+
+- primers.csv: UBQ10 efficiency 1.89
+- Expected effect: fold changes normalised to UBQ10 rise by about 3 %
+
+Fixes #7
+```
+
+4. Ask a colleague to review it (**Reviewers** on the right), and wait for the checks.
+5. Push more commits to the same branch to answer the review; the pull request updates by itself.
+6. When it is approved and the checks pass, merge it, and delete the branch.
+
+Keep pull requests small: one purpose, a diff a reviewer can read in a quarter of an hour. Open a **draft pull request** to show work in progress and ask for early comments. The line `Fixes #7` closes issue 7 when the pull request is merged (also `Closes` and `Resolves`).
+
+**When it fails.** A pull request that is merged without a review, or after a review of only the description, is just a slow push. A pull request that has fallen behind `main` and has conflicts shows **This branch has conflicts that must be resolved**: bring `main` into the branch locally (`git pull origin main`), resolve, push.
+
+## Code review
+
+[Write]{.level-w}
+
+**What.** Reviewing a pull request means reading its diff and deciding whether it should be merged as it is. On GitHub, open **Files changed**, comment on any line, and finish with **Comment**, **Approve** or **Request changes**. A comment can contain a **suggestion** block with replacement code that the author applies with one click.
+
+**How.** What to check, roughly in this order:
+
+1. **Purpose.** Does the change do what the description says, and nothing else?
+2. **Results.** Does it change any number that ends up in a report or a figure? By how much, and is that expected? Run it, or ask the author for the before and after.
+3. **Data.** Are rows filtered, joined or recoded? Is the right column used, with the right units and the right direction (e.g. treated over control, not the reverse)?
+4. **Tests.** Is there a test that would fail if the change were wrong? Did the checks run on this pull request, and pass?
+5. **Leftovers.** Debugging output, commented-out code, hard-coded paths, files that should not be committed, conflict markers.
+6. **Readability.** Names, comments, duplicated code. Style comes last.
+
+Write comments about the code, not the person, and say how important each one is: "Blocking: this drops the control samples." against "Nit: `n_wells` would be clearer." As an author, answer every comment, either with a change or with a reason.
+
+**When it fails.** Reviewers look at the lines that changed and miss what disappeared. A diff shows removed lines in red; read them. Reviewing a change written by a coding agent is the same job with less trust: the description may claim things the diff does not do ([module 7](../07-agentic-development/concepts.qmd)). A review of the description without opening **Files changed** is not a review.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a pull request titled "Tidy the normalisation code, no change in results" changes `filter(depth >= 10)` to `filter(depth > 10)`. What do you ask?
+
+Whether any value of `depth` is exactly 10. If there is one, the change drops it, so the results do change. Ask for the number of rows before and after, or count `sum(depth == 10)` yourself, and either keep `>=` or change the title and description so that the change is visible.
+:::
+
+## Issues
+
+[Read]{.level-r}
+
+**What.** An **issue** is a numbered note on a GitHub repository: a bug report, a question, a task. Issues can be assigned to people, labelled and linked from commits and pull requests: writing `#12` in a comment or commit message links to issue 12, and `Fixes #12` in a pull request closes it on merge.
+
+**How.** A useful bug report says what you ran, what you expected and what happened instead, with a small example that reproduces it (a **reprex**):
+
+```markdown
+`relative_expression()` stops with an unclear error when the target gene is not in the data.
+
+wells <- read.csv("data/qpcr_wells.csv")
+relative_expression(wells, "DREB2a")
+#> Error in aggregate.data.frame(lhs, mf[-1L], FUN = FUN, ...) :
+#>   no rows to aggregate
+
+Expected: an error that names the gene, such as "DREB2a is not in wells$gene".
+R 4.5.3, commit e5411db.
+```
+
+The package `reprex` formats such an example for you, with its output, from code on your clipboard.
+
+## GitHub Actions: running the tests on every change
+
+[Write]{.level-w}
+
+**What.** **GitHub Actions** runs commands on GitHub's computers when something happens in the repository, for example on every push and every pull request. This is **continuous integration** (CI): every change is tested in a clean environment, not only on the author's laptop. A **workflow** is a YAML file in `.github/workflows/`. A minimal one for an R project with testthat tests:
+
+```{.yaml filename=".github/workflows/tests.yml"}
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - name: Install testthat
+        run: Rscript -e 'install.packages("testthat")'
+      - name: Run the tests
+        run: Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+```
+
+Read it from the top:
+
+- `on` says **when** it runs: on pushes to `main` and on every pull request.
+- `jobs` holds one or more jobs; `test` is a name you choose. `runs-on` is the computer: a fresh Ubuntu machine each time.
+- `steps` run in order. `uses:` runs a ready-made action: `actions/checkout` gets your repository's files (without it the machine is empty), `r-lib/actions/setup-r` installs R. `run:` runs a shell command.
+- If any step fails (a command ends with a non-zero exit code), the job fails and GitHub marks the commit with a red cross; otherwise a green check. `stop_on_failure = TRUE` makes `test_dir()` end with an error when a test fails; without it, failing tests print a message and the step still succeeds.
+
+For an R package (module 11), `usethis::use_github_action("check-standard")` writes a workflow that runs `R CMD check` on several systems.
+
+**How to read a failed run.** Open the **Actions** tab, the failed run, the failed job and the failed step, and read the log from the end upwards: the last lines say which command failed, and above them is R's error message. The usual causes: a package that is installed on your computer but not in the workflow, a file that exists on your computer but is not committed (or is in `.gitignore`), and an absolute path such as `/home/you/data`.
+
+**When it fails.** YAML is strict: indentation is two spaces, and a tab or a missing space after `-` or `:` breaks the file; GitHub then shows **Invalid workflow file** instead of running it. YAML also has surprises. The key `on` is read as the value *true* by YAML parsers that follow the older YAML standard, such as R's yaml package:
+
+```{r}
+str(yaml::yaml.load("on:\n  pull_request:\njobs: {}"))
+```
+
+GitHub reads it correctly, but a script of yours that checks workflow files with R must look for the name `"TRUE"`. Write `"on":` in quotes if a tool of yours stumbles on it.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: a workflow has `on: push: branches: [main]` only. A colleague opens a pull request with a change that breaks a test. When does anyone find out?
+
+Only after the pull request is merged: the workflow runs on pushes to `main`, and a pull request is not a push to `main`. The pull request shows no check at all, which reviewers easily read as "nothing failed". Add `pull_request:` under `on:`.
+:::
+
+## What a green check proves
+
+[Read]{.level-r}
+
+**What.** A green check means: the commands in the workflow ran on this commit and ended without an error. It says nothing about anything the workflow does not run. Tests that check only that a function returns a data frame with the right columns pass whatever numbers are in it. A workflow that runs only on `main` shows no check on a pull request. A test that is skipped (`skip_on_ci()`, or a test file whose name does not start with `test`) passes by not running.
+
+**How.** For every number that matters, write a test that knows its value, from a small input you can check by hand:
+
+```r
+test_that("fold change is 2^-ddCt", {
+  wells <- data.frame(sample = rep(c("C1", "D1"), each = 2),
+                      condition = rep(c("control", "drought"), each = 2),
+                      gene = rep(c("TARGET", "REF"), 2),
+                      ct = c(25, 20, 22, 20))
+  res <- relative_expression(wells, "TARGET", reference = "REF")
+  expect_equal(res$fold[res$condition == "drought"], 8)
+})
+```
+
+Here the target's ΔCt falls from 5 to 2, three cycles, so the fold change must be 2³ = 8. A change that alters the calculation, or its default reference genes, fails this test.
+
+**When it fails.** A green check is easy to read as "reviewed" or "correct". It is neither; it is "the configured commands did not fail".
+
+## Branch protection
+
+[Read]{.level-r}
+
+In the repository's **Settings → Branches** (or **Rules**), the owner can protect `main`: no direct pushes, every change through a pull request, at least one approving review, and required status checks that must pass before the merge button works. This turns the habits of the previous sections into rules. It is worth it for any repository more than one person pushes to, including a capstone repository you share with a reviewer.
+
+## Secrets and what never goes on GitHub
+
+[Read]{.level-r}
+
+**What.** Anything pushed to GitHub is copied to everyone who clones the repository, and stays in the history after you delete the file. Never commit:
+
+- passwords, API keys and tokens (an `.Renviron` file with `GITHUB_PAT=...` or a model key);
+- private SSH keys (files without `.pub`);
+- data you may not share: patient data, unpublished data of collaborators, anything under a data agreement;
+- large raw files (sequencing reads, images); GitHub refuses files over 100 MB, and repositories should stay small.
+
+**How.** List such files in `.gitignore` before the first commit (module 6). In GitHub Actions, a key the workflow needs goes into **Settings → Secrets and variables → Actions** and is read as `${{ secrets.NAME }}`; it is never printed in the log.
+
+**When it fails.** If a secret was pushed, deleting it in a new commit is not enough: it is in the history and may already be copied. **Revoke it** (make a new key and disable the old one) first; rewriting the history comes second, and only helps for copies not yet made.
+
+## Finding when and why a line changed
+
+[Read]{.level-r}
+
+**What.** In a shared repository, the question "who changed this, and why?" has an answer in the history.
+
+```{bash}
+cd _demo/you
+git log --oneline -S "1.97"
+git blame primers.csv
+```
+
+`git log -S TEXT` lists the commits that added or removed the text; `git blame FILE` shows, for each line, the last commit that changed it. Then `git show HASH` gives the full change and its message, and the message (or its pull request) gives the reason.
+
+**How.** `git revert HASH` makes a **new** commit that undoes an earlier one. It is the safe way to undo a change that is already on GitHub, because it does not rewrite history; to undo a merged pull request, revert its merge commit with `git revert -m 1 MERGE` (keep the first parent, i.e. `main`). GitHub offers a **Revert** button on merged pull requests that does the same through a new pull request.
+
+**When it fails.** As above: `-S`, `log -p` and `blame` follow the changes made by ordinary commits. A line that was dropped while resolving a conflict was removed by a merge commit; find it with `git log --oneline -S TEXT --diff-merges=first-parent --no-patch` (without `--no-patch`, the option also prints each merge's diff).
+
+## Forks and contributing to other projects
+
+[Aware]{.level-a}
+
+To propose a change to a repository you cannot push to, such as an R package on GitHub, you **fork** it: GitHub makes a copy under your account. You clone your fork, push a branch to it, and open a pull request from your fork to the original. Read the project's `CONTRIBUTING.md` first, and open an issue before a large change. Many Bioconductor and CRAN packages accept bug fixes this way.
+
+## Tags and releases
+
+[Aware]{.level-a}
+
+A **tag** is a permanent name for one commit, such as `v1.0` or `submitted-2027-03`: `git tag -a v1.0 -m "Version used in the thesis"`, then `git push origin v1.0`. On GitHub, a tag can become a **release** with notes and attached files, and services such as Zenodo can archive a release and give it a DOI, which is how you cite the exact code behind a paper.
+
+## Where to go next
+
+The [case study](case-study.qmd) follows one lab's repository through two pull requests and a conflict that went wrong. The [practice](../../exercises/collab-checks.qmd) checks the decisions in this guide, and the [assignment](assignment.qmd) has you do it all on GitHub: tests in GitHub Actions, an issue, a pull request with a review, and a real conflict.
+
+Further reading: [Happy Git and GitHub for the useR](https://happygitwithr.com/) by Jenny Bryan, for R users and Positron or RStudio; [the Pro Git book](https://git-scm.com/book/en/v2), chapters 3 (branching) and 6 (GitHub); [GitHub Docs on pull requests](https://docs.github.com/en/pull-requests); [r-lib/actions](https://github.com/r-lib/actions) for R workflows.

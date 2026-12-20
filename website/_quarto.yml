@@ -276,6 +276,19 @@ website:
                 href: lessons/e3-genomic-visualization/assignment.qmd
               - text: Summary
                 href: lessons/e3-genomic-visualization/summary.qmd
+          - section: "E4 · Collaboration with GitHub"
+            href: lessons/e4-git-collaboration.qmd
+            contents:
+              - text: Concepts
+                href: lessons/e4-git-collaboration/concepts.qmd
+              - text: Practice
+                href: exercises/collab-checks.qmd
+              - text: Case study
+                href: lessons/e4-git-collaboration/case-study.qmd
+              - text: Assignment
+                href: lessons/e4-git-collaboration/assignment.qmd
+              - text: Summary
+                href: lessons/e4-git-collaboration/summary.qmd
   navbar:
     left:
       - start-here.qmd

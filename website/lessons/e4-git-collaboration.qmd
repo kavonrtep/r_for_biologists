@@ -1,0 +1,123 @@
+---
+title: "Collaborating with Git and GitHub"
+lesson_id: git-collaboration
+description: "Self-study extension: work on one repository with other people. GitHub and SSH remotes, fetch, pull and push, branches and merging, merge conflicts and how to combine both sides, checking what a merge changed, pull requests, code review, issues, GitHub Actions for tests, what a green check proves, branch protection and secrets."
+minutes: 270
+module: true
+prerequisites:
+  - reproducible-projects
+objectives:
+  - Keep a local repository in step with GitHub, and read ahead, behind and diverged in git status.
+  - Work on branches, and merge them with and without merge commits.
+  - Resolve merge conflicts by deciding what the lines should be, and combine both sides when both are right.
+  - Find a change that a merge removed, with first-parent diffs and git log -S.
+  - Propose changes as pull requests and review them for their effect on results.
+  - Run tests on every pull request with GitHub Actions, and say what a green check does not prove.
+status: review
+---
+
+**A lab merges two pull requests, both reviewed, and the tests stay green. A week later its slide reports a gene as induced 4-fold instead of 7-fold, because a colleague's fix disappeared while a merge conflict was resolved.** Nothing in Git failed: people made reasonable-looking choices, and nothing checked the result. This module teaches the collaborative half of Git: keeping copies in step through GitHub, branches, merging, conflicts, pull requests, review and automatic tests. It concentrates on the places where collaboration goes wrong silently, and on the habits and checks that catch them.
+
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or before you share a capstone repository with a reviewer. You need [module 6](06-reproducible-projects.qmd) for commits, the history and your SSH key on GitHub, and [module 3](03-functions-testing.qmd) for testthat. Git does not run in the browser: the Git examples ran when the pages were built, and you can repeat them in a terminal on the course server.
+
+## Parts of this module
+
+::: {.module-parts}
+::: {}
+**1 · [Concepts guide](e4-git-collaboration/concepts.qmd)**
+
+[Self-study]{.part-tag} [90 min]{.part-tag}
+
+[How several people work on one repository, and where it goes wrong.]{.part-lead}
+
+- Remotes, fetch, pull and push
+- Branches, merging and conflicts
+- Pull requests and review
+- GitHub Actions and green checks
+
+[Git examples run in two clones]{.part-foot}
+:::
+::: {}
+**2 · [Practice](../exercises/collab-checks.qmd)**
+
+[Self-study]{.part-tag} [25 min Core]{.part-tag}
+
+[Ten exercises on the decisions behind collaboration.]{.part-lead}
+
+- Ahead and behind
+- Resolving and combining conflicts
+- Checking a pull request's claim
+- Tests on pull requests
+
+[Plus an investigation and local tasks]{.part-foot}
+:::
+::: {}
+**3 · [Case study](e4-git-collaboration/case-study.qmd)**
+
+[Self-study]{.part-tag} [45 min]{.part-tag}
+
+[Where did Ana's fix go?]{.part-lead}
+
+- A history with two pull requests
+- The merge that dropped a change
+- Why the tests stayed green
+- Fixing the code and the checks
+:::
+::: {}
+**4 · [Assignment](e4-git-collaboration/assignment.qmd)**
+
+[Optional]{.part-tag} [2 hours]{.part-tag}
+
+[Put a lab project through review on GitHub.]{.part-lead}
+
+- GitHub Actions on every pull request
+- An issue and a fix
+- Reviewing a unit error
+- A conflict where Accept Both breaks the file
+
+[Downloadable starter, not handed in]{.part-foot}
+:::
+::: {}
+**5 · [Summary](e4-git-collaboration/summary.qmd)**
+
+[For revision]{.part-tag}
+
+[Cheat sheets and a self-check list.]{.part-lead}
+
+- Remotes and branches
+- Resolving a conflict
+- Pull requests and Actions
+- Messages and symptoms
+:::
+:::
+
+## How to work through it
+
+| Step | What to do | Time |
+|---|---|---|
+| **1** | Read the [Concepts guide](e4-git-collaboration/concepts.qmd). Concentrate on the [Write]{.level-w} sections, and repeat the examples in two clones on the server. | 90 min |
+| **2** | Do the **Core** [practice exercises](../exercises/collab-checks.qmd). | 25 min |
+| **3** | Work through the [case study](e4-git-collaboration/case-study.qmd), and answer each Predict prompt before reading on. | 45 min |
+| **4** | Optional: the [assignment](e4-git-collaboration/assignment.qmd), on GitHub. | 2 hours |
+| **5** | Check yourself with the [summary](e4-git-collaboration/summary.qmd). | 15 min |
+
+## A first look
+
+One argument default decides a lab's result. These are the mean Ct values of a target gene and two candidate reference genes in a control and a drought plant:
+
+```r
+ct <- data.frame(condition = c("control", "drought"),
+                 target = c(27.1, 24.3),
+                 ACT2 = c(19.0, 18.1),     # its Ct falls under drought
+                 UBQ10 = c(21.1, 21.1))
+fold <- function(reference) 2^-diff(ct$target - ct[[reference]])
+round(c(ACT2 = fold("ACT2"), UBQ10 = fold("UBQ10")), 1)
+# ACT2 UBQ10
+#  3.7   7.0
+```
+
+If one pull request changes the default from `"ACT2"` to `"UBQ10"`, and a second one, written before the first was merged, still has `"ACT2"` on the same line, Git cannot decide which line is right. Whoever resolves that conflict decides the result, and a test that checks only the shape of the output passes either way. The [case study](e4-git-collaboration/case-study.qmd) follows exactly this through a lab's history.
+
+## Where this leads
+
+Every shared project in research, from a lab's analysis scripts to a Bioconductor package, works this way: branches, pull requests, review and checks. With this module you can share your capstone with a reviewer through a pull request, contribute a fix to a package you use, and set up a lab repository where a change to a result cannot reach `main` unnoticed.

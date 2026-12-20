@@ -14,3 +14,5 @@ website/_extensions/r-wasm/
 website/_freeze/
 .check-state/
 website/_version.yml
+website/lessons/e4-git-collaboration/_demo/
+website/lessons/e4-git-collaboration/_lab/

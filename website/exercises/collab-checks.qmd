@@ -1,0 +1,445 @@
+---
+title: "E4 practice: collaborating with Git"
+exercise_id: collab-checks
+lesson_id: git-collaboration
+objectives:
+  - "Predict what pull and push will do from git status"
+  - "Recognise a fast-forward merge"
+  - "Find and resolve conflict markers, combining both sides when both are right"
+  - "Check a pull request's claim against the data"
+  - "Make a GitHub Actions workflow run on pull requests"
+minutes: 35
+difficulty: intermediate
+assistance_mode: manual
+runtime: browser
+status: review
+format:
+  live-html:
+    theme: cosmo
+    css: ../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [yaml]
+live:
+  show-solutions: false
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+These exercises practise the [E4 Concepts guide](../lessons/e4-git-collaboration/concepts.qmd). Git does not run in the browser, so they use R to work with what Git shows you: status messages, conflicted files, diffs, workflow files and logs. Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (6 of them, about 25 minutes) are the required path.
+
+## Ahead and behind
+
+**Core** · *Write · fetch, pull and push.* After `git fetch`, `git status` says:
+
+``` text
+Your branch and 'origin/main' have diverged,
+and have 2 and 3 different commits each, respectively.
+```
+
+How many commits will `git pull` bring into your copy, and how many commits will the following `git push` send to GitHub? (Assume the pull merges without a conflict.)
+
+```{webr}
+#| exercise: ahead_behind
+answer <- c(pull = ______, push = ______)
+answer
+```
+
+::: {.hint exercise="ahead_behind"}
+"2 and 3" means you have 2 commits that GitHub lacks and GitHub has 3 that you lack. The pull brings the 3 and makes one more commit: which one? The push then sends everything GitHub lacks.
+:::
+
+```{webr}
+#| exercise: ahead_behind
+#| check: true
+ok <- isTRUE(all(.result[c("pull", "push")] == c(3, 3)))
+list(correct = ok, message = if (ok) "Correct: the pull brings 3 commits and makes a merge commit; the push sends your 2 commits and the merge commit." else "Not quite. The pull brings GitHub's 3 commits. It also creates a merge commit, so the push sends your 2 commits plus that merge commit: 3.")
+```
+
+```{webr}
+#| exercise: ahead_behind
+#| solution: true
+answer <- c(pull = 3, push = 3)
+answer
+```
+
+## Fast-forward or merge commit?
+
+*Read · merging.* For each situation, will `git merge feature`, run on `main`, be a fast-forward (`TRUE`) or make a merge commit (`FALSE`)?
+
+- **a.** You made `feature` from `main`, committed twice on it; nobody has committed to `main` since.
+- **b.** You made `feature` from `main` and committed twice; meanwhile a colleague's pull request was merged into `main`.
+- **c.** As in **a**, but you merge with the **Merge pull request** button on GitHub.
+
+```{webr}
+#| exercise: fast_forward
+ff <- c(a = ______, b = ______, c = ______)
+ff
+```
+
+::: {.hint exercise="fast_forward"}
+A fast-forward is possible only when `main` has not moved since the branch started. The GitHub button always makes a merge commit (its default setting).
+:::
+
+```{webr}
+#| exercise: fast_forward
+#| check: true
+ok <- isTRUE(all(.result[c("a", "b", "c")] == c(TRUE, FALSE, FALSE)))
+list(correct = ok, message = if (ok) "Correct: only a is a fast-forward. In b both lines have new commits; in c GitHub makes a merge commit even when a fast-forward would be possible." else "Not quite: a is a fast-forward (main has not moved), b needs a merge commit (both have new commits), and the GitHub button in c always makes a merge commit.")
+```
+
+```{webr}
+#| exercise: fast_forward
+#| solution: true
+ff <- c(a = TRUE, b = FALSE, c = FALSE)
+ff
+```
+
+## A check for conflict markers
+
+**Core** · *Write · merge conflicts.* Write a function that returns `TRUE` if a file, given as a character vector of lines, still contains a conflict marker: a line that starts with `<<<<<<< `, a line that is exactly `=======`, or a line that starts with `>>>>>>> `. Text such as `"<<<"` in the middle of a line is not a marker.
+
+```{webr}
+#| exercise: markers
+has_conflict_markers <- function(lines) {
+  any(grepl(______, lines))
+}
+clean <- c("x <- 1", "msg <- \"<<< not a marker\"")
+conflicted <- c("x <- 1", "<<<<<<< HEAD", "y <- 2", "=======", "y <- 3", ">>>>>>> main")
+c(clean = has_conflict_markers(clean), conflicted = has_conflict_markers(conflicted))
+```
+
+::: {.hint exercise="markers"}
+Anchor the pattern at the start of the line with `^` and combine the three cases with `|`: `"^(<<<<<<< |=======$|>>>>>>> )"`.
+:::
+
+```{webr}
+#| exercise: markers
+#| check: true
+f <- get0("has_conflict_markers", envir = .envir_result)
+cases <- list(c("a", "b"), c("<<<<<<< HEAD", "a", "=======", "b", ">>>>>>> x"), c("x <- '<<<<<<<'"),
+              c("=======", "end"), c("a", ">>>>>>> 05f1161"), c("========== heading"))
+expected <- c(FALSE, TRUE, FALSE, TRUE, TRUE, FALSE)
+got <- if (is.function(f)) vapply(cases, function(x) isTRUE(f(x)), logical(1)) else rep(NA, 6)
+ok <- identical(got, expected)
+list(correct = ok, message = if (ok) "Correct. git diff --check does the same before you commit." else "Not quite: the function must find markers only at the start of a line, and ======= only as a whole line. Test it on a line with ten = signs, which is not a marker.")
+```
+
+```{webr}
+#| exercise: markers
+#| solution: true
+has_conflict_markers <- function(lines) {
+  any(grepl("^(<<<<<<< |=======$|>>>>>>> )", lines))
+}
+clean <- c("x <- 1", "msg <- \"<<< not a marker\"")
+conflicted <- c("x <- 1", "<<<<<<< HEAD", "y <- 2", "=======", "y <- 3", ">>>>>>> main")
+c(clean = has_conflict_markers(clean), conflicted = has_conflict_markers(conflicted))
+```
+
+## Resolve a conflict in a table
+
+**Core** · *Write · merge conflicts.* Merging `main` into your branch stopped with a conflict in `primers.csv`. The lab notebook says that the new standard curve gave UBQ10 an efficiency of 1.89, which is your side. Return the file as it should be committed: every line except the markers and the other side's UBQ10 line, in the original order.
+
+```{webr}
+#| exercise: resolve
+lines <- c("gene,forward,reverse,efficiency",
+           "ACT2,GCACCCTGTTCTTCTTACCG,AACCCTCGTAGATTGGCACA,1.98",
+           "<<<<<<< HEAD",
+           "UBQ10,GGTTCGTACCTTTGTCCAAGC,CCTCCTTCTTTGGTCTGCGA,1.89",
+           "=======",
+           "UBQ10,GGTTCGTACCTTTGTCCAAGC,CCTCCTTCTTTGGTCTGCGA,1.97",
+           ">>>>>>> main",
+           "PP2A,TAACGTGGCCAAAATGATGC,GTTCTCCACAACCGCTTGGT,1.91")
+resolved <- lines[______]
+resolved
+```
+
+::: {.hint exercise="resolve"}
+You can list the line numbers to keep, `c(1, 2, 4, 8)`, or drop by pattern: the markers, and the line that ends in `,1.97`.
+:::
+
+```{webr}
+#| exercise: resolve
+#| check: true
+expected <- c("gene,forward,reverse,efficiency",
+              "ACT2,GCACCCTGTTCTTCTTACCG,AACCCTCGTAGATTGGCACA,1.98",
+              "UBQ10,GGTTCGTACCTTTGTCCAAGC,CCTCCTTCTTTGGTCTGCGA,1.89",
+              "PP2A,TAACGTGGCCAAAATGATGC,GTTCTCCACAACCGCTTGGT,1.91")
+ok <- identical(unname(.result), expected)
+msg <- if (ok) "Correct: four lines, one UBQ10 row with 1.89, no markers." else if (any(grepl("^(<<<<<<<|=======|>>>>>>>)", .result))) "A conflict marker is still in the file." else if (sum(grepl("^UBQ10", .result)) != 1) "The file must have exactly one UBQ10 row: keeping both sides gives two." else "Not quite: keep the header, ACT2, your UBQ10 row (1.89) and PP2A, in that order."
+list(correct = ok, message = msg)
+```
+
+```{webr}
+#| exercise: resolve
+#| solution: true
+lines <- c("gene,forward,reverse,efficiency",
+           "ACT2,GCACCCTGTTCTTCTTACCG,AACCCTCGTAGATTGGCACA,1.98",
+           "<<<<<<< HEAD",
+           "UBQ10,GGTTCGTACCTTTGTCCAAGC,CCTCCTTCTTTGGTCTGCGA,1.89",
+           "=======",
+           "UBQ10,GGTTCGTACCTTTGTCCAAGC,CCTCCTTCTTTGGTCTGCGA,1.97",
+           ">>>>>>> main",
+           "PP2A,TAACGTGGCCAAAATGATGC,GTTCTCCACAACCGCTTGGT,1.91")
+resolved <- lines[c(1, 2, 4, 8)]
+resolved
+```
+
+## Combine both sides
+
+**Core** · *Write · merge conflicts.* This conflict is the one from the [case study](../lessons/e4-git-collaboration/case-study.qmd). Your side added an argument, `max_spread = 0.5`; the other side changed the default reference genes. Both changes are right. Write the header that contains both, as one line of text.
+
+``` text
+<<<<<<< HEAD
+relative_expression <- function(wells, target, reference = "ACT2", control = "control", max_spread = 0.5) {
+=======
+relative_expression <- function(wells, target, reference = c("UBQ10", "PP2A"), control = "control") {
+>>>>>>> main
+```
+
+```{webr}
+#| exercise: combine
+header <- 'relative_expression <- function(______) {'
+f <- eval(parse(text = paste(header, "}")))
+formals(f)
+```
+
+::: {.hint exercise="combine"}
+Start from either line and add what the other side changed: the default `reference = c("UBQ10", "PP2A")` and the argument `max_spread = 0.5`. Single quotes around the whole string let you use double quotes inside it.
+:::
+
+```{webr}
+#| exercise: combine
+#| check: true
+f <- get0("f", envir = .envir_result)
+args <- if (is.function(f)) formals(f) else list()
+ok <- identical(names(args), c("wells", "target", "reference", "control", "max_spread")) &&
+  identical(eval(args$reference), c("UBQ10", "PP2A")) && identical(args$max_spread, 0.5) &&
+  identical(args$control, "control")
+list(correct = ok, message = if (ok) "Correct: both changes are in the header. This is the resolution Ben should have written." else "Not quite: the header needs the five arguments wells, target, reference, control and max_spread, with reference = c(\"UBQ10\", \"PP2A\") and max_spread = 0.5.")
+```
+
+```{webr}
+#| exercise: combine
+#| solution: true
+header <- 'relative_expression <- function(wells, target, reference = c("UBQ10", "PP2A"), control = "control", max_spread = 0.5) {'
+f <- eval(parse(text = paste(header, "}")))
+formals(f)
+```
+
+## Check a pull request's claim
+
+**Core** · *Write · code review.* A pull request is titled "Tidy the filtering, no change in results". Its only change in the analysis is this line:
+
+``` diff
+-reads <- reads[reads$depth >= 10, ]
++reads <- reads[reads$depth > 10, ]
+```
+
+How many rows of these data does the change drop that the old line kept?
+
+```{webr}
+#| exercise: review
+reads <- data.frame(variant = paste0("v", 1:10),
+                    depth = c(4, 10, 25, 10, 37, 12, 10, 8, 55, 10))
+dropped <- ______
+dropped
+```
+
+::: {.hint exercise="review"}
+The two lines differ only for rows where `depth` is exactly 10. Count them with `sum()`.
+:::
+
+```{webr}
+#| exercise: review
+#| check: true
+ok <- isTRUE(.result == 4)
+list(correct = ok, message = if (ok) "Correct: 4 variants at depth 10 disappear. The title is wrong; ask the author to keep >= or to describe the change." else "Not quite: count the rows where depth == 10. With sum(reads$depth == 10) you get the number of rows the new line drops.")
+```
+
+```{webr}
+#| exercise: review
+#| solution: true
+reads <- data.frame(variant = paste0("v", 1:10),
+                    depth = c(4, 10, 25, 10, 37, 12, 10, 8, 55, 10))
+dropped <- sum(reads$depth == 10)
+dropped
+```
+
+## Run the tests on pull requests
+
+**Core** · *Write · GitHub Actions.* This workflow runs only on pushes to `main`. Replace the blank with one line so that it also runs on every pull request. Keep the indentation: two spaces, at the same level as `push:`.
+
+```{webr}
+#| exercise: trigger
+workflow <- "
+name: tests
+on:
+  push:
+    branches: [main]
+  ______
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+"
+parsed <- yaml::yaml.load(workflow)
+str(parsed[1:2])
+```
+
+::: {.hint exercise="trigger"}
+The event for pull requests is `pull_request`, written as a key with a colon and no value. R's yaml package reads the key `on` as `TRUE`; that is why `str()` shows `$ TRUE`.
+:::
+
+```{webr}
+#| exercise: trigger
+#| check: true
+p <- get0("parsed", envir = .envir_result)
+trig <- if (is.list(p)) (if (!is.null(p[["on"]])) p[["on"]] else p[["TRUE"]]) else NULL
+ok <- is.list(trig) && all(c("push", "pull_request") %in% names(trig)) && identical(trig$push$branches, "main")
+list(correct = ok, message = if (ok) "Correct: the workflow now runs on pushes to main and on every pull request." else "Not quite: add the line '  pull_request:' (two spaces, then the key and a colon) in place of the blank, so that on: has two keys, push and pull_request.")
+```
+
+```{webr}
+#| exercise: trigger
+#| solution: true
+workflow <- "
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+"
+parsed <- yaml::yaml.load(workflow)
+str(parsed[1:2])
+```
+
+## Search a log
+
+*Write · history.* These lines are the output of `git log --format="%h|%an|%s"`. Return the hash of the commit by Ana Ruiz whose subject mentions UBQ10.
+
+```{webr}
+#| exercise: log_search
+log <- c("e5411db|Kim Lee|Merge pull request #3 from root-lab/outlier-wells",
+         "287b9dd|Ben Okafor|Merge branch 'main' into outlier-wells",
+         "bfa6c96|Ben Okafor|Drop outlier wells before averaging",
+         "7acda10|Kim Lee|Merge pull request #2 from root-lab/reference-genes",
+         "c457f24|Ana Ruiz|Normalise to UBQ10 and PP2A: ACT2 responds to drought",
+         "1ae4bb5|Kim Lee|Run the tests on GitHub Actions")
+commits <- read.table(text = log, sep = "|", quote = "", col.names = c("hash", "author", "subject"))
+hash <- commits$hash[______]
+hash
+```
+
+::: {.hint exercise="log_search"}
+Combine two conditions with `&`: `commits$author == "Ana Ruiz"` and `grepl("UBQ10", commits$subject)`.
+:::
+
+```{webr}
+#| exercise: log_search
+#| check: true
+ok <- identical(as.character(.result), "c457f24")
+list(correct = ok, message = if (ok) "Correct: c457f24. git log --author=\"Ana\" --grep=UBQ10 does the same search in Git." else "Not quite: select the row whose author is Ana Ruiz and whose subject contains UBQ10; the answer is one hash.")
+```
+
+```{webr}
+#| exercise: log_search
+#| solution: true
+log <- c("e5411db|Kim Lee|Merge pull request #3 from root-lab/outlier-wells",
+         "287b9dd|Ben Okafor|Merge branch 'main' into outlier-wells",
+         "bfa6c96|Ben Okafor|Drop outlier wells before averaging",
+         "7acda10|Kim Lee|Merge pull request #2 from root-lab/reference-genes",
+         "c457f24|Ana Ruiz|Normalise to UBQ10 and PP2A: ACT2 responds to drought",
+         "1ae4bb5|Kim Lee|Run the tests on GitHub Actions")
+commits <- read.table(text = log, sep = "|", quote = "", col.names = c("hash", "author", "subject"))
+hash <- commits$hash[commits$author == "Ana Ruiz" & grepl("UBQ10", commits$subject)]
+hash
+```
+
+## What must not be pushed
+
+*Read · secrets.* A project folder contains these files. Which of them must never be committed to a GitHub repository, private or not? Return their names.
+
+```{webr}
+#| exercise: secrets
+files <- c("README.md", ".Renviron", "R/score_guides.R", "data/raw/reads_R1.fastq.gz",
+           "id_ed25519", "id_ed25519.pub", "tests/testthat/test-score.R")
+never <- files[______]
+never
+```
+
+::: {.hint exercise="secrets"}
+Think of a token in `.Renviron`, a private SSH key (the file without `.pub`) and a raw sequencing file of several gigabytes. A public key may be shared.
+:::
+
+```{webr}
+#| exercise: secrets
+#| check: true
+ok <- setequal(.result, c(".Renviron", "data/raw/reads_R1.fastq.gz", "id_ed25519"))
+list(correct = ok, message = if (ok) "Correct: tokens, private keys and large raw data stay out of the repository; list them in .gitignore before the first commit." else "Not quite: .Renviron (tokens), id_ed25519 (a private key) and the raw FASTQ file (large, and kept elsewhere) must not be committed. The .pub file is a public key and may be shared.")
+```
+
+```{webr}
+#| exercise: secrets
+#| solution: true
+files <- c("README.md", ".Renviron", "R/score_guides.R", "data/raw/reads_R1.fastq.gz",
+           "id_ed25519", "id_ed25519.pub", "tests/testthat/test-score.R")
+never <- files[c(2, 4, 5)]
+never
+```
+
+## Close an issue from a pull request
+
+*Write · pull requests.* Write the line for a pull request description that closes issue 14 automatically when the pull request is merged.
+
+```{webr}
+#| exercise: closes
+line <- "______"
+line
+```
+
+::: {.hint exercise="closes"}
+GitHub recognises a keyword followed by the issue number with `#`: `Fixes`, `Closes` or `Resolves`.
+:::
+
+```{webr}
+#| exercise: closes
+#| check: true
+ok <- is.character(.result) && grepl("\\b(close[sd]?|fix(es|ed)?|resolve[sd]?) #14\\b", .result, ignore.case = TRUE)
+list(correct = ok, message = if (ok) "Correct: GitHub links the issue and closes it on merge." else "Not quite: write a keyword such as Fixes, Closes or Resolves, a space, and #14.")
+```
+
+```{webr}
+#| exercise: closes
+#| solution: true
+line <- "Fixes #14"
+line
+```
+
+## Investigate: YAML surprises
+
+*Ungraded.* YAML 1.1, which R's yaml package follows, reads some words as true or false: `on`, `off`, `yes`, `no`, in any capitalisation. A table of countries with Norway, or of plants grown with the treatment "no", can change silently. Predict, then run:
+
+```{webr}
+str(yaml::yaml.load("country: NO\ntreatment: off\non:\n  push: {}"))
+str(yaml::yaml.load("country: 'NO'\ntreatment: 'off'"))
+```
+
+Quoting the values keeps them as text. GitHub reads its workflow files correctly, but any script of yours that reads YAML should quote such values.
+
+## Local practice
+
+In a terminal on the course server:
+
+- Clone one of your repositories twice, into `a/` and `b/`. Commit a change to the same line in both, push from `a/`, then pull in `b/` and resolve the conflict by combining the two changes. Check with `git diff HEAD^1 HEAD`.
+- In the case-study repository (`make_lab_repo.sh`), find every commit that changed the line with `max_spread`, including merges: `git log --oneline -S max_spread --diff-merges=first-parent --no-patch`.
+- Add the workflow from the Concepts guide to a repository of yours on GitHub, push, and open the **Actions** tab. Then break a test on a branch, open a pull request, and read the failed log.

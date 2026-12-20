@@ -1,0 +1,124 @@
+---
+title: "Summary: collaborating with Git and GitHub"
+subtitle: "Extension E4 · Summary"
+description: "Cheat sheet for working on one repository with others: remotes, fetch, pull and push, branches, merging and conflicts, checking merges, pull requests and review, issues, GitHub Actions, branch protection, secrets, and the messages you will see."
+---
+
+One page to come back to. Each row is labelled [Write]{.level-w} (you should be able to write it), [Read]{.level-r} (recognise and adapt it) or [Aware]{.level-a} (know it exists).
+
+## Remotes and keeping in step
+
+| Command | What it does | Level |
+|---|---|---|
+| `git clone git@github.com:OWNER/REPO.git` | copy a repository, with `origin` pointing to GitHub | [Write]{.level-w} |
+| `git remote -v` | list remotes and their addresses | [Write]{.level-w} |
+| `git remote add origin git@github.com:YOU/REPO.git` | connect a local repository to an empty one on GitHub | [Write]{.level-w} |
+| `git push -u origin main` | first push of a branch; later just `git push` | [Write]{.level-w} |
+| `git fetch` | download new commits; update `origin/main`; files unchanged | [Write]{.level-w} |
+| `git status` (after `fetch`) | ahead, behind or diverged | [Write]{.level-w} |
+| `git pull` | `fetch` + merge `origin/main` into your branch | [Write]{.level-w} |
+| `ssh -T git@github.com` | check that GitHub accepts your key | [Write]{.level-w} |
+
+## Branches and merging
+
+| Command | What it does | Level |
+|---|---|---|
+| `git switch -c NAME` | new branch here, and move to it | [Write]{.level-w} |
+| `git switch NAME` | move to a branch | [Write]{.level-w} |
+| `git log --oneline --graph --all` | all branches as a graph | [Write]{.level-w} |
+| `git merge BRANCH` | fast-forward if possible, else a merge commit | [Write]{.level-w} |
+| `git merge --abort` | undo a merge in progress | [Write]{.level-w} |
+| `git diff --check` | find leftover conflict markers | [Write]{.level-w} |
+| `git diff main...BRANCH` | what a branch (or pull request) brings in | [Read]{.level-r} |
+| `git diff HEAD^1 HEAD` | what the last merge did to this branch | [Read]{.level-r} |
+| `git show --diff-merges=first-parent MERGE` | the same for any merge commit | [Read]{.level-r} |
+| `git branch -d NAME` | delete a merged branch | [Write]{.level-w} |
+| `git rebase main` | replay a branch on top of main; never on shared commits | [Aware]{.level-a} |
+
+## Resolving a conflict
+
+1. `git status` lists the conflicted files ("both modified").
+2. Between `<<<<<<< HEAD` and `=======` is your branch; between `=======` and `>>>>>>>` is the other.
+3. Decide what the lines should be: yours, theirs, or **both changes combined**. It is a decision about content, not about Git.
+4. Delete the markers, run the code and the tests, read `git diff`.
+5. `git add FILE`, `git commit`.
+
+**Accept Both** can duplicate a line or break the structure of a block; **Accept Current** or **Incoming** drops every change of the other side inside the markers. Read the result.
+
+## Pull requests, review and issues
+
+| Practice | Level |
+|---|---|
+| One purpose per pull request; a diff that can be read in 15 minutes | [Write]{.level-w} |
+| Description: what, why, expected effect on results, `Fixes #N` | [Write]{.level-w} |
+| Review: purpose, results, data, tests, leftovers, then style; read removed lines | [Write]{.level-w} |
+| Ask for the numbers before and after when a result may change | [Write]{.level-w} |
+| Bug report as a reprex: call, output, expectation, versions | [Read]{.level-r} |
+| Draft pull requests for early feedback | [Read]{.level-r} |
+| Squash and merge, rebase and merge | [Aware]{.level-a} |
+| Forks for projects you cannot push to | [Aware]{.level-a} |
+
+## GitHub Actions
+
+| Part of `.github/workflows/tests.yml` | Meaning | Level |
+|---|---|---|
+| `on: push: branches: [main]` and `pull_request:` | when it runs; include pull requests | [Write]{.level-w} |
+| `runs-on: ubuntu-latest` | a fresh machine for each run | [Read]{.level-r} |
+| `uses: actions/checkout@v4` | get the repository's files; always first | [Write]{.level-w} |
+| `uses: r-lib/actions/setup-r@v2` | install R | [Read]{.level-r} |
+| `run: Rscript -e '...'` | a shell command; a non-zero exit code fails the job | [Write]{.level-w} |
+| `test_dir(..., stop_on_failure = TRUE)` | a failing test fails the step | [Write]{.level-w} |
+| `usethis::use_github_action("check-standard")` | `R CMD check` for a package | [Read]{.level-r} |
+| `${{ secrets.NAME }}` | a key the workflow needs, stored in the settings | [Aware]{.level-a} |
+
+A green check means "the configured commands ran on this commit without an error". Only tests that check values can catch a changed result. Protect `main` (**Settings → Branches**) to require pull requests and passing checks.
+
+## History
+
+| Command | What it does | Level |
+|---|---|---|
+| `git log --oneline -S TEXT` | commits that added or removed TEXT (not merges) | [Read]{.level-r} |
+| `git log --oneline -S TEXT --diff-merges=first-parent --no-patch` | including merges | [Read]{.level-r} |
+| `git blame FILE` | last commit that changed each line | [Read]{.level-r} |
+| `git show main:FILE` | a file as it is on another branch | [Read]{.level-r} |
+| `git revert HASH` | a new commit that undoes one; `-m 1` for a merge | [Read]{.level-r} |
+| `git tag -a v1.0 -m "..."`, `git push origin v1.0` | name a version; a GitHub release | [Aware]{.level-a} |
+
+## Messages and symptoms
+
+| You see | It means | Do |
+|---|---|---|
+| `Permission denied (publickey)` | GitHub did not accept a key | `ssh -T git@github.com`; use the SSH address |
+| `Repository not found` | no access to a private repository | ask to be added as a collaborator |
+| `Updates were rejected ... (non-fast-forward)` | someone pushed first | `git pull`, check, `git push`; never `--force` |
+| `Your branch and 'origin/main' have diverged` | both sides have new commits | `git pull` merges them |
+| `CONFLICT (content): Merge conflict in FILE` | both changed the same lines | resolve, `git add`, `git commit` |
+| `You have unmerged paths` | a merge is in progress | finish it or `git merge --abort` |
+| `Your local changes would be overwritten` | uncommitted changes in the way | commit or `git stash` first |
+| `unexpected input` at `<<` when sourcing R code | a conflict marker left in a script | `git diff --check` |
+| "This branch has conflicts that must be resolved" | the pull request is behind `main` | merge `main` into the branch locally |
+| **Invalid workflow file** | a YAML error | check indentation: two spaces, no tabs |
+| A pull request with no checks | the workflow does not run on `pull_request` | add `pull_request:` under `on:` |
+
+## Can you…?
+
+- [Clone a repository by its SSH address, and connect a local one to GitHub?](concepts.qmd#github-and-ssh-remotes)
+- [Tell from `git status` what pull and push will do, after fetching?](concepts.qmd#fetch-pull-and-push-keeping-copies-in-step)
+- [Work on a branch and say whether a merge will fast-forward?](concepts.qmd#merging-fast-forward-and-merge-commits)
+- [Resolve a conflict by combining both sides, and check the result?](concepts.qmd#merge-conflicts)
+- [Find a change that a merge removed?](concepts.qmd#checking-what-a-merge-changed)
+- [Write a pull request description and review one for its results, not only its code?](concepts.qmd#code-review)
+- [Write a workflow that runs your tests on every pull request, and read a failed log?](concepts.qmd#github-actions-running-the-tests-on-every-change)
+- [Say what a green check does not prove?](concepts.qmd#what-a-green-check-proves)
+
+## Further reading
+
+- Jenny Bryan, [Happy Git and GitHub for the useR](https://happygitwithr.com/): Git and GitHub for R users, step by step.
+- Scott Chacon and Ben Straub, [Pro Git](https://git-scm.com/book/en/v2), chapters 3 (branching and merging) and 6 (GitHub).
+- [GitHub Docs: pull requests](https://docs.github.com/en/pull-requests) and [GitHub Actions](https://docs.github.com/en/actions).
+- [r-lib/actions](https://github.com/r-lib/actions): ready-made workflows for R projects and packages.
+- Hadley Wickham and Jennifer Bryan, [R Packages](https://r-pkgs.org/), the chapter on software development practices.
+
+## Sources
+
+The repositories on these pages are invented, and the qPCR data are simulated. The 2^−ΔΔCt^ method is from Livak and Schmittgen (2001), *Methods* 25: 402–408, and the need to validate reference genes under each condition from Czechowski et al. (2005), *Plant Physiology* 139: 5–17. The melting-temperature formulas are the basic and salt-adjusted approximations used by common primer tools; use a nearest-neighbour method (for example in Primer3) for real primer design.

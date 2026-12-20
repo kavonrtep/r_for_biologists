@@ -1,0 +1,83 @@
+---
+title: "Assignment: put a lab project through review on GitHub"
+subtitle: "Extension E4 · Optional assignment"
+description: "Put a small R project with unreviewed branches on GitHub, make GitHub Actions run its tests, fix the bug they find through an issue and a pull request, review a branch with a unit error, resolve a conflict where Accept Both breaks the file, and protect main."
+---
+
+The [case study](case-study.qmd) showed what goes wrong when a lab uses GitHub without checks. In this assignment you set up a project so that it cannot go wrong in the same way, and use every step of the workflow on the way: a repository on GitHub, tests in GitHub Actions, an issue, pull requests, reviews, a conflict and a protected `main`. Allow about 2 hours.
+
+The root lab keeps its qPCR primers in a table, with R functions that compute GC content and melting temperature. Kim wrote them and their tests; the tests have only ever run on Kim's laptop. Ana and Ben have each pushed a branch with a new column for the primer report, and nobody has looked at them.
+
+| | |
+|---|---|
+| **Starter** | The [Primer checks on GitHub](../../projects/primer-ci.qmd) starter. Download it and extract it, but do **not** run `git init`: its script `scripts/make_history.sh` makes the repository, with the lab's history and the two branches. This assignment is optional and is not handed in. |
+| **Software** | Git, R with testthat (the `r-course` environment on the course server), and a GitHub account with your SSH key from [module 6](../06-reproducible-projects/concepts.qmd#ssh-keys-and-github). Run `Rscript --vanilla scripts/check_setup.R` first. |
+| **Assistance** | **Collaborator** mode: an assistant may explain Git messages and write R code you have specified. Every Git command, review decision and conflict resolution is yours; the starter's `AGENTS.md` forbids an agent to commit, merge or resolve conflicts. Working without an assistant is a full answer. |
+| **Result** | A private GitHub repository `primer-check` with a workflow, one closed issue, three merged pull requests with your review comments, a branch rule on `main` and the tag `v1.0`; `notes.md` with your answers; `README.md` with the commands and an AI-use statement. |
+| **Stop point** | About 2 hours. If you reach it, stop and write in `notes.md` where you stopped. |
+
+## Task 1: the repository on GitHub
+
+Run `bash scripts/make_history.sh` once, in the project folder, and look at the result with `git log --oneline --graph --all`. Kim's first version is on `main`; Ana's `salt-correction` and Ben's `gc-clamp` both start from it.
+
+Create an empty **private** repository called `primer-check` on GitHub, without a README or licence, so that it has no commits of its own. Connect it as `origin` with its SSH address and push all branches: `git push -u origin --all`. In `notes.md`: who made each branch, and from which commit did each start?
+
+## Task 2: tests on GitHub Actions
+
+On `main`, add `.github/workflows/tests.yml`. It must run on pushes to `main` **and** on every pull request, install testthat, and run `testthat::test_dir("tests/testthat", stop_on_failure = TRUE)` ([the example in the Concepts guide](concepts.qmd#github-actions-running-the-tests-on-every-change)). Commit, push, and open the **Actions** tab.
+
+The run fails. Read its log from the end: which test fails? It has always failed; nobody saw it because nobody ran the tests. Look at `data/primers.csv` and run the primer report. In `notes.md`: which test fails, which primers get a wrong melting temperature, and what value do they get?
+
+## Task 3: an issue and a fix
+
+Open an issue that describes the bug so that anyone can reproduce it: the call, what it returns, what you expected ([a good bug report](concepts.qmd#issues)). Fix the function on a new branch, `fix-letter-case`, push it, and open a pull request whose description closes the issue when merged. Wait for the check to turn green, merge the pull request on GitHub, then update your local `main` with `git switch main` and `git pull`.
+
+In `notes.md`: the issue number, and the melting temperatures of the affected primers before and after the fix.
+
+## Task 4: review Ana's branch
+
+Open a pull request from `salt-correction` into `main`. The check passes; that is the first thing a reviewer should not trust. Read **Files changed**. Then compute `tm_salt()` for `DREB2A_F` (`CAGACGGAGTCACTGGATGA`) yourself, in R, from the formula in Ana's comment, and compare it with what her function returns. A primer that melts above 95 °C would not separate from its template in a PCR at all.
+
+Write a review comment on the line that is wrong: what is wrong, and how to fix it. Then, as Ana, fix it on the branch, and replace her test with one that compares `tm_salt()` with a value you calculated by hand, with the calculation in a comment. Push; the pull request updates by itself. Merge it when the check passes.
+
+In `notes.md`: `tm_salt("CAGACGGAGTCACTGGATGA")` before and after the fix, and why her test could not catch the error.
+
+## Task 5: Ben's branch and a conflict
+
+Open a pull request from `gc-clamp`. GitHub reports that it has conflicts that must be resolved. Resolve them locally, on Ben's branch:
+
+``` sh
+git fetch               # your main does not yet have the merges you made on GitHub
+git switch gc-clamp
+git merge origin/main
+```
+
+Two files conflict, `R/primers.R` and the tests. In both, both sides are right: the report needs Ana's column and Ben's, and both new tests must stay. Combine them, and read every line of the result: in one of the two files, keeping both blocks as they stand does not give valid R. Run the tests, check what the merge brings to Ben's branch with `git diff HEAD^1 HEAD`, commit and push. Merge the pull request when the check passes.
+
+In `notes.md`: what did keeping both blocks do to the test file, and how did you notice?
+
+## Task 6: protect main and wrap up
+
+In the repository's **Settings → Branches** (or **Rules → Rulesets**), protect `main`: require a pull request before merging, and require the status check `test` to pass. Tag the reviewed version and push the tag:
+
+``` sh
+git switch main && git pull
+git tag -a v1.0 -m "Reviewed primer checks"
+git push origin v1.0
+```
+
+Put the primer report for all eight primers in `notes.md`. In `README.md`, write how to run the tests and the report, and add an **AI-use statement**: which tools you used, for which tasks, and how you checked the results.
+
+## Success criteria
+
+- The workflow runs on pull requests as well as on pushes to `main`; the history shows a red run on `main` (task 2) and green checks on the three pull requests before they were merged.
+- The issue is closed by the merge of the pull request that fixed it.
+- `tm_salt("CAGACGGAGTCACTGGATGA")` is 48.7 °C (it was 98.5 °C on Ana's branch), and its test compares with a hand-calculated value. RD29A_R and PP2A_R, which were 31.3 °C, have melting temperatures of 51.8 and 53.8 °C.
+- The final report has one row per primer and the columns `name`, `length`, `gc`, `tm`, `tm_salt` and `clamp`, in any order; all six tests pass on `main`.
+- `notes.md` explains why each problem passed unnoticed until the workflow, the review and the conflict brought it out.
+
+## Going further
+
+- Turn the project into a package with `usethis::create_package()` ([module 11](../11-r-packages.qmd)) and replace the workflow with `usethis::use_github_action("check-standard")`, which runs `R CMD check` on Linux, macOS and Windows.
+- Add a second job to the workflow that renders a report of the primer table with Quarto and uploads it as an artifact (`actions/upload-artifact`).
+- Find a small bug or a typo in the documentation of an R package you use, fork it, and open a pull request.

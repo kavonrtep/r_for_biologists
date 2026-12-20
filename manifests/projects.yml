@@ -210,6 +210,19 @@ projects:
       - data/rna_leaf.bedGraph
       - data/association.csv
       - scripts/check_setup.R
+  - id: primer-ci
+    version: 0.1.0
+    files:
+      - README.md
+      - TASKS.md
+      - AGENTS.md
+      - .gitignore
+      - data/README.md
+      - data/primers.csv
+      - R/primers.R
+      - tests/testthat/test-primers.R
+      - scripts/check_setup.R
+      - scripts/make_history.sh
   - id: assembly-qc
     version: 0.1.1
     files:

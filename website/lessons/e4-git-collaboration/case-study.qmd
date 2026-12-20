@@ -1,0 +1,308 @@
+---
+title: "Case study: where did Ana's fix go?"
+subtitle: "Extension E4 · Case study"
+description: "A lab's qPCR analysis on GitHub reports a 4.1-fold induction of DREB2A, although a merged pull request had changed the reference genes and should give about 7-fold. Read the history, find the merge that dropped the change with git log -S and first-parent diffs, see why the green tests missed it, check the numbers in R, and fix both the code and the tests."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/qpcr_wells.csv
+  - data/make_lab_repo.sh
+webr:
+  cell-options:
+    autorun: true
+    fig-width: 6
+    fig-height: 3.5
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{r}
+#| include: false
+Sys.setenv(BASH_ENV = normalizePath("_git_env.sh"))
+unlink("_lab", recursive = TRUE)
+dir.create("_lab")
+```
+
+Kim Lee's lab studies how *Arabidopsis* seedlings respond to drought. At Monday's lab meeting, Kim shows a slide: **DREB2A, a drought-responsive transcription factor, is induced 4.1-fold after five days without water.** Ana Ruiz, a postdoc, frowns. Two weeks ago she found that the lab's usual reference gene, ACT2, itself responds to drought, and she opened a pull request that normalises to UBQ10 and PP2A instead. Kim reviewed and merged it. On her own computer, with her branch, DREB2A came out at about 7-fold.
+
+The lab's analysis lives in a GitHub repository, every change came in through a pull request, and the tests in GitHub Actions are green. **Is the 4.1-fold number right, and if Ana's fix was merged, where did it go?** Allow about 45 minutes.
+
+## The repository
+
+The repository has an R function, `relative_expression()`, that computes fold changes from qPCR wells by the 2^−ΔΔCt^ method; a script, `analysis.R`, that runs it for DREB2A; tests; and a GitHub Actions workflow. The data are the Ct values of 72 wells: three control and three drought plants, the target DREB2A and three candidate reference genes, three technical wells each.
+
+```{r}
+#| echo: false
+#| output: asis
+source("../../_R/data_preview.R")
+preview_csv("data/qpcr_wells.csv")
+```
+
+The commands below ran when this page was built, in a copy of the lab's repository made by [`make_lab_repo.sh`](data/make_lab_repo.sh). To follow along in a terminal on the course server, download it and [`qpcr_wells.csv`](data/qpcr_wells.csv) into a new folder and run `bash make_lab_repo.sh` there; you get the same history with the same commit hashes.
+
+```{bash}
+cd _lab
+bash ../data/make_lab_repo.sh
+```
+
+You work in `kim/`, Kim's clone.
+
+## Step 1: read the history
+
+```{bash}
+cd _lab/kim
+git log --oneline --graph
+```
+
+::: {.callout-note}
+## Predict
+
+Read the graph from the bottom. Kim started the project and added a workflow. Two branches start from `1ae4bb5`: Ana's `reference-genes` (`c457f24`) and Ben's `outlier-wells` (`bfa6c96`). Pull request #2, Ana's, was merged first. What is `287b9dd`, and why does Ben's branch have it?
+:::
+
+`287b9dd` is a merge of `main` into Ben's branch. After Ana's pull request was merged, GitHub reported that Ben's pull request had conflicts with `main`, and Ben resolved them on his branch by merging `main` into it. Then Kim merged pull request #3. Nothing in the graph looks wrong: two pieces of work, two pull requests, both merged.
+
+## Step 2: read the code on main
+
+```{bash}
+cd _lab/kim
+head -n 13 R/relative_expression.R
+```
+
+The comment says that ACT2 responds to drought and is not a reference here, and the next line uses ACT2 as the default reference. Ana's comment is on `main`; Ana's change to the code is not. Run the analysis, then the same function with Ana's reference genes:
+
+```{bash}
+cd _lab/kim
+Rscript analysis.R
+Rscript -e 'source("R/relative_expression.R")' \
+        -e 'wells <- read.csv("data/qpcr_wells.csv")' \
+        -e 'print(relative_expression(wells, "DREB2A", reference = c("UBQ10", "PP2A")), digits = 3)'
+```
+
+4.08-fold with ACT2, 7.33-fold with UBQ10 and PP2A. Kim's slide has the first number.
+
+## Step 3: is ACT2 really the problem?
+
+Before blaming Git, check Ana's claim with the data. A reference gene must have the same expression in both conditions. If drought makes ACT2 more abundant, its Ct falls, ΔCt of the target falls with it, and the fold change of the target is underestimated by the same factor.
+
+```{webr}
+wells <- read.csv("data/qpcr_wells.csv")
+plant <- aggregate(ct ~ sample + condition + gene, data = wells, FUN = mean)
+refs <- plant[plant$gene != "DREB2A", ]
+refs$gene <- factor(refs$gene, levels = c("ACT2", "UBQ10", "PP2A"))
+stripchart(ct ~ condition + gene, data = refs, vertical = TRUE, pch = 19,
+           col = c("grey40", "#d9822b"), las = 2, ylab = "Mean Ct of the plant",
+           group.names = rep(c("control", "drought"), 3), xlab = "")
+mtext(c("ACT2", "UBQ10", "PP2A"), side = 3, at = c(1.5, 3.5, 5.5))
+```
+
+```{webr}
+shift <- aggregate(ct ~ condition + gene, data = refs, FUN = mean)
+shift <- reshape(shift, idvar = "gene", timevar = "condition", direction = "wide")
+shift$drought_minus_control <- shift$ct.drought - shift$ct.control
+shift
+```
+
+::: {.callout-note}
+## Predict
+
+ACT2's Ct falls by about 0.93 cycles under drought; UBQ10 and PP2A move by less than 0.2. By what factor does normalising to ACT2 underestimate the fold change of DREB2A?
+:::
+
+By 2^0.93^ ≈ 1.9, almost twofold; 7.33 / 4.08 = 1.80, the rest comes from the small shifts of UBQ10 and PP2A. Ana's reasoning holds. Compute the fold change yourself, in a few lines that do not depend on the lab's function:
+
+```{webr}
+fold <- function(reference) {
+  ref <- aggregate(ct ~ sample, data = plant[plant$gene %in% reference, ], FUN = mean)
+  d <- merge(plant[plant$gene == "DREB2A", ], ref, by = "sample", suffixes = c("", "_ref"))
+  d$dct <- d$ct - d$ct_ref
+  ddct <- mean(d$dct[d$condition == "drought"]) - mean(d$dct[d$condition == "control"])
+  2^-ddct
+}
+c(ACT2 = fold("ACT2"), UBQ10_PP2A = fold(c("UBQ10", "PP2A")))
+```
+
+These are 3.53 and 6.33, lower than the lab's numbers, because this version keeps every well. The lab's function also drops wells more than 0.5 cycles from the median of their triplicate, Ben's change, and one DREB2A well of plant D2 is such an outlier:
+
+```{webr}
+wells[wells$sample == "D2" & wells$gene == "DREB2A", ]
+```
+
+Its Ct of 26.34 is almost two cycles above the other two wells, a pipetting error. Ben's filter is right as well. The lab needs both changes, and has only one.
+
+## Step 4: find the commit that removed the change
+
+`git log -S TEXT` lists the commits in which the number of occurrences of TEXT changed, so it should find both the commit that added Ana's default and the one that removed it:
+
+```{bash}
+cd _lab/kim
+git log --oneline -S 'c("UBQ10", "PP2A")'
+```
+
+::: {.callout-note}
+## Predict
+
+Only Ana's commit, which added the text. Yet the text is not on `main` now. Why does `git log` not show the commit that removed it?
+:::
+
+The removal happened in a merge, and `git log` does not look at the changes made by merges unless you ask. Ask it to compare each merge with its first parent, the branch that was merged into:
+
+```{bash}
+cd _lab/kim
+git log --oneline -S 'c("UBQ10", "PP2A")' --diff-merges=first-parent --no-patch
+```
+
+Now the history is complete: Ana's commit added the default, the merge of pull request #2 brought it to `main`, and the merge of pull request #3 took it away. Look at what that merge did to `main`:
+
+```{bash}
+cd _lab/kim
+git show --diff-merges=first-parent e5411db -- R/
+```
+
+The red line is Ana's default; the green lines are Ben's version of the function header and his filter. Merging pull request #3 replaced the one with the other.
+
+## Step 5: how did it happen?
+
+The decision was made in `287b9dd`, when Ben merged `main` into his branch. Ana and Ben had both changed the function header, Ana its default and Ben a new argument, so Git stopped with a conflict on that line. Ben's side of the conflict was his header with the old default; he kept it, with **Accept Current Change**. Ana's comment lines were outside the conflict, so Git merged them in without asking, and the file ended up with Ana's explanation above Ben's code.
+
+```{bash}
+cd _lab/kim
+git show 287b9dd -- R/relative_expression.R | head -n 26
+```
+
+This is the combined diff of the merge: the first column of `+` and `-` compares the result with Ben's branch, the second with `main`. Ana's comment lines have `+` in the first column: new for Ben's branch, taken from `main`. Ana's header is marked with a space and then `-`: it was on `main`, and it is not in the result. The lines marked with a space and then `+` are Ben's, new compared with `main`. Nobody reads a diff like this under time pressure, and on GitHub, Ben's pull request showed only the lines that differed from `main` after his merge, among many others.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: Ben could have avoided the problem in the conflict itself. What should the resolved header have been?
+
+Both changes together: `relative_expression <- function(wells, target, reference = c("UBQ10", "PP2A"), control = "control", max_spread = 0.5) {`. Ana changed the default of one argument and Ben added another; the changes were compatible, and a conflict only means that Git could not combine them line by line. Choosing one side was the mistake; the right resolution is often a third version that contains both.
+:::
+
+## Step 6: why were the tests green?
+
+```{bash}
+cd _lab/kim
+cat .github/workflows/tests.yml
+cat tests/testthat/test-relative-expression.R
+Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+::: {.callout-note}
+## Predict
+
+Two separate reasons let the change through without a red cross. What are they?
+:::
+
+1. **The workflow runs only on pushes to `main`.** Pull requests had no check at all, so nothing ran on Ben's branch before it was merged. A missing check looks much like a passing one on a busy pull request page.
+2. **The tests do not test the result.** They check that the function returns two rows with the right names and a control fold change of 1. Every version in this history passes them: with ACT2, with UBQ10 and PP2A, with and without the filter. The green check after the merge was true and meaningless.
+
+## Step 7: fix the code and the tests
+
+The fix goes through the same process that went wrong, with the gaps closed: a branch, a test that knows the answer, a workflow that runs on pull requests, a pull request.
+
+```{bash}
+cd _lab/kim
+git switch -c restore-reference-genes
+sed -i 's/reference = "ACT2", control = "control",/reference = c("UBQ10", "PP2A"), control = "control",/' R/relative_expression.R
+git diff
+```
+
+A test that knows the value: one with a hand-calculated toy example, and one that pins the lab's result, 7.33, which you computed independently in step 3 (6.33 without the filter; with the D2 outlier dropped, 7.33):
+
+```{bash}
+cd _lab/kim
+cat > tests/testthat/test-values.R <<'EOF'
+test_that("fold change is 2^-ddCt", {
+  wells <- data.frame(sample = rep(c("C1", "D1"), each = 2),
+                      condition = rep(c("control", "drought"), each = 2),
+                      gene = rep(c("TARGET", "REF"), 2),
+                      ct = c(25, 20, 22, 20))
+  res <- relative_expression(wells, "TARGET", reference = "REF")
+  expect_equal(res$fold[res$condition == "drought"], 8)
+})
+
+test_that("DREB2A is induced 7.3-fold, normalised to UBQ10 and PP2A", {
+  wells <- read.csv(test_path("..", "..", "data", "qpcr_wells.csv"))
+  res <- relative_expression(wells, "DREB2A")
+  expect_equal(res$fold[res$condition == "drought"], 7.33, tolerance = 0.001)
+})
+EOF
+sed -i 's/^    branches: \[main\]$/&\n  pull_request:/' .github/workflows/tests.yml
+head -n 6 .github/workflows/tests.yml
+Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+Would the new test have caught the bad merge? Put `main`'s version of the function back for a moment and run the tests against it. `git show main:FILE` prints a file as it is on another branch:
+
+```{bash}
+#| error: true
+cd _lab/kim
+git add R/relative_expression.R      # keep the fixed version safe in the staging area
+git show main:R/relative_expression.R > R/relative_expression.R
+Rscript -e 'testthat::test_dir("tests/testthat")' 2>&1 | grep -A 3 "FAILURE"
+git restore R/relative_expression.R  # back to the fixed version
+```
+
+The value test fails on `main`'s version: it would have turned Ben's pull request red. Commit the fix and push the branch, then open a pull request:
+
+```{bash}
+cd _lab/kim
+git add R tests .github
+git commit -m "Restore UBQ10 and PP2A as reference genes; test the fold change" \
+           -m "The merge of #3 dropped the default from #2 while resolving a conflict."
+git push -u origin restore-reference-genes
+git log --oneline --graph -5
+```
+
+On GitHub, the pull request description says what happened and what changes:
+
+```markdown
+The merge of #3 (outlier wells) resolved a conflict in the header of
+relative_expression() by keeping the old default, ACT2, and dropped the
+reference genes from #2. DREB2A has been reported as 4.1-fold; with UBQ10 and
+PP2A, and with Ben's outlier filter, it is 7.33-fold.
+
+- relative_expression(): default reference genes UBQ10 and PP2A again
+- tests/testthat/test-values.R: a hand-calculated example and the DREB2A value
+- tests.yml: run the tests on pull requests too
+
+Please check the slide for Monday's meeting and anything else made since 9 November.
+```
+
+Because the workflow now has `pull_request:`, this pull request is the first to show a check before it is merged.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: why not use `git revert e5411db` instead?
+
+Reverting the merge of pull request #3 would undo all of it: Ana's default would come back, and Ben's outlier filter would go. Both changes are correct; only the resolution was wrong. A new commit that puts back the lost line keeps both. Revert a merge only when the whole pull request should go.
+:::
+
+## What if nobody had noticed?
+
+The lab would have reported DREB2A as induced about 4-fold instead of about 7-fold, and every other gene normalised with the same function, past and future, would have been underestimated by the same factor of almost two under drought. The code would have contained a comment saying that ACT2 is not used, above code that uses it, which is the kind of contradiction that makes a later reader distrust the whole analysis. And the history would have shown Ana's fix as merged, so anyone who asked "did we fix the reference genes?" would have got the answer yes.
+
+## What to report
+
+To Kim and the lab, before the next meeting: the 4.1-fold figure comes from normalising to ACT2, which Ana's fix (pull request #2) had replaced; the fix was dropped on 9 November in the merge of pull request #3, while a conflict was resolved; normalised to UBQ10 and PP2A, with the outlier filter, DREB2A is induced 7.33-fold (6.33 without the filter). Everything produced from `main` since 9 November used ACT2 and must be redone. The fix is in pull request "Restore UBQ10 and PP2A as reference genes", which also adds a test that checks the value and runs the tests on every pull request. Suggest that `main` be protected so that this check must pass before a merge.
+
+::: {.callout-tip collapse="true"}
+## Check yourself: Ana had looked at the pull request page of #3 before it was merged, and saw a green check. What did it mean?
+
+Nothing about #3: the workflow did not run on pull requests, so the check on that page belonged to an earlier commit on `main`, or there was none and "no failures" was read as success. Look at which commit a check belongs to and what it ran; a check is evidence only about the commands in the workflow, on that commit.
+:::
+
+::: {.callout-tip collapse="true"}
+## Check yourself: list the three changes to the lab's habits that would each have stopped this error.
+
+1. Resolve conflicts by combining both sides deliberately, run the analysis, and read `git diff HEAD^1 HEAD` before pushing a merge.
+2. Write tests that check values, not only shapes, so that a change in the result fails a test.
+3. Run the tests on pull requests, and require the check (branch protection) before merging.
+
+Any one of them would have caught it; together they make it unlikely to happen again.
+:::

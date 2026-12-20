@@ -16,6 +16,8 @@ ASSETS = FIGURES | {".tsv", ".csv", ".fa", ".fasta", ".nwk", ".yml", ".bed", ".g
 # The home-page figure gallery ships one small script of its own.
 ASSET_SCRIPTS = {"assets/front/gallery.js"}
 # A teaching R package can be served as a lesson resource for webR to load.
+# Scripts that a lesson offers for download next to its data.
+LESSON_SCRIPTS = {"lessons/e4-git-collaboration/data/make_lab_repo.sh"}
 PACKAGE_SOURCE = {".r", ".rd", ".md"}
 PACKAGE_FILES = {"DESCRIPTION", "NAMESPACE", "LICENSE"}
 SITE_LIBS = {".css", ".js", ".map", ".woff", ".woff2"} | FIGURES
@@ -80,7 +82,7 @@ def public_file(path, downloads):
         return suffix in SITE_LIBS
     if section == "lessons" and len(path.parts) >= 4 and path.parts[2] == "data":
         if len(path.parts) == 4:
-            return suffix in ASSETS  # webR resources of a module part, e.g. lessons/03-x/data/a.csv
+            return suffix in ASSETS or path.as_posix() in LESSON_SCRIPTS  # webR resources of a module part, e.g. lessons/03-x/data/a.csv
         # An R package shipped as a webR resource, e.g. lessons/11-x/data/asmqc/R/stats.R
         return suffix in PACKAGE_SOURCE or path.name in PACKAGE_FILES
     return section in SECTIONS and (suffix in FIGURES or suffix == ".html")
