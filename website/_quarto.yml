@@ -23,6 +23,7 @@ filters:
 
 website:
   title: R for Biologists
+  favicon: assets/favicon.png
   site-url: https://kavonrtep.github.io/r_for_biologists/
   repo-url: https://github.com/kavonrtep/r_for_biologists
   search: true

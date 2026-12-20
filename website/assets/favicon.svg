@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Course favicon in the Herbarium colours: a leaf-green tile, a white R and a marigold leaf. -->
+  <rect width="64" height="64" rx="14" fill="#1e4d33"/>
+  <path d="M17 52V12h15.5c8.6 0 13.5 4.6 13.5 11.6 0 5.4-3 9.2-8 10.6L48 52h-9.2l-9.2-16.8H25V52zm8-23.6h7c4 0 6.3-1.9 6.3-5.1S36 18.4 32 18.4h-7z" fill="#ffffff"/>
+  <path d="M43 13c6-3.5 12-2.8 15-1-1 6-5 10.5-12 11.5-1.5-3.6-2.5-7-3-10.5z" fill="#d9822b"/>
+  <path d="M45 21c3-3 6.5-5.5 11-8" fill="none" stroke="#1e4d33" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
