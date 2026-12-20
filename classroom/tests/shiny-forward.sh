@@ -7,7 +7,8 @@
 # KEYS_DIR holds STUDENT's bundle made with --no-passphrase (as for load-test.sh).
 #
 # It copies starters/cell-explorer into STUDENT's home, logs in as STUDENT over SSH
-# with a local forward (-L), starts the app with shiny::runApp() in that session and
+# with a local forward (-L), activates r-course (a non-interactive SSH command does not
+# read the course lines in ~/.bashrc), starts the app with shiny::runApp() in that session and
 # fetches the page and Shiny's JavaScript through the tunnel. With OTHER_STUDENT it
 # also reports whether another account on the server can open the same app directly:
 # apps listen on 127.0.0.1, which every account on the machine can reach.
@@ -24,7 +25,7 @@ rm -rf "$DIR"; cp -r "$COURSE/starters/cell-explorer" "$DIR"; chown -R "$U:" "$D
 ssh -i "$KEYS/$U/r-course-key" -o BatchMode=yes -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
     -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/root/.ssh/known_hosts_loadtest \
     -L "$LOCAL:127.0.0.1:$PORT" "$U@localhost" \
-    "cd $DIR && exec Rscript -e 'shiny::runApp(port = $PORT, launch.browser = FALSE)'" \
+    ". /opt/miniforge/etc/profile.d/conda.sh && conda activate r-course && cd $DIR && exec Rscript -e 'shiny::runApp(port = $PORT, launch.browser = FALSE)'" \
     > /tmp/shiny-forward.log 2>&1 &
 ssh_pid=$!
 
