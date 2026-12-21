@@ -7,6 +7,6 @@ catalogue_order: 3
 
 **Beginner · 2 hours · Manual and compare modes.** Read a FASTA file into one string, write `gc_content()` and `cpg_obs_exp()` with tests worked out by hand, scan 9,801 overlapping windows with a tested `for` loop (optionally also with `sapply()`, checking that the two agree), and find the regions that meet the classic CpG island criteria. The sequence is synthetic. You need the skills from [module 3](../lessons/03-functions-testing.qmd).
 
-[Download the starter, version 0.1.2 (ZIP)](../downloads/cpg-islands-0.1.2.zip) · [SHA-256 checksum](../downloads/cpg-islands-0.1.2.zip.sha256)
+[Download the starter, version 0.1.3 (ZIP)](../downloads/cpg-islands-0.1.3.zip) · [SHA-256 checksum](../downloads/cpg-islands-0.1.3.zip.sha256)
 
 In the course this starter is already in your assignment repository `03-cpg-islands` on the course server; see the [module 3 assignment](../lessons/03-functions-testing/assignment.qmd). To work on your own computer, extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root.

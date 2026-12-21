@@ -7,6 +7,6 @@ catalogue_order: 4
 
 **Beginner · 2 hours · Manual and collaborator modes.** Remove control probes, reshape 12 signal and 12 call columns into one long table, split the sample names into condition, time and replicate, drop a degraded RNA sample, filter probes by their detection calls, compute log2 fold changes after 6 and 24 hours of cold with `summarise()` and `pivot_wider()`, resolve probes that match two genes, and check that the CBF and COR marker genes respond as expected. The data are simulated. You need the skills from [module 4](../lessons/04-data-wrangling.qmd).
 
-[Download the starter, version 0.1.1 (ZIP)](../downloads/cold-expression-0.1.1.zip) · [SHA-256 checksum](../downloads/cold-expression-0.1.1.zip.sha256)
+[Download the starter, version 0.1.2 (ZIP)](../downloads/cold-expression-0.1.2.zip) · [SHA-256 checksum](../downloads/cold-expression-0.1.2.zip.sha256)
 
 In the course this starter is already in your assignment repository `04-cold-expression` on the course server; see the [module 4 assignment](../lessons/04-data-wrangling/assignment.qmd). To work on your own computer, extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. It needs the packages `readr`, `dplyr`, `tidyr` and `stringr`.

@@ -338,12 +338,12 @@ Whether the difference between conditions is statistically significant, and how 
 
 ## Try it with your own agent
 
-On the course server, run the same task with OpenCode. [Download the project, version 0.1.0 (ZIP)](../../downloads/qpcr-drought-0.1.0.zip): it contains the plan, the rules, both tests and the data, but no analysis code.
+On the course server, run the same task with OpenCode. [Download the project, version 0.1.0 (ZIP)](../../downloads/qpcr-drought-0.1.1.zip): it contains the plan, the rules, both tests and the data, but no analysis code.
 
 ```sh
 $ cd ~
-$ curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/qpcr-drought-0.1.0.zip
-$ unzip qpcr-drought-0.1.0.zip && cd qpcr-drought
+$ curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/qpcr-drought-0.1.1.zip
+$ unzip qpcr-drought-0.1.1.zip && cd qpcr-drought
 $ git init && git add . && git commit -m "Add the qpcr-drought project as received"
 $ opencode
 ```

@@ -1,0 +1,3 @@
+{
+  "positron.r.interpreters.default": "/opt/miniforge/envs/r-course/bin/R"
+}

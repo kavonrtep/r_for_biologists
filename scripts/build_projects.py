@@ -14,7 +14,7 @@ import yaml
 
 def archive_path(name):
     parts = name.split("/")
-    return name == ".gitignore" or all(
+    return name in {".gitignore", ".vscode/settings.json"} or all(
         re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9._-]*", part)
         and part.lower() not in {"solutions", "private", "cache", "library", "__pycache__"}
         for part in parts

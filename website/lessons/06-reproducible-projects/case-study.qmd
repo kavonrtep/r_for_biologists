@@ -26,12 +26,12 @@ A colleague mutagenised *Arabidopsis* seeds with EMS (ethyl methanesulfonate), a
 
 ## Get the project
 
-[Download the project, version 0.1.0 (ZIP)](../../downloads/variant-report-0.1.0.zip). On the course server, download and extract it in a terminal:
+[Download the project, version 0.1.0 (ZIP)](../../downloads/variant-report-0.1.1.zip). On the course server, download and extract it in a terminal:
 
 ```sh
 $ cd ~
-$ curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/variant-report-0.1.0.zip
-$ unzip variant-report-0.1.0.zip
+$ curl -LO https://kavonrtep.github.io/r_for_biologists/downloads/variant-report-0.1.1.zip
+$ unzip variant-report-0.1.1.zip
 $ cd variant-report
 $ ls -F
 AGENTS.md  LICENSE.md  LICENSES/  README.md  TASKS.md  data/  report.qmd  scripts/

@@ -7,7 +7,7 @@ catalogue_order: 18
 
 **Intermediate · about 2 hours · Optional · Collaborator mode.** An 80-kb region of *Arabidopsis* chromosome 5 with six genes in GFF3 format, ATAC-seq and RNA-seq signal from roots and leaves as bedGraph files, and the results of an association study of root length. Read both formats with the right coordinate convention, stack the tracks on one axis, find the lead variant, measure its distance to each gene by strand, and decide between the nearest gene and the gene whose promoter it sits in. You need the [E3 Concepts guide](../lessons/e3-genomic-visualization/concepts.qmd), ggplot2 and patchwork; Gviz is optional.
 
-[Download the starter, version 0.1.0 (ZIP)](../downloads/locus-figure-0.1.0.zip) · [SHA-256 checksum](../downloads/locus-figure-0.1.0.zip.sha256)
+[Download the starter, version 0.1.1 (ZIP)](../downloads/locus-figure-0.1.1.zip) · [SHA-256 checksum](../downloads/locus-figure-0.1.1.zip.sha256)
 
 Extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and follow `TASKS.md`. On the course server, run `conda activate r-course-bioc` first; on your own computer, use the [Bioconductor environment file](../assets/environments/r-course-bioc.yml). See the [E3 assignment](../lessons/e3-genomic-visualization/assignment.qmd).
 

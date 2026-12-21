@@ -7,7 +7,7 @@ catalogue_order: 16
 
 **Intermediate · about 2 hours · Optional · Collaborator mode.** Real RNA-seq counts from primary human airway smooth muscle cells of four donors, each grown with and without dexamethasone: eight samples, 22,369 genes. Align the sample sheet with the counts, make the untreated cells the reference, compare `~ treatment` with `~ cell_line + treatment`, look at the samples in a PCA, check the result against five genes the authors confirmed by qPCR and against *CRISPLD2*, and find out why "significant and at least twofold" is not the same as testing for a twofold change. You need the [E1 Concepts guide](../lessons/e1-rna-seq/concepts.qmd) and DESeq2, which is installed in the course's Bioconductor environment.
 
-[Download the starter, version 0.1.0 (ZIP)](../downloads/airway-dex-0.1.0.zip) · [SHA-256 checksum](../downloads/airway-dex-0.1.0.zip.sha256)
+[Download the starter, version 0.1.1 (ZIP)](../downloads/airway-dex-0.1.1.zip) · [SHA-256 checksum](../downloads/airway-dex-0.1.1.zip.sha256)
 
 Extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and follow `TASKS.md`. On the course server, run `conda activate r-course-bioc` first; on your own computer, use the [Bioconductor environment file](../assets/environments/r-course-bioc.yml). See the [E1 assignment](../lessons/e1-rna-seq/assignment.qmd).
 

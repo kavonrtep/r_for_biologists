@@ -7,6 +7,6 @@ catalogue_order: 2
 
 **Beginner · 90 minutes · Manual and tutor modes.** Read a tab-separated family table and a comma-separated export of PCR genotypes with description lines, `-` for missing values and family numbers that lost their leading zeros. Find a misspelled allele name, an identifier with a trailing space and a repeated PCR, fix them in code, combine the tables and write a cleaned file. Then decide which alleles segregate 1 : 2 : 1 and which give no homozygous plants. The gene and the data are invented. You need the skills from [module 2](../lessons/02-data-structures.qmd).
 
-[Download the starter, version 0.1.1 (ZIP)](../downloads/tdna-genotyping-0.1.1.zip) · [SHA-256 checksum](../downloads/tdna-genotyping-0.1.1.zip.sha256)
+[Download the starter, version 0.1.2 (ZIP)](../downloads/tdna-genotyping-0.1.2.zip) · [SHA-256 checksum](../downloads/tdna-genotyping-0.1.2.zip.sha256)
 
 In the course this starter is already in your assignment repository `02-genotyping` on the course server; see the [module 2 assignment](../lessons/02-data-structures/assignment.qmd). To work on your own computer, extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root.

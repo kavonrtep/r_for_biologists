@@ -7,7 +7,7 @@ catalogue_order: 1
 
 **Beginner · 35 minutes · Manual and tutor modes.** Use base R to select observations, draw a growth curve, and explain what a threshold crossing tells you. The table contains eight synthetic optical density measurements from two hypothetical cultures. You need R, Git, and the indexing skills introduced in the first lesson.
 
-[Download the starter, version 0.1.3 (ZIP)](../downloads/bacterial-growth-0.1.3.zip) · [SHA-256 checksum](../downloads/bacterial-growth-0.1.3.zip.sha256)
+[Download the starter, version 0.1.4 (ZIP)](../downloads/bacterial-growth-0.1.4.zip) · [SHA-256 checksum](../downloads/bacterial-growth-0.1.4.zip.sha256)
 
 Extract the folder, open it in your IDE, and run `Rscript --vanilla scripts/check_setup.R` from its root. Follow the README to make your first Git commit. By the end you should have a script, a labeled figure, and a short interpretation you can reproduce offline.
 

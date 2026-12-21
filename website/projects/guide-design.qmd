@@ -7,7 +7,7 @@ catalogue_order: 9
 
 **Intermediate · 2 hours · Manual, agent, collaborator and tutor modes.** A simulated *PDS3* locus with one coding sequence, a background genome for off-target searching, and the three guide RNAs whose editing you measured in [module 7](../lessons/07-agentic-development.qmd). Translate the coding sequence and check its reading frame, find every `NGG` site on both strands by hand and then in code, filter the candidates by GC content and by near-matches elsewhere in the genome, delete one and three bases at each cut site to see which repair errors break the protein, and decide whether your rules would have rejected the guide that edited worst. You need the skills from [module 9](../lessons/09-sequence-analysis.qmd).
 
-[Download the starter, version 0.1.3 (ZIP)](../downloads/guide-design-0.1.3.zip) · [SHA-256 checksum](../downloads/guide-design-0.1.3.zip.sha256)
+[Download the starter, version 0.1.4 (ZIP)](../downloads/guide-design-0.1.4.zip) · [SHA-256 checksum](../downloads/guide-design-0.1.4.zip.sha256)
 
 In the course this starter is already in your assignment repository `09-guide-design` on the course server; see the [module 9 assignment](../lessons/09-sequence-analysis/assignment.qmd). To work on your own computer, extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and then follow `TASKS.md`. It needs the packages `Biostrings`, `knitr` and `rmarkdown`, and the Quarto command-line tool.
 

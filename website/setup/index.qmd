@@ -84,7 +84,9 @@ Type your passphrase when asked. Nothing appears while you type it. You should s
 2. Choose **r-course**. Positron opens a new window and asks for your passphrase.
 3. The first connection takes a minute or two, because Positron installs its server component in your account. Later connections are faster.
 
-The bottom-left corner of the remote window shows `SSH: r-course`. Everything in this window (the console, the terminal, **File → Open Folder**) now works on the server. Your projects live in your home folder on the server.
+The bottom-left corner of the remote window shows `SSH: r-course`. Everything in this window (the console, the terminal, **File → Open Folder**) now works on the server. Your projects live in your home folder on the server: each assignment folder, such as `01-growth`, and the practice folders in `practice`.
+
+**Next time, one click.** Positron remembers the server folders you opened. Choose **File → Open Recent** (**Ctrl+R**, or **Cmd+R** on macOS) and pick, for example, `~/01-growth [SSH: r-course]`: Positron connects and opens that folder, asking only for your passphrase.
 
 ## Select R on the server
 
@@ -95,7 +97,7 @@ The server has two course environments. An environment is a folder containing a 
 | `r-course` | Core modules 1–8, 11 and 12: base R, tidyverse, ggplot2, Quarto reports, tests, packages and Shiny |
 | `r-course-bioc` | Modules 9 and 10 and the extension modules: Bioconductor sequences and genomic ranges, DESeq2, phylogenetic trees. It also contains the main core packages. |
 
-In the remote window, open the interpreter menu at the top right and choose the R whose path contains `envs/r-course`. Choose `envs/r-course-bioc` when you work on modules 9 and 10. In a server terminal, `r-course` is active from the start; run `conda activate r-course-bioc` to switch.
+Each course folder (assignments and practice) tells Positron which environment it needs, so the right R starts when you open it. In any other folder, open the interpreter menu at the top right and choose the R whose path contains `envs/r-course`, or `envs/r-course-bioc` for Bioconductor work. In a server terminal, `r-course` is active from the start; run `conda activate r-course-bioc` to switch.
 
 Git records a name and an e-mail with each commit you make. Your account already has them: your name, and your account name at the server. You can see them, or change them, in a server terminal:
 
@@ -198,8 +200,8 @@ library(testthat)
 Download the [growth starter](../projects/bacterial-growth.qmd) **on the server**. In a server terminal, in your home folder, run:
 
 ```bash
-curl -fLO https://kavonrtep.github.io/r_for_biologists/downloads/bacterial-growth-0.1.3.zip
-unzip bacterial-growth-0.1.3.zip
+curl -fLO https://kavonrtep.github.io/r_for_biologists/downloads/bacterial-growth-0.1.4.zip
+unzip bacterial-growth-0.1.4.zip
 ```
 
 1. Open the extracted `bacterial-growth` folder with **File → Open Folder**.

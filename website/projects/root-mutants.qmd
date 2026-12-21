@@ -7,7 +7,7 @@ catalogue_order: 20
 
 **Intermediate · about 2 hours · Optional · Collaborator mode.** Real single-cell RNA-seq of *Arabidopsis* roots: five wild-type samples and two samples each of the *shr-2* and *scr-4* mutants, whose ground tissue has one layer instead of two. A cell-level file (3,600 cells, 2,181 genes) for quality control and the map, and pseudobulk counts from about 70,000 cells for composition and testing. Find out what is left of the ground tissue in *scr-4*: which cell types change in proportion, and which genes change within the cortex and the remaining endodermis-like cells, with the sample, not the cell, as the replicate. You need the [E10 Concepts guide](../lessons/e10-single-cell/concepts.qmd) and the Bioconductor single-cell packages, which are installed in the course's Bioconductor environment.
 
-[Download the starter, version 0.1.0 (ZIP)](../downloads/root-mutants-0.1.0.zip) · [SHA-256 checksum](../downloads/root-mutants-0.1.0.zip.sha256)
+[Download the starter, version 0.1.1 (ZIP)](../downloads/root-mutants-0.1.1.zip) · [SHA-256 checksum](../downloads/root-mutants-0.1.1.zip.sha256)
 
 Extract the folder, run `git init`, `git add .` and `git commit -m "Add the files as received"`, and follow `TASKS.md`. On the course server, run `conda activate r-course-bioc` first; on your own computer, use the [Bioconductor environment file](../assets/environments/r-course-bioc.yml). See the [E10 assignment](../lessons/e10-single-cell/assignment.qmd).
 

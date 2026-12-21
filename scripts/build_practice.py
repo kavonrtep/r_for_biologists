@@ -424,7 +424,8 @@ def build_module(hub, meta, stage):
     env = "r-course-bioc" if used & BIOC else "r-course"
     readme = [f"# {label}: {meta['title']}", "",
               f"The code of this module's web pages, to run in Positron on the course server.",
-              f"Environment: `conda activate {env}` (Positron picks the course R for you).", "",
+              f"Environment: `{env}`. Positron starts it when you open this folder on the course server",
+              "(`.vscode/settings.json`); in a terminal, `conda activate " + env + "`.", "",
               "| File | From the page |", "|---|---|"]
     names = {"concepts.R": "Concepts guide", "case-study.R": "Case study", "practice.R": "Practice exercises (with `checks.R`)"}
     readme += [f"| `{m}` | {names[m]} |" for m in made]
@@ -434,6 +435,10 @@ def build_module(hub, meta, stage):
                f"`course-practice {code.lower()}` again.", "",
                f"Module page: {BASE}lessons/{slug}.html", ""]
     (folder / "README.md").write_text("\n".join(readme), encoding="utf-8")
+    # Positron starts this R when the folder is opened on the course server.
+    (folder / ".vscode").mkdir()
+    (folder / ".vscode" / "settings.json").write_text(json.dumps(
+        {"positron.r.interpreters.default": f"/opt/miniforge/envs/{env}/bin/R"}, indent=2) + "\n")
     return slug, folder_solutions
 
 
