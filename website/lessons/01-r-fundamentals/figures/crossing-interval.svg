@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-label="Blank-corrected OD of the wild type and the dnaA mutant every 30 minutes with a dashed threshold at 0.2. The wild type crossed somewhere between 90 and 120 minutes; the mutant, whose 180-minute reading is missing, between 150 and 210 minutes, so it was 30 to 120 minutes later" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>Blank-corrected OD of the wild type and the dnaA mutant every 30 minutes with a dashed threshold at 0.2. The wild type crossed somewhere between 90 and 120 minutes; the mutant, whose 180-minute reading is missing, between 150 and 210 minutes, so it was 30 to 120 minutes later</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A reading every 30 minutes brackets the crossing; it does not time it</text>
+<rect x="268.0" y="70.0" width="66.0" height="210.0" fill="#cfe3d3" opacity="0.8"/>
+<rect x="400.0" y="70.0" width="132.0" height="210.0" fill="#f6dcc0" opacity="0.8"/>
+<line x1="70.0" y1="280" x2="598.0" y2="280" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="70.0" y1="280" x2="70.0" y2="70.0" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="70.0" y1="280" x2="70.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="70.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">0</text>
+<line x1="136.0" y1="280" x2="136.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="136.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">30</text>
+<line x1="202.0" y1="280" x2="202.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="202.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">60</text>
+<line x1="268.0" y1="280" x2="268.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="268.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">90</text>
+<line x1="334.0" y1="280" x2="334.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="334.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">120</text>
+<line x1="400.0" y1="280" x2="400.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="400.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">150</text>
+<line x1="466.00000000000006" y1="280" x2="466.00000000000006" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="466.00000000000006" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">180</text>
+<line x1="532.0" y1="280" x2="532.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="532.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">210</text>
+<line x1="598.0" y1="280" x2="598.0" y2="285" stroke="#1d2420" stroke-width="1"/>
+<text x="598.0" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">240</text>
+<text x="334.0" y="320" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">minutes</text>
+<text x="62.0" y="284" font-size="12.5" font-weight="normal" fill="#555" text-anchor="end">0.0</text>
+<text x="62.0" y="242.0" font-size="12.5" font-weight="normal" fill="#555" text-anchor="end">0.1</text>
+<text x="62.0" y="200.0" font-size="12.5" font-weight="normal" fill="#555" text-anchor="end">0.2</text>
+<text x="62.0" y="158.0" font-size="12.5" font-weight="normal" fill="#555" text-anchor="end">0.3</text>
+<text x="62.0" y="116.0" font-size="12.5" font-weight="normal" fill="#555" text-anchor="end">0.4</text>
+<text x="62.0" y="74.0" font-size="12.5" font-weight="normal" fill="#555" text-anchor="end">0.5</text>
+<text x="30.0" y="58.0" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">OD600 (blank-corrected)</text>
+<line x1="70.0" y1="196.0" x2="598.0" y2="196.0" stroke="#1d2420" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="76.0" y="190.0" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">threshold 0.2</text>
+<rect x="64.0" y="253.0" width="12" height="12" fill="#d9822b"/>
+<rect x="130.0" y="253.0" width="12" height="12" fill="#d9822b"/>
+<rect x="196.0" y="253.0" width="12" height="12" fill="#d9822b"/>
+<rect x="262.0" y="253.0" width="12" height="12" fill="#d9822b"/>
+<rect x="328.0" y="240.4" width="12" height="12" fill="#d9822b"/>
+<rect x="394.0" y="219.4" width="12" height="12" fill="#d9822b"/>
+<text x="466.00000000000006" y="218.0" font-size="13" font-weight="600" fill="#d9822b" text-anchor="middle">NA</text>
+<rect x="526.0" y="156.39999999999998" width="12" height="12" fill="#d9822b"/>
+<rect x="592.0" y="110.19999999999999" width="12" height="12" fill="#d9822b"/>
+<circle cx="70.0" cy="259.0" r="5" stroke="white" stroke-width="1.5" fill="#2f6b48"/>
+<circle cx="136.0" cy="259.0" r="5" stroke="white" stroke-width="1.5" fill="#2f6b48"/>
+<circle cx="202.0" cy="242.2" r="5" stroke="white" stroke-width="1.5" fill="#2f6b48"/>
+<circle cx="268.0" cy="208.6" r="5" stroke="white" stroke-width="1.5" fill="#2f6b48"/>
+<circle cx="334.0" cy="158.2" r="5" stroke="white" stroke-width="1.5" fill="#2f6b48"/>
+<circle cx="400.0" cy="91.0" r="5" stroke="white" stroke-width="1.5" fill="#2f6b48"/>
+<text x="410.0" y="95.0" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">WT</text>
+<text x="590.0" y="106.19999999999999" font-size="13" font-weight="600" fill="#d9822b" text-anchor="end">dnaA</text>
+<text x="301.0" y="62.0" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="middle">WT: 90–120</text>
+<text x="466.00000000000006" y="62.0" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">dnaA: 150–210</text>
+<text x="620" y="90" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">First seen above 0.2</text>
+<text x="620" y="109" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">WT 120, dnaA 210 min</text>
+<text x="620" y="128" font-size="13" font-weight="normal" fill="#555" text-anchor="start">90 min apart?</text>
+<text x="620" y="166" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">Crossed between</text>
+<text x="620" y="185" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">WT 90 and 120 min</text>
+<text x="620" y="204" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">dnaA 150 and 210 min</text>
+<text x="620" y="223" font-size="13" font-weight="normal" fill="#555" text-anchor="start">(the NA widens it)</text>
+<text x="620" y="261" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">So dnaA was</text>
+<text x="620" y="280" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">30 to 120 min later</text>
+</svg>

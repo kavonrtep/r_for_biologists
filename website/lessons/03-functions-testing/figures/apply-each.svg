@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 358" width="800" height="358" role="img" aria-label="Four rows of the count matrix, each passed separately to is_expressed, giving one TRUE or FALSE per gene; the same result written as one apply call and as a for loop that fills a prepared vector" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>Four rows of the count matrix, each passed separately to is_expressed, giving one TRUE or FALSE per gene; the same result written as one apply call and as a for loop that fills a prepared vector</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">apply(): the same function for each row</text>
+<text x="20" y="52" font-size="13" font-weight="600" fill="#555" text-anchor="start">counts: 300 genes × 8 samples</text>
+<text x="560" y="52" font-size="13" font-weight="600" fill="#555" text-anchor="start">keep: 300 answers</text>
+<text x="20" y="83" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene001</text>
+<rect x="90" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="106.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">204</text>
+<rect x="122" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="138.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">237</text>
+<rect x="154" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="170.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">93</text>
+<rect x="186" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="202.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">169</text>
+<rect x="218" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="234.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">214</text>
+<rect x="250" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="266.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">291</text>
+<rect x="282" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="298.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">188</text>
+<rect x="314" y="66" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="330.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">181</text>
+<line x1="352" y1="78" x2="400" y2="78" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="404" y="65" width="112" height="26" rx="6" fill="#d9dcef" stroke="#9aa0c8"/>
+<text x="460" y="83" font-size="12" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">is_expressed</text>
+<line x1="518" y1="78" x2="556" y2="78" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="560" y="66" width="40" height="24" fill="#bfe0c4" stroke="white"/>
+<text x="580.0" y="82.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">TRUE</text>
+<text x="608" y="83" font-size="12" fill="#555" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene001</text>
+<text x="20" y="121" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene142</text>
+<rect x="90" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="106.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
+<rect x="122" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="138.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
+<rect x="154" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="170.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
+<rect x="186" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="202.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">4</text>
+<rect x="218" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="234.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">3</text>
+<rect x="250" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="266.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">2</text>
+<rect x="282" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="298.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">5</text>
+<rect x="314" y="104" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="330.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
+<line x1="352" y1="116" x2="400" y2="116" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="404" y="103" width="112" height="26" rx="6" fill="#d9dcef" stroke="#9aa0c8"/>
+<text x="460" y="121" font-size="12" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">is_expressed</text>
+<line x1="518" y1="116" x2="556" y2="116" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="560" y="104" width="40" height="24" fill="#bfe0c4" stroke="white"/>
+<text x="580.0" y="120.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">TRUE</text>
+<text x="608" y="121" font-size="12" fill="#555" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene142</text>
+<text x="20" y="159" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene150</text>
+<rect x="90" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="106.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<rect x="122" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="138.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<rect x="154" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="170.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<rect x="186" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="202.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<rect x="218" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="234.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<rect x="250" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="266.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<rect x="282" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="298.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<rect x="314" y="142" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="330.0" y="158.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
+<line x1="352" y1="154" x2="400" y2="154" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="404" y="141" width="112" height="26" rx="6" fill="#d9dcef" stroke="#9aa0c8"/>
+<text x="460" y="159" font-size="12" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">is_expressed</text>
+<line x1="518" y1="154" x2="556" y2="154" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="560" y="142" width="40" height="24" fill="#eeeeee" stroke="white"/>
+<text x="580.0" y="158.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">FALSE</text>
+<text x="608" y="159" font-size="12" fill="#555" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene150</text>
+<text x="20" y="197" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">RD29A</text>
+<rect x="90" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="106.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">36</text>
+<rect x="122" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="138.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">49</text>
+<rect x="154" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="170.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">27</text>
+<rect x="186" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="202.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">41</text>
+<rect x="218" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="234.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">480</text>
+<rect x="250" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="266.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">499</text>
+<rect x="282" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="298.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">304</text>
+<rect x="314" y="180" width="32" height="24" fill="#a8cdb0" stroke="white"/>
+<text x="330.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">652</text>
+<line x1="352" y1="192" x2="400" y2="192" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="404" y="179" width="112" height="26" rx="6" fill="#d9dcef" stroke="#9aa0c8"/>
+<text x="460" y="197" font-size="12" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">is_expressed</text>
+<line x1="518" y1="192" x2="556" y2="192" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="560" y="180" width="40" height="24" fill="#bfe0c4" stroke="white"/>
+<text x="580.0" y="196.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">TRUE</text>
+<text x="608" y="197" font-size="12" fill="#555" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">RD29A</text>
+<text x="90" y="226" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">… 296 more rows</text>
+<text x="560" y="226" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start">293 TRUE, 7 FALSE</text>
+<line x1="20" y1="246" x2="780" y2="246" stroke="#dfe8dc" stroke-width="1"/>
+<text x="20" y="268" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">One line:</text>
+<text x="120" y="268" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">keep &lt;- apply(counts, 1, is_expressed)</text>
+<text x="20" y="296" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">A loop:</text>
+<text x="120" y="296" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">keep &lt;- logical(nrow(counts))</text>
+<text x="120" y="314" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">for (i in seq_len(nrow(counts))) keep[i] &lt;- is_expressed(counts[i, ])</text>
+<text x="20" y="342" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">Same picture, same result; the loop makes you prepare the result and fill it by position.</text>
+</svg>

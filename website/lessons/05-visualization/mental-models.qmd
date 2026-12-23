@@ -1,0 +1,120 @@
+---
+title: "Mental models: marks, mappings and replicates"
+subtitle: "Module 5 · Mental models"
+description: "The ideas behind the code of module 5, drawn: a plot as data, mapping and geom; the question that chooses the plot; facets as split–apply–combine; what a summary hides; and scale limits that remove data while coordinates only zoom."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [ggplot2]
+  cell-options:
+    autorun: true
+    fig-width: 5
+    fig-height: 3
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Plotting libraries differ; these pictures hold in Python, in Excel and on a whiteboard. About 20 minutes, with a pen and paper.
+
+## A plot is data, mapping and geom
+
+![](figures/grammar.svg){fig-alt="A table of six cultures, plus a mapping of treatment to x and od600 to y, plus a geom, gives a plot: geom_point draws six points, one per row, and geom_boxplot draws two boxes, one per group."}
+
+A mapping sends a column to a visual channel; a geom decides what one mark is. Change the geom and the same mapping draws a different number of marks:
+
+```{webr}
+library(ggplot2)
+cultures <- data.frame(culture = c("C1", "C2", "C3", "C4", "C5", "C6"),
+                       treatment = factor(rep(c("control", "MMS"), each = 3), levels = c("control", "MMS")),
+                       od600 = c(5.6, 6.1, 5.4, 2.7, 3.2, 2.9))
+p <- ggplot(cultures, aes(x = treatment, y = od600))
+nrow(layer_data(p + geom_point()))     # marks drawn by points
+nrow(layer_data(p + geom_boxplot()))   # marks drawn by boxes
+p + geom_boxplot() + geom_point(colour = "darkred")
+```
+
+- **Habit:** say what one mark is, and count the marks against the rows they should represent.
+- **Watch out:** a mapping in `ggplot()` is inherited by every layer; put it in one geom when only that geom should use it.
+
+## The question chooses the plot
+
+![](figures/choose-plot.svg){fig-alt="Six questions, each with what one row holds, the plot that answers it and what one mark represents: histogram, points over a box plot, scatter plot, one line per subject, bars for counts and a heatmap."}
+
+Choose in this order, not from the menu of plot types. A line claims that its points belong together and are ordered; a bar claims a quantity that starts from zero.
+
+## Facets: split, apply, combine
+
+![](figures/facets.svg){fig-alt="Sixteen seedling means split by genotype into two tables of eight; the same plot is drawn for each, and the panels are combined side by side with one shared y axis."}
+
+A facet is [split–apply–combine](../04-data-wrangling/mental-models.qmd#split-apply-combine) for pictures: one panel per group, the same mapping in each.
+
+- **Decide:** which variable splits into panels, and which stays inside a panel as x or colour? Put the comparison that matters side by side, within one panel.
+- **Watch out:** `scales = "free_y"` gives each panel its own axis; equal heights then no longer mean equal values.
+
+## A summary hides the replicates
+
+![](figures/summary-layers.svg){fig-alt="The atm nuclei drawn as two mean bars with tiny error bars computed from 100 nuclei, and as every nucleus with the 8 seedling means and the mean plus or minus SE of the seedlings; the second panel is three layers with 200, 8 and 2 rows."}
+
+Panel A computes the standard error from 100 nuclei per bar (3.0 and 3.4 a.u.); the independent replicates are the 4 seedlings, which give 5.8 and 8.9 a.u. Panel B shows every level, one layer per table.
+
+- **Habit:** before drawing a summary, name the replicate and its *n*. Summarise the measurements to one value per replicate first, then compute the error bar.
+
+## Limits remove, coordinates zoom
+
+![](figures/zoom.svg){fig-alt="The 100 Col-0 zeocin nuclei and an axis of 50 to 250: scale limits remove 49 nuclei before the box is computed and its median falls from 247 to 205; coord_cartesian computes the box from all 100 nuclei and only crops the view."}
+
+Scale limits are a `filter()` before the statistics; `coord_cartesian()` is a magnifying glass after them. In the case study the limits removed 52 of 400 nuclei, 49 of them from Col-0 on zeocin, with a single warning.
+
+```{webr}
+#| warning: true
+box <- p + geom_boxplot()
+layer_data(box + coord_cartesian(ylim = c(2.8, 7)))$middle      # medians after zooming
+layer_data(box + scale_y_continuous(limits = c(2.8, 7)))$middle # medians after limits
+```
+
+**Predict first:** which median changes, and why? (`ylim()` and `xlim()` are scale limits too.)
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. qPCR: 2 genotypes × 3 biological replicates × 3 technical wells, one gene. Which plot, what is one mark, and what is *n*?
+
+Points by genotype, one point per biological replicate (the mean of its three wells), with the mean on top. *n* = 3 per genotype; the 9 wells are not 9 replicates.
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. `ggplot(d, aes(n50_kb, hours, colour = method)) + geom_point() + geom_smooth(method = "lm")`. How many trend lines, and how do you get one?
+
+Four: `geom_smooth()` inherits `colour = method` and fits one line per method. Move the colour into `geom_point(aes(colour = method))` to get one line for all points.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. Read depth along 5 chromosomes for 3 samples, to compare the samples. Facet by what, and which scales free?
+
+Facet by chromosome and colour by sample, so that the samples share a panel. Keep y fixed so that depths compare; `scales = "free_x"` is fine, because the chromosomes differ in length.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. A box plot of hours to 10× per method gets `+ ylim(0, 40)` "to focus". What happens to the boxes?
+
+`ylim()` sets scale limits: every library slower than 40 h is removed before the boxes are computed, so the medians move and a warning says rows were removed. `coord_cartesian(ylim = c(0, 40))` zooms without changing the boxes.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`, ten minutes:
+
+1. Each file: one row is… (a barcode, an hour of the run).
+2. Each required figure: the question, the mapping (x, y, colour), the geom, and what one mark is.
+3. The libraries each figure leaves out (failed, never reached 10×), and how the cumulative fraction still counts them.
+4. The number of marks you expect in each figure, to check against the plot.
+
+**Further:** Posit's [data visualisation with ggplot2 cheatsheet](https://rstudio.github.io/cheatsheets/html/data-visualization.html) draws the grammar in this style, and [From Data to Viz](https://www.data-to-viz.com/) is a decision tree from the data to the plot. These ideas return in [module 6](../06-reproducible-projects.qmd) (figures rebuilt from the data in every report), [module 8](../08-statistics-reporting.qmd) (the test with the seedlings as replicates) and the extension on [genomic visualisation](../e3-genomic-visualization.qmd) (tracks as layers on a shared axis).

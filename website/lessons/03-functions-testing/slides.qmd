@@ -289,6 +289,16 @@ Asking an assistant? Give it the small input and the full message, and ask it to
 
 Work in pairs through the [case study](case-study.qmd). At each **Predict**, write your answer before running.
 
+## The same function for each row
+
+![](figures/apply-each.svg){fig-alt="Four rows of the count matrix, each passed separately to is_expressed, giving one TRUE or FALSE per gene; the same result written as one apply call and as a for loop that fills a prepared vector." height="440"}
+
+## Test at the edges
+
+![](figures/test-boundaries.svg){fig-alt="Two number lines for the filter rule: reads per sample with the edge at 10, and samples with enough reads with the edge at 3; test inputs sit at 0, 2, 3 and 8 samples, and the case-study genes per position are 5, 2, 0, 1, 1, 3, 5, 7 and 276." height="440"}
+
+More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion
 
 - What would have happened to *gene142* with `>` in the filter?

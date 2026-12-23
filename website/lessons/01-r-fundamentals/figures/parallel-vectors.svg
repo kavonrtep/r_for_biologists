@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="800" height="280" role="img" aria-label="Parallel vectors of minutes 120 to 240 and dnaA readings with the 180-minute reading missing. The comparison dnaA > 0.2 gives FALSE, FALSE, NA, TRUE, TRUE. Indexing minutes with it returns NA, 210, 240; indexing with which() returns 210 and 240" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>Parallel vectors of minutes 120 to 240 and dnaA readings with the 180-minute reading missing. The comparison dnaA > 0.2 gives FALSE, FALSE, NA, TRUE, TRUE. Indexing minutes with it returns NA, 210, 240; indexing with which() returns 210 and 240</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Parallel vectors: a condition on one selects from the other</text>
+<text x="20" y="48" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">the dnaA mutant from 120 to 240 minutes (positions 5–9); the 180-minute reading is missing</text>
+<text x="238.0" y="74" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">5</text>
+<text x="294.0" y="74" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">6</text>
+<text x="350.0" y="74" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">7</text>
+<text x="406.0" y="74" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">8</text>
+<text x="462.0" y="74" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">9</text>
+<text x="198" y="74" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="end">position</text>
+<text x="20" y="101" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">minutes</text>
+<rect x="210" y="84" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="238.0" y="101" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">120</text>
+<rect x="266" y="84" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="294.0" y="101" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">150</text>
+<rect x="322" y="84" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="350.0" y="101" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">180</text>
+<rect x="378" y="84" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="406.0" y="101" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">210</text>
+<rect x="434" y="84" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="462.0" y="101" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">240</text>
+<text x="20" y="131" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">dnaA</text>
+<rect x="210" y="114" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="238.0" y="131" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.08</text>
+<rect x="266" y="114" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="294.0" y="131" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.13</text>
+<rect x="322" y="114" width="56" height="24" fill="white" stroke="white" stroke-width="1.5"/>
+<text x="350.0" y="131" font-size="12.5" fill="#888" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NA</text>
+<rect x="378" y="114" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="406.0" y="131" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.28</text>
+<rect x="434" y="114" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="462.0" y="131" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.39</text>
+<text x="20" y="161" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">dnaA &gt; 0.2</text>
+<rect x="210" y="144" width="56" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
+<text x="238.0" y="161" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<rect x="266" y="144" width="56" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
+<text x="294.0" y="161" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<rect x="322" y="144" width="56" height="24" fill="white" stroke="white" stroke-width="1.5"/>
+<rect x="323.5" y="145.5" width="53" height="21" fill="none" stroke="#d9822b" stroke-width="2.5"/>
+<text x="350.0" y="161" font-size="12.5" fill="#888" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NA</text>
+<rect x="378" y="144" width="56" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
+<text x="406.0" y="161" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<rect x="434" y="144" width="56" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
+<text x="462.0" y="161" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<text x="504" y="131" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">same position = same reading</text>
+<text x="504" y="161" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">unknown compared with 0.2 is unknown</text>
+<text x="20" y="215" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">minutes[dnaA &gt; 0.2]</text>
+<rect x="270" y="198" width="56" height="24" fill="white" stroke="white" stroke-width="1.5"/>
+<rect x="271.5" y="199.5" width="53" height="21" fill="none" stroke="#d9822b" stroke-width="2.5"/>
+<text x="298.0" y="215" font-size="12.5" fill="#888" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NA</text>
+<rect x="326" y="198" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="354.0" y="215" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">210</text>
+<rect x="382" y="198" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="410.0" y="215" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">240</text>
+<text x="452" y="215" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="start">an NA that is not a time</text>
+<text x="20" y="255" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">minutes[which(dnaA &gt; 0.2)]</text>
+<rect x="270" y="238" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="298.0" y="255" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">210</text>
+<rect x="326" y="238" width="56" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
+<text x="354.0" y="255" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">240</text>
+<text x="452" y="255" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">which() keeps only TRUE: positions 8, 9</text>
+</svg>

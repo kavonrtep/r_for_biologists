@@ -1,0 +1,127 @@
+---
+title: "Mental models: rules, repetition and tests"
+subtitle: "Module 3 · Mental models"
+description: "The ideas behind the code of module 3, drawn: a function as a box with a contract, one answer or one per element, the same function for each piece, tests at the edges of a rule, and debugging as a guess followed by a look."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Python, spreadsheets and shell scripts spell these ideas differently, but every analysis rule is built from them. About 20 minutes, with a pen and paper.
+
+## A function is a contract
+
+![](figures/function-contract.svg){fig-alt="The function is_expressed drawn as a box: one gene's counts and two arguments with defaults go in, a check at the door refuses text, the body counts samples with enough reads, and one TRUE or FALSE comes out; the workspace outside is not read."}
+
+A function promises: give me *this*, and I return *that*. The checks at the door refuse anything else loudly, before it can turn into a wrong answer further on.
+
+- **Decide:** what goes in, what one thing comes out, and which inputs to refuse.
+- **Watch out:** a function that reads `group` from the workspace instead of from an argument works until the workspace changes. Pass it in, as `welch_p(x, group)` does.
+
+## One answer, or one per element
+
+![](figures/one-or-many.svg){fig-alt="Gene142's eight counts through four expressions: x >= 10 gives eight TRUE or FALSE values, sum gives one number, ifelse gives eight labels, and if takes one TRUE or FALSE to choose a branch but stops with an error when given eight."}
+
+Before you use a function, know its shape: vector in, vector of the same length out (`>=`, `log2()`, `ifelse()`), or vector in, one value out (`sum()`, `mean()`, `any()`). `if` needs exactly one `TRUE` or `FALSE`, because it chooses which code runs.
+
+```{webr}
+x <- c(10, 10, 10, 4, 3, 2, 5, 1)   # gene142's eight counts
+x >= 10                             # one answer per element
+sum(x >= 10)                        # one answer
+ifelse(x >= 10, "ok", "low")        # one decision per element
+if (sum(x >= 10) >= 3) "expressed" else "dropped"   # one decision
+try(if (x >= 10) "ok")              # eight values where one is needed
+```
+
+**Predict first:** write down what each line prints before you look.
+
+## The same function for each piece
+
+![](figures/apply-each.svg){fig-alt="Four rows of the count matrix, each passed separately to is_expressed, giving one TRUE or FALSE per gene; the same result written as one apply call and as a for loop that fills a prepared vector."}
+
+Write the rule for **one** piece (one gene, one sample, one window), test it, then let `apply()`, `sapply()` or a loop run it on every piece. It is the picture on the Posit purrr cheatsheet, and the *apply* of split–apply–combine in [module 4](../04-data-wrangling/mental-models.qmd#split-apply-combine).
+
+- **Decide:** what is one piece, and what does the function return for it? One value per piece gives a vector as long as the input: 300 genes, 300 answers.
+- **Habit:** if you write a loop, create the result first and fill it by position; never grow it inside the loop.
+
+## Test at the edges
+
+![](figures/test-boundaries.svg){fig-alt="Two number lines for the filter rule: reads per sample with the edge at 10, and samples with enough reads with the edge at 3; test inputs sit at 0, 2, 3 and 8 samples, and the case-study genes per position are 5, 2, 0, 1, 1, 3, 5, 7 and 276."}
+
+A rule is a line through the possible inputs. Typical inputs, far from the line, pass with `>=` and with `>` alike, so a test there cannot fail. Put a test on each side of every edge, and one for empty input, with the answers worked out by hand.
+
+- **Watch out:** only one of the 300 genes gets a different answer from `>=` and `>`, so the wrong rule looks fine on almost the whole table. That gene, *gene142*, is one of the 12 genes down after salt.
+
+## Debugging: guess, then look
+
+![](figures/debug-loop.svg){fig-alt="A debugging loop: read the message, shrink the input, guess one cause, look inside, and either guess again or fix and add a test; beside it the four calls traceback lists for apply on a data frame, from apply down to the stop raised by the input check."}
+
+Debugging is an experiment: one guess at a time, checked by looking at a value. The message says where R stopped; the cause is often further down the stack, in what you typed.
+
+```{webr}
+is_expressed <- function(x, min_reads = 10, min_samples = 3) {
+  stopifnot(is.numeric(x))
+  sum(x >= min_reads) >= min_samples
+}
+counts_df <- data.frame(gene_id = c("gene142", "RD29A"),
+                        ctrl_1 = c(10, 36), ctrl_2 = c(10, 49), ctrl_3 = c(10, 27), ctrl_4 = c(4, 41),
+                        salt_1 = c(3, 480), salt_2 = c(2, 499), salt_3 = c(5, 304), salt_4 = c(1, 652))
+try(apply(counts_df, 1, is_expressed))   # 1. read: the check at the door refused x
+as.matrix(counts_df)[1, ]                # 2. look: what does each call receive?
+counts <- as.matrix(counts_df[, -1])     # 3. fix: numbers only, names as row names
+rownames(counts) <- counts_df$gene_id
+apply(counts, 1, is_expressed)
+```
+
+The gene names made `apply()` turn the whole table into text. **Guess first:** why would the error have been silent, and the answers wrong, without the `stopifnot()`?
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. Draw the contract of `call_variant(depth, alt_reads, min_depth = 10)`, which calls one site a variant if at least 20% of its reads carry the other base. What goes in, what comes out, what is refused?
+
+In: two counts for one site and a default. Out: one `TRUE` or `FALSE`. Refused: text, negative counts, `alt_reads` larger than `depth`. A site below `min_depth` is a decision to make: `FALSE` or `NA`?
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. One value or one per element? `mean(x)`, `log2(x + 1)`, `x > 0.6`, `length(x)`, `any(is.na(x))`. Which can go straight into `if ()`?
+
+One value: `mean()`, `length()`, `any()`. One per element: `log2()` and `x > 0.6`. Only `any(is.na(x))` is a single `TRUE` or `FALSE`; the others need a comparison or `any()`/`all()` first.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. `classify()` calls a gene "up" if p < 0.05 and the log2 change is at least 1. Which inputs test its edges?
+
+Log2 change exactly 1 with p = 0.01 (up), 0.99 with p = 0.01 (not called), 2 with p exactly 0.05 (not called), and -1 with p = 0.01 (down). These are the four tests of the case study.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. `apply(log_cpm, 1, welch_p)` stops with `Error in FUN(newX[, i], ...) : argument "group" is missing, with no default`. Which function failed, and what is the fix?
+
+`FUN` is `welch_p()`, called by `apply()` for a row. Your call gave it no `group`: pass it after the function, `apply(log_cpm, 1, welch_p, group = group)`.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`, ten minutes:
+
+1. The contract of `gc_content()` and `cpg_obs_exp()`: what goes in, what comes out, what is refused, and when the answer is `NA`.
+2. The edge inputs, with answers worked out by hand: `""`, `"AAAA"`, `"CGCG"`, and the first and last window (the last starts at 10,000 − 200 + 1 = 9,801).
+3. One piece of the scan: one 200-base window in, two numbers out, 9,801 windows in all.
+4. The result you will compute two ways, and how you will compare them.
+
+Then write each function with its tests before the scan.
+
+**Further:** Posit's cheatsheets for [base R](https://rstudio.github.io/cheatsheets/base-r.pdf) and [purrr](https://rstudio.github.io/cheatsheets/html/purrr.html) (one function applied to each element), and the [debugging chapter](https://adv-r.hadley.nz/debugging.html) of *Advanced R*. These ideas return in [module 4](../04-data-wrangling.qmd) (split–apply–combine), [module 7](../07-agentic-development.qmd) (tests written before an agent writes the code) and [module 11](../11-r-packages.qmd) (functions and their tests in a package).

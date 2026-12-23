@@ -62,7 +62,19 @@ You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the p
 [In pairs]{.part-foot}
 :::
 ::: {}
-**4 · [Assignment](02-data-structures/assignment.qmd)**
+**4 · [Mental models](02-data-structures/mental-models.qmd)**
+
+[After class]{.part-tag} [20 min]{.part-tag}
+
+[The ideas behind the code, in any language.]{.part-lead}
+
+- The structure that fits the shape
+- A smaller box, or what is inside
+- A factor: codes and levels
+- Import as a contract; every sample counted
+:::
+::: {}
+**5 · [Assignment](02-data-structures/assignment.qmd)**
 
 [After class]{.part-tag} [90 min]{.part-tag}
 
@@ -75,7 +87,7 @@ You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the p
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**5 · [Summary](02-data-structures/summary.qmd)**
+**6 · [Summary](02-data-structures/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -86,7 +98,7 @@ You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the p
 - Self-check list
 :::
 ::: {}
-**6 · [Slides](02-data-structures/slides.qmd)**
+**7 · [Slides](02-data-structures/slides.qmd)**
 
 [In class]{.part-tag}
 
@@ -103,7 +115,7 @@ You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the p
 |---|---|---|
 | **Before class** | Read the [Concepts guide](02-data-structures/concepts.qmd) and run its examples. Note one import problem you have met in your own work, or one thing that surprised you. | 60 min |
 | **In class** | Open the `02-genotyping` folder in Positron (it is already in your home); questions about module 1 (10 min). Discussion of the key ideas with the [slides](02-data-structures/slides.qmd): predict the result of wrong import settings and broken keys (30 min). Practice exercises on your own (15 min). [Case study](02-data-structures/case-study.qmd) in pairs (25 min). Discussion: what must a cleaning script report? (10 min) | 90 min |
-| **After class** | Finish the **core** [practice exercises](../exercises/data-checks.qmd) that you did not finish in class (about 15 min). Do the [assignment](02-data-structures/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](02-data-structures/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
+| **After class** | Finish the **core** [practice exercises](../exercises/data-checks.qmd) that you did not finish in class (about 15 min). Read [Mental models](02-data-structures/mental-models.qmd) with a pen and paper (about 20 min); its optional design note is a good start for the assignment. Do the [assignment](02-data-structures/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](02-data-structures/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## In Positron
 

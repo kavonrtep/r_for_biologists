@@ -1,0 +1,121 @@
+---
+title: "Mental models: names, types, lengths and selections"
+subtitle: "Module 1 · Mental models"
+description: "The ideas behind the code of module 1, drawn: names that point to values, one type per vector, the length of a result, selection by position, name and condition, and readings that bracket an event."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Python, spreadsheets and databases spell these things differently, but the pictures are the same. About 20 minutes, with a pen and paper.
+
+## A name points to a value
+
+![](figures/names-and-values.svg){fig-alt="Three names pointing to the values 6, 14 and 8; after dish_g is set to 7 its arrow moves to a new value while leaves_g still points to 8, unlike a spreadsheet formula. Below, od_fixed and od share one vector until od_fixed is changed, when it gets its own copy."}
+
+`<-` computes the right-hand side once and ties the name to the result. Nothing remembers how the value was made.
+
+- **Habit:** after any change, rerun the script from the top; never trust a value you made by hand in the console.
+- **Watch out:** in Python, `y = x` makes two names for one list, and changing `y` also changes `x`. R copies when you change one.
+
+## One vector, one type
+
+![](figures/type-ladder.svg){fig-alt="The four types as a ladder from logical through integer and double to character. Combining 1.5, TRUE and FALSE gives the doubles 1.5, 1 and 0; combining 1, a and TRUE gives three character values; sum of four logicals gives 3; as.numeric of four text values gives 0.25, NA, NA and 0.4 with a warning."}
+
+A vector holds one type, so mixing moves every value up to the most flexible type, without a message. A database column and a NumPy array also hold one type each.
+
+- **Decide:** what type should this be? Check with `typeof()` when a number behaves like text.
+- **Watch out:** going down the ladder can fail. "NAs introduced by coercion" means that some values are now missing, and every mean after it uses fewer values than you think.
+
+## How long is the result?
+
+![](figures/result-length.svg){fig-alt="Four shapes of result. Element by element: six raw readings minus a recycled blank give six corrected readings. Summary: max of six readings is one value, 0.45, and the sum of six comparisons is 2. Between neighbours: diff of six readings gives five differences. Recycling: a vector of five plus a vector of two gives five values and a warning."}
+
+Before you run a line, say how long its result will be. Most of module 4 rests on this: `mutate()` works element by element, `summarise()` gives one value per group.
+
+```{webr}
+wt_raw <- c(0.09, 0.09, 0.13, 0.21, 0.33, 0.49)
+wt <- wt_raw - 0.04
+c(length(wt), length(max(wt)), length(diff(wt)))
+sum(wt > 0.2)
+c(1, 2, 3, 4, 5) + c(1, 10)
+```
+
+**Predict first:** write the three lengths, the count and the last result down before you look.
+
+## Select by position, name or condition
+
+![](figures/select.svg){fig-alt="The vector od of five readings, with positions 1 to 5. od[c(1, 3)] keeps 0.05 and 0.17; od[-1] drops the first; od[od > 0.2] keeps the readings where the comparison is TRUE, 0.29 and 0.45; doubling_min with the name dnaA selects 50 by its name."}
+
+![](figures/parallel-vectors.svg){fig-alt="Parallel vectors of minutes 120 to 240 and dnaA readings with the 180-minute reading missing. The comparison dnaA > 0.2 gives FALSE, FALSE, NA, TRUE, TRUE. Indexing minutes with it returns NA, 210, 240; indexing with which() returns 210 and 240."}
+
+A condition is a logical vector of the same length, so a condition on one vector can select from another. Filtering rows in any tool works like this.
+
+```{webr}
+minutes <- c(120, 150, 180, 210, 240)
+dnaA <- c(0.08, 0.13, NA, 0.28, 0.39)
+dnaA > 0.2
+minutes[dnaA > 0.2]
+minutes[which(dnaA > 0.2)]
+```
+
+- **Watch out:** parallel vectors are only correct if their order matches. Check the lengths before you select.
+- **Watch out:** a missing value gives a missing selection. `which()` drops it from the code, but not from the question.
+
+## A reading brackets the event
+
+![](figures/crossing-interval.svg){fig-alt="Blank-corrected OD of the wild type and the dnaA mutant every 30 minutes with a dashed threshold at 0.2. The wild type crossed somewhere between 90 and 120 minutes; the mutant, whose 180-minute reading is missing, between 150 and 210 minutes, so it was 30 to 120 minutes later."}
+
+The code finds the first *observed* time above the threshold. The event happened somewhere since the reading before. A missing reading widens that window.
+
+- **Habit:** report the interval ("after 150 and no later than 210 minutes"), and say what an interpolated single time assumes.
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. `blank <- 0.04`, then `wt <- wt_raw - blank`, then `blank <- 0.05`. Which blank does `wt` use now?
+
+Still 0.04. `wt` was computed when its line ran; to use 0.05, run that line again, or better, rerun the script from the top.
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. `x <- c(0.25, "n.d.", 0.31)`. What type is `x`, what does `mean()` return, and how many values does the mean use after `as.numeric()`?
+
+Character, because `"n.d."` can only be text. `mean()` returns `NA` with a warning. `mean(as.numeric(x), na.rm = TRUE)` is 0.28, from 2 values, and the warning "NAs introduced by coercion" says one was lost.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. `od` has 12 readings. How long are `od - 0.04`, `mean(od)`, `od > 0.2`, `diff(od)` and `od - c(0.04, 0.05, 0.04)`?
+
+12, 1, 12, 11 and 12. The last one gives no warning, because 12 is a multiple of 3: R recycles three blanks silently, which is right only if the plate really alternates that way.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. Readings every 30 minutes from 0: `0.05, 0.09, 0.15, NA, 0.26`. What does `minutes[od > 0.2][1]` return, and when did the culture cross 0.2?
+
+`NA`: the unknown comparison at 90 minutes comes first. `which()` gives 120 minutes as the first observed time, but the culture crossed after 60 and no later than 120 minutes, because the 90-minute reading is missing.
+:::
+
+## Before the assignment
+
+Optional **design note**, as comments at the top of `scripts/curves.R`, ten minutes:
+
+1. What one position of `minutes_a` and `od_a` means, and how you check that the pairs are parallel.
+2. The rule in words, with the length and type after each step: comparison → `which()` → `[1]` → the time, and the time before it.
+3. The answer as an interval, and what it assumes (the readings are already blank-corrected).
+
+Then code one step at a time, and check each result against the note.
+
+**Further:** the [base R cheatsheet](https://rstudio.github.io/cheatsheets/base-r.pdf) from Posit lists the vector and indexing functions; the chapters [Names and values](https://adv-r.hadley.nz/names-values.html) and [Subsetting](https://adv-r.hadley.nz/subsetting.html) of *Advanced R* draw the same pictures in depth. These ideas return in [module 2](../02-data-structures.qmd) (columns of a data frame are parallel vectors with one type each), [module 3](../03-functions-testing.qmd) (functions that work element by element), [module 4](../04-data-wrangling/mental-models.qmd#every-verb-has-a-shape) (the shape of every verb) and [module 8](../08-statistics-reporting.qmd) (how precisely the data can say so).

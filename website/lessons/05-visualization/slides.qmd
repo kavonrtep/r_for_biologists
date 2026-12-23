@@ -249,6 +249,16 @@ In pairs: work through the [case study](case-study.qmd). Answer each **Predict**
 - The reviewer's zoom removes 52 nuclei. Which numbers change?
 - What must the caption say so that a reader can check your claim?
 
+## data + mapping + geom = plot
+
+![](figures/grammar.svg){fig-alt="A table of six cultures, plus a mapping of treatment to x and od600 to y, plus a geom, gives a plot: geom_point draws six points, one per row, and geom_boxplot draws two boxes, one per group." height="520"}
+
+## A summary hides the replicates
+
+![](figures/summary-layers.svg){fig-alt="The atm nuclei drawn as two mean bars with tiny error bars computed from 100 nuclei, and as every nucleus with the 8 seedling means and the mean plus or minus SE of the seedlings; the second panel is three layers with 200, 8 and 2 rows." height="460"}
+
+Name the replicate and its *n* before you draw a summary. More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion
 
 - When is a bar chart the right choice?

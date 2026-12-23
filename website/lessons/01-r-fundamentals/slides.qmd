@@ -367,6 +367,16 @@ legend("topleft", c("WT", "dnaA"),
        pch = c(1, 2), lty = 1)
 ```
 
+## How long is the result? {.smaller}
+
+![](figures/result-length.svg){fig-alt="Four shapes of result. Element by element: six raw readings minus a recycled blank give six corrected readings. Summary: max of six readings is one value, 0.45, and the sum of six comparisons is 2. Between neighbours: diff of six readings gives five differences. Recycling: a vector of five plus a vector of two gives five values and a warning." height="540"}
+
+## A missing value in a selection
+
+![](figures/parallel-vectors.svg){fig-alt="Parallel vectors of minutes 120 to 240 and dnaA readings with the 180-minute reading missing. The comparison dnaA > 0.2 gives FALSE, FALSE, NA, TRUE, TRUE. Indexing minutes with it returns NA, 210, 240; indexing with which() returns 210 and 240." height="400"}
+
+`which()` drops the `NA` from the code, not from the question. More on the [Mental models](mental-models.qmd) page.
+
 # Case study
 
 ## When does the *dnaA* mutant reach OD 0.2?

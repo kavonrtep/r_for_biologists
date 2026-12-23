@@ -302,6 +302,16 @@ In pairs, work through the [case study](case-study.qmd):
 3. Why `duplicated(reporter)` and not `duplicated(reporter$sample_id)`?
 4. What must the methods section say about cleaning?
 
+## A smaller box, or what is inside
+
+![](figures/box-or-contents.svg){fig-alt="A list called experiment with three elements, and a data frame called luc with three columns. Single brackets return a smaller list or a one-column data frame, still in its box; double brackets and the dollar sign return the number 10 or the vector of four ratios." height="480"}
+
+## Text has no types
+
+![](figures/import-contract.svg){fig-alt="Five raw lines of a semicolon file. Read with the separator, decimal mark, missing-value code and column classes stated, they give sample_id as text 001, 005, 019 and luc_ren as numbers 0.42, NA, 0.52. Read with only the separator and header, sample_id becomes the integers 1, 5, 19 and luc_ren the text 0,42, n.d., 0,52, without any error." height="440"}
+
+Import is a contract; `str()` checks it. More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion
 
 - Fold induction by ABA: Ler **10.5**, *abi1-1* **1.5**

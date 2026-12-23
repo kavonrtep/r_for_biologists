@@ -48,6 +48,8 @@ website:
                 href: exercises/growth-vectors.qmd
               - text: Case study
                 href: lessons/01-r-fundamentals/case-study.qmd
+              - text: Mental models
+                href: lessons/01-r-fundamentals/mental-models.qmd
               - text: Assignment
                 href: lessons/01-r-fundamentals/assignment.qmd
               - text: Summary
@@ -63,6 +65,8 @@ website:
                 href: exercises/data-checks.qmd
               - text: Case study
                 href: lessons/02-data-structures/case-study.qmd
+              - text: Mental models
+                href: lessons/02-data-structures/mental-models.qmd
               - text: Assignment
                 href: lessons/02-data-structures/assignment.qmd
               - text: Summary
@@ -78,6 +82,8 @@ website:
                 href: exercises/function-checks.qmd
               - text: Case study
                 href: lessons/03-functions-testing/case-study.qmd
+              - text: Mental models
+                href: lessons/03-functions-testing/mental-models.qmd
               - text: Assignment
                 href: lessons/03-functions-testing/assignment.qmd
               - text: Summary
@@ -112,6 +118,8 @@ website:
                 href: exercises/graphics-checks.qmd
               - text: Case study
                 href: lessons/05-visualization/case-study.qmd
+              - text: Mental models
+                href: lessons/05-visualization/mental-models.qmd
               - text: Assignment
                 href: lessons/05-visualization/assignment.qmd
               - text: Summary

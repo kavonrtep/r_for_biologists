@@ -4,7 +4,7 @@ subtitle: "Module 2 · Assignment"
 description: "Import two messy raw files, repair their family identifiers in code, combine them, summarise PCR genotypes in a matrix, write cleaned files and hand in with git push."
 ---
 
-In this assignment you repeat the steps of the [case study](case-study.qmd) on your own: look at the raw files, import them with the right settings, find and fix identity problems in code, combine two tables, and write cleaned results that keep every identifier intact. This time there are **two** files that must agree with each other. Allow about 1.5 hours.
+In this assignment you repeat the steps of the [case study](case-study.qmd) on your own: look at the raw files, import them with the right settings, find and fix identity problems in code, combine two tables, and write cleaned results that keep every identifier intact. This time there are **two** files that must agree with each other. Allow about 1.5 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

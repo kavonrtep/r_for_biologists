@@ -4,7 +4,7 @@ subtitle: "Module 1 · Assignment"
 description: "Apply the threshold analysis to two cultures in your assignment repository on the course server, save a figure and an interpretation, and hand in with git push."
 ---
 
-In this assignment you repeat the reasoning of the [case study](case-study.qmd) on your own, in a project on the course server. It is also your first complete working session: a project folder, a script, a saved figure, a short written interpretation, Git commits, and handing in. Allow about 1.5 hours.
+In this assignment you repeat the reasoning of the [case study](case-study.qmd) on your own, in a project on the course server. It is also your first complete working session: a project folder, a script, a saved figure, a short written interpretation, Git commits, and handing in. Allow about 1.5 hours. Before you start, you may sketch your plan as a short design note in comments at the top of `scripts/curves.R`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

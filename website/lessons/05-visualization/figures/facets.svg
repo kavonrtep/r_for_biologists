@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" width="800" height="424" role="img" aria-label="Sixteen seedling means split by genotype into two tables of eight; the same plot is drawn for each, and the panels are combined side by side with one shared y axis" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>Sixteen seedling means split by genotype into two tables of eight; the same plot is drawn for each, and the panels are combined side by side with one shared y axis</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">facet_wrap(~ genotype): split, apply the same plot, combine</text>
+<text x="20" y="56" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">16 seedling means</text>
+<rect x="20" y="64" width="66" height="18" fill="#1e4d33" stroke="white"/>
+<text x="53.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">genotype</text>
+<rect x="86" y="64" width="72" height="18" fill="#1e4d33" stroke="white"/>
+<text x="122.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">treatment</text>
+<rect x="158" y="64" width="52" height="18" fill="#1e4d33" stroke="white"/>
+<text x="184.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">γH2AX</text>
+<rect x="20" y="82" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="82" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="82" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">108</text>
+<rect x="20" y="100" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="115" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="100" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="115" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="100" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="115" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">84</text>
+<rect x="20" y="118" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="133" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="118" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="133" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="118" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="133" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">108</text>
+<rect x="20" y="136" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="136" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="136" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">97</text>
+<rect x="20" y="154" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="169" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="154" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="169" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="154" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="169" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">296</text>
+<rect x="20" y="172" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="187" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="172" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="187" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="172" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="187" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">244</text>
+<rect x="20" y="190" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="205" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="190" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="205" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="190" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="205" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">230</text>
+<rect x="20" y="208" width="66" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="53.0" y="223" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">Col-0</text>
+<rect x="86" y="208" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="122.0" y="223" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="208" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="184.0" y="223" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">264</text>
+<rect x="20" y="226" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="241" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="226" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="241" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="226" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="241" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">120</text>
+<rect x="20" y="244" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="259" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="244" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="259" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="244" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="259" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">103</text>
+<rect x="20" y="262" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="277" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="262" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="277" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="262" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="277" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">101</text>
+<rect x="20" y="280" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="295" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="280" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="295" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="158" y="280" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="295" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">92</text>
+<rect x="20" y="298" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="313" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="298" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="313" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="298" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="313" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">127</text>
+<rect x="20" y="316" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="331" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="316" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="331" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="316" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="331" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">92</text>
+<rect x="20" y="334" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="349" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="334" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="349" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="334" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="349" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">130</text>
+<rect x="20" y="352" width="66" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="53.0" y="367" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">atm</text>
+<rect x="86" y="352" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="122.0" y="367" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="158" y="352" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="184.0" y="367" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">112</text>
+<line x1="218" y1="222" x2="262" y2="222" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="240.0" y="214" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">split</text>
+<text x="272" y="58" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">Col-0</text>
+<rect x="272" y="64" width="72" height="18" fill="#1e4d33" stroke="white"/>
+<text x="308.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">treatment</text>
+<rect x="344" y="64" width="52" height="18" fill="#1e4d33" stroke="white"/>
+<text x="370.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">γH2AX</text>
+<rect x="272" y="82" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="82" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">108</text>
+<rect x="272" y="100" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="115" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="100" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="115" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">84</text>
+<rect x="272" y="118" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="133" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="118" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="133" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">108</text>
+<rect x="272" y="136" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="136" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">97</text>
+<rect x="272" y="154" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="169" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="154" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="169" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">296</text>
+<rect x="272" y="172" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="187" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="172" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="187" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">244</text>
+<rect x="272" y="190" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="205" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="190" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="205" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">230</text>
+<rect x="272" y="208" width="72" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="308.0" y="223" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="208" width="52" height="18" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="370.0" y="223" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">264</text>
+<text x="272" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">atm</text>
+<rect x="272" y="248" width="72" height="18" fill="#1e4d33" stroke="white"/>
+<text x="308.0" y="263" font-size="13" font-weight="600" fill="white" text-anchor="middle">treatment</text>
+<rect x="344" y="248" width="52" height="18" fill="#1e4d33" stroke="white"/>
+<text x="370.0" y="263" font-size="13" font-weight="600" fill="white" text-anchor="middle">γH2AX</text>
+<rect x="272" y="266" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="281" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="266" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="281" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">120</text>
+<rect x="272" y="284" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="299" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="284" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="299" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">103</text>
+<rect x="272" y="302" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="317" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="302" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="317" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">101</text>
+<rect x="272" y="320" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="335" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">mock</text>
+<rect x="344" y="320" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="335" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">92</text>
+<rect x="272" y="338" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="353" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="338" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="353" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">127</text>
+<rect x="272" y="356" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="371" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="356" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="371" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">92</text>
+<rect x="272" y="374" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="389" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="374" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="389" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">130</text>
+<rect x="272" y="392" width="72" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="308.0" y="407" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">zeocin</text>
+<rect x="344" y="392" width="52" height="18" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="370.0" y="407" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">112</text>
+<line x1="408" y1="222" x2="470" y2="222" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="439.0" y="214" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">same plot</text>
+<text x="439" y="240" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">for each</text>
+<rect x="530" y="84" width="120" height="260" fill="white" stroke="#dfe8dc"/>
+<line x1="530" y1="84" x2="530" y2="344" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="530" y1="344" x2="650" y2="344" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="526" y1="295.85185185185185" x2="530" y2="295.85185185185185" stroke="#1d2420" stroke-width="1"/>
+<text x="523" y="299.85185185185185" font-size="12" font-weight="normal" fill="#555" text-anchor="end">100</text>
+<line x1="526" y1="199.55555555555554" x2="530" y2="199.55555555555554" stroke="#1d2420" stroke-width="1"/>
+<text x="523" y="203.55555555555554" font-size="12" font-weight="normal" fill="#555" text-anchor="end">200</text>
+<line x1="526" y1="103.25925925925927" x2="530" y2="103.25925925925927" stroke="#1d2420" stroke-width="1"/>
+<text x="523" y="107.25925925925927" font-size="12" font-weight="normal" fill="#555" text-anchor="end">300</text>
+<text x="490" y="214.0" font-size="12" fill="#555" text-anchor="middle" transform="rotate(-90 490 214.0)">γH2AX (a.u.)</text>
+<rect x="530" y="62" width="120" height="22" fill="#dfe8dc"/>
+<text x="590.0" y="78" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">Col-0</text>
+<circle cx="554.5" cy="288.1" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="559.5" cy="311.3" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="564.5" cy="288.5" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="569.5" cy="299.1" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<text x="562" y="360" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">mock</text>
+<circle cx="610.5" cy="107.4" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="615.5" cy="157.5" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="620.5" cy="170.6" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="625.5" cy="138.3" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<text x="618" y="360" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">zeocin</text>
+<rect x="660" y="84" width="120" height="260" fill="white" stroke="#dfe8dc"/>
+<line x1="660" y1="84" x2="660" y2="344" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="660" y1="344" x2="780" y2="344" stroke="#1d2420" stroke-width="1.2"/>
+<rect x="660" y="62" width="120" height="22" fill="#dfe8dc"/>
+<text x="720.0" y="78" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">atm</text>
+<circle cx="684.5" cy="276.5" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="689.5" cy="293.0" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="694.5" cy="294.6" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="699.5" cy="303.5" r="3.8" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<text x="692" y="360" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">mock</text>
+<circle cx="740.5" cy="269.9" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="745.5" cy="303.9" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="750.5" cy="266.7" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="755.5" cy="284.8" r="3.8" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<text x="748" y="360" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">zeocin</text>
+<text x="500" y="388" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one shared y axis: heights compare</text>
+<text x="500" y="406" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">across panels</text>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 404" width="780" height="404" role="img" aria-label="A table of six cultures, plus a mapping of treatment to x and od600 to y, plus a geom, gives a plot: geom_point draws six points, one per row, and geom_boxplot draws two boxes, one per group" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>A table of six cultures, plus a mapping of treatment to x and od600 to y, plus a geom, gives a plot: geom_point draws six points, one per row, and geom_boxplot draws two boxes, one per group</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">data + mapping + geom = plot</text>
+<text x="20" y="60" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">data</text>
+<rect x="20" y="70" width="56" height="22" fill="#1e4d33" stroke="white"/>
+<text x="48.0" y="85" font-size="13" font-weight="600" fill="white" text-anchor="middle">culture</text>
+<rect x="76" y="70" width="76" height="22" fill="#1e4d33" stroke="white"/>
+<text x="114.0" y="85" font-size="13" font-weight="600" fill="white" text-anchor="middle">treatment</text>
+<rect x="152" y="70" width="52" height="22" fill="#1e4d33" stroke="white"/>
+<text x="178.0" y="85" font-size="13" font-weight="600" fill="white" text-anchor="middle">od600</text>
+<rect x="20" y="92" width="56" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="48.0" y="107" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">C1</text>
+<rect x="76" y="92" width="76" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="114.0" y="107" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
+<rect x="152" y="92" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="178.0" y="107" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">5.6</text>
+<rect x="20" y="114" width="56" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="48.0" y="129" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">C2</text>
+<rect x="76" y="114" width="76" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="114.0" y="129" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
+<rect x="152" y="114" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="178.0" y="129" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">6.1</text>
+<rect x="20" y="136" width="56" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="48.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">C3</text>
+<rect x="76" y="136" width="76" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="114.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
+<rect x="152" y="136" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="178.0" y="151" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">5.4</text>
+<rect x="20" y="158" width="56" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="48.0" y="173" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">C4</text>
+<rect x="76" y="158" width="76" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="114.0" y="173" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">MMS</text>
+<rect x="152" y="158" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="178.0" y="173" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">2.7</text>
+<rect x="20" y="180" width="56" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="48.0" y="195" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">C5</text>
+<rect x="76" y="180" width="76" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="114.0" y="195" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">MMS</text>
+<rect x="152" y="180" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="178.0" y="195" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">3.2</text>
+<rect x="20" y="202" width="56" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="48.0" y="217" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">C6</text>
+<rect x="76" y="202" width="76" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="114.0" y="217" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">MMS</text>
+<rect x="152" y="202" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="178.0" y="217" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">2.9</text>
+<text x="20" y="244" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one row = one culture</text>
+<text x="212" y="160" font-size="26" font-weight="600" fill="#2f6b48" text-anchor="middle">+</text>
+<rect x="232" y="72" width="168" height="70" rx="8" fill="#eef3ec" stroke="#dfe8dc" stroke-width="1.5"/>
+<text x="242" y="90" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">mapping</text>
+<text x="242" y="112" font-size="12.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">x = treatment</text>
+<text x="242" y="130" font-size="12.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">y = od600</text>
+<text x="418" y="114" font-size="26" font-weight="600" fill="#2f6b48" text-anchor="middle">+</text>
+<rect x="438" y="72" width="130" height="70" rx="8" fill="#eef3ec" stroke="#dfe8dc" stroke-width="1.5"/>
+<text x="448" y="90" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">geom</text>
+<text x="448" y="130" font-size="12.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_point()</text>
+<circle cx="534.0" cy="86.0" r="3.5" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="544.0" cy="96.0" r="3.5" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="552.0" cy="84.0" r="3.5" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<text x="588" y="114" font-size="26" font-weight="600" fill="#2f6b48" text-anchor="middle">=</text>
+<rect x="632" y="56" width="130" height="92" fill="white" stroke="#dfe8dc"/>
+<line x1="632" y1="56" x2="632" y2="148" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="632" y1="148" x2="762" y2="148" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="628" y1="148.0" x2="632" y2="148.0" stroke="#1d2420" stroke-width="1"/>
+<text x="625" y="152.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">2</text>
+<line x1="628" y1="111.19999999999999" x2="632" y2="111.19999999999999" stroke="#1d2420" stroke-width="1"/>
+<text x="625" y="115.19999999999999" font-size="12" font-weight="normal" fill="#555" text-anchor="end">4</text>
+<line x1="628" y1="74.39999999999999" x2="632" y2="74.39999999999999" stroke="#1d2420" stroke-width="1"/>
+<text x="625" y="78.39999999999999" font-size="12" font-weight="normal" fill="#555" text-anchor="end">6</text>
+<text x="670" y="164" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">control</text>
+<text x="726" y="164" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">MMS</text>
+<circle cx="664.0" cy="81.8" r="4" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="670.0" cy="72.6" r="4" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="676.0" cy="85.4" r="4" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="720.0" cy="135.1" r="4" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="726.0" cy="125.9" r="4" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<circle cx="732.0" cy="131.4" r="4" fill="#2f6b48" stroke="none" stroke-width="1.2" opacity="1.0"/>
+<text x="232" y="164" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">6 rows → 6 points: one mark per row</text>
+<rect x="232" y="222" width="168" height="70" rx="8" fill="#eef3ec" stroke="#dfe8dc" stroke-width="1.5"/>
+<text x="242" y="240" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">mapping</text>
+<text x="242" y="262" font-size="12.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">x = treatment</text>
+<text x="242" y="280" font-size="12.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">y = od600</text>
+<text x="418" y="264" font-size="26" font-weight="600" fill="#2f6b48" text-anchor="middle">+</text>
+<rect x="438" y="222" width="130" height="70" rx="8" fill="#eef3ec" stroke="#dfe8dc" stroke-width="1.5"/>
+<text x="448" y="240" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">geom</text>
+<text x="448" y="280" font-size="12.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_boxplot()</text>
+<line x1="542" y1="228" x2="542" y2="256" stroke="#1d2420" stroke-width="1.2"/>
+<rect x="532" y="234" width="20" height="14" fill="white" stroke="#1d2420"/>
+<line x1="532" y1="241" x2="552" y2="241" stroke="#1d2420" stroke-width="2"/>
+<text x="588" y="264" font-size="26" font-weight="600" fill="#2f6b48" text-anchor="middle">=</text>
+<rect x="632" y="206" width="130" height="92" fill="white" stroke="#dfe8dc"/>
+<line x1="632" y1="206" x2="632" y2="298" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="632" y1="298" x2="762" y2="298" stroke="#1d2420" stroke-width="1.2"/>
+<line x1="628" y1="298.0" x2="632" y2="298.0" stroke="#1d2420" stroke-width="1"/>
+<text x="625" y="302.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">2</text>
+<line x1="628" y1="261.2" x2="632" y2="261.2" stroke="#1d2420" stroke-width="1"/>
+<text x="625" y="265.2" font-size="12" font-weight="normal" fill="#555" text-anchor="end">4</text>
+<line x1="628" y1="224.39999999999998" x2="632" y2="224.39999999999998" stroke="#1d2420" stroke-width="1"/>
+<text x="625" y="228.39999999999998" font-size="12" font-weight="normal" fill="#555" text-anchor="end">6</text>
+<text x="670" y="314" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">control</text>
+<text x="726" y="314" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">MMS</text>
+<line x1="670" y1="222.56" x2="670" y2="227.16000000000003" stroke="#1d2420" stroke-width="1.4"/>
+<line x1="670" y1="233.60000000000002" x2="670" y2="235.44" stroke="#1d2420" stroke-width="1.4"/>
+<rect x="653.0" y="227.16000000000003" width="34" height="6.439999999999998" fill="white" stroke="#1d2420" stroke-width="1.4"/>
+<line x1="653.0" y1="231.76" x2="687.0" y2="231.76" stroke="#1d2420" stroke-width="2.6"/>
+<line x1="726" y1="275.92" x2="726" y2="278.68" stroke="#1d2420" stroke-width="1.4"/>
+<line x1="726" y1="283.28000000000003" x2="726" y2="285.12" stroke="#1d2420" stroke-width="1.4"/>
+<rect x="709.0" y="278.68" width="34" height="4.600000000000023" fill="white" stroke="#1d2420" stroke-width="1.4"/>
+<line x1="709.0" y1="281.44" x2="743.0" y2="281.44" stroke="#1d2420" stroke-width="2.6"/>
+<text x="232" y="314" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">6 rows → 2 boxes: one mark per group</text>
+<text x="232" y="360" font-size="13" font-weight="normal" fill="#555" text-anchor="start">Other channels a column can be mapped to:</text>
+<rect x="232" y="370" width="60.400000000000006" height="20" rx="4" fill="#dfe8dc"/>
+<text x="262.2" y="384" font-size="12" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">colour</text>
+<rect x="300.4" y="370" width="53.0" height="20" rx="4" fill="#dfe8dc"/>
+<text x="326.9" y="384" font-size="12" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">shape</text>
+<rect x="361.4" y="370" width="45.6" height="20" rx="4" fill="#dfe8dc"/>
+<text x="384.2" y="384" font-size="12" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">size</text>
+<rect x="415.0" y="370" width="53.0" height="20" rx="4" fill="#dfe8dc"/>
+<text x="441.5" y="384" font-size="12" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">alpha</text>
+<rect x="476.0" y="370" width="53.0" height="20" rx="4" fill="#dfe8dc"/>
+<text x="502.5" y="384" font-size="12" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">group</text>
+<rect x="537.0" y="370" width="53.0" height="20" rx="4" fill="#dfe8dc"/>
+<text x="563.5" y="384" font-size="12" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">facet</text>
+</svg>

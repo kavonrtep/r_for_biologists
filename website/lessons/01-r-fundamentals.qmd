@@ -62,7 +62,19 @@ You need no previous programming experience. You can do the Concepts guide, the 
 [In pairs]{.part-foot}
 :::
 ::: {}
-**4 · [Assignment](01-r-fundamentals/assignment.qmd)**
+**4 · [Mental models](01-r-fundamentals/mental-models.qmd)**
+
+[After class]{.part-tag} [20 min]{.part-tag}
+
+[The ideas behind the code, in any language.]{.part-lead}
+
+- Names point to values
+- One type per vector
+- How long a result is
+- Selections and missing readings
+:::
+::: {}
+**5 · [Assignment](01-r-fundamentals/assignment.qmd)**
 
 [After class]{.part-tag} [90 min]{.part-tag}
 
@@ -74,7 +86,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**5 · [Summary](01-r-fundamentals/summary.qmd)**
+**6 · [Summary](01-r-fundamentals/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -85,7 +97,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 - Further reading
 :::
 ::: {}
-**6 · [Slides](01-r-fundamentals/slides.qmd)**
+**7 · [Slides](01-r-fundamentals/slides.qmd)**
 
 [In class]{.part-tag}
 
@@ -103,7 +115,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 | **Once, before the course** | Setup, not part of the study time: if you have received your server key, [set up the connection](../setup/index.qmd#connect). [Register for the course AI service](../setup/index.qmd#ai-service) now, because approval takes several days; you need it for tutor-mode tasks and from module 7. A [GitHub account](../setup/index.qmd#github) is needed only from module 6. | about 30 min |
 | **Before class** | Read the [Concepts guide](01-r-fundamentals/concepts.qmd) and run its examples. Write down anything that surprised you. | 60 min |
 | **In class** | Connect to the server and open the assignment folder `01-growth` in Positron (15 min). Discussion of the key ideas with the [slides](01-r-fundamentals/slides.qmd): predict and debug short examples (25 min). First practice exercises on your own (15 min). [Case study](01-r-fundamentals/case-study.qmd) in pairs (25 min). Discussion: why is a crossing an interval, and what does the missing reading change? (10 min) | 90 min |
-| **After class** | Finish the **core** [practice exercises](../exercises/growth-vectors.qmd) that you did not finish in class (about 15 min). Do the [assignment](01-r-fundamentals/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](01-r-fundamentals/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
+| **After class** | Finish the **core** [practice exercises](../exercises/growth-vectors.qmd) that you did not finish in class (about 15 min). Read [Mental models](01-r-fundamentals/mental-models.qmd) with a pen and paper (about 20 min); its optional design note is a good start for the assignment. Do the [assignment](01-r-fundamentals/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](01-r-fundamentals/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 
 ## In Positron
 

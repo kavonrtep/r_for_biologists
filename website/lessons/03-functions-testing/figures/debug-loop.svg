@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 322" width="800" height="322" role="img" aria-label="A debugging loop: read the message, shrink the input, guess one cause, look inside, and either guess again or fix and add a test; beside it the four calls traceback lists for apply on a data frame, from apply down to the stop raised by the input check" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>A debugging loop: read the message, shrink the input, guess one cause, look inside, and either guess again or fix and add a test; beside it the four calls traceback lists for apply on a data frame, from apply down to the stop raised by the input check</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Debugging: a guess, then a look</text>
+<rect x="20" y="56" width="150" height="40" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="95.0" y="81" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="middle">Read the message</text>
+<rect x="20" y="126" width="150" height="40" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="95.0" y="151" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="middle">Shrink the input</text>
+<rect x="20" y="196" width="150" height="40" rx="8" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="95.0" y="221" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="middle">Guess one cause</text>
+<rect x="200" y="196" width="150" height="40" rx="8" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="275.0" y="221" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="middle">Look inside</text>
+<rect x="200" y="56" width="150" height="40" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="275.0" y="81" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="middle">Fix, add a test</text>
+<line x1="95" y1="96" x2="95" y2="124" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="95" y1="166" x2="95" y2="194" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="170" y1="210" x2="198" y2="210" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M 215 238 C 215 290, 95 290, 95 240" fill="none" stroke="#d9822b" stroke-width="2" marker-end="url(#arr)"/>
+<text x="155" y="302" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">wrong: a new guess</text>
+<line x1="275" y1="194" x2="275" y2="98" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="282" y="150" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start">right</text>
+<text x="238" y="256" font-size="12" fill="#555" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">print(), browser()</text>
+<text x="380" y="56" font-size="13" font-weight="600" fill="#555" text-anchor="start">traceback(): the calls that led to the error</text>
+<rect x="380" y="68" width="400" height="42" rx="6" fill="#fdebd6" stroke="#dfe8dc"/>
+<text x="394" y="95" font-size="14" font-weight="600" fill="#555" text-anchor="start">4</text>
+<text x="416" y="87" font-size="12.5" fill="#d9822b" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">stop(...)</text>
+<text x="416" y="104" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">the error is raised here</text>
+<rect x="380" y="118" width="400" height="42" rx="6" fill="white" stroke="#dfe8dc"/>
+<text x="394" y="145" font-size="14" font-weight="600" fill="#555" text-anchor="start">3</text>
+<text x="416" y="137" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">stopifnot(is.numeric(x))</text>
+<text x="416" y="154" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">the check at the door</text>
+<rect x="380" y="168" width="400" height="42" rx="6" fill="white" stroke="#dfe8dc"/>
+<text x="394" y="195" font-size="14" font-weight="600" fill="#555" text-anchor="start">2</text>
+<text x="416" y="187" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FUN(newX[, i], ...)</text>
+<text x="416" y="204" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">is_expressed, called by apply</text>
+<rect x="380" y="218" width="400" height="42" rx="6" fill="white" stroke="#dfe8dc"/>
+<text x="394" y="245" font-size="14" font-weight="600" fill="#555" text-anchor="start">1</text>
+<text x="416" y="237" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">apply(counts_df, 1, is_expressed)</text>
+<text x="416" y="254" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">what you typed</text>
+<text x="380" y="290" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">Read from the bottom: your call, then deeper.</text>
+<text x="380" y="308" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">The cause is often in your call, not where it stopped.</text>
+</svg>

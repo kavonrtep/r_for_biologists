@@ -5,6 +5,42 @@ description: "Every module's ideas behind the code in one place: the question ea
 
 Each module ends with a Mental models page: the ideas behind its code, drawn, which hold in any language or tool. This page collects them, so that you can see how they connect and find one again quickly. Each idea links to its schematic.
 
+## Module 1 · R, objects and vectors
+
+![](../lessons/01-r-fundamentals/figures/result-length.svg){fig-alt="Element-by-element, summary, between-neighbours and recycling operations drawn as input and output vectors."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [A name points to a value](../lessons/01-r-fundamentals/mental-models.qmd#a-name-points-to-a-value) | When was this value computed, and which name points to it? |
+| [One vector, one type](../lessons/01-r-fundamentals/mental-models.qmd#one-vector-one-type) | What type did this become, and did anything become NA? |
+| [How long is the result?](../lessons/01-r-fundamentals/mental-models.qmd#how-long-is-the-result) | One value out, one per element, or one fewer? |
+| [Select by position, name or condition](../lessons/01-r-fundamentals/mental-models.qmd#select-by-position-name-or-condition) | Which elements, and what happens at an NA? |
+| [A reading brackets the event](../lessons/01-r-fundamentals/mental-models.qmd#a-reading-brackets-the-event) | What did I observe, and what lies between readings? |
+
+## Module 2 · Data structures and import
+
+![](../lessons/02-data-structures/figures/box-or-contents.svg){fig-alt="Single brackets return a smaller list or data frame; double brackets return what is inside."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [Shape decides the structure](../lessons/02-data-structures/mental-models.qmd#shape-decides-the-structure) | One type throughout? Rows and columns? |
+| [A smaller box, or what is inside](../lessons/02-data-structures/mental-models.qmd#a-smaller-box-or-what-is-inside) | Do I want a smaller container, or one element out of it? |
+| [A factor is codes plus a level table](../lessons/02-data-structures/mental-models.qmd#a-factor-is-codes-plus-a-level-table) | Which level is first, and am I looking at codes or labels? |
+| [Text has no types](../lessons/02-data-structures/mental-models.qmd#text-has-no-types) | What must each column become, and does str() agree? |
+| [Every sample accounted for](../lessons/02-data-structures/mental-models.qmd#every-sample-accounted-for) | Do the keys match exactly, both ways, and what is the n behind each mean? |
+
+## Module 3 · Functions, iteration and testing
+
+![](../lessons/03-functions-testing/figures/apply-each.svg){fig-alt="The same function applied to each row of a count table, giving one answer per gene."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [A function is a contract](../lessons/03-functions-testing/mental-models.qmd#a-function-is-a-contract) | What goes in, what single thing comes out, what is refused? |
+| [One answer, or one per element](../lessons/03-functions-testing/mental-models.qmd#one-answer-or-one-per-element) | One value or one per element, and can it go into if ()? |
+| [The same function for each piece](../lessons/03-functions-testing/mental-models.qmd#the-same-function-for-each-piece) | What is one piece, and what does the function return for it? |
+| [Test at the edges](../lessons/03-functions-testing/mental-models.qmd#test-at-the-edges) | Where does the rule change its answer, and is there a test on each side? |
+| [Debugging: guess, then look](../lessons/03-functions-testing/mental-models.qmd#debugging-guess-then-look) | Which single guess do I check next, and how deep in the call stack is the cause? |
+
 ## Module 4 · Tidy data
 
 ![](../lessons/04-data-wrangling/figures/verbs.svg){fig-alt="Eight dplyr and tidyr verbs drawn as an input grid and an output grid."}
@@ -15,6 +51,18 @@ Each module ends with a Mental models page: the ideas behind its code, drawn, wh
 | [Every verb has a shape](../lessons/04-data-wrangling/mental-models.qmd#every-verb-has-a-shape) | How many rows and columns should come out of this step? |
 | [Split, apply, combine](../lessons/04-data-wrangling/mental-models.qmd#split-apply-combine) | Which groups, which calculation, collapse or keep? |
 | [Joins: the keys decide the rows](../lessons/04-data-wrangling/mental-models.qmd#joins-the-keys-decide-the-rows) | One-to-one, many-to-one, or a mistake? |
+
+## Module 5 · Scientific graphics
+
+![](../lessons/05-visualization/figures/grammar.svg){fig-alt="Data, mapping and geom combine into a plot; one mark per row or one per group."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [A plot is data, mapping and geom](../lessons/05-visualization/mental-models.qmd#a-plot-is-data-mapping-and-geom) | What is one mark, and how many should there be? |
+| [The question chooses the plot](../lessons/05-visualization/mental-models.qmd#the-question-chooses-the-plot) | What is the question, and what does one row hold? |
+| [Facets: split, apply, combine](../lessons/05-visualization/mental-models.qmd#facets-split-apply-combine) | Which variable splits the panels, and do they share an axis? |
+| [A summary hides the replicates](../lessons/05-visualization/mental-models.qmd#a-summary-hides-the-replicates) | What is the replicate, and what is its n? |
+| [Limits remove, coordinates zoom](../lessons/05-visualization/mental-models.qmd#limits-remove-coordinates-zoom) | Does this zoom filter the data before the statistics? |
 
 ## Module 10 · Genomic intervals
 
@@ -30,6 +78,8 @@ Each module ends with a Mental models page: the ideas behind its code, drawn, wh
 
 ## Ideas that recur
 
-- **Shape before code:** predict rows and columns (module 4), and intervals in and out (module 10), before running anything; a check is a prediction written as code.
+- **Shape before code:** how long a result is (module 1), how many rows and columns (module 4), how many intervals (module 10): predict it before running anything; a check is a prediction written as code.
+- **The same thing for each piece:** apply over rows (module 3), split–apply–combine (module 4), facets (module 5).
+- **Keys and the n behind every number:** sample identifiers (module 2), joins (module 4), replicates in plots (module 5) and in tests (module 8).
 - **Joins everywhere:** equal keys in module 4, overlapping positions in module 10. Both times: say the relationship, then count.
 - **Of what, compared with what:** a count needs a subject and a baseline (modules 4, 8 and 10).

@@ -4,7 +4,7 @@ subtitle: "Module 5 · Assignment"
 description: "Plot how quickly nanopore libraries from four DNA extraction methods reached 10× coverage with base graphics and ggplot2, include the libraries that never reached it, show the active pores on a time axis, and combine three panels into one figure saved at journal size."
 ---
 
-In the [case study](case-study.qmd) you replaced a misleading bar chart with a figure that shows every nucleus, every seedling and the honest error bars. In this assignment you make a complete figure for a small methods paper from two raw tables: how quickly the libraries of four DNA extraction methods reached 10× coverage in one nanopore run, how that relates to their read length, how many libraries never reached it, and how the flow cell behaved. Allow about 2 hours.
+In the [case study](case-study.qmd) you replaced a misleading bar chart with a figure that shows every nucleus, every seedling and the honest error bars. In this assignment you make a complete figure for a small methods paper from two raw tables: how quickly the libraries of four DNA extraction methods reached 10× coverage in one nanopore run, how that relates to their read length, how many libraries never reached it, and how the flow cell behaved. Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

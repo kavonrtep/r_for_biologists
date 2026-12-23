@@ -1,0 +1,123 @@
+---
+title: "Mental models: shapes, boxes and identities"
+subtitle: "Module 2 · Mental models"
+description: "The ideas behind the code of module 2, drawn: the structure that fits the data's shape, a smaller box or what is inside it, a factor as codes plus levels, text that has no types until import, and every sample accounted for."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Python, spreadsheets and databases have the same structures and the same import problems under other names. About 20 minutes, with a pen and paper.
+
+## Shape decides the structure
+
+![](figures/structures.svg){fig-alt="Four structures drawn as cells: a vector is one column of one colour, a matrix a grid of one colour, a list a box holding a text, a vector, a number and a small matrix, and a data frame a dashed list box holding columns of different colours and the same length."}
+
+Ask two questions of any data: **does every value have the same type, and are there rows and columns?** A data frame is a list whose elements are columns of equal length, so list tools and matrix tools both work on it.
+
+- **Decide:** a count table of genes × samples is a matrix; the sample sheet beside it is a data frame; both together, with the run date, are a list.
+
+## A smaller box, or what is inside
+
+![](figures/box-or-contents.svg){fig-alt="A list called experiment with three elements, and a data frame called luc with three columns. Single brackets return a smaller list or a one-column data frame, still in its box; double brackets and the dollar sign return the number 10 or the vector of four ratios."}
+
+`[` keeps the container and returns a smaller one; `[[` and `$` open it and return one element. pandas draws the same line: `df[["a"]]` is a one-column table, `df["a"]` the column.
+
+- **Watch out:** a box looks almost like its contents when printed. Arithmetic on it fails (`non-numeric argument to binary operator`), and `mean()` returns `NA` with a warning. `str()` tells you which one you have.
+
+## A factor is codes plus a level table
+
+![](figures/factor-codes.svg){fig-alt="Five treatment labels stored as a factor: by default the codes are 2 1 1 2 1 with ABA as level 1; with levels set to control and ABA the codes are 1 2 2 1 2 with control as level 1. Below, as.numeric on a factor of temperatures gives the codes 1 2 3 2, and converting to text first gives 30 37 42 37."}
+
+The labels you see are looked up in a table; the vector itself holds integers. The first level is the reference for every model and the first group in every plot.
+
+- **Habit:** set `levels =` whenever the order means something. The default is alphabetical, and alphabetical depends on the computer.
+
+Look inside both kinds of container:
+
+```{webr}
+experiment <- list(name = "ABA induction, preparation 3", aba_uM = 10)
+str(experiment["aba_uM"])     # a smaller box: a list of one
+str(experiment[["aba_uM"]])   # what is inside: a number
+
+treatment <- factor(c("control", "ABA", "ABA", "control", "ABA"),
+                    levels = c("control", "ABA"))
+as.integer(treatment)         # the codes R stores
+levels(treatment)             # the table they point into
+```
+
+## Text has no types
+
+![](figures/import-contract.svg){fig-alt="Five raw lines of a semicolon file. Read with the separator, decimal mark, missing-value code and column classes stated, they give sample_id as text 001, 005, 019 and luc_ren as numbers 0.42, NA, 0.52. Read with only the separator and header, sample_id becomes the integers 1, 5, 19 and luc_ren the text 0,42, n.d., 0,52, without any error."}
+
+A file holds characters. Import is a contract: you state what each column must become, and `str()` confirms it. Identifiers such as `001` must stay text even though they look like numbers.
+
+![](figures/round-trip.svg){fig-alt="A table in R with sample_id as text and genotype as a factor is written with write.csv; the file holds only values; read back with read.csv, sample_id becomes integer and genotype plain text. Saved with saveRDS and read with readRDS, the table is identical."}
+
+```{webr}
+raw <- c("# n.d. = not determined", "sample_id;genotype;luc_ren",
+         "001;Ler;0,42", "005;Ler;n.d.", "019;abi1-1;0,52")
+str(read.table(text = raw, sep = ";", header = TRUE))
+str(read.table(text = raw, sep = ";", header = TRUE, dec = ",",
+               na.strings = "n.d.", colClasses = c(sample_id = "character")))
+```
+
+**Predict first:** write down the type of each column in both calls before you look.
+
+## Every sample accounted for
+
+![](figures/accounted-for.svg){fig-alt="Left: a sample sheet 001 to 005 and measured IDs 001, 002, a padded 005 and 4; two match, the padded one matches only after trimming, 4 lost its zeros, and 003 and 004 have no measurement; setdiff in both directions lists different samples. Right: six ratios with one NA; multiplying keeps the NA in place, mean returns NA, and mean with na.rm gives 0.402 from 5 values."}
+
+A key matches character by character: `" 005"`, `"5"` and `"005"` are three different samples to R. A missing value spreads through every calculation until you decide what to do with it.
+
+- **Habit:** count before and after. The case study's file had 25 data rows where the design predicted 24, and the extra row was the duplicate. Say how many samples you expect, and report the *n* behind every mean.
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. A qPCR run gives Cq values for 4 genes in 6 samples, a sample sheet (sample, genotype, RNA concentration), the run date and the instrument. Which structure for each, and for the whole run?
+
+The Cq values: a matrix, 4 × 6, all numbers. The sample sheet: a data frame, one row per sample, a different type per column. The whole run, with date and instrument: a list holding both.
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. `res <- t.test(...)`, then `round(res["p.value"], 3)` stops with `non-numeric argument to mathematical function`. Why?
+
+`res` is a list, and single brackets returned a smaller list holding the p-value. `res[["p.value"]]` or `res$p.value` returns the number itself.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. Your plot shows `mut` before `WT`, and the model reports `WT` as a difference from `mut`. On a colleague's computer the same code shows `WT` first. What is going on, and what one line fixes both?
+
+The levels were sorted by default, and the sort order depends on the locale: R on the course server puts `mut` first, R in the browser puts capitals first. `factor(genotype, levels = c("WT", "mut"))` makes `WT` the reference everywhere.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. The sample sheet names samples `S01` to `S12`; the count file names them `S1` to `S12`. How many samples does `setdiff(sheet, counts)` report, and what does `setdiff(counts, sheet)` add?
+
+Nine, `S01` to `S09`; only `S10` to `S12` match. The other direction adds `S1` to `S9`, the same nine under their unpadded names. Rebuild one side with `sprintf("S%02d", ...)`, then check with `setequal()`.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`, ten minutes:
+
+1. Each raw file: separator, header, lines to skip, how missing values are written, and the columns that must stay text.
+2. The key: what a family identifier must look like, how many you expect in each file, and the three checks that prove it (duplicates, `setdiff()` both ways, `nchar()`).
+3. The structure of each object: the two imported tables, `allele` as a factor with its levels in order, and the final matrix with its rows and columns named.
+
+Then write each check as `stopifnot()` as soon as its step works.
+
+**Further:** Posit's cheatsheets for [data import with readr](https://rstudio.github.io/cheatsheets/html/data-import.html) and [factors with forcats](https://rstudio.github.io/cheatsheets/html/factors.html) draw these ideas in the same style. Lists return in [module 3](../03-functions-testing/concepts.qmd#the-apply-family-one-function-for-each-element) (one function applied to each element), keys in [module 4](../04-data-wrangling/mental-models.qmd#joins-the-keys-decide-the-rows) (joins) and the reference level in [module 8](../08-statistics-reporting.qmd) (models).
