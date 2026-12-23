@@ -6,23 +6,10 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).parent))
-from mental_models_04 import svg, text, arrow, LEAF, LEAF2, SAGE, SAGE2, MARI, INK, GROUP  # noqa: E402  (the module 4 script draws only when run)
+from svgkit import svg, text, arrow, rect, line, GREY, LEAF, LEAF2, SAGE, SAGE2, MARI, INK, GROUP  # noqa: E402
 
 OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
-GREY = "#555"
-
-
-def rect(x, y, w, h, fill, stroke=None, extra=""):
-    s = f' stroke="{stroke}"' if stroke else ""
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"{s}{extra}/>'
-
-
-def line(x1, y1, x2, y2, colour=INK, width=1.5, dash=""):
-    d = f' stroke-dasharray="{dash}"' if dash else ""
-    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{colour}" stroke-width="{width}"{d}/>'
-
-
 # 1. Bases and boundaries
 b = [text(20, 28, "Count the bases, or count the boundaries", 17, "600", LEAF)]
 x0, cw, y = 80, 64, 80

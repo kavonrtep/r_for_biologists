@@ -5,6 +5,7 @@ title: Reference
 For common checks, open the guide for the work you are doing.
 
 - [Glossary](glossary.qmd) defines the terms used across the course.
+- [Mental models across the course](mental-models.qmd) collects the ideas behind the code from every module, each with its schematic.
 
 - [Read, debug, and rerun R code](r-workflow.qmd) covers object types, R help, boundary tests, and clean-session runs.
 - [Ask for help and verify changes](review-assistance.qmd) shows the four assistance modes and how to review a proposed edit.

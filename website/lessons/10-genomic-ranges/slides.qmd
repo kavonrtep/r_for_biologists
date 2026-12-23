@@ -269,6 +269,16 @@ Five of 536 promoter windows leave their chromosome.
 5. **Pairs** or **features** — which did you count?
 6. A fraction **of what**?
 
+## Each interval, or the whole set
+
+![](figures/two-families.svg){fig-alt="Four peaks transformed by shift, resize and flank, which keep four intervals, and by reduce, gaps and disjoin, which return a different number of intervals." height="500"}
+
+## One overlap, three counts
+
+![](figures/overlap-join.svg){fig-alt="Three promoters and five peaks with dashed lines at each overlap: five pairs, four of five peaks touching a promoter, and three of three promoters with a peak." height="400"}
+
+Write the sentence first, then count its subject. More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion
 
 A colleague reports "83% of our peaks are in promoters" using a 5 kb upstream window and a pipeline that ignores strand.

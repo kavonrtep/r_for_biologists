@@ -261,6 +261,16 @@ for (p in sort(unique(tidy$pos))) {
 
 Three accession codes that do not match, a SNP listed twice, failed and heterozygous calls. Work in pairs through the [case study](case-study.qmd).
 
+## Every verb has a shape {.smaller}
+
+![](figures/verbs.svg){fig-alt="Eight dplyr and tidyr verbs drawn as an input grid and an output grid: select keeps columns, filter keeps rows, arrange reorders rows, mutate adds a column, summarise gives one row or one row per group, and the two pivots move columns into rows and back." height="560"}
+
+## Joins: the keys decide the rows
+
+![](figures/joins.svg){fig-alt="Two tables x and y with keys A, B, C and A, B, D, and the results of left, inner, full, semi and anti joins drawn as grids, with NA where a key has no partner." height="430"}
+
+Say the relationship before you join. More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion
 
 - The duplicated SNP row changed no mean. Why fix it?

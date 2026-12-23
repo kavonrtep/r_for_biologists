@@ -1,0 +1,35 @@
+---
+title: "Mental models across the course"
+description: "Every module's ideas behind the code in one place: the question each idea makes you ask, and a link to its schematic."
+---
+
+Each module ends with a Mental models page: the ideas behind its code, drawn, which hold in any language or tool. This page collects them, so that you can see how they connect and find one again quickly. Each idea links to its schematic.
+
+## Module 4 · Tidy data
+
+![](../lessons/04-data-wrangling/figures/verbs.svg){fig-alt="Eight dplyr and tidyr verbs drawn as an input grid and an output grid."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [One row is one what?](../lessons/04-data-wrangling/mental-models.qmd#one-row-is-one-what) | What does a row represent, and which columns identify it? |
+| [Every verb has a shape](../lessons/04-data-wrangling/mental-models.qmd#every-verb-has-a-shape) | How many rows and columns should come out of this step? |
+| [Split, apply, combine](../lessons/04-data-wrangling/mental-models.qmd#split-apply-combine) | Which groups, which calculation, collapse or keep? |
+| [Joins: the keys decide the rows](../lessons/04-data-wrangling/mental-models.qmd#joins-the-keys-decide-the-rows) | One-to-one, many-to-one, or a mistake? |
+
+## Module 10 · Genomic intervals
+
+![](../lessons/10-genomic-ranges/figures/two-families.svg){fig-alt="Four peaks transformed by operations that keep one interval per input and by operations that return a new set."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [Bases and boundaries](../lessons/10-genomic-ranges/mental-models.qmd#bases-and-boundaries) | Do these numbers count bases, or the gaps between them? |
+| [Each interval, or the whole set](../lessons/10-genomic-ranges/mental-models.qmd#each-interval-or-the-whole-set) | Should as many intervals come out as went in? |
+| [Directions are relative](../lessons/10-genomic-ranges/mental-models.qmd#directions-are-relative) | Upstream of what, on which strand, in which frame? |
+| [An overlap is a join by position](../lessons/10-genomic-ranges/mental-models.qmd#an-overlap-is-a-join-by-position) | One row per pair, per query or per subject? Compared with what? |
+| [Think in runs](../lessons/10-genomic-ranges/mental-models.qmd#think-in-runs) | Where does the value change? |
+
+## Ideas that recur
+
+- **Shape before code:** predict rows and columns (module 4), and intervals in and out (module 10), before running anything; a check is a prediction written as code.
+- **Joins everywhere:** equal keys in module 4, overlapping positions in module 10. Both times: say the relationship, then count.
+- **Of what, compared with what:** a count needs a subject and a baseline (modules 4, 8 and 10).
