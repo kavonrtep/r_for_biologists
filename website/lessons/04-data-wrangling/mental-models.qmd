@@ -32,11 +32,13 @@ Before any code, answer two questions for every table: **what does one row repre
 
 ![](figures/verbs.svg){fig-alt="Eight dplyr and tidyr verbs drawn as an input grid and an output grid: select keeps columns, filter keeps rows, arrange reorders rows, mutate adds a column, summarise gives one row or one row per group, and the two pivots move columns into rows and back."}
 
-Know each verb's shape and you can predict a whole pipeline. Here is the case study, drawn before it was run:
+Know each verb's shape and you can predict a whole pipeline. Here is the case study, step by step: the code, the columns it adds or removes, the rows that come out, and the arithmetic that predicts them.
 
-![](figures/pipeline-shape.svg){fig-alt="The case-study pipeline drawn as boxes whose size follows the number of rows and columns after each step, from 48 by 7 to 5 by 5."}
+::: {.column-page-right}
+![](figures/pipeline-shape.svg){fig-alt="The nine steps of the case-study pipeline, each with its code, the names of its columns with new and removed ones marked, a bar for the number of rows, and the arithmetic that predicts that number."}
+:::
 
-Every number came from the design (48 accessions × 5 SNPs = 240), so every step could be checked with `stopifnot()`. **A check is a prediction written as code.** The one surprise, 288 rows, was the bug.
+Every row count comes from the design, before any code runs: 48 accessions × 5 SNPs = 240, and a many-to-one join keeps 240. So each step can be checked with `stopifnot()`: **a check is a prediction written as code.** The one surprise, 288 rows in step 4, was the bug.
 
 To watch the shapes, put a step that prints them and passes the table on:
 

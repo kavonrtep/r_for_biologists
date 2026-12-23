@@ -163,6 +163,83 @@ def joins_figure():
     return svg(660, 284, b, "Two tables x and y with keys A, B, C and A, B, D, and the results of left, inner, full, semi and anti joins drawn as grids, with NA where a key has no partner")
 
 
+MONO = 'font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"'
+
+
+def chip(x, y, name, kind):
+    """A column name: kept, new (highlighted), gone (struck through) or a summary of kept columns."""
+    w = 6.6 * len(name) + 12
+    fill, stroke, colour = {"keep": (SAGE2, SAGE2, INK), "new": ("#fbd9b0", MARI, INK),
+                            "gone": ("white", "#cccccc", "#aaaaaa"), "many": ("white", SAGE2, "#555")}[kind]
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="18" rx="4" fill="{fill}" stroke="{stroke}"/>',
+           f'<text x="{x + w / 2}" y="{y + 13}" font-size="11.5" fill="{colour}" text-anchor="middle" {MONO}>{name}</text>']
+    if kind == "gone":
+        out.append(f'<line x1="{x + 4}" y1="{y + 9}" x2="{x + w - 4}" y2="{y + 9}" stroke="#aaaaaa" stroke-width="1.2"/>')
+    return out, w
+
+
+def pipeline_figure():
+    K, N, G, M = "keep", "new", "gone", "many"
+    steps = [
+        ('calls <- read_csv("snp_calls.csv")',
+         [("accession", K), ("snp_Chr4_268809", K), ("… 4 more snp_ columns", M), ("notes", K)],
+         48, 7, "48 accessions, one row each", None),
+        ('pivot_longer(starts_with("snp_"), names_to = c("chrom", "pos"), values_to = "call")',
+         [("accession", K), ("notes", K), ("5 snp_ columns", G), ("chrom", N), ("pos", N), ("call", N)],
+         240, 5, "48 accessions × 5 SNPs = 240", None),
+        ('left_join(accessions, by = "accession", relationship = "many-to-one")',
+         [("5 as before", M), ("region", N), ("cypt_log2", N)],
+         240, 7, "many-to-one: rows unchanged", None),
+        ('left_join(snp_info, by = c("chrom", "pos"), relationship = "many-to-one")',
+         [("7 as before", M), ("ref", N), ("alt", N), ("gene", N), ("region (SNP)", N)],
+         240, 11, "many-to-one: rows unchanged", "with the raw snps table: 288 = 240 + 48, one SNP listed twice"),
+        ('mutate(allele = case_when(…), status = case_when(…))',
+         [("11 as before", M), ("allele", N), ("status", N)],
+         240, 13, "mutate() never changes rows", None),
+        ('filter(!is.na(allele))',
+         [("13 as before", M)],
+         235, 13, "240 − 4 missing − 1 heterozygous = 235", None),
+        ('summarise(accessions = n(), mean_log2 = mean(cypt_log2), .by = c(pos, gene, allele))',
+         [("pos", K), ("gene", K), ("allele", K), ("accessions", N), ("mean_log2", N)],
+         10, 5, "5 SNPs × 2 alleles = 10 groups", None),
+        ('select(pos, gene, allele, mean_log2)',
+         [("pos", K), ("gene", K), ("allele", K), ("accessions", G), ("mean_log2", K)],
+         10, 4, "select() never changes rows", None),
+        ('pivot_wider(names_from = allele, values_from = mean_log2) |> mutate(alt_minus_ref = alt - ref)',
+         [("pos", K), ("gene", K), ("allele", G), ("mean_log2", G), ("alt", N), ("ref", N), ("alt_minus_ref", N)],
+         5, 5, "10 rows / 2 alleles = one row per SNP", None),
+    ]
+    b = [text(20, 26, "The case study, step by step: columns, rows and why", 17, "600", LEAF),
+         chip(470, 12, "new column", "new")[0][0], chip(470, 12, "new column", "new")[0][1],
+         *chip(570, 12, "removed", "gone")[0], *chip(650, 12, "kept", "keep")[0]]
+    y, bar_x, bar_w = 52, 740, 150
+    for i, (code, chips, rows, cols, why, warn) in enumerate(steps):
+        h = 74 if warn else 60
+        if i % 2 == 0:
+            b.append(f'<rect x="10" y="{y - 4}" width="{bar_x + bar_w + 140}" height="{h}" fill="{SAGE}" opacity="0.55"/>')
+        b.append(f'<circle cx="28" cy="{y + 10}" r="10" fill="{LEAF}"/>')
+        b.append(text(28, y + 14, str(i + 1), 12, "600", "white", "middle"))
+        shown = code if len(code) <= 96 else code[:93] + "…"
+        shown = shown.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        b.append(f'<text x="48" y="{y + 14}" font-size="12" fill="{LEAF}" {MONO}>{shown}</text>')
+        cx = 48
+        for name, kind in chips:
+            body, w = chip(cx, y + 24, name, kind)
+            b += body
+            cx += w + 6
+        length = max(3, bar_w * rows / 288)
+        b.append(f'<rect x="{bar_x}" y="{y + 26}" width="{length}" height="14" fill="{LEAF2}"/>')
+        label_x = bar_x + (bar_w if warn else length) + 6
+        b.append(text(label_x, y + 37, f"{rows} × {cols}", 13, "600"))
+        b.append(text(bar_x, y + 56, why, 11.5, fill="#555", style="italic"))
+        if warn:
+            b.append(text(48, y + 64, warn, 11.5, "600", MARI))
+            b.append(f'<rect x="{bar_x}" y="{y + 26}" width="{bar_w}" height="14" fill="none" stroke="{MARI}" stroke-dasharray="4 3"/>')
+        y += h + 8
+    b.append(text(bar_x, 44, "rows × columns", 12, "600", fill="#555"))
+    return svg(bar_x + bar_w + 160, y + 4, b, "The nine steps of the case-study pipeline, each with its code, the names of its columns with new and removed ones marked, a bar for the number of rows, and the arithmetic that predicts that number")
+
+
 def main(OUT):
     OUT.mkdir(parents=True, exist_ok=True)
     # 1. Three layouts of the same six measurements
@@ -180,31 +257,7 @@ def main(OUT):
           text(480, 164, "a new plant means a new column", 12, fill="#555")]
     (OUT / "layouts.svg").write_text(svg(680, 270, b, "One data set of three plants measured on two days, drawn as a wide table by day, a long table with one row per measurement, and a wide table by plant"))
 
-    # 2. The shape of the case-study pipeline
-    steps = [("calls", 48, 7, None), ("pivot_longer()", 240, 5, "5 SNP columns become rows: 48 × 5"),
-             ("left_join(accessions)", 240, 7, "many-to-one: rows stay"),
-             ("left_join(snp_info)", 240, 11, "many-to-one: rows stay"),
-             ("mutate(allele, status)", 240, 13, "columns grow, rows never change"),
-             ("filter(!is.na(allele))", 235, 13, "4 missing + 1 heterozygous call dropped"),
-             ("summarise(.by = pos, gene, allele)", 10, 5, "one row per group: 5 SNPs × 2 alleles"),
-             ("pivot_wider(allele)", 5, 5, "one row per SNP")]
-    b = [text(20, 28, "Trace the shape before you trust the result", 17, "600", LEAF)]
-    y = 50
-    for i, (name, r, c, note) in enumerate(steps):
-        h = max(6, (r ** 0.5) * 2.6)   # height grows with the square root of the rows
-        w = c * 9
-        if i:
-            b += arrow(60, y - 22, 60, y - 4)
-            b.append(text(82, y - 9, name, 13, "600", LEAF))
-        b.append(f'<rect x="{60 - w / 2}" y="{y}" width="{w}" height="{h}" fill="{SAGE2}" stroke="{LEAF2}"/>')
-        label = f"{r} rows × {c} columns" if i else f"{name}: {r} rows × {c} columns"
-        b.append(text(140, y + min(h, 30) / 2 + 5, label, 14, "600" if i == 0 else "normal"))
-        if note:
-            b.append(text(320, y + min(h, 30) / 2 + 5, note, 13, fill="#555", style="italic"))
-        if name == "left_join(snp_info)":
-            b.append(text(320, y + min(h, 30) / 2 + 23, "with the raw SNP table: 288 rows (one SNP listed twice)", 13, "600", MARI))
-        y += h + 34
-    (OUT / "pipeline-shape.svg").write_text(svg(720, y - 10, b, "The case-study pipeline drawn as boxes whose size follows the number of rows and columns after each step, from 48 by 7 to 5 by 5"))
+    (OUT / "pipeline-shape.svg").write_text(pipeline_figure())
 
     # 3. Split, apply, combine: collapse and keep
     rows = [["WT", "2.1"], ["mut", "0.4"], ["WT", "1.9"], ["dko", "0.2"], ["mut", "0.6"], ["dko", "0.1"]]
