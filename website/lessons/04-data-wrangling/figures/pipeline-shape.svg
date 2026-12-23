@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 545.208602780948" width="720" height="545.208602780948" role="img" aria-label="The case-study pipeline drawn as boxes whose size follows the number of rows and columns after each step, from 48 by 7 to 5 by 5" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>The case-study pipeline drawn as boxes whose size follows the number of rows and columns after each step, from 48 by 7 to 5 by 5</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Trace the shape before you trust the result</text>
+<rect x="28.5" y="50" width="63" height="18.01332839871632" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="64.00666419935817" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">calls: 48 rows × 7 columns</text>
+<line x1="60" y1="80.01332839871633" x2="60" y2="98.01332839871633" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="82" y="93.01332839871633" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">pivot_longer()</text>
+<rect x="37.5" y="102.01332839871633" width="45" height="40.27902680055714" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="122.01332839871633" font-size="14" font-weight="normal" fill="#1d2420" text-anchor="start">240 rows × 5 columns</text>
+<text x="320" y="122.01332839871633" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">5 SNP columns become rows: 48 × 5</text>
+<line x1="60" y1="154.29235519927346" x2="60" y2="172.29235519927346" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="82" y="167.29235519927346" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">left_join(accessions)</text>
+<rect x="28.5" y="176.29235519927346" width="63" height="40.27902680055714" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="196.29235519927346" font-size="14" font-weight="normal" fill="#1d2420" text-anchor="start">240 rows × 7 columns</text>
+<text x="320" y="196.29235519927346" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">many-to-one: rows stay</text>
+<line x1="60" y1="228.5713819998306" x2="60" y2="246.5713819998306" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="82" y="241.5713819998306" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">left_join(snp_info)</text>
+<rect x="10.5" y="250.5713819998306" width="99" height="40.27902680055714" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="270.5713819998306" font-size="14" font-weight="normal" fill="#1d2420" text-anchor="start">240 rows × 11 columns</text>
+<text x="320" y="270.5713819998306" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">many-to-one: rows stay</text>
+<text x="320" y="288.5713819998306" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">with the raw SNP table: 288 rows (one SNP listed twice)</text>
+<line x1="60" y1="302.85040880038775" x2="60" y2="320.85040880038775" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="82" y="315.85040880038775" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">mutate(allele, status)</text>
+<rect x="1.5" y="324.85040880038775" width="117" height="40.27902680055714" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="344.85040880038775" font-size="14" font-weight="normal" fill="#1d2420" text-anchor="start">240 rows × 13 columns</text>
+<text x="320" y="344.85040880038775" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">columns grow, rows never change</text>
+<line x1="60" y1="377.12943560094493" x2="60" y2="395.12943560094493" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="82" y="390.12943560094493" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">filter(!is.na(allele))</text>
+<rect x="1.5" y="399.12943560094493" width="117" height="39.85724526356532" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="419.12943560094493" font-size="14" font-weight="normal" fill="#1d2420" text-anchor="start">235 rows × 13 columns</text>
+<text x="320" y="419.12943560094493" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">4 missing + 1 heterozygous call dropped</text>
+<line x1="60" y1="450.9866808645103" x2="60" y2="468.9866808645103" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="82" y="463.9866808645103" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">summarise(.by = pos, gene, allele)</text>
+<rect x="37.5" y="472.9866808645103" width="45" height="8.221921916437788" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="482.09764182272914" font-size="14" font-weight="normal" fill="#1d2420" text-anchor="start">10 rows × 5 columns</text>
+<text x="320" y="482.09764182272914" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one row per group: 5 SNPs × 2 alleles</text>
+<line x1="60" y1="493.208602780948" x2="60" y2="511.208602780948" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="82" y="506.208602780948" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">pivot_wider(allele)</text>
+<rect x="37.5" y="515.208602780948" width="45" height="6" fill="#dfe8dc" stroke="#2f6b48"/>
+<text x="140" y="523.208602780948" font-size="14" font-weight="normal" fill="#1d2420" text-anchor="start">5 rows × 5 columns</text>
+<text x="320" y="523.208602780948" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one row per SNP</text>
+</svg>

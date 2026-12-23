@@ -6,7 +6,7 @@ description: "Place 38 variant calls from the module 6 screen on an annotated dr
 
 In module 6 you tidied the calls from the lab's EMS screen and made the report rebuild itself. The calls said where the mutations are. They did not say what any of them does. Now the group has an annotated draft assembly, three candidate genes, and a meeting on Thursday.
 
-The story carries over; the table does not. These are 38 calls on the new assembly, not the 28 you cleaned in module 6, and no row is shared between the two files. Both sets were simulated for this course, against different coordinates. Do not try to match a variant here to one from module 6, and do not reuse that script: read these files as they come. Your job is the sentence that is missing: *this variant falls in the second exon of TA2G00210 and turns codon 112 from glutamine into a stop*. You plan and test, OpenCode implements, and you decide what the evidence supports. Allow about 2 hours.
+The story carries over; the table does not. These are 38 calls on the new assembly, not the 28 you cleaned in module 6, and no row is shared between the two files. Both sets were simulated for this course, against different coordinates. Do not try to match a variant here to one from module 6, and do not reuse that script: read these files as they come. Your job is the sentence that is missing: *this variant falls in the second exon of TA2G00210 and turns codon 112 from glutamine into a stop*. You plan and test, OpenCode implements, and you decide what the evidence supports. Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

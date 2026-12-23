@@ -4,7 +4,7 @@ subtitle: "Module 4 · Assignment"
 description: "Tidy an array export with signal and call columns, join the sample sheet and probe annotation with row-count checks, compute fold changes, and check the result against known cold markers."
 ---
 
-In the [case study](case-study.qmd) you cleaned accession codes, reshaped a genotyping sheet and joined it to two tables, checking the number of rows after every step. In this assignment you do the same with a larger and messier table: an expression array export with 400 probes, two columns per sample, and sample information packed into the column names. At the end you will know which genes respond to cold, and whether the known cold markers agree. Allow about 2 hours.
+In the [case study](case-study.qmd) you cleaned accession codes, reshaped a genotyping sheet and joined it to two tables, checking the number of rows after every step. In this assignment you do the same with a larger and messier table: an expression array export with 400 probes, two columns per sample, and sample information packed into the column names. At the end you will know which genes respond to cold, and whether the known cold markers agree. Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

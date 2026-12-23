@@ -95,6 +95,8 @@ website:
                 href: exercises/wrangling-checks.qmd
               - text: Case study
                 href: lessons/04-data-wrangling/case-study.qmd
+              - text: Mental models
+                href: lessons/04-data-wrangling/mental-models.qmd
               - text: Assignment
                 href: lessons/04-data-wrangling/assignment.qmd
               - text: Summary
@@ -191,6 +193,8 @@ website:
                 href: exercises/interval-checks.qmd
               - text: Case study
                 href: lessons/10-genomic-ranges/case-study.qmd
+              - text: Mental models
+                href: lessons/10-genomic-ranges/mental-models.qmd
               - text: Assignment
                 href: lessons/10-genomic-ranges/assignment.qmd
               - text: Summary

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" width="680" height="270" role="img" aria-label="One data set of three plants measured on two days, drawn as a wide table by day, a long table with one row per measurement, and a wide table by plant" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>One data set of three plants measured on two days, drawn as a wide table by day, a long table with one row per measurement, and a wide table by plant</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">The same six measurements, three layouts</text>
+<rect x="20" y="60" width="52" height="22" fill="#1e4d33" stroke="white"/>
+<text x="46.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">plant</text>
+<rect x="72" y="60" width="52" height="22" fill="#1e4d33" stroke="white"/>
+<text x="98.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">d07</text>
+<rect x="124" y="60" width="52" height="22" fill="#1e4d33" stroke="white"/>
+<text x="150.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">d21</text>
+<rect x="20" y="82" width="52" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="46.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P1</text>
+<rect x="72" y="82" width="52" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="98.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">12</text>
+<rect x="124" y="82" width="52" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="150.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">41</text>
+<rect x="20" y="104" width="52" height="22" fill="white" stroke="#dfe8dc"/>
+<text x="46.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P2</text>
+<rect x="72" y="104" width="52" height="22" fill="white" stroke="#dfe8dc"/>
+<text x="98.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">11</text>
+<rect x="124" y="104" width="52" height="22" fill="white" stroke="#dfe8dc"/>
+<text x="150.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">29</text>
+<rect x="20" y="126" width="52" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="46.0" y="141" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P3</text>
+<rect x="72" y="126" width="52" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="98.0" y="141" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">9</text>
+<rect x="124" y="126" width="52" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="150.0" y="141" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">33</text>
+<text x="20" y="50" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">Wide by day</text>
+<text x="20" y="168" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" font-style="italic">one row = a plant</text>
+<text x="20" y="186" font-size="12" font-weight="normal" fill="#555" text-anchor="start">good for typing, one plant per line</text>
+<rect x="250" y="60" width="52" height="22" fill="#1e4d33" stroke="white"/>
+<text x="276.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">plant</text>
+<rect x="302" y="60" width="52" height="22" fill="#1e4d33" stroke="white"/>
+<text x="328.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">day</text>
+<rect x="354" y="60" width="52" height="22" fill="#1e4d33" stroke="white"/>
+<text x="380.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">width</text>
+<rect x="250" y="82" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="276.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P1</text>
+<rect x="302" y="82" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="328.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">7</text>
+<rect x="354" y="82" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="380.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">12</text>
+<rect x="250" y="104" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="276.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P1</text>
+<rect x="302" y="104" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="328.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">21</text>
+<rect x="354" y="104" width="52" height="22" fill="#cfe3d3" stroke="#dfe8dc"/>
+<text x="380.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">41</text>
+<rect x="250" y="126" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="276.0" y="141" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P2</text>
+<rect x="302" y="126" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="328.0" y="141" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">7</text>
+<rect x="354" y="126" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="380.0" y="141" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">11</text>
+<rect x="250" y="148" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="276.0" y="163" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P2</text>
+<rect x="302" y="148" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="328.0" y="163" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">21</text>
+<rect x="354" y="148" width="52" height="22" fill="#f6dcc0" stroke="#dfe8dc"/>
+<text x="380.0" y="163" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">29</text>
+<rect x="250" y="170" width="52" height="22" fill="#d9dcef" stroke="#dfe8dc"/>
+<text x="276.0" y="185" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P3</text>
+<rect x="302" y="170" width="52" height="22" fill="#d9dcef" stroke="#dfe8dc"/>
+<text x="328.0" y="185" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">7</text>
+<rect x="354" y="170" width="52" height="22" fill="#d9dcef" stroke="#dfe8dc"/>
+<text x="380.0" y="185" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">9</text>
+<rect x="250" y="192" width="52" height="22" fill="#d9dcef" stroke="#dfe8dc"/>
+<text x="276.0" y="207" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">P3</text>
+<rect x="302" y="192" width="52" height="22" fill="#d9dcef" stroke="#dfe8dc"/>
+<text x="328.0" y="207" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">21</text>
+<rect x="354" y="192" width="52" height="22" fill="#d9dcef" stroke="#dfe8dc"/>
+<text x="380.0" y="207" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">33</text>
+<text x="250" y="50" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">Long (tidy)</text>
+<text x="250" y="234" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" font-style="italic">one row = one measurement</text>
+<text x="250" y="252" font-size="12" font-weight="normal" fill="#555" text-anchor="start">key: plant + day</text>
+<rect x="480" y="60" width="46" height="22" fill="#1e4d33" stroke="white"/>
+<text x="503.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">day</text>
+<rect x="526" y="60" width="46" height="22" fill="#1e4d33" stroke="white"/>
+<text x="549.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">P1</text>
+<rect x="572" y="60" width="46" height="22" fill="#1e4d33" stroke="white"/>
+<text x="595.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">P2</text>
+<rect x="618" y="60" width="46" height="22" fill="#1e4d33" stroke="white"/>
+<text x="641.0" y="75" font-size="13" font-weight="600" fill="white" text-anchor="middle">P3</text>
+<rect x="480" y="82" width="46" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="503.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">7</text>
+<rect x="526" y="82" width="46" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="549.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">12</text>
+<rect x="572" y="82" width="46" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="595.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">11</text>
+<rect x="618" y="82" width="46" height="22" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="641.0" y="97" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">9</text>
+<rect x="480" y="104" width="46" height="22" fill="white" stroke="#dfe8dc"/>
+<text x="503.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">21</text>
+<rect x="526" y="104" width="46" height="22" fill="white" stroke="#dfe8dc"/>
+<text x="549.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">41</text>
+<rect x="572" y="104" width="46" height="22" fill="white" stroke="#dfe8dc"/>
+<text x="595.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">29</text>
+<rect x="618" y="104" width="46" height="22" fill="white" stroke="#dfe8dc"/>
+<text x="641.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">33</text>
+<text x="480" y="50" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">Wide by plant</text>
+<text x="480" y="146" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" font-style="italic">one row = a day</text>
+<text x="480" y="164" font-size="12" font-weight="normal" fill="#555" text-anchor="start">a new plant means a new column</text>
+</svg>

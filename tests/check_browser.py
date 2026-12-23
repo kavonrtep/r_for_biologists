@@ -82,7 +82,12 @@ def check_module_parts(page, base, module, title, section, output, timeout=WEBR_
     """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
     hub = page.url
     parts = page.locator(".module-parts a")
-    expect(parts).to_have_count(6)
+    models = Path("website/lessons") / module / "mental-models.qmd"   # the seventh part, being piloted
+    expect(parts).to_have_count(7 if models.exists() else 6)
+    if models.exists():
+        page.goto(base + f"lessons/{module}/mental-models.html")
+        expect(page.locator("h1.title")).to_contain_text("Mental models")
+        expect(page.locator(".nav-page-previous a")).to_contain_text("Case study")
     page.goto(base + f"lessons/{module}/concepts.html")
     expect(page.locator(".nav-page-previous a")).to_contain_text(title)
     expect(page.locator(".nav-page-next a")).to_contain_text("Practice")

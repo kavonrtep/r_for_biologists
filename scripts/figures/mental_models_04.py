@@ -1,0 +1,163 @@
+"""Draw the module 4 mental-model figures as SVG (Herbarium colours).
+
+Run: python3 scripts/figures/mental_models_04.py website/lessons/04-data-wrangling/figures
+"""
+from pathlib import Path
+import sys
+
+LEAF, LEAF2, SAGE, SAGE2, MARI, INK = "#1e4d33", "#2f6b48", "#eef3ec", "#dfe8dc", "#d9822b", "#1d2420"
+GROUP = ["#cfe3d3", "#f6dcc0", "#d9dcef"]   # light fills for three groups
+FONT = 'font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif"'
+
+
+def svg(w, h, body, title):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+            f'role="img" aria-label="{title}" {FONT}>\n<title>{title}</title>\n'
+            f'<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+            f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{LEAF2}"/></marker></defs>\n'
+            + "\n".join(body) + "\n</svg>\n")
+
+
+def text(x, y, s, size=14, weight="normal", fill=INK, anchor="start", style=""):
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    st = f' font-style="{style}"' if style else ""
+    return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}"{st}>{s}</text>'
+
+
+def table(x, y, header, rows, cw=52, rh=22, fills=None):
+    """A small table; fills gives one fill colour per row (or None)."""
+    out = []
+    widths = cw if isinstance(cw, list) else [cw] * len(header)
+    cx = x
+    for j, h in enumerate(header):
+        out.append(f'<rect x="{cx}" y="{y}" width="{widths[j]}" height="{rh}" fill="{LEAF}" stroke="white"/>')
+        out.append(text(cx + widths[j] / 2, y + 15, h, 13, "600", "white", "middle"))
+        cx += widths[j]
+    for i, row in enumerate(rows):
+        cx = x
+        fill = (fills[i] if fills else None) or (SAGE if i % 2 == 0 else "white")
+        for j, v in enumerate(row):
+            out.append(f'<rect x="{cx}" y="{y + rh * (i + 1)}" width="{widths[j]}" height="{rh}" fill="{fill}" stroke="{SAGE2}"/>')
+            out.append(text(cx + widths[j] / 2, y + rh * (i + 1) + 15, v, 13, anchor="middle"))
+            cx += widths[j]
+    return out
+
+
+def arrow(x1, y1, x2, y2, label=None, lx=None, ly=None, colour=LEAF2):
+    out = [f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{colour}" stroke-width="2" marker-end="url(#arr)"/>']
+    if label:
+        out.append(text(lx if lx is not None else (x1 + x2) / 2, ly if ly is not None else (y1 + y2) / 2 - 6,
+                        label, 13, "600", LEAF, "middle"))
+    return out
+
+
+def main(OUT):
+    OUT.mkdir(parents=True, exist_ok=True)
+    # 1. Three layouts of the same six measurements
+    b = [text(20, 28, "The same six measurements, three layouts", 17, "600", LEAF)]
+    b += table(20, 60, ["plant", "d07", "d21"], [["P1", "12", "41"], ["P2", "11", "29"], ["P3", "9", "33"]])
+    b += [text(20, 50, "Wide by day", 14, "600"), text(20, 168, "one row = a plant", 13, style="italic"),
+          text(20, 186, "good for typing, one plant per line", 12, fill="#555")]
+    b += table(250, 60, ["plant", "day", "width"],
+               [["P1", "7", "12"], ["P1", "21", "41"], ["P2", "7", "11"], ["P2", "21", "29"], ["P3", "7", "9"], ["P3", "21", "33"]],
+               fills=[GROUP[0], GROUP[0], GROUP[1], GROUP[1], GROUP[2], GROUP[2]])
+    b += [text(250, 50, "Long (tidy)", 14, "600"), text(250, 234, "one row = one measurement", 13, style="italic"),
+          text(250, 252, "key: plant + day", 12, fill="#555")]
+    b += table(480, 60, ["day", "P1", "P2", "P3"], [["7", "12", "11", "9"], ["21", "41", "29", "33"]], cw=46)
+    b += [text(480, 50, "Wide by plant", 14, "600"), text(480, 146, "one row = a day", 13, style="italic"),
+          text(480, 164, "a new plant means a new column", 12, fill="#555")]
+    (OUT / "layouts.svg").write_text(svg(680, 270, b, "One data set of three plants measured on two days, drawn as a wide table by day, a long table with one row per measurement, and a wide table by plant"))
+
+    # 2. The shape of the case-study pipeline
+    steps = [("calls", 48, 7, None), ("pivot_longer()", 240, 5, "5 SNP columns become rows: 48 × 5"),
+             ("left_join(accessions)", 240, 7, "many-to-one: rows stay"),
+             ("left_join(snp_info)", 240, 11, "many-to-one: rows stay"),
+             ("mutate(allele, status)", 240, 13, "columns grow, rows never change"),
+             ("filter(!is.na(allele))", 235, 13, "4 missing + 1 heterozygous call dropped"),
+             ("summarise(.by = pos, gene, allele)", 10, 5, "one row per group: 5 SNPs × 2 alleles"),
+             ("pivot_wider(allele)", 5, 5, "one row per SNP")]
+    b = [text(20, 28, "Trace the shape before you trust the result", 17, "600", LEAF)]
+    y = 50
+    for i, (name, r, c, note) in enumerate(steps):
+        h = max(6, (r ** 0.5) * 2.6)   # height grows with the square root of the rows
+        w = c * 9
+        if i:
+            b += arrow(60, y - 22, 60, y - 4)
+            b.append(text(82, y - 9, name, 13, "600", LEAF))
+        b.append(f'<rect x="{60 - w / 2}" y="{y}" width="{w}" height="{h}" fill="{SAGE2}" stroke="{LEAF2}"/>')
+        label = f"{r} rows × {c} columns" if i else f"{name}: {r} rows × {c} columns"
+        b.append(text(140, y + min(h, 30) / 2 + 5, label, 14, "600" if i == 0 else "normal"))
+        if note:
+            b.append(text(320, y + min(h, 30) / 2 + 5, note, 13, fill="#555", style="italic"))
+        if name == "left_join(snp_info)":
+            b.append(text(320, y + min(h, 30) / 2 + 23, "with the raw SNP table: 288 rows (one SNP listed twice)", 13, "600", MARI))
+        y += h + 34
+    (OUT / "pipeline-shape.svg").write_text(svg(720, y - 10, b, "The case-study pipeline drawn as boxes whose size follows the number of rows and columns after each step, from 48 by 7 to 5 by 5"))
+
+    # 3. Split, apply, combine: collapse and keep
+    rows = [["WT", "2.1"], ["mut", "0.4"], ["WT", "1.9"], ["dko", "0.2"], ["mut", "0.6"], ["dko", "0.1"]]
+    gi = {"WT": 0, "mut": 1, "dko": 2}
+    b = [text(20, 28, "Split, apply, combine", 17, "600", LEAF)]
+    b += table(20, 60, ["genotype", "expr"], rows, cw=[70, 50], fills=[GROUP[gi[r[0]]] for r in rows])
+    b.append(text(20, 50, "One row per plant", 14, "600"))
+    b += arrow(150, 125, 205, 125, "split", ly=117)
+    gy = 50
+    groups = {"WT": ["2.1", "1.9"], "mut": ["0.4", "0.6"], "dko": ["0.2", "0.1"]}
+    for g, vals in groups.items():
+        b += table(215, gy, ["genotype", "expr"], [[g, v] for v in vals], cw=[70, 50], fills=[GROUP[gi[g]]] * 2)
+        gy += 82
+    b += arrow(345, 125, 400, 125, "mean()", ly=117)
+    b += [text(372, 141, "apply to", 12, fill="#555", anchor="middle"), text(372, 155, "each group", 12, fill="#555", anchor="middle")]
+    b += table(410, 80, ["genotype", "mean"], [["WT", "2.0"], ["mut", "0.5"], ["dko", "0.15"]], cw=[70, 55],
+               fills=GROUP)
+    b += [text(410, 70, "combine: summarise()", 14, "600"), text(410, 186, "one row per group", 13, style="italic")]
+    b += table(600, 60, ["genotype", "expr", "mean"],
+               [[r[0], r[1], {"WT": "2.0", "mut": "0.5", "dko": "0.15"}[r[0]]] for r in rows],
+               cw=[70, 45, 50], fills=[GROUP[gi[r[0]]] for r in rows])
+    b += [text(600, 50, "or keep: mutate(.by)", 14, "600"), text(600, 230, "one row per plant, as before", 13, style="italic")]
+    b.append(f'<line x1="580" y1="40" x2="580" y2="285" stroke="{SAGE2}" stroke-width="2" stroke-dasharray="4 4"/>')
+    (OUT / "split-apply-combine.svg").write_text(svg(790, 296, b, "A table of six plants split by genotype into three groups; a mean is computed for each group and combined either into three rows or added back to all six rows"))
+
+    # 4. Joins: the relationship sets the row count
+    def keys(x, y, title, vals, fills):
+        out = [text(x, y - 8, title, 13, "600")]
+        for i, v in enumerate(vals):
+            out.append(f'<rect x="{x}" y="{y + i * 24}" width="46" height="22" fill="{fills[i]}" stroke="{SAGE2}"/>')
+            out.append(text(x + 23, y + i * 24 + 15, v, 13, anchor="middle"))
+        return out
+
+
+    def link(x1, y1, x2, y2, colour=LEAF2, dash=""):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{colour}" stroke-width="1.6"{d}/>'
+
+
+    b = [text(20, 28, "Before a join, say the relationship; it predicts the rows", 17, "600", LEAF)]
+    panels = [
+        ("one-to-one", ["A", "B", "C"], ["A", "B", "C"], [(0, 0), (1, 1), (2, 2)], "3 rows → 3 rows"),
+        ("many-to-one", ["A", "A", "B", "C"], ["A", "B", "D"], [(0, 0), (1, 0), (2, 1)], "4 rows → 4 rows; C gets NA"),
+        ("many-to-many (by accident)", ["A", "A", "B"], ["A", "A", "B"], [(0, 0), (0, 1), (1, 0), (1, 1), (2, 2)], "3 rows → 5 rows"),
+    ]
+    for k, (name, left, right, pairs, result) in enumerate(panels):
+        x0 = 20 + k * 250
+        b.append(text(x0, 60, name, 15, "600", LEAF))
+        lf = [GROUP[0] if v == "A" else SAGE for v in left]
+        rf = [GROUP[0] if v == "A" else SAGE for v in right]
+        if name.startswith("many-to-many"):
+            rf = [GROUP[1], GROUP[1], SAGE]
+        b += keys(x0, 92, "left table", left, lf)
+        b += keys(x0 + 130, 92, "right table", right, rf)
+        for i, j in pairs:
+            b.append(link(x0 + 46, 92 + i * 24 + 11, x0 + 130, 92 + j * 24 + 11,
+                          MARI if name.startswith("many-to-many") and left[i] == "A" else LEAF2))
+        if name == "many-to-one":
+            b.append(text(x0 + 52, 92 + 3 * 24 + 15, "no match", 12, fill=MARI))
+        b.append(text(x0, 210, "left_join(): " + result, 13, "600"))
+    b.append(text(20, 240, "A duplicated key on the right copies every matching row on the left: "
+                  "that is how 240 rows became 288 in the case study.", 13, fill="#555", style="italic"))
+    (OUT / "join-relationships.svg").write_text(svg(760, 256, b, "Three joins with key lines drawn between a left and a right table: one-to-one keeps three rows, many-to-one keeps four rows with one unmatched key, and a duplicated key on both sides turns three rows into five"))
+    print("written to", OUT)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
