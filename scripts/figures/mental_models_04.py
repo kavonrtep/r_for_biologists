@@ -51,6 +51,118 @@ def arrow(x1, y1, x2, y2, label=None, lx=None, ly=None, colour=LEAF2):
     return out
 
 
+# Cheatsheet-style glyphs: a table is a grid of cells coloured by column.
+COL = {"a": ("#2f6b48", "#a8cdb0"), "b": ("#4a5f9e", "#bcc6e6"), "c": ("#9a5a1c", "#f0caa3"),
+       "d": ("#7a4f8c", "#d8c3e0"), "k": ("#55605a", "#d5dad6"), "n": ("#b8661a", "#f6ad62")}
+CW, RH = 22, 16
+
+
+def cell_fill(spec):
+    """'a' light column colour, 'a:3' with a label, 'g0' group colour, '-' dropped row, 'NA' missing."""
+    key, _, label = spec.partition(":")
+    if key == "-":
+        return "#f4f4f4", "", "#e4e4e4"
+    if key == "NA":
+        return "white", "NA", SAGE2
+    if key.startswith("g"):
+        return GROUP[int(key[1])], label, "white"
+    return COL[key][1], label, "white"
+
+
+def widths(header):
+    """A header with a label longer than one letter gets a wider column."""
+    return [CW if len(h.partition(":")[2]) <= 1 else 7 * len(h.partition(":")[2]) + 10 for h in header]
+
+
+def grid(x, y, header, rows):
+    """header: column keys (drawn dark); rows: lists of cell specs. Returns body and the grid height."""
+    out, ws = [], widths(header)
+    xs = [x + sum(ws[:j]) for j in range(len(ws))]
+    for j, h in enumerate(header):
+        key, _, label = h.partition(":")
+        out.append(f'<rect x="{xs[j]}" y="{y}" width="{ws[j]}" height="{RH}" fill="{COL[key][0]}" stroke="white"/>')
+        if label:
+            out.append(text(xs[j] + ws[j] / 2, y + 12, label, 10, "600", "white", "middle"))
+    for i, row in enumerate(rows):
+        for j, spec in enumerate(row):
+            fill, label, stroke = cell_fill(spec)
+            yy = y + RH * (i + 1)
+            out.append(f'<rect x="{xs[j]}" y="{yy}" width="{ws[j]}" height="{RH}" fill="{fill}" stroke="{stroke}"/>')
+            if label:
+                out.append(text(xs[j] + ws[j] / 2, yy + 12, label, 10, "600" if label != "NA" else "normal",
+                                INK if label != "NA" else "#888", "middle"))
+    return out, RH * (len(rows) + 1)
+
+
+def glyph(x, y, verb, left, right, caption, gap=110):
+    """Input grid, the verb on an arrow, output grid, and the shape rule underneath."""
+    lb, lh = grid(x, y + 22, *left)
+    lw = sum(widths(left[0]))
+    rb, rh = grid(x + lw + gap, y + 22, *right)
+    mid = y + 22 + min(lh, rh) / 2
+    out = [text(x, y + 12, verb, 14, "600", LEAF)] + lb + rb
+    out += arrow(x + lw + 12, mid, x + lw + gap - 12, mid)
+    out.append(text(x, y + 22 + max(lh, rh) + 18, caption, 12.5, fill="#555", style="italic"))
+    return out, 22 + max(lh, rh) + 26
+
+
+def rows_of(keys, n):
+    return [list(keys) for _ in range(n)]
+
+
+def verbs_figure():
+    abc, abcd = ["a", "b", "c"], ["a", "b", "c", "d"]
+    panels = [
+        ("select(a, c)", (abcd, rows_of(abcd, 4)), (["a", "c"], rows_of("ac", 4)), "columns: fewer · rows: unchanged"),
+        ("filter(a > 2)", (abc, [["a:3", "b", "c"], ["-", "-", "-"], ["a:5", "b", "c"], ["-", "-", "-"]]),
+         (abc, [["a:3", "b", "c"], ["a:5", "b", "c"]]), "rows: same or fewer · columns: unchanged"),
+        ("arrange(a)", (abc, [["a:3", "b", "c"], ["a:1", "b", "c"], ["a:4", "b", "c"], ["a:2", "b", "c"]]),
+         (abc, [["a:1", "b", "c"], ["a:2", "b", "c"], ["a:3", "b", "c"], ["a:4", "b", "c"]]), "only the order changes"),
+        ("mutate(n = …)", (abc, rows_of(abc, 4)), (abc + ["n"], rows_of(abc + ["n"], 4)),
+         "columns: one more · rows: never change"),
+        ("summarise(n = mean(b))", (abc, rows_of(abc, 4)), (["n"], [["n"]]), "one row"),
+        ("summarise(n = mean(b), .by = a)", (["a", "b"], [["g0", "b"], ["g1", "b"], ["g0", "b"], ["g2", "b"], ["g1", "b"], ["g2", "b"]]),
+         (["a", "n"], [["g0", "n"], ["g1", "n"], ["g2", "n"]]), "one row per group"),
+        ("pivot_longer(b:d)", (["a", "b:b", "c:c", "d:d"], [["a:1", "b", "c", "d"], ["a:2", "b", "c", "d"]]),
+         (["a", "k:name", "k:value"], [["a:1", "b:b", "b"], ["a:1", "c:c", "c"], ["a:1", "d:d", "d"],
+                                        ["a:2", "b:b", "b"], ["a:2", "c:c", "c"], ["a:2", "d:d", "d"]]),
+         "rows × 3 gathered columns · columns: fewer"),
+        ("pivot_wider(names_from = name)", (["a", "k:name", "k:value"], [["a:1", "b:b", "b"], ["a:1", "c:c", "c"], ["a:1", "d:d", "d"],
+                                                                         ["a:2", "b:b", "b"], ["a:2", "c:c", "c"], ["a:2", "d:d", "d"]]),
+         (["a", "b:b", "c:c", "d:d"], [["a:1", "b", "c", "d"], ["a:2", "b", "c", "d"]]), "one row per remaining key"),
+    ]
+    b, y = [], 10
+    for i in range(0, len(panels), 2):
+        heights = []
+        for k, panel in enumerate(panels[i:i + 2]):
+            body, h = glyph(20 + k * 400, y, *panel)
+            b += body
+            heights.append(h)
+        y += max(heights) + 18
+    return svg(800, y, b, "Eight dplyr and tidyr verbs drawn as an input grid and an output grid: select keeps columns, filter keeps rows, arrange reorders rows, mutate adds a column, summarise gives one row or one row per group, and the two pivots move columns into rows and back")
+
+
+def joins_figure():
+    x = (["k", "a"], [["k:A", "a"], ["k:B", "a"], ["k:C", "a"]])
+    y_ = (["k", "b"], [["k:A", "b"], ["k:B", "b"], ["k:D", "b"]])
+    b = [text(20, 22, "x", 15, "600", LEAF), text(100, 22, "y", 15, "600", LEAF)]
+    b += grid(20, 32, *x)[0] + grid(100, 32, *y_)[0]
+    b.append(text(20, 120, "key column k; A and B match, C is only in x, D only in y", 12.5, fill="#555", style="italic"))
+    results = [
+        ("left_join(x, y)", (["k", "a", "b"], [["k:A", "a", "b"], ["k:B", "a", "b"], ["k:C", "a", "NA"]]), "every row of x"),
+        ("inner_join(x, y)", (["k", "a", "b"], [["k:A", "a", "b"], ["k:B", "a", "b"]]), "matches only"),
+        ("full_join(x, y)", (["k", "a", "b"], [["k:A", "a", "b"], ["k:B", "a", "b"], ["k:C", "a", "NA"], ["k:D", "NA", "b"]]), "every row of both"),
+        ("semi_join(x, y)", (["k", "a"], [["k:A", "a"], ["k:B", "a"]]), "rows of x with a match"),
+        ("anti_join(x, y)", (["k", "a"], [["k:C", "a"]]), "rows of x without one"),
+    ]
+    for i, (verb, spec, cap) in enumerate(results):
+        x0 = 20 + i * 128
+        b.append(text(x0, 160, verb, 13.5, "600", LEAF))
+        b += grid(x0, 170, *spec)[0]
+        b.append(text(x0, 270, cap, 12.5, fill="#555", style="italic"))
+    return svg(660, 284, b, "Two tables x and y with keys A, B, C and A, B, D, and the results of left, inner, full, semi and anti joins drawn as grids, with NA where a key has no partner")
+
+
 def main(OUT):
     OUT.mkdir(parents=True, exist_ok=True)
     # 1. Three layouts of the same six measurements
@@ -157,6 +269,9 @@ def main(OUT):
                   "that is how 240 rows became 288 in the case study.", 13, fill="#555", style="italic"))
     (OUT / "join-relationships.svg").write_text(svg(760, 256, b, "Three joins with key lines drawn between a left and a right table: one-to-one keeps three rows, many-to-one keeps four rows with one unmatched key, and a duplicated key on both sides turns three rows into five"))
     print("written to", OUT)
+
+    (OUT / "verbs.svg").write_text(verbs_figure())
+    (OUT / "joins.svg").write_text(joins_figure())
 
 
 if __name__ == "__main__":

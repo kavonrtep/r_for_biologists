@@ -1,7 +1,7 @@
 ---
 title: "Mental models: rows, groups and keys"
 subtitle: "Module 4 · Mental models"
-description: "The ideas behind the code of module 4, which work in any tool: what one row represents, the shape of every step, split–apply–combine, and keys whose relationship predicts the result of a join."
+description: "The ideas behind the code of module 4, drawn: what one row represents, the shape of every verb, split–apply–combine, and joins whose key relationship predicts the result."
 format:
   live-html:
     theme: cosmo
@@ -20,142 +20,96 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-The Concepts guide taught functions: `pivot_longer()`, `summarise()`, `left_join()`. Functions change from one language to the next, and coding assistants now write many of them for you. The ideas behind them stay the same. This page names four of them. You have already used all four in the case study, and you will meet them again in spreadsheets, databases, Python and every later module. Allow about 20 minutes, and keep a pen and paper nearby: most of the page asks you to sketch, not to type.
+Function names change between languages; these pictures do not. They hold in spreadsheets, databases and Python as much as in R. About 20 minutes, with a pen and paper.
 
-| Idea | The question it makes you ask |
-|---|---|
-| [The unit of observation](#the-unit-of-observation) | What does one row represent, and what identifies it? |
-| [Every step has a shape](#every-step-has-a-shape) | How many rows and columns should come out of this step? |
-| [Split, apply, combine](#split-apply-combine) | Which groups, which calculation, and one row per group or per observation? |
-| [Keys and relationships](#keys-and-relationships) | Is this join one-to-one, many-to-one, or a mistake? |
-
-## The unit of observation
-
-Every table answers one question before any other: **what does one row represent?** One plant, one measurement, one gene, one sample, one gene in one sample. This is the *unit of observation*, and choosing it is the first decision of any analysis, made before any code.
+## One row is one what?
 
 ![](figures/layouts.svg){fig-alt="One data set of three plants measured on two days, drawn as a wide table by day, a long table with one row per measurement, and a wide table by plant."}
 
-All three tables hold the same six numbers. None of them is wrong, but they suit different jobs. The wide table by day is easy to type in the greenhouse. The long table has one row per measurement, and that makes it the common meeting point: a group summary, a plot or a model all start from it, whatever the tool. The wide table by plant is awkward for analysis, because a new plant means a new column, and a column name that holds data (`P3`) cannot be filtered or grouped.
+Before any code, answer two questions for every table: **what does one row represent**, and **which columns identify it** (the key). The long layout, one row per measurement, is where summaries, plots and models start.
 
-The second half of the question is **what identifies a row**. In the long table, neither the plant nor the day is enough on its own: the pair `plant` + `day` is the *key*. If two rows share a key, either they are duplicates or the unit is not what you think it is. In the case study, `snps.csv` looked like one row per SNP, but one SNP had two rows, one for each of the two genes it falls in. The unit was really *one SNP in one gene*.
+## Every verb has a shape
 
-**When this fails.** Most messy-data problems are a misunderstood unit: a sample sheet with one row per tube when you thought one row per plant, an export with a total row at the bottom, two measurements packed into one cell. Ask the question out loud for every table you read, and write the answer down, as task 1 of the assignment asks.
+![](figures/verbs.svg){fig-alt="Eight dplyr and tidyr verbs drawn as an input grid and an output grid: select keeps columns, filter keeps rows, arrange reorders rows, mutate adds a column, summarise gives one row or one row per group, and the two pivots move columns into rows and back."}
 
-## Every step has a shape
-
-Each operation changes the shape of a table in a predictable way. Knowing the rule for each one turns a pipeline into something you can check in your head:
-
-| Step | Rows | Columns |
-|---|---|---|
-| choose columns (`select()`) | unchanged | fewer |
-| add or change columns (`mutate()`) | **never change** | same or more |
-| keep rows (`filter()`) | same or fewer | unchanged |
-| sort (`arrange()`) | unchanged | unchanged |
-| summarise by group (`summarise(.by)`) | one per group | the keys and the summaries |
-| wide to long (`pivot_longer()`) | rows × number of columns gathered | fewer |
-| long to wide (`pivot_wider()`) | one per remaining key | more |
-| join (`left_join()`) | depends on the keys: [see below](#keys-and-relationships) | both tables' columns |
-
-The rules hold in any tool: a filter in a spreadsheet, a `WHERE` in a database query and a boolean mask in Python all keep the columns and drop rows. So before you write a pipeline, you can draw it. Here is the case-study pipeline drawn that way, with each box as wide as the number of columns and as tall as the number of rows (on a compressed scale):
+Know each verb's shape and you can predict a whole pipeline. Here is the case study, drawn before it was run:
 
 ![](figures/pipeline-shape.svg){fig-alt="The case-study pipeline drawn as boxes whose size follows the number of rows and columns after each step, from 48 by 7 to 5 by 5."}
 
-Every number in this drawing could be written down *before* running the code, from the design alone: 48 accessions and 5 SNPs give 240 rows; a many-to-one join keeps them; 5 SNPs with 2 alleles give 10 groups. That is why the case study could check each step with `stopifnot()`. A check is a prediction written as code. The one place where reality differed from the design, the 288 rows, is exactly the bug the case study found.
+Every number came from the design (48 accessions × 5 SNPs = 240), so every step could be checked with `stopifnot()`. **A check is a prediction written as code.** The one surprise, 288 rows, was the bug.
 
-You can watch the shape as a pipeline runs. The helper below prints the size of the table it receives and passes the table on unchanged, so it can be put between any two steps:
+To watch the shapes, put a step that prints them and passes the table on:
 
 ```{webr}
 library(dplyr)
 library(tidyr)
+shape <- function(x, label) { cat(label, ":", nrow(x), "x", ncol(x), "\n"); x }
 
-shape <- function(x, label) {
-  cat(sprintf("%-14s %3d rows x %d columns\n", label, nrow(x), ncol(x)))
-  x
-}
-
-field <- tibble(plant = c("P1", "P2", "P3", "P4"),
-                genotype = c("WT", "mut", "WT", "mut"),
+field <- tibble(plant = c("P1", "P2", "P3", "P4"), genotype = c("WT", "mut", "WT", "mut"),
                 d07 = c(12, 11, 9, 10), d21 = c(41, 29, 33, NA))
 
-result <- field |>
-  shape("field") |>
-  pivot_longer(c(d07, d21), names_to = "day", values_to = "width") |>
-  shape("long") |>
-  filter(!is.na(width)) |>
-  shape("measured") |>
-  summarise(mean_width = mean(width), plants = n(), .by = c(genotype, day)) |>
-  shape("summary")
+result <- field |> shape("field") |>
+  pivot_longer(c(d07, d21), names_to = "day", values_to = "width") |> shape("long") |>
+  filter(!is.na(width)) |> shape("measured") |>
+  summarise(mean_width = mean(width), plants = n(), .by = c(genotype, day)) |> shape("summary")
 ```
 
-**Predict, then check:** before running it, write down the four shapes. Which step lost a row, and why?
+**Predict first:** write the four shapes down before you look at the output.
 
 ## Split, apply, combine
 
-The most common question in biology is a comparison: the mean expression per genotype, the number of reads per chromosome, the median germination time per treatment. Each one has the same three parts. **Split** the rows into groups, **apply** a calculation to each group on its own, and **combine** the results into a table.
-
 ![](figures/split-apply-combine.svg){fig-alt="A table of six plants split by genotype into three groups; a mean is computed for each group and combined either into three rows or added back to all six rows."}
 
-There are two ways to combine, and choosing between them is part of the design:
+Every comparison has this shape: a mean per genotype, reads per chromosome, a test per gene. In a spreadsheet it is a pivot table; in a database it is `GROUP BY`.
 
-- **Collapse** to one row per group (`summarise()`): the mean per genotype, ready to report.
-- **Keep** one row per observation (`mutate(.by)`): each plant gets its group's mean beside its own value, so you can compute how far each plant lies from its group, or normalise each sample to its own total.
+- **Decide:** which groups? Collapse to one row per group, or keep every row?
+- **Watch out:** a group left out (genotype but not day) averages things that should stay apart, and the table still looks fine. Say how many groups you expect, and report the *n* behind each mean.
 
-The same pattern is `aggregate()` and `tapply()` in base R, a pivot table in a spreadsheet, `GROUP BY` in a database, and a loop over groups in any language. Once you see it, a long-winded loop with a counter for each group becomes one line, and you can recognise the pattern in code that someone else, or an assistant, has written.
+## Joins: the keys decide the rows
 
-**When this fails.** The groups are wrong: you grouped by genotype when the question needed genotype *and* day, so two days were averaged together. The table still looks reasonable, which makes this error hard to see. The defence is the shape rule: say in advance how many groups there should be (2 genotypes × 2 days = 4 rows), and report the number of observations behind each mean, as the `plants` column above does.
-
-## Keys and relationships
-
-A join matches the rows of two tables by a key. What comes out depends on **how many rows on each side share a key**, and you can say that before joining:
+![](figures/joins.svg){fig-alt="Two tables x and y with keys A, B, C and A, B, D, and the results of left, inner, full, semi and anti joins drawn as grids, with NA where a key has no partner."}
 
 ![](figures/join-relationships.svg){fig-alt="Three joins with key lines drawn between a left and a right table: one-to-one keeps three rows, many-to-one keeps four rows with one unmatched key, and a duplicated key on both sides turns three rows into five."}
 
-- **One-to-one:** each key once on each side, for example signals and detection calls for the same probe and sample. The row count does not change.
-- **Many-to-one:** many measurements per sample on the left, one row per sample in the sample sheet on the right. The row count does not change, but a key with no partner gets `NA` in the new columns.
-- **Many-to-many:** a key repeated on both sides. Every combination is made, and the row count grows. This is almost never what you meant; it is how 240 rows became 288 in the case study.
-
-Two more questions belong to every join: **which keys have no partner** (`anti_join()` in both directions; in the case study, `a07` against `A07`), and **are the keys written the same way on both sides** (capitals, spaces, `Chr4` against `4`). A join does not warn about a key that silently fails to match.
-
-The relationship is a fact about the biology and the experiment, not about the code. A sample sheet has one row per sample because that is what a sample sheet *is*. Writing it down (`relationship = "many-to-one"`) turns that fact into a check that stops the script when the data disagree. The same idea, under the names *primary key* and *foreign key*, is the basis of every database.
+- **Before a join**, say the relationship (`relationship = "many-to-one"`): it predicts the row count, and R stops if the data disagree.
+- **Unmatched keys** vanish or become `NA` without a warning: check `anti_join()` both ways (`a07` against `A07` in the case study).
 
 ## Practise the thinking
 
-These tasks need no computer. Sketch the answer on paper first, then open the answer.
+Sketch first, then open the answer.
 
 ::: {.callout-tip collapse="true"}
-## 1. A qPCR machine exports one row per well, with columns `well`, `sample`, `gene`, `replicate` and `Cq`. A 96-well plate holds 4 samples × 3 genes × 3 technical replicates, and the rest of the plate is empty. What is the unit of observation, what identifies a row, and how many rows hold data?
+## 1. A qPCR export has one row per well: `well`, `sample`, `gene`, `replicate`, `Cq`. 4 samples × 3 genes × 3 replicates. What is one row, what is the key, and how many rows?
 
-The unit is one well: one technical replicate of one gene in one sample. `well` identifies a row on its own; so does `sample` + `gene` + `replicate`, which is the more useful key for analysis because it does not depend on the plate layout. 4 × 3 × 3 = 36 rows hold data. If you find 37, one well was typed twice; if you find fewer, a well failed or was left out.
+One well (one replicate of one gene in one sample). Key: `sample` + `gene` + `replicate` (or `well`). 4 × 3 × 3 = 36 rows.
 :::
 
 ::: {.callout-tip collapse="true"}
-## 2. Continue with the qPCR table: you want the mean Cq of the technical replicates, then the mean per gene. Draw the shape after each of the two steps. Which way of combining do you use for each?
+## 2. Mean Cq of the replicates, then the mean per gene: draw both shapes. Collapse or keep?
 
-First step: split by `sample` + `gene`, apply the mean, collapse: 4 × 3 = 12 rows, one per sample and gene. Second step: split by `gene`, collapse again: 3 rows. If you wanted each well's distance from its replicate mean (to spot an outlier well), you would keep instead: 36 rows with a new column.
+Collapse by `sample` + `gene`: 12 rows. Collapse by `gene`: 3 rows. To see each well's distance from its replicate mean, keep instead: 36 rows with a new column.
 :::
 
 ::: {.callout-tip collapse="true"}
-## 3. You join 300 measurements (many per sample) to a sample sheet of 25 samples, and get 312 rows. Without running anything, what are the possible causes, and how would you tell them apart?
+## 3. 300 measurements joined to a sheet of 25 samples give 312 rows. Why?
 
-A row count that grows means a key repeated on the right: some samples appear more than once in the sample sheet. 12 extra rows could be one sample listed twice with 12 measurements, or several duplicated samples with fewer measurements each. Count the keys on the right (`count(samples, sample) |> filter(n > 1)`) to find them. The fix depends on why: a typing error is removed; two real rows (for example, two RNA extractions of one sample) mean that the unit of the sample sheet was not one sample.
+A key repeated in the sample sheet: each copy duplicates that sample's measurements. Find it with `count(samples, sample) |> filter(n > 1)`.
 :::
 
 ::: {.callout-tip collapse="true"}
-## 4. Read the steps aloud: "take the calls, make them long, add the accession data, drop failed calls, then average per SNP and allele". Which of the four ideas on this page does each step use?
+## 4. "Make the calls long, add accession data, drop failed calls, average per SNP and allele." Name the idea behind each step.
 
-*Make them long:* the unit of observation changes from an accession to an accession at one SNP. *Add the accession data:* keys and relationships (many-to-one). *Drop failed calls:* a shape rule (rows can only go down). *Average per SNP and allele:* split–apply–combine, collapsing. A description like this, written before the code, is also a good prompt for a coding assistant, and a good test of what it gives back.
+Long: the unit of observation changes. Add: a many-to-one join. Drop: `filter()`, rows only go down. Average: split–apply–combine, collapsing. Written like this, it is also a good prompt for a coding assistant.
 :::
 
 ## Before the assignment
 
-The assignment has the same structure as the case study, with a bigger table. Before you write code, you may write a short **design note** at the top of `notes.md`. It is optional, but it takes ten minutes and saves more:
+Optional **design note** at the top of `notes.md`, ten minutes:
 
-1. For each of the three files: what one row is, and its key.
-2. The steps, in words, with the shape you expect after each one (390 probes × 12 samples after the first reshape, for example).
+1. Each file: one row is…, the key is….
+2. The steps in words, with the expected shape after each (390 probes × 12 samples after the first reshape).
 3. Each join and its relationship.
 
-Then write the code one step at a time and check each shape against your note. Where the code and the note disagree, one of them is wrong, and finding out which is the most useful thing you will do in the assignment.
+Then code one step at a time, and check each shape against the note.
 
-## Where these ideas return
-
-[Module 5](../05-visualization.qmd) maps the columns of a tidy table to the position, colour and shape of marks on a plot, which only works when one row is one observation. In [module 8](../08-statistics-reporting.qmd), a test per gene is split–apply–combine again, and the unit of observation decides what counts as a replicate. In [module 10](../10-genomic-ranges.qmd), joins match rows not by equal keys but by overlapping positions on a chromosome, and the many-to-many case becomes the normal one.
+**Further:** Posit's cheatsheets for [data transformation with dplyr](https://rstudio.github.io/cheatsheets/html/data-transformation.html) and [tidying data with tidyr](https://rstudio.github.io/cheatsheets/html/tidyr.html) draw every verb in this style. These ideas return in [module 5](../05-visualization.qmd) (one row per mark), [module 8](../08-statistics-reporting.qmd) (a test per group) and [module 10](../10-genomic-ranges.qmd) (joins by position).

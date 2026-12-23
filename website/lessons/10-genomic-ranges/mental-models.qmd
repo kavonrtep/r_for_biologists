@@ -1,7 +1,7 @@
 ---
 title: "Mental models: positions, intervals and overlaps"
 subtitle: "Module 10 · Mental models"
-description: "The ideas behind the code of module 10, which work in any genomics tool: bases and boundaries, operations on each interval or on the set, directions relative to the strand, overlaps as joins by position, and coverage as runs."
+description: "The ideas behind the code of module 10, drawn: bases and boundaries, operations on each interval or on the set, directions relative to the strand, overlaps as joins by position, and coverage as runs."
 format:
   live-html:
     theme: cosmo
@@ -19,135 +19,99 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-The Concepts guide taught `GRanges`, `promoters()` and `findOverlaps()`. The same work is done by bedtools on the command line, by pyranges in Python and by every genome browser, each with its own names. The ideas underneath are the same, and they are fewer than the functions. This page names five of them. You used each one in the case study; here they are drawn, so that you can recognise them in any tool and check what a tool, or an assistant, gives you. Allow about 20 minutes, with a pen and paper.
-
-| Idea | The question it makes you ask |
-|---|---|
-| [Bases and boundaries](#bases-and-boundaries) | Do these numbers count bases, or the gaps between them? |
-| [Each interval, or the whole set](#each-interval-or-the-whole-set) | Should the same number of intervals come out as went in? |
-| [Directions are relative](#directions-are-relative) | Upstream of what, on which strand, in which coordinate system? |
-| [An overlap is a join by position](#an-overlap-is-a-join-by-position) | One row per pair, per query or per subject, and compared with what? |
-| [Think in runs](#think-in-runs) | Where does the value change? |
+bedtools, pyranges and genome browsers use other names for the same few ideas. About 20 minutes, with a pen and paper.
 
 ## Bases and boundaries
 
-A genome is a row of bases. You can number the bases themselves, or the boundaries between them, and the two systems are both in daily use:
-
 ![](figures/bases-and-boundaries.svg){fig-alt="Seven bases numbered 1 to 7 inside the cells and boundaries numbered 0 to 7 between them; the same three-base interval is 2 to 4 one-based and 1 to 4 zero-based."}
 
-Once you see an interval as *a pair of boundaries*, the rules of zero-based coordinates stop being arbitrary: the width is a plain subtraction, two intervals touch when one's end equals the other's start, and an empty interval (an insertion point) is a start and an end that are equal. Once you see it as *a set of bases*, the one-based rules are natural: "the mutation is at position 3" names a base, not a gap.
+Every off-by-one error, in any language, confuses counting things with counting the gaps between them (Python's `x[1:4]` is R's `x[2:4]`).
 
-The same choice appears far beyond genomics. `x[1:4]` in Python and `x[2:4]` in R take the same three elements. Every off-by-one error, in any language, is a confusion between counting things and counting the gaps between them: the "fencepost" problem. A fence of 10 metres with a post every metre has 11 posts.
-
-**The habit.** For every file and every tool, find out once which system it uses, convert in one place (step 2 of the case study), and check the width against the source. Never add one "to be safe": that is the mistake that makes every interval one base too wide without any error.
+- **Habit:** find out each file's system once, convert in one place, check the width against the source. Never add one "to be safe".
 
 ## Each interval, or the whole set
 
-Interval operations fall into two families, and knowing which family an operation belongs to tells you what shape its result has before you run it:
-
 ![](figures/two-families.svg){fig-alt="Four peaks transformed by shift, resize and flank, which keep four intervals, and by reduce, gaps and disjoin, which return a different number of intervals."}
 
-- **Each interval alone** (intra-range: `shift()`, `resize()`, `flank()`, `promoters()`): one interval in, one out, in the same order. The result lines up with the input, so you can put it in a new column. This is `mutate()` from [module 4](../04-data-wrangling/mental-models.qmd#every-step-has-a-shape).
-- **The set as a whole** (inter-range: `reduce()`, `gaps()`, `disjoin()`, `coverage()`): the answer depends on how the intervals lie relative to each other, and the number that comes out is different. The link to individual inputs is lost. This is `summarise()`.
-
-The family tells you what can go wrong. An intra-range result has the wrong *positions* if the strand or the convention is wrong. An inter-range result has the wrong *count* if the wrong intervals were pooled together: merging across strands, or merging peaks from two samples that should have been compared. Before you call `reduce()`, say what the merged set means. In the case study, `reduce(genes)` gave the bases covered by any gene, so that no shared base was counted twice.
+- **One in, one out** (`shift()`, `resize()`, `flank()`, `promoters()`): the result lines up with the input. It is `mutate()` from [module 4](../04-data-wrangling/mental-models.qmd#every-verb-has-a-shape).
+- **Set in, new set out** (`reduce()`, `gaps()`, `disjoin()`, `coverage()`): the count changes and the link to each input is lost. It is `summarise()`. Before you pool, say what the merged set means.
 
 ## Directions are relative
 
-"Upstream", "the start of the gene" and "the first codon" are not positions on the chromosome. They are positions relative to the gene, and the gene has a direction:
-
 ![](figures/strand-direction.svg){fig-alt="A gene on the plus strand with its promoter to the left, and a gene on the minus strand with its promoter to the right; a window computed from the start coordinate by hand lands on the wrong side of the minus-strand gene."}
 
-A coordinate is only meaningful together with its **frame of reference**. The genome frame numbers bases from the left end of the chromosome. The gene frame starts at the transcription start site and runs in the direction of transcription. The coding frame counts only the bases of the coding exons, and the protein frame counts codons. Moving between them is most of the work of variant annotation: the assignment's task 2 walks from a genome position to a codon number, through all four frames.
+"Upstream" and "codon 112" are positions relative to the gene, not to the chromosome. A variant passes through four frames: genome → gene → coding sequence → protein.
 
-The mistake in step 4 of the case study, `start - 2000` for every gene, was a confusion of frames: it used the genome's "left" where the biology meant the gene's "before". The result was half the promoters on the wrong side of their genes, and it turned 67.5% of peaks in promoters into 40.5%. Nothing failed; every interval was a valid interval.
-
-**The habit.** Whenever you read a position, ask *relative to what?* When you write code that computes one, say the frame in a comment, and test it on a minus-strand gene, where the frames disagree.
+- **Habit:** for every position ask *relative to what?*, and test on a minus-strand gene. In the case study, `start - 2000` turned 67.5% of peaks in promoters into 40.5%, without an error.
 
 ## An overlap is a join by position
 
-In [module 4](../04-data-wrangling/mental-models.qmd#keys-and-relationships), a join matched rows whose keys were *equal*. An overlap matches rows whose intervals *share at least one base*. It is the same idea with a different matching rule, and it brings the same question: how many rows come out?
-
 ![](figures/overlap-join.svg){fig-alt="Three promoters and five peaks with dashed lines at each overlap: five pairs, four of five peaks touching a promoter, and three of three promoters with a peak."}
 
-With equal keys, many-to-many was a mistake. With positions, it is normal: a wide peak can touch two promoters, and a promoter can hold two peaks. So the result of an overlap has three different sizes, and each answers a different question:
+Like a [join](../04-data-wrangling/mental-models.qmd#joins-the-keys-decide-the-rows), but rows match when they share a base, so many-to-many is normal. One overlap, three counts:
 
 ```{webr}
 library(GenomicRanges)
-promoter <- GRanges("Chr1", IRanges(c(50, 380, 700), c(300, 560, 900)), name = c("p1", "p2", "p3"))
-peak <- GRanges("Chr1", IRanges(c(80, 240, 600, 760, 800), c(140, 420, 650, 820, 860)),
-                name = paste0("k", 1:5))
+promoter <- GRanges("Chr1", IRanges(c(50, 380, 700), c(300, 560, 900)))
+peak <- GRanges("Chr1", IRanges(c(80, 240, 600, 760, 800), c(140, 420, 650, 820, 860)))
 
 length(findOverlaps(peak, promoter))   # pairs
-sum(overlapsAny(peak, promoter))       # peaks that touch a promoter
-sum(overlapsAny(promoter, peak))       # promoters that hold a peak
+sum(overlapsAny(peak, promoter))       # peaks in a promoter
+sum(overlapsAny(promoter, peak))       # promoters with a peak
 ```
 
-The case study had the same three numbers on real data: 140 pairs, 135 of 200 peaks in a promoter, and 133 of 536 promoters with a peak. "68% of peaks are in promoters" and "25% of promoters are bound" are both true, and they answer different questions. Before you count, write the sentence you want to report, and count the thing that is its subject.
-
-**Compared with what?** A fraction needs a baseline. In the teaching genome, the promoter windows cover 24.5% of the bases, and a peak about 400 bases wide placed at random would touch one roughly a third of the time. So 67.5% means twice the random expectation: the factor really does prefer promoters. In a gene-dense genome, a headline like "40% of peaks in promoters" can mean no preference at all. The same reasoning, comparing what you observe with what chance alone would produce, is the basis of the tests in [module 8](../08-statistics-reporting.qmd).
+- **Of what?** The case study: 140 pairs, 135 of 200 peaks, 133 of 536 promoters. Write the sentence first, then count its subject.
+- **Compared with what?** Promoters cover 24.5% of the teaching genome, so a random 400-base peak touches one about a third of the time. 67.5% is twice that. The same logic underlies the tests of [module 8](../08-statistics-reporting.qmd).
 
 ## Think in runs
 
-Coverage, the number of intervals over each base, looks like a number per base. For a chromosome of 30 million bases that is 30 million numbers, but it changes only where an interval starts or ends:
-
 ![](figures/coverage-runs.svg){fig-alt="Four overlapping intervals, the coverage depth drawn as a step line above the axis, and the same coverage written as a few runs of value times length."}
 
-So describe it by its **runs**: value 1 for 100 bases, value 2 for 50, and so on. That is what an `Rle` stores, and what the bedGraph and BigWig formats store too:
+Coverage changes only where an interval starts or ends, so store the runs, not the bases: an `Rle`, a bedGraph, a BigWig.
 
 ```{webr}
-reads <- IRanges(start = c(1, 101, 151, 501), end = c(300, 400, 350, 700))
-cov <- coverage(reads, width = 800)
+cov <- coverage(IRanges(start = c(1, 101, 151, 501), end = c(300, 400, 350, 700)), width = 800)
 cov
-max(cov)                                # the deepest pile-up
-sum(runLength(cov)[runValue(cov) >= 2]) # bases covered at least twice
+sum(runLength(cov)[runValue(cov) >= 2])   # bases covered at least twice
 ```
 
-The idea underneath is one of the most useful in computing: **only the events matter**. Each interval contributes two events, +1 at its start and −1 after its end; sort the events and walk along them, and you have the coverage, the merged intervals and the gaps, without ever visiting a base in between. Tools that handle whole genomes in seconds work this way, and it is why `reduce()` and `coverage()` are fast however long the chromosome.
+**Only the events matter:** +1 at each start, −1 after each end, sorted and walked once. This gives coverage, merged intervals and gaps for a whole genome in seconds.
 
 ## Practise the thinking
 
-Sketch the answer on paper first, then open the answer.
+Sketch first, then open the answer.
 
 ::: {.callout-tip collapse="true"}
-## 1. A BED line reads `Chr2  999  1000`. How many bases is that, which one-based position, and what would it be after the mistake of adding one to both ends?
+## 1. BED line `Chr2 999 1000`: how many bases, which one-based position, and what does "+1 on both ends" make of it?
 
-One base: the width is 1000 − 999 = 1. In one-based coordinates it is base 1000 (start 999 + 1 = 1000, end 1000). Adding one to both ends gives 1000–1001 one-based: two bases, the right one and its neighbour. A SNP has become a dinucleotide, and nothing complains.
+One base, position 1000. "+1 on both ends" gives 1000–1001: two bases. A SNP became a dinucleotide, and nothing complained.
 :::
 
 ::: {.callout-tip collapse="true"}
-## 2. For each operation, say whether it returns one interval per input and keeps their order: `promoters(genes)`, `reduce(peaks)`, `flank(exons, 50)`, `gaps(genes)`, `resize(peaks, 200, fix = "center")`.
+## 2. One per input, or a new set? `promoters(genes)`, `reduce(peaks)`, `flank(exons, 50)`, `gaps(genes)`, `resize(peaks, 200)`.
 
-One per input, in order: `promoters()`, `flank()` and `resize()`. A new set with its own length: `reduce()` and `gaps()`. Only the first group can be stored as a column next to the input, for example `genes$promoter_gc <- ...` computed on `promoters(genes)`.
+One per input: `promoters()`, `flank()`, `resize()`; these can be stored as a column next to the input. A new set: `reduce()`, `gaps()`.
 :::
 
 ::: {.callout-tip collapse="true"}
-## 3. A gene on the minus strand runs from 20,001 to 23,000. Where is its transcription start site, and where is the region from 500 bases upstream to the TSS?
+## 3. A minus-strand gene spans 20,001–23,000. Where is the TSS, and where are the 500 bases upstream?
 
-The TSS is at 23,000, the right end, because the gene is read leftwards. "Upstream" is further right: the region is 23,001–23,500, with the TSS itself making 23,000–23,500 if you include it. The by-hand answer, 19,501–20,000, lies just beyond the gene's 3′ end.
+TSS at 23,000. Upstream is to the right: 23,001–23,500. The by-hand 19,501–20,000 lies beyond the gene's 3′ end.
 :::
 
 ::: {.callout-tip collapse="true"}
-## 4. A colleague writes "the 38 variants hit 41 genes". What has probably happened, and what sentence would you rather report?
+## 4. "The 38 variants hit 41 genes." What happened?
 
-Counting pairs: some variants overlap two genes (overlapping or nested genes, or a gene on each strand), so the pairs outnumber the variants. Decide what the subject of the sentence is. A sentence such as "of 38 variants, 30 fall in a gene, and 3 of these fall in two overlapping genes" counts variants, and says where the extra pairs came from. The assignment asks for exactly one region per call for this reason: the five region counts must add up to 38.
-:::
-
-::: {.callout-tip collapse="true"}
-## 5. You compare ChIP peaks between two conditions and run `reduce(c(peaks_a, peaks_b))`. What question does the result answer, and what question can it no longer answer?
-
-It answers "which regions are bound in either condition", as merged, non-overlapping regions. It can no longer tell which condition each region came from, or whether a region was bound in both: the link to the inputs is lost, as with any inter-range operation. To compare, keep the merged regions as a common reference and count the overlaps of each condition with them separately.
+Pairs were counted: some variants lie in two overlapping genes. Count variants instead, and give each one exactly one region; the region counts then add up to 38.
 :::
 
 ## Before the assignment
 
-The assignment walks a variant from a genome position to an amino acid. Before you write the rules for the agent in `AGENTS.md`, you may write a short **design note** at the top of `notes.md`. It is optional; it also makes good agent rules:
+Optional **design note** at the top of `notes.md`, which also gives you good rules for `AGENTS.md`:
 
-1. The coordinate system of each input file, and where the conversion happens, if any.
-2. The frames a coding variant passes through (genome, coding sequence, codon, protein), and what changes on the minus strand.
-3. For each overlap you will compute: the query, the subject, and whether you want one row per pair or one per variant.
-4. The precedence of the regions (coding before UTR before intron, and so on), so that every variant gets exactly one.
+1. The coordinate system of each file, and where it is converted.
+2. The frames a coding variant passes through, and what changes on the minus strand.
+3. Each overlap: query, subject, one row per pair or per variant?
+4. The precedence of regions (coding > UTR > intron > …), so that every variant gets exactly one.
 
-## Where these ideas return
-
-The shape of an overlap is the shape of a join, so the row-count habits of [module 4](../04-data-wrangling/mental-models.qmd) apply unchanged. [Module 11](../11-r-packages.qmd) turns functions like the assignment's into a package, where each function's documentation states its contract, including the coordinate system of its inputs. The extension module on [genomic visualisation](../e3-genomic-visualization.qmd) draws tracks like the figures on this page, and every track is a set of intervals in one coordinate system.
+**Further:** the [bedtools documentation](https://bedtools.readthedocs.io/) draws each interval operation as tracks, as here. The tracks return in the extension module on [genomic visualisation](../e3-genomic-visualization.qmd).
