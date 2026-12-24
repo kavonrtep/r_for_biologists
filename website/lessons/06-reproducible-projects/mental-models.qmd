@@ -1,0 +1,129 @@
+---
+title: "Mental models: folders, paths, programs, snapshots and computed reports"
+subtitle: "Module 6 · Mental models"
+description: "The ideas behind the commands of module 6, drawn: a project where data flow one way, relative paths that start where you stand, a program with arguments in and output, messages and an exit status out, Git's four places, and a report that computes its numbers."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Python projects, Snakemake pipelines and lab notebooks on a cluster are built from the same ideas; only the commands differ. About 20 minutes, with a pen and paper.
+
+## The data flow one way
+
+![](figures/project-flow.svg){fig-alt="The variant-report project as an annotated folder tree, coloured as input, code and output, beside its flow: data/raw is read by prepare.R, which writes data/derived/variants.csv with 22 of 28 calls; figure.R writes results/variants.png; quarto render turns report.qmd into report.html; nothing is written back into data/raw."}
+
+Every file in a project is one of three kinds: **input** that arrived and is never edited, **code and text** that you write, and **output** that the code rebuilds. Arrows go from input to output, never back.
+
+- **Decide:** for each file, which kind? Inputs and code are committed; outputs go into `.gitignore`.
+- **Habit:** the real test is to delete every output and rebuild from the README alone.
+
+## A relative path starts where you stand
+
+![](figures/paths.svg){fig-alt="A folder tree from the root down to variant-report with data/raw/calls.tsv and scripts/prepare.R. Standing in variant-report, the relative path data/raw/calls.tsv finds the file; standing in scripts, the same text points to scripts/data/raw/calls.tsv, which does not exist. On another computer the relative path still works and an absolute path to /home/jana does not."}
+
+A relative path is half an address: the other half is the working directory. Fix the place you stand (the project folder), and the same relative paths work on every computer.
+
+```{webr}
+dir.create("variant-report/data/raw", recursive = TRUE, showWarnings = FALSE)
+dir.create("variant-report/scripts", showWarnings = FALSE)
+writeLines("sample\tchrom\tpos", "variant-report/data/raw/calls.tsv")
+
+old <- setwd("variant-report")       # A: the project folder
+file.exists("data/raw/calls.tsv")
+setwd("scripts")                     # B: one folder down
+basename(getwd())
+file.exists("data/raw/calls.tsv")
+file.exists("../data/raw/calls.tsv")
+setwd(old)
+```
+
+- **Watch out:** "does not exist" or "cannot open file" means *not at this path, from here*. Ask `pwd` before you change the path, and never fix it with `setwd()` or `../`.
+
+## A program: arguments in, three things out
+
+![](figures/program.svg){fig-alt="The command Rscript --vanilla scripts/prepare.R split into program, option and argument; the running script has three outputs: standard output, standard error and an exit status. As received, with the wrong path, it writes nothing, prints an error that data/calls.tsv does not exist, and exits with status 1; with the path fixed it prints that 22 of 28 calls passed, writes data/derived/variants.csv and exits with 0."}
+
+Every command, `ls` as much as your R script, is this box: arguments go in as text; results, messages and a status come out on separate channels. Programs can be chained because each step can tell whether the one before it failed.
+
+- **Habit:** results to standard output (`cat()`), progress to standard error (`message()`), and `stop()` for a failure, so that the status is 1.
+- **Watch out:** a script that prints "Error" with `cat()` and ends normally exits with 0: to a pipeline, it succeeded.
+
+## Git: four places
+
+![](figures/git-places.svg){fig-alt="Four boxes: working folder, staging area, history and the remote origin. git add moves an edited file into the staging area, git commit records it in the history, git push sends commits to the remote; git restore brings a file back from the history, and git pull or clone bring commits from the remote and update the working folder. Below, the git status output after each step: M in the second column after editing, in the first column after git add, ahead 1 after the commit, in step after the push, and ?? for untracked results."}
+
+Each Git command moves work from one box to the next; `git status` says where everything is. A commit is a snapshot of the staging area, not of your folder, and only commits travel to the remote.
+
+- **Decide:** which changes make one commit? Stage those, read `git diff --staged`, commit with a message that says what it does.
+- **Watch out:** an edit made after `git add` is not in the commit (`git status` shows `MM`).
+
+## A report computes its numbers
+
+![](figures/report-computes.svg){fig-alt="Two versions of the variant table as small bar charts: as committed, the EMS lines M01, M02 and M03 carry 7, 6 and 8 variants; after a find-and-replace slip, 15, 6 and 0. The same line of report.qmd with inline R code renders as 3 lines with 7 variants on average, and as 2 lines with 10.5, which disagrees with the README. A sentence typed by hand would say 7 for both."}
+
+A number in a report is either computed from the data when it is rendered, or copied by hand. Only the computed one changes when the data change, for a new line or for a damaged file.
+
+```{webr}
+mutants <- rep(c("M01", "M02", "M03"), times = c(7, 6, 8))   # one sample code per variant
+sentence <- function(mutants) {
+  paste("The", length(unique(mutants)), "sequenced EMS lines carry",
+        mean(table(mutants)), "variants on average.")
+}
+sentence(mutants)
+mutants[mutants == "M03"] <- "M01"                            # the find-and-replace slip
+sentence(mutants)
+```
+
+- **Habit:** every number in the text is inline code, rounded; the README states the numbers to expect, so that a change shows.
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. In `~/06-plastid-ddpcr/scripts` you type `Rscript --vanilla copy_number.R`, which reads `data/raw/wells.csv`. What happens, and what is the right fix?
+
+It stops: from `scripts/`, the path points to `scripts/data/raw/wells.csv`. Do not change the path; `cd ..` to the project folder and run `Rscript --vanilla scripts/copy_number.R`, as the README says.
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. Sort the ddPCR starter's files into input, code or output: `wells.csv`, `samples.csv`, `analysis_FINAL_v2.R`, `summary.csv`, `README.md`, and the `report.html` you will render. Which are committed?
+
+Input: `wells.csv` and `samples.csv` (into `data/raw/`). Code and text: the script and `README.md`. Output: `summary.csv` and `report.html`, rebuilt and ignored. Commit the first four.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. You edit `copy_number.R`, run `git add`, edit it again, commit and push. What is on the remote, and what does `git status --short` show now?
+
+The version at `git add`. The second edit is still only in your folder: ` M scripts/copy_number.R`, with the `M` in the second column.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. Your report says "Col-0 fell from 1090 to 624 copies", typed from the console. You then find a fourth failed well. What goes wrong, and what is the fix?
+
+The table and the figure change when you render again; the sentence does not. Compute both numbers inline from the summary table and round them, as in `` `r knitr::inline_expr("round(col0_14)")` ``.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`, ten minutes:
+
+1. The tree you will build: every starter file sorted into input (`data/raw/`), code (`scripts/`, `report.qmd`, `README.md`) or output (`results/`, ignored).
+2. The commands in the order the README will give them, each with what it reads, writes and prints (144 wells, 3 excluded, 12 groups of 3 plants).
+3. Your six or more commits, one line each, in the words of their messages.
+4. The numbers the report computes inline, and the value to expect for one of them (Col-0 at 14 days: about 1090).
+
+Then move one step at a time, and run `git status` after each.
+
+**Further:** Posit's [Quarto cheatsheet](https://rstudio.github.io/cheatsheets/html/quarto.html), the Software Carpentry lessons on [the Unix shell](https://swcarpentry.github.io/shell-novice/) and [version control with Git](https://swcarpentry.github.io/git-novice/), and [Happy Git and GitHub for the useR](https://happygitwithr.com/). These ideas return in [module 7](../07-agentic-development.qmd) (commit before an agent works, read its changes with `git diff`), [module 8](../08-statistics-reporting.qmd) (a report of a statistical analysis) and [module 11](../11-r-packages.qmd) (the command-line script becomes a package with tests).

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 422" width="800" height="422" role="img" aria-label="The command Rscript --vanilla scripts/prepare.R split into program, option and argument; the running script has three outputs: standard output, standard error and an exit status. As received, with the wrong path, it writes nothing, prints an error that data/calls.tsv does not exist, and exits with status 1; with the path fixed it prints that 22 of 28 calls passed, writes data/derived/variants.csv and exits with 0" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>The command Rscript --vanilla scripts/prepare.R split into program, option and argument; the running script has three outputs: standard output, standard error and an exit status. As received, with the wrong path, it writes nothing, prints an error that data/calls.tsv does not exist, and exits with status 1; with the path fixed it prints that 22 of 28 calls passed, writes data/derived/variants.csv and exits with 0</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A program: arguments in; output, messages and a status out</text>
+<text x="20" y="74" font-size="16" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">$ Rscript --vanilla scripts/prepare.R</text>
+<path d="M40.2,84 v6 H103.39999999999999 v-6" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="71.8" y="108" font-size="12.5" font-weight="600" fill="#555" text-anchor="middle">program</text>
+<path d="M117.0,84 v6 H199.4 v-6" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="158.2" y="108" font-size="12.5" font-weight="600" fill="#555" text-anchor="middle">option</text>
+<path d="M213.0,84 v6 H372.2 v-6" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="292.6" y="108" font-size="12.5" font-weight="600" fill="#555" text-anchor="middle">argument</text>
+<text x="20" y="132" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">It reads data/raw/calls.tsv and data/raw/samples.tsv.</text>
+<rect x="430" y="48" width="120" height="84" rx="8" fill="white" stroke="#2f6b48" stroke-width="2"/>
+<text x="490" y="86" font-size="13" fill="#1e4d33" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prepare.R</text>
+<text x="490" y="106" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">running in R</text>
+<line x1="552" y1="60" x2="594" y2="60" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="600" y="65" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">standard output</text>
+<text x="718" y="65" font-size="12" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&gt; file</text>
+<line x1="552" y1="90" x2="594" y2="90" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="600" y="95" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">standard error</text>
+<text x="718" y="95" font-size="12" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2&gt; file</text>
+<line x1="552" y1="120" x2="594" y2="120" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="600" y="125" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">exit status</text>
+<text x="718" y="125" font-size="12" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">echo $?</text>
+<rect x="220" y="160" width="285" height="26" fill="#1e4d33"/>
+<text x="232" y="178" font-size="13" font-weight="600" fill="white" text-anchor="start">As received: wrong path</text>
+<rect x="505" y="160" width="285" height="26" fill="#1e4d33"/>
+<text x="517" y="178" font-size="13" font-weight="600" fill="white" text-anchor="start">Path fixed</text>
+<rect x="20" y="186" width="770" height="44" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="32" y="206" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">standard output</text>
+<text x="32" y="223" font-size="11.5" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">cat(): results</text>
+<text x="232" y="206" font-size="11.5" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">(nothing)</text>
+<text x="517" y="206" font-size="11.5" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">(nothing)</text>
+<rect x="20" y="230" width="770" height="64" fill="white" stroke="#dfe8dc"/>
+<text x="32" y="250" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">standard error</text>
+<text x="32" y="267" font-size="11.5" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">message(), errors</text>
+<text x="232" y="250" font-size="11.5" fill="#d9822b" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error:</text>
+<text x="232" y="267" font-size="11.5" fill="#d9822b" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">! 'data/calls.tsv' does not exist in</text>
+<text x="232" y="284" font-size="11.5" fill="#d9822b" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">current working directory: '…'</text>
+<text x="517" y="250" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Wrote data/derived/variants.csv:</text>
+<text x="517" y="267" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">22 of 28 calls passed the filters.</text>
+<rect x="20" y="294" width="770" height="44" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="32" y="314" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">exit status</text>
+<text x="32" y="331" font-size="11.5" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">echo $?</text>
+<text x="232" y="314" font-size="11.5" fill="#d9822b" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1   a pipeline stops here</text>
+<text x="517" y="314" font-size="11.5" fill="#2f6b48" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0</text>
+<rect x="20" y="338" width="770" height="44" fill="white" stroke="#dfe8dc"/>
+<text x="32" y="358" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">files written</text>
+<text x="232" y="358" font-size="11.5" fill="#555" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">none</text>
+<text x="517" y="358" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/derived/variants.csv</text>
+<text x="20" y="406" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">An error that stops an R script gives exit status 1, so a pipeline, Make or a test runner knows the step failed.</text>
+</svg>

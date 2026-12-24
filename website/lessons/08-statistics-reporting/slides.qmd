@@ -321,6 +321,16 @@ legend("topright", names(cell_colour), col = cell_colour, pch = 16, bty = "n")
 - Step 6: t-tests find 105 genes at FDR 5%. Predict: more or fewer with `lm(y ~ batch + treatment)`?
 - What if the columns had not been matched?
 
+## Count the units
+
+![](figures/units.svg){fig-alt="Four control and four heat plants, each drawn as a box with its three qPCR well values and their mean; a t-test that treats the 24 wells as independent gives p = 0.006, and a t-test on the 8 plant means gives p = 0.16." height="540"}
+
+## Each sample is a point
+
+![](figures/gene-space.svg){fig-alt="The case study's 12 samples as points: with two genes as axes, HSP101 separates heat from control and gene1191 separates the two batches, and a distance is the line between two points; with all 2,000 genes, PCA finds PC1 (43%), which separates the batches, and PC2 (21%), which separates heat." height="500"}
+
+More on the [Mental models](mental-models.qmd) page.
+
 # Discussion and next week
 
 ## Discussion

@@ -330,6 +330,14 @@ In pairs, 25 minutes, on the [case study page](case-study.qmd):
 - **Step 5:** which success criterion catches the second error?
 - **Step 7:** write the log entry for one step
 
+## Review: join the plan to the diff
+
+![](figures/diff-review.svg){fig-alt="The four method steps of the qPCR plan beside the diff of the agent's first fold_change pipeline: steps 2, 3 and 4 are linked to their lines, step 2's subtraction is reversed, step 1 has no line at all, and one line, filter(ct < 35), belongs to no step; the tests caught the first two findings but not the extra line." height="540"}
+
+## Where the agent may read, change and run
+
+![](figures/trust-zones.svg){fig-alt="An annotated folder tree of the home folder on the course server: reading the key file and the ssh folder is denied; other projects are outside the project, so the agent asks; in the project folder every edit asks, data/raw and tests are protected only by rules in AGENTS.md, read-only git commands run freely and git commit and push are denied; any other command asks." height="540"}
+
 ## Discussion
 
 When would you **not** use an agent?

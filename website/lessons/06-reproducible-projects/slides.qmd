@@ -256,6 +256,16 @@ Download the variant-report project, `git init`, and follow the README literally
 - Damage a raw file; how do you see it, and get it back?
 - Delete every output and rebuild: are the numbers the same?
 
+## Data flow one way
+
+![](figures/project-flow.svg){fig-alt="The variant-report project as an annotated folder tree, coloured as input, code and output, beside its flow: data/raw is read by prepare.R, which writes data/derived/variants.csv with 22 of 28 calls; figure.R writes results/variants.png; quarto render turns report.qmd into report.html; nothing is written back into data/raw." height="500"}
+
+## Git: four places
+
+![](figures/git-places.svg){fig-alt="Four boxes: working folder, staging area, history and the remote origin, with git add, commit and push moving work forward, git restore and git pull bringing it back, and the git status output after each step." height="500"}
+
+More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion
 
 A README has three readers: you in six months, a colleague, and a coding agent (module 7).

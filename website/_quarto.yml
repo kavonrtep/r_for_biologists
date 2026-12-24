@@ -137,6 +137,8 @@ website:
                 href: exercises/project-checks.qmd
               - text: Case study
                 href: lessons/06-reproducible-projects/case-study.qmd
+              - text: Mental models
+                href: lessons/06-reproducible-projects/mental-models.qmd
               - text: Assignment
                 href: lessons/06-reproducible-projects/assignment.qmd
               - text: Summary
@@ -152,6 +154,8 @@ website:
                 href: exercises/agent-checks.qmd
               - text: Case study
                 href: lessons/07-agentic-development/case-study.qmd
+              - text: Mental models
+                href: lessons/07-agentic-development/mental-models.qmd
               - text: Assignment
                 href: lessons/07-agentic-development/assignment.qmd
               - text: Summary
@@ -169,6 +173,8 @@ website:
                 href: exercises/statistics-checks.qmd
               - text: Case study
                 href: lessons/08-statistics-reporting/case-study.qmd
+              - text: Mental models
+                href: lessons/08-statistics-reporting/mental-models.qmd
               - text: Assignment
                 href: lessons/08-statistics-reporting/assignment.qmd
               - text: Summary

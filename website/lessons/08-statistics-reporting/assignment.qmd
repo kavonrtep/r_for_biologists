@@ -4,7 +4,7 @@ subtitle: "Module 8 · Assignment"
 description: "Cluster real single-cell RNA-seq data: align the cell table with the count matrix, remove damaged cells, write a test for normalisation, let a coding agent implement PCA and clustering under review, name the clusters from marker genes, test the markers with a false discovery rate, and say what cells from one sample can show."
 ---
 
-In the [case study](case-study.qmd) the samples were the observations and PCA showed a batch. In this assignment the observations are **single cells**: 1,980 cells from one *Arabidopsis* root tip, each with counts for 1,583 genes. The data are real, from a published root atlas. Your question is the first one asked of any single-cell experiment: **which cells belong together, and what cell types are they?** You plan and test, OpenCode implements the clustering, and you decide what the clusters mean. Allow about 2 hours.
+In the [case study](case-study.qmd) the samples were the observations and PCA showed a batch. In this assignment the observations are **single cells**: 1,980 cells from one *Arabidopsis* root tip, each with counts for 1,583 genes. The data are real, from a published root atlas. Your question is the first one asked of any single-cell experiment: **which cells belong together, and what cell types are they?** You plan and test, OpenCode implements the clustering, and you decide what the clusters mean. Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

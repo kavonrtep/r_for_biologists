@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="A language model and its tools in a loop: the model reads the whole context window, asks for a tool, and the result is appended to the context. The window holds built-in instructions, AGENTS.md, the request, PLAN.md, a data file whose note reads like an instruction, test output and the agent's answers; release notes it did not open, a hand calculation not written down, the previous session and unwritten intentions are not in it, so the model guesses" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>A language model and its tools in a loop: the model reads the whole context window, asks for a tool, and the result is appended to the context. The window holds built-in instructions, AGENTS.md, the request, PLAN.md, a data file whose note reads like an instruction, test output and the agent's answers; release notes it did not open, a hand calculation not written down, the previous session and unwritten intentions are not in it, so the model guesses</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">The model sees only what is in its context window</text>
+<rect x="30" y="70" width="150" height="54" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
+<text x="105" y="94" font-size="14" font-weight="600" fill="#1d2420" text-anchor="middle">language model</text>
+<text x="105" y="112" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">reads, then answers</text>
+<rect x="30" y="250" width="150" height="54" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
+<text x="105" y="274" font-size="14" font-weight="600" fill="#1d2420" text-anchor="middle">tools</text>
+<text x="105" y="292" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">read · edit · run</text>
+<line x1="105" y1="126" x2="105" y2="246" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="113" y="182" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">asks for</text>
+<text x="113" y="197" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">a tool</text>
+<path d="M182,277 C230,277 236,250 262,250" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="196" y="304" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">result</text>
+<text x="196" y="319" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">appended</text>
+<path d="M262,110 C230,110 220,97 184,97" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="204" y="86" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">reads all</text>
+<text x="30" y="340" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">One request can go round</text>
+<text x="30" y="357" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">this loop many times.</text>
+<rect x="266" y="56" width="270" height="284" rx="10" fill="white" stroke="#2f6b48" stroke-width="2"/>
+<text x="280" y="78" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">context window</text>
+<text x="524" y="78" font-size="12" font-weight="normal" fill="#555" text-anchor="end">fixed size</text>
+<rect x="278" y="90" width="246" height="26" rx="5" fill="#dfe8dc" stroke="#dfe8dc" stroke-width="1"/>
+<text x="288" y="107.5" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">built-in instructions</text>
+<rect x="278" y="124" width="246" height="26" rx="5" fill="#dfe8dc" stroke="#dfe8dc" stroke-width="1"/>
+<text x="288" y="141.5" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">AGENTS.md (read at start)</text>
+<rect x="278" y="158" width="246" height="26" rx="5" fill="#cfe3d3" stroke="#cfe3d3" stroke-width="1"/>
+<text x="288" y="175.5" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">your request: @PLAN.md, step 1</text>
+<rect x="278" y="192" width="246" height="26" rx="5" fill="#cfe3d3" stroke="#cfe3d3" stroke-width="1"/>
+<text x="288" y="209.5" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">PLAN.md</text>
+<rect x="278" y="226" width="246" height="26" rx="5" fill="#fbe3c4" stroke="#d9822b" stroke-width="2"/>
+<text x="288" y="243.5" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/samples.csv</text>
+<rect x="278" y="260" width="246" height="26" rx="5" fill="#dfe8dc" stroke="#dfe8dc" stroke-width="1"/>
+<text x="288" y="277.5" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">test output (an error)</text>
+<rect x="278" y="294" width="246" height="26" rx="5" fill="#dfe8dc" stroke="#dfe8dc" stroke-width="1"/>
+<text x="288" y="311.5" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">the agent's own answers</text>
+<text x="546" y="238" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">a note in it reads</text>
+<text x="546" y="253" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">like an instruction</text>
+<text x="266" y="360" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">Full? Older parts are summarised, and details are lost.</text>
+<rect x="560" y="276" width="232" height="118" rx="10" fill="white" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="572" y="298" font-size="14" font-weight="600" fill="#555" text-anchor="start">not in the context</text>
+<text x="572" y="322" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">· the release notes it did not open</text>
+<text x="572" y="342" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">· a hand calculation not in PLAN.md</text>
+<text x="572" y="362" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">· the last session, after /new</text>
+<text x="572" y="382" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">· what you meant but did not write</text>
+<text x="572" y="416" font-size="12.5" font-weight="600" fill="#b5452f" text-anchor="start">→ the model guesses, fluently</text>
+</svg>

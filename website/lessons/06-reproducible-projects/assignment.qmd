@@ -4,7 +4,7 @@ subtitle: "Module 6 · Assignment"
 description: "Turn a messy ddPCR analysis folder into a reproducible project: lay it out with git mv, make the script run from a clean session with command-line arguments, decide what Git tracks, write a Quarto report with computed numbers, and prove that a fresh clone rebuilds everything."
 ---
 
-In the [case study](case-study.qmd) you checked a project that was almost right. In this assignment you start from a folder that is typical of a real lab: the output of a droplet digital PCR experiment, a script called `analysis_FINAL_v2.R` that worked on its author's laptop, and an output file that nobody can trace. You turn it into a project that anyone can rebuild from a fresh clone with documented commands. The analysis itself is short; most of the work is in the terminal and in Git. Allow about 2 hours.
+In the [case study](case-study.qmd) you checked a project that was almost right. In this assignment you start from a folder that is typical of a real lab: the output of a droplet digital PCR experiment, a script called `analysis_FINAL_v2.R` that worked on its author's laptop, and an output file that nobody can trace. You turn it into a project that anyone can rebuild from a fresh clone with documented commands. The analysis itself is short; most of the work is in the terminal and in Git. Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

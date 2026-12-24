@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418" role="img" aria-label="The variant-report project as an annotated folder tree, coloured as input, code and output, beside its flow: data/raw is read by prepare.R, which writes data/derived/variants.csv with 22 of 28 calls; figure.R writes results/variants.png; quarto render turns report.qmd into report.html; nothing is written back into data/raw" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>The variant-report project as an annotated folder tree, coloured as input, code and output, beside its flow: data/raw is read by prepare.R, which writes data/derived/variants.csv with 22 of 28 calls; figure.R writes results/variants.png; quarto render turns report.qmd into report.html; nothing is written back into data/raw</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A project: the data flow one way</text>
+<text x="28" y="65" font-size="13" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">variant-report/</text>
+<text x="180" y="65" font-size="12" font-weight="normal" fill="#555" text-anchor="start"></text>
+<rect x="20" y="74" width="370" height="24" fill="#dfe8dc" rx="4"/>
+<text x="28" y="91" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── README.md</text>
+<text x="180" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="start">the commands, in order</text>
+<rect x="20" y="100" width="370" height="24" fill="#dfe8dc" rx="4"/>
+<text x="28" y="117" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── .gitignore</text>
+<text x="180" y="117" font-size="12" font-weight="normal" fill="#555" text-anchor="start">what Git skips</text>
+<text x="28" y="143" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── data/</text>
+<text x="180" y="143" font-size="12" font-weight="normal" fill="#555" text-anchor="start"></text>
+<rect x="20" y="152" width="370" height="24" fill="#f6dcc0" rx="4"/>
+<text x="28" y="169" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   ├── raw/</text>
+<text x="180" y="169" font-size="12" font-weight="normal" fill="#555" text-anchor="start">calls.tsv, samples.tsv</text>
+<rect x="20" y="178" width="370" height="24" fill="#d9dcef" rx="4"/>
+<text x="28" y="195" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   └── derived/</text>
+<text x="180" y="195" font-size="12" font-weight="normal" fill="#555" text-anchor="start">variants.csv</text>
+<rect x="20" y="204" width="370" height="24" fill="#dfe8dc" rx="4"/>
+<text x="28" y="221" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── scripts/</text>
+<text x="180" y="221" font-size="12" font-weight="normal" fill="#555" text-anchor="start">check_setup.R, prepare.R, figure.R</text>
+<rect x="20" y="230" width="370" height="24" fill="#d9dcef" rx="4"/>
+<text x="28" y="247" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── results/</text>
+<text x="180" y="247" font-size="12" font-weight="normal" fill="#555" text-anchor="start">variants.png</text>
+<rect x="20" y="256" width="370" height="24" fill="#dfe8dc" rx="4"/>
+<text x="28" y="273" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── report.qmd</text>
+<text x="180" y="273" font-size="12" font-weight="normal" fill="#555" text-anchor="start">text with inline R code</text>
+<rect x="20" y="282" width="370" height="24" fill="#d9dcef" rx="4"/>
+<text x="28" y="299" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">└── report.html</text>
+<text x="180" y="299" font-size="12" font-weight="normal" fill="#555" text-anchor="start">the rendered report</text>
+<rect x="20" y="324" width="16" height="16" fill="#f6dcc0" rx="3"/>
+<text x="44" y="337" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">input: as it arrived; never edited; committed</text>
+<rect x="20" y="346" width="16" height="16" fill="#dfe8dc" rx="3"/>
+<text x="44" y="359" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">code and text: written by you; committed</text>
+<rect x="20" y="368" width="16" height="16" fill="#d9dcef" rx="3"/>
+<text x="44" y="381" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">output: rebuilt by the scripts; ignored</text>
+<rect x="440" y="48" width="220" height="46" rx="6" fill="#f6dcc0" stroke="white"/>
+<text x="452" y="68" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/</text>
+<text x="452" y="86" font-size="12" font-weight="normal" fill="#555" text-anchor="start">calls.tsv, samples.tsv</text>
+<line x1="470" y1="96" x2="470" y2="128" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="484" y="117" font-size="12" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prepare.R</text>
+<rect x="440" y="130" width="220" height="46" rx="6" fill="#d9dcef" stroke="white"/>
+<text x="452" y="150" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/derived/variants.csv</text>
+<text x="452" y="168" font-size="12" font-weight="normal" fill="#555" text-anchor="start">22 of 28 calls passed</text>
+<line x1="470" y1="178" x2="470" y2="210" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="484" y="199" font-size="12" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">figure.R</text>
+<rect x="440" y="212" width="220" height="46" rx="6" fill="#d9dcef" stroke="white"/>
+<text x="452" y="232" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">results/variants.png</text>
+<text x="452" y="250" font-size="12" font-weight="normal" fill="#555" text-anchor="start">22 variants in 4 samples</text>
+<line x1="470" y1="260" x2="470" y2="292" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="484" y="281" font-size="12" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">quarto render report.qmd</text>
+<rect x="440" y="294" width="220" height="46" rx="6" fill="#d9dcef" stroke="white"/>
+<text x="452" y="314" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">report.html</text>
+<text x="452" y="332" font-size="12" font-weight="normal" fill="#555" text-anchor="start">numbers computed from the data</text>
+<path d="M 662 153 C 704 150, 704 74, 666 71" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M689,107 l10,10 M699,107 l-10,10" fill="none" stroke="#d9822b" stroke-width="2.6"/>
+<text x="710" y="102" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">never</text>
+<text x="710" y="117" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">written</text>
+<text x="710" y="132" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">back</text>
+<text x="440" y="386" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">The test: delete every output, run the README commands,</text>
+<text x="440" y="404" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">and the same 22 of 28 come back.</text>
+</svg>

@@ -1,0 +1,107 @@
+---
+title: "Mental models: context, contracts, zones and diffs"
+subtitle: "Module 7 · Mental models"
+description: "The ideas behind working with a coding agent, drawn: the loop and what is in its context window, specify–delegate–verify with tests that go from red to green, the zones where an agent may read, change and run, and a review that matches the diff to the plan."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Agents, models and their commands change every few months; these pictures do not. They hold for OpenCode, for any other agent, and for a human colleague you hand a task to. About 20 minutes, with a pen and paper.
+
+## The agent sees only its context
+
+![](figures/agent-context.svg){fig-alt="A language model and its tools in a loop: the model reads the whole context window, asks for a tool, and the result is appended to the context. The window holds built-in instructions, AGENTS.md, the request, PLAN.md, a data file whose note reads like an instruction, test output and the agent's answers; release notes it did not open, a hand calculation not written down, the previous session and unwritten intentions are not in it, so the model guesses."}
+
+Whatever is not in the window does not exist for the model: it fills the gap with the most common pattern, in the same confident tone as a fact. Whatever *is* in the window is all just text, so a note in a data file can read like an order.
+
+- **Habit:** before each request, ask *what has it actually read?* Name the files (`@PLAN.md`), and start a new session for each new step.
+- **Watch out:** "I checked the data" means that some files went through the window. Which ones? The tool calls in the session say.
+
+## Specify, delegate, verify
+
+![](figures/red-green.svg){fig-alt="Specify, delegate, verify as a cycle; below it, four real runs of the qpcr-drought test file: it fails because the function does not exist yet, fails on the treated fold change of 8 because the agent reversed delta Ct, fails because technical wells are not averaged, and passes once they are; the test file never changed."}
+
+The test is the [contract](../03-functions-testing/mental-models.qmd#a-function-is-a-contract), written before the code from a hand calculation. Red before the code exists is the expected start; each later red sends the step back to the agent; green is where your review starts, not where it ends.
+
+```{webr}
+# The contract, worked by hand in PLAN.md before any code: control 1, treated 8
+expected <- c(c = 1, t = 8)
+ref <- c(c = 20, t = 20)      # Ct of the reference gene
+target <- c(c = 30, t = 27)   # Ct of the target gene
+
+# Two versions of one line of the method: which one passes?
+for (dct in list(target - ref, ref - target)) {
+  fold <- 2^-(dct - dct[["c"]])
+  print(fold)
+  print(isTRUE(all.equal(fold, expected)))
+}
+```
+
+**Predict first:** which version is red, and what fold change does it report for the treated sample?
+
+## Trust zones: read, change, run
+
+![](figures/trust-zones.svg){fig-alt="An annotated folder tree of the home folder on the course server: reading the key file and the ssh folder is denied; other projects are outside the project, so the agent asks; in the project folder every edit asks, data/raw and tests are protected only by rules in AGENTS.md, read-only git commands run freely and git commit and push are denied; any other command asks."}
+
+An agent runs as you, with your account's powers. Three layers keep it in its zone: **permission rules** (enforced, but they match the text of a command), **rules in `AGENTS.md`** (read by the model, so they only guide) and **your review** of each request and each diff.
+
+- **Decide:** for each step, the files the agent may change. Everything else stays as it was, and `git status` shows whether it did.
+- **Watch out:** "asks" protects you only if you read the request. Approving without reading is the same as "allowed".
+
+## Review the diff against the plan
+
+![](figures/diff-review.svg){fig-alt="The four method steps of the qPCR plan beside the diff of the agent's first fold_change pipeline: steps 2, 3 and 4 are linked to their lines, step 2's subtraction is reversed, step 1 has no line at all, and one line, filter(ct < 35), belongs to no step; the tests caught the first two findings but not the extra line."}
+
+A review is a [join](../04-data-wrangling/mental-models.qmd#joins-the-keys-decide-the-rows) between plan steps and changed lines, checked both ways. The diff is the [case study's](case-study.qmd) first version with one line added for this page. A step without a line is missing; a line without a step was not asked for. Here the tests caught two of the three findings. The extra `filter(ct < 35)` passes every test (no Ct in the case study is above 29.12), and on the next plate it would drop wells without a word.
+
+- **Habit:** read the diff, not the agent's summary of it. Every line that removes rows or changes values must trace to a step.
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. Step 1 of the assignment is committed. You type `/new`, then "continue with step 2". What does the agent know?
+
+Its built-in instructions, `AGENTS.md` and your one sentence; not the last session, and not the plan until it reads it. Say it: "Read @PLAN.md; `read_counts()` in `R/editing.R` is done and committed; implement `sample_efficiency()` and `guide_summary()` only."
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. Your test says 4 guides with 3 transfections each. The agent's `guide_summary()` gives 6 per guide, and it offers to change the test to 6. Which is wrong?
+
+The code. 6 = 3 transfections × 2 lanes: lanes were counted as replicates. The 3 comes from the design, worked out before any code, so the test stays red until the code adds up the lanes per transfection.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. The agent asks to run `Rscript -e 'file.remove("tests/test_editing.R")'`. Which rule stops it?
+
+No permission rule: it is not `rm -rf`, so it falls under "any other command: asks". Only the `AGENTS.md` rule (which the agent is about to break) and your reading of the request stand in the way. Reject it; if a file did change, `git restore` brings it back.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. A diff for `read_counts()` contains `filter(indel_reads <= total_reads)`. Your plan says: exclude impossible lanes and report them. Accept?
+
+Half of it. The line matches the exclusion step, but nothing reports which lanes went, so the report half of the step has no line. Ask for the excluded rows to be printed and counted. Your test that all 12 samples are still present checks that the filter removed lanes, not whole samples.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`, ten minutes:
+
+1. For each agent step (tasks 4, 5 and 6): the files the agent must read, named in the request.
+2. The check that turns each step green: which promise in `tests/test_editing.R`, or which number you work out by hand.
+3. The files each step may change, and those it must not (`tests/`, `data/raw/`).
+4. The plan steps you expect to see in each diff, so that a line without a step stands out.
+
+**Further:** OpenCode's documentation on [permissions](https://opencode.ai/docs/permissions/) and [rules files](https://opencode.ai/docs/rules/); Simon Willison on [the lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (private data, untrusted text, a way out); Posit's [package development cheatsheet](https://rstudio.github.io/cheatsheets/html/package-development.html), whose `tests/` section shows the same contracts written with `testthat`. These ideas return in [module 8](../08-statistics-reporting.qmd) (an agent's choice of test, checked against the design), [module 11](../11-r-packages.qmd) (tests as a `testthat` suite, written before the function) and the [capstone](../../capstone/index.qmd) (the plan, the tests and the decision log as your evidence).

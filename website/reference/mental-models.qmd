@@ -64,6 +64,41 @@ Each module ends with a Mental models page: the ideas behind its code, drawn, wh
 | [A summary hides the replicates](../lessons/05-visualization/mental-models.qmd#a-summary-hides-the-replicates) | What is the replicate, and what is its n? |
 | [Limits remove, coordinates zoom](../lessons/05-visualization/mental-models.qmd#limits-remove-coordinates-zoom) | Does this zoom filter the data before the statistics? |
 
+## Module 6 · Projects, Git and reports
+
+![](../lessons/06-reproducible-projects/figures/git-places.svg){fig-alt="Working folder, staging area, history and remote, with the Git commands that move work between them."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [The data flow one way](../lessons/06-reproducible-projects/mental-models.qmd#the-data-flow-one-way) | Is this file input, code or output? |
+| [A relative path starts where you stand](../lessons/06-reproducible-projects/mental-models.qmd#a-relative-path-starts-where-you-stand) | Where am I standing? |
+| [A program: arguments in, three things out](../lessons/06-reproducible-projects/mental-models.qmd#a-program-arguments-in-three-things-out) | What goes to standard output, to standard error, and what is the exit status? |
+| [Git: four places](../lessons/06-reproducible-projects/mental-models.qmd#git-four-places) | Which box is this change in? |
+| [A report computes its numbers](../lessons/06-reproducible-projects/mental-models.qmd#a-report-computes-its-numbers) | Was this number computed or typed? |
+
+## Module 7 · Working with coding agents
+
+![](../lessons/07-agentic-development/figures/agent-context.svg){fig-alt="A language model and its tools in a loop around a context window; what is not in the window, the model guesses."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [The agent sees only its context](../lessons/07-agentic-development/mental-models.qmd#the-agent-sees-only-its-context) | What has it actually read? |
+| [Specify, delegate, verify](../lessons/07-agentic-development/mental-models.qmd#specify-delegate-verify) | Which test turns this step green? |
+| [Trust zones: read, change, run](../lessons/07-agentic-development/mental-models.qmd#trust-zones-read-change-run) | What may it read, change and run? |
+| [Review the diff against the plan](../lessons/07-agentic-development/mental-models.qmd#review-the-diff-against-the-plan) | Does every step have a line, and every changed line a step? |
+
+## Module 8 · Statistics and multivariate analysis
+
+![](../lessons/08-statistics-reporting/figures/units.svg){fig-alt="Four control and four heat plants with three qPCR wells each; the wells as n give p = 0.006, the plant means give p = 0.16."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [Count the units, not the measurements](../lessons/08-statistics-reporting/mental-models.qmd#count-the-units-not-the-measurements) | What was the treatment applied to? |
+| [A test is signal over noise](../lessons/08-statistics-reporting/mental-models.qmd#a-test-is-signal-over-noise) | Which variation belongs in the noise? |
+| [A factor becomes columns](../lessons/08-statistics-reporting/mental-models.qmd#a-factor-becomes-columns) | What matrix does the model fit, and which level has no column? |
+| [Thousands of tests](../lessons/08-statistics-reporting/mental-models.qmd#thousands-of-tests) | How many tests, and which error am I limiting? |
+| [Samples are points in gene space](../lessons/08-statistics-reporting/mental-models.qmd#samples-are-points-in-gene-space) | What are the points, and what are the axes? |
+
 ## Module 10 · Genomic intervals
 
 ![](../lessons/10-genomic-ranges/figures/two-families.svg){fig-alt="Four peaks transformed by operations that keep one interval per input and by operations that return a new set."}
@@ -82,4 +117,5 @@ Each module ends with a Mental models page: the ideas behind its code, drawn, wh
 - **The same thing for each piece:** apply over rows (module 3), split–apply–combine (module 4), facets (module 5).
 - **Keys and the n behind every number:** sample identifiers (module 2), joins (module 4), replicates in plots (module 5) and in tests (module 8).
 - **Joins everywhere:** equal keys in module 4, overlapping positions in module 10. Both times: say the relationship, then count.
+- **A contract you can check:** a function's checks at the door (module 3), a test written before the agent's code (module 7), a report whose numbers are computed (module 6).
 - **Of what, compared with what:** a count needs a subject and a baseline (modules 4, 8 and 10).

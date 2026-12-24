@@ -1,0 +1,131 @@
+---
+title: "Mental models: units, noise and many tests"
+subtitle: "Module 8 · Mental models"
+description: "The ideas behind the code of module 8, drawn: the experimental unit, a test as signal over noise, a factor as columns of a design matrix, thousands of tests and their false positives, and samples as points in gene space."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+resources:
+  - data/samples.csv
+webr:
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Statistics software differs; these pictures hold in Python, in GraphPad Prism and in DESeq2. About 20 minutes, with a pen and paper.
+
+## Count the units, not the measurements
+
+![](figures/units.svg){fig-alt="Four control and four heat plants, each drawn as a box with its three qPCR well values and their mean; a t-test that treats the 24 wells as independent gives p = 0.006, and a t-test on the 8 plant means gives p = 0.16."}
+
+Before any test, ask **what the treatment was applied to**. That is the experimental unit, and *n* counts units; wells, nuclei and cells inside one unit are measurements of it. Simulate experiments in which heat does nothing, and count the false positives with each choice of *n*:
+
+```{webr}
+set.seed(8)
+one_experiment <- function() {
+  plant <- rep(1:8, each = 3)                     # 8 plants, 3 wells each
+  treatment <- rep(c("control", "heat"), each = 12)
+  dct <- 6 + rnorm(8, 0, 0.5)[plant] + rnorm(24, 0, 0.12)   # heat does nothing
+  plant_mean <- tapply(dct, plant, mean)
+  c(wells  = t.test(dct ~ treatment)$p.value,
+    plants = t.test(plant_mean[1:4], plant_mean[5:8])$p.value)
+}
+p <- replicate(1000, one_experiment())
+rowMeans(p < 0.05)   # false-positive rate with each choice of n
+```
+
+**Predict first:** about 5% for both? The plant means stay near the promised 5%; the wells give about 33%.
+
+## A test is signal over noise
+
+![](figures/signal-noise.svg){fig-alt="Panel A: 1,000 simulated means of 4 plants spread with a standard error of 0.25, means of 16 plants with 0.12. Panel B: FRK1 in 6 plants; the same difference of -0.49 divided by an unpaired standard error of 0.79 gives t = -0.62, p = 0.55, and divided by the paired standard error of 0.094 gives t = -5.2, p = 0.003."}
+
+The standard error is the spread of the means of experiments you did not run. Every test divides a difference by it, so the noise can shrink in two ways: more units, or a design that removes variation, such as pairing.
+
+- **Decide:** which variation belongs in the noise? The plants differ, but the change within each plant is what the question is about.
+- **Watch out:** a larger *t* is not a larger effect. Both FRK1 tests have the same difference, −0.49; report it with its interval.
+
+## A factor becomes columns
+
+![](figures/design-matrix.svg){fig-alt="The case study's sample sheet of 12 samples with treatment and batch, turned by model.matrix into three columns of ones and zeros: an intercept, batchB and treatmentheat, each with the meaning of its coefficient; if treatment and batch coincided, two columns would be identical."}
+
+`lm()` and DESeq2 fit this matrix, not the words in your table. One coefficient per column; the reference level has none, which is why you choose it.
+
+```{webr}
+samples <- read.csv("data/samples.csv")
+samples$batch <- factor(samples$batch, levels = c("A", "B"))
+samples$treatment <- factor(samples$treatment, levels = c("control", "heat"))
+model.matrix(~ batch + treatment, data = samples)
+
+confounded <- samples
+confounded$batch <- factor(ifelse(samples$treatment == "heat", "B", "A"))
+set.seed(2)
+y <- rnorm(12)
+coef(lm(y ~ batch + treatment, data = confounded))
+```
+
+**Predict first:** how many columns does `~ batch * treatment` give, and what is the row of sample S09? (Four; `1 1 1 1`.) The confounded design returns `NA` for `treatmentheat`: two identical columns cannot be told apart.
+
+## Thousands of tests
+
+![](figures/many-tests.svg){fig-alt="Three grids of 2,000 dots, one per simulated gene, with a real change in the first 100: without correction 182 genes are called, 82 of them false; Benjamini-Hochberg calls 85 with 4 false; Bonferroni calls 16, none false, and misses 84 real changes."}
+
+A threshold of 0.05 is a rate: per 2,000 tests of genes that do not change, about 100 pass. A correction chooses which error to limit: Bonferroni the chance of even one false call, BH the share of false calls in the list.
+
+- **Habit:** say the number of tests, correct over all of them, and look at the p-value histogram first.
+- **Watch out:** the FDR describes the list, not a gene. The simulation knows that 4 of the 85 are false; with real data, nothing tells you which.
+
+## Samples are points in gene space
+
+![](figures/gene-space.svg){fig-alt="The case study's 12 samples as points: with two genes as axes, HSP101 separates heat from control and gene1191 separates the two batches, and a distance is the line between two points; with all 2,000 genes, PCA finds PC1 (43%), which separates the batches, and PC2 (21%), which separates heat."}
+
+Distances, clustering and PCA all start here: one point per sample (or per cell), one axis per gene. Every choice that moves the points changes the result: which genes, normalised how, scaled or not.
+
+- **Decide:** what are the points, and what are the axes? (Samples in the case study, cells in the assignment.)
+- **Watch out:** PCA finds the widest spread, not the one you hoped for. In the case study, the widest is the library batch.
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. 5,000 cells from one mutant root and 5,000 from one wild-type root. A rank test of a marker gives p < 10⁻⁵⁰. What is *n*, and what does the p-value show?
+
+*n* = 1 root per genotype. The p-value shows that these two roots differ, which could be genotype, root or library preparation. To compare genotypes, use several roots each, summarised to one value per root.
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. You repeat an experiment with 16 plants per group instead of 4, and the true difference stays the same. What happens to the standard error, to *t* and to the effect?
+
+The standard error halves (0.25 to 0.12 in the simulation), so *t* roughly doubles and *p* falls. The effect, the difference of means, stays the same.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. A treatment that does nothing is tested in 20,000 genes. How many genes pass p < 0.05, and how many pass BH at 5%?
+
+About 1,000 pass p < 0.05, all false. With BH, usually none: the p-value histogram is flat, with no peak near zero.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. A heatmap of the 131 heat genes splits the 12 samples neatly into heat and control. Is that evidence for the heat response?
+
+No: these genes were chosen because they separate heat from control, so the split was built in. The evidence is the test itself and its correction; the heatmap only shows the pattern. Clustering on genes chosen without the labels would be a fair check.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`, ten minutes:
+
+1. The units: one row of the cell table is one cell, and all cells come from one sample. Which claims can the data support, and which not?
+2. The space: which genes are the axes, how they are normalised (`total_counts`), whether they are scaled, and how many principal components the distances use.
+3. The shape after each step: 1,980 cells, 1,871 after a 5% cutoff, 500 genes, 15 components, 9 clusters.
+4. If you do task 5: the number of tests, *n* in each, and why clusters chosen from the same data make the tests exploratory.
+
+**Further:** *Modern Statistics for Modern Biology* by Holmes and Huber, chapters on [testing](https://www.huber.embl.de/msmb/06-chap.html) and [multivariate analysis](https://www.huber.embl.de/msmb/07-chap.html), and Nature's [Statistics for Biologists](https://www.nature.com/collections/qghhqm) collection of short illustrated columns. These ideas return in the extensions on [RNA-seq](../e1-rna-seq.qmd) (DESeq2 fits the same design matrix, with the batch in it, to 20,000 genes) and [single-cell analysis](../e10-single-cell.qmd) (cells as points, clustered), and in [module 12](../12-shiny.qmd) (an explorer for the root cells).

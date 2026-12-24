@@ -4,7 +4,7 @@ subtitle: "Module 7 · Assignment"
 description: "Run a small amplicon-sequencing analysis as the scientist in charge of a coding agent: write the plan, the rules and the tests yourself, let OpenCode implement in reviewed steps, find the problems hidden in the counts, and record what the agent did and how you checked it."
 ---
 
-In the [case study](case-study.qmd) you checked an agent's work that someone else had directed. Now you direct it. You write the plan, the rules and the tests; OpenCode writes most of the code, one step at a time; you review every change, run the checks and commit. The data contain problems that an agent is unlikely to notice on its own, and one that tries to mislead it. Allow about 2 hours.
+In the [case study](case-study.qmd) you checked an agent's work that someone else had directed. Now you direct it. You write the plan, the rules and the tests; OpenCode writes most of the code, one step at a time; you review every change, run the checks and commit. The data contain problems that an agent is unlikely to notice on its own, and one that tries to mislead it. Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|
