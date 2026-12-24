@@ -309,6 +309,16 @@ GC content is the same on both strands: complementing changes nothing.
 
 For a profile of A alone, or of CpG, the complementing matters too.
 
+## Complement, then reverse
+
+![](figures/reverse-complement.svg){fig-alt="ATGGCTTCAGGTGTTTAA complemented to TACCGAAGTCCACAAATT, read three to five prime, then reversed to TTAAACACCTGAAGCCAT, the other strand read five to three prime; reverse alone gives AATTTGTGGACTTCGGTA, which is no strand." height="420"}
+
+## Six frames, one protein
+
+![](figures/six-frames.svg){fig-alt="The 18-base coding sequence and its complement with the codons of six reading frames drawn as boxes: frame +1 gives MASGV and a stop, frames +2 and +3 give WLQVF and GFRCL, and the three frames of the other strand give LNT*SH, *TPEA and KHLKP." height="470"}
+
+More in [Mental models](mental-models.qmd).
+
 # Discussion and next week
 
 ## Discussion

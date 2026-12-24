@@ -192,6 +192,8 @@ website:
                 href: exercises/sequence-checks.qmd
               - text: Case study
                 href: lessons/09-sequence-analysis/case-study.qmd
+              - text: Mental models
+                href: lessons/09-sequence-analysis/mental-models.qmd
               - text: Assignment
                 href: lessons/09-sequence-analysis/assignment.qmd
               - text: Summary
@@ -226,6 +228,8 @@ website:
                 href: exercises/package-checks.qmd
               - text: Case study
                 href: lessons/11-r-packages/case-study.qmd
+              - text: Mental models
+                href: lessons/11-r-packages/mental-models.qmd
               - text: Assignment
                 href: lessons/11-r-packages/assignment.qmd
               - text: Summary
@@ -241,6 +245,8 @@ website:
                 href: exercises/shiny-checks.qmd
               - text: Case study
                 href: lessons/12-shiny/case-study.qmd
+              - text: Mental models
+                href: lessons/12-shiny/mental-models.qmd
               - text: Assignment
                 href: lessons/12-shiny/assignment.qmd
               - text: Summary

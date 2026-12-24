@@ -275,6 +275,16 @@ The case-study package as shipped: **1 warning**, three functions without help p
 
 Renaming `gap` to `min_gap` breaks every existing call. It is a major change however small it looks, and `NEWS.md` is where you say so.
 
+## Half of what, in pieces of what?
+
+![](figures/n50-pieces.svg){fig-alt="Three rows of bars, longest piece first: scaffolds.fasta as 5 records totals 111,450 bases with N placeholders, N50 24,722 and L50 2; the same file as 36 contigs totals 100,000, N50 3,878 and L50 11; long_reads.fasta as 8 contigs totals 100,000, N50 16,400 and L50 3." height="470"}
+
+## Which copy runs?
+
+![](figures/package-copies.svg){fig-alt="One package in four forms: source folder, bundle, installed copy and loaded package, with load_all going straight from the source to the session. After contig_lengths was added to the source without reinstalling, load_all returns 10 5 10, while a fresh session using the installed asmqc 0.1.0 fails: contig_lengths is not an exported object." height="480"}
+
+More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion {.center}
 
 > The package's tests all passed. What kind of test would have caught this bug, and why did nobody write it?

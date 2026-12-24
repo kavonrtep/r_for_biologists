@@ -1,0 +1,118 @@
+---
+title: "Mental models: inputs, reactions and one selection"
+subtitle: "Module 12 · Mental models"
+description: "The ideas behind the code of module 12, drawn: a UI and a server joined by ids, the reactive graph that decides what reruns, one selection behind every output, and a thin app over tested functions."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [shiny]
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Shiny for Python, dashboards and spreadsheets use other names for the same few ideas. About 20 minutes, with a pen and paper.
+
+## The UI declares, the server fills
+
+![](figures/ui-server.svg){fig-alt="The UI of the cell explorer lists three inputs and four outputs by id; the server reads input$gene, input$lineages and input$max_mito and fills output$umap, output$kept, output$summary and output$download with render functions; an output called umap in the UI and UMAP in the server leaves an empty space and no error."}
+
+The UI is a page with named places; the server never touches it, it only reads `input$id` and fills `output$id`. **The id is the contract** between the two halves.
+
+- **Habit:** write the ids as pairs, one list for the UI and one for the server, and compare them. A mismatch fails silently, and `testServer()` cannot see it.
+
+## The graph decides what reruns
+
+![](figures/reactive-graph.svg){fig-alt="The explorer's reactive graph: input gene, lineages and max_mito feed selected(), which feeds output umap, output kept and summary_table(), which feeds output summary and output download. Moving max_mito from 20 to 5 reran selected(), summary_table() and three outputs once each; the download waits until it is clicked. Below, the delta_ct example: defined, nothing runs; the first call runs and gives 5.5; the second returns the cached 5.5; after ct_target changes from 24 to 22 it runs and gives 3.5; after plate_note changes it stays cached at 3.5."}
+
+You write how each value depends on others; Shiny records what each piece reads and reruns only what depends on the change, once. Watch it in the wells example of the Concepts guide, with a line printed every time a piece of code runs:
+
+```{webr}
+library(shiny)
+options(expressions = 2000)   # Shiny nests deeply; the browser's R allows only 400 levels
+wells <- data.frame(well = c("A1", "A2", "A3", "B1", "B2", "B3"),
+                    ct = c(24.1, 24.4, 23.9, 31.8, 24.2, 24.0),
+                    failed = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE))
+
+server <- function(input, output, session) {
+  used <- reactive({
+    cat("  used() ran\n")
+    if (input$exclude_failed) wells[!wells$failed, ] else wells
+  })
+  output$n_wells <- renderText({ cat("  n_wells ran\n"); paste(nrow(used()), "wells used") })
+  output$mean_ct <- renderText({ cat("  mean_ct ran\n"); round(mean(used()$ct), 2) })
+  output$plate   <- renderText({ cat("  plate ran\n"); input$plate })
+}
+
+testServer(server, {
+  cat("Start:\n");            session$setInputs(exclude_failed = FALSE, plate = "plate 1")
+  cat("Tick the box:\n");     session$setInputs(exclude_failed = TRUE)
+  cat("Rename the plate:\n"); session$setInputs(plate = "plate 2")
+  cat("Mean Ct now:", output$mean_ct, "\n")
+})
+```
+
+**Predict first:** draw the graph, then write down which lines print after each change. Ticking the box reruns `used()` once for both outputs; renaming the plate reruns only `plate`. The mean of the five good wells is 24.12.
+
+## One selection behind every output
+
+![](figures/one-selection.svg){fig-alt="Left: the case study's server has two separate reactives; the slider feeds only map_data(), so after moving it to 5 the map shows 1,871 cells while the table and the download still describe 1,980. Right: the repaired server has gene, lineages and max_mito feeding one selected(), from which the map, the cell count, the table and the download are all computed, so every output describes the same 1,871 cells."}
+
+When several outputs describe the same cells, the graph should have one node that selects them, and every output downstream of it. Two copies of a filter are two answers waiting to disagree.
+
+- **Decide:** which outputs describe the selection? All of them, the download included, read one reactive.
+- **Watch out:** in someone else's app, search the server for every place that filters the data. More than one is a question to ask.
+
+## A thin app over tested functions
+
+![](figures/thin-app.svg){fig-alt="The cell-explorer folder drawn as a tree: app.R is the thin interface that reads inputs, calls functions and fills outputs; R/explorer.R holds the four analysis functions; test-explorer.R checks them on three cells worked by hand (3.045, 66.7%, 2.030); test-server.R checks the wiring with testServer (1,871 cells, 216 endodermis cells, 81.9%); notes.md holds the manual test plan for what only the eye can check."}
+
+The server only translates inputs into arguments; the science lives in plain functions that know nothing about Shiny. Each layer has its own check: unit tests for the functions, `testServer()` for the wiring, a manual test plan for the page.
+
+- **Habit:** before writing a line inside `renderTable({ })`, ask whether it could be tested without starting the app. If not, move it to `R/`.
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. The UI has `textOutput("n_cells")`, the server fills `output$ncells`. What does the user see, and which check would catch it?
+
+A blank line and no error. `testServer()` would not catch it, because it knows only the server's ids; comparing the two lists of ids does, and so does a manual test plan that says what each output should show.
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. You add `input$point_size`, read only by the map's `renderPlot()`. The user changes it: what reruns, and how many cells does the table count?
+
+Only `output$umap`. It asks `selected()` for its value and gets the cached one, so the selection is not recomputed and the table does not change: it still counts the same cells as the map.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. A colleague adds a violin plot per lineage, with its own `d[d$pct_mito < input$max_mito, ]` inside `renderPlot()`. What is wrong?
+
+A second copy of the selection: it ignores the lineage boxes, and its `<` drops any cell exactly at the limit, which the table keeps. Draw the graph and it shows the plot hanging off the inputs, not off `selected()`. The fix is to read `selected()`.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. Your supervisor wants the per-lineage table for MYB36 in a supplementary file. How, without copying code from the server?
+
+Call the same functions in a script: `lineage_summary(gene_values(counts, cells, "AT5G57620"))`. They are already tested, so the paper and the app cannot drift apart.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`, ten minutes:
+
+1. The ids: each control and output of the explorer, with its input or render function, as pairs (`sliderInput("max_mito")` ↔ `input$max_mito`).
+2. The reactive graph of task 1: `gene`, `lineages` and `max_mito` into `selected()`, then `summary_table()`, and which reactive each of `umap`, `kept`, `summary` and `download` reads.
+3. The four functions of `R/explorer.R`, each with one value you work out by hand to test it.
+4. The numbers the server test will pin: 1,871 cells, 216 endodermis cells and 81.9% at 5% mitochondrial reads, and the download equal to the table.
+
+**Further:** Posit's [Shiny cheatsheet](https://rstudio.github.io/cheatsheets/html/shiny.html) draws inputs, outputs and their render functions in this style, and *Mastering Shiny* has chapters on [the reactive graph](https://mastering-shiny.org/reactive-graph.html) and on [keeping the logic in functions](https://mastering-shiny.org/scaling-functions.html). These ideas return in [the capstone](../../capstone/index.qmd) (a result shown live, with tests behind it) and in the extension on [single-cell analysis](../e10-single-cell.qmd) (the same cells, from raw counts). They build on [a function is a contract](../03-functions-testing/mental-models.qmd#a-function-is-a-contract) from module 3.

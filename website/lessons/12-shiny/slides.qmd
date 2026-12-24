@@ -414,6 +414,16 @@ genes[genes$symbol %in% c("RPL16", "H3.1"), c("gene_id", "symbol")]
 
 `match("RPL16", genes$symbol)` returns the chloroplast gene, every time, and says nothing. Key the choices by identifier; show the symbol as a label: `"RPL16 (ATMG00080)" = "ATMG00080"`.
 
+## The graph decides what reruns
+
+![](figures/reactive-graph.svg){fig-alt="The explorer's reactive graph: input gene, lineages and max_mito feed selected(), which feeds output umap, output kept and summary_table(), which feeds output summary and output download. Moving max_mito from 20 to 5 reran selected(), summary_table() and three outputs once each; the download waits until it is clicked. Below, the delta_ct example: lazy and cached." height="560"}
+
+## One selection behind every output
+
+![](figures/one-selection.svg){fig-alt="Left: the case study's server has two separate reactives; the slider feeds only map_data(), so after moving it to 5 the map shows 1,871 cells while the table and the download still describe 1,980. Right: the repaired server feeds every output from one selected(), so every output describes the same 1,871 cells." height="430"}
+
+Compute once, use many. More on the [Mental models](mental-models.qmd) page.
+
 ## Discussion {.center}
 
 > The app raised no error and its table was right. What would have caught the map?

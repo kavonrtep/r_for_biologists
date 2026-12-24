@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 379" width="800" height="379" role="img" aria-label="The 18-base coding sequence with its G and C highlighted and thirteen windows of six bases stacked below it, each with its G plus C count; 18 minus 6 plus 1 gives 13 values, each labelled by its start position" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>The 18-base coding sequence with its G and C highlighted and thirteen windows of six bases stacked below it, each with its G plus C count; 18 minus 6 plus 1 gives 13 values, each labelled by its start position</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A sliding window: n − w + 1 values, each labelled by its start</text>
+<text x="20" y="67" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">cds</text>
+<rect x="120" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="135.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="135.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">1</text>
+<rect x="150" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="165.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="165.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">2</text>
+<rect x="180" y="50" width="30" height="26" fill="#f6dcc0" stroke="white"/>
+<text x="195.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="195.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">3</text>
+<rect x="210" y="50" width="30" height="26" fill="#f6dcc0" stroke="white"/>
+<text x="225.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="225.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">4</text>
+<rect x="240" y="50" width="30" height="26" fill="#f6dcc0" stroke="white"/>
+<text x="255.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<text x="255.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">5</text>
+<rect x="270" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="285.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="285.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">6</text>
+<rect x="300" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="315.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="315.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">7</text>
+<rect x="330" y="50" width="30" height="26" fill="#f6dcc0" stroke="white"/>
+<text x="345.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<text x="345.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">8</text>
+<rect x="360" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="375.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="375.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">9</text>
+<rect x="390" y="50" width="30" height="26" fill="#f6dcc0" stroke="white"/>
+<text x="405.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="405.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">10</text>
+<rect x="420" y="50" width="30" height="26" fill="#f6dcc0" stroke="white"/>
+<text x="435.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="435.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">11</text>
+<rect x="450" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="465.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="465.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">12</text>
+<rect x="480" y="50" width="30" height="26" fill="#f6dcc0" stroke="white"/>
+<text x="495.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="495.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">13</text>
+<rect x="510" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="525.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="525.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">14</text>
+<rect x="540" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="555.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="555.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">15</text>
+<rect x="570" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="585.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="585.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">16</text>
+<rect x="600" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="615.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="615.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">17</text>
+<rect x="630" y="50" width="30" height="26" fill="#eef3ec" stroke="white"/>
+<text x="645.0" y="68.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="645.0" y="91" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">18</text>
+<text x="20" y="108" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">windows</text>
+<text x="20" y="124" font-size="13" font-weight="normal" fill="#555" text-anchor="start">of 6 bases</text>
+<rect x="122" y="98" width="176" height="11" fill="#d9822b" rx="3"/>
+<circle cx="126" cy="103.5" r="3" fill="white"/>
+<text x="308" y="108" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="152" y="113" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="156" cy="118.5" r="3" fill="white"/>
+<text x="338" y="123" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="182" y="128" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="186" cy="133.5" r="3" fill="white"/>
+<text x="368" y="138" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">4</text>
+<rect x="212" y="143" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="216" cy="148.5" r="3" fill="white"/>
+<text x="398" y="153" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="242" y="158" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="246" cy="163.5" r="3" fill="white"/>
+<text x="428" y="168" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="272" y="173" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="276" cy="178.5" r="3" fill="white"/>
+<text x="458" y="183" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="302" y="188" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="306" cy="193.5" r="3" fill="white"/>
+<text x="488" y="198" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="332" y="203" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="336" cy="208.5" r="3" fill="white"/>
+<text x="518" y="213" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">4</text>
+<rect x="362" y="218" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="366" cy="223.5" r="3" fill="white"/>
+<text x="548" y="228" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="392" y="233" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="396" cy="238.5" r="3" fill="white"/>
+<text x="578" y="243" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">3</text>
+<rect x="422" y="248" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="426" cy="253.5" r="3" fill="white"/>
+<text x="608" y="258" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">2</text>
+<rect x="452" y="263" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="456" cy="268.5" r="3" fill="white"/>
+<text x="638" y="273" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">1</text>
+<rect x="482" y="278" width="176" height="11" fill="#2f6b48" rx="3"/>
+<circle cx="486" cy="283.5" r="3" fill="white"/>
+<text x="668" y="288" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">1</text>
+<text x="684" y="108" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">G+C</text>
+<text x="684" y="124" font-size="12" font-weight="normal" fill="#555" text-anchor="start">in each</text>
+<text x="20" y="319" font-size="13.5" font-weight="normal" fill="#1d2420" text-anchor="start">18 bases, windows of 6: 18 − 6 + 1 = 13 values. Value 1 covers positions 1–6, so its centre is 3.5, not 1.</text>
+<text x="20" y="341" font-size="13.5" font-weight="normal" fill="#1d2420" text-anchor="start">Case study: 601-base windows, a 50-base view → 552 values; add 25, half the view, to each start.</text>
+<text x="20" y="363" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">The white dot marks the position R reports for each window: its start.</text>
+</svg>

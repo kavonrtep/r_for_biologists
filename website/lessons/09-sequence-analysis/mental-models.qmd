@@ -1,0 +1,120 @@
+---
+title: "Mental models: positions, strands and frames"
+subtitle: "Module 9 · Mental models"
+description: "The ideas behind the code of module 9, drawn: a sequence as numbered letters and a set as a list of them, the other strand as complement then reverse, six reading frames, a search that reads one strand, and sliding windows labelled by their start."
+format:
+  live-html:
+    theme: cosmo
+    css: ../../course.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+engine: knitr
+webr:
+  packages: [Biostrings]
+  repos: [https://bioc.r-universe.dev]
+  cell-options:
+    autorun: true
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+Biopython, SnapGene and a genome browser use other names for the same few ideas. About 20 minutes, with a pen and paper.
+
+## Numbered letters, or a list of them
+
+![](figures/sequence-or-set.svg){fig-alt="The 18-base coding sequence drawn as numbered cells with positions 4 to 9 outlined as subseq(cds, 4, 9), GCTTCA; below, a set of three sequences of widths 18, 15 and 21, whose length is 3."}
+
+A position means nothing until you know which sequence it is in, and whether you are counting bases or sequences.
+
+- **Watch out:** `length()` counts elements. For a set, that is sequences (3), not bases (18, 15, 21): use `width()`.
+
+## The other strand: complement, then reverse
+
+![](figures/reverse-complement.svg){fig-alt="ATGGCTTCAGGTGTTTAA complemented to TACCGAAGTCCACAAATT, read three to five prime, then reversed to TTAAACACCTGAAGCCAT, the other strand read five to three prime; reverse alone gives AATTTGTGGACTTCGGTA, which is no strand."}
+
+Every sequence is written 5′ → 3′ on one strand. The other strand needs both steps; either step alone returns letters that look like DNA and are not any strand.
+
+- **Habit:** for a minus-strand gene, ask *which strand is this written on?* In the case study, skipping the reverse step mirrored 19 of 38 windows in species 2 and erased the finding.
+
+## Six frames, one protein
+
+![](figures/six-frames.svg){fig-alt="The 18-base coding sequence and its complement with the codons of six reading frames drawn as boxes: frame +1 gives MASGV and a stop, frames +2 and +3 give WLQVF and GFRCL, and the three frames of the other strand give LNT*SH, *TPEA and KHLKP."}
+
+`translate()` starts at base 1 of whatever you give it, so the frame is chosen by where you cut. Both pictures in one cell:
+
+```{webr}
+library(Biostrings)
+cds <- DNAString("ATGGCTTCAGGTGTTTAA")
+reverse(complement(cds)) == reverseComplement(cds)   # two steps, one function
+
+rc <- reverseComplement(cds)
+frames <- list(`+1` = subseq(cds, 1, 18), `+2` = subseq(cds, 2, 16), `+3` = subseq(cds, 3, 17),
+               `-1` = subseq(rc, 1, 18),  `-2` = subseq(rc, 2, 16),  `-3` = subseq(rc, 3, 17))
+sapply(frames, function(f) as.character(translate(f)))
+```
+
+- **Decide:** which frame, and say so. Only one starts with `M` and ends with its only `*`.
+- **Watch out:** a length that is not a multiple of three gives a warning, not an error, and the last bases are dropped.
+
+## A search reads one strand
+
+![](figures/both-strands.svg){fig-alt="A 24-base sequence and its complement; TGG at positions 18 to 20 is an NGG site on the plus strand, and CCA at positions 5 to 7 is an NGG site on the minus strand read leftwards; NGG with fixed letters finds 0, with ambiguity codes 1 on the plus strand, and 1 more on the reverse complement."}
+
+A pattern search compares letters along the sequence you give it, left to right. Sites on the other strand, and ambiguity codes, are your job:
+
+```{webr}
+dna <- DNAString("GGATCCAAAGAATTCTTTGGATCC")
+countPattern("NGG", dna)                          # N taken literally
+start(matchPattern("NGG", dna, fixed = FALSE))    # + strand
+start(matchPattern("CCN", dna, fixed = FALSE))    # - strand sites, in + coordinates
+```
+
+- **Habit:** "no hits" is a result to check: search both strands, set `fixed = FALSE`, and test on a sequence where you know the answer. The assignment's 160 Cas9 sites are 77 on the plus strand and 83 on the minus strand.
+
+## Windows are labelled by their start
+
+![](figures/sliding-window.svg){fig-alt="The 18-base coding sequence with its G and C highlighted and thirteen windows of six bases stacked below it, each with its G plus C count; 18 minus 6 plus 1 gives 13 values, each labelled by its start position."}
+
+A sliding window turns one sequence into a profile: n − w + 1 values, one per start. A wider window is smoother and blurs the shape.
+
+- **Decide:** the window width, and the position you plot: start or centre, and relative to what (the TSS, on the gene's own strand).
+
+## Practise the thinking
+
+Sketch first, then open the answer.
+
+::: {.callout-tip collapse="true"}
+## 1. The read `GGGGCCCCNN`: what GC content does `letterFrequency(..., as.prob = TRUE)` report, and what is the GC content of its known bases?
+
+0.8, because it divides 8 G or C by the full width of 10. Of the 8 known bases, all are G or C: 1.0. Neither is wrong; say which denominator you used.
+:::
+
+::: {.callout-tip collapse="true"}
+## 2. The FASTA header is `1 dna:chromosome chromosome:SIM1:1:1:60000:1 simulated`; the table says `chr1`. Draw what `genome[["chr1"]]` looks for, and the repair.
+
+It looks for a sequence named exactly `chr1`, and there is none. Keep the text before the first space and add `chr`: `paste0("chr", sub(" .*", "", names(genome)))`. Then check with `all(tss$chrom %in% names(genome))`.
+:::
+
+::: {.callout-tip collapse="true"}
+## 3. Gene SONE1002 is on the minus strand of `chr1`, with its TSS at 5000. Which bases form its 601-base window, and which base comes first in the profile?
+
+Bases 4700–5300, cut with `subseq()`, then reverse-complemented. The first base of the window is the complement of base 5300: 300 bases upstream on the gene's own strand.
+:::
+
+::: {.callout-tip collapse="true"}
+## 4. Delete the G at position 4 of `ATGGCTTCAGGTGTTTAA`, then delete positions 4–6 instead. Translate both in frame +1.
+
+One base: `MLQVF`, with two bases left over and no stop; every codon after the deletion has changed. Three bases: `MSGV*`, one amino acid lost and the rest intact. This is the frameshift the assignment's knockouts rely on.
+:::
+
+## Before the assignment
+
+Optional **design note** at the top of `notes.md`:
+
+1. How a minus-strand site looks on the plus strand (`CCN` then 20 bases), and how you will write its protospacer (reverse-complemented, as the guide reads it).
+2. Which coordinates each column uses: locus positions, with the coding sequence at 801–2000, and a site counted only if its protospacer lies entirely inside.
+3. The counts to expect before you run anything: 160 sites (77 + 83), 107 after the GC and `TTTT` filters.
+4. Each denominator and each search: GC over the 20 protospacer bases, and the off-target search on both strands of the background.
+
+**Further:** the [Biostrings quick overview](https://bioconductor.org/packages/release/bioc/vignettes/Biostrings/inst/doc/BiostringsQuickOverview.pdf) lists every function by task, and the [IUPAC codes](https://www.bioinformatics.org/sms/iupac.html) fit on one page. Positions and strands return in [module 10](../10-genomic-ranges/mental-models.qmd#bases-and-boundaries), where `GRanges` and `getSeq()` do the strand work for you, and in the extension modules on [RNA-seq](../e1-rna-seq.qmd) and [genomic visualisation](../e3-genomic-visualization.qmd).

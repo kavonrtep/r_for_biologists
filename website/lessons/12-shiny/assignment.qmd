@@ -4,7 +4,7 @@ subtitle: "Module 12 · Assignment"
 description: "Build a Shiny app on real single-cell RNA-seq data: test the calculations as plain functions first, then add a gene picker keyed by identifier, the expression map, a table per lineage from one reactive selection, filters with validation, a download, server tests with testServer and a manual test plan."
 ---
 
-In the [case study](case-study.qmd), which you do in class, you repair an explorer that showed one gene in two contradictory ways. In this assignment you build one that cannot: on the full root-tip data of module 8 — 1,583 genes in 1,980 cells — with the calculations in tested functions, one reactive selection behind every output, and a test that pins the numbers. Your question while you build it is the module's question: **when the app shows a number, how do you know it is right?** Allow about 2 hours.
+In the [case study](case-study.qmd), which you do in class, you repair an explorer that showed one gene in two contradictory ways. In this assignment you build one that cannot: on the full root-tip data of module 8 — 1,583 genes in 1,980 cells — with the calculations in tested functions, one reactive selection behind every output, and a test that pins the numbers. Your question while you build it is the module's question: **when the app shows a number, how do you know it is right?** Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

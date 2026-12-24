@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="The explorer's reactive graph: input gene, lineages and max_mito feed selected(), which feeds output umap, output kept and summary_table(), which feeds output summary and output download. Moving max_mito from 20 to 5 reran selected(), summary_table() and three outputs once each; the download waits until it is clicked. Below, the delta_ct example: defined, nothing runs; first call runs and gives 5.5; second call returns the cached 5.5; after ct_target changes from 24 to 22 it runs and gives 3.5; after plate_note changes it stays cached at 3.5" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>The explorer's reactive graph: input gene, lineages and max_mito feed selected(), which feeds output umap, output kept and summary_table(), which feeds output summary and output download. Moving max_mito from 20 to 5 reran selected(), summary_table() and three outputs once each; the download waits until it is clicked. Below, the delta_ct example: defined, nothing runs; first call runs and gives 5.5; second call returns the cached 5.5; after ct_target changes from 24 to 22 it runs and gives 3.5; after plate_note changes it stays cached at 3.5</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">The reactive graph decides what reruns</text>
+<text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The explorer's server, run with testServer(); the user moves the slider from 20 to 5</text>
+<path d="M156,100 C196.0,100 196.0,150 234,150" fill="none" stroke="#2f6b48" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M156,150 C196.0,150 196.0,150 234,150" fill="none" stroke="#2f6b48" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M156,200 C196.0,200 196.0,150 234,150" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M344,150 C481.0,150 481.0,92 616,92" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M344,150 C481.0,150 481.0,150 616,150" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M344,150 C382.0,150 382.0,236 418,236" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M568,236 C593.0,236 593.0,222 616,222" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M568,236 C593.0,236 593.0,270 616,270" fill="none" stroke="#2f6b48" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<rect x="20" y="85.0" width="136" height="30" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="88.0" y="104.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">input$gene</text>
+<rect x="20" y="135.0" width="136" height="30" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="88.0" y="154.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">input$lineages</text>
+<rect x="20" y="185.0" width="136" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="2"/>
+<text x="88.0" y="204.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">input$max_mito</text>
+<text x="88.0" y="232" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">changed: 20 → 5</text>
+<rect x="236" y="135.0" width="108" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
+<text x="290.0" y="154.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">selected()</text>
+<text x="290.0" y="126" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">the selection</text>
+<rect x="420" y="221.0" width="148" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
+<text x="494.0" y="240.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">summary_table()</text>
+<rect x="618" y="77.0" width="150" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
+<text x="693.0" y="96.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$umap</text>
+<rect x="618" y="135.0" width="150" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
+<text x="693.0" y="154.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$kept</text>
+<rect x="618" y="207.0" width="150" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
+<text x="693.0" y="226.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$summary</text>
+<rect x="618" y="255.0" width="150" height="30" rx="6" fill="white" stroke="#2f6b48" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="693.0" y="274.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$download</text>
+<text x="618" y="300" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">waits: runs when clicked</text>
+<text x="286.0" y="184" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="middle">read by three,</text>
+<text x="286.0" y="201" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="middle">ran once</text>
+<rect x="20" y="314" width="26" height="16" rx="4" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
+<text x="54" y="327" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">reran once</text>
+<rect x="158" y="314" width="26" height="16" rx="4" fill="#eef3ec" stroke="#dfe8dc" stroke-width="1.5"/>
+<text x="192" y="327" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">did not change</text>
+<rect x="324" y="314" width="26" height="16" rx="4" fill="white" stroke="#2f6b48" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="358" y="327" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">lazy: not asked for yet</text>
+<line x1="20" y1="352" x2="780" y2="352" stroke="#dfe8dc" stroke-width="1"/>
+<text x="20" y="378" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">Lazy and cached, step by step:</text>
+<text x="246" y="378" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">delta_ct &lt;- reactive(ct_target() - ct_reference())</text>
+<rect x="20.0" y="392" width="146" height="50" rx="6" fill="white" stroke="#dfe8dc"/>
+<text x="93.0" y="412" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">define it</text>
+<text x="93.0" y="432" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">nothing runs</text>
+<rect x="173.5" y="392" width="146" height="50" rx="6" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="246.5" y="412" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">delta_ct()</text>
+<text x="246.5" y="432" font-size="12.5" font-weight="normal" fill="#d9822b" text-anchor="middle">runs → 5.5</text>
+<rect x="327.0" y="392" width="146" height="50" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="400.0" y="412" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">delta_ct() again</text>
+<text x="400.0" y="432" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">cached → 5.5</text>
+<rect x="480.5" y="392" width="146" height="50" rx="6" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="553.5" y="412" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">ct_target 24 → 22</text>
+<text x="553.5" y="432" font-size="12.5" font-weight="normal" fill="#d9822b" text-anchor="middle">runs → 3.5</text>
+<rect x="634.0" y="392" width="146" height="50" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="707.0" y="412" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">plate_note changes</text>
+<text x="707.0" y="432" font-size="12.5" font-weight="normal" fill="#555" text-anchor="middle">not read: 3.5</text>
+<text x="20" y="468" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">Like a spreadsheet: change one cell, and only the formulas that depend on it recalculate.</text>
+</svg>

@@ -6,7 +6,7 @@ description: "Build an R package from nothing around assembly contiguity: tests 
 
 The group has four draft assemblies of the same genome and wants to know which to carry forward. Flow cytometry puts the genome at about **200,000 bases**. You met this question in the [case study](case-study.qmd), where a package that reported the wrong answer was fixed. Now you write one.
 
-The deliverable is not a script that prints a table. It is a **package** that another member of the group can install and call, with tests that say what it promises and documentation that says what it returns. Allow about 2 hours.
+The deliverable is not a script that prints a table. It is a **package** that another member of the group can install and call, with tests that say what it promises and documentation that says what it returns. Allow about 2 hours. Before you start, you may sketch your plan as a short design note at the top of `notes.md`; [Mental models](mental-models.qmd#before-the-assignment) says what to put in it. It is optional.
 
 | | |
 |---|---|

@@ -99,6 +99,18 @@ Each module ends with a Mental models page: the ideas behind its code, drawn, wh
 | [Thousands of tests](../lessons/08-statistics-reporting/mental-models.qmd#thousands-of-tests) | How many tests, and which error am I limiting? |
 | [Samples are points in gene space](../lessons/08-statistics-reporting/mental-models.qmd#samples-are-points-in-gene-space) | What are the points, and what are the axes? |
 
+## Module 9 · Biological sequences
+
+![](../lessons/09-sequence-analysis/figures/six-frames.svg){fig-alt="An 18-base sequence and its other strand, with the protein read in all six frames; only frame +1 runs from ATG to a stop."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [Numbered letters, or a list of them](../lessons/09-sequence-analysis/mental-models.qmd#numbered-letters-or-a-list-of-them) | Am I counting bases or sequences, and in which sequence is this position? |
+| [The other strand: complement, then reverse](../lessons/09-sequence-analysis/mental-models.qmd#the-other-strand-complement-then-reverse) | Which strand is this written on? |
+| [Six frames, one protein](../lessons/09-sequence-analysis/mental-models.qmd#six-frames-one-protein) | Which frame, and did I say so? |
+| [A search reads one strand](../lessons/09-sequence-analysis/mental-models.qmd#a-search-reads-one-strand) | Did I search both strands, and are my ambiguity codes live? |
+| [Windows are labelled by their start](../lessons/09-sequence-analysis/mental-models.qmd#windows-are-labelled-by-their-start) | How wide is the window, and which position do I plot? |
+
 ## Module 10 · Genomic intervals
 
 ![](../lessons/10-genomic-ranges/figures/two-families.svg){fig-alt="Four peaks transformed by operations that keep one interval per input and by operations that return a new set."}
@@ -111,10 +123,35 @@ Each module ends with a Mental models page: the ideas behind its code, drawn, wh
 | [An overlap is a join by position](../lessons/10-genomic-ranges/mental-models.qmd#an-overlap-is-a-join-by-position) | One row per pair, per query or per subject? Compared with what? |
 | [Think in runs](../lessons/10-genomic-ranges/mental-models.qmd#think-in-runs) | Where does the value change? |
 
+## Module 11 · R packages
+
+![](../lessons/11-r-packages/figures/dev-loop.svg){fig-alt="The development loop edit, load_all, test, document, check, with what each step reads and writes, and one real round from the case study."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [Written, generated, built](../lessons/11-r-packages/mental-models.qmd#written-generated-built) | Did I write this file, or is it generated or built? |
+| [The loop reads and writes](../lessons/11-r-packages/mental-models.qmd#the-loop-reads-and-writes) | What does this step read and write, so what can it not see? |
+| [Exports are the door](../lessons/11-r-packages/mental-models.qmd#exports-are-the-door) | Is this function a promise to callers, or a helper I can rewrite? |
+| [Which copy runs?](../lessons/11-r-packages/mental-models.qmd#which-copy-runs) | Source, bundle, installed or loaded? |
+| [Half of what, in pieces of what?](../lessons/11-r-packages/mental-models.qmd#half-of-what-in-pieces-of-what) | N50 of records or of contigs, half of the assembly or of the genome? |
+
+## Module 12 · Shiny
+
+![](../lessons/12-shiny/figures/reactive-graph.svg){fig-alt="The explorer's reactive graph: moving one slider reruns the selection once and every output that reads it; the download waits until clicked."}
+
+| Idea | The question it makes you ask |
+|---|---|
+| [The UI declares, the server fills](../lessons/12-shiny/mental-models.qmd#the-ui-declares-the-server-fills) | Which id connects this control to that output? |
+| [The graph decides what reruns](../lessons/12-shiny/mental-models.qmd#the-graph-decides-what-reruns) | If this input changes, what reruns, and what stays cached? |
+| [One selection behind every output](../lessons/12-shiny/mental-models.qmd#one-selection-behind-every-output) | Does every output, the download included, read the same reactive? |
+| [A thin app over tested functions](../lessons/12-shiny/mental-models.qmd#a-thin-app-over-tested-functions) | Could this calculation be tested without starting the app? |
+
 ## Ideas that recur
 
 - **Shape before code:** how long a result is (module 1), how many rows and columns (module 4), how many intervals (module 10): predict it before running anything; a check is a prediction written as code.
-- **The same thing for each piece:** apply over rows (module 3), split–apply–combine (module 4), facets (module 5).
+- **The same thing for each piece:** apply over rows (module 3), split–apply–combine (module 4), facets (module 5), sliding windows (module 9).
+- **Which copy, which strand, which frame:** the same letters or code mean different things depending on where you stand (modules 6, 9, 10 and 11).
+- **Compute once, use many:** one selection behind every output (module 12), one function behind the app and the report (modules 11 and 12).
 - **Keys and the n behind every number:** sample identifiers (module 2), joins (module 4), replicates in plots (module 5) and in tests (module 8).
 - **Joins everywhere:** equal keys in module 4, overlapping positions in module 10. Both times: say the relationship, then count.
 - **A contract you can check:** a function's checks at the door (module 3), a test written before the agent's code (module 7), a report whose numbers are computed (module 6).
