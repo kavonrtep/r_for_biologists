@@ -9,6 +9,7 @@ objectives:
   - "Separate a scaffold gap from an ambiguous base when measuring contigs"
   - "Write a test whose expected value was worked out by hand"
 minutes: 45
+core_minutes: 30
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser

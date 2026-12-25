@@ -3,7 +3,7 @@ title: Glossary
 description: Short definitions of the terms used across the course, grouped by topic.
 ---
 
-Definitions are short on purpose. Each module's Concepts guide explains the idea in full. Use your browser's search (Ctrl+F or ⌘F) to find a term.
+Definitions are short on purpose. Each module's Concepts page explains the idea in full. Use your browser's search (Ctrl+F or ⌘F) to find a term.
 
 ## R language
 

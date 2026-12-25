@@ -9,6 +9,7 @@ objectives:
   - "Check data and results against the design: units, ranges, replicates"
   - "Recognise prompt injection, secrets and what permission rules allow"
 minutes: 45
+core_minutes: 30
 difficulty: introductory
 assistance_mode: manual
 runtime: browser

@@ -38,6 +38,32 @@ def week_minutes():
     return _WEEKS
 
 
+NUMBERS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+           "sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five").split()
+
+
+def check_exercise_count(page, text, report):
+    """The Practice card says how many graded exercises its page has: that must stay true."""
+    found = re.search(r"\*\*\d+ · \[Practice\]\(([^)]+)\)\*\*.*?\n\[([^\]\n]*)\]\{\.part-lead\}", text, re.S)
+    if not found or not page.is_relative_to(Path("website/lessons")) or page.parent != Path("website/lessons"):
+        return
+    practice = (page.parent / found.group(1)).resolve()
+    if not practice.exists():
+        return
+    practice_text = practice.read_text()
+    graded = sum(1 for e in exercises(practice_text).values() if "check" in e)
+    want = week_minutes().get(page, {}).get("Practice")
+    core = front_matter(practice_text)[0].get("core_minutes")
+    if want and str(core) + " min Core" != want:
+        report(1, f"{practice.name} has core_minutes: {core}, but course.yml gives {want!r} for this module")
+    word = found.group(2).split()[0].lower()
+    line = text[:found.end()].count("\n") + 1
+    if word not in NUMBERS:
+        report(line, f"the Practice card should say how many exercises there are: {NUMBERS[graded].capitalize()}")
+    elif NUMBERS.index(word) != graded:
+        report(line, f"the Practice card says {word} exercises, but {practice.name} has {graded} graded exercises")
+
+
 def check_card_minutes(page, lines, report):
     """The time tag on a module page's part card must agree with course.yml."""
     want = week_minutes().get(page)
@@ -165,6 +191,10 @@ def lint(page):
                 report(number, f"link to the .qmd source, not {target}")
     check_next(page, lines, body_line, report)
     check_card_minutes(page, lines, report)
+    check_exercise_count(page, text, report)
+    for number, line in enumerate(lines, 1):
+        if "Concepts guide" in line:
+            report(number, 'say "Concepts" or "the Concepts page", not "Concepts guide"')
     if fences % 2:
         report(len(lines), "unbalanced ``` code fence")
     if divs_open != divs_close:

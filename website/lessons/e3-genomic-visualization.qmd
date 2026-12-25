@@ -18,7 +18,7 @@ status: review
 
 **A colleague counts the exons of a minus-strand gene from the left, compares raw coverage between libraries of different depth, and concludes that a CRISPR deletion that worked has failed.** Genomic results are positions, and the way to look at them is a track figure: gene models, coverage, peaks and variants stacked on one genomic axis. Such a figure is persuasive, and it is only as good as its alignment, its scales and its strand. This module teaches you to build track figures in R that cannot mislead in these ways, and to read the ones made with the specialised Bioconductor packages.
 
-This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 5](05-visualization.qmd) for ggplot2 and [module 10](10-genomic-ranges.qmd) for genomic ranges and coordinate conventions. The Concepts guide, the case study and the practice run in the browser with ggplot2, patchwork and GenomicRanges; Gviz and trackViewer do not run in the browser, so their examples ran when the page was built. On the course server, everything is in the Bioconductor environment: `conda activate r-course-bioc`.
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 5](05-visualization.qmd) for ggplot2 and [module 10](10-genomic-ranges.qmd) for genomic ranges and coordinate conventions. The Concepts page, the case study and the practice run in the browser with ggplot2, patchwork and GenomicRanges; Gviz and trackViewer do not run in the browser, so their examples ran when the page was built. On the course server, everything is in the Bioconductor environment: `conda activate r-course-bioc`.
 
 ## Parts of this module
 
@@ -104,7 +104,7 @@ This is a **self-study extension module**: there is no class session, and you ca
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e3-genomic-visualization` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e3` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e3-genomic-visualization.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e3-genomic-visualization` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e3` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e3-genomic-visualization.zip).
 
 ## A first look
 

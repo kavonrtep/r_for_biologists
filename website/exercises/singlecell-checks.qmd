@@ -10,6 +10,7 @@ objectives:
   - "Compare cell-type composition sample by sample"
   - "Recognise a design in which the genotype is confounded with a batch"
 minutes: 40
+core_minutes: 25
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser

@@ -15,7 +15,7 @@
 <td class="listing-practice">
 <% if (sets.length) { for (const set of sets) { %>
 <a href="<%- set.path %>"><%= set.title %></a>
-<div><%= set.difficulty %> · <%= set.assistance_mode %> · <%= set.minutes %> min</div>
+<div><%= set.difficulty %> · <%= set.assistance_mode %> · <%= set.minutes %> min<% if (set.core_minutes) { %>, <%= set.core_minutes %> min core<% } %></div>
 <% } } else { %>
 <a href="<%- lesson.path %>#manual-practice">Manual practice</a> in the lesson
 <% } %>

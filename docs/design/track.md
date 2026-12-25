@@ -47,6 +47,7 @@ Solved exercises are kept in the browser under `track-solved:<page>`. Do not cha
 - **A page's sections, exercises, parts or titles:** nothing to do. The navigation follows the page.
 - **The order, names or titles of parts:** the numbered cards of the module page set the tabs and previous/next. Then run `python3 scripts/build_sidebar.py` so that the sidebar follows.
 - **A "Next" sentence at the end of a page** must point where the next arrow points. `scripts/lint_content.py` checks it.
+- **Number of exercises or the core time of a practice set:** the module page's Practice card says how many graded exercises there are ("Fifteen exercises…"), and the practice page's `core_minutes` must equal the card's "N min Core". Lint checks both, and the card times against `course.yml`. An ungraded task starts its label with *Investigate ·*, *Not graded* or *Ungraded*; the bar counts it apart.
 - **Minutes in a "Your week" table:** change `course.yml` too. The render stops if a class does not add up to 90 minutes or the time after class to 120, and `check_track.py` compares the numbers with the table.
 - **A new module or a new kind of part in the week:** add it to `course.yml`, and a new kind also to `KIND` in `track.lua`. A new extension goes under `extensions:`.
 - **A module page must open with its question or claim in bold.** The filter shows that sentence under the title.

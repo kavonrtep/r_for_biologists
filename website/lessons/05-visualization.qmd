@@ -18,7 +18,7 @@ status: review
 
 **What does each mark on a plot represent, and does the figure show the observations behind a mean?** A figure is often the only part of an analysis that other people look at. This module shows how to draw figures in R in two ways: base graphics, which draws step by step, and ggplot2, which describes a plot as data mapped to visual properties. It also shows how to check a figure the way a reviewer would. By the end you will replace a bar chart with tiny error bars by a figure that shows every nucleus, every seedling and the honest uncertainty, saved at journal size.
 
-You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
+You need [module 4](04-data-wrangling.qmd). You can do the Concepts page, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
 ## Parts of this module
 
@@ -119,7 +119,7 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/05-visualization` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 5` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/05-visualization.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/05-visualization` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 5` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/05-visualization.zip).
 
 ## A first look
 

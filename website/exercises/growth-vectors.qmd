@@ -10,6 +10,7 @@ objectives:
   - "Handle missing values in summaries"
   - "Read help pages and repair errors"
 minutes: 45
+core_minutes: 30
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
@@ -65,7 +66,7 @@ interval
 
 ## Subtract the blank
 
-**Core** · *Read · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · vectorised arithmetic.* A blank well reads 0.02. Subtract that value from every reading. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: subtract_blank

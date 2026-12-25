@@ -19,7 +19,7 @@ status: review
 
 **A program roots a gene-family tree at its midpoint, one fast-evolving gene ends up on the wrong side of the root, and the youngest gene in the family becomes "the ancestral copy".** Trees are how molecular biologists decide which genes in two species are the same gene, where a new isolate belongs, and when a family expanded. A tree is easy to draw and easy to misread. This module teaches you to read trees correctly, to handle them as R objects, to build a simple one, and to check the decisions, such as the root, the support and the match between tips and data, on which every conclusion rests.
 
-This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 5](05-visualization.qmd) for ggplot2 and [module 4](04-data-wrangling.qmd) for joins. The Concepts guide, the case study and the practice run in the browser with ape and ggtree; a few phangorn examples ran when the page was built. On the course server, everything is in the Bioconductor environment: `conda activate r-course-bioc`.
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 5](05-visualization.qmd) for ggplot2 and [module 4](04-data-wrangling.qmd) for joins. The Concepts page, the case study and the practice run in the browser with ape and ggtree; a few phangorn examples ran when the page was built. On the course server, everything is in the Bioconductor environment: `conda activate r-course-bioc`.
 
 ## Parts of this module
 
@@ -106,7 +106,7 @@ This is a **self-study extension module**: there is no class session, and you ca
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e2-phylogenetics` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e2` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e2-phylogenetics.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e2-phylogenetics` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e2` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e2-phylogenetics.zip).
 
 ## A first look
 

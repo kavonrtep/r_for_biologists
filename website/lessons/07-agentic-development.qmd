@@ -18,7 +18,7 @@ status: review
 
 **How do you get a correct analysis from an agent, and how do you prove that it is correct?** A coding agent can read your project, write the code, run it and fix its own errors in minutes, and it is confidently wrong often enough that nothing it produces can be accepted unchecked. This module makes you the scientist in charge: you write the plan, the rules and the tests; the agent implements one step at a time; you review every change and commit only what you have checked. Module 6 gave you the safety net: Git, diffs and a project that rebuilds from its README.
 
-You need [module 6](06-reproducible-projects.qmd) and your personal e-INFRA API key in `~/.e-infra-key` on the course server ([setup](../setup/index.qmd)). The agent, OpenCode, runs in a terminal on the server; the Concepts guide, the case study and the practice run R in your browser.
+You need [module 6](06-reproducible-projects.qmd) and your personal e-INFRA API key in `~/.e-infra-key` on the course server ([setup](../setup/index.qmd)). The agent, OpenCode, runs in a terminal on the server; the Concepts page, the case study and the practice run R in your browser.
 
 ## Parts of this module
 
@@ -125,7 +125,7 @@ You need [module 6](06-reproducible-projects.qmd) and your personal e-INFRA API 
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/07-agentic-development` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 7` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/07-agentic-development.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/07-agentic-development` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 7` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/07-agentic-development.zip).
 
 ## A first look
 

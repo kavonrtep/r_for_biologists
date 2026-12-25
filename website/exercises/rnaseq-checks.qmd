@@ -9,6 +9,7 @@ objectives:
   - "Count significant genes correctly when adjusted p-values are missing"
   - "Recognise a confounded design and a join that duplicates results"
 minutes: 40
+core_minutes: 20
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser

@@ -63,7 +63,7 @@ Four bars, tiny error bars. How many **nuclei**, and how many **seedlings**, are
 5. Discussion: what makes a figure honest? (10 min)
 
 ::: {.notes}
-Students read the Concepts guide before class. Spend the time on predictions and on what each mark represents.
+Students read the Concepts page before class. Spend the time on predictions and on what each mark represents.
 :::
 
 # Two systems

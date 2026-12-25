@@ -16,4 +16,4 @@ This assignment is optional. Work in **collaborator** mode: an assistant may wri
 
 ## Without an assistant
 
-Do every task yourself with the Concepts guide, the case study and the ape help pages. Write in your AI-use statement that you worked without assistance.
+Do every task yourself with the Concepts page, the case study and the ape help pages. Write in your AI-use statement that you worked without assistance.

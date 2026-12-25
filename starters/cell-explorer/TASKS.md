@@ -33,7 +33,7 @@ Run the app from R in this folder with `shiny::runApp()`; stop it with Escape be
 
 ## Without an assistant
 
-If you cannot use an assistant, do tasks 4, 6 and 8 yourself in manual mode, with the [Concepts guide](https://kavonrtep.github.io/r_for_biologists/lessons/12-shiny/concepts.html) of module 12 and R help.
+If you cannot use an assistant, do tasks 4, 6 and 8 yourself in manual mode, with the [Concepts page](https://kavonrtep.github.io/r_for_biologists/lessons/12-shiny/concepts.html) of module 12 and R help.
 
 ## Going further
 

@@ -10,6 +10,7 @@ objectives:
   - "Zoom without removing data, and compute error bars from the real replicates"
   - "Label, combine and save a figure at a given size"
 minutes: 45
+core_minutes: 30
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
@@ -106,7 +107,7 @@ length(h$counts)
 
 ## A box plot from a formula
 
-**Core** · *Read · base graphics.* Draw a box plot of the γH2AX signal `gh2ax` split by `genotype`. `boxplot()` returns the statistics it drew; the code shows the medians. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · base graphics.* Draw a box plot of the γH2AX signal `gh2ax` split by `genotype`. `boxplot()` returns the statistics it drew; the code shows the medians. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: box_formula
@@ -524,7 +525,7 @@ seedling_means |> summarise(mean = mean(gh2ax), se = sd(gh2ax) / sqrt(n()))
 
 ## An axis title with its unit
 
-**Core** · *Read · labels.* Give the y axis the title `"γH2AX (a.u.)"` and remove the x axis title (`NULL`). This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · labels.* Give the y axis the title `"γH2AX (a.u.)"` and remove the x axis title (`NULL`). This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: axis_units

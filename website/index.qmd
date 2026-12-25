@@ -71,7 +71,7 @@ New to the course? Read **[how the course works](start-here.qmd)** first. It exp
 
 ## Course map {#course-map}
 
-Every module has an overview page with a Concepts guide, practice, a case study, an assignment, a summary and slides. The link in the last column opens the module's overview.
+Every module has an overview page with a Concepts page, practice, a case study, an assignment, a summary and slides. The link in the last column opens the module's overview.
 
 **What is ready.** *Full module* means that the teaching content is written and checked; it is still being reviewed by the instructor, and the course has not yet been taught in this form. The course server and the hand-in repositories are being tested, and assessment weights and rules will be confirmed by the instructor before the course starts. Your instructor will tell you each week which module and assignment to do.
 
@@ -125,7 +125,7 @@ Every module has an overview page with a Concepts guide, practice, a case study,
 
 ### Extension modules for self-study
 
-Take these after the core modules, or earlier when your capstone needs them. Each has a Concepts guide, practice, a case study, an optional assignment and a summary, and no class session. The others are planned.
+Take these after the core modules, or earlier when your capstone needs them. Each has a Concepts page, practice, a case study, an optional assignment and a summary, and no class session. The others are planned.
 
 | Module | Topic |
 |---|---|

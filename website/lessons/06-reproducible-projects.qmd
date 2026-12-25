@@ -18,7 +18,7 @@ status: review
 
 **Can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?** Modules 1 to 5 taught the analysis. This module is about everything around it: where the files live, how a script is started, how changes are recorded and undone, and how the numbers get into a report without being copied by hand. By the end you will take a messy folder, the kind that every lab has, and turn it into a project that anyone can rebuild from a fresh clone with the commands in its README.
 
-You need [module 5](05-visualization.qmd). This module works mostly in a **terminal**: in Positron, or in an SSH session on the [course server](../setup/index.qmd). The Concepts guide and the practice also run R in your browser.
+You need [module 5](05-visualization.qmd). This module works mostly in a **terminal**: in Positron, or in an SSH session on the [course server](../setup/index.qmd). The Concepts page and the practice also run R in your browser.
 
 ## Parts of this module
 
@@ -125,7 +125,7 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/06-reproducible-projects` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 6` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/06-reproducible-projects.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/06-reproducible-projects` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 6` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/06-reproducible-projects.zip).
 
 ## A first look
 

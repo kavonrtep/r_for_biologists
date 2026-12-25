@@ -50,7 +50,7 @@ function Pandoc(doc)
       type = "note",
       title = "First draft",
       content = pandoc.Blocks({pandoc.Para({
-        pandoc.Str("This lesson is being expanded into a full module with a Concepts guide, more practice, and a case study. Its explanations are still short. For more detail on the same topics, read the "),
+        pandoc.Str("This lesson is being expanded into a full module with a Concepts page, more practice, and a case study. Its explanations are still short. For more detail on the same topics, read the "),
         pandoc.Link("original course lectures", "../reference/original-lessons.qmd"),
         pandoc.Str(". The "),
         pandoc.Link("course map", "../index.qmd#course-map"),
@@ -61,7 +61,7 @@ function Pandoc(doc)
   end
   if #meta.prerequisites > 0 then
     local targets = lesson_targets()
-    local links = pandoc.List({pandoc.Str("Before this lesson, review"), pandoc.Space()})
+    local links = pandoc.List({pandoc.Str("Before this module, review"), pandoc.Space()})
     for i, prerequisite in ipairs(meta.prerequisites) do
       local id = pandoc.utils.stringify(prerequisite)
       local target = assert(targets[id], "Unknown prerequisite " .. id .. " in " .. filename)

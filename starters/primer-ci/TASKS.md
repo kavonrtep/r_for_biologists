@@ -6,7 +6,7 @@ You play every role: the person who sets up the repository, the author of each f
 
 1. **The repository on GitHub.** Run `Rscript --vanilla scripts/check_setup.R` and `bash scripts/make_history.sh`. Look at the history with `git log --oneline --graph --all`. Create an empty **private** repository called `primer-check` on GitHub (no README, no licence), add it as `origin` with its SSH address, and push all three branches (`git push -u origin --all`). In `notes.md`: who made each branch, and from which commit did each start?
 
-2. **Tests on GitHub Actions.** On `main`, add `.github/workflows/tests.yml` that installs testthat and runs `testthat::test_dir("tests/testthat", stop_on_failure = TRUE)` on pushes to `main` and on every pull request (start from the Concepts guide). Commit and push. Open the **Actions** tab: the run fails. Read its log. In `notes.md`: which test fails, and why does it pass nowhere? Look at `data/primers.csv` and run the primer report: which primers get a wrong melting temperature, and what value?
+2. **Tests on GitHub Actions.** On `main`, add `.github/workflows/tests.yml` that installs testthat and runs `testthat::test_dir("tests/testthat", stop_on_failure = TRUE)` on pushes to `main` and on every pull request (start from the Concepts page). Commit and push. Open the **Actions** tab: the run fails. Read its log. In `notes.md`: which test fails, and why does it pass nowhere? Look at `data/primers.csv` and run the primer report: which primers get a wrong melting temperature, and what value?
 
 3. **An issue and a fix.** Open an issue that describes the bug as a reprex: the call, what it returns, what you expected. Fix it on a new branch `fix-letter-case`, push the branch, and open a pull request whose description closes the issue. Wait for the check, merge the pull request on GitHub, and pull `main`. In `notes.md`: the issue number, and the melting temperatures of the primers from task 2 before and after.
 
@@ -18,7 +18,7 @@ You play every role: the person who sets up the repository, the author of each f
 
 ## Without an assistant
 
-Do every task yourself with the Concepts guide, the case study and `git help COMMAND`. Write in your AI-use statement that you worked without assistance.
+Do every task yourself with the Concepts page, the case study and `git help COMMAND`. Write in your AI-use statement that you worked without assistance.
 
 ## With a classmate
 

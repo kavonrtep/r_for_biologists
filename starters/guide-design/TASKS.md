@@ -29,7 +29,7 @@ The script you hand in is `scripts/find_guides.R`. It is ready for you: it reads
 
 ## Without an agent
 
-If you cannot use an agent, do task 3 yourself in manual mode, with the [Concepts guide](https://kavonrtep.github.io/r_for_biologists/lessons/09-sequence-analysis/concepts.html) and R help.
+If you cannot use an agent, do task 3 yourself in manual mode, with the [Concepts page](https://kavonrtep.github.io/r_for_biologists/lessons/09-sequence-analysis/concepts.html) and R help.
 
 ## Going further
 

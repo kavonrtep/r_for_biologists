@@ -9,6 +9,7 @@ objectives:
   - "Check a pull request's claim against the data"
   - "Make a GitHub Actions workflow run on pull requests"
 minutes: 35
+core_minutes: 25
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser
@@ -444,4 +445,4 @@ In a terminal on the course server:
 
 - Clone one of your repositories twice, into `a/` and `b/`. Commit a change to the same line in both, push from `a/`, then pull in `b/` and resolve the conflict by combining the two changes. Check with `git diff HEAD^1 HEAD`.
 - In the case-study repository (`make_lab_repo.sh`), find every commit that changed the line with `max_spread`, including merges: `git log --oneline -S max_spread --diff-merges=first-parent --no-patch`.
-- Add the workflow from the Concepts guide to a repository of yours on GitHub, push, and open the **Actions** tab. Then break a test on a branch, open a pull request, and read the failed log.
+- Add the workflow from the Concepts page to a repository of yours on GitHub, push, and open the **Actions** tab. Then break a test on a branch, open a pull request, and read the failed log.

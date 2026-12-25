@@ -43,7 +43,7 @@ The UI is a page with named places; the server never touches it, it only reads `
 
 ![](figures/reactive-graph.svg){fig-alt="The explorer's reactive graph: input gene, lineages and max_mito feed selected(), which feeds output umap, output kept and summary_table(), which feeds output summary and output download. Moving max_mito from 20 to 5 reran selected(), summary_table() and three outputs once each; the download waits until it is clicked. Below, the delta_ct example: defined, nothing runs; the first call runs and gives 5.5; the second returns the cached 5.5; after ct_target changes from 24 to 22 it runs and gives 3.5; after plate_note changes it stays cached at 3.5."}
 
-You write how each value depends on others; Shiny records what each piece reads and reruns only what depends on the change, once. Watch it in the wells example of the Concepts guide, with a line printed every time a piece of code runs:
+You write how each value depends on others; Shiny records what each piece reads and reruns only what depends on the change, once. Watch it in the wells example of the Concepts page, with a line printed every time a piece of code runs:
 
 ```{webr}
 library(shiny)

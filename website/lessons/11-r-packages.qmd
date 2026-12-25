@@ -22,7 +22,7 @@ status: review
 
 **A colleague's package ranks a gap-padded scaffold assembly above a long-read one, and all twelve of its tests pass.** Tests do not make software correct; they make a promise checkable, and only the promises someone thought to write down. This module turns the functions you have been rewriting all term into an installable, documented, tested package — and uses a real measurement error to show what a package gives you that a folder of scripts cannot, and what it still cannot give you.
 
-You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and [module 6](06-reproducible-projects.qmd) for project structure and git. The Concepts guide, the practice and the case study build, document, load and test a package **in your browser**. Only `R CMD build`, `check` and `INSTALL` need a terminal, and those you run on the course server in the assignment, with `conda activate r-course`.
+You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and [module 6](06-reproducible-projects.qmd) for project structure and git. The Concepts page, the practice and the case study build, document, load and test a package **in your browser**. Only `R CMD build`, `check` and `INSTALL` need a terminal, and those you run on the course server in the assignment, with `conda activate r-course`.
 
 ## Parts of this module
 
@@ -131,7 +131,7 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/11-r-packages` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 11` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/11-r-packages.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/11-r-packages` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 11` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/11-r-packages.zip).
 
 ## A first look
 

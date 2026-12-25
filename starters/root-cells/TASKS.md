@@ -27,7 +27,7 @@ The script you hand in is `scripts/cluster_cells.R`. It is ready for you: it loa
 
 ## Without an agent
 
-If you cannot use an agent, do task 3 yourself in manual mode, with the [Concepts guide](https://kavonrtep.github.io/r_for_biologists/lessons/08-statistics-reporting/concepts.html) of module 8 and R help.
+If you cannot use an agent, do task 3 yourself in manual mode, with the [Concepts page](https://kavonrtep.github.io/r_for_biologists/lessons/08-statistics-reporting/concepts.html) of module 8 and R help.
 
 ## Going further
 

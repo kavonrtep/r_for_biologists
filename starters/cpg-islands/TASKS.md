@@ -16,7 +16,7 @@ Put all code in `scripts/cpg.R`, so that `Rscript --vanilla scripts/cpg.R` runs 
 
 1. **Read the sequence.** Read `data/raw/contig_7.fa` as described in `data/README.md`. Check with `stopifnot()` that the sequence has 10,000 characters and contains only A, C, G and T (hint: `strsplit(dna, "")[[1]]` gives single letters, and `%in%` compares them with a set).
 
-2. **GC content.** Write `gc_content(x)`, which returns the fraction of the letters in the string `x` that are G or C. It must stop with a clear message if `x` is not a single string or is empty. Before using it, write tests with answers you worked out by hand: `"GGCC"` is 1, `"ATAT"` is 0, `"ACGT"` is 0.5, and `""` gives an error (check with `try()`, as in the Concepts guide).
+2. **GC content.** Write `gc_content(x)`, which returns the fraction of the letters in the string `x` that are G or C. It must stop with a clear message if `x` is not a single string or is empty. Before using it, write tests with answers you worked out by hand: `"GGCC"` is 1, `"ATAT"` is 0, `"ACGT"` is 0.5, and `""` gives an error (check with `try()`, as in the Concepts page).
 
 3. **Observed/expected CpG.** If C and G were placed at random, a sequence of length *n* with *c* C's and *g* G's would contain about *c* × *g* / *n* CG dinucleotides. The **observed/expected ratio** is the number of CG dinucleotides divided by that expectation, (number of CG × *n*) / (*c* × *g*). Write `cpg_obs_exp(x)`. It returns `NA` when the sequence has no C or no G, because the ratio is then undefined. Work out by hand and test at least: `"CGCG"`, `"CCGG"`, `"GCGC"` and `"AAAA"`. Write in `notes.md` how you worked out each expected value.
 

@@ -76,7 +76,7 @@ div.sourceCode, pre.sourceCode {
 .exercise-editor .card-header { background: var(--sage) !important; color: var(--leaf); font-weight: 600; }
 .btn-primary { background: var(--leaf-2) !important; border-color: var(--leaf-2) !important; }
 
-/* Competency labels in Concepts guides: [Write]{.level-w} [Read]{.level-r} [Aware]{.level-a} */
+/* Competency labels in Concepts pages: [Write]{.level-w} [Read]{.level-r} [Aware]{.level-a} */
 .level-w, .level-r, .level-a {
   display: inline-block;
   padding: 0.05em 0.5em;

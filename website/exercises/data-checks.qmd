@@ -9,6 +9,7 @@ objectives:
   - "Check and repair sample identifiers"
   - "Count and handle missing values"
 minutes: 45
+core_minutes: 30
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
@@ -119,7 +120,7 @@ sum(is.na(od))
 
 ## Select a matrix cell
 
-**Core** · *Read · matrices.* Return the read count of `geneB` in sample `aba_1`. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · matrices.* Return the read count of `geneB` in sample `aba_1`. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: matrix_cell

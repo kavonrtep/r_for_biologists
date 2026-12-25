@@ -24,7 +24,7 @@ Create an empty **private** repository called `primer-check` on GitHub, without 
 
 ## Task 2: tests on GitHub Actions
 
-On `main`, add `.github/workflows/tests.yml`. It must run on pushes to `main` **and** on every pull request, install testthat, and run `testthat::test_dir("tests/testthat", stop_on_failure = TRUE)` ([the example in the Concepts guide](concepts.qmd#github-actions-running-the-tests-on-every-change)). Commit, push, and open the **Actions** tab.
+On `main`, add `.github/workflows/tests.yml`. It must run on pushes to `main` **and** on every pull request, install testthat, and run `testthat::test_dir("tests/testthat", stop_on_failure = TRUE)` ([the example in the Concepts page](concepts.qmd#github-actions-running-the-tests-on-every-change)). Commit, push, and open the **Actions** tab.
 
 The run fails. Read its log from the end: which test fails? It has always failed; nobody saw it because nobody ran the tests. Look at `data/primers.csv` and run the primer report. In `notes.md`: which test fails, which primers get a wrong melting temperature, and what value do they get?
 

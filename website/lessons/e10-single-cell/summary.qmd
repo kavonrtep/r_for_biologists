@@ -97,5 +97,5 @@ One page to come back to. Each row is labelled [Write]{.level-w} (you should be 
 
 - Amezquita, R. A. et al. (2020) *Nature Methods* 17: 137–145, [doi:10.1038/s41592-019-0654-x](https://doi.org/10.1038/s41592-019-0654-x).
 - Squair, J. W. et al. (2021) *Nature Communications* 12: 5692, [doi:10.1038/s41467-021-25960-2](https://doi.org/10.1038/s41467-021-25960-2).
-- Concepts guide data: Oliva and Lister (2025), [*Single-cell atlas of the Arabidopsis root tip*](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0, subset by this course (`data-raw/root-atlas/`). Case study and assignment data: Shahan et al. (2022), *Developmental Cell* 57: 543–560, GEO [GSE152766](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152766), processed by this course (`data-raw/e10-single-cell/`).
+- Concepts page data: Oliva and Lister (2025), [*Single-cell atlas of the Arabidopsis root tip*](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0, subset by this course (`data-raw/root-atlas/`). Case study and assignment data: Shahan et al. (2022), *Developmental Cell* 57: 543–560, GEO [GSE152766](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152766), processed by this course (`data-raw/e10-single-cell/`).
 - This module has no counterpart in the original course; it was added for this course (decision 0006 in `docs/decisions/` of the course repository).

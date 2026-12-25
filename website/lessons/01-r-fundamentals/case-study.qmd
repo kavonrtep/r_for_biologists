@@ -91,7 +91,7 @@ Without blank correction, the wild type appears to cross 0.2 at 90 minutes inste
 
 ## Step 2: when does each strain cross 0.2?
 
-For the wild type, use the method from the Concepts guide: find the positions above the threshold with `which()`, take the first, and look up the time. Also look up the **previous** sampling time, which was still below the threshold.
+For the wild type, use the method from the Concepts page: find the positions above the threshold with `which()`, take the first, and look up the time. Also look up the **previous** sampling time, which was still below the threshold.
 
 ```{webr}
 threshold <- 0.2

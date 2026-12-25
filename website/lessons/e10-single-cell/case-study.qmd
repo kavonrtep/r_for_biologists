@@ -84,7 +84,7 @@ ncol(sce)
 
 ## Step 2: map the cells
 
-Normalise, choose variable genes *within* samples (`block`), and compute PCA and UMAP as in the Concepts guide:
+Normalise, choose variable genes *within* samples (`block`), and compute PCA and UMAP as in the Concepts page:
 
 ```{r}
 sizeFactors(sce) <- sce$total_counts / mean(sce$total_counts)

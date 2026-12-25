@@ -54,7 +54,7 @@ What is **one row** of this table? By the end: one row per plant and day, joined
 5. Discussion: which checks would you keep in every script? (10 min)
 
 ::: {.notes}
-Students read the Concepts guide before class. Spend the time on the predictions, especially the row counts.
+Students read the Concepts page before class. Spend the time on the predictions, especially the row counts.
 :::
 
 # Tidy data

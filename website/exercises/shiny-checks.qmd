@@ -9,6 +9,7 @@ objectives:
   - "Pair data by identifier and key a gene picker by gene ID, not by symbol"
   - "Test a server with testServer() against a value worked out by hand"
 minutes: 45
+core_minutes: 30
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser
@@ -875,7 +876,7 @@ Questions to answer in your notes:
 
 **The graph.** `output$n_pass` reads `minimum`, which is an ordinary R variable, not a reactive value. Shiny records only reactive reads, so in its graph the output depends on nothing at all. When the slider moves, the observer runs and changes `minimum`, but nothing tells the output that it is out of date, so it keeps its first value. The observer has no arrow to the output; the variable carries the value past the graph.
 
-**The fix.** Replace the observer and the variable with a reactive expression, `minimum <- reactive(input$min_reads)`, and read it as `minimum()` in the output; or read `input$min_reads` in the output directly. Now the output depends on the input in the graph, and it updates every time. This is the rule from the Concepts guide in action: values belong in `reactive()`, and `observe()` is for side effects. An app that breaks it shows a number that looks plausible and is out of date, which is worse than an error.
+**The fix.** Replace the observer and the variable with a reactive expression, `minimum <- reactive(input$min_reads)`, and read it as `minimum()` in the output; or read `input$min_reads` in the output directly. Now the output depends on the input in the graph, and it updates every time. This is the rule from the Concepts page in action: values belong in `reactive()`, and `observe()` is for side effects. An app that breaks it shows a number that looks plausible and is out of date, which is worse than an error.
 :::
 
 ## Local practice

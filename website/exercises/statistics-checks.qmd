@@ -9,6 +9,7 @@ objectives:
   - "Correct many p-values for multiple testing"
   - "Normalise an expression matrix, compute distances, and read a PCA"
 minutes: 45
+core_minutes: 30
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser
@@ -125,7 +126,7 @@ c(median = median(foci), iqr = IQR(foci))
 
 ## The standard error
 
-**Core** · *Read · standard error.* Compute the standard error of the mean of these five plant values: the standard deviation divided by the square root of the number of values. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · standard error.* Compute the standard error of the mean of these five plant values: the standard deviation divided by the square root of the number of values. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: se_by_hand
@@ -169,7 +170,7 @@ answer
 ```
 
 ::: {.hint exercise="ci_meaning"}
-The Concepts guide checked this by simulation: it counted how many of 1,000 intervals contained the true value.
+The Concepts page checked this by simulation: it counted how many of 1,000 intervals contained the true value.
 :::
 
 ```{webr}
@@ -479,7 +480,7 @@ sum(fdr < 0.05)
 
 ## Normalise for library size
 
-**Core** · *Read · normalisation.* Three cells (rows) have counts for two genes. Divide each cell's counts by its library size, multiply by 10,000 and take `log1p()`. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · normalisation.* Three cells (rows) have counts for two genes. Divide each cell's counts by its library size, multiply by 10,000 and take `log1p()`. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: normalise_cells
@@ -546,7 +547,7 @@ ncol(pca$rotation)
 
 ## Variance explained
 
-**Core** · *Read · PCA.* Compute the percentage of variance explained by each principal component from `pca$sdev`, and return the value for PC1. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · PCA.* Compute the percentage of variance explained by each principal component from `pca$sdev`, and return the value for PC1. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: variance_explained
@@ -600,10 +601,10 @@ coef(summary(lm(y ~ batch + treatment)))
 
 These need R on the course server, in a terminal or in Positron.
 
-1. In a Quarto document, simulate the qPCR experiment of the Concepts guide with 4, 8 and 16 plants per treatment, and report the confidence interval of the heat effect for each, with inline code.
-2. Fit `lm(log2_lum ~ genotype * treatment)` to the reporter data of the Concepts guide and look at `plot(fit)`, all four plots. Then fit it to `2^log2_lum` and compare.
-3. With the root-cell slice from the Concepts guide, cluster the cells with `hclust()` using complete, average and Ward linkage, cut each tree into 4 clusters, and compare the three clusterings with the cell types in tables.
-4. With **pheatmap**, draw the marker heatmap of the Concepts guide with a row annotation for the cell type (`annotation_row`).
+1. In a Quarto document, simulate the qPCR experiment of the Concepts page with 4, 8 and 16 plants per treatment, and report the confidence interval of the heat effect for each, with inline code.
+2. Fit `lm(log2_lum ~ genotype * treatment)` to the reporter data of the Concepts page and look at `plot(fit)`, all four plots. Then fit it to `2^log2_lum` and compare.
+3. With the root-cell slice from the Concepts page, cluster the cells with `hclust()` using complete, average and Ward linkage, cut each tree into 4 clusters, and compare the three clusterings with the cell types in tables.
+4. With **pheatmap**, draw the marker heatmap of the Concepts page with a row annotation for the cell type (`annotation_row`).
 5. **The question module 5 left open.** The microscopy experiment is the [module 5 case study](../lessons/05-visualization/case-study.qmd): zeocin raised γH2AX by 161% in Col-0 and by 11% in *atm*, with four seedlings per group and 50 nuclei per seedling. Your module 5 assignment was a different experiment, so start from the raw table, one row per nucleus:
 
    ```r

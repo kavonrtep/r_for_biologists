@@ -21,7 +21,7 @@ status: review
 
 **Which peaks are in promoters — and does the answer depend on how you wrote the coordinates down?** An interval is three things, not two: a chromosome, a stretch of positions, and often a direction. Lose any one of them and the analysis still runs. This module teaches the objects that carry all three, the operations that respect them, and the two faults — a convention off by one, a strand ignored — that turn a correct pipeline into a plausible wrong answer.
 
-You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `subseq()`, and [module 7](07-agentic-development.qmd) for the agent work in the assignment. The Concepts guide, the practice and the case study run GenomicRanges in your browser; the assignment runs on the course server, where you must activate the Bioconductor environment with `conda activate r-course-bioc`.
+You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `subseq()`, and [module 7](07-agentic-development.qmd) for the agent work in the assignment. The Concepts page, the practice and the case study run GenomicRanges in your browser; the assignment runs on the course server, where you must activate the Bioconductor environment with `conda activate r-course-bioc`.
 
 ## Parts of this module
 
@@ -128,7 +128,7 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/10-genomic-ranges` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 10` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/10-genomic-ranges.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/10-genomic-ranges` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 10` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/10-genomic-ranges.zip).
 
 ## A first look
 

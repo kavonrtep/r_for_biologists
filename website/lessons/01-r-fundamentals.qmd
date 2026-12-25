@@ -18,7 +18,7 @@ status: ready
 
 **When did a bacterial culture first exceed a threshold optical density?** This module teaches the foundations of R through that question: how R evaluates what you type, how measurements are stored in vectors, and how to select the readings that meet a condition. By the end you will compare a wild-type strain with a replication mutant, and report not only *when* each crossed the threshold, but how precisely the data can say so.
 
-You need no previous programming experience. You can do the Concepts guide, the practice and the case study in your browser. For the assignment you need the [connection to the course server](../setup/index.qmd), which we set up together in the first class.
+You need no previous programming experience. You can do the Concepts page, the practice and the case study in your browser. For the assignment you need the [connection to the course server](../setup/index.qmd), which we set up together in the first class.
 
 ## Parts of this module
 
@@ -119,11 +119,11 @@ You need no previous programming experience. You can do the Concepts guide, the 
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/01-r-fundamentals` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 1` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/01-r-fundamentals.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/01-r-fundamentals` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 1` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/01-r-fundamentals.zip).
 
 ## A first look
 
-The whole module builds towards a few lines like these. By the end of the Concepts guide you will be able to read every part of them, and to say what they leave out:
+The whole module builds towards a few lines like these. By the end of the Concepts page you will be able to read every part of them, and to say what they leave out:
 
 ```r
 minutes <- c(0, 30, 60, 90)

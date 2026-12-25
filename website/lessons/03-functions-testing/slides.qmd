@@ -40,7 +40,7 @@ Kept or not? By the end: write the rule once, **test it at its boundary**, and r
 5. Discussion: what makes a test convincing? (10 min)
 
 ::: {.notes}
-Students read the Concepts guide before class. Spend the time on predictions, especially the boundary cases.
+Students read the Concepts page before class. Spend the time on predictions, especially the boundary cases.
 :::
 
 # Decisions

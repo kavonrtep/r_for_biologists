@@ -47,7 +47,7 @@ If C and G were placed at random in a sequence of length *n* with *c* C's and *g
 
 > (number of CG pairs × *n*) / (*c* × *g*)
 
-Write `cpg_obs_exp(x)`. Count CG pairs by comparing each letter except the last with the letter after it, as in the Concepts guide section on [vectorised alternatives](concepts.qmd#vectorised-alternatives-and-timing-code). Return `NA` when the sequence has no C or no G, because the ratio is then undefined (it would divide by zero).
+Write `cpg_obs_exp(x)`. Count CG pairs by comparing each letter except the last with the letter after it, as in the Concepts page section on [vectorised alternatives](concepts.qmd#vectorised-alternatives-and-timing-code). Return `NA` when the sequence has no C or no G, because the ratio is then undefined (it would divide by zero).
 
 Work out the expected value by hand for `"CGCG"`, `"CCGG"`, `"GCGC"` and `"AAAA"`, write each calculation in `notes.md`, and turn them into tests. Careful: in `"CGCG"` the middle `GC` is not a CG pair.
 

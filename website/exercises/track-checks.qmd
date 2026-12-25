@@ -9,6 +9,7 @@ objectives:
   - "Give stacked tracks one shared x range"
   - "Label genomic axes and count features in windows"
 minutes: 35
+core_minutes: 20
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser

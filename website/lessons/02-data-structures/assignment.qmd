@@ -46,7 +46,7 @@ Open `scripts/clean_genotypes.R`. It has a section for each task, with space for
 
 ## Task 3: check and fix the identifiers (manual)
 
-Family identifiers should be two-character text, `"01"` to `"12"`, in both files. Use the checks from the Concepts guide:
+Family identifiers should be two-character text, `"01"` to `"12"`, in both files. Use the checks from the Concepts page:
 
 - tabulate the alleles in the family table: are there four families of each?
 - look for duplicated families in the scores;

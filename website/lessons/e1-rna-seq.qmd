@@ -19,7 +19,7 @@ status: review
 
 **A sample sheet sorted in a spreadsheet turns a cold-stress experiment into a comparison of two growth-chamber runs, and DESeq2 reports 50 significant genes without a warning.** RNA-seq gives counts, and counts have their own statistics: the number of reads tells you how much to trust a measurement, and replicates vary more than sampling alone predicts. DESeq2 models exactly that. This module teaches what it computes and why, and the handful of steps around it, such as the sample order, the reference level and the design, where a correct program gives a wrong answer.
 
-This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 8](08-statistics-reporting.qmd) for hypothesis tests, multiple testing, linear models and PCA, and [module 4](04-data-wrangling.qmd) for joins. DESeq2 does not run in the browser, so the Concepts guide shows the ideas with browser examples in base R and the DESeq2 calls as code that ran when the page was built. Run DESeq2 yourself on the course server in the Bioconductor environment: `conda activate r-course-bioc`.
+This is a **self-study extension module**: there is no class session, and you can take it after the core modules or when your capstone needs it. You need [module 8](08-statistics-reporting.qmd) for hypothesis tests, multiple testing, linear models and PCA, and [module 4](04-data-wrangling.qmd) for joins. DESeq2 does not run in the browser, so the Concepts page shows the ideas with browser examples in base R and the DESeq2 calls as code that ran when the page was built. Run DESeq2 yourself on the course server in the Bioconductor environment: `conda activate r-course-bioc`.
 
 ## Parts of this module
 
@@ -105,7 +105,7 @@ This is a **self-study extension module**: there is no class session, and you ca
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e1-rna-seq` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e1` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e1-rna-seq.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/e1-rna-seq` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice e1` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/e1-rna-seq.zip).
 
 ## A first look
 

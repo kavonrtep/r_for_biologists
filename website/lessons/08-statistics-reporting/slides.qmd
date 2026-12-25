@@ -74,7 +74,7 @@ Left: is heat significant? Right: is PC1 the heat response?
 5. Discussion: what would you check in an agent's statistics? (10 min)
 
 ::: {.notes}
-Students read the Concepts guide before class. Spend the time on predictions: the unit, pairing, the coefficients, the p-value histogram, the coloured PCA.
+Students read the Concepts page before class. Spend the time on predictions: the unit, pairing, the coefficients, the p-value histogram, the coloured PCA.
 :::
 
 # One measurement at a time

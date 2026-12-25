@@ -9,6 +9,7 @@ objectives:
   - "Predict what Git records, and choose what to ignore and how to recover"
   - "Put rounded computed numbers and formatted tables into a report"
 minutes: 45
+core_minutes: 30
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
@@ -590,7 +591,7 @@ Its name says that it describes the R session.
 #| exercise: software_record
 #| check: true
 ok <- identical(sub("\\(\\)$", "", trimws(.result)), "sessionInfo")
-list(correct = ok, message = if (ok) "Correct: sessionInfo() records which software produced the report." else "Look in the Concepts guide under library paths.")
+list(correct = ok, message = if (ok) "Correct: sessionInfo() records which software produced the report." else "Look in the Concepts page under library paths.")
 ```
 
 ```{webr}

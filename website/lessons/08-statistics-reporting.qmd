@@ -23,7 +23,7 @@ status: review
 
 **Is a difference larger than the variation between replicates, how large is it, and what is the strongest pattern in data with thousands of genes?** Every experiment ends with numbers that vary: Ct values from replicate plants, luminescence from seedlings, reads in 20,000 genes, molecules in thousands of single cells. This module gives you the statistics to compare groups honestly and the multivariate tools to explore expression data. Its examples come from qPCR, reporter assays, RNA-seq and real single-cell RNA-seq of the *Arabidopsis* root tip.
 
-You need [module 5](05-visualization.qmd) for plots and [module 7](07-agentic-development.qmd) for the agent work in the assignment. The Concepts guide, the practice and the case study run R in your browser; the assignment runs on the course server.
+You need [module 5](05-visualization.qmd) for plots and [module 7](07-agentic-development.qmd) for the agent work in the assignment. The Concepts page, the practice and the case study run R in your browser; the assignment runs on the course server.
 
 ## Parts of this module
 
@@ -129,7 +129,7 @@ You need [module 5](05-visualization.qmd) for plots and [module 7](07-agentic-de
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/08-statistics-reporting` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 8` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/08-statistics-reporting.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/08-statistics-reporting` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 8` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/08-statistics-reporting.zip).
 
 ## A first look
 

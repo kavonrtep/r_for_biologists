@@ -9,6 +9,7 @@ objectives:
   - "Extract a clade, prune tips safely, and colour tips by name"
   - "Tell orthologs from paralogs on a rooted gene tree"
 minutes: 40
+core_minutes: 20
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser

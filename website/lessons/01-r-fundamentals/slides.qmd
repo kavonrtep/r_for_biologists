@@ -40,7 +40,7 @@ By the end: say *when* — and *how precisely the data can say so*.
 5. Discussion: a crossing is an interval (10 min)
 
 ::: {.notes}
-Students read the Concepts guide before class. Spend time on what surprised them, not on repeating the guide.
+Students read the Concepts page before class. Spend time on what surprised them, not on repeating the guide.
 :::
 
 # Where code runs
@@ -404,4 +404,4 @@ git push
 ```
 
 - Check yourself with the [summary](summary.qmd)
-- Next week, [module 2](../02-data-structures.qmd): data frames and reading files. Read its Concepts guide before class.
+- Next week, [module 2](../02-data-structures.qmd): data frames and reading files. Read its Concepts page before class.

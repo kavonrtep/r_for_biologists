@@ -2,7 +2,7 @@
 <title>Five events in a row: both Cts set to 24 and 23, a click, the treated Ct changed to 21, then 20, and a second click. A reactive() fold change follows every change: 2, 2, 8, 16, 16. An eventReactive on the button is blank until the first click, then shows 2 until the second click, which gives 16. An observeEvent prints a line only at the two clicks. Declarative code says what depends on what; a callback says when.</title>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
 <text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Two ways to react: say what depends on what, or say when</text>
-<text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The Concepts guide's fold-change app, run with testServer(): five events in a row</text>
+<text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The fold-change app from Concepts, run with testServer(): five events in a row</text>
 <rect x="250" y="72" width="98" height="40" rx="6" fill="#edf0f8" stroke="#d5dbed"/>
 <text x="299.0" y="89" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="middle">Ct 24, 23</text>
 <text x="299.0" y="105" font-size="11.5" font-weight="normal" fill="#555" text-anchor="middle">set both Cts</text>

@@ -10,6 +10,7 @@ objectives:
   - "Check join keys with anti_join() and predict the row count of a join"
   - "Clean identifiers with stringr and match text with regular expressions"
 minutes: 45
+core_minutes: 30
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
@@ -544,7 +545,7 @@ visits |> left_join(sheet_ok, by = "plant", relationship = "many-to-one") |> nro
 
 ## Clean inconsistent identifiers
 
-**Core** · *Read · stringr.* The field log contains the same plant codes typed in different ways. Make them match the plant sheet, which uses `P01`, `P02` and `P03`. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · stringr.* The field log contains the same plant codes typed in different ways. Make them match the plant sheet, which uses `P01`, `P02` and `P03`. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: clean_ids

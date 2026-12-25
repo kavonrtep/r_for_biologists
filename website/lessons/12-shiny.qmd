@@ -22,7 +22,7 @@ status: review
 
 **An app shows MYB36 scattered over the whole root, and its own table says the gene is in one cell layer.** Both outputs come from one gene in one data set, and no error appears. An interactive app is a program that recomputes its answers every time someone moves a control, and each answer can be wrong in its own way. This module builds a single-cell explorer on the real root-tip data of [module 8](08-statistics-reporting.qmd) — choose a gene, see where it is expressed, filter the cells, download the numbers — and asks the question of the whole course in its interactive form: **when the screen shows a number, how do you know it is right?**
 
-You need [module 11](11-r-packages.qmd) for functions kept apart from the code that uses them and for `testthat`, and module 8 for the data. The Concepts guide, the practice and the case study run Shiny's reactive engine and its server tests **in your browser**. The app itself runs on the course server in the assignment, with `conda activate r-course`.
+You need [module 11](11-r-packages.qmd) for functions kept apart from the code that uses them and for `testthat`, and module 8 for the data. The Concepts page, the practice and the case study run Shiny's reactive engine and its server tests **in your browser**. The app itself runs on the course server in the assignment, with `conda activate r-course`.
 
 ## Parts of this module
 
@@ -58,7 +58,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 
 [After class]{.part-tag} [30 min Core]{.part-tag}
 
-[Exercises with instant feedback.]{.part-lead}
+[Sixteen exercises with instant feedback.]{.part-lead}
 
 - Matching IDs and render functions
 - When a reactive recomputes
@@ -132,7 +132,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/12-shiny` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 12` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/12-shiny.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/12-shiny` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 12` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/12-shiny.zip).
 
 ## A first look
 

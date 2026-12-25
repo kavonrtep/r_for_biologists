@@ -79,7 +79,7 @@ Two simulated genomes, one method, two different shapes.
 5. Discussion: what do you check in sequence code you did not write? (10 min)
 
 ::: {.notes}
-Students read the Concepts guide before class. The Bioconductor environment must be active: conda activate r-course-bioc. Spend the time on predictions: length vs width, the denominator, the frame, the strand.
+Students read the Concepts page before class. The Bioconductor environment must be active: conda activate r-course-bioc. Spend the time on predictions: length vs width, the denominator, the frame, the strand.
 :::
 
 # Sequences as objects

@@ -41,7 +41,7 @@ By the end: find every problem in these six lines, and fix each one **in code**.
 5. Discussion: what a cleaning script must report (10 min)
 
 ::: {.notes}
-Students read the Concepts guide before class. Spend the time on predictions and on what surprised them.
+Students read the Concepts page before class. Spend the time on predictions and on what surprised them.
 :::
 
 # Structures

@@ -19,7 +19,7 @@ status: review
 
 **Does a threshold rule behave correctly at its boundary, and on every sample?** Analyses are full of rules: keep genes with enough reads, call a change significant, flag a reading above a cutoff. This module shows how to write such a rule once, as a function, apply it to every gene or sample with a loop or the apply family, and convince yourself that it is right with tests. By the end you will find the salt-responsive genes in an RNA-seq count table, with a tested function for every step.
 
-You need [module 2](02-data-structures.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
+You need [module 2](02-data-structures.qmd). You can do the Concepts page, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
 ## Parts of this module
 
@@ -52,7 +52,7 @@ You need [module 2](02-data-structures.qmd). You can do the Concepts guide, the 
 
 [In class and after]{.part-tag} [30 min Core]{.part-tag}
 
-[Nineteen exercises with instant feedback.]{.part-lead}
+[Eighteen exercises with instant feedback.]{.part-lead}
 
 - Choosing a branch
 - Loops and boundary cases
@@ -119,7 +119,7 @@ You need [module 2](02-data-structures.qmd). You can do the Concepts guide, the 
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/03-functions-testing` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 3` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/03-functions-testing.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/03-functions-testing` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 3` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/03-functions-testing.zip).
 
 ## A first look
 

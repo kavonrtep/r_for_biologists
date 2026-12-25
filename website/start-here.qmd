@@ -33,7 +33,7 @@ Each module answers one biological question and is organised into the same parts
 | Part | What it is for |
 |---|---|
 | **Overview** | The question, the objectives, what you need to know first, and what to do before, during and after class. |
-| **Concepts** | A full explanation of every new idea, with small examples that you can run and change in the browser. Read it before class. If you miss a class, the Concepts guide should let you learn the topic on your own. |
+| **Concepts** | A full explanation of every new idea, with small examples that you can run and change in the browser. Read it before class. If you miss a class, the Concepts page should let you learn the topic on your own. |
 | **Practice** | Short exercises with immediate feedback: predict an output, fill a gap, write a function, fix a bug, find a scientific error. |
 | **Case study** | A worked biological analysis that applies the concepts to a realistic question and data set. |
 | **Assignment** | Homework in your own Git repository on the course server: you clone it, work in Positron connected to the server, and hand in with `git push`. The same starters are also available as downloadable projects for practice on your own computer. |
@@ -52,7 +52,7 @@ The course has 12–13 weekly 90-minute classes. Plan about **3 hours of your ow
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the module's Concepts guide and run its examples. Note what you do not understand. | About 1 hour |
+| **Before class** | Read the module's Concepts page and run its examples. Note what you do not understand. | About 1 hour |
 | **In class** | Discussion of the difficult points with the slides, prediction and debugging, practice exercises, and the case study. We finish by checking results and discussing what they mean. | 90 min |
 | **After class** | Finish the practice exercises and the assignment. Commit your work with a message that says what changed, and push it to hand it in. | About 2 hours |
 
@@ -63,7 +63,7 @@ Later in the course you will use coding agents to write larger amounts of code. 
 | Label | You must be able to… | Example |
 |---|---|---|
 | **Write** | Write the code yourself, without an assistant, predict its result and fix it. | Select the rows of a data frame where a measurement exceeds a threshold. |
-| **Read** | Explain what the code does, predict its output, spot a wrong assumption and make a small change. You do not need to write it from memory: when a task asks you to use a Read concept, you may look it up in R help, the Concepts guide and the summary. | Explain why a `left_join()` produced more rows than the input table. |
+| **Read** | Explain what the code does, predict its output, spot a wrong assumption and make a small change. You do not need to write it from memory: when a task asks you to use a Read concept, you may look it up in R help, the Concepts page and the summary. | Explain why a `left_join()` produced more rows than the input table. |
 | **Aware** | Know what it is for, when to use it and where to find out more. | Know that `tryCatch()` handles errors and when that is useful. |
 
 Every concept is explained in full, whatever its label. The label tells you how it will be practised and assessed: **Write** concepts appear in the practical exam, where you produce the code without AI assistance, and **Read** concepts in the code-review exercises and your project defense, where you may consult references. Practice exercises and assignments sometimes ask you to write code for a Read concept; that is practice, and looking things up is expected.
@@ -84,8 +84,8 @@ Early modules are mostly manual. Agent work increases from [module 7](lessons/07
 
 ## Where you work
 
-- **In the browser.** Practice exercises, and the examples in rewritten Concepts guides, run R in your browser. Nothing is saved between visits.
-- **The same code in Positron.** Every module's Concepts guide, practice exercises and case study are also R scripts with their data, already in the `practice` folder of your home on the course server, so that you can work in Positron and keep your changes. Each module page explains how, under *In Positron*.
+- **In the browser.** Practice exercises, and the examples in rewritten Concepts pages, run R in your browser. Nothing is saved between visits.
+- **The same code in Positron.** Every module's Concepts page, practice exercises and case study are also R scripts with their data, already in the `practice` folder of your home on the course server, so that you can work in Positron and keep your changes. Each module page explains how, under *In Positron*.
 - **On the course server.** You open Positron on the computer in front of you, at the university or at home, and it connects to the course server, where R and your projects are. Each assignment has its own Git repository on the server, which you copy into your home folder with `git clone` and hand in with `git push`. Each project contains its data, instructions and a setup check, and does not depend on this website. From module 6 and for the capstone you will also use GitHub. If you want R on your own computer as well, the setup guide explains how to install it.
 
 ## Assessment

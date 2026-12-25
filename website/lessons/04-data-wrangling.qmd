@@ -19,7 +19,7 @@ status: review
 
 **Which accession carries which allele, and does joining to the annotation change the row count?** Real data arrive in several tables, laid out for typing rather than for analysis: a genotyping sheet with one column per marker, an accession list, a table of SNP annotation. This module shows how to bring them into one **tidy** table with the tidyverse, and how to make sure that every measurement stays attached to the right sample, exactly once. By the end you will say which SNP goes with low expression of *CYPT*, from three raw tables to a plot of the accessions behind every mean.
 
-You need [module 3](03-functions-testing.qmd). You can do the Concepts guide, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
+You need [module 3](03-functions-testing.qmd). You can do the Concepts page, the practice and the case study in your browser; the assignment runs in your repository on the [course server](../setup/index.qmd).
 
 ## Parts of this module
 
@@ -121,7 +121,7 @@ You need [module 3](03-functions-testing.qmd). You can do the Concepts guide, th
 
 ## In Positron
 
-Every code box of the Concepts guide, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/04-data-wrangling` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 4` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/04-data-wrangling.zip).
+Every code box of the Concepts page, the practice exercises and the case study is also an R script, with the data, so that you can work in Positron and keep your changes. On the course server the folder is already in your home: open `~/practice/04-data-wrangling` with **File → Open Folder**, then `concepts.R`, `practice.R` or `case-study.R`. Run the code with **Ctrl+Enter**, reading the page alongside. In `practice.R`, replace each blank and run the whole `check("…", { … })` call: it says whether your answer is correct, as the page does. If the folder is missing, type `course-practice 4` in a terminal. On your own computer, download the [practice folder (ZIP)](../downloads/practice/04-data-wrangling.zip).
 
 ## A first look
 

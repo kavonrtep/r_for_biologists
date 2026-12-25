@@ -16,4 +16,4 @@ This assignment is optional. Work in **collaborator** mode: an assistant may wri
 
 ## Without an assistant
 
-Do every task yourself with the Concepts guide and the DESeq2 vignette. Write in your AI-use statement that you worked without assistance.
+Do every task yourself with the Concepts page and the DESeq2 vignette. Write in your AI-use statement that you worked without assistance.

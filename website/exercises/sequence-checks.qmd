@@ -9,6 +9,7 @@ objectives:
   - "Search for patterns on both strands, with mismatches and ambiguity codes"
   - "Spot strand, denominator and name mistakes in sequence code"
 minutes: 45
+core_minutes: 30
 difficulty: intermediate
 assistance_mode: manual
 runtime: browser
@@ -608,7 +609,7 @@ w
 
 ## Investigate: find the fault
 
-Not graded. This function is supposed to return the GC content of a window around each position in `positions`, for genes on either strand. It has two faults of the kind the Concepts guide warns about. Run it, find them, and fix them.
+Not graded. This function is supposed to return the GC content of a window around each position in `positions`, for genes on either strand. It has two faults of the kind the Concepts page warns about. Run it, find them, and fix them.
 
 ```{webr}
 library(Biostrings)

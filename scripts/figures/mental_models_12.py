@@ -174,7 +174,7 @@ def where_code_runs_figure():
 # 0c. Say when, or say what depends on what -----------------------------------------------
 def when_or_what_figure():
     b = [text(20, 28, "Two ways to react: say what depends on what, or say when", 17, "600", LEAF),
-         text(20, 50, "The Concepts guide's fold-change app, run with testServer(): five events in a row", 13, fill=GREY)]
+         text(20, 50, "The fold-change app from Concepts, run with testServer(): five events in a row", 13, fill=GREY)]
     events = [("Ct 24, 23", "set both Cts"), ("click", "go = 1"), ("treated 21", "Ct changed"),
               ("treated 20", "Ct changed"), ("click", "go = 2")]
     x0, cw = 250, 106

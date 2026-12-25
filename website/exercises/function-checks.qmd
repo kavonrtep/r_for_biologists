@@ -9,6 +9,7 @@ objectives:
   - "Apply a function to each element, row or group"
   - "Test a function at its boundaries and on empty input"
 minutes: 45
+core_minutes: 30
 difficulty: introductory
 assistance_mode: manual
 runtime: browser
@@ -158,6 +159,8 @@ ifelse(log2_change >= 1, "up", ifelse(log2_change <= -1, "down", "unchanged"))
 ```
 
 ## Count values strictly above two
+
+*Write · comparisons.* Count the values strictly greater than 2. Decide first: does the 2 itself count?
 
 ```{webr}
 #| exercise: boundary
@@ -457,7 +460,7 @@ answer
 
 ## Summarise each element of a list
 
-**Core** · *Read · sapply().* The plates have different numbers of wells. Return the mean of each plate. This is a Read concept: you may look at the Concepts guide while you do it.
+**Core** · *Read · sapply().* The plates have different numbers of wells. Return the mean of each plate. This is a Read concept: you may look at the Concepts page while you do it.
 
 ```{webr}
 #| exercise: plate_means
@@ -516,6 +519,8 @@ apply(counts, 1, max)
 ```
 
 ## Count readings above two in each culture
+
+*Write · vapply().* Count the readings above 2 in each culture: one whole number per culture.
 
 ```{webr}
 #| exercise: each_sample
