@@ -139,7 +139,7 @@ If registration fails or takes more than a week, tell the instructor.
 
 1. Open [chat.ai.e-infra.cz](https://chat.ai.e-infra.cz), click **Login**, choose **e-INFRA CZ** and sign in.
 2. Ask a question, for example *"In R, what is the difference between `log()` and `log10()`? Answer in two sentences."*
-3. Check the answer against the [Concepts guide](../lessons/01-r-fundamentals/concepts.qmd#logarithms-the-most-common-unit-mistake). An assistant can be wrong; checking is part of using it.
+3. Check the answer against the [Concepts](../lessons/01-r-fundamentals/concepts.qmd#logarithms-the-most-common-unit-mistake). An assistant can be wrong; checking is part of using it.
 
 ### Smoke test 2: the API key, from the server
 

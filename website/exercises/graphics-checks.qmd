@@ -38,7 +38,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/05-visualization` on the course server, ready to run in Positron ([how](../lessons/05-visualization.qmd#in-positron)).
 
-These exercises practise the [module 5 Concepts guide](../lessons/05-visualization/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. The plot appears, and a message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (9 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+These exercises practise the [module 5 Concepts](../lessons/05-visualization/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. The plot appears, and a message tells you whether the result is correct. Hints appear below each exercise if you need them. Exercises marked **Core** (9 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 The page loads `dplyr`, `ggplot2` and `patchwork` when it starts, which takes up to half a minute. Each exercise creates its own small table, so you can do them in any order. Before you run anything, predict what the plot will show. If the browser runtime does not start, use the [local practice](#local-practice) at the end.
 

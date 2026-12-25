@@ -1,6 +1,6 @@
 ---
 title: "Concepts: statistics and exploratory multivariate analysis"
-subtitle: "Module 8 · Concepts guide"
+subtitle: "Module 8 · Concepts"
 description: "Decide what the independent unit of an experiment is; describe a sample; understand variability, standard errors and confidence intervals by simulation; run and interpret t-tests, rank tests and tests for counts; fit linear models with factors and check them; correct for many tests at once; and explore a matrix of many genes with distances, clustering, heatmaps, PCA and MDS."
 format:
   live-html:

@@ -1,6 +1,6 @@
 ---
 title: "Concepts: genome tracks in R"
-subtitle: "Extension E3 · Concepts guide"
+subtitle: "Extension E3 · Concepts"
 description: "Draw genomic data along coordinates in R: what a track figure is, genomic positions on an axis, feature tracks, gene models and strand, coverage tracks and library-size normalisation, coverage from ranges, stacking aligned tracks with patchwork, zooming and highlighting, values and densities along a chromosome, Gviz track plots, trackViewer lollipop plots, ideograms, interaction data, genome browsers, and the mistakes that make track figures lie."
 format:
   live-html:

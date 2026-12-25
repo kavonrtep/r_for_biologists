@@ -6,7 +6,7 @@ format:
   revealjs:
     slide-number: true
     history: false
-    footer: "[← Back to module 12](../12-shiny.qmd) · [Concepts guide](concepts.qmd)"
+    footer: "[← Back to module 12](../12-shiny.qmd) · [Concepts](concepts.qmd)"
     code-line-numbers: false
     theme: [default, ../../slides.scss]
     width: 1280
@@ -459,7 +459,7 @@ Task 8 (an event-driven comparison) and *going further* are optional. **Stop at 
 ## Before next week
 
 - Finish the [practice exercises](../../exercises/shiny-checks.qmd) marked **Core**.
-- Read the [Concepts guide](concepts.qmd) sections on observers and on deployment.
+- Read the [Concepts](concepts.qmd) sections on observers and on deployment.
 - Push the assignment before the deadline.
 
 . . .

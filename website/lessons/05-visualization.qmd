@@ -24,7 +24,7 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](05-visualization/concepts.qmd)**
+**1 · [Concepts](05-visualization/concepts.qmd)**
 
 [Before class]{.part-tag} [60 min]{.part-tag}
 
@@ -37,7 +37,17 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 - Heatmaps and honest figures
 :::
 ::: {}
-**2 · [Practice](../exercises/graphics-checks.qmd)**
+**2 · [Slides](05-visualization/slides.qmd)**
+
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
+:::
+::: {}
+**3 · [Practice](../exercises/graphics-checks.qmd)**
 
 [In class and after]{.part-tag} [30 min Core]{.part-tag}
 
@@ -48,7 +58,7 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 - Saving at journal width
 :::
 ::: {}
-**3 · [Case study](05-visualization/case-study.qmd)**
+**4 · [Case study](05-visualization/case-study.qmd)**
 
 [In class]{.part-tag} [25 min]{.part-tag}
 
@@ -61,7 +71,7 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 [In pairs]{.part-foot}
 :::
 ::: {}
-**4 · [Mental models](05-visualization/mental-models.qmd)**
+**5 · [Mental models](05-visualization/mental-models.qmd)**
 
 [After class]{.part-tag} [20 min]{.part-tag}
 
@@ -73,7 +83,7 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 - What a summary hides
 :::
 ::: {}
-**5 · [Assignment](05-visualization/assignment.qmd)**
+**6 · [Assignment](05-visualization/assignment.qmd)**
 
 [After class]{.part-tag} [2 hours]{.part-tag}
 
@@ -87,7 +97,7 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**6 · [Summary](05-visualization/summary.qmd)**
+**7 · [Summary](05-visualization/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -97,23 +107,13 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 - Messages to recognise
 - Self-check list
 :::
-::: {}
-**7 · [Slides](05-visualization/slides.qmd)**
-
-[In class]{.part-tag}
-
-[Key ideas and prediction questions.]{.part-lead}
-
-- The plan for the class
-- Useful for revision
-:::
 :::
 
 ## Your week
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the [Concepts guide](05-visualization/concepts.qmd) and run its examples. Find a figure in a paper from your field and write down what each mark represents and what *n* is. | 60 min |
+| **Before class** | Read the [Concepts](05-visualization/concepts.qmd) and run its examples. Find a figure in a paper from your field and write down what each mark represents and what *n* is. | 60 min |
 | **In class** | Open the `05-nanopore-run` folder in Positron (it is already in your home); questions about module 4 (10 min). Discussion of the key ideas with the [slides](05-visualization/slides.qmd): predict what each plot will show (30 min). [Practice exercises](../exercises/graphics-checks.qmd) on your own (15 min). [Case study](05-visualization/case-study.qmd) in pairs (25 min). Discussion: what makes a figure honest? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/graphics-checks.qmd) that you did not finish in class (about 15 min). Read [Mental models](05-visualization/mental-models.qmd) with a pen and paper (about 20 min); its optional design note is a good start for the assignment. Do the [assignment](05-visualization/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](05-visualization/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 

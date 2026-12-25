@@ -32,7 +32,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/e10-single-cell` on the course server, ready to run in Positron ([how](../lessons/e10-single-cell.qmd#in-positron)).
 
-These exercises practise the [E10 Concepts guide](../lessons/e10-single-cell/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (6 of them, about 25 minutes) are the required path. They use base R and the Matrix package, because the Bioconductor single-cell packages do not run in the browser: they practise what those packages compute and the steps around them that most often go wrong. All numbers are invented.
+These exercises practise the [E10 Concepts](../lessons/e10-single-cell/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (6 of them, about 25 minutes) are the required path. They use base R and the Matrix package, because the Bioconductor single-cell packages do not run in the browser: they practise what those packages compute and the steps around them that most often go wrong. All numbers are invented.
 
 ## Line up the cell table
 
@@ -385,7 +385,7 @@ all(tab > 0)
 
 ## Investigate: when do cells behave like replicates?
 
-*Not graded.* The simulation from the [Concepts guide](../lessons/e10-single-cell/concepts.qmd#cells-are-not-replicates-pseudobulk) tests genes with no genotype effect. Change `plant_sd` (the variation between plants) and `n_cells`, and watch the false-positive rate of each test. When does the cell-level test behave? Why would that situation almost never occur in a real experiment?
+*Not graded.* The simulation from the [Concepts](../lessons/e10-single-cell/concepts.qmd#cells-are-not-replicates-pseudobulk) tests genes with no genotype effect. Change `plant_sd` (the variation between plants) and `n_cells`, and watch the false-positive rate of each test. When does the cell-level test behave? Why would that situation almost never occur in a real experiment?
 
 ```{webr}
 set.seed(10)

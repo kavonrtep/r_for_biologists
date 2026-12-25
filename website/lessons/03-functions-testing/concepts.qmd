@@ -1,6 +1,6 @@
 ---
 title: "Concepts: control flow, functions, iteration and testing"
-subtitle: "Module 3 · Concepts guide"
+subtitle: "Module 3 · Concepts"
 description: "Make decisions with if and ifelse, repeat work with loops and the apply family, package a rule as a function that checks its input, and test it at its boundaries."
 format:
   live-html:

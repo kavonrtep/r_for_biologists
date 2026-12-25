@@ -24,7 +24,7 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](06-reproducible-projects/concepts.qmd)**
+**1 · [Concepts](06-reproducible-projects/concepts.qmd)**
 
 [Before class]{.part-tag} [60 min]{.part-tag}
 
@@ -37,7 +37,17 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 - Quarto reports and recording the software
 :::
 ::: {}
-**2 · [Practice](../exercises/project-checks.qmd)**
+**2 · [Slides](06-reproducible-projects/slides.qmd)**
+
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
+:::
+::: {}
+**3 · [Practice](../exercises/project-checks.qmd)**
 
 [In class and after]{.part-tag} [30 min Core]{.part-tag}
 
@@ -52,7 +62,7 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 [Plus terminal exercises on the server]{.part-foot}
 :::
 ::: {}
-**3 · [Case study](06-reproducible-projects/case-study.qmd)**
+**4 · [Case study](06-reproducible-projects/case-study.qmd)**
 
 [In class]{.part-tag} [25 min]{.part-tag}
 
@@ -66,7 +76,7 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 [In pairs, in the terminal]{.part-foot}
 :::
 ::: {}
-**4 · [Mental models](06-reproducible-projects/mental-models.qmd)**
+**5 · [Mental models](06-reproducible-projects/mental-models.qmd)**
 
 [After class]{.part-tag} [20 min]{.part-tag}
 
@@ -78,7 +88,7 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 - Git's four places, computed numbers
 :::
 ::: {}
-**5 · [Assignment](06-reproducible-projects/assignment.qmd)**
+**6 · [Assignment](06-reproducible-projects/assignment.qmd)**
 
 [After class]{.part-tag} [2 hours]{.part-tag}
 
@@ -92,7 +102,7 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**6 · [Summary](06-reproducible-projects/summary.qmd)**
+**7 · [Summary](06-reproducible-projects/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -102,23 +112,13 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 - A checklist for a reproducible project
 - Messages to recognise
 :::
-::: {}
-**7 · [Slides](06-reproducible-projects/slides.qmd)**
-
-[In class]{.part-tag}
-
-[Key ideas and prediction questions.]{.part-lead}
-
-- The plan for the class
-- Useful for revision
-:::
 :::
 
 ## Your week
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the [Concepts guide](06-reproducible-projects/concepts.qmd) and run its examples. Open a terminal and try `pwd`, `ls` and `cd` in your home folder. If you do not have a GitHub account yet, [create one](../setup/index.qmd#github). | 60 min |
+| **Before class** | Read the [Concepts](06-reproducible-projects/concepts.qmd) and run its examples. Open a terminal and try `pwd`, `ls` and `cd` in your home folder. If you do not have a GitHub account yet, [create one](../setup/index.qmd#github). | 60 min |
 | **In class** | Open the `06-plastid-ddpcr` folder in Positron (it is already in your home); questions about module 5 (10 min). Discussion of the key ideas with the [slides](06-reproducible-projects/slides.qmd): predict what each command does (30 min). [Practice exercises](../exercises/project-checks.qmd) on your own (15 min). [Case study](06-reproducible-projects/case-study.qmd) in pairs, in the terminal (25 min). Discussion: what must a README contain? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/project-checks.qmd) that you did not finish in class (about 15 min). Read [Mental models](06-reproducible-projects/mental-models.qmd) with a pen and paper (about 20 min); its optional design note is a good start for the assignment. Do the [assignment](06-reproducible-projects/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](06-reproducible-projects/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Create a private GitHub repository and share it with the instructor. Choose your question, confirm that you can access the data, and write the first [specification](../capstone/index.qmd#write-a-specification-you-can-check) in the README. Push before the week 7 class. | 2 hours (from the capstone allowance, not the weekly 3 hours) |

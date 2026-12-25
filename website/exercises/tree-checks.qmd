@@ -31,7 +31,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/e2-phylogenetics` on the course server, ready to run in Positron ([how](../lessons/e2-phylogenetics.qmd#in-positron)).
 
-These exercises practise the [E2 Concepts guide](../lessons/e2-phylogenetics/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (5 of them, about 20 minutes) are the required path. Each exercise builds its own small tree, so you can do them in any order. The trees are invented.
+These exercises practise the [E2 Concepts](../lessons/e2-phylogenetics/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (5 of them, about 20 minutes) are the required path. Each exercise builds its own small tree, so you can do them in any order. The trees are invented.
 
 ## Write a tree in Newick
 

@@ -25,7 +25,7 @@ This is a **self-study extension module**: there is no class session, and you ca
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](e1-rna-seq/concepts.qmd)**
+**1 · [Concepts](e1-rna-seq/concepts.qmd)**
 
 [Self-study]{.part-tag} [90 min]{.part-tag}
 
@@ -97,7 +97,7 @@ This is a **self-study extension module**: there is no class session, and you ca
 
 | Step | What to do | Time |
 |---|---|---|
-| **1** | Read the [Concepts guide](e1-rna-seq/concepts.qmd) and run its browser examples. Concentrate on the [Write]{.level-w} sections. | 90 min |
+| **1** | Read the [Concepts](e1-rna-seq/concepts.qmd) and run its browser examples. Concentrate on the [Write]{.level-w} sections. | 90 min |
 | **2** | Do the **Core** [practice exercises](../exercises/rnaseq-checks.qmd). | 20 min |
 | **3** | Work through the [case study](e1-rna-seq/case-study.qmd); run its code on the server and answer each Predict prompt before reading on. | 45 min |
 | **4** | Optional: the [assignment](e1-rna-seq/assignment.qmd) on real data. | 2 hours |

@@ -1,6 +1,6 @@
 ---
 title: "Concepts: interactive applications with Shiny"
-subtitle: "Module 12 · Concepts guide"
+subtitle: "Module 12 · Concepts"
 description: "What a Shiny app is made of and how to run it; inputs, outputs and render functions; the reactive graph, reactive expressions, laziness and caching; observers and event-driven reactives; validation with req, validate and need; downloads; layout with bslib; keeping the analysis in plain, tested functions; testing a server with testServer; and where an app can be deployed."
 format:
   live-html:

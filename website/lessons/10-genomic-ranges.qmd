@@ -27,7 +27,7 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](10-genomic-ranges/concepts.qmd)**
+**1 · [Concepts](10-genomic-ranges/concepts.qmd)**
 
 [Before class]{.part-tag} [60 min]{.part-tag}
 
@@ -41,7 +41,17 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 - BED, GFF, sequence and drawing
 :::
 ::: {}
-**2 · [Practice](../exercises/interval-checks.qmd)**
+**2 · [Slides](10-genomic-ranges/slides.qmd)**
+
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
+:::
+::: {}
+**3 · [Practice](../exercises/interval-checks.qmd)**
 
 [In class and after]{.part-tag} [35 min Core]{.part-tag}
 
@@ -55,7 +65,7 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 [Plus an investigate task with two planted faults]{.part-foot}
 :::
 ::: {}
-**3 · [Case study](10-genomic-ranges/case-study.qmd)**
+**4 · [Case study](10-genomic-ranges/case-study.qmd)**
 
 [In class]{.part-tag} [25 min]{.part-tag}
 
@@ -68,7 +78,7 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 [In pairs]{.part-foot}
 :::
 ::: {}
-**4 · [Mental models](10-genomic-ranges/mental-models.qmd)**
+**5 · [Mental models](10-genomic-ranges/mental-models.qmd)**
 
 [After class]{.part-tag} [20 min]{.part-tag}
 
@@ -80,7 +90,7 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 - Overlaps as joins; coverage as runs
 :::
 ::: {}
-**5 · [Assignment](10-genomic-ranges/assignment.qmd)**
+**6 · [Assignment](10-genomic-ranges/assignment.qmd)**
 
 [After class]{.part-tag} [2 hours]{.part-tag}
 
@@ -94,7 +104,7 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**6 · [Summary](10-genomic-ranges/summary.qmd)**
+**7 · [Summary](10-genomic-ranges/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -105,23 +115,13 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 - Before you believe an interval result
 - Messages and symptoms
 :::
-::: {}
-**7 · [Slides](10-genomic-ranges/slides.qmd)**
-
-[In class]{.part-tag}
-
-[Key ideas and prediction questions.]{.part-lead}
-
-- The plan for the class
-- Useful for revision
-:::
 :::
 
 ## Your week
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the [Concepts guide](10-genomic-ranges/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
+| **Before class** | Read the [Concepts](10-genomic-ranges/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
 | **In class** | Open the `10-variant-annotation` folder in Positron (it is already in your home) and run its setup check; questions on module 9 (10 min). Key ideas with the [slides](10-genomic-ranges/slides.qmd): predict, then discuss (25 min). [Practice exercises](../exercises/interval-checks.qmd) on your own (20 min). [Case study](10-genomic-ranges/case-study.qmd) in pairs (25 min). Discussion: a colleague reports 83% of peaks in promoters — what do you ask to see? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/interval-checks.qmd) that you did not finish in class (about 15 min). Read [Mental models](10-genomic-ranges/mental-models.qmd) with a pen and paper (about 20 min); its optional design note is a good start for the assignment. Do the [assignment](10-genomic-ranges/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](10-genomic-ranges/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Finish the main analysis and its figure, with tests of the boundary and failure cases from your specification, and a README a classmate can follow. Invite your reviewer to the repository and ask them to confirm in an issue that they can clone it. | 4 hours (from the capstone allowance, not the weekly 3 hours) |

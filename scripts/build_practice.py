@@ -427,7 +427,7 @@ def build_module(hub, meta, stage):
               f"Environment: `{env}`. Positron starts it when you open this folder on the course server",
               "(`.vscode/settings.json`); in a terminal, `conda activate " + env + "`.", "",
               "| File | From the page |", "|---|---|"]
-    names = {"concepts.R": "Concepts guide", "case-study.R": "Case study", "practice.R": "Practice exercises (with `checks.R`)"}
+    names = {"concepts.R": "Concepts", "case-study.R": "Case study", "practice.R": "Practice exercises (with `checks.R`)"}
     readme += [f"| `{m}` | {names[m]} |" for m in made]
     readme += ["", "Open this folder in Positron (File > Open Folder), open a script and run it section",
                "by section with Ctrl+Enter, reading the page alongside. Nothing here is handed in;",

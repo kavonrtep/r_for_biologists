@@ -35,18 +35,21 @@ website:
     center: "Author: Petr Novak · {{< meta course-version >}} · © 2026 R for Biologists contributors · [Original code: MIT](https://github.com/kavonrtep/r_for_biologists/blob/main/LICENSES/MIT.txt) · [Lessons and synthetic data: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
   sidebar:
     id: lessons
-    title: Lessons
+    title: Modules
     style: docked
     collapse-level: 1
     contents:
-      - lessons/index.qmd
-      - section: R fundamentals
+      - text: Modules
+        href: lessons/index.qmd
+      - section: Foundations
         contents:
-          - section: "R, objects and vectors"
+          - section: "1 · R, objects and vectors"
             href: lessons/01-r-fundamentals.qmd
             contents:
               - text: Concepts
                 href: lessons/01-r-fundamentals/concepts.qmd
+              - text: Slides
+                href: lessons/01-r-fundamentals/slides.qmd
               - text: Practice
                 href: exercises/growth-vectors.qmd
               - text: Case study
@@ -57,13 +60,13 @@ website:
                 href: lessons/01-r-fundamentals/assignment.qmd
               - text: Summary
                 href: lessons/01-r-fundamentals/summary.qmd
-              - text: Slides
-                href: lessons/01-r-fundamentals/slides.qmd
-          - section: "Data structures, files and import"
+          - section: "2 · Data structures, files and import"
             href: lessons/02-data-structures.qmd
             contents:
               - text: Concepts
                 href: lessons/02-data-structures/concepts.qmd
+              - text: Slides
+                href: lessons/02-data-structures/slides.qmd
               - text: Practice
                 href: exercises/data-checks.qmd
               - text: Case study
@@ -74,13 +77,13 @@ website:
                 href: lessons/02-data-structures/assignment.qmd
               - text: Summary
                 href: lessons/02-data-structures/summary.qmd
-              - text: Slides
-                href: lessons/02-data-structures/slides.qmd
-          - section: "Control flow, functions, iteration and testing"
+          - section: "3 · Control flow, functions, iteration and testing"
             href: lessons/03-functions-testing.qmd
             contents:
               - text: Concepts
                 href: lessons/03-functions-testing/concepts.qmd
+              - text: Slides
+                href: lessons/03-functions-testing/slides.qmd
               - text: Practice
                 href: exercises/function-checks.qmd
               - text: Case study
@@ -91,15 +94,15 @@ website:
                 href: lessons/03-functions-testing/assignment.qmd
               - text: Summary
                 href: lessons/03-functions-testing/summary.qmd
-              - text: Slides
-                href: lessons/03-functions-testing/slides.qmd
       - section: Data analysis
         contents:
-          - section: "Tidy data and the tidyverse"
+          - section: "4 · Tidy data and the tidyverse"
             href: lessons/04-data-wrangling.qmd
             contents:
               - text: Concepts
                 href: lessons/04-data-wrangling/concepts.qmd
+              - text: Slides
+                href: lessons/04-data-wrangling/slides.qmd
               - text: Practice
                 href: exercises/wrangling-checks.qmd
               - text: Case study
@@ -110,13 +113,13 @@ website:
                 href: lessons/04-data-wrangling/assignment.qmd
               - text: Summary
                 href: lessons/04-data-wrangling/summary.qmd
-              - text: Slides
-                href: lessons/04-data-wrangling/slides.qmd
-          - section: "Scientific graphics"
+          - section: "5 · Scientific graphics"
             href: lessons/05-visualization.qmd
             contents:
               - text: Concepts
                 href: lessons/05-visualization/concepts.qmd
+              - text: Slides
+                href: lessons/05-visualization/slides.qmd
               - text: Practice
                 href: exercises/graphics-checks.qmd
               - text: Case study
@@ -127,15 +130,15 @@ website:
                 href: lessons/05-visualization/assignment.qmd
               - text: Summary
                 href: lessons/05-visualization/summary.qmd
-              - text: Slides
-                href: lessons/05-visualization/slides.qmd
       - section: Research computing
         contents:
-          - section: "Projects, Git, the command line and reports"
+          - section: "6 · Projects, Git, the command line and reports"
             href: lessons/06-reproducible-projects.qmd
             contents:
               - text: Concepts
                 href: lessons/06-reproducible-projects/concepts.qmd
+              - text: Slides
+                href: lessons/06-reproducible-projects/slides.qmd
               - text: Practice
                 href: exercises/project-checks.qmd
               - text: Case study
@@ -146,13 +149,13 @@ website:
                 href: lessons/06-reproducible-projects/assignment.qmd
               - text: Summary
                 href: lessons/06-reproducible-projects/summary.qmd
-              - text: Slides
-                href: lessons/06-reproducible-projects/slides.qmd
-          - section: "Working with coding agents"
+          - section: "7 · Working with coding agents"
             href: lessons/07-agentic-development.qmd
             contents:
               - text: Concepts
                 href: lessons/07-agentic-development/concepts.qmd
+              - text: Slides
+                href: lessons/07-agentic-development/slides.qmd
               - text: Practice
                 href: exercises/agent-checks.qmd
               - text: Case study
@@ -163,15 +166,15 @@ website:
                 href: lessons/07-agentic-development/assignment.qmd
               - text: Summary
                 href: lessons/07-agentic-development/summary.qmd
-              - text: Slides
-                href: lessons/07-agentic-development/slides.qmd
       - section: Statistics
         contents:
-          - section: "Statistics and exploratory multivariate analysis"
+          - section: "8 · Statistics and exploratory multivariate analysis"
             href: lessons/08-statistics-reporting.qmd
             contents:
               - text: Concepts
                 href: lessons/08-statistics-reporting/concepts.qmd
+              - text: Slides
+                href: lessons/08-statistics-reporting/slides.qmd
               - text: Practice
                 href: exercises/statistics-checks.qmd
               - text: Case study
@@ -182,15 +185,15 @@ website:
                 href: lessons/08-statistics-reporting/assignment.qmd
               - text: Summary
                 href: lessons/08-statistics-reporting/summary.qmd
-              - text: Slides
-                href: lessons/08-statistics-reporting/slides.qmd
       - section: Bioinformatics
         contents:
-          - text: "9 · Bioconductor and biological sequences"
+          - section: "9 · Bioconductor and biological sequences"
             href: lessons/09-sequence-analysis.qmd
             contents:
               - text: Concepts
                 href: lessons/09-sequence-analysis/concepts.qmd
+              - text: Slides
+                href: lessons/09-sequence-analysis/slides.qmd
               - text: Practice
                 href: exercises/sequence-checks.qmd
               - text: Case study
@@ -201,13 +204,13 @@ website:
                 href: lessons/09-sequence-analysis/assignment.qmd
               - text: Summary
                 href: lessons/09-sequence-analysis/summary.qmd
-              - text: Slides
-                href: lessons/09-sequence-analysis/slides.qmd
-          - text: "10 · Genomic intervals and annotation"
+          - section: "10 · Genomic intervals and annotation"
             href: lessons/10-genomic-ranges.qmd
             contents:
               - text: Concepts
                 href: lessons/10-genomic-ranges/concepts.qmd
+              - text: Slides
+                href: lessons/10-genomic-ranges/slides.qmd
               - text: Practice
                 href: exercises/interval-checks.qmd
               - text: Case study
@@ -218,15 +221,15 @@ website:
                 href: lessons/10-genomic-ranges/assignment.qmd
               - text: Summary
                 href: lessons/10-genomic-ranges/summary.qmd
-              - text: Slides
-                href: lessons/10-genomic-ranges/slides.qmd
       - section: Research software
         contents:
-          - text: "11 · R packages"
+          - section: "11 · R packages"
             href: lessons/11-r-packages.qmd
             contents:
               - text: Concepts
                 href: lessons/11-r-packages/concepts.qmd
+              - text: Slides
+                href: lessons/11-r-packages/slides.qmd
               - text: Practice
                 href: exercises/package-checks.qmd
               - text: Case study
@@ -237,13 +240,13 @@ website:
                 href: lessons/11-r-packages/assignment.qmd
               - text: Summary
                 href: lessons/11-r-packages/summary.qmd
-              - text: Slides
-                href: lessons/11-r-packages/slides.qmd
-          - text: "12 · Interactive applications with Shiny"
+          - section: "12 · Interactive applications with Shiny"
             href: lessons/12-shiny.qmd
             contents:
               - text: Concepts
                 href: lessons/12-shiny/concepts.qmd
+              - text: Slides
+                href: lessons/12-shiny/slides.qmd
               - text: Practice
                 href: exercises/shiny-checks.qmd
               - text: Case study
@@ -254,8 +257,6 @@ website:
                 href: lessons/12-shiny/assignment.qmd
               - text: Summary
                 href: lessons/12-shiny/summary.qmd
-              - text: Slides
-                href: lessons/12-shiny/slides.qmd
       - section: Capstone
         contents:
           - text: The capstone project
@@ -277,7 +278,7 @@ website:
                 href: lessons/e1-rna-seq/assignment.qmd
               - text: Summary
                 href: lessons/e1-rna-seq/summary.qmd
-          - section: "E2 · Phylogenetic trees"
+          - section: "E2 · Phylogenetic trees in R"
             href: lessons/e2-phylogenetics.qmd
             contents:
               - text: Concepts
@@ -290,7 +291,7 @@ website:
                 href: lessons/e2-phylogenetics/assignment.qmd
               - text: Summary
                 href: lessons/e2-phylogenetics/summary.qmd
-          - section: "E3 · Genome tracks"
+          - section: "E3 · Genome tracks in R"
             href: lessons/e3-genomic-visualization.qmd
             contents:
               - text: Concepts
@@ -303,7 +304,7 @@ website:
                 href: lessons/e3-genomic-visualization/assignment.qmd
               - text: Summary
                 href: lessons/e3-genomic-visualization/summary.qmd
-          - section: "E4 · Collaboration with GitHub"
+          - section: "E4 · Collaborating with Git and GitHub"
             href: lessons/e4-git-collaboration.qmd
             contents:
               - text: Concepts
@@ -316,7 +317,7 @@ website:
                 href: lessons/e4-git-collaboration/assignment.qmd
               - text: Summary
                 href: lessons/e4-git-collaboration/summary.qmd
-          - section: "E10 · Single-cell RNA-seq"
+          - section: "E10 · Single-cell RNA-seq with Bioconductor"
             href: lessons/e10-single-cell.qmd
             contents:
               - text: Concepts
@@ -333,7 +334,6 @@ website:
     left:
       - start-here.qmd
       - lessons/index.qmd
-      - exercises/index.qmd
       - projects/index.qmd
       - reference/index.qmd
       - setup/index.qmd

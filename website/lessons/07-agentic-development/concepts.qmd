@@ -1,6 +1,6 @@
 ---
 title: "Concepts: working with coding agents"
-subtitle: "Module 7 · Concepts guide"
+subtitle: "Module 7 · Concepts"
 description: "What a coding agent is and how its loop works; assistance modes; plans, small steps and rules files; what the agent can see; tests written before the code; reviewing what an agent produced; when to stop; security, secrets and data privacy; disclosing AI use; and a first session with OpenCode on the course server."
 format:
   live-html:

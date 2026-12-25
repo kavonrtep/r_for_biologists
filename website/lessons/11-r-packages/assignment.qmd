@@ -190,7 +190,7 @@ Add a `genome_size` argument to `assembly_summary()` that adds an `ng50_bp` colu
 
 ## Going further
 
-- Write the command-line script from the [Concepts guide](concepts.qmd#a-command-line-wrapper) into `inst/scripts/`, taking any number of FASTA files as positional arguments with `optparse`, and writing the table as CSV. Check that it gives the same numbers as the R call.
+- Write the command-line script from the [Concepts](concepts.qmd#a-command-line-wrapper) into `inst/scripts/`, taking any number of FASTA files as positional arguments with `optparse`, and writing the table as CSV. Check that it gives the same numbers as the R call.
 - Draw the cumulative-length curve of each assembly on one plot: contigs longest first on the x axis, cumulative bases on the y axis. Mark the half-genome line. The curve shows what a single N50 number compresses.
 - Add `usethis::use_news_md()` and write the entry you would publish with version 0.2.0 if you later changed `min_gap`'s default.
 - `R CMD check` has a `--as-cran` mode with stricter rules. Run it and read what it adds.

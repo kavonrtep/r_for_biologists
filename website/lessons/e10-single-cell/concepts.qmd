@@ -1,6 +1,6 @@
 ---
 title: "Concepts: single-cell RNA-seq"
-subtitle: "Extension E10 · Concepts guide"
+subtitle: "Extension E10 · Concepts"
 description: "Analyse single-cell RNA-seq counts with SingleCellExperiment, scuttle, scran and scater: droplets, barcodes and UMIs, sparse matrices, the SingleCellExperiment object, quality control and what it removes, normalisation, variable genes, PCA, graph-based clustering, UMAP and what it does not show, marker genes and annotation, cell-type composition, and pseudobulk differential expression with the plant, not the cell, as the replicate."
 format:
   live-html:

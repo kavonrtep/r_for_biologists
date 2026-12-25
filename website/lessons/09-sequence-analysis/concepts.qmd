@@ -1,6 +1,6 @@
 ---
 title: "Concepts: biological sequences in R"
-subtitle: "Module 9 · Concepts guide"
+subtitle: "Module 9 · Concepts"
 description: "Work with DNA, RNA and protein sequences in Bioconductor: build and index DNAString objects, read and write FASTA, count bases, k-mers and sliding windows, search for patterns with mismatches and ambiguity codes, reverse-complement and translate, align two sequences, and understand the S4 objects and reference genomes the rest of Bioconductor is built on."
 format:
   live-html:

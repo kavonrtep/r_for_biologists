@@ -1,6 +1,6 @@
 ---
 title: "Concepts: differential expression with DESeq2"
-subtitle: "Extension E1 · Concepts guide"
+subtitle: "Extension E1 · Concepts"
 description: "Analyse RNA-seq counts with DESeq2: why raw counts, aligning the sample sheet, size factors by the median of ratios, the negative binomial and dispersion, the DESeqDataSet and design formula, the reference level, filtering, reading results and adjusted p-values, contrasts, blocking a batch, shrinkage, the variance-stabilising transformation, PCA, MA and volcano plots, heatmaps and annotation."
 format:
   live-html:

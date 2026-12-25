@@ -28,7 +28,7 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](11-r-packages/concepts.qmd)**
+**1 · [Concepts](11-r-packages/concepts.qmd)**
 
 [Before class]{.part-tag} [60 min]{.part-tag}
 
@@ -44,7 +44,17 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 [15 runnable cells]{.part-foot}
 :::
 ::: {}
-**2 · [Practice](../exercises/package-checks.qmd)**
+**2 · [Slides](11-r-packages/slides.qmd)**
+
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
+:::
+::: {}
+**3 · [Practice](../exercises/package-checks.qmd)**
 
 [After class]{.part-tag} [30 min Core]{.part-tag}
 
@@ -58,7 +68,7 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 [Plus an investigation and local tasks on the server]{.part-foot}
 :::
 ::: {}
-**3 · [Case study](11-r-packages/case-study.qmd)**
+**4 · [Case study](11-r-packages/case-study.qmd)**
 
 [In class]{.part-tag} [25 min]{.part-tag}
 
@@ -71,7 +81,7 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 [In pairs]{.part-foot}
 :::
 ::: {}
-**4 · [Mental models](11-r-packages/mental-models.qmd)**
+**5 · [Mental models](11-r-packages/mental-models.qmd)**
 
 [After class]{.part-tag} [20 min]{.part-tag}
 
@@ -83,7 +93,7 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 - Which copy runs; N50 of which pieces
 :::
 ::: {}
-**5 · [Assignment](11-r-packages/assignment.qmd)**
+**6 · [Assignment](11-r-packages/assignment.qmd)**
 
 [Starts in class]{.part-tag} [2 hours]{.part-tag}
 
@@ -97,7 +107,7 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**6 · [Summary](11-r-packages/summary.qmd)**
+**7 · [Summary](11-r-packages/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -108,23 +118,13 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 - What to check before believing a package result
 - Messages and what they mean
 :::
-::: {}
-**7 · [Slides](11-r-packages/slides.qmd)**
-
-[In class]{.part-tag}
-
-[Key ideas and prediction questions.]{.part-lead}
-
-- The plan for the class
-- Useful for revision
-:::
 :::
 
 ## Your week
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the [Concepts guide](11-r-packages/concepts.qmd) and run its examples — it builds a package from nothing in your browser. Concentrate on the [Write]{.level-w} sections. | 60 min |
+| **Before class** | Read the [Concepts](11-r-packages/concepts.qmd) and run its examples — it builds a package from nothing in your browser. Concentrate on the [Write]{.level-w} sections. | 60 min |
 | **In class** | Open the `11-contig-stats` folder in Positron (it is already in your home), run its setup check and do [assignment](11-r-packages/assignment.qmd) task 1: look at the four assemblies and keep the lengths of their N runs (10 min; questions on module 10 go to the discussion). Key ideas with the [slides](11-r-packages/slides.qmd): predict, then discuss (25 min). Start your own package, on your own: [assignment](11-r-packages/assignment.qmd) tasks 2 and 3, creating `contigstats` inside your repository and committing the first failing test, with the instructor at hand for the nested-project question (20 min). [Case study](11-r-packages/case-study.qmd) in pairs (25 min). Discussion and the scientific verdict: the package's tests all passed and `R CMD check` would pass once the help pages exist — what test would have caught the bug, why did nobody write it, and what can you now say about the three assemblies, and not say? (10 min) | 90 min |
 | **After class** | Do the **Core** [practice exercises](../exercises/package-checks.qmd) (about 30 min). Read [Mental models](11-r-packages/mental-models.qmd) with a pen and paper (about 20 min); its optional design note is a good start for the assignment. Continue the [assignment](11-r-packages/assignment.qmd) from task 4 and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](11-r-packages/summary.qmd). The other exercises, task 10 and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | [Peer reproduction](../capstone/index.qmd#milestones): clone your reviewer's repository into a fresh folder, follow their README, and record in an issue the first step that failed or that the result matched. Yours is reproduced in the same way; repair what failed. | 2 hours (from the capstone allowance, not the weekly 3 hours) |

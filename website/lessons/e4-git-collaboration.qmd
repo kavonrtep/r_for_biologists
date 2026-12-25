@@ -24,7 +24,7 @@ This is a **self-study extension module**: there is no class session, and you ca
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](e4-git-collaboration/concepts.qmd)**
+**1 · [Concepts](e4-git-collaboration/concepts.qmd)**
 
 [Self-study]{.part-tag} [90 min]{.part-tag}
 
@@ -95,7 +95,7 @@ This is a **self-study extension module**: there is no class session, and you ca
 
 | Step | What to do | Time |
 |---|---|---|
-| **1** | Read the [Concepts guide](e4-git-collaboration/concepts.qmd). Concentrate on the [Write]{.level-w} sections, and repeat the examples in two clones on the server. | 90 min |
+| **1** | Read the [Concepts](e4-git-collaboration/concepts.qmd). Concentrate on the [Write]{.level-w} sections, and repeat the examples in two clones on the server. | 90 min |
 | **2** | Do the **Core** [practice exercises](../exercises/collab-checks.qmd). | 25 min |
 | **3** | Work through the [case study](e4-git-collaboration/case-study.qmd), and answer each Predict prompt before reading on. | 45 min |
 | **4** | Optional: the [assignment](e4-git-collaboration/assignment.qmd), on GitHub. | 2 hours |

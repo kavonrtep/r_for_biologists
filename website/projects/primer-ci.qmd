@@ -5,7 +5,7 @@ difficulty: Intermediate
 catalogue_order: 19
 ---
 
-**Intermediate · about 2 hours · Optional · Collaborator mode.** A lab's table of qPCR primers with R functions for GC content and melting temperature, testthat tests that have never run anywhere but on one laptop, and two colleagues' branches that nobody has reviewed. A script turns the folder into a Git repository with this history. Put it on GitHub, make GitHub Actions run the tests on every pull request, and take each change through an issue, a pull request and a review, including a conflict where keeping both sides as they stand breaks the file. You need the [E4 Concepts guide](../lessons/e4-git-collaboration/concepts.qmd), Git, R with testthat and a GitHub account with your SSH key.
+**Intermediate · about 2 hours · Optional · Collaborator mode.** A lab's table of qPCR primers with R functions for GC content and melting temperature, testthat tests that have never run anywhere but on one laptop, and two colleagues' branches that nobody has reviewed. A script turns the folder into a Git repository with this history. Put it on GitHub, make GitHub Actions run the tests on every pull request, and take each change through an issue, a pull request and a review, including a conflict where keeping both sides as they stand breaks the file. You need the [E4 Concepts](../lessons/e4-git-collaboration/concepts.qmd), Git, R with testthat and a GitHub account with your SSH key.
 
 [Download the starter, version 0.1.1 (ZIP)](../downloads/primer-ci-0.1.1.zip) · [SHA-256 checksum](../downloads/primer-ci-0.1.1.zip.sha256)
 

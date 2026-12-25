@@ -29,7 +29,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/e1-rna-seq` on the course server, ready to run in Positron ([how](../lessons/e1-rna-seq.qmd#in-positron)).
 
-These exercises practise the [E1 Concepts guide](../lessons/e1-rna-seq/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (5 of them, about 20 minutes) are the required path. They use base R only, because DESeq2 does not run in the browser: they practise the steps around DESeq2 that most often go wrong. All counts are invented.
+These exercises practise the [E1 Concepts](../lessons/e1-rna-seq/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (5 of them, about 20 minutes) are the required path. They use base R only, because DESeq2 does not run in the browser: they practise the steps around DESeq2 that most often go wrong. All counts are invented.
 
 ## Put the sample sheet in count order
 

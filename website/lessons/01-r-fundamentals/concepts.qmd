@@ -1,6 +1,6 @@
 ---
 title: "Concepts: R, objects and vectors"
-subtitle: "Module 1 · Concepts guide"
+subtitle: "Module 1 · Concepts"
 description: "What R does with each line you type, how values are stored and indexed, how missing values behave, and how to read help pages and error messages."
 format:
   live-html:

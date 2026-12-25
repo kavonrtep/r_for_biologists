@@ -1,6 +1,6 @@
 ```{=html}
 <table class="table">
-<thead><tr><th scope="col">Module</th><th scope="col">Lesson</th><th scope="col">Practice</th></tr></thead>
+<thead><tr><th scope="col">No.</th><th scope="col">Module</th><th scope="col">Practice</th></tr></thead>
 <tbody class="list">
 <% for (const lesson of items.filter(item => item.lesson_id && !item.exercise_id)) {
   const sets = items.filter(item => item.exercise_id && item.lesson_id === lesson.lesson_id);
@@ -15,9 +15,7 @@
 <td class="listing-practice">
 <% if (sets.length) { for (const set of sets) { %>
 <a href="<%- set.path %>"><%= set.title %></a>
-<% if (templateParams.exerciseSetsOnly) { %>
 <div><%= set.difficulty %> · <%= set.assistance_mode %> · <%= set.minutes %> min</div>
-<% } %>
 <% } } else { %>
 <a href="<%- lesson.path %>#manual-practice">Manual practice</a> in the lesson
 <% } %>

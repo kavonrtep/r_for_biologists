@@ -1,5 +1,5 @@
 ---
-title: Exercises
+title: Practice
 listing:
   id: exercise-path
   contents:
@@ -14,4 +14,4 @@ listing:
   page-size: 100
 ---
 
-Start with the lesson in each row. When it prompts you to practise, open the browser exercises and work from top to bottom. Each set also includes a local R option. For modules 8–12, follow the practice sections in the [Lessons guide](../lessons/index.qmd).
+Every module has a practice set: open it from the module's tabs, or from this list. Read the module's Concepts first, then work from top to bottom; the exercises marked **Core** are the required path. Each set also lists the same tasks for a local R console. The [Modules](../lessons/index.qmd) page shows the same list with each module.

@@ -6,7 +6,7 @@ format:
   revealjs:
     slide-number: true
     history: false
-    footer: "[← Back to module 5](../05-visualization.qmd) · [Concepts guide](concepts.qmd)"
+    footer: "[← Back to module 5](../05-visualization.qmd) · [Concepts](concepts.qmd)"
     code-line-numbers: false
     theme: [default, ../../slides.scss]
     width: 1280

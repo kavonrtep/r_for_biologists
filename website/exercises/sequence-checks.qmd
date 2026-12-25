@@ -32,7 +32,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/09-sequence-analysis` on the course server, ready to run in Positron ([how](../lessons/09-sequence-analysis.qmd#in-positron)).
 
-These exercises practise the [module 9 Concepts guide](../lessons/09-sequence-analysis/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise creates its own short sequences, so you can do them in any order. The sequences are invented.
+These exercises practise the [module 9 Concepts](../lessons/09-sequence-analysis/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (9 of them, about 30 minutes) are the required path. The others are extra practice. Each exercise creates its own short sequences, so you can do them in any order. The sequences are invented.
 
 ::: {.callout-note}
 ## The first exercise takes a while to start

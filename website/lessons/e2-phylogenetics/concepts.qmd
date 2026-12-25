@@ -1,6 +1,6 @@
 ---
 title: "Concepts: phylogenetic trees in R"
-subtitle: "Extension E2 · Concepts guide"
+subtitle: "Extension E2 · Concepts"
 description: "Read, build and draw phylogenetic trees in R: what a tree says, Newick and Nexus, the phylo object and its node numbering, plotting with ape, rooting with an outgroup and why midpoint rooting can fail, ladderizing, pruning, most recent common ancestors and clades, distance trees and bootstrap support, orthologs and paralogs, branch lengths and time, ggtree, attaching metadata, and heatmaps beside a tree."
 format:
   live-html:

@@ -1,6 +1,6 @@
 ---
 title: "Concepts: collaborating with Git and GitHub"
-subtitle: "Extension E4 · Concepts guide"
+subtitle: "Extension E4 · Concepts"
 description: "Work on one repository with other people: GitHub and SSH remotes, fetch, pull and push, ahead and behind, branches, fast-forward and merge commits, merge conflicts and how to resolve them, checking what a merge changed, rebase, pull requests, code review, issues, GitHub Actions for tests, what a green check does and does not prove, branch protection, secrets, finding when a line changed, reverting, forks and releases."
 engine: knitr
 ---

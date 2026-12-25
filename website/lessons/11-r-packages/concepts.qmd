@@ -1,6 +1,6 @@
 ---
 title: "Concepts: R packages"
-subtitle: "Module 11 · Concepts guide"
+subtitle: "Module 11 · Concepts"
 description: "What a package is made of, the development loop with load_all, document, test and check, roxygen2 documentation, exports and namespaces, Imports against Suggests, testthat, example data, versioning and NEWS, a command-line wrapper, and the assembly metrics the module works with."
 format:
   live-html:

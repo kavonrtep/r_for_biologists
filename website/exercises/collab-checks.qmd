@@ -31,7 +31,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/e4-git-collaboration` on the course server, ready to run in Positron ([how](../lessons/e4-git-collaboration.qmd#in-positron)).
 
-These exercises practise the [E4 Concepts guide](../lessons/e4-git-collaboration/concepts.qmd). Git does not run in the browser, so they use R to work with what Git shows you: status messages, conflicted files, diffs, workflow files and logs. Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (6 of them, about 25 minutes) are the required path.
+These exercises practise the [E4 Concepts](../lessons/e4-git-collaboration/concepts.qmd). Git does not run in the browser, so they use R to work with what Git shows you: status messages, conflicted files, diffs, workflow files and logs. Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**. Exercises marked **Core** (6 of them, about 25 minutes) are the required path.
 
 ## Ahead and behind
 

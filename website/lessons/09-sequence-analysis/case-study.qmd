@@ -278,6 +278,7 @@ Compare with a null: take 38 random positions in the same genome, build windows 
 
 ## What to do next
 
-- Try the [practice exercises](../../exercises/sequence-checks.qmd).
+- Read [Mental models](mental-models.qmd): the ideas behind strands, frames and windows, on paper.
+- Finish the [practice exercises](../../exercises/sequence-checks.qmd) you did not do in class.
 - Do the [assignment](assignment.qmd): design guide RNAs in a coding sequence and find out why one of the guides from module 7 edited badly.
 - The [summary](summary.qmd) lists every function on one page.

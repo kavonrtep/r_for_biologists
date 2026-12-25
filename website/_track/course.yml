@@ -1,5 +1,7 @@
 # Data for the tracks that is not in the pages in a readable form.
 # groups: how many weeks each section of the course spans, in order.
+# extensions: self-study modules, in the order of the module strip, with the
+#   label of their tile.
 # modules: file stem in lessons/, a short label that fits a block (at most 10
 #   letters), the question shown on the home page, and the week as
 #   "kind minutes" pairs. Kinds: setup, slides, practice, case, models,
@@ -75,3 +77,9 @@ modules:
     question: When the screen shows a number, how do you know it is right?
     class: setup 10, slides 25, assignment 20, case 25, talk 10
     after: practice 30, models 25, assignment 65
+extensions:
+  - {stem: e1-rna-seq, tile: E1, short: DESeq2}
+  - {stem: e2-phylogenetics, tile: E2, short: Phylogenetic trees}
+  - {stem: e3-genomic-visualization, tile: E3, short: Genome tracks}
+  - {stem: e4-git-collaboration, tile: E4, short: GitHub collaboration}
+  - {stem: e10-single-cell, tile: E10, short: Single-cell RNA-seq}

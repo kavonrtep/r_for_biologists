@@ -1,6 +1,6 @@
 ---
 title: "Concepts: projects, Git, the command line and reports"
-subtitle: "Module 6 · Concepts guide"
+subtitle: "Module 6 · Concepts"
 description: "Organise an analysis as a project; use the shell and paths; run R scripts from the command line with arguments; record the history of a project with Git and recover from mistakes; share it through remotes, SSH keys and GitHub; write Quarto reports whose numbers are computed when they are rendered; and record the software an analysis needs."
 format:
   live-html:

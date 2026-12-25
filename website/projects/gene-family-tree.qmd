@@ -5,7 +5,7 @@ difficulty: Intermediate
 catalogue_order: 17
 ---
 
-**Intermediate · about 2 hours · Optional · Collaborator mode.** An alignment of 18 coding sequences of the invented *NTL* family from a liverwort, a lycophyte, three eudicots and three grasses, and a table of each gene's response to nitrate in roots and shoots. Build a neighbour-joining tree, root it with an outgroup you justify, compare it with the midpoint root, find the ortholog of a tomato gene whose *Arabidopsis* namesake is a paralog, run a bootstrap, and draw the tree with a heatmap after matching a table whose names do not quite match the tips. You need the [E2 Concepts guide](../lessons/e2-phylogenetics/concepts.qmd) and ape, phangorn and ggtree, which are installed in the course's Bioconductor environment.
+**Intermediate · about 2 hours · Optional · Collaborator mode.** An alignment of 18 coding sequences of the invented *NTL* family from a liverwort, a lycophyte, three eudicots and three grasses, and a table of each gene's response to nitrate in roots and shoots. Build a neighbour-joining tree, root it with an outgroup you justify, compare it with the midpoint root, find the ortholog of a tomato gene whose *Arabidopsis* namesake is a paralog, run a bootstrap, and draw the tree with a heatmap after matching a table whose names do not quite match the tips. You need the [E2 Concepts](../lessons/e2-phylogenetics/concepts.qmd) and ape, phangorn and ggtree, which are installed in the course's Bioconductor environment.
 
 [Download the starter, version 0.1.1 (ZIP)](../downloads/gene-family-tree-0.1.1.zip) · [SHA-256 checksum](../downloads/gene-family-tree-0.1.1.zip.sha256)
 

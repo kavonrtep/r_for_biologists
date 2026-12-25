@@ -6,7 +6,7 @@ format:
   revealjs:
     slide-number: true
     history: false
-    footer: "[← Back to module 11](../11-r-packages.qmd) · [Concepts guide](concepts.qmd)"
+    footer: "[← Back to module 11](../11-r-packages.qmd) · [Concepts](concepts.qmd)"
     code-line-numbers: false
     theme: [default, ../../slides.scss]
     width: 1280
@@ -312,7 +312,7 @@ NG50, the `optparse` wrapper and the cumulative-length plot are optional. **Stop
 ## Before next week
 
 - Finish the [practice exercises](../../exercises/package-checks.qmd), the nine marked **Core**.
-- Read the [Concepts guide](concepts.qmd) sections on `R CMD check` and versions.
+- Read the [Concepts](concepts.qmd) sections on `R CMD check` and versions.
 - Push the assignment before the deadline.
 
 . . .

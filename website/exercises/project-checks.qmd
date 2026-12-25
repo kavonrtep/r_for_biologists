@@ -32,7 +32,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/06-reproducible-projects` on the course server, ready to run in Positron ([how](../lessons/06-reproducible-projects.qmd#in-positron)).
 
-These exercises practise the [module 6 Concepts guide](../lessons/06-reproducible-projects/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
+These exercises practise the [module 6 Concepts](../lessons/06-reproducible-projects/concepts.qmd). Work in **manual** mode: R help and the course pages are allowed, and an assistant may explain an error message but not write, fix or suggest code. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (8 of them, about 30 minutes) are the required path: do them first, in class and after it. The others are extra practice for the topics you want to strengthen.
 
 The shell and Git do not run in the browser, so the exercises about them ask you to predict what a command does; the [local practice](#local-practice) at the end, and the case study, let you run them in a terminal.
 

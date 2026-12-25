@@ -1,6 +1,6 @@
 ---
 title: "Concepts: data structures, files and import"
-subtitle: "Module 2 · Concepts guide"
+subtitle: "Module 2 · Concepts"
 description: "Factors, matrices, lists and data frames; how text files become tables; reading, checking, cleaning and writing data without losing sample identities."
 format:
   live-html:

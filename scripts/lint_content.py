@@ -12,6 +12,47 @@ sys.path.insert(0, str(Path(__file__).parent))
 from course_qmd import cells, course_pages, exercises, front_matter  # noqa: E402
 
 STATUSES = {"draft", "review", "ready"}
+PART = re.compile(r"\*\*\d+ · \[([^\]]+)\]\(([^)]+)\)\*\*")
+_NEXT = None
+
+
+def next_pages():
+    """The page each module page's "next" arrow opens: the overview, then the parts
+    in the order of its numbered cards, without the slides (as in _track/track.lua)."""
+    global _NEXT
+    if _NEXT is None:
+        _NEXT = {}
+        for hub in sorted(Path("website/lessons").glob("*.qmd")):
+            chain = [hub] + [(hub.parent / href).resolve().relative_to(Path.cwd())
+                             for name, href in PART.findall(hub.read_text()) if name != "Slides"]
+            for here, there in zip(chain, chain[1:]):
+                _NEXT[here] = there
+    return _NEXT
+
+
+def check_next(page, lines, body_line, report):
+    """A sentence that starts with "Next", or the first item under "What to do next",
+    must point where the page's next arrow points."""
+    target = next_pages().get(page)
+    if not target:
+        return
+    after_heading = False
+    for number, line in enumerate(lines, 1):
+        if number < body_line:
+            continue
+        if line.startswith("## "):
+            after_heading = "what to do next" in line.lower()
+            continue
+        first_item = after_heading and line.startswith("- ")
+        if not (re.match(r"^(\*\*)?Next\b", line) or first_item):
+            continue
+        after_heading = False
+        links = [t for t in re.findall(r"\]\(([^)#\s]+\.qmd)", line)]
+        if not links:
+            continue
+        linked = (page.parent / links[0]).resolve().relative_to(Path.cwd())
+        if linked != target:
+            report(number, f"this says the next page is {links[0]}, but the next arrow opens {target.name}")
 
 
 def lint(page):
@@ -81,6 +122,7 @@ def lint(page):
                 report(number, f"link to this site with a relative .qmd path, not {target}")
             elif not re.match(r"^(https?:|mailto:|#)", target) and re.search(r"\.html(#|$)", target):
                 report(number, f"link to the .qmd source, not {target}")
+    check_next(page, lines, body_line, report)
     if fences % 2:
         report(len(lines), "unbalanced ``` code fence")
     if divs_open != divs_close:

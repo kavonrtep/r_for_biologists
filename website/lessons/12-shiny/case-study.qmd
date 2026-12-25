@@ -322,4 +322,4 @@ Pairing by position moves counts between cells but uses each count exactly once.
 It would work today and fail silently tomorrow: a new data set, a different gene selection or an updated annotation can add a duplicate. Identifiers are unique by design; symbols are not. Key on the identifier and show the symbol as a label, and the problem cannot arise.
 :::
 
-Next: [assignment](assignment.qmd), where you build the explorer on the full data, with these rules from the start.
+Next, read [Mental models](mental-models.qmd), then do the [assignment](assignment.qmd), where you build the explorer on the full data, with these rules from the start.

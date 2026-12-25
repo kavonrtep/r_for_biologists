@@ -6,7 +6,7 @@ format:
   revealjs:
     slide-number: true
     history: false
-    footer: "[← Back to module 10](../10-genomic-ranges.qmd) · [Concepts guide](concepts.qmd)"
+    footer: "[← Back to module 10](../10-genomic-ranges.qmd) · [Concepts](concepts.qmd)"
     code-line-numbers: false
     theme: [default, ../../slides.scss]
     width: 1280
@@ -300,7 +300,7 @@ Two hours. Stop at the stop point and commit what works.
 
 ## Before next week
 
-- [Concepts guide](concepts.qmd), about an hour
+- [Concepts](concepts.qmd), about an hour
 - [Practice](../../exercises/interval-checks.qmd): 9 Core exercises, about 30 minutes
 - [Case study](case-study.qmd), worked through in class
 - [Assignment](assignment.qmd), about 2 hours

@@ -28,7 +28,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](12-shiny/concepts.qmd)**
+**1 · [Concepts](12-shiny/concepts.qmd)**
 
 [Before class]{.part-tag} [60 min]{.part-tag}
 
@@ -44,7 +44,17 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 [Runnable cells; the app itself runs on the server]{.part-foot}
 :::
 ::: {}
-**2 · [Practice](../exercises/shiny-checks.qmd)**
+**2 · [Slides](12-shiny/slides.qmd)**
+
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
+:::
+::: {}
+**3 · [Practice](../exercises/shiny-checks.qmd)**
 
 [After class]{.part-tag} [30 min Core]{.part-tag}
 
@@ -58,7 +68,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 [Plus an investigation and local tasks on the server]{.part-foot}
 :::
 ::: {}
-**3 · [Case study](12-shiny/case-study.qmd)**
+**4 · [Case study](12-shiny/case-study.qmd)**
 
 [In class]{.part-tag} [25 min]{.part-tag}
 
@@ -71,7 +81,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 [In pairs]{.part-foot}
 :::
 ::: {}
-**4 · [Mental models](12-shiny/mental-models.qmd)**
+**5 · [Mental models](12-shiny/mental-models.qmd)**
 
 [After class]{.part-tag} [25 min]{.part-tag}
 
@@ -84,7 +94,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 - A thin app over tested functions
 :::
 ::: {}
-**5 · [Assignment](12-shiny/assignment.qmd)**
+**6 · [Assignment](12-shiny/assignment.qmd)**
 
 [Starts in class]{.part-tag} [2 hours]{.part-tag}
 
@@ -98,7 +108,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**6 · [Summary](12-shiny/summary.qmd)**
+**7 · [Summary](12-shiny/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -109,23 +119,13 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 - What to check before believing an app
 - Messages and what they mean
 :::
-::: {}
-**7 · [Slides](12-shiny/slides.qmd)**
-
-[In class]{.part-tag}
-
-[Key ideas and prediction questions.]{.part-lead}
-
-- The plan for the class
-- Useful for revision
-:::
 :::
 
 ## Your week
 
 | When | What to do | Time |
 |---|---|---|
-| **Before class** | Read the [Concepts guide](12-shiny/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
+| **Before class** | Read the [Concepts](12-shiny/concepts.qmd) and run its examples. Concentrate on the [Write]{.level-w} sections. | 60 min |
 | **In class** | Open the `12-cell-explorer` folder in Positron (it is already in your home), run its setup check and start the app; questions on module 11 (10 min). Key ideas with the [slides](12-shiny/slides.qmd): predict, then discuss (25 min). Draw the reactive graph and get one hand-worked test passing, on your own: [assignment](12-shiny/assignment.qmd) task 1 and the start of task 2, with the instructor at hand for running apps on the server (20 min). [Case study](12-shiny/case-study.qmd) in pairs (25 min). Discussion: the app raised no error and its table was right — what would have caught the map, why are totals no help, and what should a figure from an interactive app carry so that someone else can check it? (10 min) | 90 min |
 | **After class** | Do the **Core** [practice exercises](../exercises/shiny-checks.qmd) (about 30 min). Read [Mental models](12-shiny/mental-models.qmd) with a pen and paper (about 25 min); its optional design note is a good start for the assignment. Continue the [assignment](12-shiny/assignment.qmd) from the first unfinished part of task 2 and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](12-shiny/summary.qmd). The other exercises, task 8 and the *going further* tasks are optional. | 2 hours |
 | **Capstone** | Finish the report, ask for a second reproduction if the first failed, and rehearse all four parts of [the defense](../capstone/index.qmd#rehearse-the-defense-with-a-clean-copy) with your reviewer at least two days before the final session. | 4 hours (from the capstone allowance, not the weekly 3 hours) |

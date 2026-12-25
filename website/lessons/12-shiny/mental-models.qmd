@@ -76,7 +76,7 @@ testServer(server, {
 
 ![](figures/when-or-what.svg){fig-alt="Five events in a row: both Cts set to 24 and 23, a click, the treated Ct changed to 21, then 20, and a second click. A reactive() fold change follows every change: 2, 2, 8, 16, 16. An eventReactive on the button is blank until the first click, then shows 2 until the second click, which gives 16. An observeEvent prints a line only at the two clicks."}
 
-There are two ways to write event-driven code. **Declarative:** say what depends on what, and let the system work out when, as a spreadsheet does; that is `reactive()`. **Callback:** name the event and what to do when it happens, as JavaScript's `addEventListener()` does; that is `observeEvent()` and `eventReactive()`. The [Concepts guide](concepts.qmd#observers-and-event-driven-reactives) runs this app.
+There are two ways to write event-driven code. **Declarative:** say what depends on what, and let the system work out when, as a spreadsheet does; that is `reactive()`. **Callback:** name the event and what to do when it happens, as JavaScript's `addEventListener()` does; that is `observeEvent()` and `eventReactive()`. The [Concepts](concepts.qmd#observers-and-event-driven-reactives) runs this app.
 
 - **Decide:** a value → `reactive()`, the default. A slow value the user should trigger → `eventReactive()` with a button. An action (write a file, show a message) → `observeEvent()`.
 - **Watch out:** with a button, the screen can show a result for inputs the user has since changed (2 while the Ct says 20). Say so on the page, or update the label.

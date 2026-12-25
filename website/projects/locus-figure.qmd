@@ -5,7 +5,7 @@ difficulty: Intermediate
 catalogue_order: 18
 ---
 
-**Intermediate · about 2 hours · Optional · Collaborator mode.** An 80-kb region of *Arabidopsis* chromosome 5 with six genes in GFF3 format, ATAC-seq and RNA-seq signal from roots and leaves as bedGraph files, and the results of an association study of root length. Read both formats with the right coordinate convention, stack the tracks on one axis, find the lead variant, measure its distance to each gene by strand, and decide between the nearest gene and the gene whose promoter it sits in. You need the [E3 Concepts guide](../lessons/e3-genomic-visualization/concepts.qmd), ggplot2 and patchwork; Gviz is optional.
+**Intermediate · about 2 hours · Optional · Collaborator mode.** An 80-kb region of *Arabidopsis* chromosome 5 with six genes in GFF3 format, ATAC-seq and RNA-seq signal from roots and leaves as bedGraph files, and the results of an association study of root length. Read both formats with the right coordinate convention, stack the tracks on one axis, find the lead variant, measure its distance to each gene by strand, and decide between the nearest gene and the gene whose promoter it sits in. You need the [E3 Concepts](../lessons/e3-genomic-visualization/concepts.qmd), ggplot2 and patchwork; Gviz is optional.
 
 [Download the starter, version 0.1.1 (ZIP)](../downloads/locus-figure-0.1.1.zip) · [SHA-256 checksum](../downloads/locus-figure-0.1.1.zip.sha256)
 

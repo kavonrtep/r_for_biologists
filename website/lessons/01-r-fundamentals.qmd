@@ -24,7 +24,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 
 ::: {.module-parts}
 ::: {}
-**1 · [Concepts guide](01-r-fundamentals/concepts.qmd)**
+**1 · [Concepts](01-r-fundamentals/concepts.qmd)**
 
 [Before class]{.part-tag} [60 min]{.part-tag}
 
@@ -38,7 +38,17 @@ You need no previous programming experience. You can do the Concepts guide, the 
 - A first plot and a first commit
 :::
 ::: {}
-**2 · [Practice](../exercises/growth-vectors.qmd)**
+**2 · [Slides](01-r-fundamentals/slides.qmd)**
+
+[In class]{.part-tag}
+
+[Key ideas and prediction questions.]{.part-lead}
+
+- The plan for the class
+- Useful for revision
+:::
+::: {}
+**3 · [Practice](../exercises/growth-vectors.qmd)**
 
 [In class and after]{.part-tag} [30 min Core]{.part-tag}
 
@@ -49,7 +59,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 - Audit a result
 :::
 ::: {}
-**3 · [Case study](01-r-fundamentals/case-study.qmd)**
+**4 · [Case study](01-r-fundamentals/case-study.qmd)**
 
 [In class]{.part-tag} [25 min]{.part-tag}
 
@@ -62,7 +72,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 [In pairs]{.part-foot}
 :::
 ::: {}
-**4 · [Mental models](01-r-fundamentals/mental-models.qmd)**
+**5 · [Mental models](01-r-fundamentals/mental-models.qmd)**
 
 [After class]{.part-tag} [20 min]{.part-tag}
 
@@ -74,7 +84,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 - Selections and missing readings
 :::
 ::: {}
-**5 · [Assignment](01-r-fundamentals/assignment.qmd)**
+**6 · [Assignment](01-r-fundamentals/assignment.qmd)**
 
 [After class]{.part-tag} [90 min]{.part-tag}
 
@@ -86,7 +96,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 [Handed in with `git push`]{.part-foot}
 :::
 ::: {}
-**6 · [Summary](01-r-fundamentals/summary.qmd)**
+**7 · [Summary](01-r-fundamentals/summary.qmd)**
 
 [For revision]{.part-tag}
 
@@ -96,16 +106,6 @@ You need no previous programming experience. You can do the Concepts guide, the 
 - Messages you should recognise
 - Further reading
 :::
-::: {}
-**7 · [Slides](01-r-fundamentals/slides.qmd)**
-
-[In class]{.part-tag}
-
-[Key ideas and prediction questions.]{.part-lead}
-
-- The plan for the class
-- Useful for revision
-:::
 :::
 
 ## Your week
@@ -113,7 +113,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 | When | What to do | Time |
 |---|---|---|
 | **Once, before the course** | Setup, not part of the study time: if you have received your server key, [set up the connection](../setup/index.qmd#connect). [Register for the course AI service](../setup/index.qmd#ai-service) now, because approval takes several days; you need it for tutor-mode tasks and from module 7. A [GitHub account](../setup/index.qmd#github) is needed only from module 6. | about 30 min |
-| **Before class** | Read the [Concepts guide](01-r-fundamentals/concepts.qmd) and run its examples. Write down anything that surprised you. | 60 min |
+| **Before class** | Read the [Concepts](01-r-fundamentals/concepts.qmd) and run its examples. Write down anything that surprised you. | 60 min |
 | **In class** | Connect to the server and open the assignment folder `01-growth` in Positron (15 min). Discussion of the key ideas with the [slides](01-r-fundamentals/slides.qmd): predict and debug short examples (25 min). First practice exercises on your own (15 min). [Case study](01-r-fundamentals/case-study.qmd) in pairs (25 min). Discussion: why is a crossing an interval, and what does the missing reading change? (10 min) | 90 min |
 | **After class** | Finish the **core** [practice exercises](../exercises/growth-vectors.qmd) that you did not finish in class (about 15 min). Read [Mental models](01-r-fundamentals/mental-models.qmd) with a pen and paper (about 20 min); its optional design note is a good start for the assignment. Do the [assignment](01-r-fundamentals/assignment.qmd) and push it in the time that remains. If you reach 2 hours in total, stop: commit what you have and write in your notes where you stopped and what blocked you. Check yourself with the [summary](01-r-fundamentals/summary.qmd). The other exercises and the *going further* tasks are optional. | 2 hours |
 

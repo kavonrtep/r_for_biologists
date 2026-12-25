@@ -19,7 +19,7 @@ webr:
 
 [In Positron]{.part-tag} This page's code is `case-study.R` in `~/practice/01-r-fundamentals` on the course server, ready to run in Positron ([how](../01-r-fundamentals.qmd#in-positron)).
 
-This case study applies the [Concepts guide](concepts.qmd) to a small but realistic question. Read it from top to bottom. The code boxes run R in your browser and share one session, so later boxes use objects created earlier. Before each result, there is a **Predict** prompt: write your answer down before you look. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
+This case study applies the [Concepts](concepts.qmd) to a small but realistic question. Read it from top to bottom. The code boxes run R in your browser and share one session, so later boxes use objects created earlier. Before each result, there is a **Predict** prompt: write your answer down before you look. Allow about 25 minutes; in class, if time runs short, the last step is finished together.
 
 ## The question
 
@@ -213,4 +213,4 @@ Only as an estimate that assumes a straight line between the two readings. The o
 The ratio OD₂/OD₁ would be smaller, because adding the same constant to both readings brings their ratio closer to 1, so the doubling times would come out too long. For the wild type between 60 and 120 minutes, the raw ratio is 0.33/0.13 ≈ 2.5 instead of 0.29/0.09 ≈ 3.2, and the doubling time would be 45 instead of 36 minutes.
 :::
 
-Next, do the [assignment](assignment.qmd), where you apply the same reasoning to the starter project's data on the course server.
+Next, read [Mental models](mental-models.qmd), then do the [assignment](assignment.qmd), where you apply the same reasoning to the starter project's data on the course server.

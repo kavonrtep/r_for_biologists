@@ -1,6 +1,6 @@
 ---
 title: "Concepts: genomic intervals and annotation"
-subtitle: "Module 10 · Concepts guide"
+subtitle: "Module 10 · Concepts"
 description: "Work with genomic intervals in R: the two coordinate conventions, IRanges and GRanges, accessors and metadata columns, intra-range operations such as resize, flank and promoters, inter-range operations such as reduce and coverage, overlaps and Hits objects, nearest-feature queries, seqinfo and trim, GRangesList, and reading BED and GFF files."
 format:
   live-html:

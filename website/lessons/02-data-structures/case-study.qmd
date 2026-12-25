@@ -247,4 +247,4 @@ The last sentence belongs in your methods or lab notes. One more point for the m
 The fixes would be invisible and unrepeatable. Nobody, including you in six months, could tell what was changed, and if the colleague sends an updated file, you would have to repeat the edits by hand. Saving from a spreadsheet can also change the file itself, for example the delimiter, the decimal mark or the IDs.
 :::
 
-Next, do the [assignment](assignment.qmd), which applies the same steps to PCR genotyping of T-DNA mutant families.
+Next, read [Mental models](mental-models.qmd), then do the [assignment](assignment.qmd), which applies the same steps to PCR genotyping of T-DNA mutant families.

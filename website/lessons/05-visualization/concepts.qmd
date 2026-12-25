@@ -1,6 +1,6 @@
 ---
 title: "Concepts: scientific graphics"
-subtitle: "Module 5 · Concepts guide"
+subtitle: "Module 5 · Concepts"
 description: "Choose a plot for a question; draw it with base R graphics and with ggplot2: aesthetics, geoms, statistical layers, scales, facets, coordinates and themes; combine and save figures; and make figures that show the observations honestly."
 format:
   live-html:

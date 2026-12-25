@@ -169,7 +169,7 @@ length(p)
 round(head(p), 3)
 ```
 
-The extra argument `group = group` after the function is passed on to `welch_p()` in every call. That is safer than letting the function find `group` outside (see "Scope" in the [Concepts guide](concepts.qmd#scope-what-a-function-can-see)).
+The extra argument `group = group` after the function is passed on to `welch_p()` in every call. That is safer than letting the function find `group` outside (see "Scope" in the [Concepts](concepts.qmd#scope-what-a-function-can-see)).
 
 ## Step 5: classify, then check the positive controls
 

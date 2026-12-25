@@ -29,7 +29,7 @@ live:
 
 [In Positron]{.part-tag} This page's code is `practice.R` in `~/practice/07-agentic-development` on the course server, ready to run in Positron ([how](../lessons/07-agentic-development.qmd#in-positron)).
 
-These exercises practise the [module 7 Concepts guide](../lessons/07-agentic-development/concepts.qmd). Do these with no assistant at all, not even to explain an error message: this is stricter than manual mode, because the point is to build the checking skills that you will use on an agent's work. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (7 of them, about 30 minutes) are the required path. The others are extra practice.
+These exercises practise the [module 7 Concepts](../lessons/07-agentic-development/concepts.qmd). Do these with no assistant at all, not even to explain an error message: this is stricter than manual mode, because the point is to build the checking skills that you will use on an agent's work. Replace each `______` and press **Run code** or **Ctrl+Enter**; a message tells you whether the result is correct, and hints appear below each exercise. Exercises marked **Core** (7 of them, about 30 minutes) are the required path. The others are extra practice.
 
 ## Which part runs the command?
 

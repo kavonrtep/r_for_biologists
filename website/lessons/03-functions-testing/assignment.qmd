@@ -35,7 +35,7 @@ Read the FASTA file into one string as shown in `data/README.md`. Check with `st
 
 Write `gc_content(x)`, which returns the fraction of letters in the string `x` that are G or C. It must stop with a clear message if `x` is not a single string, or if it is empty.
 
-Before you use it, write tests with answers worked out by hand: `"GGCC"` is 1, `"ATAT"` is 0, `"ACGT"` is 0.5, and `""` gives an error. Check the error as in the [Concepts guide](concepts.qmd#testing-functions):
+Before you use it, write tests with answers worked out by hand: `"GGCC"` is 1, `"ATAT"` is 0, `"ACGT"` is 0.5, and `""` gives an error. Check the error as in the [Concepts](concepts.qmd#testing-functions):
 
 ```r
 stopifnot(inherits(try(gc_content(""), silent = TRUE), "try-error"))

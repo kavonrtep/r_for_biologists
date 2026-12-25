@@ -1,6 +1,6 @@
 ---
 title: "Concepts: tidy data and the tidyverse"
-subtitle: "Module 4 · Concepts guide"
+subtitle: "Module 4 · Concepts"
 description: "Tidy data, pipes and the dplyr verbs; grouped summaries; reshaping between wide and long tables; joins and the row-count audits that keep them honest; text with stringr and regular expressions; dates with lubridate."
 format:
   live-html:

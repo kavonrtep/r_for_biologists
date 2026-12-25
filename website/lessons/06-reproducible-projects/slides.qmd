@@ -6,7 +6,7 @@ format:
   revealjs:
     slide-number: true
     history: false
-    footer: "[← Back to module 6](../06-reproducible-projects.qmd) · [Concepts guide](concepts.qmd)"
+    footer: "[← Back to module 6](../06-reproducible-projects.qmd) · [Concepts](concepts.qmd)"
     code-line-numbers: false
     theme: [default, ../../slides.scss]
     width: 1280
