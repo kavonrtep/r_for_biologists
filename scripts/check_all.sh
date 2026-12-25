@@ -90,6 +90,10 @@ render_site() {
 step "Render site" render_site
 step "Check site" python3 scripts/check_site.py --site website/_site
 step "Check slides" .venv-test/bin/python tests/check_slides.py
+# The optional Track design (docs/design/track.md), only while it is switched on.
+if grep -q '^  default: track' website/_quarto.yml; then
+  step "Check track design" "$engine" -- .venv-test/bin/python tests/check_track.py --engine "$engine"
+fi
 step "Build and check the module 11 package" Rscript --vanilla scripts/check_package.R
 [ "$level" = full ] && { echo; echo "Full checks passed."; exit 0; }
 

@@ -50,6 +50,8 @@ INPUTS = {
                                         "scripts/build_practice.py"] + ENV,
     "Check slides": ["website/lessons/*/slides.qmd", "website/*.scss", "website/_quarto.yml",
                      "website/_extensions/", "tests/check_slides.py"] + ENV,
+    "Check track design": WEBSITE + STARTERS + ["tests/check_track.py", "tests/site_server.py",
+                                                "scripts/build_projects.py", "scripts/build_practice.py"] + ENV,
     "Build and check the module 11 package": STARTERS + ["scripts/check_package.R"] + ENV,
     "Browser journey": WEBSITE + STARTERS + ["tests/check_browser.py", "tests/site_server.py",
                                              "scripts/build_projects.py"] + ENV,
