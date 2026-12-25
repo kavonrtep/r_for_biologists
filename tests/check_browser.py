@@ -91,7 +91,7 @@ def check_module_parts(page, base, module, title, section, output, timeout=WEBR_
     page.goto(base + f"lessons/{module}/concepts.html")
     expect(page.locator(".trk-pager .trk-prev")).to_contain_text("Overview")
     expect(page.locator(".trk-pager .trk-next")).to_contain_text("Practice")
-    expect(page.locator(".trk-tabs .trk-up")).to_contain_text(title)
+    assert title in page.locator(".trk-tabs .trk-up").get_attribute("title"), page.url
     first_example = page.locator(f"section#{section}")
     expect(first_example).to_contain_text(output, timeout=timeout)
     page.goto(hub)

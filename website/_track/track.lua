@@ -133,13 +133,31 @@ local function tabs_of(m)
   return list
 end
 
-local function part_tabs(label, up, list)
-  local out = {string.format('<nav class="trk-tabs" aria-label="Parts of %s"><a class="trk-up" href="%s">%s</a><div class="trk-scroll"><span>',
-    esc(label), up, esc(label))}
+local function tab_links(list)
+  local out = {}
   for _, t in ipairs(list) do
     out[#out + 1] = string.format('<a href="%s%s"%s>%s</a>', root, t.href, t.href == page and ' aria-current="page"' or "", esc(t.name))
   end
-  return table.concat(out) .. "</span></div></nav>"
+  return table.concat(out)
+end
+
+-- "All modules": every module with its parts, so that a student can go from
+-- module 4 Practice to module 2 Concepts in one step. The current module is open.
+local function all_modules(current)
+  local modules, _, extensions = course()
+  local out = {}
+  local function block(name, list, open)
+    out[#out + 1] = string.format('<details class="trk-mod"%s><summary>%s</summary><div>%s</div></details>',
+      open and " open" or "", esc(name), tab_links(list))
+  end
+  out[#out + 1] = '<div class="trk-all-group"><b>Modules</b>'
+  for _, m in ipairs(modules) do block(m.n .. " · " .. overview(m.stem).title, tabs_of(m), m == current) end
+  out[#out + 1] = '</div><div class="trk-all-group"><b>Self-study</b>'
+  for _, m in ipairs(extensions) do block(m.tile .. " · " .. overview(m.stem).title, tabs_of(m), m == current) end
+  out[#out + 1] = '</div><div class="trk-all-group"><b>Capstone</b>'
+  block("The capstone project", CAPSTONE, current == "capstone")
+  out[#out + 1] = string.format('<a class="trk-all-index" href="%slessons/index.html">Table of all modules</a></div>', root)
+  return table.concat(out)
 end
 
 local function current_name(list)
@@ -183,14 +201,15 @@ local function sections(doc, classify)
   return out
 end
 
--- The compact bar under the header. It stays on screen while reading: the
--- module tile and the part name, then on long pages "Section 3 of 18: name",
--- a progress line and a Sections menu (for screens without "On this page").
-local function compact(m_tile, up, part, doc, practice, overview_page, title)
-  local list, noun, track
-  if overview_page then
+-- The header row that stays on screen while reading: the module and its part
+-- tabs, on long pages "Section 3 of 18: name" with a progress line and a
+-- Sections menu (for screens without "On this page"), and "All modules".
+-- On narrow screens the tabs become two menus: the module and the part.
+local function header_row(o)
+  local doc, list, noun, track = o.doc
+  if o.overview_page then
     list = {}
-  elseif practice then
+  elseif o.practice then
     list, noun, track = sections(doc, exercise_kind), "Exercise", "exercises"
   elseif here:match("/concepts%.qmd$") then
     list, noun, track = sections(doc, level_of), "Section", "sections"
@@ -198,9 +217,14 @@ local function compact(m_tile, up, part, doc, practice, overview_page, title)
     list, noun, track = sections(doc, function() return true end), "Section", "sections"
     if #list < 4 then list = {} end
   end
-  local out = {string.format('<div class="trk-compact%s"><div class="trk-compact-line"><a class="trk-tile" href="%s" title="Overview of the module">%s</a>%s<a class="trk-part" href="#">%s</a>',
-    #list > 0 and " has-sections" or "", up, esc(m_tile),
-    title and string.format('<a class="trk-name" href="%s">%s</a>', up, esc(title)) or "", esc(part))}
+  local part = current_name(o.tabs) or "Overview"
+  local out = {string.format('<div class="trk-compact%s"><div class="trk-compact-line">', #list > 0 and " has-sections" or "")}
+  out[#out + 1] = string.format('<nav class="trk-tabs" aria-label="Parts of %s"><a class="trk-up" href="%s" title="%s" aria-label="%s">%s</a><div class="trk-scroll"><span>%s</span></div></nav>',
+    esc(o.label), o.up, esc(o.label), esc(o.label), esc(o.short), tab_links(o.tabs))
+  out[#out + 1] = string.format('<details class="trk-pop trk-all"><summary aria-label="All modules (now %s)"><span class="trk-wide-only">All modules</span><span class="trk-narrow-only">%s</span></summary><div class="trk-panel">%s</div></details>',
+    esc(o.label), esc(o.short), all_modules(o.current))
+  out[#out + 1] = string.format('<details class="trk-pop trk-partmenu"><summary aria-label="Parts of %s (now %s)">%s</summary><div class="trk-panel">%s</div></details>',
+    esc(o.label), esc(part), esc(part), tab_links(o.tabs))
   if #list > 0 then
     local core, open = 0, 0
     for _, s in ipairs(list) do
@@ -211,7 +235,7 @@ local function compact(m_tile, up, part, doc, practice, overview_page, title)
       (open == 1 and ", and an investigation" or open > 1 and (", and " .. open .. " investigations") or "")
     out[#out + 1] = string.format('<span class="trk-here" data-noun="%s" data-count="%d" data-track="%s" aria-live="polite">%s</span>',
       noun, #list, track, esc(count))
-    out[#out + 1] = string.format('<details class="trk-menu"><summary>%ss</summary><ol>', noun)
+    out[#out + 1] = string.format('<details class="trk-pop trk-menu"><summary>%ss</summary><ol class="trk-panel">', noun)
     for _, s in ipairs(list) do
       local tag = s.kind and string.format(' <span class="trk-tag is-%s">%s</span>', s.kind:lower(), s.kind) or ""
       out[#out + 1] = string.format('<li><a href="#%s"%s>%s</a>%s</li>', s.id,
@@ -441,7 +465,7 @@ local function home(doc)
     add('<a href="lessons/%s.html" aria-label="%s" title="%s"><b>%d</b><span>%s</span></a>',
       m.stem, esc(full_name(m)), esc(full_name(m) .. ": " .. m.question), m.n, esc(m.short))
   end
-  add([[</div></div></div><div class="trk-scroll"><div class="trk-wide is-cap"><div class="trk-row trk-capstone"><b>Capstone</b><span style="grid-column:span 5"></span><a href="capstone/index.html" style="grid-column:span 8" aria-label="The capstone project, weeks 6 to 12 and the final session"><span>Write the spec</span><span></span><span>Agree the scope</span><span></span><span></span><span>Classmate reruns it</span><span></span><span>Defense</span></a></div></div></div>
+  add([[</div></div></div><div class="trk-scroll"><div class="trk-wide is-cap"><div class="trk-row trk-capstone"><b>Capstone <small>weeks 6–12</small></b><span style="grid-column:span 5"></span><a href="capstone/index.html" style="grid-column:span 8" aria-label="The capstone project, weeks 6 to 12 and the final session"><span>Write the spec</span><span></span><span>Agree the scope</span><span></span><span></span><span>Classmate reruns it</span><span></span><span>Defense</span></a></div></div></div>
 <div class="trk-extra" id="extension-modules-for-self-study"><b>Self-study</b>]])
   for _, e in ipairs(extensions) do
     add('<a href="lessons/%s.html" aria-label="%s (self-study)"><b>%s</b> %s</a>', e.stem, esc(full_name(e)), e.tile, esc(e.short))
@@ -508,8 +532,8 @@ function Pandoc(doc)
   if m then
     local list = tabs_of(m)
     local name = full_name(m)
-    above = module_strip(m) .. part_tabs(name, hub_href(m), list) ..
-      compact(m.tile, hub_href(m), current_name(list) or "Overview", doc, practice, stem ~= nil, overview(m.stem).title)
+    above = module_strip(m) .. header_row({label = name, short = m.tile .. " · " .. m.short, up = hub_href(m), tabs = list,
+      current = m, doc = doc, practice = practice, overview_page = stem ~= nil})
     if stem then
       hub(doc, m)
       doc.meta.title = pandoc.Inlines(name)
@@ -518,8 +542,8 @@ function Pandoc(doc)
   elseif here == "lessons/index.qmd" then
     above = module_strip(nil)
   elseif here == "capstone/index.qmd" or here == "projects/capstones.qmd" then
-    above = module_strip("capstone") .. part_tabs("Capstone", root .. "capstone/index.html", CAPSTONE) ..
-      compact("Capstone", root .. "capstone/index.html", current_name(CAPSTONE), doc, false)
+    above = module_strip("capstone") .. header_row({label = "Capstone", short = "Capstone", up = root .. "capstone/index.html",
+      tabs = CAPSTONE, current = "capstone", doc = doc})
     local first = here == "capstone/index.qmd"
     below = pager(not first and {href = CAPSTONE[1].href, name = "The capstone project"} or nil, first and CAPSTONE[2] or nil)
   else

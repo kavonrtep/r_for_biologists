@@ -10,9 +10,31 @@
   var above = document.querySelector(".trk-above");
   var columns = document.getElementById("quarto-content");
   if (above && columns) columns.parentNode.insertBefore(above, columns);
-  // The sidebar button is labelled "All modules" on small screens (track.css).
-  var toggle = above && document.querySelector(".quarto-secondary-nav .quarto-btn-toggle");
-  if (toggle) toggle.setAttribute("aria-label", "All modules");
+
+  // Menus (native <details>): one open at a time; Escape or a click outside closes
+  // them, and Escape returns the focus to the menu's button.
+  var pops = Array.prototype.slice.call(document.querySelectorAll("details.trk-pop"));
+  pops.forEach(function (pop) {
+    pop.addEventListener("toggle", function () {
+      if (!pop.open) return;
+      pops.forEach(function (other) { if (other !== pop) other.open = false; });
+      var here = pop.querySelector(".trk-mod[open]");
+      var panel = pop.querySelector(".trk-panel");
+      if (here && panel && panel.scrollHeight > panel.clientHeight) panel.scrollTop = here.offsetTop - 8;
+    });
+    pop.addEventListener("click", function (event) { if (event.target.closest(".trk-panel a")) pop.open = false; });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    pops.forEach(function (pop) {
+      if (!pop.open) return;
+      pop.open = false;
+      if (pop.contains(document.activeElement)) pop.querySelector("summary").focus();
+    });
+  });
+  document.addEventListener("click", function (event) {
+    pops.forEach(function (pop) { if (pop.open && !pop.contains(event.target)) pop.open = false; });
+  });
 
   // On a narrow screen, bring the current module and the current part into view.
   document.querySelectorAll(".trk-strip a[aria-current], .trk-tabs a[aria-current]").forEach(function (here) {
@@ -40,7 +62,6 @@
   var counter = bar.querySelector(".trk-here");
   var summary = counter ? counter.textContent : "";
   var fill = bar.querySelector(".trk-bar i");
-  var menu = bar.querySelector(".trk-menu");
   // Quarto rewrites "#x" links to full URLs, so targets are read from link.hash.
   var items = Array.prototype.slice.call(bar.querySelectorAll(".trk-menu a")).map(function (link) {
     return { link: link, name: link.textContent, section: document.getElementById(link.hash.slice(1)) };
@@ -92,8 +113,6 @@
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
   if (header) new MutationObserver(schedule).observe(header, { attributes: true, attributeFilter: ["class"] });
-  // Choosing a section closes the menu.
-  if (menu) menu.addEventListener("click", function (event) { if (event.target.closest("a")) menu.open = false; });
   place();
 
   // Solved exercises are remembered in this browser only, under the same key

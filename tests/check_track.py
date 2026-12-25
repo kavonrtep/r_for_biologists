@@ -118,7 +118,7 @@ def check_reading_position(page, base):
         page.wait_for_timeout(500)
         bar = page.locator(".trk-compact")
         assert "is-stuck" in bar.get_attribute("class"), page.url
-        assert page.locator(".trk-compact .trk-tile").is_visible(), page.url
+        assert page.locator(".trk-compact .trk-tabs a[aria-current]").is_visible(), page.url
         noun = "Exercise" if "exercises/" in page.url else "Section"
         text = page.locator(".trk-compact .trk-here").inner_text()
         assert text.startswith(f"{noun} {middle + 1} of {n}:"), f"{page.url}: {text}"
@@ -222,12 +222,48 @@ def check_narrow(browser, base):
           .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().width < 8)
           .map(e => e.textContent)""")
         assert not squeezed, f"home page tiles squeezed at {width} px: {squeezed}"
-    page.set_viewport_size({"width": 320, "height": 720})
-    page.goto(base + "lessons/01-r-fundamentals/concepts.html")
-    tabs = page.locator(".trk-tabs > div > span").bounding_box()
-    assert tabs["height"] < 60, f"the part tabs take {tabs['height']} px on a phone: they should be one row"
     page.close()
     assert not wide, "Wider than 320 px: " + ", ".join(wide)
+
+
+def check_menus(browser, base):
+    """At every width a student reaches any module's part directly, e.g. from module 4
+    Practice to module 2 Concepts, and every part of the module without scrolling sideways."""
+    for width, height in ((390, 844), (760, 900), (900, 900), (1366, 768), (1920, 1080)):
+        page = browser.new_page(viewport={"width": width, "height": height})
+        page.goto(base + "exercises/wrangling-checks.html", wait_until="domcontentloaded")
+        if width < 1050:
+            assert not page.locator(".trk-tabs").is_visible(), f"{width} px: tabs and part menu at once"
+            page.locator(".trk-partmenu > summary").click()
+            for name in ("Assignment", "Summary"):
+                box = page.locator(".trk-partmenu .trk-panel a", has_text=name).bounding_box()
+                assert box and box["x"] >= 0 and box["x"] + box["width"] <= width, f"{width} px: {name} is off screen"
+            page.keyboard.press("Escape")
+            assert page.locator("details.trk-pop[open]").count() == 0, f"{width} px: Escape left a menu open"
+        else:
+            tabs = page.locator(".trk-tabs .trk-scroll")
+            assert tabs.is_visible() and tabs.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"{width} px: tabs cut off"
+        page.locator(".trk-all > summary").click()
+        module2 = page.locator(".trk-all .trk-mod", has_text="2 · Data structures")
+        module2.locator("summary").click()
+        module2.locator("a", has_text="Concepts").click()
+        page.wait_for_url("**/lessons/02-data-structures/concepts.html")
+        # Keyboard: the menu opens with Enter, closes with Escape, and the focus goes back to its button.
+        summary = page.locator(".trk-all > summary")
+        summary.focus()
+        page.keyboard.press("Enter")
+        assert page.locator(".trk-all[open]").count() == 1, f"{width} px: Enter did not open All modules"
+        page.keyboard.press("Escape")
+        assert page.locator(".trk-all[open]").count() == 0
+        assert page.evaluate("document.activeElement.parentElement.classList.contains('trk-all')"), "focus not returned"
+        page.close()
+    # Where the tabs are shown, they fit on every module (the narrowest such screen is 1050 px).
+    page = browser.new_page(viewport={"width": 1050, "height": 800})
+    for stem in CORE + EXTENSIONS:
+        page.goto(base + f"lessons/{stem}.html", wait_until="domcontentloaded")
+        assert page.locator(".trk-tabs .trk-scroll").evaluate("e => e.scrollWidth <= e.clientWidth + 1"), \
+            f"{stem}: the part tabs are cut off at 1050 px"
+    page.close()
 
 
 def main(engines, chrome):
@@ -244,6 +280,7 @@ def main(engines, chrome):
             check_next_walk(page, base)
             check_without_script(browser, base)
             check_narrow(browser, base)
+            check_menus(browser, base)
             browser.close()
             print(f"{name}: the Track design works on every module.")
 
