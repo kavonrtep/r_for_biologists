@@ -257,6 +257,9 @@ body:has(.trk-strip) #title-block-header .description { display: none; }
 
 /* ---- Small screens ---------------------------------------------------------- */
 main { overflow-wrap: anywhere; }
+/* "anywhere" also lets a table squeeze a column until words break ("Bef/ore");
+   break-word wraps only what overflows. Phones keep course.css's main .table rule. */
+main table { overflow-wrap: break-word; }
 @media (max-width: 991.98px) {
   .trk-wide:has(> .trk-capstone) { min-width: 0; }
   .trk-capstone { grid-template-columns: 1fr; gap: 0.4rem; }
