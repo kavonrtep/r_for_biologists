@@ -64,6 +64,10 @@ Today: how an app turns a moved slider into a new answer, and how to check that 
 | 25 | Case study in pairs: the map and the table disagree |
 | 10 | Discussion |
 
+## A script runs once; an app waits
+
+![](figures/event-loop.svg){fig-alt="A script runs its lines once and stops; an app builds its page, waits, and on each event runs only the code that depends on it, updates the page and waits again." height="520"}
+
 ## An app has two parts
 
 ```{r}
@@ -276,6 +280,10 @@ The filter is written once. The text, the mean, the table and the download all r
 A value: `reactive()`. Most apps need nothing else.
 
 Writing a log file, showing a notice: an observer. A reactive that nothing reads never runs.
+
+## Say what depends on what, or say when
+
+![](figures/when-or-what.svg){fig-alt="Five events: a reactive() fold change follows every change (2, 2, 8, 16, 16); an eventReactive on the button is blank, then 2 until the second click gives 16; an observeEvent prints only at the two clicks." height="540"}
 
 ## Keep the analysis out of the app {.smaller}
 

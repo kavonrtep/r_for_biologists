@@ -137,12 +137,14 @@ Each module ends with a Mental models page: the ideas behind its code, drawn, wh
 
 ## Module 12 · Shiny
 
-![](../lessons/12-shiny/figures/reactive-graph.svg){fig-alt="The explorer's reactive graph: moving one slider reruns the selection once and every output that reads it; the download waits until clicked."}
+![](../lessons/12-shiny/figures/event-loop.svg){fig-alt="A script runs once and stops; an app waits, and on each event runs only the code that depends on it, updates the page and waits again."}
 
 | Idea | The question it makes you ask |
 |---|---|
+| [An app waits for events](../lessons/12-shiny/mental-models.qmd#an-app-waits-for-events) | When should this line run: once, once per visitor, or on every change? |
 | [The UI declares, the server fills](../lessons/12-shiny/mental-models.qmd#the-ui-declares-the-server-fills) | Which id connects this control to that output? |
 | [The graph decides what reruns](../lessons/12-shiny/mental-models.qmd#the-graph-decides-what-reruns) | If this input changes, what reruns, and what stays cached? |
+| [Say what depends on what, or say when](../lessons/12-shiny/mental-models.qmd#say-what-depends-on-what-or-say-when) | Is this a value that follows its inputs, or an action on one event? |
 | [One selection behind every output](../lessons/12-shiny/mental-models.qmd#one-selection-behind-every-output) | Does every output, the download included, read the same reactive? |
 | [A thin app over tested functions](../lessons/12-shiny/mental-models.qmd#a-thin-app-over-tested-functions) | Could this calculation be tested without starting the app? |
 

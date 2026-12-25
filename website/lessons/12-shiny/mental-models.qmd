@@ -1,7 +1,7 @@
 ---
-title: "Mental models: inputs, reactions and one selection"
+title: "Mental models: events, reactions and one selection"
 subtitle: "Module 12 · Mental models"
-description: "The ideas behind the code of module 12, drawn: a UI and a server joined by ids, the reactive graph that decides what reruns, one selection behind every output, and a thin app over tested functions."
+description: "The ideas behind the code of module 12, drawn: an app that waits for events, where code runs and when, declarative reactions versus callbacks, a UI and a server joined by ids, the reactive graph that decides what reruns, one selection behind every output, and a thin app over tested functions."
 format:
   live-html:
     theme: cosmo
@@ -18,7 +18,18 @@ webr:
 
 {{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
 
-Shiny for Python, dashboards and spreadsheets use other names for the same few ideas. About 20 minutes, with a pen and paper.
+Shiny for Python, dashboards and spreadsheets use other names for the same few ideas. About 25 minutes, with a pen and paper.
+
+## An app waits for events
+
+![](figures/event-loop.svg){fig-alt="Left: a script runs its five lines once, in the order written, and R stops. Right: an app starts, builds its page and waits; an event such as a moved slider, a ticked box, a clicked button or a clicked download arrives, only the code that depends on it runs, the page is updated, and the app waits again. The same model drives JavaScript in web pages, Shiny for Python, desktop programs and spreadsheets."}
+
+Every script so far ran from the first line to the last and stopped. An app is **event-driven**: it starts, then waits, and the user decides what happens next and in which order. Web pages, desktop programs and lab instruments work the same way, in any language.
+
+![](figures/where-code-runs.svg){fig-alt="The assignment's app.R in three bands: library(shiny), load_explorer_data and the ui run once when the app starts, shared by every visitor; the server function runs once per visitor and fills the gene picker; reactive(), renderPlot() and downloadHandler() run again and again, when an input they read changes or on a click."}
+
+- **Decide:** for each line, when should it run: once, once per visitor, or on every change? Put it in that band.
+- **Watch out:** every order of events must work. If an output needs a gene, it must cope with no gene yet: that is what `req(input$gene)` is for.
 
 ## The UI declares, the server fills
 
@@ -60,6 +71,15 @@ testServer(server, {
 ```
 
 **Predict first:** draw the graph, then write down which lines print after each change. Ticking the box reruns `used()` once for both outputs; renaming the plate reruns only `plate`. The mean of the five good wells is 24.12.
+
+## Say what depends on what, or say when
+
+![](figures/when-or-what.svg){fig-alt="Five events in a row: both Cts set to 24 and 23, a click, the treated Ct changed to 21, then 20, and a second click. A reactive() fold change follows every change: 2, 2, 8, 16, 16. An eventReactive on the button is blank until the first click, then shows 2 until the second click, which gives 16. An observeEvent prints a line only at the two clicks."}
+
+There are two ways to write event-driven code. **Declarative:** say what depends on what, and let the system work out when, as a spreadsheet does; that is `reactive()`. **Callback:** name the event and what to do when it happens, as JavaScript's `addEventListener()` does; that is `observeEvent()` and `eventReactive()`. The [Concepts guide](concepts.qmd#observers-and-event-driven-reactives) runs this app.
+
+- **Decide:** a value → `reactive()`, the default. A slow value the user should trigger → `eventReactive()` with a button. An action (write a file, show a message) → `observeEvent()`.
+- **Watch out:** with a button, the screen can show a result for inputs the user has since changed (2 while the Ct says 20). Say so on the page, or update the label.
 
 ## One selection behind every output
 
@@ -104,6 +124,18 @@ A second copy of the selection: it ignores the lineage boxes, and its `<` drops 
 ## 4. Your supervisor wants the per-lineage table for MYB36 in a supplementary file. How, without copying code from the server?
 
 Call the same functions in a script: `lineage_summary(gene_values(counts, cells, "AT5G57620"))`. They are already tested, so the paper and the app cannot drift apart.
+:::
+
+::: {.callout-tip collapse="true"}
+## 5. A user ticks three lineage boxes one after another. How many times does `selected()` run, and how could you make it run once?
+
+Three times: each tick is an event, and every visible output that reads `selected()` asks for a new value. If that is too slow, add an Update button and compute the selection with `eventReactive(input$go, { ... })`: it then runs once, at the click.
+:::
+
+::: {.callout-tip collapse="true"}
+## 6. Where should `explorer <- load_explorer_data("data")` go: at the top of `app.R`, at the start of the server, or inside `selected()`?
+
+At the top: it runs once when the app starts, and every visitor shares the result. At the start of the server it would read the files again for each visitor; inside `selected()` it would read them again on every change of the gene, the lineages or the slider.
 :::
 
 ## Before the assignment

@@ -3,6 +3,11 @@
 Run: python3 scripts/figures/mental_models_12.py website/lessons/12-shiny/figures
 Everything shown comes from the module's own app and data (website/lessons/12-shiny/data),
 checked with the course's Rscript in a scratch copy:
+- event-loop and where-code-runs: schematics; the bands follow the starter's app.R
+  (starters/cell-explorer: load_explorer_data at the top, updateSelectizeInput in the server).
+- when-or-what: the Concepts guide's fold-change server with a reactive() twin, run with
+  testServer() through five events (Ct 24/23, go = 1, treated 21, treated 20, go = 2): reactive
+  2, 2, 8, 16, 16; eventReactive blank, 2, 2, 2, 16; observeEvent printed at the two clicks only.
 - ui-server: the ids of the assignment's explorer (starters/cell-explorer/app.R and its tasks).
 - reactive-graph: the Concepts guide's explorer server, with a cat() in every reactive and
   output, run with testServer(): moving max_mito from 20 to 5 reran selected(), summary_table(),
@@ -64,6 +69,159 @@ def edge(x1, y1, x2, y2, colour=LEAF2, dash=""):
     d = f' stroke-dasharray="{dash}"' if dash else ""
     return [f'<path d="M{x1},{y1} C{mx},{y1} {mx},{y2} {x2 - 2},{y2}" fill="none" stroke="{colour}" '
             f'stroke-width="1.8"{d} marker-end="url(#arr)"/>']
+
+
+# 0a. A script runs once; an app waits for events -----------------------------------------
+def event_loop_figure():
+    b = [text(20, 28, "A script runs once, top to bottom; an app waits for events", 17, "600", LEAF)]
+    # left: a script
+    b.append(text(20, 62, "A script", 14, "600"))
+    b.append(text(20, 80, "you choose the order", 12, fill=GREY, style="italic"))
+    lines = ["counts <- read…", "cells <- filter…", "tab <- summarise…", "ggplot(…)", "write.csv(…)"]
+    y = 96
+    for i, l in enumerate(lines):
+        b.append(box(20, y, 190, 26, SAGE, SAGE2, 5))
+        b.append(code(32, y + 17.5, f"{i + 1}  {l}", 12))
+        if i < len(lines) - 1:
+            b += (arrow(115, y + 27, 115, y + 43))
+        y += 44
+    b.append(box(20, y, 190, 28, "white", GREY, 5, ' stroke-dasharray="4 3"'))
+    b.append(text(115, y + 18.5, "end: R stops", 12.5, "600", GREY, "middle"))
+    # divider
+    b.append(line(240, 52, 240, 350, SAGE2, 1.5))
+    # right: the event loop
+    b.append(text(262, 62, "An app", 14, "600"))
+    b.append(text(262, 80, "the user chooses the order", 12, fill=GREY, style="italic"))
+    cx, cy = 560, 215
+    b.append(box(262, 98, 150, 44, SAGE, SAGE2, 8))
+    b.append(text(337, 116, "start", 13, "600", anchor="middle"))
+    b.append(text(337, 133, "build the page", 12, fill=GREY, anchor="middle"))
+    b += (arrow(413, 120, 478, 168))
+    # wait
+    b.append(box(480, 150, 160, 56, "white", LEAF2, 28, ' stroke-width="2"'))
+    b.append(text(560, 174, "wait", 15, "700", LEAF, "middle"))
+    b.append(text(560, 193, "nothing runs", 12, fill=GREY, anchor="middle"))
+    # event
+    b.append(box(674, 236, 110, 44, RAN, CHANGED, 8, ' stroke-width="1.5"'))
+    b.append(text(729, 254, "an event", 13, "600", anchor="middle"))
+    b.append(text(729, 271, "arrives", 12, fill=GREY, anchor="middle"))
+    # handler
+    b.append(box(480, 300, 160, 44, SAGE, SAGE2, 8))
+    b.append(text(560, 318, "run only the code", 12.5, "600", anchor="middle"))
+    b.append(text(560, 335, "that depends on it", 12, fill=GREY, anchor="middle"))
+    # update
+    b.append(box(300, 236, 130, 44, SAGE, SAGE2, 8))
+    b.append(text(365, 254, "update", 13, "600", anchor="middle"))
+    b.append(text(365, 271, "the page", 12, fill=GREY, anchor="middle"))
+    # loop arrows (clockwise: wait -> event -> handler -> update -> wait)
+    for d in [f"M641,186 C675,190 690,205 694,234", f"M710,281 C700,310 680,322 643,322",
+              f"M478,322 C420,322 380,305 370,283", f"M372,235 C380,195 420,180 477,178"]:
+        b.append(f'<path d="{d}" fill="none" stroke="{LEAF2}" stroke-width="2" marker-end="url(#arr)"/>')
+    # events feeding in
+    evs = ["slider moved", "box ticked", "button clicked", "Download clicked"]
+    b.append(text(664, 100, "events, in any order", 12, "600", GREY))
+    for i, e in enumerate(evs):
+        xx, yy = 664, 108 + i * 22
+        b.append(box(xx, yy, 120, 18, "#fdf0e0", "#f0c48f", 9))
+        b.append(text(xx + 60, yy + 13, e, 11.5, anchor="middle"))
+    b += (arrow(752, 200, 752, 234))
+    # bottom strip
+    y0 = 376
+    b.append(box(20, y0, 764, 64, SAGE, SAGE2, 8))
+    b.append(text(36, y0 + 24, "The same model elsewhere:", 13, "600", LEAF))
+    b.append(code_parts(220, y0 + 24, [("button.addEventListener(\"click\", f)", INK, "normal"),
+                                       ("  JavaScript in every web page", GREY, "normal")], 12))
+    b.append(text(220, y0 + 48, "Shiny for Python, a desktop program, a spreadsheet, an instrument waiting for a start signal",
+                  12.5, fill=INK))
+    b.append(text(20, y0 + 92, "Consequence: every order of events must work. You cannot assume the user sets the gene before the slider.",
+                  13, "600", MARI))
+    return svg(800, y0 + 108, b, "A script runs its lines once in the order written, then stops. An app starts, builds its page and waits; an event such as a moved slider, a ticked box or a clicked button arrives, only the code that depends on it runs, the page is updated, and the app waits again. The same model drives JavaScript in web pages, Shiny for Python, desktop programs and spreadsheets; every order of events must work.")
+
+
+# 0b. Where the code sits decides when it runs --------------------------------------------
+def where_code_runs_figure():
+    b = [text(20, 28, "Where a line sits in app.R decides when it runs", 17, "600", LEAF),
+         text(20, 50, "The assignment's app.R, shortened", 13, fill=GREY)]
+    bands = [
+        ("#e4ecf4", "#b9c9dc", [("library(shiny)", 0), ("explorer <- load_explorer_data(\"data\")", 0),
+                                ("ui <- page_sidebar(…)", 0)],
+         "once, when the app starts", "data read once, shared by every visitor"),
+        (SAGE, SAGE2, [("server <- function(input, output, session) {", 0),
+                       ("updateSelectizeInput(session, \"gene\", …)", 1)],
+         "once per visitor", "each visitor gets their own server"),
+        (RAN, "#f0c48f", [("selected <- reactive({ … })", 1), ("output$umap <- renderPlot({ … })", 1),
+                          ("output$download <- downloadHandler(…)", 1)],
+         "again and again", "when an input it reads changes, or on a click"),
+    ]
+    y = 66
+    lh = 24
+    for fill, stroke, rows, head, sub in bands:
+        h = len(rows) * lh + 18
+        b.append(box(20, y, 500, h, fill, stroke, 6))
+        for j, (r, ind) in enumerate(rows):
+            b.append(code(34 + ind * 22, y + 22 + j * lh, r, 12.5))
+        b.append(line(530, y + 4, 530, y + h - 4, LEAF2, 2))
+        b.append(text(546, y + h / 2 - 3, head, 14, "700", LEAF))
+        b.append(text(546, y + h / 2 + 16, sub, 12, fill=GREY))
+        y += h + 10
+    b.append(code(34, y + 4, "}", 12.5))
+    b.append(code(20, y + 28, "shinyApp(ui, server)", 12.5))
+    b.append(text(20, y + 60, "Slow work at the top runs once; the same line inside renderPlot() runs on every change.",
+                  13, "600", MARI))
+    return svg(800, y + 76, b, "The assignment's app.R in three bands: library(shiny), load_explorer_data and the ui run once when the app starts and are shared by every visitor; the server function runs once per visitor, filling the gene picker; reactive(), renderPlot() and downloadHandler() run again and again, when an input they read changes or on a click.")
+
+
+# 0c. Say when, or say what depends on what -----------------------------------------------
+def when_or_what_figure():
+    b = [text(20, 28, "Two ways to react: say what depends on what, or say when", 17, "600", LEAF),
+         text(20, 50, "The Concepts guide's fold-change app, run with testServer(): five events in a row", 13, fill=GREY)]
+    events = [("Ct 24, 23", "set both Cts"), ("click", "go = 1"), ("treated 21", "Ct changed"),
+              ("treated 20", "Ct changed"), ("click", "go = 2")]
+    x0, cw = 250, 106
+    y = 72
+    for i, (e, sub) in enumerate(events):
+        x = x0 + i * cw
+        click = e == "click"
+        b.append(box(x, y, cw - 8, 40, RAN if click else SAGE, CHANGED if click else SAGE2, 6))
+        b.append(text(x + (cw - 8) / 2, y + 17, e, 12.5, "600", anchor="middle"))
+        b.append(text(x + (cw - 8) / 2, y + 33, sub, 11.5, fill=GREY, anchor="middle"))
+    b += (arrow(x0, y + 52, x0 + 5 * cw - 8, y + 52))
+    b.append(text(x0 + 5 * cw - 8, y + 68, "time", 11.5, fill=GREY, anchor="end"))
+    rows = [
+        ("reactive()", "what depends on what", ["2", "2", "8", "16", "16"], [1, 0, 1, 1, 0]),
+        ("eventReactive(input$go)", "when: only on a click", ["blank", "2", "2", "2", "16"], [0, 1, 0, 0, 1]),
+        ("observeEvent(input$go)", "when, for an action", ["", "clicked 1", "", "", "clicked 2"], [0, 1, 0, 0, 1]),
+    ]
+    y = 160
+    for name, sub, vals, ran in rows:
+        b.append(code(20, y + 16, name, 12.5, LEAF, weight="600"))
+        b.append(text(20, y + 34, sub, 12, fill=GREY, style="italic"))
+        for i, (v, r) in enumerate(zip(vals, ran)):
+            x = x0 + i * cw
+            if v == "":
+                b.append(text(x + (cw - 8) / 2, y + 26, "·", 14, fill="#bbb", anchor="middle"))
+                continue
+            fill = RAN if r else ("white" if v == "blank" else SAGE)
+            stroke = CHANGED if r else SAGE2
+            extra = ' stroke-dasharray="4 3"' if v == "blank" else ""
+            b.append(box(x + 6, y + 4, cw - 20, 32, fill, stroke, 5, extra))
+            b.append(code(x + (cw - 8) / 2, y + 25, v, 12.5, GREY if v == "blank" else INK, "middle", "600"))
+        y += 52
+    # legend
+    b.append(box(250, y + 4, 22, 16, RAN, CHANGED, 4))
+    b.append(text(280, y + 17, "ran at this event", 12))
+    b.append(box(420, y + 4, 22, 16, SAGE, SAGE2, 4))
+    b.append(text(450, y + 17, "shows the value it already had", 12))
+    y += 40
+    b.append(box(20, y, 380, 74, SAGE, SAGE2, 8))
+    b.append(text(34, y + 22, "Declarative: “the result depends on the Cts”", 13, "600", LEAF))
+    b.append(text(34, y + 44, "the system works out when; like a spreadsheet", 12, fill=GREY))
+    b.append(text(34, y + 62, "reactive(): the default for every value", 12, fill=GREY))
+    b.append(box(410, y, 374, 74, "#fdf0e0", "#f0c48f", 8))
+    b.append(text(424, y + 22, "Callback: “when the button is clicked, do this”", 13, "600", MARI))
+    b.append(text(424, y + 44, "you name the event; as in JavaScript", 12, fill=GREY))
+    b.append(text(424, y + 62, "for slow work, or an action such as writing a file", 12, fill=GREY))
+    return svg(800, y + 88, b, "Five events in a row: both Cts set to 24 and 23, a click, the treated Ct changed to 21, then 20, and a second click. A reactive() fold change follows every change: 2, 2, 8, 16, 16. An eventReactive on the button is blank until the first click, then shows 2 until the second click, which gives 16. An observeEvent prints a line only at the two clicks. Declarative code says what depends on what; a callback says when.")
 
 
 # 1. The UI declares, the server fills ----------------------------------------------------
@@ -271,6 +429,9 @@ def thin_app_figure():
 
 def main(out):
     out.mkdir(parents=True, exist_ok=True)
+    (out / "event-loop.svg").write_text(event_loop_figure())
+    (out / "where-code-runs.svg").write_text(where_code_runs_figure())
+    (out / "when-or-what.svg").write_text(when_or_what_figure())
     (out / "ui-server.svg").write_text(ui_server_figure())
     (out / "reactive-graph.svg").write_text(reactive_graph_figure())
     (out / "one-selection.svg").write_text(one_selection_figure())

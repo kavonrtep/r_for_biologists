@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 444" width="800" height="444" role="img" aria-label="Five events in a row: both Cts set to 24 and 23, a click, the treated Ct changed to 21, then 20, and a second click. A reactive() fold change follows every change: 2, 2, 8, 16, 16. An eventReactive on the button is blank until the first click, then shows 2 until the second click, which gives 16. An observeEvent prints a line only at the two clicks. Declarative code says what depends on what; a callback says when." font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<title>Five events in a row: both Cts set to 24 and 23, a click, the treated Ct changed to 21, then 20, and a second click. A reactive() fold change follows every change: 2, 2, 8, 16, 16. An eventReactive on the button is blank until the first click, then shows 2 until the second click, which gives 16. An observeEvent prints a line only at the two clicks. Declarative code says what depends on what; a callback says when.</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Two ways to react: say what depends on what, or say when</text>
+<text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The Concepts guide's fold-change app, run with testServer(): five events in a row</text>
+<rect x="250" y="72" width="98" height="40" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="299.0" y="89" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">Ct 24, 23</text>
+<text x="299.0" y="105" font-size="11.5" font-weight="normal" fill="#555" text-anchor="middle">set both Cts</text>
+<rect x="356" y="72" width="98" height="40" rx="6" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="405.0" y="89" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">click</text>
+<text x="405.0" y="105" font-size="11.5" font-weight="normal" fill="#555" text-anchor="middle">go = 1</text>
+<rect x="462" y="72" width="98" height="40" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="511.0" y="89" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">treated 21</text>
+<text x="511.0" y="105" font-size="11.5" font-weight="normal" fill="#555" text-anchor="middle">Ct changed</text>
+<rect x="568" y="72" width="98" height="40" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="617.0" y="89" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">treated 20</text>
+<text x="617.0" y="105" font-size="11.5" font-weight="normal" fill="#555" text-anchor="middle">Ct changed</text>
+<rect x="674" y="72" width="98" height="40" rx="6" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="723.0" y="89" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">click</text>
+<text x="723.0" y="105" font-size="11.5" font-weight="normal" fill="#555" text-anchor="middle">go = 2</text>
+<line x1="250" y1="124" x2="772" y2="124" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="772" y="140" font-size="11.5" font-weight="normal" fill="#555" text-anchor="end">time</text>
+<text x="20" y="176" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">reactive()</text>
+<text x="20" y="194" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">what depends on what</text>
+<rect x="256" y="164" width="86" height="32" rx="5" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="299.0" y="185" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="362" y="164" width="86" height="32" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="405.0" y="185" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="468" y="164" width="86" height="32" rx="5" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="511.0" y="185" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">8</text>
+<rect x="574" y="164" width="86" height="32" rx="5" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="617.0" y="185" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">16</text>
+<rect x="680" y="164" width="86" height="32" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="723.0" y="185" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">16</text>
+<text x="20" y="228" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">eventReactive(input$go)</text>
+<text x="20" y="246" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">when: only on a click</text>
+<rect x="256" y="216" width="86" height="32" rx="5" fill="white" stroke="#dfe8dc" stroke-dasharray="4 3"/>
+<text x="299.0" y="237" font-size="12.5" fill="#555" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">blank</text>
+<rect x="362" y="216" width="86" height="32" rx="5" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="405.0" y="237" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="468" y="216" width="86" height="32" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="511.0" y="237" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="574" y="216" width="86" height="32" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="617.0" y="237" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="680" y="216" width="86" height="32" rx="5" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="723.0" y="237" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">16</text>
+<text x="20" y="280" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">observeEvent(input$go)</text>
+<text x="20" y="298" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">when, for an action</text>
+<text x="299.0" y="290" font-size="14" font-weight="normal" fill="#bbb" text-anchor="middle">·</text>
+<rect x="362" y="268" width="86" height="32" rx="5" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="405.0" y="289" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">clicked 1</text>
+<text x="511.0" y="290" font-size="14" font-weight="normal" fill="#bbb" text-anchor="middle">·</text>
+<text x="617.0" y="290" font-size="14" font-weight="normal" fill="#bbb" text-anchor="middle">·</text>
+<rect x="680" y="268" width="86" height="32" rx="5" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="723.0" y="289" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">clicked 2</text>
+<rect x="250" y="320" width="22" height="16" rx="4" fill="#fbd9b0" stroke="#d9822b"/>
+<text x="280" y="333" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start">ran at this event</text>
+<rect x="420" y="320" width="22" height="16" rx="4" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="450" y="333" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start">shows the value it already had</text>
+<rect x="20" y="356" width="380" height="74" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
+<text x="34" y="378" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">Declarative: “the result depends on the Cts”</text>
+<text x="34" y="400" font-size="12" font-weight="normal" fill="#555" text-anchor="start">the system works out when; like a spreadsheet</text>
+<text x="34" y="418" font-size="12" font-weight="normal" fill="#555" text-anchor="start">reactive(): the default for every value</text>
+<rect x="410" y="356" width="374" height="74" rx="8" fill="#fdf0e0" stroke="#f0c48f"/>
+<text x="424" y="378" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">Callback: “when the button is clicked, do this”</text>
+<text x="424" y="400" font-size="12" font-weight="normal" fill="#555" text-anchor="start">you name the event; as in JavaScript</text>
+<text x="424" y="418" font-size="12" font-weight="normal" fill="#555" text-anchor="start">for slow work, or an action such as writing a file</text>
+</svg>
