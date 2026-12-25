@@ -180,7 +180,7 @@ def check_browser(engine, base):
     page.get_by_role("link", name="how the course works").click()
     expect(page).to_have_url(base + "start-here.html")
     expect(page.get_by_role("heading", name="Your first steps")).to_be_visible()
-    page.get_by_role("link", name="module 1", exact=True).click()
+    page.get_by_role("link", name="Start module 1", exact=True).click()
     expect(page).to_have_url(base + "lessons/01-r-fundamentals.html")
     context = page.locator("#lesson-context")
     expect(context).to_contain_text("Module 1")
