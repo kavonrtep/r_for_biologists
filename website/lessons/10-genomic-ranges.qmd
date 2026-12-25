@@ -92,7 +92,7 @@ You need [module 9](09-sequence-analysis.qmd) for the Bioconductor classes and `
 ::: {}
 **6 · [Assignment](10-genomic-ranges/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Annotate the EMS variants of the module 6 screen.]{.part-lead}
 

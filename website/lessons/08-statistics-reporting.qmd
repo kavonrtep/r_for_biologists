@@ -95,7 +95,7 @@ You need [module 5](05-visualization.qmd) for plots and [module 7](07-agentic-de
 ::: {}
 **6 · [Assignment](08-statistics-reporting/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Cell types in the root tip, from real single-cell data.]{.part-lead}
 

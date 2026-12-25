@@ -14,6 +14,47 @@ from course_qmd import cells, course_pages, exercises, front_matter  # noqa: E40
 STATUSES = {"draft", "review", "ready"}
 PART = re.compile(r"\*\*\d+ · \[([^\]]+)\]\(([^)]+)\)\*\*")
 _NEXT = None
+_WEEKS = None
+
+
+def week_minutes():
+    """Minutes of each card of a core module, from website/_track/course.yml."""
+    global _WEEKS
+    if _WEEKS is None:
+        import yaml
+        _WEEKS = {}
+        for m in yaml.safe_load(Path("website/_track/course.yml").read_text())["modules"]:
+            week = {}
+            for when in ("class", "after"):
+                week[when] = {k: int(v) for k, v in (x.split() for x in m[when].split(","))}
+            practice = week["class"].get("practice", 0) + week["after"].get("practice", 0)
+            a_in, a_after = week["class"].get("assignment", 0), week["after"]["assignment"]
+            _WEEKS[Path(f"website/lessons/{m['stem']}.qmd")] = {
+                "Practice": f"{practice} min Core",
+                "Case study": f"{week['class']['case']} min",
+                "Mental models": f"{week['after']['models']} min",
+                "Assignment": f"{a_in} + {a_after} min" if a_in else f"{a_after} min",
+            }
+    return _WEEKS
+
+
+def check_card_minutes(page, lines, report):
+    """The time tag on a module page's part card must agree with course.yml."""
+    want = week_minutes().get(page)
+    if not want:
+        return
+    card = None
+    for number, line in enumerate(lines, 1):
+        found = PART.search(line)
+        if found:
+            card = found.group(1)
+            continue
+        tags = re.findall(r"\[([^\]]+)\]\{\.part-tag\}", line)
+        if card in want and tags:
+            times = [t for t in tags if re.search(r"\d+ (min|hour)", t)]
+            if times != [want[card]]:
+                report(number, f"the {card} card says {times or 'no time'}, but course.yml gives {want[card]!r}")
+            card = None
 
 
 def next_pages():
@@ -123,6 +164,7 @@ def lint(page):
             elif not re.match(r"^(https?:|mailto:|#)", target) and re.search(r"\.html(#|$)", target):
                 report(number, f"link to the .qmd source, not {target}")
     check_next(page, lines, body_line, report)
+    check_card_minutes(page, lines, report)
     if fences % 2:
         report(len(lines), "unbalanced ``` code fence")
     if divs_open != divs_close:

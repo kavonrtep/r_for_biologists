@@ -86,7 +86,7 @@ You need [module 2](02-data-structures.qmd). You can do the Concepts guide, the 
 ::: {}
 **6 · [Assignment](03-functions-testing/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Find CpG islands in a 10 kb contig.]{.part-lead}
 

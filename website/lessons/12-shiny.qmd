@@ -96,7 +96,7 @@ You need [module 11](11-r-packages.qmd) for functions kept apart from the code t
 ::: {}
 **6 · [Assignment](12-shiny/assignment.qmd)**
 
-[Starts in class]{.part-tag} [2 hours]{.part-tag}
+[Starts in class]{.part-tag} [20 + 65 min]{.part-tag}
 
 [Build the root-tip cell explorer on the full data.]{.part-lead}
 

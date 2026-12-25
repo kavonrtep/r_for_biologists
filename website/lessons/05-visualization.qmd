@@ -85,7 +85,7 @@ You need [module 4](04-data-wrangling.qmd). You can do the Concepts guide, the p
 ::: {}
 **6 · [Assignment](05-visualization/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Judge DNA extractions and a nanopore run.]{.part-lead}
 

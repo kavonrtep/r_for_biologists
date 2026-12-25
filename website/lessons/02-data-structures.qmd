@@ -86,7 +86,7 @@ You need [module 1](01-r-fundamentals.qmd). You can do the Concepts guide, the p
 ::: {}
 **6 · [Assignment](02-data-structures/assignment.qmd)**
 
-[After class]{.part-tag} [90 min]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Genotype T-DNA mutant families from two PCR files.]{.part-lead}
 

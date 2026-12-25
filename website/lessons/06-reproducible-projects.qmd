@@ -90,7 +90,7 @@ You need [module 5](05-visualization.qmd). This module works mostly in a **termi
 ::: {}
 **6 · [Assignment](06-reproducible-projects/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Plastid DNA copy number in ageing leaves, measured by ddPCR.]{.part-lead}
 

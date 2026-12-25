@@ -92,7 +92,7 @@ You need [module 8](08-statistics-reporting.qmd) for the summaries and plots, an
 ::: {}
 **6 · [Assignment](09-sequence-analysis/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Design guide RNAs for *PDS3*.]{.part-lead}
 

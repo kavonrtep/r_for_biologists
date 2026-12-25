@@ -95,7 +95,7 @@ You need [module 3](03-functions-testing.qmd) for functions and `testthat`, and 
 ::: {}
 **6 · [Assignment](11-r-packages/assignment.qmd)**
 
-[Starts in class]{.part-tag} [2 hours]{.part-tag}
+[Starts in class]{.part-tag} [20 + 70 min]{.part-tag}
 
 [Build `contigstats` and judge four draft assemblies.]{.part-lead}
 

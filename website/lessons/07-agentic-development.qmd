@@ -90,7 +90,7 @@ You need [module 6](06-reproducible-projects.qmd) and your personal e-INFRA API 
 ::: {}
 **6 · [Assignment](07-agentic-development/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Which guide RNA edits *PDS3* best?]{.part-lead}
 

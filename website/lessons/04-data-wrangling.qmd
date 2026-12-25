@@ -87,7 +87,7 @@ You need [module 3](03-functions-testing.qmd). You can do the Concepts guide, th
 ::: {}
 **6 · [Assignment](04-data-wrangling/assignment.qmd)**
 
-[After class]{.part-tag} [2 hours]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Cold response in an expression array.]{.part-lead}
 

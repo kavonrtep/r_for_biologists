@@ -86,7 +86,7 @@ You need no previous programming experience. You can do the Concepts guide, the 
 ::: {}
 **6 · [Assignment](01-r-fundamentals/assignment.qmd)**
 
-[After class]{.part-tag} [90 min]{.part-tag}
+[After class]{.part-tag} [85 min]{.part-tag}
 
 [Compare two bacterial growth curves.]{.part-lead}
 
