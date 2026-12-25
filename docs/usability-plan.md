@@ -57,3 +57,13 @@ Each step ends with the quick checks and a Chromium run; modules 1, 6 and 11 are
 2. **Publishing:** once, when everything is complete and both browsers pass.
 3. **Checklist and resume:** both kept, each one line until opened.
 4. **Capstone data:** milestones in `course.yml`; the capstone table and the weekly reminders are generated from it, wording kept.
+
+## 5. What was done (25 December 2026)
+
+All ten steps, in that order. Changes from the plan:
+
+- **Breakpoints:** tabs become menus below 1050 px (not 900), because at 1050 px the longest module's tabs, the short name and *All modules* only just fit; the strip goes below 900 px. Full HD and 1536 × 864 keep everything on one row.
+- **Search:** retitling alone did not help, because Quarto's search matches the whole query fuzzily and a starter project mentioning "assignment" ranked first. The direct matches are added to the search index after rendering (`scripts/search_aliases.py`), not from `track.js`; Quarto's own files are unchanged. Enter already opens the first result.
+- **Capstone box** is a plain block, not an `<aside>`: Quarto moves asides into the margin.
+- **Checklist rows** follow `course.yml` (setup and discussion included); optional rows have no box and are not counted.
+- **Labels:** the assessment page starts with *What the course requires* and a *Not yet final* callout; the planned extensions E5–E9 are named as planned under the home map, with the reason E10 follows E4; module 12 calls E9 planned.
