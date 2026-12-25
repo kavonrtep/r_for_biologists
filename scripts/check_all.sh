@@ -88,19 +88,46 @@ render_site() {
   echo "Rendered without warnings."
 }
 step "Render site" render_site
+
+# per_engine NAME COMMAND...: run COMMAND --engine E for each browser in
+# $engines at the same time, each with its own log, as the step NAME E. Every
+# engine that passes is recorded, so --resume reruns only the one that failed.
+engines=(chromium firefox); [ "$engine" = both ] || engines=("$engine")
+per_engine() {
+  local name="$1"; shift
+  local e pids=() todo=() failed=() t0=$SECONDS log
+  mkdir -p .check-state
+  for e in "${engines[@]}"; do
+    if [ "$resume" = 1 ] && state fresh "$name" "$e"; then
+      printf '\n== %s, %s (unchanged, skipped)\n' "$name" "$e"; continue
+    fi
+    log=".check-state/${name// /-}-$e.log"
+    "$@" --engine "$e" >"$log" 2>&1 &
+    pids+=($!); todo+=("$e")
+  done
+  [ ${#todo[@]} -gt 0 ] || return 0
+  printf '\n== %s (%s, in parallel)\n' "$name" "${todo[*]}"
+  local i
+  for i in "${!todo[@]}"; do
+    e="${todo[$i]}"; log=".check-state/${name// /-}-$e.log"
+    if wait "${pids[$i]}"; then
+      state pass "$name" "$e"; printf '   %s: passed\n' "$e"
+    else
+      failed+=("$e"); printf '   %s: FAILED, last lines of %s:\n' "$e" "$log"
+      grep -v '" 200 -$' "$log" | tail -25 | sed 's/^/     /'
+    fi
+  done
+  printf '   %s: %ds\n' "$name" $((SECONDS - t0))
+  [ ${#failed[@]} -eq 0 ]
+}
 step "Check site" python3 scripts/check_site.py --site website/_site
 step "Check slides" .venv-test/bin/python tests/check_slides.py
 # The optional Track design (docs/design/track.md), only while it is switched on.
 if grep -q '^  default: track' website/_quarto.yml; then
-  step "Check track design" "$engine" -- .venv-test/bin/python tests/check_track.py --engine "$engine"
+  per_engine "Check track design" .venv-test/bin/python tests/check_track.py
 fi
 step "Build and check the module 11 package" Rscript --vanilla scripts/check_package.R
 [ "$level" = full ] && { echo; echo "Full checks passed."; exit 0; }
 
-# Each engine is recorded separately, so that --resume after a Chromium run
-# with --engine both runs only Firefox.
-engines=(chromium firefox); [ "$engine" = both ] || engines=("$engine")
-for e in "${engines[@]}"; do
-  step "Browser journey" "$e" -- .venv-test/bin/python tests/check_browser.py --engine "$e"
-done
+per_engine "Browser journey" .venv-test/bin/python tests/check_browser.py
 echo; echo "All checks passed, including the browser test (${engines[*]})."

@@ -59,6 +59,11 @@ INPUTS = {
     "freeze": ["website/"],
 }
 
+# Files that change how pages look but never what their R code computes. A
+# change to them re-renders the site but keeps the frozen R results. A Lua
+# filter that rewrites R code would be the exception: then delete website/_freeze.
+NOT_FREEZE = (".css", ".scss", ".js", ".lua", ".svg", ".png")
+
 
 def files_for(prefixes, only_non_qmd=False):
     out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "-z"],
@@ -68,7 +73,7 @@ def files_for(prefixes, only_non_qmd=False):
     names = sorted(n for n in out.split("\0")
                    if n and (n.startswith(plain) or any(fnmatch.fnmatch(n, g) for g in globs)))
     if only_non_qmd:
-        names = [n for n in names if not n.endswith(".qmd")]
+        names = [n for n in names if not n.endswith((".qmd",) + NOT_FREEZE)]
     return names
 
 
