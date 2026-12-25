@@ -79,7 +79,7 @@ def check_catalogues(page, base):
 
 
 def check_module_parts(page, base, module, title, section, output, timeout=WEBR_TIMEOUT):
-    """The hub links every part, the sidebar lists them in order, and Concepts examples run on load."""
+    """The hub links every part, previous/next follow the parts in order, and Concepts examples run on load."""
     hub = page.url
     parts = page.locator(".module-parts a")
     models = Path("website/lessons") / module / "mental-models.qmd"   # the seventh part, being piloted
@@ -87,10 +87,11 @@ def check_module_parts(page, base, module, title, section, output, timeout=WEBR_
     if models.exists():
         page.goto(base + f"lessons/{module}/mental-models.html")
         expect(page.locator("h1.title")).to_contain_text("Mental models")
-        expect(page.locator(".nav-page-previous a")).to_contain_text("Case study")
+        expect(page.locator(".trk-pager .trk-prev")).to_contain_text("Case study")
     page.goto(base + f"lessons/{module}/concepts.html")
-    expect(page.locator(".nav-page-previous a")).to_contain_text(title)
-    expect(page.locator(".nav-page-next a")).to_contain_text("Practice")
+    expect(page.locator(".trk-pager .trk-prev")).to_contain_text("Overview")
+    expect(page.locator(".trk-pager .trk-next")).to_contain_text("Practice")
+    expect(page.locator(".trk-tabs .trk-up")).to_contain_text(title)
     first_example = page.locator(f"section#{section}")
     expect(first_example).to_contain_text(output, timeout=timeout)
     page.goto(hub)
@@ -117,8 +118,8 @@ def check_lesson_navigation(page, base):
     expect(context.get_by_role("heading", name="Learning objectives")).to_be_visible()
     prerequisite = context.get_by_role("link", name="Scientific graphics")
     assert prerequisite.evaluate("(link) => link.href") == base + "lessons/05-visualization.html"
-    expect(page.locator(".nav-page-previous a")).to_contain_text("Slides")
-    page.locator(".nav-page-next a").click()
+    expect(page.locator(".trk-pager .trk-prev")).to_contain_text("Module 7 · Summary")
+    page.locator(".trk-pager .trk-next").click()
     expect(page).to_have_url(base + "lessons/08-statistics-reporting/concepts.html")
     for old in ("08-statistics-several-variables.html", "09-complex-analysis.html"):
         assert "08-statistics-reporting.html" in page.request.get(base + "lessons/" + old).text()

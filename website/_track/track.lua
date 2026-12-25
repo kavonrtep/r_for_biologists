@@ -1,11 +1,15 @@
 -- The "Track" design. Loaded only by the `track` profile (_quarto-track.yml).
--- Adds the stylesheet and script to every web page and builds the tracks from
--- what the pages already contain:
---   home page      course map, module panels     course.yml + the module pages
---   module page    the week                      course.yml + .module-parts
---   Concepts guide its sections                  headings + [Write]{.level-w} labels
---   practice page  its exercises                 headings + the **Core** mark
--- Class slides are left as they are.
+-- Adds the stylesheet and script to every web page and builds the navigation
+-- from what the pages already contain:
+--   every module page    module strip, part tabs, compact bar, previous/next
+--                        course.yml + the numbered part cards of the module page
+--   module overview      the week as linked blocks, the parts grouped by when
+--   long part pages      "Section 3 of 18" and a Sections menu, from ## headings
+--                        (Concepts: [Write]{.level-w} labels; Practice: **Core**)
+--   home page            course map whose tiles open the modules
+--   project, reference   a breadcrumb to the menu page
+-- Class slides are left as they are. Every piece of navigation is an ordinary
+-- link; track.js only adds the reading position and the solved marks.
 
 local path = pandoc.path
 local str = pandoc.utils.stringify
@@ -26,6 +30,7 @@ local function html(text) return pandoc.RawBlock("html", text) end
 local site = quarto.project.directory
 local here = path.make_relative(quarto.doc.input_file, site):gsub("\\", "/")
 local root = here:gsub("[^/]+$", ""):gsub("[^/]+/", "../")
+local page = here:gsub("%.qmd$", ".html")
 
 local function yaml(name) return pandoc.read("---\n" .. read_file(path.join({site, name})) .. "\n---\n", "markdown").meta end
 
@@ -33,7 +38,7 @@ local function yaml(name) return pandoc.read("---\n" .. read_file(path.join({sit
 
 local KIND = {setup = "Setup check", slides = "Slides", practice = "Practice", case = "Case study",
               models = "Mental models", assignment = "Assignment", talk = "Discussion",
-              concepts = "Concepts guide", summary = "Summary"}
+              concepts = "Concepts", summary = "Summary"}
 
 local function week(text, total, stem)
   local blocks, sum = {}, 0
@@ -46,56 +51,102 @@ local function week(text, total, stem)
   return blocks
 end
 
+local function inline_html(markdown)
+  return (pandoc.write(pandoc.read(markdown, "markdown"), "html"):gsub("</?p>", ""):gsub("\n", " "))
+end
+
 -- Title and parts of a module, in the page's own order, from its overview page.
+local overviews = {}
 local function overview(stem)
+  if overviews[stem] then return overviews[stem] end
   local text = read_file(path.join({site, "lessons", stem .. ".qmd"}))
   local parts = {}
   for name, href, rest in text:gmatch("%*%*%d+ · %[([^%]]+)%]%(([^)]+)%)%*%*(.-)\n:::") do
     local target = href:match("^%.%./(.*)$") or ("lessons/" .. href)
     local lead = rest:match("\n%[([^\n]*)%]{%.part%-lead}") or ""
-    parts[#parts + 1] = {name = name, href = target:gsub("%.qmd$", ".html"),
-                               lead = pandoc.write(pandoc.read(lead, "markdown"), "html"):gsub("</?p>", ""):gsub("\n", " ")}
+    parts[#parts + 1] = {name = name, href = target:gsub("%.qmd$", ".html"), lead = inline_html(lead)}
   end
   assert(#parts > 0, "Track design: no numbered parts in lessons/" .. stem .. ".qmd")
   local title = text:match('\ntitle: "?([^\n"]+)"?')
-  return {stem = stem, title = title, parts = parts}
+  overviews[stem] = {stem = stem, title = title, parts = parts}
+  return overviews[stem]
 end
 
+local course_data
 local function course()
+  if course_data then return table.unpack(course_data) end
   local data = yaml("_track/course.yml")
-  local modules = {}
+  local modules, extensions = {}, {}
   for i, entry in ipairs(data.modules) do
     local stem = str(entry.stem)
-    modules[i] = {n = i, stem = stem, short = str(entry.short), question = str(entry.question),
-                  class = week(entry.class, 90, stem), after = week(entry.after, 120, stem)}
+    modules[i] = {n = i, stem = stem, tile = tostring(i), label = "Module " .. i, short = str(entry.short),
+                  question = str(entry.question), class = week(entry.class, 90, stem), after = week(entry.after, 120, stem)}
   end
-  return modules, data.groups
+  for i, entry in ipairs(data.extensions) do
+    local tile = str(entry.tile)
+    extensions[i] = {stem = str(entry.stem), tile = tile, label = tile, short = str(entry.short), extension = true}
+  end
+  course_data = {modules, data.groups, extensions}
+  return modules, data.groups, extensions
 end
 
--- ---- Navigation above the page title -------------------------------------
+-- "Module 1 · R, objects and vectors" or "E1 · Differential expression with DESeq2".
+local function full_name(m) return m.label .. " · " .. overview(m.stem).title end
 
-local function module_strip(modules, current)
+local function hub_href(m) return root .. "lessons/" .. m.stem .. ".html" end
+
+-- The module (core or extension) that a file stem belongs to.
+local function module_of(stem)
+  local modules, _, extensions = course()
+  for _, m in ipairs(modules) do if m.stem == stem then return m end end
+  for _, m in ipairs(extensions) do if m.stem == stem then return m end end
+end
+
+-- ---- The shared header -----------------------------------------------------
+
+local CAPSTONE = {
+  {name = "The capstone project", href = "capstone/index.html"},
+  {name = "Capstone briefs", href = "projects/capstones.html"},
+}
+
+-- Twelve module tiles, then the extensions and the capstone after a gap.
+local function module_strip(current)
+  local modules, _, extensions = course()
   local out = {'<nav class="trk-strip" aria-label="Modules"><div class="trk-scroll"><div class="trk-line">'}
-  for _, m in ipairs(modules) do
-    out[#out + 1] = string.format('<a href="%slessons/%s.html" aria-label="Module %d, %s"%s>%d</a>',
-      root, m.stem, m.n, esc(m.short), m.n == current and ' aria-current="page"' or "", m.n)
+  local function tile(m, class)
+    local name = full_name(m) .. (m.extension and " (self-study)" or "")
+    out[#out + 1] = string.format('<a class="%s" href="%s" aria-label="%s" title="%s"%s>%s</a>', class, hub_href(m),
+      esc(name), esc(name), m == current and ' aria-current="page"' or "", esc(m.tile))
   end
+  for _, m in ipairs(modules) do tile(m, "is-core") end
+  out[#out + 1] = '<span class="trk-gap" aria-hidden="true"></span>'
+  for _, m in ipairs(extensions) do tile(m, "is-ext") end
+  out[#out + 1] = string.format('<a class="is-cap" href="%scapstone/index.html" title="The capstone project"%s>Capstone</a>',
+    root, current == "capstone" and ' aria-current="page"' or "")
   return table.concat(out) .. "</div></div></nav>"
 end
 
-local function part_tabs(info, label)
-  local out = {string.format('<nav class="trk-tabs" aria-label="Parts of this module"><a class="trk-up" href="%slessons/%s.html">%s</a><span>',
-    root, info.stem, esc(label))}
-  local page = here:gsub("%.qmd$", ".html")
-  for _, part in ipairs(info.parts) do
-    local name = part.name:gsub(" guide$", "")
-    out[#out + 1] = string.format('<a href="%s%s"%s>%s</a>', root, part.href,
-      part.href == page and ' aria-current="page"' or "", esc(name))
-  end
-  return table.concat(out) .. "</span></nav>"
+-- The tabs of one module: Overview, then its parts in the page's order.
+local function tabs_of(m)
+  local list = {{name = "Overview", href = "lessons/" .. m.stem .. ".html"}}
+  for _, part in ipairs(overview(m.stem).parts) do list[#list + 1] = {name = part.name, href = part.href} end
+  return list
 end
 
--- ---- Section and exercise tracks -----------------------------------------
+local function part_tabs(label, up, list)
+  local out = {string.format('<nav class="trk-tabs" aria-label="Parts of %s"><a class="trk-up" href="%s">%s</a><div class="trk-scroll"><span>',
+    esc(label), up, esc(label))}
+  for _, t in ipairs(list) do
+    out[#out + 1] = string.format('<a href="%s%s"%s>%s</a>', root, t.href, t.href == page and ' aria-current="page"' or "", esc(t.name))
+  end
+  return table.concat(out) .. "</span></div></nav>"
+end
+
+local function current_name(list)
+  for _, t in ipairs(list) do if t.href == page then return t.name end end
+end
+
+-- ---- Sections of long pages --------------------------------------------------
 
 local LEVEL = {["level-w"] = "Write", ["level-r"] = "Read", ["level-a"] = "Aware"}
 
@@ -109,61 +160,109 @@ local function level_of(block)
   return found
 end
 
-local function count_words(block)
-  local n = 0
-  pandoc.walk_block(block, {Str = function() n = n + 1 end, Code = function() n = n + 1 end})
-  return n
+local function exercise_kind(block)
+  if not (block and block.t == "Para") then return nil end
+  local first = block.content[1]
+  if first and first.t == "Strong" and str(first) == "Core" then return "Core" end
+  if first and first.t == "Emph" and str(first):match("^%a+ ·") then return "Extra" end
+  return nil
 end
 
 local function sections(doc, classify)
-  local out, current = {}, nil
+  local out = {}
   for i, block in ipairs(doc.blocks) do
-    if block.t == "Header" and block.level == 2 then
+    if block.t == "Header" and block.level == 2 and block.identifier ~= "" then
       local kind = classify(doc.blocks[i + 1])
-      current = kind and {id = block.identifier, name = str(block), kind = kind, words = 0} or nil
-      if current then out[#out + 1] = current end
-    elseif current then
-      current.words = current.words + count_words(block)
+      if kind then out[#out + 1] = {id = block.identifier, name = str(block), kind = kind ~= true and kind or nil} end
     end
   end
   return out
 end
 
-local function guide_track(doc)
-  local list = sections(doc, level_of)
-  if #list == 0 then return nil end
-  local out = {'<nav class="trk-sections" aria-label="Sections of this guide" data-track="sections"><div class="trk-scroll"><div class="trk-line">'}
-  for i, s in ipairs(list) do
-    out[#out + 1] = string.format('<a class="is-%s" style="flex-grow:%d" href="#%s" data-name="%d. %s" data-note="%s" aria-label="%d. %s, %s">%d</a>',
-      s.kind:lower(), math.max(s.words, 60), s.id, i, esc(s.name), s.kind, i, esc(s.name), s.kind, i)
+-- The compact bar under the header. It stays on screen while reading: the
+-- module tile and the part name, then on long pages "Section 3 of 18: name",
+-- a progress line and a Sections menu (for screens without "On this page").
+local function compact(m_tile, up, part, doc, practice, overview_page)
+  local list, noun, track
+  if overview_page then
+    list = {}
+  elseif practice then
+    list, noun, track = sections(doc, exercise_kind), "Exercise", "exercises"
+  elseif here:match("/concepts%.qmd$") then
+    list, noun, track = sections(doc, level_of), "Section", "sections"
+  else
+    list, noun, track = sections(doc, function() return true end), "Section", "sections"
+    if #list < 4 then list = {} end
   end
-  out[#out + 1] = '</div></div><p class="trk-note"><span data-here></span><span class="trk-key">Tall: write it yourself. Short: read it. Outlined: know it exists.</span></p></nav>'
-  return table.concat(out)
-end
-
-local function exercise_kind(block)
-  if not (block and block.t == "Para") then return nil end
-  local first = block.content[1]
-  if first and first.t == "Strong" and str(first) == "Core" then return "core" end
-  if first and first.t == "Emph" and str(first):match("^%a+ ·") then return "extra" end
-  return nil
-end
-
-local function exercise_track(doc)
-  local list = sections(doc, exercise_kind)
-  if #list == 0 then return nil end
-  local core = 0
-  local out = {'<nav class="trk-sections trk-exercises" aria-label="Exercises on this page" data-track="exercises"><div class="trk-scroll"><div class="trk-line">'}
-  for i, s in ipairs(list) do
-    if s.kind == "core" then core = core + 1 end
-    out[#out + 1] = string.format('<a class="is-%s" href="#%s" data-name="%d. %s" data-note="%s" aria-label="%d. %s, %s">%d</a>',
-      s.kind, s.id, i, esc(s.name), s.kind, i, esc(s.name), s.kind, i)
+  local out = {string.format('<div class="trk-compact%s"><div class="trk-compact-line"><a class="trk-tile" href="%s" title="Overview of the module">%s</a><a class="trk-part" href="#">%s</a>',
+    #list > 0 and " has-sections" or "", up, esc(m_tile), esc(part))}
+  if #list > 0 then
+    local core = 0
+    for _, s in ipairs(list) do if s.kind == "Core" then core = core + 1 end end
+    local count = #list .. " " .. noun:lower() .. "s" .. (core > 0 and (", " .. core .. " of them core") or "")
+    out[#out + 1] = string.format('<span class="trk-here" data-noun="%s" data-count="%d" data-track="%s" aria-live="polite">%s</span>',
+      noun, #list, track, esc(count))
+    out[#out + 1] = string.format('<details class="trk-menu"><summary>%ss</summary><ol>', noun)
+    for _, s in ipairs(list) do
+      local tag = s.kind and string.format(' <span class="trk-tag is-%s">%s</span>', s.kind:lower(), s.kind) or ""
+      out[#out + 1] = string.format('<li><a href="#%s"%s>%s</a>%s</li>', s.id,
+        s.kind and (' data-kind="' .. s.kind:lower() .. '"') or "", esc(s.name), tag)
+    end
+    out[#out + 1] = "</ol></details>"
   end
-  out[#out + 1] = string.format('</div></div><p class="trk-note"><span data-here></span><span class="trk-key">Tall: core (%d). Short: extra. Filled: solved in this browser.</span></p></nav>', core)
-  return table.concat(out)
+  out[#out + 1] = "</div>"
+  if #list > 0 then out[#out + 1] = '<div class="trk-bar" aria-hidden="true"><i></i></div>' end
+  return table.concat(out) .. "</div>"
 end
 
--- ---- Module page: the week -----------------------------------------------
+-- ---- Previous and next -------------------------------------------------------
+
+-- The reading order of a module: Overview and its parts, without the slides,
+-- which are a reveal.js page with no links of their own.
+local function chain_of(m)
+  local out = {}
+  for _, t in ipairs(tabs_of(m)) do if t.name ~= "Slides" then out[#out + 1] = t end end
+  return out
+end
+
+local function pager(prev, next)
+  if not prev and not next then return nil end
+  local function link(t, rel, word)
+    if not t then return "<span></span>" end
+    return string.format('<a class="trk-%s" href="%s%s" rel="%s"><span class="trk-dir">%s</span> <span class="trk-target">%s</span></a>',
+      rel, root, t.href, rel, word, esc(t.name))
+  end
+  return html('<nav class="trk-pager" aria-label="Previous and next page">' .. link(prev, "prev", "Previous") ..
+    link(next, "next", "Next") .. "</nav>")
+end
+
+local function module_pager(m)
+  local modules = course()
+  local chain = chain_of(m)
+  local at
+  for i, t in ipairs(chain) do if t.href == page then at = i end end
+  if not at then return nil end
+  local prev, next = chain[at - 1], chain[at + 1]
+  if not m.extension then
+    if at == 1 then
+      local before = modules[m.n - 1]
+      if before then
+        local last = chain_of(before)
+        prev = {href = last[#last].href, name = before.label .. " · " .. last[#last].name}
+      else
+        prev = {href = "start-here.html", name = "Start here"}
+      end
+    end
+    if at == #chain then
+      local after = modules[m.n + 1]
+      next = after and {href = "lessons/" .. after.stem .. ".html", name = full_name(after)}
+        or {href = "capstone/index.html", name = "The capstone project"}
+    end
+  end
+  return pager(prev, next)
+end
+
+-- ---- Module overview: the week and the parts ---------------------------------
 
 local function clock(minutes)
   if minutes < 60 then return minutes .. " min" end
@@ -171,27 +270,45 @@ local function clock(minutes)
   return rest == 0 and hours .. " h" or hours .. " h " .. rest .. " min"
 end
 
-local function week_track(m, card)
-  local blocks = {{kind = "concepts", minutes = 60, first = true}}
-  for _, b in ipairs(m.class) do blocks[#blocks + 1] = b end
-  for _, b in ipairs(m.after) do blocks[#blocks + 1] = b end
-  local out = {'<div class="trk-week" data-track="week"><div class="trk-scroll"><div class="trk-wide">',
+local WHEN = {before = "Before class", ["in"] = "In class", after = "After class"}
+
+local function week_track(m, href_of)
+  local blocks = {{kind = "concepts", minutes = 60, when = "before"}}
+  for _, b in ipairs(m.class) do blocks[#blocks + 1] = {kind = b.kind, minutes = b.minutes, when = "in"} end
+  for _, b in ipairs(m.after) do blocks[#blocks + 1] = {kind = b.kind, minutes = b.minutes, when = "after"} end
+  local out = {'<div class="trk-week"><div class="trk-scroll"><div class="trk-wide">',
     '<div class="trk-when"><span style="flex-grow:60"><b>Before class</b> 1 h</span><span style="flex-grow:90"><b>In class</b> 1.5 h</span><span style="flex-grow:120"><b>After class</b> 2 h at most</span></div><div class="trk-line">'}
   for _, b in ipairs(blocks) do
     if b.kind ~= "setup" and b.kind ~= "talk" then
-      assert(card[KIND[b.kind]], "course.yml: " .. m.stem .. ".qmd has no part called " .. KIND[b.kind])
-      out[#out + 1] = string.format('<a style="flex-grow:%d" href="#trk-part-%d"%s><b>%s</b><span>%s</span></a>',
-        b.minutes, card[KIND[b.kind]], b.first and ' aria-current="true"' or "", KIND[b.kind], clock(b.minutes))
+      local href = assert(href_of[KIND[b.kind]], "course.yml: " .. m.stem .. ".qmd has no part called " .. KIND[b.kind])
+      out[#out + 1] = string.format('<a style="flex-grow:%d" href="%s%s" aria-label="%s, %s, %s"><b>%s</b><span>%s</span></a>',
+        b.minutes, root, href, KIND[b.kind], WHEN[b.when]:lower(), clock(b.minutes), KIND[b.kind], clock(b.minutes))
     else
       out[#out + 1] = string.format('<i style="flex-grow:%d" title="%s, %d min"></i>', b.minutes, KIND[b.kind], b.minutes)
     end
   end
-  out[#out + 1] = '</div><svg class="trk-zoom" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,4 220,4 1000,40 0,40"/></svg></div></div></div>'
+  out[#out + 1] = "</div></div></div></div>"
   return table.concat(out)
 end
 
--- Put the parts of the module, with their week, before the lesson context and
--- turn the cards into one panel. The cards stay in the page as they were.
+-- Which group of the part list a card belongs to, from its first [tag]{.part-tag}.
+local GROUPS = {"Before class", "In class", "After class", "Self-study", "Optional", "For revision"}
+local function group_of(card)
+  local tag
+  pandoc.walk_block(pandoc.Div(card.content), {Span = function(span)
+    if not tag and span.classes:includes("part-tag") then tag = str(span) end
+  end})
+  tag = tag or ""
+  if tag:match("^Before") then return "Before class" end
+  if tag:match("^In class") then return "In class" end
+  if tag:match("^After") or tag:match("^Starts in class") then return "After class" end
+  if tag:match("^Self") then return "Self-study" end
+  if tag:match("^Optional") then return "Optional" end
+  return "For revision"
+end
+
+-- Turn the numbered cards into one list of parts, grouped by when they are
+-- done, under the week; fold the "Your week" table into "Week plan in detail".
 local function hub(doc, m)
   local at, heading
   for i, block in ipairs(doc.blocks) do
@@ -199,25 +316,39 @@ local function hub(doc, m)
     if block.t == "Header" and block.level == 2 then heading = i end
   end
   if not at then return end
-  local cards, n, card_of = doc.blocks[at], 0, {}
-  cards.classes:insert("trk-parts")
+  local cards, href_of, groups = doc.blocks[at], {}, {}
+  for _, part in ipairs(overview(m.stem).parts) do href_of[part.name] = part.href end
   for _, card in ipairs(cards.content) do
     if card.t == "Div" then
-      n = n + 1
-      card.identifier = "trk-part-" .. n
-      local name = str(card.content[1]):gsub("^%d+ · ", "")
-      card_of[name] = n
-      if n == 1 then card.classes:insert("is-on") end
-      local rest = pandoc.List({table.unpack(card.content, 2)})
-      card.content = pandoc.List({card.content[1], pandoc.Div(rest, pandoc.Attr("", {"trk-body"}))})
+      local name = group_of(card)
+      groups[name] = groups[name] or pandoc.List()
+      -- Drop the "1 · " before the title: the list is in order already.
+      local first = card.content[1]
+      if first.t == "Para" or first.t == "Plain" then
+        local inl = first.content[1] and first.content[1].t == "Strong" and first.content[1].content
+        if inl and inl[1] and inl[1].t == "Str" and inl[1].text:match("^%d+$") then
+          for _ = 1, 4 do if inl[1] and inl[1].t ~= "Link" then inl:remove(1) end end
+        end
+      end
+      card.classes:insert("trk-card")
+      groups[name]:insert(card)
     end
   end
+  local list = pandoc.List()
+  for _, name in ipairs(GROUPS) do
+    if groups[name] then
+      list:insert(pandoc.Div({pandoc.Div({pandoc.Plain({pandoc.Str(name)})}, pandoc.Attr("", {"trk-group-name"})),
+        pandoc.Div(groups[name], pandoc.Attr("", {"trk-group-cards"}))}, pandoc.Attr("", {"trk-group"})))
+    end
+  end
+  doc.blocks[at] = pandoc.Div(list, pandoc.Attr("", {"module-parts", "trk-parts"}))
+
   local moved = pandoc.List()
   for i = heading or at, at do moved:insert(doc.blocks[i]) end
   for _ = heading or at, at do doc.blocks:remove(heading or at) end
-  moved:insert(#moved, html(week_track(m, card_of)))
+  if not m.extension then moved:insert(#moved, html(week_track(m, href_of))) end
   -- The opening paragraph starts with the module's question in bold. Show the
-  -- question alone under the title, and the rest of the paragraph after the panel.
+  -- question alone under the title, and the rest of the paragraph after the parts.
   local first = doc.blocks[1]
   assert(first.t == "Para" and first.content[1].t == "Strong", "Track design: " .. m.stem .. ".qmd must open with its question in bold")
   local rest = pandoc.List({table.unpack(first.content, 2)})
@@ -225,6 +356,20 @@ local function hub(doc, m)
   doc.blocks[1] = pandoc.Div({pandoc.Para(first.content[1].content)}, pandoc.Attr("", {"trk-ask"}))
   if #rest > 0 then moved:insert(pandoc.Para(rest)) end
   for i, block in ipairs(moved) do doc.blocks:insert(1 + i, block) end
+
+  -- "Your week" has instructions found nowhere else: keep it, folded.
+  for i, block in ipairs(doc.blocks) do
+    if block.t == "Header" and block.level == 2 and block.identifier == "your-week" then
+      local j = i + 1
+      while doc.blocks[j] and not (doc.blocks[j].t == "Header" and doc.blocks[j].level <= 2) do j = j + 1 end
+      local inner = pandoc.List()
+      for _ = i + 1, j - 1 do inner:insert(table.remove(doc.blocks, i + 1)) end
+      doc.blocks[i] = html('<details class="trk-plan" id="your-week"><summary>Week plan in detail</summary>')
+      for k, b in ipairs(inner) do table.insert(doc.blocks, i + k, b) end
+      table.insert(doc.blocks, i + #inner + 1, html("</details>"))
+      break
+    end
+  end
 end
 
 -- ---- Home page -----------------------------------------------------------
@@ -254,38 +399,26 @@ local function skew_figure()
 end
 
 local function home(doc)
-  local modules, groups = course()
+  local modules, groups, extensions = course()
   local out = {}
   local function add(text, ...) out[#out + 1] = select("#", ...) > 0 and string.format(text, ...) or text end
   add([[<div class="trk-home"><section class="trk-hero"><p class="trk-title">Turn a biological question into an analysis you can rerun</p><div>
 <p>Twelve modules in R, from your first vector to genomic intervals, packages and Shiny. For biology students with little or no programming experience.</p>
 <p class="trk-buttons"><a class="trk-button" href="#start-here">Start here</a> <a class="trk-button is-line" href="exercises/growth-vectors.html">Try R in your browser</a></p></div></section>
-<section class="trk-map" id="course-map" data-track="course" aria-label="Course map"><div class="trk-scroll"><div class="trk-wide">
+<section class="trk-map" id="course-map" aria-label="Course map"><div class="trk-scroll"><div class="trk-wide">
 <div class="trk-row trk-weeks"><span>Week</span>]])
   for i = 1, 12 do add('<span>%d</span>', i) end
   add('<span>Final</span></div><div class="trk-row trk-groups"><span></span>')
   for _, g in ipairs(groups) do add('<span style="grid-column:span %d">%s</span>', tonumber(str(g.span)), esc(str(g.name))) end
   add('</div><div class="trk-row trk-line trk-modules"><b>Modules</b>')
   for _, m in ipairs(modules) do
-    add('<a href="#module-%d"%s><b>%d</b><span>%s</span></a>', m.n, m.n == 1 and ' aria-current="true"' or "", m.n, esc(m.short))
+    add('<a href="lessons/%s.html" aria-label="%s" title="%s"><b>%d</b><span>%s</span></a>',
+      m.stem, esc(full_name(m)), esc(full_name(m) .. ": " .. m.question), m.n, esc(m.short))
   end
-  add('</div><svg class="trk-zoom" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><polygon points="112,4 175,4 1000,40 0,40"/></svg></div></div><div class="trk-panels">')
-  for _, m in ipairs(modules) do
-    local info = overview(m.stem)
-    local p = {}
-    for _, item in ipairs(info.parts) do p[item.name] = item end
-    local function part(name) return string.format('<a href="%s">%s</a>', p[name].href, esc(name)) end
-    local models = p["Mental models"] and part("Mental models") .. ", then the " or ""
-    add('<div class="trk-panel%s" id="module-%d"><div><h2 class="unlisted">Module %d: %s</h2><p class="trk-question">%s</p><p><a class="trk-button" href="lessons/%s.html">Open module %d</a></p></div><dl><dt>Before class</dt><dd>%s, about an hour</dd><dt>In class</dt><dd>%s: %s</dd><dt>After class</dt><dd>%s%s: %s</dd><dt>Any time</dt><dd>%s, %s, %s</dd></dl></div>',
-      m.n == 1 and " is-on" or "", m.n, m.n, esc(info.title), esc(m.question), m.stem, m.n,
-      part("Concepts guide"), part("Case study"), p["Case study"].lead, models, part("Assignment"), p["Assignment"].lead,
-      part("Practice"), part("Summary"), part("Slides"))
-  end
-  add([[</div><div class="trk-scroll"><div class="trk-wide"><div class="trk-row trk-capstone"><b>Capstone</b><span style="grid-column:span 5"></span><a href="capstone/index.html" style="grid-column:span 8" aria-label="The capstone project, weeks 6 to 12 and the final session"><span>Write the spec</span><span></span><span>Agree the scope</span><span></span><span></span><span>Classmate reruns it</span><span></span><span>Defense</span></a></div></div></div>
+  add([[</div><div class="trk-row trk-capstone"><b>Capstone</b><span style="grid-column:span 5"></span><a href="capstone/index.html" style="grid-column:span 8" aria-label="The capstone project, weeks 6 to 12 and the final session"><span>Write the spec</span><span></span><span>Agree the scope</span><span></span><span></span><span>Classmate reruns it</span><span></span><span>Defense</span></a></div></div></div>
 <div class="trk-extra" id="extension-modules-for-self-study"><b>Self-study</b>]])
-  for _, e in ipairs({{"e1-rna-seq", "DESeq2"}, {"e2-phylogenetics", "Phylogenetic trees"}, {"e3-genomic-visualization", "Genome tracks"},
-                      {"e4-git-collaboration", "GitHub collaboration"}, {"e10-single-cell", "Single-cell RNA-seq"}}) do
-    add('<a href="lessons/%s.html">%s</a>', e[1], e[2])
+  for _, e in ipairs(extensions) do
+    add('<a href="lessons/%s.html" aria-label="%s (self-study)"><b>%s</b> %s</a>', e.stem, esc(full_name(e)), e.tile, esc(e.short))
   end
   add([[<span>Planned: targets, purrr, how R works, large data, advanced Shiny</span></div></section>
 <section class="trk-start" id="start-here"><div><h2>Your first steps</h2><p>Plan about 3 hours of your own work each week, plus 20 hours for the capstone.</p>
@@ -319,11 +452,14 @@ local function practice_owner(doc)
   end
 end
 
--- "Module 9" or "Extension E1" from a file stem, and the core module's number.
-local function label_of(stem)
-  local number = tonumber(stem:match("^(%d%d)%-"))
-  if number then return "Module " .. number, number end
-  return "Extension " .. stem:match("^(e%d+)%-"):upper()
+-- Pages under a menu item that are in no sidebar: a breadcrumb to the menu page.
+local MENU = {projects = "Projects", reference = "Reference", setup = "Setup", assessment = "Assessment"}
+
+local function crumbs(doc)
+  local folder, name = here:match("^([%w-]+)/([%w-]+)%.qmd$")
+  if not folder or not MENU[folder] or name == "index" then return nil end
+  return html(string.format('<nav class="trk-crumbs" aria-label="Breadcrumb" data-menu="%s/index.html"><a href="%s%s/index.html">%s</a> <span aria-hidden="true">›</span> <span aria-current="page">%s</span></nav>',
+    folder, root, folder, MENU[folder], esc(str(doc.meta.title or name))))
 end
 
 function Pandoc(doc)
@@ -337,24 +473,32 @@ function Pandoc(doc)
 
   if here == "index.qmd" then home(doc) return doc end
 
-  local above = {}
   local stem = here:match("^lessons/([^/]+)%.qmd$")
   local folder = here:match("^lessons/([^/]+)/[^/]+%.qmd$")
-  local owner = folder or practice_owner(doc)
+  local practice = not folder and practice_owner(doc)
+  local m = module_of(stem or folder or practice or "")
+  local above, below
 
-  if stem and stem:match("^%d%d%-") then
-    local modules = course()
-    local _, number = label_of(stem)
-    above[1] = module_strip(modules, number)
-    assert(modules[number] and modules[number].stem == stem, "course.yml: module " .. number .. " is not " .. stem)
-    hub(doc, modules[number])
-  elseif owner then
-    local info = overview(owner)
-    above[1] = part_tabs(info, label_of(owner) .. ": " .. info.title)
-    above[2] = folder and here:match("/concepts%.qmd$") and guide_track(doc) or (not folder and exercise_track(doc)) or nil
+  if m then
+    local list = tabs_of(m)
+    local name = full_name(m)
+    above = module_strip(m) .. part_tabs(name, hub_href(m), list) ..
+      compact(m.tile, hub_href(m), current_name(list) or "Overview", doc, practice, stem ~= nil)
+    if stem then
+      hub(doc, m)
+      doc.meta.title = pandoc.Inlines(name)
+    end
+    below = module_pager(m)
+  elseif here == "capstone/index.qmd" or here == "projects/capstones.qmd" then
+    above = module_strip("capstone") .. part_tabs("Capstone", root .. "capstone/index.html", CAPSTONE) ..
+      compact("Capstone", root .. "capstone/index.html", current_name(CAPSTONE), doc, false)
+    local first = here == "capstone/index.qmd"
+    below = pager(not first and CAPSTONE[1] or nil, first and CAPSTONE[2] or nil)
+  else
+    local crumb = crumbs(doc)
+    if crumb then doc.blocks:insert(1, crumb) end
   end
-  if #above > 0 then
-    doc.blocks:insert(1, html('<div class="trk-above">' .. table.concat(above) .. "</div>"))
-  end
+  if above then doc.blocks:insert(1, html('<div class="trk-above">' .. above .. "</div>")) end
+  if below then doc.blocks:insert(below) end
   return doc
 end

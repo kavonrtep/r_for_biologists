@@ -97,8 +97,6 @@ div.sourceCode, pre.sourceCode { background: var(--trk-band) !important; border:
 }
 .trk-line > a:hover { background: var(--trk-ink); color: #fff; }
 .trk-line > a[aria-current] { background: var(--trk-here); color: #fff; }
-.trk-zoom { display: block; width: 100%; height: 40px; margin-bottom: -1px; }
-.trk-zoom polygon { fill: #fff; }
 .trk-button {
   display: inline-block; padding: 0.6rem 1.2rem; border: 2px solid var(--trk-ink); border-radius: 3px;
   background: var(--trk-ink); color: #fff !important; font-weight: 600; line-height: 1.4; text-decoration: none !important;
@@ -106,42 +104,82 @@ div.sourceCode, pre.sourceCode { background: var(--trk-band) !important; border:
 .trk-button.is-line { background: none; color: var(--trk-ink) !important; }
 .trk-button:hover { background: var(--trk-here); border-color: var(--trk-here); color: #fff !important; }
 
-/* ---- Navigation above the title ----------------------------------------- */
+/* ---- The shared header: module strip, part tabs, compact bar ----------- */
 .trk-above { --trk-top: 0px; display: contents; }
-.trk-strip, .trk-sections, .trk-tabs { padding-inline: max(var(--trk-pad), calc((100% - 82rem) / 2 + var(--trk-pad))); }
-.trk-strip, .trk-sections { background: var(--trk-band); padding-block: 14px; }
-.trk-strip .trk-line, .trk-sections .trk-line { min-width: 40rem; }
-.trk-strip .trk-line > a, .trk-sections .trk-line > a {
-  font-family: var(--trk-display); font-weight: 800; font-size: 1.5rem; line-height: 44px;
+.trk-strip, .trk-tabs, .trk-compact { padding-inline: max(var(--trk-pad), calc((100% - 82rem) / 2 + var(--trk-pad))); }
+.trk-strip { background: var(--trk-band); padding-block: 12px; }
+.trk-strip .trk-line { min-width: 48rem; }
+.trk-strip .trk-line > a {
+  font-family: var(--trk-display); font-weight: 800; font-size: 1.4rem; line-height: 40px;
 }
+.trk-strip .trk-line > a.is-ext { flex-grow: 0.9; background: #fff; color: var(--trk-blue); box-shadow: inset 0 0 0 2px var(--trk-blue); }
+.trk-strip .trk-line > a.is-cap { flex-grow: 2.2; background: var(--trk-ink); font-size: 1.15rem; letter-spacing: 0.02em; }
+.trk-strip .trk-line > a.is-ext:hover, .trk-strip .trk-line > a.is-cap:hover { background: var(--trk-ink); color: #fff; }
+.trk-strip .trk-line > a[aria-current], .trk-strip .trk-line > a.is-ext[aria-current] { background: var(--trk-here); color: #fff; box-shadow: inset 0 -5px 0 var(--trk-ink); }
+.trk-gap { flex: 0 0 18px; align-self: stretch; background: var(--trk-band); position: relative; }
 .trk-tabs {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem;
-  padding-block: 6px; line-height: 44px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2rem; padding-block: 6px; line-height: 44px;
+  border-bottom: 1px solid var(--sage-2);
 }
-.trk-tabs > span { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
-.trk-tabs > span a { color: var(--trk-ink); text-decoration: none; }
-.trk-tabs > span a:hover { color: var(--trk-here); }
-.trk-tabs > span a[aria-current] { color: var(--trk-here); font-weight: 700; }
-.trk-sections { padding-bottom: 10px; }
-.trk-sections .trk-line { height: 60px; }
-.trk-sections .trk-line > a { box-sizing: border-box; height: 40px; line-height: 40px; }
-.trk-sections .trk-line > a.is-write, .trk-sections .trk-line > a.is-core { height: 58px; line-height: 58px; }
-.trk-sections .trk-line > a.is-aware:not([aria-current]):not(:hover),
-.trk-exercises .trk-line > a:not(.is-solved):not([aria-current]):not(:hover) {
-  background: #fff; color: var(--trk-blue); box-shadow: inset 0 0 0 2px var(--trk-blue);
+.trk-tabs .trk-up { font-weight: 700; color: var(--trk-ink); }
+.trk-tabs .trk-scroll { padding: 0; min-width: 0; flex: 1 1 auto; max-width: 100%; }
+.trk-tabs > div > span { display: flex; gap: 0 1.4rem; }
+.trk-tabs > div > span a { color: var(--trk-ink); text-decoration: none; white-space: nowrap; }
+.trk-tabs > div > span a:hover { color: var(--trk-here); }
+.trk-tabs > div > span a[aria-current] { color: var(--trk-here); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.trk-compact { position: sticky; top: var(--trk-top); z-index: 1010; background: #fff; border-bottom: 1px solid var(--sage-2); }
+.trk-compact-line { display: flex; align-items: center; gap: 0.4rem 0.9rem; min-height: 44px; font-size: 1rem; }
+.trk-compact .trk-tile {
+  flex: none; min-width: 2.2rem; padding: 0 0.45rem; border-radius: 3px; background: var(--trk-here); color: #fff; text-align: center;
+  font-family: var(--trk-display); font-weight: 800; font-size: 1.3rem; line-height: 32px; text-decoration: none;
 }
-.trk-exercises .trk-line > a.is-solved[aria-current] { box-shadow: inset 0 -6px 0 var(--trk-blue); }
-.trk-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; margin: 4px 0 0; font-size: 1rem; }
-.trk-key { color: var(--trk-soft); }
-@media (min-width: 992px) and (min-height: 600px) {
-  .trk-sections { position: sticky; top: var(--trk-top); z-index: 1010; }
-  body:has(.trk-sections) section[id] { scroll-margin-top: 150px; }
+.trk-compact .trk-part { flex: none; font-weight: 700; color: var(--trk-ink); text-decoration: none; }
+.trk-compact .trk-part::after { content: "›"; margin-left: 0.9rem; color: var(--trk-soft); font-weight: 400; }
+.trk-compact:not(.has-sections) .trk-part::after { content: none; }
+.trk-here { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--trk-ink); }
+.trk-bar { height: 4px; margin: 0 0 -1px; background: var(--trk-band); }
+.trk-bar i { display: block; width: 0; height: 100%; background: var(--trk-here); transition: width 0.15s; }
+/* With the script, the tile and part name appear only once the tabs have scrolled away;
+   a page without sections shows the bar only then. */
+.trk-js .trk-compact:not(.is-stuck) .trk-tile, .trk-js .trk-compact:not(.is-stuck) .trk-part { display: none; }
+.trk-js .trk-compact:not(.has-sections):not(.is-stuck) { visibility: hidden; height: 0; border: 0; overflow: hidden; }
+.trk-menu { position: relative; flex: none; }
+.trk-menu summary { cursor: pointer; padding: 0 0.6rem; border: 1.5px solid var(--trk-blue); border-radius: 3px; color: var(--trk-blue); line-height: 30px; }
+.trk-menu ol {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 1020; width: min(26rem, 90vw); max-height: 70vh; overflow-y: auto;
+  margin: 0; padding: 0.6rem 0.8rem 0.6rem 2.4rem; background: #fff; border: 1px solid var(--trk-rule); border-radius: 3px; box-shadow: 0 8px 24px rgb(23 31 61 / 0.15);
 }
+.trk-menu li { padding: 0.2rem 0; line-height: 1.35; }
+.trk-menu a { color: var(--trk-ink); }
+.trk-menu a[aria-current] { color: var(--trk-here); font-weight: 700; }
+@media (min-width: 992px) { .trk-menu { display: none; } }
+/* Labels in the Sections menu and in "On this page": text, not colour alone. */
+.trk-tag { display: inline-block; margin-left: 0.35em; padding: 0 0.3em; border-radius: 3px; font-size: 0.78em; line-height: 1.35; vertical-align: 0.05em; }
+.trk-tag.is-write, .trk-tag.is-core { background: var(--trk-blue); color: #fff; }
+.trk-tag.is-read { background: #cfd6ef; color: var(--trk-ink); }
+.trk-tag.is-aware, .trk-tag.is-extra { color: var(--trk-blue); box-shadow: inset 0 0 0 1px var(--trk-blue); }
+.trk-solved { margin-left: 0.35em; font-size: 0.78em; font-weight: 700; color: var(--trk-ink); }
+.trk-solved::before { content: "✓ "; color: var(--trk-here); }
+#TOC .trk-tag { font-size: 0.72em; }
+body:has(.trk-compact) section[id] { scroll-margin-top: 130px; }
+
+/* ---- Previous and next ------------------------------------------------- */
+.trk-pager { display: flex; justify-content: space-between; gap: 1rem; margin: 4rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--sage-2); }
+.trk-pager a { display: block; max-width: 48%; text-decoration: none; color: var(--trk-ink); }
+.trk-pager .trk-next { margin-left: auto; text-align: right; }
+.trk-pager .trk-dir { display: block; font-size: 0.95rem; color: var(--trk-soft); }
+.trk-pager .trk-prev .trk-dir::before { content: "← "; }
+.trk-pager .trk-next .trk-dir::after { content: " →"; }
+.trk-pager .trk-target { font-weight: 700; color: var(--trk-blue); text-decoration: underline; }
+.trk-pager a:hover .trk-target { color: var(--trk-here); }
+body:has(.trk-pager) nav.page-navigation { display: none; }
+/* The header replaces the breadcrumb on module pages. */
+body:has(.trk-tabs) .quarto-page-breadcrumbs { display: none !important; }
+.trk-crumbs { margin: 1.5rem 0 -0.5rem; font-size: 1rem; color: var(--trk-soft); }
 
 /* ---- Module page --------------------------------------------------------- */
-.trk-week, .trk-map { background: var(--trk-band); box-shadow: 0 0 0 100vmax var(--trk-band); clip-path: inset(0 -100vmax); }
-.trk-week { padding-top: 28px; }
-.trk-week .trk-scroll { padding-bottom: 0; }
+.trk-week { background: var(--trk-band); box-shadow: 0 0 0 100vmax var(--trk-band); clip-path: inset(0 -100vmax); padding: 28px 0 32px; }
+.trk-week .trk-scroll { overflow-y: hidden; padding-bottom: 0; }
 .trk-when { display: flex; gap: 4px; margin-bottom: 10px; }
 .trk-when span { flex: 1 1 0; }
 .trk-when b { font-size: 1.2rem; }
@@ -152,33 +190,37 @@ div.sourceCode, pre.sourceCode { background: var(--trk-band) !important; border:
 .trk-week .trk-line > a b { font-size: 0.93rem; }
 .trk-week .trk-line > a span { font-size: 0.92rem; margin-top: 4px; }
 .trk-week .trk-line > i { position: relative; flex: 1 1 0; height: 30px; border-radius: 3px; background: #8a95cf; }
-main .trk-parts {
-  position: relative; margin: 0; padding: 24px clamp(16px, 2.5vw, 32px) 32px; gap: 0 3rem; background: #fff;
-  box-shadow: 0 0 0 100vmax var(--trk-band), inset 0 0 0 100vmax #fff;
-  clip-path: inset(0 -100vmax -40px); margin-bottom: 72px;
+main .trk-parts { display: block; margin: 2rem 0 3rem; padding: 0; background: none; }
+/* course.css draws the old cards: undo its boxes and icons for the groups. */
+.module-parts.trk-parts > div.trk-group { display: grid; background: none; border-radius: 0; padding: 1.2rem 0; }
+.module-parts.trk-parts > div.trk-group > div { padding: 0; background: none !important; min-height: 0; }
+.trk-parts .trk-card > p:first-child::before { content: none !important; display: none !important; }
+.trk-group { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; padding: 1.2rem 0; border-top: 1px solid var(--sage-2); }
+.trk-group-name { font-weight: 700; color: var(--trk-soft); padding-top: 0.2rem; }
+.trk-group-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem 2.5rem; }
+.module-parts .trk-card { background: none; border-radius: 0; padding: 0; }
+.module-parts .trk-card > p:first-child {
+  margin: 0; padding: 0; background: none !important; font-family: inherit; font-size: 1.25rem; font-weight: 700;
 }
-.module-parts > div { background: none; border-radius: 0; padding: 0.8rem 0; }
-.module-parts > div > p:first-child {
-  margin: 0; padding: 0; background: none !important; font-family: inherit; font-size: 1.15rem; font-weight: 400;
-}
-.module-parts strong a { color: var(--trk-blue); text-decoration: underline; }
+.module-parts .trk-card > p:first-child a { color: var(--trk-blue); text-decoration: underline; }
 .module-parts .part-tag { background: none; border: 0; padding: 0; font-size: 1rem; color: var(--trk-soft); }
 .module-parts .part-tag + .part-tag::before { content: ", "; margin-left: -0.35em; }
-.module-parts .part-lead { font-family: var(--trk-display); font-size: 1.6rem; line-height: 1.1; font-weight: 700; margin: 0.3rem 0 0.8rem; text-wrap: balance; }
-.trk-parts .part-lead { font-size: 2.2rem; line-height: 1.05; }
-.module-parts ul, .module-parts .part-foot { font-size: 1.05rem; color: inherit; }
-@media (min-width: 768px) {
-  .trk-js main .trk-parts { grid-template-columns: 13rem minmax(0, 1fr); grid-template-rows: repeat(9, auto) 1fr; }
-  .trk-js .trk-parts > div { display: contents; }
-  .trk-js .trk-parts > div > p:first-child { grid-column: 1; align-self: start; padding: 0.45rem 0; }
-  .trk-js .trk-parts > div.is-on > p:first-child { color: var(--trk-here); font-weight: 700; }
-  .trk-js .trk-parts > div.is-on > p:first-child a { color: var(--trk-here); }
-  .trk-js .trk-parts .trk-body { display: none; grid-column: 2; grid-row: 1 / -1; min-height: 17rem; }
-  .trk-js .trk-parts > .is-on .trk-body { display: block; }
-}
-@media (max-width: 767.98px) { main .trk-parts { grid-template-columns: 1fr; } }
+.module-parts .part-lead { display: block; font-size: 1.05rem; line-height: 1.4; margin: 0.3rem 0 0.4rem; }
+.module-parts ul { margin-bottom: 0.3rem; padding-left: 1.2rem; }
+.module-parts ul, .module-parts .part-foot { font-size: 0.98rem; color: inherit; }
+.module-parts .part-lead code { padding: 0; background: none; font-size: 0.9em; }
+@media (max-width: 767.98px) { .trk-group { grid-template-columns: 1fr; gap: 0.6rem; } }
+.trk-plan { margin: 3rem 0 1rem; }
+.trk-plan > summary { cursor: pointer; font-family: var(--trk-display); font-weight: 800; font-size: 2.1rem; line-height: 1.1; color: var(--trk-ink); }
+.trk-plan[open] > summary { margin-bottom: 1rem; }
+/* "In Positron" and similar labels at the start of a paragraph. */
+main p > .part-tag:first-child { font-weight: 700; color: var(--trk-ink); background: none; border: 0; padding: 0; }
+main p > .part-tag:first-child::after { content: ":"; }
+.module-parts p > .part-tag:first-child { font-weight: 400; color: var(--trk-soft); }
+.module-parts p > .part-tag:first-child::after { content: none; }
 
 /* ---- Home page ------------------------------------------------------------ */
+.trk-map { background: var(--trk-band); box-shadow: 0 0 0 100vmax var(--trk-band); clip-path: inset(0 -100vmax); }
 .trk-home section { padding: 0; }
 .trk-hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 4rem; margin: 2.5rem 0 3.2rem; }
 .trk-title {
@@ -199,17 +241,6 @@ main .trk-parts {
 .trk-modules > a { height: 78px; margin: 0 3px; padding-top: 9px; }
 .trk-modules > a b { display: block; font-family: var(--trk-display); font-weight: 800; font-size: 2.2rem; line-height: 34px; }
 .trk-modules > a span { display: block; font-size: 0.9rem; line-height: 20px; }
-.trk-panel { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin-bottom: 1rem; padding: 28px clamp(16px, 2.5vw, 32px) 32px; background: #fff; }
-.trk-js .trk-panels { min-height: 18rem; background: #fff; margin-top: -4px; }
-.trk-js .trk-panel { display: none; margin: 0; }
-.trk-js .trk-panel.is-on { display: flex; }
-.trk-panel > div { flex: 3 1 min(100%, 28rem); min-width: 0; }
-.trk-panel h2 { margin: 0 0 0.6rem; font-family: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.4; color: var(--trk-here); }
-.trk-question { font-family: var(--trk-display); font-weight: 700; font-size: 2.3rem; line-height: 1.04; text-wrap: balance; }
-.trk-panel p:last-child { margin: 0; }
-.trk-panel dl { flex: 2 1 min(100%, 21rem); min-width: 0; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 1.2rem; align-content: start; }
-.trk-panel dt { font-weight: 400; color: var(--trk-soft); }
-.trk-panel dd { margin: 0; }
 .trk-capstone { margin-top: 1.5rem; }
 .trk-capstone > a {
   display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: center; min-height: 50px; margin: 0 3px;
@@ -218,6 +249,7 @@ main .trk-parts {
 .trk-capstone > a:hover { background: var(--trk-here); color: #fff; }
 .trk-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.2rem; }
 .trk-extra b { flex: 0 0 10.6%; min-width: 6rem; }
+.trk-extra a b { margin-right: 0.3em; }
 .trk-extra a { padding: 0.25rem 0.75rem; border: 2px solid var(--trk-blue); border-radius: 3px; text-decoration: none; }
 .trk-extra span { flex: 1 0 100%; color: var(--trk-soft); }
 @media (min-width: 992px) { .trk-extra span { padding-left: calc(10.6% + 0.5rem); } }
@@ -242,17 +274,16 @@ body:has(.trk-home) main > section > h2 { margin-top: 4.5rem; }
 /* Home and module pages use the full width. The tracks replace the sidebar on
    module pages; other pages keep it, and small screens keep Quarto's menu. */
 body:has(.trk-home) #title-block-header, body:has(.trk-home) #quarto-margin-sidebar,
-body:has(.trk-strip) #quarto-margin-sidebar { display: none !important; }
-body:has(.trk-home) main.content, body:has(.trk-strip) main.content {
+body:has(.trk-parts) #quarto-margin-sidebar { display: none !important; }
+body:has(.trk-home) main.content, body:has(.trk-parts) main.content {
   grid-column: screen-start / screen-end !important; width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: var(--trk-pad);
 }
-body:has(.trk-strip) main > p, body:has(.trk-strip) main > section > p, body:has(.trk-home) main > section > p { max-width: 80ch; }
+body:has(.trk-parts) main > p, body:has(.trk-parts) main > section > p, body:has(.trk-home) main > section > p { max-width: 80ch; }
 .trk-ask p { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.35; max-width: 34em; margin: 0.75rem 0 2.5rem; text-wrap: balance; }
-.module-parts .part-lead code { padding: 0; background: none; font-size: 0.8em; }
 /* The description repeats the learning objectives further down the page. */
-body:has(.trk-strip) #title-block-header .description { display: none; }
+body:has(.trk-parts) #title-block-header .description { display: none; }
 @media (min-width: 992px) {
-  body:has(.trk-strip) #quarto-sidebar, body:has(.trk-tabs) #quarto-sidebar { display: none !important; }
+  body:has(.trk-tabs) #quarto-sidebar { display: none !important; }
 }
 
 /* ---- Small screens ---------------------------------------------------------- */
@@ -272,11 +303,16 @@ main table { overflow-wrap: break-word; }
   main h2 { font-size: 2.1rem; }
   #title-block-header .title { font-size: 2.6rem; }
   .trk-title { font-size: 2.9rem; }
-  .trk-question, .trk-parts .part-lead { font-size: 1.9rem; }
-  .trk-tabs > span { gap: 0 1.1rem; }
+  .trk-tabs > div > span { gap: 0 1.1rem; }
+  .trk-tabs { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 0; line-height: 38px; }
+  .trk-tabs .trk-up { line-height: 1.3; padding-top: 6px; }
 }
 
 @media print {
-  .trk-above, .trk-week, .trk-map .trk-scroll { display: none; }
-  .trk-js .trk-parts > div, .trk-js .trk-parts .trk-body, .trk-js .trk-panel { display: block; }
+  .trk-above, .trk-week, .trk-map .trk-scroll, .trk-pager { display: none; }
+}
+
+/* "On this page" stays below the compact bar. */
+@media (min-width: 992px) {
+  body:has(.trk-compact.has-sections) #quarto-margin-sidebar { top: calc(var(--trk-top) + 64px) !important; max-height: calc(100vh - var(--trk-top) - 64px) !important; }
 }

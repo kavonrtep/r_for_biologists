@@ -1,6 +1,6 @@
-// The "Track" design: panels that open from a track, "you are here" while
-// reading, and solved exercises. Every page still works without this script:
-// the tracks are ordinary links and all panels are shown.
+// The "Track" design: the reading position in the compact bar, and solved
+// exercises. Every page still works without this script: all navigation is
+// ordinary links, and the Sections menu lists the sections with their labels.
 (function () {
   "use strict";
   document.documentElement.classList.add("trk-js");
@@ -11,89 +11,66 @@
   var columns = document.getElementById("quarto-content");
   if (above && columns) columns.parentNode.insertBefore(above, columns);
 
-  // On a narrow screen, bring the current module into view.
-  var here = document.querySelector('.trk-strip a[aria-current]');
-  if (here) {
+  // On a narrow screen, bring the current module and the current part into view.
+  document.querySelectorAll(".trk-strip a[aria-current], .trk-tabs a[aria-current]").forEach(function (here) {
     var strip = here.closest(".trk-scroll");
-    strip.scrollLeft = here.offsetLeft - strip.clientWidth / 2 + here.offsetWidth / 2;
-  }
-
-  // Course map (home page) and week (module page): a block opens its panel.
-  document.querySelectorAll('[data-track="course"], [data-track="week"]').forEach(function (track) {
-    var links = Array.prototype.slice.call(track.querySelectorAll(".trk-line > a"));
-    var shape = track.querySelector(".trk-zoom polygon");
-    var line = track.querySelector(".trk-line");
-
-    // Quarto rewrites "#x" links to full URLs, so targets are read from link.hash.
-    function zoom(link) {
-      var box = line.getBoundingClientRect(), at = link.getBoundingClientRect();
-      if (!box.width) return;
-      var from = (at.left - box.left) / box.width * 1000, to = (at.right - box.left) / box.width * 1000;
-      shape.setAttribute("points", from + ",4 " + to + ",4 1000,40 0,40");
+    if (strip && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollLeft = here.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + here.offsetWidth / 2;
     }
-    function open(link) {
-      links.forEach(function (other) {
-        if (other === link) other.setAttribute("aria-current", "true");
-        else other.removeAttribute("aria-current");
-      });
-      var panel = document.getElementById(link.hash.slice(1));
-      Array.prototype.forEach.call(panel.parentNode.children, function (other) {
-        other.classList.toggle("is-on", other === panel);
-      });
-      zoom(link);
-    }
-    links.forEach(function (link) {
-      link.addEventListener("click", function (event) {
-        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        open(link);
-      });
-    });
-    var asked = links.find(function (link) { return link.hash === location.hash; });
-    open(asked || links[0]);
-    var refit = function () { zoom(track.querySelector('.trk-line > a[aria-current]')); };
-    window.addEventListener("resize", refit);
-    if (document.fonts) document.fonts.ready.then(refit);
   });
 
-  // Sections of a guide, exercises of a practice page: mark the one on screen.
-  var list = document.querySelector(".trk-sections");
-  if (!list) return;
-  var items = Array.prototype.slice.call(list.querySelectorAll(".trk-line > a")).map(function (link) {
-    return { link: link, section: document.getElementById(link.hash.slice(1)) };
-  }).filter(function (item) { return item.section; });
-  var note = list.querySelector("[data-here]");
-  var header = document.getElementById("quarto-header");
-  var current = null;
-
-  function describe(item) {
-    note.textContent = "";
-    if (!item) return;
-    var name = document.createElement("b");
-    name.textContent = item.link.dataset.name;
-    note.append(name, " (" + item.link.dataset.note + ")");
+  // Pages outside the sidebar: mark their menu item, as Quarto does for its own pages.
+  var crumbs = document.querySelector(".trk-crumbs[data-menu]");
+  if (crumbs) {
+    var target = new URL(crumbs.querySelector("a").getAttribute("href"), location.href).href;
+    document.querySelectorAll("#quarto-header .nav-link").forEach(function (link) {
+      if (link.href === target) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+    });
   }
+
+  var bar = document.querySelector(".trk-compact");
+  if (!bar) return;
+  var header = document.getElementById("quarto-header");
+  var counter = bar.querySelector(".trk-here");
+  var fill = bar.querySelector(".trk-bar i");
+  var menu = bar.querySelector(".trk-menu");
+  // Quarto rewrites "#x" links to full URLs, so targets are read from link.hash.
+  var items = Array.prototype.slice.call(bar.querySelectorAll(".trk-menu a")).map(function (link) {
+    return { link: link, name: link.textContent, section: document.getElementById(link.hash.slice(1)) };
+  }).filter(function (item) { return item.section; });
+  var toc = {};
+  document.querySelectorAll("#TOC a[href]").forEach(function (link) { if (link.hash) toc[link.hash.slice(1)] = link; });
+  var current = null, top = 0;
+
+  // "On this page" gets the labels of the Sections menu: Write/Read/Aware, Core/Extra.
+  items.forEach(function (item) {
+    var tag = item.link.parentNode.querySelector(".trk-tag"), entry = toc[item.section.id];
+    if (tag && entry) entry.appendChild(tag.cloneNode(true));
+  });
+
   function place() {
     // The site header slides away while scrolling down; stay just below it.
     var hidden = header && header.classList.contains("headroom--unpinned");
-    var top = header && !hidden ? header.offsetHeight : 0;
-    list.parentNode.style.setProperty("--trk-top", top + "px");
-    // A section jumped to lands about 90 px below the track once the header has
-    // slid away (scroll-margin-top in track.css), so the reading line sits 120 px below.
-    var line = list.getBoundingClientRect().bottom + 120, found = null;
+    top = header && !hidden ? header.offsetHeight : 0;
+    document.documentElement.style.setProperty("--trk-top", top + "px");
+    bar.classList.toggle("is-stuck", bar.getBoundingClientRect().top <= top + 1 && window.scrollY > 0);
+    if (!items.length) return;
+    // A section counts as being read once its heading is in the upper part of the window.
+    var line = bar.getBoundingClientRect().bottom + Math.min(160, window.innerHeight / 4), found = null;
     items.forEach(function (item) { if (item.section.getBoundingClientRect().top <= line) found = item; });
-    found = found || items[0];
     if (found === current) return;
     current = found;
+    var index = found ? items.indexOf(found) : -1;
     items.forEach(function (item) {
       if (item === found) item.link.setAttribute("aria-current", "location");
       else item.link.removeAttribute("aria-current");
     });
-    describe(found);
-    var scroller = list.querySelector(".trk-scroll");
-    if (scroller.scrollWidth > scroller.clientWidth) {
-      scroller.scrollLeft = found.link.offsetLeft - scroller.clientWidth / 2;
+    if (found) {
+      counter.textContent = counter.dataset.noun + " " + (index + 1) + " of " + items.length + ": " + found.name;
+    } else {
+      counter.textContent = counter.dataset.count + " " + counter.dataset.noun.toLowerCase() + "s";
     }
+    fill.style.width = ((index + 1) / items.length * 100) + "%";
   }
   var waiting = false;
   function schedule() {
@@ -104,21 +81,25 @@
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
   if (header) new MutationObserver(schedule).observe(header, { attributes: true, attributeFilter: ["class"] });
-  items.forEach(function (item) {
-    ["mouseenter", "focus"].forEach(function (type) { item.link.addEventListener(type, function () { describe(item); }); });
-    ["mouseleave", "blur"].forEach(function (type) { item.link.addEventListener(type, function () { describe(current); }); });
-  });
+  // Choosing a section closes the menu.
+  if (menu) menu.addEventListener("click", function (event) { if (event.target.closest("a")) menu.open = false; });
   place();
 
-  // Solved exercises are remembered in this browser only.
-  if (list.dataset.track !== "exercises") return;
+  // Solved exercises are remembered in this browser only, under the same key
+  // as before the redesign, so earlier progress is kept.
+  if (counter && counter.dataset.track !== "exercises") return;
   var key = "track-solved:" + location.pathname.split("/").pop();
   var solved = {};
   try { solved = JSON.parse(localStorage.getItem(key)) || {}; } catch (error) { /* storage is off */ }
   function mark(item) {
-    if (item.link.classList.contains("is-solved")) return;
-    item.link.classList.add("is-solved");
-    item.link.setAttribute("aria-label", item.link.getAttribute("aria-label") + ", solved");
+    [item.link, toc[item.section.id]].forEach(function (link) {
+      if (!link || link.classList.contains("is-solved")) return;
+      link.classList.add("is-solved");
+      var note = document.createElement("span");
+      note.className = "trk-solved";
+      note.textContent = "solved";
+      link.appendChild(note);
+    });
   }
   items.forEach(function (item) { if (solved[item.section.id]) mark(item); });
   new MutationObserver(function () {
@@ -128,5 +109,5 @@
       mark(item);
       try { localStorage.setItem(key, JSON.stringify(solved)); } catch (error) { /* storage is off */ }
     });
-  }).observe(document.querySelector("main"), { childList: true, subtree: true });
+  }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
 })();
