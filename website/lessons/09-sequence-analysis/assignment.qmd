@@ -1,5 +1,5 @@
 ---
-title: "Assignment: design guide RNAs for PDS3"
+title: "Module 9 assignment: design guide RNAs for PDS3"
 subtitle: "Module 9 · Assignment"
 description: "Find every Cas9 site on both strands of a coding sequence, filter the candidates by GC content and by off-targets elsewhere in the genome, use translate() to see which repair errors break the protein, and decide whether your rules would have rejected the guide that edited worst in module 7."
 ---
@@ -9,6 +9,8 @@ In module 7 you measured how well three guide RNAs edited *PDS3*: g3 worked best
 | | |
 |---|---|
 | **Starter** | Your assignment repository `09-guide-design` on the course server. It contains the [Design guide RNAs for PDS3](../../projects/guide-design.qmd) starter, committed as received. |
+| **Where you work** | `~/09-guide-design` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/09-guide-design.git ~/09-guide-design` in a server terminal. Not `~/practice/09-sequence-analysis`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1, 2, 4, 6 and 8: **manual** (the course pages and R help are allowed). Task 3: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 5: **collaborator** (an assistant may write the comparison code; you decide what counts as an answer). Task 7: **tutor** (an assistant may explain Quarto syntax; you write the report). |
 | **You hand in** | `R/find_guides.R`, `tests/test_guides.R`, `scripts/find_guides.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
 | **Without an agent** | Every agent and collaborator task can be done by hand, and that is a full answer, not a reduced one. Write the code yourself and keep the same evidence: the plan or scope you set before writing, the test that had to pass, the result of running it, and a line in `notes.md` saying that you worked without an assistant. What is assessed is the specification, the verification and the interpretation, not who typed the implementation. |

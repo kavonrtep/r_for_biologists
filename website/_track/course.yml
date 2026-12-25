@@ -83,3 +83,46 @@ extensions:
   - {stem: e3-genomic-visualization, tile: E3, short: Genome tracks}
   - {stem: e4-git-collaboration, tile: E4, short: GitHub collaboration}
   - {stem: e10-single-cell, tile: E10, short: Single-cell RNA-seq}
+capstone:
+  # The capstone milestones, one per week from module 6. They make the table on
+  # capstone/index.qmd (#milestones, rows #week-6 ...) and the "Capstone this week"
+  # box on module pages 6-12 and their summaries. Hours must add up to 20.
+  # Links are written from the site root (capstone/index.qmd#...).
+  - week: 6
+    hours: 2
+    evidence: "A private repository shared with the instructor; the question; a data source you have confirmed you can access; a first specification in the README."
+    who: "You; bring questions to the week 7 class."
+    remind: "Create a private GitHub repository and share it with the instructor. Write your question, a data source you have confirmed you can access, and a first specification in the README, before the week 7 class."
+  - week: 7
+    hours: 2
+    evidence: "The raw data in `data/raw/`, or a [retrieval record](capstone/index.qmd#where-the-data-come-from), with source, version, terms and checksum; one test of the first result, failing."
+    who: "You."
+    remind: "Put the raw data in `data/raw/`, or write a retrieval record with source, version, terms and checksum. Add one test of the first result; it fails for now."
+  - week: 8
+    hours: 2
+    evidence: "**Ask for approval** by opening an issue called *Scope for approval* within three days of the week 8 class. Before the week 9 class: the observation unit stated, one boundary case written down, and a small import trial that reads the first rows."
+    who: "The instructor, who replies in the issue within three days of your request, so you have the week 9 work to act on it."
+    remind: "**Within three days of this class**, open an issue called *Scope for approval*. Before the week 9 class: state the observation unit, write down one boundary case, and try a small import of the first rows."
+  - week: 9
+    hours: 4
+    evidence: "The import and its input checks working; the first result's test passing; a first draft of the methods in words."
+    who: "You. The instructor names your reviewer this week."
+    remind: "Make the import and its input checks work, get the first result's test to pass, and draft the methods in words. The instructor names your reviewer this week."
+  - week: 10
+    hours: 4
+    evidence: "The main result and its figure, with tests of the boundary and failure cases; a README a classmate can follow. Invite your reviewer to the repository; your reviewer confirms in an issue that they can clone it."
+    who: "Your reviewer (access only)."
+    remind: "Produce the main result and its figure, with tests of the boundary and failure cases, and a README a classmate can follow. Invite your reviewer, who confirms in an issue that they can clone the repository."
+  - week: 11
+    hours: 2
+    evidence: "**Peer reproduction**: your reviewer clones the repository into a fresh folder, follows the README, and records in an issue either the first step that failed or that the result matched. Leave time to repair."
+    who: "Your reviewer, using the [feedback sheet](assessment/index.qmd#practice-feedback-sheet)."
+    remind: "**Peer reproduction**: your reviewer reruns the project from a fresh clone and records the outcome in an issue. Leave time to repair what fails."
+  - week: 12
+    hours: 4
+    evidence: "The report finished; a second reproduction if the first one failed; the four-part defense rehearsed with your reviewer **at least two days before the final session**."
+    who: "Your reviewer."
+    remind: "Finish the report, ask for a second reproduction if the first one failed, and rehearse the defense with your reviewer **at least two days before the final session**."
+capstone_final:
+  evidence: "The defense."
+  who: "The instructor."

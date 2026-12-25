@@ -157,6 +157,6 @@ The map has applied the user's filter; the table, written a week later, has not.
 
 ## Where this leads
 
-The capstone asks you to [defend a result](../capstone/index.qmd) live, and an app is a good way to show a result changing as an assumption changes — provided its numbers are tested like any other code. For more Shiny, the self-study module E9 covers modules, caching, browser tests with shinytest2 and Shinylive, and the single-cell data return in E10, where you analyse them from raw counts to annotated clusters. [Mastering Shiny](https://mastering-shiny.org/) by Hadley Wickham is the standard book and is free online.
+The capstone asks you to [defend a result](../capstone/index.qmd) live, and an app is a good way to show a result changing as an assumption changes — provided its numbers are tested like any other code. For more Shiny, a self-study module on modules, caching, browser tests with shinytest2 and Shinylive is planned (E9, not yet available). The single-cell data return in the self-study module [E10](e10-single-cell.qmd), where you analyse them from raw counts to annotated clusters. [Mastering Shiny](https://mastering-shiny.org/) by Hadley Wickham is the standard book and is free online.
 
 The root-tip data are a subset of Oliva and Lister (2025), [doi:10.5281/zenodo.17411065](https://doi.org/10.5281/zenodo.17411065), CC BY 4.0.

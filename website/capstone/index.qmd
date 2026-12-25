@@ -109,16 +109,9 @@ The capstone is spread over seven weeks, not done at the end. Each milestone is 
 
 **How to read the table.** The week is the week in which you do the work. Its evidence is due **before the next class**: week 6 work is pushed before the week 7 class, and so on. The hours add up to the 20 hours of the capstone, on top of the weekly 3 hours.
 
-| Week | Hours | Evidence pushed before the next class | Who looks at it |
-|---:|---:|---|---|
-| 6 | 2 | A private repository shared with the instructor; the question; a data source you have confirmed you can access; a first specification in the README. | You; bring questions to the week 7 class. |
-| 7 | 2 | The raw data in `data/raw/`, or a [retrieval record](#where-the-data-come-from), with source, version, terms and checksum; one test of the first result, failing. | You. |
-| 8 | 2 | **Ask for approval** by opening an issue called *Scope for approval* within three days of the week 8 class. Before the week 9 class: the observation unit stated, one boundary case written down, and a small import trial that reads the first rows. | The instructor, who replies in the issue within three days of your request, so you have the week 9 work to act on it. |
-| 9 | 4 | The import and its input checks working; the first result's test passing; a first draft of the methods in words. | You. The instructor names your reviewer this week. |
-| 10 | 4 | The main result and its figure, with tests of the boundary and failure cases; a README a classmate can follow. Invite your reviewer to the repository; your reviewer confirms in an issue that they can clone it. | Your reviewer (access only). |
-| 11 | 2 | **Peer reproduction**: your reviewer clones the repository into a fresh folder, follows the README, and records in an issue either the first step that failed or that the result matched. Leave time to repair. | Your reviewer, using the [feedback sheet](../assessment/index.qmd#practice-feedback-sheet). |
-| 12 | 4 | The report finished; a second reproduction if the first one failed; the four-part defense rehearsed with your reviewer **at least two days before the final session**. | Your reviewer. |
-| Final session | | The defense. | The instructor. |
+::: {#milestone-table}
+The milestone table is made from `_track/course.yml` by the Track design.
+:::
 
 **If a reproduction fails**, that is the milestone doing its job. Your reviewer records the first step that failed in an issue. You fix it and ask for one more run in week 12. Tell the instructor if your reviewer cannot run it at all, for example because the data are restricted, and use the synthetic input instead.
 

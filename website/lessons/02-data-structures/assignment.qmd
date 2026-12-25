@@ -1,5 +1,5 @@
 ---
-title: "Assignment: genotyping T-DNA mutant families"
+title: "Module 2 assignment: genotyping T-DNA mutant families"
 subtitle: "Module 2 · Assignment"
 description: "Import two messy raw files, repair their family identifiers in code, combine them, summarise PCR genotypes in a matrix, write cleaned files and hand in with git push."
 ---
@@ -9,6 +9,8 @@ In this assignment you repeat the steps of the [case study](case-study.qmd) on y
 | | |
 |---|---|
 | **Starter** | Your assignment repository `02-genotyping` on the course server. It contains the [Genotyping T-DNA mutant families](../../projects/tdna-genotyping.qmd) starter. |
+| **Where you work** | `~/02-genotyping` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/02-genotyping.git ~/02-genotyping` in a server terminal. Not `~/practice/02-data-structures`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1–5 and 7: **manual** (R help and the course pages are allowed). Task 6: **tutor** (an assistant may ask you questions or explain an error, but must not write the text). |
 | **You hand in** | `scripts/clean_genotypes.R`, `notes.md`, `data/derived/genotypes_clean.tsv`, `data/derived/genotypes_clean.rds` and `results/segregation.csv`, committed and pushed before the deadline. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |

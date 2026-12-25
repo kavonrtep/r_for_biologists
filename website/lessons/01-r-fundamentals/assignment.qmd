@@ -1,5 +1,5 @@
 ---
-title: "Assignment: compare two growth curves"
+title: "Module 1 assignment: compare two growth curves"
 subtitle: "Module 1 · Assignment"
 description: "Apply the threshold analysis to two cultures in your assignment repository on the course server, save a figure and an interpretation, and hand in with git push."
 ---
@@ -9,6 +9,8 @@ In this assignment you repeat the reasoning of the [case study](case-study.qmd) 
 | | |
 |---|---|
 | **Starter** | Your assignment repository `01-growth` on the course server. It contains the [Compare two growth curves](../../projects/bacterial-growth.qmd) starter. |
+| **Where you work** | `~/01-growth` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/01-growth.git ~/01-growth` in a server terminal. Not `~/practice/01-r-fundamentals`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1, 2 and 4: **manual**. Task 3: **tutor** (an assistant may ask you questions or explain an error, but must not write the interpretation). |
 | **You hand in** | `scripts/curves.R`, `growth.png` and `interpretation.md`, committed and pushed to your assignment repository before the deadline. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |

@@ -1,5 +1,5 @@
 ---
-title: Projects
+title: Project library
 listing:
   id: project-catalogue
   contents: "*.qmd"
@@ -12,7 +12,9 @@ listing:
   filter-ui: [title, difficulty, description]
 ---
 
-Filter by topic or difficulty, then open a project for its input data, requirements, and expected results.
+Every starter project of the course, as a ZIP for practice on your own computer. Filter by topic or difficulty, then open a project for its data, tasks and expected results.
+
+**Taking the course?** Your assignment copies are already on the course server, one Git repository per module; each project page links to its assignment. A downloaded copy is for practice and has no hand-in. The [capstone project](../capstone/index.qmd) is different: it is required, and lives in your own private GitHub repository.
 
 ```{=html}
 <span id="compare-two-growth-curves"></span>

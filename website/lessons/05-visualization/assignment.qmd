@@ -1,5 +1,5 @@
 ---
-title: "Assignment: DNA extraction and a nanopore run"
+title: "Module 5 assignment: DNA extraction and a nanopore run"
 subtitle: "Module 5 · Assignment"
 description: "Plot how quickly nanopore libraries from four DNA extraction methods reached 10× coverage with base graphics and ggplot2, include the libraries that never reached it, show the active pores on a time axis, and combine three panels into one figure saved at journal size."
 ---
@@ -9,6 +9,8 @@ In the [case study](case-study.qmd) you replaced a misleading bar chart with a f
 | | |
 |---|---|
 | **Starter** | Your assignment repository `05-nanopore-run` on the course server. It contains the [DNA extraction and a nanopore run](../../projects/nanopore-run.qmd) starter. |
+| **Where you work** | `~/05-nanopore-run` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/05-nanopore-run.git ~/05-nanopore-run` in a server terminal. Not `~/practice/05-visualization`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1–5 and 8: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Tasks 6 and 7: **collaborator** (an assistant may write the code for colours, themes, the layout and saving; you check that every panel still shows the same observations). |
 | **You hand in** | `scripts/nanopore.R`, `notes.md` and three figures: `results/hours_base.png` (task 2), `results/length_time.png` (task 3) and `results/reached_fraction.png` (task 4), committed and pushed before the deadline. If you did the optional task 7, add `results/run_figure.pdf` and `results/run_figure.png`. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |

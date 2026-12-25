@@ -8,13 +8,19 @@ This course teaches you to turn a biological question into an R analysis that yo
 
 ## Your first steps
 
-1. Read this page to the end.
-2. [Create a GitHub account](setup/index.qmd#github) if you do not have one. You will need it from module 6.
-3. [Register for the course AI service](setup/index.qmd#ai-service) and run its two smoke tests. Approval can take several days, and you need the service for tutor-mode tasks and, from module 7, for coding agents.
-4. Try R in your browser. Open the [first browser exercises](exercises/growth-vectors.qmd). You do not need to install anything.
-5. Connect Positron to the course server by following the [setup guide](setup/index.qmd). You need the key file and passphrase that the instructor gives you. Allow about 20 minutes.
-6. Start [module 1](lessons/01-r-fundamentals.qmd).
-7. At the end of module 1, copy your first assignment repository on the server (shown in the first class), complete the assignment, and hand it in with `git push`.
+**You can start now**, without an account or a server key:
+
+1. Read this page to the end. It takes about ten minutes.
+2. Try R in your browser: open the [first browser exercises](exercises/growth-vectors.qmd). Nothing to install.
+3. [Register for the course AI service](setup/index.qmd#ai-service) and run its two smoke tests. **Do this early: approval can take several days.** You need the service for tutor-mode tasks and, from module 7, for coding agents.
+4. Read the [module 1 Concepts](lessons/01-r-fundamentals/concepts.qmd) before the first class.
+
+**At the first class** the instructor gives you a server key and its passphrase. Then:
+
+5. Connect Positron to the course server by following the [setup guide](setup/index.qmd). Allow about 20 minutes.
+6. Look in your home folder on the server. Your assignment repositories are already there, one per module (`~/01-growth`, `~/02-genotyping`, …), and so is `~/practice` with the code of each module's Concepts page, practice and case study.
+
+**Before module 6**, [create a GitHub account](setup/index.qmd#github) if you do not have one. Module 6 uses it, and your capstone project lives in a private GitHub repository.
 
 ## How the course is organised
 
@@ -32,19 +38,16 @@ Each module answers one biological question and is organised into the same parts
 
 | Part | What it is for |
 |---|---|
-| **Overview** | The question, the objectives, what you need to know first, and what to do before, during and after class. |
+| **Overview** | The question, the objectives, what you need to know first, and what to do before, during and after class, with a checklist for the week. |
 | **Concepts** | A full explanation of every new idea, with small examples that you can run and change in the browser. Read it before class. If you miss a class, the Concepts page should let you learn the topic on your own. |
-| **Practice** | Short exercises with immediate feedback: predict an output, fill a gap, write a function, fix a bug, find a scientific error. |
-| **Case study** | A worked biological analysis that applies the concepts to a realistic question and data set. |
-| **Assignment** | Homework in your own Git repository on the course server: you clone it, work in Positron connected to the server, and hand in with `git push`. The same starters are also available as downloadable projects for practice on your own computer. |
-| **Summary** | A short cheat sheet of the functions introduced and a checklist of what you should now be able to do. |
 | **Slides** | The slides used in class to discuss the module's concepts, with prediction questions. Useful for revision. |
+| **Practice** | Short exercises with immediate feedback: predict an output, fill a gap, write a function, fix a bug, find a scientific error. Those marked **Core** are required; start them in class and finish them after. |
+| **Case study** | A worked biological analysis that applies the concepts to a realistic question and data set. |
+| **Mental models** | The ideas behind the code that hold in any language, drawn as diagrams, with short pen-and-paper questions. |
+| **Assignment** | Homework in your own Git repository on the course server. It is already in your home folder (for module 1, `~/01-growth`): open it in Positron connected to the server, work there, and hand in with `git push`. |
+| **Summary** | A short cheat sheet of the functions introduced and a checklist of what you should now be able to do. |
 
-::: {.callout-note}
-## The course is being expanded
-
-All twelve modules have this structure.
-:::
+The tabs at the top of every module page lead to these parts. "Next" at the bottom of each page takes you through them in reading order, without the slides.
 
 ## Your week
 
@@ -86,7 +89,9 @@ Early modules are mostly manual. Agent work increases from [module 7](lessons/07
 
 - **In the browser.** Practice exercises, and the examples in rewritten Concepts pages, run R in your browser. Nothing is saved between visits.
 - **The same code in Positron.** Every module's Concepts page, practice exercises and case study are also R scripts with their data, already in the `practice` folder of your home on the course server, so that you can work in Positron and keep your changes. Each module page explains how, under *In Positron*.
-- **On the course server.** You open Positron on the computer in front of you, at the university or at home, and it connects to the course server, where R and your projects are. Each assignment has its own Git repository on the server, which you copy into your home folder with `git clone` and hand in with `git push`. Each project contains its data, instructions and a setup check, and does not depend on this website. From module 6 and for the capstone you will also use GitHub. If you want R on your own computer as well, the setup guide explains how to install it.
+- **On the course server.** You open Positron on the computer in front of you, at the university or at home, and it connects to the course server, where R and your projects are. Each assignment has its own Git repository, already copied into your home folder: `~/01-growth` for module 1, and so on. Work there and hand in with `git push`. The `~/practice/01-r-fundamentals` folder is different: it is for trying the module's code and is not handed in.
+- **On GitHub.** Module 6 and the capstone use GitHub. Your capstone project is a private GitHub repository that you share with the instructor, not a folder on the course server.
+- **On your own computer (optional).** The [project library](projects/index.qmd) has every starter as a ZIP for practice on your own computer. Such a copy has no hand-in. If you want R on your computer, the [setup guide](setup/index.qmd#local) explains how to install it.
 
 ## Assessment
 
@@ -98,3 +103,5 @@ The course assesses independent R programming without AI assistance, code review
 2. **Make the problem small.** Reproduce it with a few lines and a tiny data set. This often reveals the cause.
 3. **Use the course pages.** The [reference pages](reference/index.qmd) cover debugging, clean-session checks and Git. The [glossary](reference/glossary.qmd) defines course terms.
 4. **Ask.** In class, or with an assistant in tutor mode. Say what you expected, what happened instead, and include the smallest code that shows it.
+
+[Start module 1](lessons/01-r-fundamentals.qmd){.btn .btn-primary} [Set up Positron and the server](setup/index.qmd){.btn .btn-outline-primary}

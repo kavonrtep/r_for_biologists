@@ -1,5 +1,5 @@
 ---
-title: "Assignment: plastid DNA copy number in ageing leaves"
+title: "Module 6 assignment: plastid DNA copy number in ageing leaves"
 subtitle: "Module 6 · Assignment"
 description: "Turn a messy ddPCR analysis folder into a reproducible project: lay it out with git mv, make the script run from a clean session with command-line arguments, decide what Git tracks, write a Quarto report with computed numbers, and prove that a fresh clone rebuilds everything."
 ---
@@ -9,6 +9,8 @@ In the [case study](case-study.qmd) you checked a project that was almost right.
 | | |
 |---|---|
 | **Starter** | Your assignment repository `06-plastid-ddpcr` on the course server. It contains the [Plastid DNA copy number in ageing leaves](../../projects/plastid-ddpcr.qmd) starter, committed as received. |
+| **Where you work** | `~/06-plastid-ddpcr` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/06-plastid-ddpcr.git ~/06-plastid-ddpcr` in a server terminal. Not `~/practice/06-reproducible-projects`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1–5 and 7: **manual** (R help and the course pages are allowed; an assistant may explain an error message or a command, but not write code, commands or commit messages for you). Task 6: **tutor** (an assistant may explain Quarto syntax with its own examples; you write the report). |
 | **You hand in** | The restructured project with `scripts/copy_number.R`, `report.qmd`, `README.md`, `.gitignore` and `notes.md`, in **at least six commits** with messages that say what each commit does, pushed before the deadline. Results and the rendered report are *not* committed. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |

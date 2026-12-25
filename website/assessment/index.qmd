@@ -2,7 +2,21 @@
 title: Assessment
 ---
 
-Practise explaining what each expression does, predicting its output, and checking the result against the biological question. The instructor will publish grading criteria and submission instructions here once approved.
+## What the course requires {#required}
+
+- **A weekly assignment** in each core module, in your own Git repository on the course server, handed in with `git push`. Each assignment page says where you work, what you hand in and where to stop; start with the [module 1 assignment](../lessons/01-r-fundamentals/assignment.qmd).
+- **The capstone project**, alongside modules 6 to 12, with weekly [milestones](../capstone/index.qmd#milestones), a [peer reproduction](../capstone/index.qmd#week-11) recorded with the [feedback sheet](#practice-feedback-sheet), and a live defense in the final session (practise it [below](#practise-a-project-defense)).
+- **Assessed tasks** on independent R programming without AI assistance (the **Write** concepts) and on code review and debugging (the **Read** concepts), as described in [Start here](../start-here.qmd#what-you-are-expected-to-do-yourself).
+
+::: {.callout-important}
+## Not yet final
+
+The grading weights, the dates and the exact form of the assessed tasks are awaiting approval. Your instructor announces them in class and will publish them on this page. Until then, nothing on this site is a final grading rule.
+:::
+
+## Practice
+
+The rest of this page is practice and is not graded. Practise explaining what each expression does, predicting its output, and checking the result against the biological question.
 
 ## Practise independent R programming
 

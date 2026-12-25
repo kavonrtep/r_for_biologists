@@ -1,5 +1,5 @@
 ---
-title: "Assignment: CRISPR editing efficiency, with a coding agent"
+title: "Module 7 assignment: CRISPR editing efficiency, with a coding agent"
 subtitle: "Module 7 · Assignment"
 description: "Run a small amplicon-sequencing analysis as the scientist in charge of a coding agent: write the plan, the rules and the tests yourself, let OpenCode implement in reviewed steps, find the problems hidden in the counts, and record what the agent did and how you checked it."
 ---
@@ -9,6 +9,8 @@ In the [case study](case-study.qmd) you checked an agent's work that someone els
 | | |
 |---|---|
 | **Starter** | Your assignment repository `07-crispr-editing` on the course server. It contains the [CRISPR editing efficiency](../../projects/crispr-editing.qmd) starter, committed as received. |
+| **Where you work** | `~/07-crispr-editing` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/07-crispr-editing.git ~/07-crispr-editing` in a server terminal. Not `~/practice/07-agentic-development`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1–3 and 7: **manual** (the plan, the rules, the tests and the records are yours; the course pages and R help are allowed). Tasks 4–6: **agent** (OpenCode implements within the scope you give; you review, test and commit). |
 | **You hand in** | `PLAN.md`, `AGENTS.md`, `tests/test_editing.R`, the code in `R/` and `scripts/`, `report.qmd`, `README.md` with an AI-use statement, and `notes.md` with your log, in **at least six commits** that you made yourself after review, pushed before the deadline. Results and the rendered report are not committed. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in `notes.md` which task you stopped at and what blocked you. Task 6 can then be left out; *going further* is optional. |

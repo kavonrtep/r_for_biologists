@@ -76,10 +76,10 @@ def check_headers(page, base):
     page.goto(base + "lessons/index.html", wait_until="domcontentloaded")
     assert page.locator(".trk-strip .trk-line > a").count() == len(CORE) + len(EXTENSIONS) + 1, "no module strip on Modules"
     page.goto(base + "projects/bacterial-growth.html", wait_until="domcontentloaded")
-    assert page.locator(".trk-crumbs a").inner_text() == "Projects"
+    assert page.locator(".trk-crumbs a").inner_text() == "Project library"
     crumb, title = page.locator(".trk-crumbs").bounding_box(), page.locator("#title-block-header h1").bounding_box()
     assert crumb["y"] + crumb["height"] <= title["y"], "the breadcrumb should be above the title"
-    assert page.locator("#quarto-header .nav-link.active").inner_text().strip() == "Projects"
+    assert page.locator("#quarto-header .nav-link.active").inner_text().strip() == "Project library"
 
 
 def check_tiles_are_links(page, base):
@@ -266,6 +266,177 @@ def check_menus(browser, base):
     page.close()
 
 
+def check_search(page, base):
+    """The real search box: a module number and a part open that page first (Enter
+    selects the first result); a course assignment comes before its starter project."""
+    def search(query):
+        page.goto(base + "index.html", wait_until="domcontentloaded")
+        page.locator("#quarto-search .aa-DetachedSearchButton, #quarto-search button").first.click()
+        page.locator(".aa-Input").fill(query)
+        page.locator(".aa-Item").first.wait_for()
+        page.keyboard.press("Enter")
+        try:
+            page.wait_for_url(lambda url: "/index.html" not in url, timeout=5000)
+        except Exception:
+            pass
+        return page.url.split("?")[0].split("#")[0]
+    cases = [(f"module {n} assignment", f"lessons/{stem}/assignment.html") for n, stem in enumerate(CORE, 1)]
+    cases += [("M1 homework", "lessons/01-r-fundamentals/assignment.html"),
+              ("week 01 assignment", "lessons/01-r-fundamentals/assignment.html"),
+              ("week 6 assignment", "lessons/06-reproducible-projects/assignment.html"),
+              ("compare two growth curves", "lessons/01-r-fundamentals/assignment.html"),
+              ("module 2 concepts", "lessons/02-data-structures/concepts.html"),
+              ("module 4 practice", "exercises/wrangling-checks.html")]
+    for query, target in cases:
+        url = search(query)
+        assert url.endswith(target), f"search {query!r} opened {url}, not {target}"
+    # A topic still finds its pages, and the starter project is still found by its name.
+    page.goto(base + "index.html")
+    page.locator("#quarto-search .aa-DetachedSearchButton, #quarto-search button").first.click()
+    page.locator(".aa-Input").fill("compare two growth curves")
+    page.locator(".aa-Item").first.wait_for()
+    hrefs = page.locator(".aa-Item a").evaluate_all("links => links.map(a => a.getAttribute('href'))")
+    assert any("projects/bacterial-growth.html" in h for h in hrefs), "the starter project is no longer found"
+    page.keyboard.press("Escape")
+    assert search("left_join").split("/")[-1] in {"slides.html", "summary.html", "concepts.html", "case-study.html"}
+
+
+def check_capstone_weeks(page, base):
+    """Modules 6-12 show the week's capstone milestone on the overview and before the
+    summary's pager; modules 1-5 do not; the milestone table adds up to 20 hours."""
+    for n, stem in enumerate(CORE, 1):
+        for path in (f"lessons/{stem}.html", f"lessons/{stem}/summary.html"):
+            page.goto(base + path, wait_until="domcontentloaded")
+            box = page.locator(".trk-capstone-week")
+            if n < 6:
+                assert box.count() == 0, f"{path}: a capstone task before week 6"
+            else:
+                assert box.count() == 1, f"{path}: no capstone box"
+                assert box.locator("a").get_attribute("href").endswith(f"capstone/index.html#week-{n}"), path
+    page.goto(base + "capstone/index.html", wait_until="domcontentloaded")
+    hours = page.locator(".trk-milestones tr[id^='week-'] td:nth-child(2)").all_inner_texts()
+    assert len(hours) == 7 and sum(map(int, hours)) == 20, f"milestone hours {hours}"
+    assert page.locator("#milestones").count() == 1 and page.locator("#final-session").count() == 1
+
+
+def check_course_entry(page, base):
+    """A starter page leads back to its assignment in one click; the assignment says where to work;
+    Concepts points to the slides for class, the case study to the practice after class."""
+    page.goto(base + "projects/bacterial-growth.html", wait_until="domcontentloaded")
+    page.locator(".trk-course-use a", has_text="Module 1 assignment").click()
+    page.wait_for_url("**/lessons/01-r-fundamentals/assignment.html")
+    table = page.locator("main table").first.inner_text()
+    for needed in ("~/01-growth", "~/practice/01-r-fundamentals", "scripts/curves.R", "growth.png", "interpretation.md", "Deadline"):
+        assert needed in table, f"the module 1 assignment table does not mention {needed}"
+    page.goto(base + "lessons/04-data-wrangling/concepts.html", wait_until="domcontentloaded")
+    assert page.locator(".trk-context a", has_text="slides").get_attribute("href").endswith("04-data-wrangling/slides.html")
+    page.goto(base + "lessons/04-data-wrangling/case-study.html", wait_until="domcontentloaded")
+    assert page.locator(".trk-context a").first.get_attribute("href").endswith("exercises/wrangling-checks.html")
+    assert page.locator(".trk-pager .trk-next").get_attribute("href").endswith("mental-models.html")
+
+
+def check_checklist(browser, base):
+    """The week's checklist agrees with course.yml, keeps a tick after a reload, keeps
+    weeks and phases apart, and its reset clears only this week."""
+    weeks = {m["stem"]: m for m in yaml.safe_load((SITE.parent / "_track" / "course.yml").read_text())["modules"]}
+    page = browser.new_context().new_page()
+    for stem in CORE:
+        page.goto(base + f"lessons/{stem}.html", wait_until="domcontentloaded")
+        rows = page.locator(".trk-checklist li[data-task]")
+        expected = 2 + sum(len(weeks[stem][when].split(",")) for when in ("class", "after"))
+        assert rows.count() == expected, f"{stem}: {rows.count()} checklist rows, course.yml has {expected}"
+        tasks = rows.evaluate_all("rows => rows.map(r => r.dataset.task)")
+        assert len(set(tasks)) == len(tasks), f"{stem}: repeated checklist ids {tasks}"
+        minutes = sum(int(t.split()[0]) for t in page.locator(".trk-checklist .trk-min").all_text_contents() if t.strip())
+        assert minutes == 270, f"{stem}: the checklist adds up to {minutes} minutes, not 270"
+    page.goto(base + "lessons/02-data-structures.html")
+    page.locator(".trk-checklist > summary").click()
+    page.locator(".trk-checklist li[data-task$='/class/practice'] input").check()
+    page.goto(base + "lessons/01-r-fundamentals.html")
+    page.locator(".trk-checklist > summary").click()
+    page.locator(".trk-checklist li[data-task$='/after/practice'] input").check()
+    page.reload()
+    page.locator(".trk-checklist > summary").click()
+    assert page.locator(".trk-checklist li[data-task$='/after/practice'] input").is_checked(), "a tick was lost on reload"
+    assert not page.locator(".trk-checklist li[data-task$='/class/practice'] input").is_checked(), "phases are not kept apart"
+    assert "1 of" in page.locator(".trk-check-count").inner_text()
+    page.locator(".trk-check-tools button", has_text="Reset this week").click()
+    page.locator(".trk-confirm button[data-answer=yes]").click()
+    assert not page.locator(".trk-checklist li input:checked").count(), "reset left a tick"
+    page.goto(base + "lessons/02-data-structures.html")
+    page.locator(".trk-checklist > summary").click()
+    assert page.locator(".trk-checklist li[data-task$='/class/practice'] input").is_checked(), "reset cleared another week"
+    page.context.close()
+
+
+def check_core_practice(browser, base):
+    """Core count, continue link, and the Core only filter, which only hides sections."""
+    page = browser.new_context().new_page()
+    page.goto(base + "exercises/growth-vectors.html", wait_until="domcontentloaded")
+    count = page.locator(".trk-core-count")
+    assert count.inner_text() == "0 of 8 core exercises solved", count.inner_text()
+    first_core = page.locator(".trk-menu a[data-kind=core]").first.get_attribute("href").split("#")[-1]
+    assert page.locator(".trk-continue").get_attribute("href").endswith("#" + first_core)
+    assert "Subtract the blank" in page.locator(".trk-continue").inner_text(), page.locator(".trk-continue").inner_text()
+    page.evaluate("""(id) => { const g = document.createElement('div'); g.className = 'alert exercise-grade alert-success';
+        document.getElementById(id).append(g); }""", first_core)
+    page.wait_for_timeout(300)
+    page.reload()
+    assert page.locator(".trk-core-count").inner_text() == "1 of 8 core exercises solved"
+    extra = page.locator(".trk-menu a[data-kind=extra]").first.get_attribute("href").split("#")[-1]
+    page.evaluate("(id) => { document.getElementById(id).dataset.kept = 'yes'; }", extra)
+    page.locator(".trk-practice-tools button", has_text="Core only").click()
+    assert not page.locator(f"[id='{extra}']").is_visible(), "Core only still shows an extra exercise"
+    assert page.locator("main section.level2:visible").count() >= 8
+    page.locator(".trk-practice-tools button", has_text="All exercises").click()
+    assert page.locator(f"[id='{extra}']").get_attribute("data-kept") == "yes", "the filter re-created a section"
+    page.context.close()
+
+
+def check_resume(browser, base):
+    """Home offers the last section read; one click lands on its heading below the bar.
+    Blocked or broken storage and unknown pages never break a page."""
+    context = browser.new_context(viewport={"width": 1280, "height": 800})
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
+    page.goto(base)
+    assert page.locator(".trk-resume").is_hidden(), "a new visitor sees an empty panel"
+    page.goto(base + "lessons/01-r-fundamentals/concepts.html", wait_until="domcontentloaded")
+    target = "missing-values-na-nan-inf-and-null"
+    page.wait_for_timeout(300)
+    page.evaluate("(id) => document.getElementById(id).scrollIntoView()", target)
+    page.wait_for_timeout(1800)
+    page.goto(base + "reference/index.html")
+    page.goto(base)
+    panel = page.locator(".trk-resume")
+    assert panel.is_visible() and "Missing values" in panel.inner_text(), "Continue reading does not show the section"
+    panel.locator("a", has_text="Resume this section").click()
+    page.wait_for_url(f"**/concepts.html#{target}")
+    page.wait_for_timeout(3500)
+    top = page.locator(f"[id='{target}']").bounding_box()["y"]
+    bar = page.locator(".trk-compact").bounding_box()
+    assert bar["y"] + bar["height"] - 2 <= top < 400, f"the resumed heading is at {top}"
+    for bad in ("{broken", '{"version":1,"last":{"page":"lessons/gone.html","section":"x"},"recent":[],"checked":{}}'):
+        page.evaluate("(v) => localStorage.setItem('r_for_biologists:progress:v1', v)", bad)
+        page.goto(base)
+        assert page.locator(".trk-resume").is_hidden(), f"panel shown for stored {bad!r}"
+    context.close()
+    blocked = browser.new_context()
+    blocked.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });")
+    page = blocked.new_page()
+    page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
+    for path in ("index.html", "lessons/01-r-fundamentals.html", "exercises/growth-vectors.html", "lessons/01-r-fundamentals/concepts.html"):
+        page.goto(base + path, wait_until="load")
+        page.wait_for_timeout(300)
+    page.locator(".trk-all > summary").click()
+    assert page.locator(".trk-all[open]").count() == 1, "menus do not work without storage"
+    blocked.close()
+    # Quarto's own scripts (reader mode, tabsets) throw when storage is blocked; ours must not.
+    ours = [e for e in errors if "track.js" in e]
+    assert not ours, f"track.js errors: {ours}"
+
+
 def main(engines, chrome):
     check_minutes()
     with serve_site() as base, sync_playwright() as pw:
@@ -274,6 +445,12 @@ def main(engines, chrome):
             page = browser.new_page(viewport={"width": 1280, "height": 800})
             page.on("pageerror", lambda error, name=name: print(f"{name}: {error}", flush=True))
             check_headers(page, base)
+            check_search(page, base)
+            check_capstone_weeks(page, base)
+            check_course_entry(page, base)
+            check_checklist(browser, base)
+            check_core_practice(browser, base)
+            check_resume(browser, base)
             check_tiles_are_links(page, base)
             check_reading_position(page, base)
             check_solved(page, base)

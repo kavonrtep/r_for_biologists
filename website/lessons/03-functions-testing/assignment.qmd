@@ -1,5 +1,5 @@
 ---
-title: "Assignment: CpG islands in a genomic contig"
+title: "Module 3 assignment: CpG islands in a genomic contig"
 subtitle: "Module 3 · Assignment"
 description: "Write and test two sequence functions, scan a 10 kb contig with a sliding window in a tested loop, find the CpG islands and hand in a script that runs with Rscript."
 ---
@@ -9,6 +9,8 @@ In the [case study](case-study.qmd) every rule was a small function, tested on i
 | | |
 |---|---|
 | **Starter** | Your assignment repository `03-cpg-islands` on the course server. It contains the [CpG islands in a genomic contig](../../projects/cpg-islands.qmd) starter. |
+| **Where you work** | `~/03-cpg-islands` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/03-cpg-islands.git ~/03-cpg-islands` in a server terminal. Not `~/practice/03-functions-testing`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1–5 and 7–9: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Task 6: **compare** (an assistant may write a second implementation; your tests decide whether it is right). |
 | **You hand in** | `scripts/cpg.R`, `notes.md`, `results/windows.csv` and `results/cpg_islands.csv`, committed and pushed before the deadline. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |

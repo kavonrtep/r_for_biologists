@@ -1,5 +1,5 @@
 ---
-title: "Assignment: annotate the EMS variants"
+title: "Module 10 assignment: annotate the EMS variants"
 subtitle: "Module 10 · Assignment"
 description: "Place 38 variant calls from the module 6 screen on an annotated draft assembly: build GRanges, classify each variant as coding, UTR, intron, promoter or intergenic, work out the amino-acid change for the coding ones, check the EMS signature, and give a verdict on three candidate genes."
 ---
@@ -11,6 +11,8 @@ The story carries over; the table does not. These are 38 calls on the new assemb
 | | |
 |---|---|
 | **Starter** | Your assignment repository `10-variant-annotation` on the course server. It contains the [Annotate the EMS variants](../../projects/variant-annotation.qmd) starter, committed as received. |
+| **Where you work** | `~/10-variant-annotation` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/10-variant-annotation.git ~/10-variant-annotation` in a server terminal. Not `~/practice/10-genomic-ranges`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1, 2, 4, 6, 7 and 9: **manual** (the course pages and R help are allowed). Tasks 3 and 5: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 8: **tutor** (an assistant may explain Quarto syntax; you write the report). |
 | **You hand in** | `R/annotate.R`, `tests/test-annotate.R`, `scripts/annotate.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
 | **Without an agent** | Every agent and collaborator task can be done by hand, and that is a full answer, not a reduced one. Write the code yourself and keep the same evidence: the plan or scope you set before writing, the test that had to pass, the result of running it, and a line in `notes.md` saying that you worked without an assistant. What is assessed is the specification, the verification and the interpretation, not who typed the implementation. |

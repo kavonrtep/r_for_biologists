@@ -14,6 +14,8 @@ project:
   type: website
   # Writes _version.yml (not in git) with the version shown in the footer.
   pre-render: ../scripts/write_version.py
+  # Adds direct matches such as "module 1 assignment" to the search index.
+  post-render: ../scripts/search_aliases.py
   output-dir: _site
   resources:
     - downloads/**

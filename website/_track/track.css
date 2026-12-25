@@ -143,7 +143,7 @@ div.sourceCode, pre.sourceCode { background: var(--trk-band) !important; border:
 @media (prefers-reduced-motion: reduce) { .trk-bar i { transition: none; } }
 
 /* Menus: native disclosures with ordinary links (track.js adds Escape and closing on a click outside). */
-.trk-pop { position: relative; flex: none; }
+.trk-pop { position: relative; flex: none; margin-block: auto; }
 .trk-pop > summary {
   display: flex; align-items: center; gap: 0.35rem; cursor: pointer; list-style: none; padding: 0 0.6rem; min-height: 32px;
   border: 1.5px solid var(--trk-blue); border-radius: 3px; color: var(--trk-blue); font-weight: 600; white-space: nowrap;
@@ -209,6 +209,8 @@ div.sourceCode, pre.sourceCode { background: var(--trk-band) !important; border:
 body:has(.trk-compact) section[id] { scroll-margin-top: 120px; }
 
 /* ---- Previous and next ------------------------------------------------- */
+.trk-context { margin: 3rem 0 0; padding: 0.6rem 0.9rem; background: var(--trk-band); border-radius: 3px; }
+.trk-context + .trk-pager, .trk-capstone-week + .trk-pager { margin-top: 1.2rem; }
 .trk-pager { display: flex; justify-content: space-between; gap: 1rem; margin: 4rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--sage-2); }
 .trk-pager a { display: block; max-width: 48%; text-decoration: none; color: var(--trk-ink); }
 .trk-pager .trk-next { margin-left: auto; text-align: right; }
@@ -224,6 +226,8 @@ body:has(.trk-tabs) .quarto-page-breadcrumbs { display: none !important; }
 body:has(.trk-tabs) .quarto-secondary-nav { display: none !important; }
 .trk-crumbs { margin: 0 0 1rem; font-size: 1rem; color: var(--trk-soft); }
 .trk-crumbs.is-above { margin: 1.5rem 0 -1rem; }
+.trk-course-use { margin: 0 0 1.5rem; padding: 0.7rem 1rem; background: var(--trk-band); border-left: 4px solid var(--trk-blue); border-radius: 3px; }
+.trk-course-use p { margin: 0.2rem 0; }
 
 /* ---- Module page --------------------------------------------------------- */
 .trk-week { background: var(--trk-band); box-shadow: 0 0 0 100vmax var(--trk-band); clip-path: inset(0 -100vmax); padding: 16px 0 20px; }
@@ -372,3 +376,36 @@ main table { overflow-wrap: break-word; }
 @media (min-width: 992px) {
   body:has(.trk-compact) #quarto-margin-sidebar { top: calc(var(--trk-top) + 56px) !important; max-height: calc(100vh - var(--trk-top) - 56px) !important; }
 }
+
+/* ---- Capstone ----------------------------------------------------------- */
+.trk-capstone-week { margin: 1.2rem 0; padding: 0.7rem 1rem; border-left: 4px solid var(--trk-ink); background: var(--trk-band); border-radius: 3px; }
+.trk-capstone-week p { margin: 0.2rem 0; }
+.trk-milestones th[scope="row"], .trk-milestones td:nth-child(2) { text-align: right; white-space: nowrap; }
+.trk-milestones tr:target { background: var(--trk-band); }
+
+/* ---- Practice, checklist, continue reading ------------------------------- */
+.trk-filtered { display: none !important; }
+.trk-practice-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1.5rem 0; padding: 0.6rem 0.8rem; background: var(--trk-band); border-radius: 3px; }
+.trk-practice-tools [role="group"] { display: inline-flex; }
+.trk-practice-tools button, .trk-check-tools button, .trk-resume button, .trk-confirm button {
+  padding: 0.15rem 0.7rem; border: 1.5px solid var(--trk-blue); background: #fff; color: var(--trk-blue); font-weight: 600; border-radius: 3px; line-height: 1.6;
+}
+.trk-practice-tools [role="group"] button + button { margin-left: -1.5px; }
+.trk-practice-tools button[aria-pressed="true"] { background: var(--trk-blue); color: #fff; }
+.trk-core-count { color: var(--trk-ink); font-weight: 600; }
+.trk-continue[href] { font-weight: 600; }
+.trk-checklist { margin: 0.9rem 0 0.4rem; }
+.trk-checklist > summary { display: inline-flex; gap: 0.4rem; cursor: pointer; font-weight: 700; color: var(--trk-ink); }
+.trk-check-count { font-weight: 400; color: var(--trk-soft); }
+.trk-checklist ol { list-style: none; margin: 0.6rem 0 0; padding: 0; max-width: 46rem; }
+.trk-checklist li { display: grid; grid-template-columns: 1.6rem 7.5rem 1fr auto; align-items: center; gap: 0 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid var(--sage-2); }
+.trk-checklist li:not(:has(input)) { grid-template-columns: 7.5rem 1fr auto; }
+.trk-checklist input { width: 1.1rem; height: 1.1rem; accent-color: var(--trk-blue); }
+.trk-phase, .trk-min { color: var(--trk-soft); font-size: 0.95rem; }
+.trk-check-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0.6rem 0 0; color: var(--trk-soft); font-size: 0.95rem; }
+.trk-resume { margin: -0.5rem 0 1.5rem; padding: 0.6rem 1rem; border-left: 4px solid var(--trk-here); background: var(--trk-band); border-radius: 3px; }
+.trk-resume p { margin: 0.15rem 0; }
+.trk-recent, .trk-resume-foot { font-size: 0.95rem; color: var(--trk-soft); }
+.trk-resume button { font-size: 0.9rem; padding: 0 0.5rem; margin-left: 0.3rem; }
+.trk-confirm { margin-left: 0.4rem; }
+.trk-confirm button { margin-left: 0.3rem; }

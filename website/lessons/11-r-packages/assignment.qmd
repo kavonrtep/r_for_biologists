@@ -1,5 +1,5 @@
 ---
-title: "Assignment: build the contigstats package"
+title: "Module 11 assignment: build the contigstats package"
 subtitle: "Module 11 · Assignment"
 description: "Build an R package from nothing around assembly contiguity: tests before code, a gap distinguished from an ambiguous base, roxygen documentation, a clean R CMD check, an installed package called from a fresh session, and a verdict on four draft assemblies."
 ---
@@ -11,6 +11,8 @@ The deliverable is not a script that prints a table. It is a **package** that an
 | | |
 |---|---|
 | **Starter** | Your assignment repository `11-contig-stats` on the course server. It contains the [Compare four draft assemblies](../../projects/contig-stats.qmd) starter, committed as received. |
+| **Where you work** | `~/11-contig-stats` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/11-contig-stats.git ~/11-contig-stats` in a server terminal. Not `~/practice/11-r-packages`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1, 2, 3, 4, 8 and 9: **manual** (the course pages and R help are allowed). Tasks 5 and 6: **agent** (OpenCode implements within the scope you give; you review, test and commit, and you supply every expected value yourself). Task 7: **tutor** (an assistant may explain roxygen syntax; you write the text). |
 | **You hand in** | The `contigstats/` package directory with `R/`, `tests/`, `man/`, `NAMESPACE` and `DESCRIPTION`; `notes.md` and `scripts/n_runs.R`; the updated `README.md`; and `scripts/compare.R` if you took the task 6 shortcut, in at least five commits, pushed before the deadline. The built tarball and `*.Rcheck/` are *not* committed. |
 | **Without an agent** | Tasks 5 and 6 can be written by hand, and that is a full answer, not a reduced one. Keep the same evidence: the scope you set before writing, the tests that had to pass, the result of running them, your decision, and a line in `notes.md` saying that you worked without an assistant. |

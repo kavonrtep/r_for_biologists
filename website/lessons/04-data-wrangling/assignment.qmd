@@ -1,5 +1,5 @@
 ---
-title: "Assignment: cold response in an expression array"
+title: "Module 4 assignment: cold response in an expression array"
 subtitle: "Module 4 · Assignment"
 description: "Tidy an array export with signal and call columns, join the sample sheet and probe annotation with row-count checks, compute fold changes, and check the result against known cold markers."
 ---
@@ -9,6 +9,8 @@ In the [case study](case-study.qmd) you cleaned accession codes, reshaped a geno
 | | |
 |---|---|
 | **Starter** | Your assignment repository `04-cold-expression` on the course server. It contains the [Cold response in an expression array](../../projects/cold-expression.qmd) starter. |
+| **Where you work** | `~/04-cold-expression` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/04-cold-expression.git ~/04-cold-expression` in a server terminal. Not `~/practice/04-data-wrangling`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1–7 and 9: **manual** (R help and the course pages are allowed; an assistant may explain an error message, but not write code). Task 8: **collaborator** (an assistant may write the plotting code; you check that each plot shows what it claims). |
 | **You hand in** | `scripts/cold.R`, `notes.md`, `results/cold_response.csv` and `results/markers.png`, committed and pushed before the deadline. |
 | **Stop point** | The after-class time is about 2 hours, including the practice exercises. If you reach it, stop: commit and push what works, and write in your notes which task you stopped at and what blocked you. *Going further* is optional. |

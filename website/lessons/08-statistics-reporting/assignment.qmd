@@ -1,5 +1,5 @@
 ---
-title: "Assignment: cell types in the Arabidopsis root tip"
+title: "Module 8 assignment: cell types in the Arabidopsis root tip"
 subtitle: "Module 8 · Assignment"
 description: "Cluster real single-cell RNA-seq data: align the cell table with the count matrix, remove damaged cells, write a test for normalisation, let a coding agent implement PCA and clustering under review, name the clusters from marker genes, test the markers with a false discovery rate, and say what cells from one sample can show."
 ---
@@ -9,6 +9,8 @@ In the [case study](case-study.qmd) the samples were the observations and PCA sh
 | | |
 |---|---|
 | **Starter** | Your assignment repository `08-root-cells` on the course server. It contains the [Cell types in the Arabidopsis root tip](../../projects/root-cells.qmd) starter, committed as received. |
+| **Where you work** | `~/08-root-cells` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/08-root-cells.git ~/08-root-cells` in a server terminal. Not `~/practice/08-statistics-reporting`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1, 2, 4 and 7: **manual** (the course pages and R help are allowed). Task 3: **agent** (OpenCode implements within the scope you give; you review, test and commit). Task 5: **collaborator** (an assistant may write the test function; you decide what is tested and explain the result). Task 6: **tutor** (an assistant may explain Quarto syntax; you write the report). |
 | **You hand in** | `R/normalise.R`, `tests/test_normalise.R`, `scripts/cluster_cells.R`, `report.qmd`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. Results and the rendered report are *not* committed. |
 | **Without an agent** | Every agent and collaborator task can be done by hand, and that is a full answer, not a reduced one. Write the code yourself and keep the same evidence: the plan or scope you set before writing, the test that had to pass, the result of running it, and a line in `notes.md` saying that you worked without an assistant. What is assessed is the specification, the verification and the interpretation, not who typed the implementation. |

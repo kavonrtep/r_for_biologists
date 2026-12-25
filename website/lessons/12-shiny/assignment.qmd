@@ -1,5 +1,5 @@
 ---
-title: "Assignment: a root-tip cell explorer"
+title: "Module 12 assignment: a root-tip cell explorer"
 subtitle: "Module 12 · Assignment"
 description: "Build a Shiny app on real single-cell RNA-seq data: test the calculations as plain functions first, then add a gene picker keyed by identifier, the expression map, a table per lineage from one reactive selection, filters with validation, a download, server tests with testServer and a manual test plan."
 ---
@@ -9,6 +9,8 @@ In the [case study](case-study.qmd), which you do in class, you repair an explor
 | | |
 |---|---|
 | **Starter** | Your assignment repository `12-cell-explorer` on the course server. It contains the [Root-tip cell explorer](../../projects/cell-explorer.qmd) starter, committed as received. |
+| **Where you work** | `~/12-cell-explorer` on the course server, opened in Positron. It is already there; if it is missing, run `git clone /srv/r-course/git/$USER/12-cell-explorer.git ~/12-cell-explorer` in a server terminal. Not `~/practice/12-shiny`, which is for practice, and not a downloaded ZIP, which has no hand-in. |
+| **Deadline** | Announced by your instructor in class. The last commit you pushed before it is marked. |
 | **Assistance** | Tasks 1, 2, 3, 5 and 9: **manual** (the course pages and R help are allowed). Tasks 4 and 6: **collaborator** (an assistant may write code you specify; you decide what it must do, test it and explain it). Task 7: **tutor** (an assistant may explain bslib with its own examples; you check the layout and write the test plan). Task 8, optional: **agent** (OpenCode implements within the scope you give; you review and test). |
 | **You hand in** | `app.R`, `R/explorer.R`, `tests/testthat/setup.R`, `tests/testthat/test-explorer.R`, `tests/testthat/test-server.R`, `README.md` and `notes.md`, in at least five commits, pushed before the deadline. |
 | **Without an assistant** | Every collaborator and agent task can be done by hand, and that is a full answer. Keep the same evidence: what you specified before writing, the test that had to pass and its result, and a line in `notes.md` saying you worked without an assistant. |
