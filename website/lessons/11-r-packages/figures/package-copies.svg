@@ -1,43 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" width="800" height="404" role="img" aria-label="One package in four forms: the source folder asmqc, the bundle asmqc_0.1.0.tar.gz made by R CMD build, the installed copy in a library made by R CMD INSTALL or devtools::install, and the package loaded in a session by library or ::. load_all goes straight from the source to the session. Below, a real run: asmqc 0.1.0 was installed, then contig_lengths was added to the source without reinstalling; after load_all it returns 10 5 10, but a fresh session using the installed copy fails because contig_lengths is not an exported object" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" width="800" height="404" role="img" aria-label="One package in four forms: the source folder asmqc, the bundle asmqc_0.1.0.tar.gz made by R CMD build, the installed copy in a library made by R CMD INSTALL or devtools::install, and the package loaded in a session by library or ::. load_all goes straight from the source to the session. Below, a real run: asmqc 0.1.0 was installed, then contig_lengths was added to the source without reinstalling; after load_all it returns 10 5 10, but a fresh session using the installed copy fails because contig_lengths is not an exported object" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>One package in four forms: the source folder asmqc, the bundle asmqc_0.1.0.tar.gz made by R CMD build, the installed copy in a library made by R CMD INSTALL or devtools::install, and the package loaded in a session by library or ::. load_all goes straight from the source to the session. Below, a real run: asmqc 0.1.0 was installed, then contig_lengths was added to the source without reinstalling; after load_all it returns 10 5 10, but a fresh session using the installed copy fails because contig_lengths is not an exported object</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Which copy runs? Source, bundle, installed, loaded</text>
-<rect x="20" y="92" width="130" height="70" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="32" y="114" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">source</text>
-<text x="32" y="134" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc/</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Which copy runs? Source, bundle, installed, loaded</text>
+<rect x="20" y="92" width="130" height="70" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="32" y="114" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">source</text>
+<text x="32" y="134" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc/</text>
 <text x="32" y="152" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">the folder you edit</text>
-<line x1="154" y1="127" x2="190" y2="127" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="172.0" y="184" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">R CMD build</text>
-<rect x="194" y="92" width="166" height="70" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="206" y="114" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">bundle</text>
-<text x="206" y="134" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc_0.1.0.tar.gz</text>
+<line x1="154" y1="127" x2="190" y2="127" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="172.0" y="184" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">R CMD build</text>
+<rect x="194" y="92" width="166" height="70" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="206" y="114" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">bundle</text>
+<text x="206" y="134" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc_0.1.0.tar.gz</text>
 <text x="206" y="152" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one file to send</text>
-<line x1="364" y1="127" x2="400" y2="127" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="382.0" y="184" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">R CMD INSTALL</text>
-<text x="382.0" y="200" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">devtools::install()</text>
-<rect x="404" y="92" width="198" height="70" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="416" y="114" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">installed</text>
-<text x="416" y="134" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">~/R/…-library/4.5/asmqc/</text>
+<line x1="364" y1="127" x2="400" y2="127" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="382.0" y="184" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">R CMD INSTALL</text>
+<text x="382.0" y="200" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">devtools::install()</text>
+<rect x="404" y="92" width="198" height="70" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="416" y="114" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">installed</text>
+<text x="416" y="134" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">~/R/…-library/4.5/asmqc/</text>
 <text x="416" y="152" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">in a library</text>
-<line x1="606" y1="127" x2="642" y2="127" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="624.0" y="184" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">library(asmqc)</text>
-<text x="624.0" y="200" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">or asmqc::fun()</text>
-<rect x="646" y="92" width="132" height="70" rx="8" fill="#cfe3d3" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="658" y="114" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">loaded</text>
-<text x="658" y="134" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start">in one R session</text>
+<line x1="606" y1="127" x2="642" y2="127" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="624.0" y="184" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">library(asmqc)</text>
+<text x="624.0" y="200" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">or asmqc::fun()</text>
+<rect x="646" y="92" width="132" height="70" rx="8" fill="#cfd6ef" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="658" y="114" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">loaded</text>
+<text x="658" y="134" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="start">in one R session</text>
 <text x="658" y="152" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">in memory</text>
 <path d="M88,90 C88,46 714,46 714,88" fill="none" stroke="#d9822b" stroke-width="2" marker-end="url(#arr)"/>
 <text x="399" y="52" font-size="12" font-weight="600" fill="#d9822b" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">load_all(): straight from the source, nothing installed</text>
-<text x="20" y="236" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="start">asmqc 0.1.0 installed, then contig_lengths() added to the source, not reinstalled:</text>
+<text x="20" y="236" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">asmqc 0.1.0 installed, then contig_lengths() added to the source, not reinstalled:</text>
 <text x="20" y="262" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">in asmqc/, after load_all()</text>
-<rect x="20" y="272" width="370" height="48" rx="6" fill="#cfe3d3" stroke="#cfe3d3" stroke-width="1.5"/>
-<text x="32" y="292" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&gt; contig_lengths(toy)</text>
-<text x="32" y="310" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[1] 10  5 10</text>
+<rect x="20" y="272" width="370" height="48" rx="6" fill="#cfd6ef" stroke="#cfd6ef" stroke-width="1.5"/>
+<text x="32" y="292" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&gt; contig_lengths(toy)</text>
+<text x="32" y="310" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[1] 10  5 10</text>
 <text x="410" y="262" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">a fresh session in ~ (the installed copy)</text>
 <rect x="410" y="272" width="370" height="66" rx="6" fill="#f6d6cf" stroke="#f6d6cf" stroke-width="1.5"/>
-<text x="422" y="292" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&gt; asmqc::contig_lengths(toy)</text>
+<text x="422" y="292" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&gt; asmqc::contig_lengths(toy)</text>
 <text x="422" y="310" font-size="12.5" font-weight="normal" fill="#b5452f" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error: 'contig_lengths' is not an exported</text>
 <text x="422" y="328" font-size="12.5" font-weight="normal" fill="#b5452f" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">object from 'namespace:asmqc'</text>
-<text x="20" y="372" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">Your own session sees the source; a colleague's sees the installed copy. Reinstall, then</text>
-<text x="20" y="390" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">test from a fresh session outside the project, as a colleague would.</text>
+<text x="20" y="372" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">Your own session sees the source; a colleague's sees the installed copy. Reinstall, then</text>
+<text x="20" y="390" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">test from a fresh session outside the project, as a colleague would.</text>
 </svg>

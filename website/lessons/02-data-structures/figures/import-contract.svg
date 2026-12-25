@@ -1,89 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Five raw lines of a semicolon file. Read with the separator, decimal mark, missing-value code and column classes stated, they give sample_id as text 001, 005, 019 and luc_ren as numbers 0.42, NA, 0.52. Read with only the separator and header, sample_id becomes the integers 1, 5, 19 and luc_ren the text 0,42, n.d., 0,52, without any error" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Five raw lines of a semicolon file. Read with the separator, decimal mark, missing-value code and column classes stated, they give sample_id as text 001, 005, 019 and luc_ren as numbers 0.42, NA, 0.52. Read with only the separator and header, sample_id becomes the integers 1, 5, 19 and luc_ren the text 0,42, n.d., 0,52, without any error" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Five raw lines of a semicolon file. Read with the separator, decimal mark, missing-value code and column classes stated, they give sample_id as text 001, 005, 019 and luc_ren as numbers 0.42, NA, 0.52. Read with only the separator and header, sample_id becomes the integers 1, 5, 19 and luc_ren the text 0,42, n.d., 0,52, without any error</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Text has no types: the import settings decide them</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Text has no types: the import settings decide them</text>
 <text x="20" y="56" font-size="13" font-weight="600" fill="#555" text-anchor="start">raw lines</text>
-<rect x="20" y="66" width="220" height="112" fill="#f7f7f2" stroke="#dfe8dc" rx="6"/>
+<rect x="20" y="66" width="220" height="112" fill="#f7f7f2" stroke="#d5dbed" rx="6"/>
 <text x="30" y="86" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"># n.d. = not determined</text>
-<text x="30" y="106" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sample_id;genotype;luc_ren</text>
-<text x="30" y="126" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">001;Ler;0,42</text>
-<text x="30" y="146" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">005;Ler;n.d.</text>
-<text x="30" y="166" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">019;abi1-1;0,52</text>
-<text x="548" y="52" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">every setting stated</text>
-<rect x="548" y="60" width="86" height="20" fill="#1e4d33" stroke="white"/>
+<text x="30" y="106" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sample_id;genotype;luc_ren</text>
+<text x="30" y="126" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">001;Ler;0,42</text>
+<text x="30" y="146" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">005;Ler;n.d.</text>
+<text x="30" y="166" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">019;abi1-1;0,52</text>
+<text x="548" y="52" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">every setting stated</text>
+<rect x="548" y="60" width="86" height="20" fill="#171f3d" stroke="white"/>
 <text x="591.0" y="74" font-size="12" font-weight="600" fill="white" text-anchor="middle">sample_id</text>
-<rect x="548" y="80" width="86" height="18" fill="#dfe8dc" stroke="white"/>
-<text x="591.0" y="93.0" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">chr</text>
-<rect x="548" y="98" width="86" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="591.0" y="112.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;001&quot;</text>
-<rect x="548" y="118" width="86" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="591.0" y="132.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;005&quot;</text>
-<rect x="548" y="138" width="86" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="591.0" y="152.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;019&quot;</text>
-<rect x="634" y="60" width="80" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="548" y="80" width="86" height="18" fill="#d5dbed" stroke="white"/>
+<text x="591.0" y="93.0" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">chr</text>
+<rect x="548" y="98" width="86" height="20" fill="white" stroke="#d5dbed"/>
+<text x="591.0" y="112.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;001&quot;</text>
+<rect x="548" y="118" width="86" height="20" fill="white" stroke="#d5dbed"/>
+<text x="591.0" y="132.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;005&quot;</text>
+<rect x="548" y="138" width="86" height="20" fill="white" stroke="#d5dbed"/>
+<text x="591.0" y="152.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;019&quot;</text>
+<rect x="634" y="60" width="80" height="20" fill="#171f3d" stroke="white"/>
 <text x="674.0" y="74" font-size="12" font-weight="600" fill="white" text-anchor="middle">genotype</text>
-<rect x="634" y="80" width="80" height="18" fill="#dfe8dc" stroke="white"/>
-<text x="674.0" y="93.0" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">chr</text>
-<rect x="634" y="98" width="80" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="674.0" y="112.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
-<rect x="634" y="118" width="80" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="674.0" y="132.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
-<rect x="634" y="138" width="80" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="674.0" y="152.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;abi1-1&quot;</text>
-<rect x="714" y="60" width="86" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="634" y="80" width="80" height="18" fill="#d5dbed" stroke="white"/>
+<text x="674.0" y="93.0" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">chr</text>
+<rect x="634" y="98" width="80" height="20" fill="white" stroke="#d5dbed"/>
+<text x="674.0" y="112.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
+<rect x="634" y="118" width="80" height="20" fill="white" stroke="#d5dbed"/>
+<text x="674.0" y="132.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
+<rect x="634" y="138" width="80" height="20" fill="white" stroke="#d5dbed"/>
+<text x="674.0" y="152.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;abi1-1&quot;</text>
+<rect x="714" y="60" width="86" height="20" fill="#171f3d" stroke="white"/>
 <text x="757.0" y="74" font-size="12" font-weight="600" fill="white" text-anchor="middle">luc_ren</text>
-<rect x="714" y="80" width="86" height="18" fill="#dfe8dc" stroke="white"/>
-<text x="757.0" y="93.0" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">num</text>
-<rect x="714" y="98" width="86" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="757.0" y="112.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.42</text>
-<rect x="714" y="118" width="86" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="757.0" y="132.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NA</text>
-<rect x="714" y="138" width="86" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="757.0" y="152.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.52</text>
-<line x1="250" y1="86" x2="536" y2="86" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="262" y="108" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sep = &quot;;&quot;, header = TRUE</text>
+<rect x="714" y="80" width="86" height="18" fill="#d5dbed" stroke="white"/>
+<text x="757.0" y="93.0" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">num</text>
+<rect x="714" y="98" width="86" height="20" fill="white" stroke="#d5dbed"/>
+<text x="757.0" y="112.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.42</text>
+<rect x="714" y="118" width="86" height="20" fill="white" stroke="#d5dbed"/>
+<text x="757.0" y="132.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NA</text>
+<rect x="714" y="138" width="86" height="20" fill="white" stroke="#d5dbed"/>
+<text x="757.0" y="152.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.52</text>
+<line x1="250" y1="86" x2="536" y2="86" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="262" y="108" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sep = &quot;;&quot;, header = TRUE</text>
 <text x="530" y="108" font-size="11.5" font-weight="normal" fill="#555" text-anchor="end">as below</text>
-<text x="262" y="125" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">dec = &quot;,&quot;</text>
+<text x="262" y="125" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">dec = &quot;,&quot;</text>
 <text x="530" y="125" font-size="11.5" font-weight="normal" fill="#555" text-anchor="end">0,42 → 0.42</text>
-<text x="262" y="142" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">na.strings = &quot;n.d.&quot;</text>
+<text x="262" y="142" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">na.strings = &quot;n.d.&quot;</text>
 <text x="530" y="142" font-size="11.5" font-weight="normal" fill="#555" text-anchor="end">n.d. → NA</text>
-<text x="262" y="159" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">colClasses = c(sample_id =</text>
-<text x="278" y="176" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;character&quot;)</text>
+<text x="262" y="159" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">colClasses = c(sample_id =</text>
+<text x="278" y="176" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;character&quot;)</text>
 <text x="530" y="176" font-size="11.5" font-weight="normal" fill="#555" text-anchor="end">001 stays 001</text>
-<line x1="130" y1="186" x2="130" y2="260" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<line x1="130" y1="260" x2="536" y2="260" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="130" y1="186" x2="130" y2="260" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="130" y1="260" x2="536" y2="260" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
 <text x="150" y="252" font-size="11.5" font-weight="normal" fill="#d9822b" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">read.table(file, sep = &quot;;&quot;, header = TRUE)</text>
 <text x="548" y="222" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">only the separator and header</text>
-<rect x="548" y="230" width="86" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="548" y="230" width="86" height="20" fill="#171f3d" stroke="white"/>
 <text x="591.0" y="244" font-size="12" font-weight="600" fill="white" text-anchor="middle">sample_id</text>
 <rect x="548" y="250" width="86" height="18" fill="#fbd9b0" stroke="white"/>
 <text x="591.0" y="263.0" font-size="11.5" font-weight="normal" fill="#d9822b" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">int</text>
-<rect x="548" y="268" width="86" height="20" fill="#fbd9b0" stroke="#dfe8dc"/>
-<text x="591.0" y="282.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="548" y="288" width="86" height="20" fill="#fbd9b0" stroke="#dfe8dc"/>
-<text x="591.0" y="302.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">5</text>
-<rect x="548" y="308" width="86" height="20" fill="#fbd9b0" stroke="#dfe8dc"/>
-<text x="591.0" y="322.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">19</text>
-<rect x="634" y="230" width="80" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="548" y="268" width="86" height="20" fill="#fbd9b0" stroke="#d5dbed"/>
+<text x="591.0" y="282.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<rect x="548" y="288" width="86" height="20" fill="#fbd9b0" stroke="#d5dbed"/>
+<text x="591.0" y="302.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">5</text>
+<rect x="548" y="308" width="86" height="20" fill="#fbd9b0" stroke="#d5dbed"/>
+<text x="591.0" y="322.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">19</text>
+<rect x="634" y="230" width="80" height="20" fill="#171f3d" stroke="white"/>
 <text x="674.0" y="244" font-size="12" font-weight="600" fill="white" text-anchor="middle">genotype</text>
-<rect x="634" y="250" width="80" height="18" fill="#dfe8dc" stroke="white"/>
-<text x="674.0" y="263.0" font-size="11.5" font-weight="normal" fill="#1e4d33" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">chr</text>
-<rect x="634" y="268" width="80" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="674.0" y="282.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
-<rect x="634" y="288" width="80" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="674.0" y="302.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
-<rect x="634" y="308" width="80" height="20" fill="white" stroke="#dfe8dc"/>
-<text x="674.0" y="322.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;abi1-1&quot;</text>
-<rect x="714" y="230" width="86" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="634" y="250" width="80" height="18" fill="#d5dbed" stroke="white"/>
+<text x="674.0" y="263.0" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">chr</text>
+<rect x="634" y="268" width="80" height="20" fill="white" stroke="#d5dbed"/>
+<text x="674.0" y="282.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
+<rect x="634" y="288" width="80" height="20" fill="white" stroke="#d5dbed"/>
+<text x="674.0" y="302.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;Ler&quot;</text>
+<rect x="634" y="308" width="80" height="20" fill="white" stroke="#d5dbed"/>
+<text x="674.0" y="322.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;abi1-1&quot;</text>
+<rect x="714" y="230" width="86" height="20" fill="#171f3d" stroke="white"/>
 <text x="757.0" y="244" font-size="12" font-weight="600" fill="white" text-anchor="middle">luc_ren</text>
 <rect x="714" y="250" width="86" height="18" fill="#fbd9b0" stroke="white"/>
 <text x="757.0" y="263.0" font-size="11.5" font-weight="normal" fill="#d9822b" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">chr</text>
-<rect x="714" y="268" width="86" height="20" fill="#fbd9b0" stroke="#dfe8dc"/>
-<text x="757.0" y="282.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;0,42&quot;</text>
-<rect x="714" y="288" width="86" height="20" fill="#fbd9b0" stroke="#dfe8dc"/>
-<text x="757.0" y="302.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;n.d.&quot;</text>
-<rect x="714" y="308" width="86" height="20" fill="#fbd9b0" stroke="#dfe8dc"/>
-<text x="757.0" y="322.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;0,52&quot;</text>
-<text x="150" y="288" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">No error, no warning. Only str() shows</text>
-<text x="150" y="306" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">the zeros gone and the ratios as text.</text>
+<rect x="714" y="268" width="86" height="20" fill="#fbd9b0" stroke="#d5dbed"/>
+<text x="757.0" y="282.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;0,42&quot;</text>
+<rect x="714" y="288" width="86" height="20" fill="#fbd9b0" stroke="#d5dbed"/>
+<text x="757.0" y="302.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;n.d.&quot;</text>
+<rect x="714" y="308" width="86" height="20" fill="#fbd9b0" stroke="#d5dbed"/>
+<text x="757.0" y="322.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;0,52&quot;</text>
+<text x="150" y="288" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">No error, no warning. Only str() shows</text>
+<text x="150" y="306" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">the zeros gone and the ratios as text.</text>
 </svg>

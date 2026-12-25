@@ -1,29 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418" role="img" aria-label="The assignment's app.R in three bands: library(shiny), load_explorer_data and the ui run once when the app starts and are shared by every visitor; the server function runs once per visitor, filling the gene picker; reactive(), renderPlot() and downloadHandler() run again and again, when an input they read changes or on a click." font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418" role="img" aria-label="The assignment's app.R in three bands: library(shiny), load_explorer_data and the ui run once when the app starts and are shared by every visitor; the server function runs once per visitor, filling the gene picker; reactive(), renderPlot() and downloadHandler() run again and again, when an input they read changes or on a click." font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The assignment's app.R in three bands: library(shiny), load_explorer_data and the ui run once when the app starts and are shared by every visitor; the server function runs once per visitor, filling the gene picker; reactive(), renderPlot() and downloadHandler() run again and again, when an input they read changes or on a click.</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Where a line sits in app.R decides when it runs</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Where a line sits in app.R decides when it runs</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The assignment's app.R, shortened</text>
 <rect x="20" y="66" width="500" height="90" rx="6" fill="#e4ecf4" stroke="#b9c9dc"/>
-<text x="34" y="88" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">library(shiny)</text>
-<text x="34" y="112" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">explorer &lt;- load_explorer_data("data")</text>
-<text x="34" y="136" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">ui &lt;- page_sidebar(…)</text>
-<line x1="530" y1="70" x2="530" y2="152" stroke="#2f6b48" stroke-width="2"/>
-<text x="546" y="108.0" font-size="14" font-weight="700" fill="#1e4d33" text-anchor="start">once, when the app starts</text>
+<text x="34" y="88" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">library(shiny)</text>
+<text x="34" y="112" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">explorer &lt;- load_explorer_data("data")</text>
+<text x="34" y="136" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">ui &lt;- page_sidebar(…)</text>
+<line x1="530" y1="70" x2="530" y2="152" stroke="#2f3fb8" stroke-width="2"/>
+<text x="546" y="108.0" font-size="14" font-weight="700" fill="#171f3d" text-anchor="start">once, when the app starts</text>
 <text x="546" y="127.0" font-size="12" font-weight="normal" fill="#555" text-anchor="start">data read once, shared by every visitor</text>
-<rect x="20" y="166" width="500" height="66" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="34" y="188" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">server &lt;- function(input, output, session) {</text>
-<text x="56" y="212" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">updateSelectizeInput(session, "gene", …)</text>
-<line x1="530" y1="170" x2="530" y2="228" stroke="#2f6b48" stroke-width="2"/>
-<text x="546" y="196.0" font-size="14" font-weight="700" fill="#1e4d33" text-anchor="start">once per visitor</text>
+<rect x="20" y="166" width="500" height="66" rx="6" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="34" y="188" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">server &lt;- function(input, output, session) {</text>
+<text x="56" y="212" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">updateSelectizeInput(session, "gene", …)</text>
+<line x1="530" y1="170" x2="530" y2="228" stroke="#2f3fb8" stroke-width="2"/>
+<text x="546" y="196.0" font-size="14" font-weight="700" fill="#171f3d" text-anchor="start">once per visitor</text>
 <text x="546" y="215.0" font-size="12" font-weight="normal" fill="#555" text-anchor="start">each visitor gets their own server</text>
 <rect x="20" y="242" width="500" height="90" rx="6" fill="#fbd9b0" stroke="#f0c48f"/>
-<text x="56" y="264" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">selected &lt;- reactive({ … })</text>
-<text x="56" y="288" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$umap &lt;- renderPlot({ … })</text>
-<text x="56" y="312" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$download &lt;- downloadHandler(…)</text>
-<line x1="530" y1="246" x2="530" y2="328" stroke="#2f6b48" stroke-width="2"/>
-<text x="546" y="284.0" font-size="14" font-weight="700" fill="#1e4d33" text-anchor="start">again and again</text>
+<text x="56" y="264" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">selected &lt;- reactive({ … })</text>
+<text x="56" y="288" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$umap &lt;- renderPlot({ … })</text>
+<text x="56" y="312" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">output$download &lt;- downloadHandler(…)</text>
+<line x1="530" y1="246" x2="530" y2="328" stroke="#2f3fb8" stroke-width="2"/>
+<text x="546" y="284.0" font-size="14" font-weight="700" fill="#171f3d" text-anchor="start">again and again</text>
 <text x="546" y="303.0" font-size="12" font-weight="normal" fill="#555" text-anchor="start">when an input it reads changes, or on a click</text>
-<text x="34" y="346" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">}</text>
-<text x="20" y="370" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">shinyApp(ui, server)</text>
+<text x="34" y="346" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">}</text>
+<text x="20" y="370" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">shinyApp(ui, server)</text>
 <text x="20" y="402" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">Slow work at the top runs once; the same line inside renderPlot() runs on every change.</text>
 </svg>

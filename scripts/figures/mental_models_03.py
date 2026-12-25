@@ -1,4 +1,4 @@
-"""Draw the module 3 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 3 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_03.py website/lessons/03-functions-testing/figures
 Numbers come from the case study (data/salt_counts.csv): gene142 has 10 10 10 4 3 2 5 1 reads,
@@ -16,7 +16,7 @@ OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 
 NUM = COL["a"][1]          # a number
-TRUE_, FALSE_ = "#bfe0c4", "#eeeeee"
+TRUE_, FALSE_ = "#c5ccef", "#eeeeee"
 TXT = {"ok": GROUP[0], "low": GROUP[1], "expressed": GROUP[0], "dropped": GROUP[1]}
 
 

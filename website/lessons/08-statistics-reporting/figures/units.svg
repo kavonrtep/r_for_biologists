@@ -1,110 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" role="img" aria-label="Four control and four heat plants, each drawn as a box with its three qPCR well values and their mean; a t-test that treats the 24 wells as independent gives p = 0.006, and a t-test on the 8 plant means gives p = 0.16" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" role="img" aria-label="Four control and four heat plants, each drawn as a box with its three qPCR well values and their mean; a t-test that treats the 24 wells as independent gives p = 0.006, and a t-test on the 8 plant means gives p = 0.16" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Four control and four heat plants, each drawn as a box with its three qPCR well values and their mean; a t-test that treats the 24 wells as independent gives p = 0.006, and a t-test on the 8 plant means gives p = 0.16</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Count the units, not the measurements</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Count the units, not the measurements</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">Heat was applied to plants; each plant's RNA was measured in 3 qPCR wells (ΔCt).</text>
-<rect x="20" y="64" width="370" height="196" rx="10" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="32" y="84" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">control: 4 plants</text>
-<rect x="30.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="70.75" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P1</text>
-<rect x="42.0" y="120" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="70.75" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">7.16</text>
-<rect x="42.0" y="142" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="70.75" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">7.41</text>
-<rect x="42.0" y="164" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="70.75" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">7.19</text>
+<rect x="20" y="64" width="370" height="196" rx="10" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="32" y="84" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">control: 4 plants</text>
+<rect x="30.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="70.75" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P1</text>
+<rect x="42.0" y="120" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="70.75" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">7.16</text>
+<rect x="42.0" y="142" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="70.75" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">7.41</text>
+<rect x="42.0" y="164" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="70.75" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">7.19</text>
 <text x="70.75" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="38.0" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="70.75" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">7.25</text>
-<rect x="119.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="160.25" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P2</text>
-<rect x="131.5" y="120" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="160.25" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.73</text>
-<rect x="131.5" y="142" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="160.25" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.68</text>
-<rect x="131.5" y="164" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="160.25" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.44</text>
+<rect x="38.0" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="70.75" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">7.25</text>
+<rect x="119.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="160.25" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P2</text>
+<rect x="131.5" y="120" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="160.25" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.73</text>
+<rect x="131.5" y="142" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="160.25" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.68</text>
+<rect x="131.5" y="164" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="160.25" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.44</text>
 <text x="160.25" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="127.5" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="160.25" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">5.62</text>
-<rect x="209.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="249.75" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P3</text>
-<rect x="221.0" y="120" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="249.75" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.88</text>
-<rect x="221.0" y="142" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="249.75" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.71</text>
-<rect x="221.0" y="164" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="249.75" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.55</text>
+<rect x="127.5" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="160.25" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5.62</text>
+<rect x="209.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="249.75" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P3</text>
+<rect x="221.0" y="120" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="249.75" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.88</text>
+<rect x="221.0" y="142" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="249.75" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.71</text>
+<rect x="221.0" y="164" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="249.75" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.55</text>
 <text x="249.75" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="217.0" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="249.75" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">5.71</text>
-<rect x="298.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="339.25" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P4</text>
-<rect x="310.5" y="120" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="339.25" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.76</text>
-<rect x="310.5" y="142" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="339.25" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.79</text>
-<rect x="310.5" y="164" width="57.5" height="22" fill="#cfe3d3" stroke="white"/>
-<text x="339.25" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.91</text>
+<rect x="217.0" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="249.75" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5.71</text>
+<rect x="298.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="339.25" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P4</text>
+<rect x="310.5" y="120" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="339.25" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.76</text>
+<rect x="310.5" y="142" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="339.25" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.79</text>
+<rect x="310.5" y="164" width="57.5" height="22" fill="#cfd6ef" stroke="white"/>
+<text x="339.25" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.91</text>
 <text x="339.25" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="306.5" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="339.25" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">5.82</text>
-<rect x="410" y="64" width="370" height="196" rx="10" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="422" y="84" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">heat: 4 plants</text>
-<rect x="420.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="460.75" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P5</text>
+<rect x="306.5" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="339.25" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5.82</text>
+<rect x="410" y="64" width="370" height="196" rx="10" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="422" y="84" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">heat: 4 plants</text>
+<rect x="420.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="460.75" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P5</text>
 <rect x="432.0" y="120" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="460.75" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.12</text>
+<text x="460.75" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.12</text>
 <rect x="432.0" y="142" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="460.75" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.10</text>
+<text x="460.75" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.10</text>
 <rect x="432.0" y="164" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="460.75" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.17</text>
+<text x="460.75" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.17</text>
 <text x="460.75" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="428.0" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="460.75" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">5.13</text>
-<rect x="509.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="550.25" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P6</text>
+<rect x="428.0" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="460.75" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5.13</text>
+<rect x="509.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="550.25" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P6</text>
 <rect x="521.5" y="120" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="550.25" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">4.86</text>
+<text x="550.25" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">4.86</text>
 <rect x="521.5" y="142" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="550.25" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.18</text>
+<text x="550.25" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.18</text>
 <rect x="521.5" y="164" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="550.25" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.05</text>
+<text x="550.25" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.05</text>
 <text x="550.25" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="517.5" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="550.25" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">5.03</text>
-<rect x="599.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="639.75" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P7</text>
+<rect x="517.5" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="550.25" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5.03</text>
+<rect x="599.0" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="639.75" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P7</text>
 <rect x="611.0" y="120" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="639.75" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.96</text>
+<text x="639.75" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.96</text>
 <rect x="611.0" y="142" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="639.75" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.95</text>
+<text x="639.75" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.95</text>
 <rect x="611.0" y="164" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="639.75" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.76</text>
+<text x="639.75" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.76</text>
 <text x="639.75" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="607.0" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="639.75" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">5.89</text>
-<rect x="688.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="729.25" y="112" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">P8</text>
+<rect x="607.0" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="639.75" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5.89</text>
+<rect x="688.5" y="94" width="81.5" height="156" rx="7" fill="white" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="729.25" y="112" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">P8</text>
 <rect x="700.5" y="120" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="729.25" y="135" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.41</text>
+<text x="729.25" y="135" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.41</text>
 <rect x="700.5" y="142" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="729.25" y="157" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.34</text>
+<text x="729.25" y="157" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.34</text>
 <rect x="700.5" y="164" width="57.5" height="22" fill="#f6dcc0" stroke="white"/>
-<text x="729.25" y="179" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle">5.53</text>
+<text x="729.25" y="179" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle">5.53</text>
 <text x="729.25" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">mean</text>
-<rect x="696.5" y="210" width="65.5" height="26" fill="white" stroke="#1e4d33" stroke-width="1.6" rx="4"/>
-<text x="729.25" y="228" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">5.43</text>
+<rect x="696.5" y="210" width="65.5" height="26" fill="white" stroke="#171f3d" stroke-width="1.6" rx="4"/>
+<text x="729.25" y="228" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5.43</text>
 <text x="20" y="284" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">wells</text>
-<text x="64" y="284" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">= technical replicates: they share one plant's RNA, so they are not independent.</text>
-<text x="20" y="304" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">plants</text>
-<text x="70" y="304" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">= experimental units: the treatment was applied to each one independently.</text>
+<text x="64" y="284" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">= technical replicates: they share one plant's RNA, so they are not independent.</text>
+<text x="20" y="304" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">plants</text>
+<text x="70" y="304" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">= experimental units: the treatment was applied to each one independently.</text>
 <rect x="20" y="324" width="760" height="26" fill="white" stroke="#d9822b" rx="5" stroke-width="1.4"/>
 <text x="32" y="342" font-size="13.5" font-weight="600" fill="#d9822b" text-anchor="start">24 wells as n</text>
-<text x="200" y="342" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">t = 3.18, p = 0.006</text>
+<text x="200" y="342" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">t = 3.18, p = 0.006</text>
 <text x="400" y="342" font-size="13" font-weight="normal" fill="#d9822b" text-anchor="start" font-style="italic">pseudoreplication: a p-value far too small</text>
-<rect x="20" y="354" width="760" height="26" fill="white" stroke="#1e4d33" rx="5" stroke-width="1.4"/>
-<text x="32" y="372" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="start">8 plant means as n</text>
-<text x="200" y="372" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">t = 1.69, p = 0.16</text>
-<text x="400" y="372" font-size="13" font-weight="normal" fill="#1e4d33" text-anchor="start" font-style="italic">the honest answer: the evidence is weak</text>
+<rect x="20" y="354" width="760" height="26" fill="white" stroke="#171f3d" rx="5" stroke-width="1.4"/>
+<text x="32" y="372" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">8 plant means as n</text>
+<text x="200" y="372" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">t = 1.69, p = 0.16</text>
+<text x="400" y="372" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" font-style="italic">the honest answer: the evidence is weak</text>
 </svg>

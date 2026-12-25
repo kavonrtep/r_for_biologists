@@ -1,87 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 472" width="780" height="472" role="img" aria-label="Five treatment labels stored as a factor: by default the codes are 2 1 1 2 1 with ABA as level 1; with levels set to control and ABA the codes are 1 2 2 1 2 with control as level 1. Below, as.numeric on a factor of temperatures gives the codes 1 2 3 2, and converting to text first gives 30 37 42 37" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 472" width="780" height="472" role="img" aria-label="Five treatment labels stored as a factor: by default the codes are 2 1 1 2 1 with ABA as level 1; with levels set to control and ABA the codes are 1 2 2 1 2 with control as level 1. Below, as.numeric on a factor of temperatures gives the codes 1 2 3 2, and converting to text first gives 30 37 42 37" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Five treatment labels stored as a factor: by default the codes are 2 1 1 2 1 with ABA as level 1; with levels set to control and ABA the codes are 1 2 2 1 2 with control as level 1. Below, as.numeric on a factor of temperatures gives the codes 1 2 3 2, and converting to text first gives 30 37 42 37</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A factor stores integer codes and a table of levels</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">A factor stores integer codes and a table of levels</text>
 <text x="20" y="110" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">x (text)</text>
-<rect x="20" y="120" width="96" height="20" fill="#dfe8dc" stroke="white"/>
-<text x="68.0" y="134.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
-<rect x="20" y="140" width="96" height="20" fill="#dfe8dc" stroke="white"/>
-<text x="68.0" y="154.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
-<rect x="20" y="160" width="96" height="20" fill="#dfe8dc" stroke="white"/>
-<text x="68.0" y="174.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
-<rect x="20" y="180" width="96" height="20" fill="#dfe8dc" stroke="white"/>
-<text x="68.0" y="194.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
-<rect x="20" y="200" width="96" height="20" fill="#dfe8dc" stroke="white"/>
-<text x="68.0" y="214.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
-<text x="220" y="56" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">factor(x)</text>
+<rect x="20" y="120" width="96" height="20" fill="#d5dbed" stroke="white"/>
+<text x="68.0" y="134.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
+<rect x="20" y="140" width="96" height="20" fill="#d5dbed" stroke="white"/>
+<text x="68.0" y="154.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
+<rect x="20" y="160" width="96" height="20" fill="#d5dbed" stroke="white"/>
+<text x="68.0" y="174.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
+<rect x="20" y="180" width="96" height="20" fill="#d5dbed" stroke="white"/>
+<text x="68.0" y="194.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
+<rect x="20" y="200" width="96" height="20" fill="#d5dbed" stroke="white"/>
+<text x="68.0" y="214.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
+<text x="220" y="56" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">factor(x)</text>
 <text x="220" y="78" font-size="12" font-weight="600" fill="#555" text-anchor="start">codes</text>
-<rect x="220" y="84" width="34" height="20" fill="#bcc6e6" stroke="white"/>
-<text x="237.0" y="98.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="220" y="84" width="34" height="20" fill="#b5dede" stroke="white"/>
+<text x="237.0" y="98.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
 <rect x="220" y="104" width="34" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="237.0" y="118.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<text x="237.0" y="118.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
 <rect x="220" y="124" width="34" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="237.0" y="138.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="220" y="144" width="34" height="20" fill="#bcc6e6" stroke="white"/>
-<text x="237.0" y="158.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<text x="237.0" y="138.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<rect x="220" y="144" width="34" height="20" fill="#b5dede" stroke="white"/>
+<text x="237.0" y="158.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
 <rect x="220" y="164" width="34" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="237.0" y="178.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<text x="237.0" y="178.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
 <text x="290" y="78" font-size="12" font-weight="600" fill="#555" text-anchor="start">levels</text>
 <rect x="290" y="84" width="30" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="305.0" y="98.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<text x="305.0" y="98.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
 <rect x="320" y="84" width="90" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="365.0" y="98.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
-<rect x="290" y="104" width="30" height="20" fill="#eef3ec" stroke="white"/>
-<text x="305.0" y="118.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
-<rect x="320" y="104" width="90" height="20" fill="#eef3ec" stroke="white"/>
-<text x="365.0" y="118.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
+<text x="365.0" y="98.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
+<rect x="290" y="104" width="30" height="20" fill="#edf0f8" stroke="white"/>
+<text x="305.0" y="118.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="320" y="104" width="90" height="20" fill="#edf0f8" stroke="white"/>
+<text x="365.0" y="118.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
 <text x="430" y="98" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">level 1 is the reference</text>
 <text x="430" y="116" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">alphabetical by default, and the order</text>
 <text x="430" y="134" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">depends on the computer's locale</text>
-<text x="220" y="206" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">factor(x, levels = c(&quot;control&quot;, &quot;ABA&quot;))</text>
+<text x="220" y="206" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">factor(x, levels = c(&quot;control&quot;, &quot;ABA&quot;))</text>
 <text x="220" y="228" font-size="12" font-weight="600" fill="#555" text-anchor="start">codes</text>
 <rect x="220" y="234" width="34" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="237.0" y="248.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="220" y="254" width="34" height="20" fill="#bcc6e6" stroke="white"/>
-<text x="237.0" y="268.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
-<rect x="220" y="274" width="34" height="20" fill="#bcc6e6" stroke="white"/>
-<text x="237.0" y="288.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<text x="237.0" y="248.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<rect x="220" y="254" width="34" height="20" fill="#b5dede" stroke="white"/>
+<text x="237.0" y="268.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="220" y="274" width="34" height="20" fill="#b5dede" stroke="white"/>
+<text x="237.0" y="288.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
 <rect x="220" y="294" width="34" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="237.0" y="308.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="220" y="314" width="34" height="20" fill="#bcc6e6" stroke="white"/>
-<text x="237.0" y="328.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<text x="237.0" y="308.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<rect x="220" y="314" width="34" height="20" fill="#b5dede" stroke="white"/>
+<text x="237.0" y="328.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
 <text x="290" y="228" font-size="12" font-weight="600" fill="#555" text-anchor="start">levels</text>
 <rect x="290" y="234" width="30" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="305.0" y="248.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<text x="305.0" y="248.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
 <rect x="320" y="234" width="90" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="365.0" y="248.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
-<rect x="290" y="254" width="30" height="20" fill="#eef3ec" stroke="white"/>
-<text x="305.0" y="268.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
-<rect x="320" y="254" width="90" height="20" fill="#eef3ec" stroke="white"/>
-<text x="365.0" y="268.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
+<text x="365.0" y="248.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;control&quot;</text>
+<rect x="290" y="254" width="30" height="20" fill="#edf0f8" stroke="white"/>
+<text x="305.0" y="268.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="320" y="254" width="90" height="20" fill="#edf0f8" stroke="white"/>
+<text x="365.0" y="268.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">&quot;ABA&quot;</text>
 <text x="430" y="248" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">level 1 is the reference</text>
 <text x="430" y="266" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">chosen by you: the control</text>
-<line x1="124" y1="150" x2="212" y2="110" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<line x1="124" y1="190" x2="212" y2="260" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="20" y="370" font-size="15" font-weight="600" fill="#1e4d33" text-anchor="start">The number trap</text>
-<text x="20" y="396" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">f &lt;- factor(c(&quot;30&quot;, &quot;37&quot;, &quot;42&quot;, &quot;37&quot;))</text>
-<text x="20" y="426" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">as.numeric(f)</text>
+<line x1="124" y1="150" x2="212" y2="110" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="124" y1="190" x2="212" y2="260" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="20" y="370" font-size="15" font-weight="600" fill="#171f3d" text-anchor="start">The number trap</text>
+<text x="20" y="396" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">f &lt;- factor(c(&quot;30&quot;, &quot;37&quot;, &quot;42&quot;, &quot;37&quot;))</text>
+<text x="20" y="426" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">as.numeric(f)</text>
 <rect x="260" y="412" width="40" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="280.0" y="426.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<text x="280.0" y="426.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
 <rect x="300" y="412" width="40" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="320.0" y="426.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<text x="320.0" y="426.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
 <rect x="340" y="412" width="40" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="360.0" y="426.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3</text>
+<text x="360.0" y="426.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3</text>
 <rect x="380" y="412" width="40" height="20" fill="#fbd9b0" stroke="white"/>
-<text x="400.0" y="426.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<text x="400.0" y="426.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
 <text x="430" y="426" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">the codes</text>
-<text x="20" y="456" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">as.numeric(as.character(f))</text>
+<text x="20" y="456" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">as.numeric(as.character(f))</text>
 <rect x="260" y="442" width="40" height="20" fill="#d8c3e0" stroke="white"/>
-<text x="280.0" y="456.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">30</text>
+<text x="280.0" y="456.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">30</text>
 <rect x="300" y="442" width="40" height="20" fill="#d8c3e0" stroke="white"/>
-<text x="320.0" y="456.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">37</text>
+<text x="320.0" y="456.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">37</text>
 <rect x="340" y="442" width="40" height="20" fill="#d8c3e0" stroke="white"/>
-<text x="360.0" y="456.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">42</text>
+<text x="360.0" y="456.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">42</text>
 <rect x="380" y="442" width="40" height="20" fill="#d8c3e0" stroke="white"/>
-<text x="400.0" y="456.0" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">37</text>
-<text x="430" y="456" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">the labels, as numbers</text>
+<text x="400.0" y="456.0" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">37</text>
+<text x="430" y="456" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">the labels, as numbers</text>
 </svg>

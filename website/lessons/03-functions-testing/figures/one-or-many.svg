@@ -1,124 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="Gene142's eight counts through four expressions: x >= 10 gives eight TRUE or FALSE values, sum gives one number, ifelse gives eight labels, and if takes one TRUE or FALSE to choose a branch but stops with an error when given eight" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="Gene142's eight counts through four expressions: x >= 10 gives eight TRUE or FALSE values, sum gives one number, ifelse gives eight labels, and if takes one TRUE or FALSE to choose a branch but stops with an error when given eight" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Gene142's eight counts through four expressions: x >= 10 gives eight TRUE or FALSE values, sum gives one number, ifelse gives eight labels, and if takes one TRUE or FALSE to choose a branch but stops with an error when given eight</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">One answer, or one per element</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">One answer, or one per element</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">x holds gene142's eight counts from the case study</text>
-<text x="20" y="82" font-size="13.5" fill="#1e4d33" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">x &gt;= 10</text>
-<rect x="20" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="37.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
-<rect x="54" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="71.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
-<rect x="88" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="105.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
-<rect x="122" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="139.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">4</text>
-<rect x="156" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="173.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">3</text>
-<rect x="190" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="207.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">2</text>
-<rect x="224" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="241.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">5</text>
-<rect x="258" y="92" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="275.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<line x1="304" y1="104" x2="362" y2="104" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="372" y="92" width="34" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="389.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
-<rect x="406" y="92" width="34" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="423.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
-<rect x="440" y="92" width="34" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="457.0" y="108.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
+<text x="20" y="82" font-size="13.5" fill="#171f3d" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">x &gt;= 10</text>
+<rect x="20" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="37.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">10</text>
+<rect x="54" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="71.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">10</text>
+<rect x="88" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="105.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">10</text>
+<rect x="122" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="139.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">4</text>
+<rect x="156" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="173.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">3</text>
+<rect x="190" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="207.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">2</text>
+<rect x="224" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="241.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">5</text>
+<rect x="258" y="92" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="275.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<line x1="304" y1="104" x2="362" y2="104" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="372" y="92" width="34" height="24" fill="#c5ccef" stroke="white"/>
+<text x="389.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
+<rect x="406" y="92" width="34" height="24" fill="#c5ccef" stroke="white"/>
+<text x="423.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
+<rect x="440" y="92" width="34" height="24" fill="#c5ccef" stroke="white"/>
+<text x="457.0" y="108.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
 <rect x="474" y="92" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="491.0" y="108.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="491.0" y="108.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="508" y="92" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="525.0" y="108.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="525.0" y="108.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="542" y="92" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="559.0" y="108.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="559.0" y="108.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="576" y="92" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="593.0" y="108.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="593.0" y="108.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="610" y="92" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="627.0" y="108.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="627.0" y="108.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <text x="20" y="136" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">vectorised: 8 in, 8 out</text>
-<text x="20" y="164" font-size="13.5" fill="#1e4d33" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sum(x &gt;= 10)</text>
-<rect x="20" y="174" width="34" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="37.0" y="190.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
-<rect x="54" y="174" width="34" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="71.0" y="190.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
-<rect x="88" y="174" width="34" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="105.0" y="190.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
+<text x="20" y="164" font-size="13.5" fill="#171f3d" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sum(x &gt;= 10)</text>
+<rect x="20" y="174" width="34" height="24" fill="#c5ccef" stroke="white"/>
+<text x="37.0" y="190.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
+<rect x="54" y="174" width="34" height="24" fill="#c5ccef" stroke="white"/>
+<text x="71.0" y="190.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
+<rect x="88" y="174" width="34" height="24" fill="#c5ccef" stroke="white"/>
+<text x="105.0" y="190.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
 <rect x="122" y="174" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="139.0" y="190.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="139.0" y="190.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="156" y="174" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="173.0" y="190.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="173.0" y="190.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="190" y="174" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="207.0" y="190.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="207.0" y="190.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="224" y="174" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="241.0" y="190.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="241.0" y="190.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="258" y="174" width="34" height="24" fill="#eeeeee" stroke="white"/>
-<text x="275.0" y="190.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
-<line x1="304" y1="186" x2="362" y2="186" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="372" y="174" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="389.0" y="190.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">3</text>
+<text x="275.0" y="190.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
+<line x1="304" y1="186" x2="362" y2="186" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="372" y="174" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="389.0" y="190.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">3</text>
 <text x="20" y="218" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">summary: 8 in, one value out</text>
-<text x="20" y="246" font-size="13.5" fill="#1e4d33" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">ifelse(x &gt;= 10, "ok", "low")</text>
-<rect x="20" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="37.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
-<rect x="54" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="71.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
-<rect x="88" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="105.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
-<rect x="122" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="139.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">4</text>
-<rect x="156" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="173.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">3</text>
-<rect x="190" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="207.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">2</text>
-<rect x="224" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="241.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">5</text>
-<rect x="258" y="256" width="34" height="24" fill="#a8cdb0" stroke="white"/>
-<text x="275.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<line x1="304" y1="268" x2="362" y2="268" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="372" y="256" width="40" height="24" fill="#cfe3d3" stroke="white"/>
-<text x="392.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">ok</text>
-<rect x="412" y="256" width="40" height="24" fill="#cfe3d3" stroke="white"/>
-<text x="432.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">ok</text>
-<rect x="452" y="256" width="40" height="24" fill="#cfe3d3" stroke="white"/>
-<text x="472.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">ok</text>
+<text x="20" y="246" font-size="13.5" fill="#171f3d" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">ifelse(x &gt;= 10, "ok", "low")</text>
+<rect x="20" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="37.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">10</text>
+<rect x="54" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="71.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">10</text>
+<rect x="88" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="105.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">10</text>
+<rect x="122" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="139.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">4</text>
+<rect x="156" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="173.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">3</text>
+<rect x="190" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="207.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">2</text>
+<rect x="224" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="241.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">5</text>
+<rect x="258" y="256" width="34" height="24" fill="#b8c0ec" stroke="white"/>
+<text x="275.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<line x1="304" y1="268" x2="362" y2="268" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="372" y="256" width="40" height="24" fill="#cfd6ef" stroke="white"/>
+<text x="392.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">ok</text>
+<rect x="412" y="256" width="40" height="24" fill="#cfd6ef" stroke="white"/>
+<text x="432.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">ok</text>
+<rect x="452" y="256" width="40" height="24" fill="#cfd6ef" stroke="white"/>
+<text x="472.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">ok</text>
 <rect x="492" y="256" width="40" height="24" fill="#f6dcc0" stroke="white"/>
-<text x="512.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">low</text>
+<text x="512.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">low</text>
 <rect x="532" y="256" width="40" height="24" fill="#f6dcc0" stroke="white"/>
-<text x="552.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">low</text>
+<text x="552.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">low</text>
 <rect x="572" y="256" width="40" height="24" fill="#f6dcc0" stroke="white"/>
-<text x="592.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">low</text>
+<text x="592.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">low</text>
 <rect x="612" y="256" width="40" height="24" fill="#f6dcc0" stroke="white"/>
-<text x="632.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">low</text>
+<text x="632.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">low</text>
 <rect x="652" y="256" width="40" height="24" fill="#f6dcc0" stroke="white"/>
-<text x="672.0" y="272.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">low</text>
+<text x="672.0" y="272.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">low</text>
 <text x="20" y="300" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one decision per element: 8 in, 8 out</text>
-<line x1="20" y1="314" x2="780" y2="314" stroke="#dfe8dc" stroke-width="1"/>
-<text x="20" y="336" font-size="13.5" fill="#1e4d33" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">if (sum(x &gt;= 10) &gt;= 3) "expressed" else "dropped"</text>
-<rect x="20" y="346" width="44" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="42.0" y="362.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">TRUE</text>
-<line x1="76" y1="358" x2="134" y2="358" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="144" y="346" width="84" height="24" fill="#cfe3d3" stroke="white"/>
-<text x="186.0" y="362.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">expressed</text>
+<line x1="20" y1="314" x2="780" y2="314" stroke="#d5dbed" stroke-width="1"/>
+<text x="20" y="336" font-size="13.5" fill="#171f3d" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">if (sum(x &gt;= 10) &gt;= 3) "expressed" else "dropped"</text>
+<rect x="20" y="346" width="44" height="24" fill="#c5ccef" stroke="white"/>
+<text x="42.0" y="362.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">TRUE</text>
+<line x1="76" y1="358" x2="134" y2="358" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="144" y="346" width="84" height="24" fill="#cfd6ef" stroke="white"/>
+<text x="186.0" y="362.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">expressed</text>
 <text x="250" y="362" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">if: one TRUE or FALSE picks which code runs</text>
 <text x="20" y="400" font-size="13.5" fill="#d9822b" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">if (x &gt;= 10) ...</text>
-<rect x="160" y="386" width="20" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="170.0" y="402.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
-<rect x="180" y="386" width="20" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="190.0" y="402.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
-<rect x="200" y="386" width="20" height="24" fill="#bfe0c4" stroke="white"/>
-<text x="210.0" y="402.5" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">T</text>
+<rect x="160" y="386" width="20" height="24" fill="#c5ccef" stroke="white"/>
+<text x="170.0" y="402.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
+<rect x="180" y="386" width="20" height="24" fill="#c5ccef" stroke="white"/>
+<text x="190.0" y="402.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
+<rect x="200" y="386" width="20" height="24" fill="#c5ccef" stroke="white"/>
+<text x="210.0" y="402.5" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">T</text>
 <rect x="220" y="386" width="20" height="24" fill="#eeeeee" stroke="white"/>
-<text x="230.0" y="402.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="230.0" y="402.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="240" y="386" width="20" height="24" fill="#eeeeee" stroke="white"/>
-<text x="250.0" y="402.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="250.0" y="402.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="260" y="386" width="20" height="24" fill="#eeeeee" stroke="white"/>
-<text x="270.0" y="402.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="270.0" y="402.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="280" y="386" width="20" height="24" fill="#eeeeee" stroke="white"/>
-<text x="290.0" y="402.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="290.0" y="402.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <rect x="300" y="386" width="20" height="24" fill="#eeeeee" stroke="white"/>
-<text x="310.0" y="402.5" font-size="11.5" font-weight="600" fill="#1d2420" text-anchor="middle">F</text>
+<text x="310.0" y="402.5" font-size="11.5" font-weight="600" fill="#171f3d" text-anchor="middle">F</text>
 <text x="330" y="394" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">8 values where one is needed:</text>
 <text x="330" y="412" font-size="12.5" fill="#d9822b" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error: the condition has length &gt; 1</text>
 </svg>

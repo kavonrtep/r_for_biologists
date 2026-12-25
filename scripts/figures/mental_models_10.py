@@ -1,4 +1,4 @@
-"""Draw the module 10 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 10 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_10.py website/lessons/10-genomic-ranges/figures
 """

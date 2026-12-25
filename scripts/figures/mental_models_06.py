@@ -1,4 +1,4 @@
-"""Draw the module 6 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 6 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_06.py website/lessons/06-reproducible-projects/figures
 Everything shown comes from the case-study project (starters/variant-report), run in a scratch
@@ -267,7 +267,7 @@ def bars(x, y, counts, label, colour):
     return out
 
 
-COL_BAR = "#a8cdb0"
+COL_BAR = "#b8c0ec"
 rowA, rowB = 56, 236
 b += bars(20, rowA, [("M01", 7), ("M02", 6), ("M03", 8)], "calls.tsv as committed", LEAF)
 b += bars(20, rowB, [("M01", 15), ("M02", 6), ("M03", 0)], "after a slip: m03 → m01", MARI)

@@ -1,110 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-label="Panel A: 1,000 simulated means of 4 plants spread with a standard error of 0.25, means of 16 plants with 0.12. Panel B: FRK1 in 6 plants; the same difference of -0.49 divided by an unpaired standard error of 0.79 gives t = -0.62, p = 0.55, and divided by the paired standard error of 0.094 gives t = -5.2, p = 0.003" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-label="Panel A: 1,000 simulated means of 4 plants spread with a standard error of 0.25, means of 16 plants with 0.12. Panel B: FRK1 in 6 plants; the same difference of -0.49 divided by an unpaired standard error of 0.79 gives t = -0.62, p = 0.55, and divided by the paired standard error of 0.094 gives t = -5.2, p = 0.003" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Panel A: 1,000 simulated means of 4 plants spread with a standard error of 0.25, means of 16 plants with 0.12. Panel B: FRK1 in 6 plants; the same difference of -0.49 divided by an unpaired standard error of 0.79 gives t = -0.62, p = 0.55, and divided by the paired standard error of 0.094 gives t = -5.2, p = 0.003</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A test is signal over noise</text>
-<text x="20" y="58" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">A · Noise: how far a mean moves</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">A test is signal over noise</text>
+<text x="20" y="58" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">A · Noise: how far a mean moves</text>
 <text x="20" y="78" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">1,000 simulated experiments; plants: mean 6, sd 0.5</text>
-<line x1="30" y1="172" x2="310" y2="172" stroke="#1d2420" stroke-width="1.2"/>
-<rect x="58.0" y="171.45017182130584" width="14.0" height="0.5498281786941581" fill="#a8cdb0" stroke="white"/>
-<rect x="72.0" y="170.07560137457045" width="14.0" height="1.9243986254295533" fill="#a8cdb0" stroke="white"/>
-<rect x="86.0" y="168.70103092783506" width="14.0" height="3.2989690721649483" fill="#a8cdb0" stroke="white"/>
-<rect x="100.0" y="164.0274914089347" width="14.0" height="7.972508591065292" fill="#a8cdb0" stroke="white"/>
-<rect x="114.0" y="154.13058419243987" width="14.0" height="17.869415807560138" fill="#a8cdb0" stroke="white"/>
-<rect x="128.0" y="138.73539518900344" width="14.0" height="33.264604810996566" fill="#a8cdb0" stroke="white"/>
-<rect x="142.0" y="138.73539518900344" width="14.0" height="33.264604810996566" fill="#a8cdb0" stroke="white"/>
-<rect x="156.0" y="131.58762886597938" width="14.0" height="40.41237113402062" fill="#a8cdb0" stroke="white"/>
-<rect x="170.0" y="128.56357388316152" width="14.0" height="43.43642611683848" fill="#a8cdb0" stroke="white"/>
-<rect x="184.0" y="133.23711340206185" width="14.0" height="38.76288659793814" fill="#a8cdb0" stroke="white"/>
-<rect x="198.0" y="150.8316151202749" width="14.0" height="21.168384879725085" fill="#a8cdb0" stroke="white"/>
-<rect x="212.0" y="154.9553264604811" width="14.0" height="17.0446735395189" fill="#a8cdb0" stroke="white"/>
-<rect x="226.0" y="162.10309278350516" width="14.0" height="9.896907216494846" fill="#a8cdb0" stroke="white"/>
-<rect x="240.0" y="167.87628865979383" width="14.0" height="4.123711340206185" fill="#a8cdb0" stroke="white"/>
-<rect x="254.0" y="170.35051546391753" width="14.0" height="1.6494845360824741" fill="#a8cdb0" stroke="white"/>
-<rect x="268.0" y="171.72508591065292" width="14.0" height="0.27491408934707906" fill="#a8cdb0" stroke="white"/>
-<text x="320" y="132" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">4 plants</text>
+<line x1="30" y1="172" x2="310" y2="172" stroke="#171f3d" stroke-width="1.2"/>
+<rect x="58.0" y="171.45017182130584" width="14.0" height="0.5498281786941581" fill="#b8c0ec" stroke="white"/>
+<rect x="72.0" y="170.07560137457045" width="14.0" height="1.9243986254295533" fill="#b8c0ec" stroke="white"/>
+<rect x="86.0" y="168.70103092783506" width="14.0" height="3.2989690721649483" fill="#b8c0ec" stroke="white"/>
+<rect x="100.0" y="164.0274914089347" width="14.0" height="7.972508591065292" fill="#b8c0ec" stroke="white"/>
+<rect x="114.0" y="154.13058419243987" width="14.0" height="17.869415807560138" fill="#b8c0ec" stroke="white"/>
+<rect x="128.0" y="138.73539518900344" width="14.0" height="33.264604810996566" fill="#b8c0ec" stroke="white"/>
+<rect x="142.0" y="138.73539518900344" width="14.0" height="33.264604810996566" fill="#b8c0ec" stroke="white"/>
+<rect x="156.0" y="131.58762886597938" width="14.0" height="40.41237113402062" fill="#b8c0ec" stroke="white"/>
+<rect x="170.0" y="128.56357388316152" width="14.0" height="43.43642611683848" fill="#b8c0ec" stroke="white"/>
+<rect x="184.0" y="133.23711340206185" width="14.0" height="38.76288659793814" fill="#b8c0ec" stroke="white"/>
+<rect x="198.0" y="150.8316151202749" width="14.0" height="21.168384879725085" fill="#b8c0ec" stroke="white"/>
+<rect x="212.0" y="154.9553264604811" width="14.0" height="17.0446735395189" fill="#b8c0ec" stroke="white"/>
+<rect x="226.0" y="162.10309278350516" width="14.0" height="9.896907216494846" fill="#b8c0ec" stroke="white"/>
+<rect x="240.0" y="167.87628865979383" width="14.0" height="4.123711340206185" fill="#b8c0ec" stroke="white"/>
+<rect x="254.0" y="170.35051546391753" width="14.0" height="1.6494845360824741" fill="#b8c0ec" stroke="white"/>
+<rect x="268.0" y="171.72508591065292" width="14.0" height="0.27491408934707906" fill="#b8c0ec" stroke="white"/>
+<text x="320" y="132" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">4 plants</text>
 <text x="320" y="150" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">SE 0.25</text>
-<line x1="30" y1="276" x2="310" y2="276" stroke="#1d2420" stroke-width="1.2"/>
-<rect x="114.0" y="274.07560137457045" width="14.0" height="1.9243986254295533" fill="#2f6b48" stroke="white"/>
-<rect x="128.0" y="259.78006872852234" width="14.0" height="16.219931271477662" fill="#2f6b48" stroke="white"/>
-<rect x="142.0" y="231.1890034364261" width="14.0" height="44.81099656357388" fill="#2f6b48" stroke="white"/>
-<rect x="156.0" y="196.0" width="14.0" height="80.0" fill="#2f6b48" stroke="white"/>
-<rect x="170.0" y="196.0" width="14.0" height="80.0" fill="#2f6b48" stroke="white"/>
-<rect x="184.0" y="238.06185567010309" width="14.0" height="37.93814432989691" fill="#2f6b48" stroke="white"/>
-<rect x="198.0" y="263.0790378006873" width="14.0" height="12.920962199312715" fill="#2f6b48" stroke="white"/>
-<rect x="212.0" y="274.9003436426117" width="14.0" height="1.0996563573883162" fill="#2f6b48" stroke="white"/>
-<text x="320" y="236" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">16 plants</text>
+<line x1="30" y1="276" x2="310" y2="276" stroke="#171f3d" stroke-width="1.2"/>
+<rect x="114.0" y="274.07560137457045" width="14.0" height="1.9243986254295533" fill="#2f3fb8" stroke="white"/>
+<rect x="128.0" y="259.78006872852234" width="14.0" height="16.219931271477662" fill="#2f3fb8" stroke="white"/>
+<rect x="142.0" y="231.1890034364261" width="14.0" height="44.81099656357388" fill="#2f3fb8" stroke="white"/>
+<rect x="156.0" y="196.0" width="14.0" height="80.0" fill="#2f3fb8" stroke="white"/>
+<rect x="170.0" y="196.0" width="14.0" height="80.0" fill="#2f3fb8" stroke="white"/>
+<rect x="184.0" y="238.06185567010309" width="14.0" height="37.93814432989691" fill="#2f3fb8" stroke="white"/>
+<rect x="198.0" y="263.0790378006873" width="14.0" height="12.920962199312715" fill="#2f3fb8" stroke="white"/>
+<rect x="212.0" y="274.9003436426117" width="14.0" height="1.0996563573883162" fill="#2f3fb8" stroke="white"/>
+<text x="320" y="236" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">16 plants</text>
 <text x="320" y="254" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">SE 0.12</text>
-<line x1="30.0" y1="276" x2="30.0" y2="280" stroke="#1d2420" stroke-width="1"/>
+<line x1="30.0" y1="276" x2="30.0" y2="280" stroke="#171f3d" stroke-width="1"/>
 <text x="30.0" y="294" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">5</text>
-<line x1="100.0" y1="276" x2="100.0" y2="280" stroke="#1d2420" stroke-width="1"/>
+<line x1="100.0" y1="276" x2="100.0" y2="280" stroke="#171f3d" stroke-width="1"/>
 <text x="100.0" y="294" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">5.5</text>
-<line x1="170.0" y1="276" x2="170.0" y2="280" stroke="#1d2420" stroke-width="1"/>
+<line x1="170.0" y1="276" x2="170.0" y2="280" stroke="#171f3d" stroke-width="1"/>
 <text x="170.0" y="294" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">6</text>
-<line x1="240.0" y1="276" x2="240.0" y2="280" stroke="#1d2420" stroke-width="1"/>
+<line x1="240.0" y1="276" x2="240.0" y2="280" stroke="#171f3d" stroke-width="1"/>
 <text x="240.0" y="294" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">6.5</text>
-<line x1="310.0" y1="276" x2="310.0" y2="280" stroke="#1d2420" stroke-width="1"/>
+<line x1="310.0" y1="276" x2="310.0" y2="280" stroke="#171f3d" stroke-width="1"/>
 <text x="310.0" y="294" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">7</text>
-<text x="170.0" y="312" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="middle">mean of one experiment</text>
-<text x="20" y="340" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">SE = sd / √n: 4 times the plants, half the noise.</text>
-<line x1="420" y1="46" x2="420" y2="350" stroke="#dfe8dc" stroke-width="1"/>
-<text x="440" y="58" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">B · Same signal, less noise: pairing</text>
+<text x="170.0" y="312" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="middle">mean of one experiment</text>
+<text x="20" y="340" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">SE = sd / √n: 4 times the plants, half the noise.</text>
+<line x1="420" y1="46" x2="420" y2="350" stroke="#d5dbed" stroke-width="1"/>
+<text x="440" y="58" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">B · Same signal, less noise: pairing</text>
 <text x="440" y="78" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">FRK1 ΔCt in 6 plants, one leaf mock, one leaf flg22</text>
-<rect x="476" y="116" width="112" height="140" fill="white" stroke="#dfe8dc"/>
-<line x1="476" y1="116" x2="476" y2="256" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="476" y1="256" x2="588" y2="256" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="472" y1="242.0" x2="476" y2="242.0" stroke="#1d2420" stroke-width="1"/>
+<rect x="476" y="116" width="112" height="140" fill="white" stroke="#d5dbed"/>
+<line x1="476" y1="116" x2="476" y2="256" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="476" y1="256" x2="588" y2="256" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="472" y1="242.0" x2="476" y2="242.0" stroke="#171f3d" stroke-width="1"/>
 <text x="469" y="246.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">5</text>
-<line x1="472" y1="186.0" x2="476" y2="186.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="472" y1="186.0" x2="476" y2="186.0" stroke="#171f3d" stroke-width="1"/>
 <text x="469" y="190.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">7</text>
-<line x1="472" y1="130.0" x2="476" y2="130.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="472" y1="130.0" x2="476" y2="130.0" stroke="#171f3d" stroke-width="1"/>
 <text x="469" y="134.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">9</text>
-<text x="440" y="186.0" font-size="12.5" fill="#1d2420" text-anchor="middle" transform="rotate(-90 440 186.0)">ΔCt</text>
-<text x="532" y="108" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">unpaired</text>
+<text x="440" y="186.0" font-size="12.5" fill="#171f3d" text-anchor="middle" transform="rotate(-90 440 186.0)">ΔCt</text>
+<text x="532" y="108" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">unpaired</text>
 <circle cx="506.0" cy="170.3" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="558.0" cy="185.7" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
+<circle cx="558.0" cy="185.7" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
 <circle cx="506.0" cy="175.1" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="558.0" cy="189.6" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
+<circle cx="558.0" cy="189.6" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
 <circle cx="506.0" cy="126.9" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="558.0" cy="145.7" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
+<circle cx="558.0" cy="145.7" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
 <circle cx="506.0" cy="228.8" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="558.0" cy="240.6" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
+<circle cx="558.0" cy="240.6" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
 <circle cx="506.0" cy="128.0" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="558.0" cy="130.0" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
+<circle cx="558.0" cy="130.0" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
 <circle cx="506.0" cy="166.1" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="558.0" cy="186.0" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
+<circle cx="558.0" cy="186.0" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
 <text x="506" y="272" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">mock</text>
 <text x="558" y="272" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">flg22</text>
-<rect x="648" y="116" width="112" height="140" fill="white" stroke="#dfe8dc"/>
-<line x1="648" y1="116" x2="648" y2="256" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="648" y1="256" x2="760" y2="256" stroke="#1d2420" stroke-width="1.2"/>
-<text x="704" y="108" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">paired by plant</text>
-<line x1="678" y1="170.32000000000002" x2="730" y2="185.72" stroke="#2f6b48" stroke-width="1.2"/>
+<rect x="648" y="116" width="112" height="140" fill="white" stroke="#d5dbed"/>
+<line x1="648" y1="116" x2="648" y2="256" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="648" y1="256" x2="760" y2="256" stroke="#171f3d" stroke-width="1.2"/>
+<text x="704" y="108" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">paired by plant</text>
+<line x1="678" y1="170.32000000000002" x2="730" y2="185.72" stroke="#2f3fb8" stroke-width="1.2"/>
 <circle cx="678.0" cy="170.3" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="730.0" cy="185.7" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
-<line x1="678" y1="175.08" x2="730" y2="189.64" stroke="#2f6b48" stroke-width="1.2"/>
+<circle cx="730.0" cy="185.7" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
+<line x1="678" y1="175.08" x2="730" y2="189.64" stroke="#2f3fb8" stroke-width="1.2"/>
 <circle cx="678.0" cy="175.1" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="730.0" cy="189.6" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
-<line x1="678" y1="126.92000000000002" x2="730" y2="145.68" stroke="#2f6b48" stroke-width="1.2"/>
+<circle cx="730.0" cy="189.6" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
+<line x1="678" y1="126.92000000000002" x2="730" y2="145.68" stroke="#2f3fb8" stroke-width="1.2"/>
 <circle cx="678.0" cy="126.9" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="730.0" cy="145.7" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
-<line x1="678" y1="228.84" x2="730" y2="240.6" stroke="#2f6b48" stroke-width="1.2"/>
+<circle cx="730.0" cy="145.7" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
+<line x1="678" y1="228.84" x2="730" y2="240.6" stroke="#2f3fb8" stroke-width="1.2"/>
 <circle cx="678.0" cy="228.8" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="730.0" cy="240.6" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
-<line x1="678" y1="128.04" x2="730" y2="130.0" stroke="#2f6b48" stroke-width="1.2"/>
+<circle cx="730.0" cy="240.6" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
+<line x1="678" y1="128.04" x2="730" y2="130.0" stroke="#2f3fb8" stroke-width="1.2"/>
 <circle cx="678.0" cy="128.0" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="730.0" cy="130.0" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
-<line x1="678" y1="166.12" x2="730" y2="186.0" stroke="#2f6b48" stroke-width="1.2"/>
+<circle cx="730.0" cy="130.0" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
+<line x1="678" y1="166.12" x2="730" y2="186.0" stroke="#2f3fb8" stroke-width="1.2"/>
 <circle cx="678.0" cy="166.1" r="3.6" fill="#7f7f7f" stroke="none" stroke-width="1.2"/>
-<circle cx="730.0" cy="186.0" r="3.6" fill="#1e4d33" stroke="none" stroke-width="1.2"/>
+<circle cx="730.0" cy="186.0" r="3.6" fill="#171f3d" stroke="none" stroke-width="1.2"/>
 <text x="678" y="272" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">mock</text>
 <text x="730" y="272" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">flg22</text>
-<text x="532" y="294" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">−0.49 / 0.79</text>
+<text x="532" y="294" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">−0.49 / 0.79</text>
 <text x="532" y="312" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">t = −0.62, p = 0.55</text>
-<text x="704" y="294" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">−0.49 / 0.094</text>
-<text x="704" y="312" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="middle">t = −5.2, p = 0.003</text>
-<text x="440" y="340" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">The plants vary; the change within a plant does not.</text>
-<rect x="20" y="360" width="760" height="44" rx="8" fill="#eef3ec" stroke="#dfe8dc" stroke-width="1.5"/>
-<text x="36" y="387" font-size="15" font-weight="600" fill="#1e4d33" text-anchor="start">t =</text>
-<text x="70" y="387" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">signal / noise  =  difference of means / its standard error</text>
+<text x="704" y="294" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">−0.49 / 0.094</text>
+<text x="704" y="312" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="middle">t = −5.2, p = 0.003</text>
+<text x="440" y="340" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">The plants vary; the change within a plant does not.</text>
+<rect x="20" y="360" width="760" height="44" rx="8" fill="#edf0f8" stroke="#d5dbed" stroke-width="1.5"/>
+<text x="36" y="387" font-size="15" font-weight="600" fill="#171f3d" text-anchor="start">t =</text>
+<text x="70" y="387" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">signal / noise  =  difference of means / its standard error</text>
 <text x="520" y="387" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">p: how often no effect gives a t this large</text>
 </svg>

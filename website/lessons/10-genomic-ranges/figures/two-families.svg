@@ -1,52 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 316" width="860" height="316" role="img" aria-label="Four peaks transformed by shift, resize and flank, which keep four intervals, and by reduce, gaps and disjoin, which return a different number of intervals" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 316" width="860" height="316" role="img" aria-label="Four peaks transformed by shift, resize and flank, which keep four intervals, and by reduce, gaps and disjoin, which return a different number of intervals" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Four peaks transformed by shift, resize and flank, which keep four intervals, and by reduce, gaps and disjoin, which return a different number of intervals</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Two families: each interval alone, or the set as a whole</text>
-<text x="20" y="61" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">peaks</text>
-<line x1="120.0" y1="57.0" x2="670.0" y2="57.0" stroke="#dfe8dc" stroke-width="1"/>
-<rect x="175.0" y="50" width="65.44999999999999" height="14" fill="#2f6b48" rx="2"/>
-<rect x="219.0" y="50" width="65.45000000000005" height="14" fill="#2f6b48" rx="2"/>
-<rect x="340.0" y="50" width="43.450000000000045" height="14" fill="#2f6b48" rx="2"/>
-<rect x="615.0" y="50" width="26.950000000000045" height="14" fill="#2f6b48" rx="2"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Two families: each interval alone, or the set as a whole</text>
+<text x="20" y="61" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">peaks</text>
+<line x1="120.0" y1="57.0" x2="670.0" y2="57.0" stroke="#d5dbed" stroke-width="1"/>
+<rect x="175.0" y="50" width="65.44999999999999" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="219.0" y="50" width="65.45000000000005" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="340.0" y="50" width="43.450000000000045" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="615.0" y="50" width="26.950000000000045" height="14" fill="#2f3fb8" rx="2"/>
 <text x="686.0" y="61" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">4 intervals</text>
-<text x="20" y="98" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">Intra-range: one in, one out (like mutate)</text>
-<text x="20" y="123" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">shift(+60)</text>
-<line x1="120.0" y1="119.0" x2="670.0" y2="119.0" stroke="#dfe8dc" stroke-width="1"/>
-<rect x="208.0" y="112" width="65.45000000000005" height="14" fill="#2f6b48" rx="2"/>
-<rect x="252.0" y="112" width="65.45000000000005" height="14" fill="#2f6b48" rx="2"/>
-<rect x="373.0" y="112" width="43.450000000000045" height="14" fill="#2f6b48" rx="2"/>
-<rect x="648.0" y="112" width="26.950000000000045" height="14" fill="#2f6b48" rx="2"/>
+<text x="20" y="98" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">Intra-range: one in, one out (like mutate)</text>
+<text x="20" y="123" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">shift(+60)</text>
+<line x1="120.0" y1="119.0" x2="670.0" y2="119.0" stroke="#d5dbed" stroke-width="1"/>
+<rect x="208.0" y="112" width="65.45000000000005" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="252.0" y="112" width="65.45000000000005" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="373.0" y="112" width="43.450000000000045" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="648.0" y="112" width="26.950000000000045" height="14" fill="#2f3fb8" rx="2"/>
 <text x="686.0" y="123" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">4 intervals, moved</text>
-<text x="20" y="151" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">resize(30)</text>
-<line x1="120.0" y1="147.0" x2="670.0" y2="147.0" stroke="#dfe8dc" stroke-width="1"/>
-<rect x="175.0" y="140" width="15.949999999999989" height="14" fill="#2f6b48" rx="2"/>
-<rect x="219.0" y="140" width="15.949999999999989" height="14" fill="#2f6b48" rx="2"/>
-<rect x="340.0" y="140" width="15.950000000000045" height="14" fill="#2f6b48" rx="2"/>
-<rect x="615.0" y="140" width="15.950000000000045" height="14" fill="#2f6b48" rx="2"/>
+<text x="20" y="151" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">resize(30)</text>
+<line x1="120.0" y1="147.0" x2="670.0" y2="147.0" stroke="#d5dbed" stroke-width="1"/>
+<rect x="175.0" y="140" width="15.949999999999989" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="219.0" y="140" width="15.949999999999989" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="340.0" y="140" width="15.950000000000045" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="615.0" y="140" width="15.950000000000045" height="14" fill="#2f3fb8" rx="2"/>
 <text x="686.0" y="151" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">4 intervals, 30 wide</text>
-<text x="20" y="179" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">flank(50)</text>
-<line x1="120.0" y1="175.0" x2="670.0" y2="175.0" stroke="#dfe8dc" stroke-width="1"/>
-<rect x="147.5" y="168" width="26.94999999999999" height="14" fill="#2f6b48" rx="2"/>
-<rect x="191.5" y="168" width="26.94999999999999" height="14" fill="#2f6b48" rx="2"/>
-<rect x="312.5" y="168" width="26.950000000000045" height="14" fill="#2f6b48" rx="2"/>
-<rect x="587.5" y="168" width="26.950000000000045" height="14" fill="#2f6b48" rx="2"/>
+<text x="20" y="179" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">flank(50)</text>
+<line x1="120.0" y1="175.0" x2="670.0" y2="175.0" stroke="#d5dbed" stroke-width="1"/>
+<rect x="147.5" y="168" width="26.94999999999999" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="191.5" y="168" width="26.94999999999999" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="312.5" y="168" width="26.950000000000045" height="14" fill="#2f3fb8" rx="2"/>
+<rect x="587.5" y="168" width="26.950000000000045" height="14" fill="#2f3fb8" rx="2"/>
 <text x="686.0" y="179" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">4 intervals, just before each</text>
 <text x="20" y="214" font-size="14" font-weight="600" fill="#d9822b" text-anchor="start">Inter-range: the set in, a new set out (like summarise)</text>
-<text x="20" y="239" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">reduce()</text>
-<line x1="120.0" y1="235.0" x2="670.0" y2="235.0" stroke="#dfe8dc" stroke-width="1"/>
+<text x="20" y="239" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">reduce()</text>
+<line x1="120.0" y1="235.0" x2="670.0" y2="235.0" stroke="#d5dbed" stroke-width="1"/>
 <rect x="175.0" y="228" width="109.45000000000005" height="14" fill="#d9822b" rx="2"/>
 <rect x="340.0" y="228" width="43.450000000000045" height="14" fill="#d9822b" rx="2"/>
 <rect x="615.0" y="228" width="26.950000000000045" height="14" fill="#d9822b" rx="2"/>
 <text x="686.0" y="239" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">3 intervals: overlaps merged</text>
-<text x="20" y="267" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">gaps()</text>
-<line x1="120.0" y1="263.0" x2="670.0" y2="263.0" stroke="#dfe8dc" stroke-width="1"/>
+<text x="20" y="267" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">gaps()</text>
+<line x1="120.0" y1="263.0" x2="670.0" y2="263.0" stroke="#d5dbed" stroke-width="1"/>
 <rect x="120.0" y="256" width="54.44999999999999" height="14" fill="#d9822b" rx="2"/>
 <rect x="285.0" y="256" width="54.450000000000045" height="14" fill="#d9822b" rx="2"/>
 <rect x="384.0" y="256" width="230.45000000000005" height="14" fill="#d9822b" rx="2"/>
 <rect x="642.5" y="256" width="27.5" height="14" fill="#d9822b" rx="2"/>
 <text x="686.0" y="267" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">the stretches in between</text>
-<text x="20" y="295" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">disjoin()</text>
-<line x1="120.0" y1="291.0" x2="670.0" y2="291.0" stroke="#dfe8dc" stroke-width="1"/>
+<text x="20" y="295" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">disjoin()</text>
+<line x1="120.0" y1="291.0" x2="670.0" y2="291.0" stroke="#d5dbed" stroke-width="1"/>
 <rect x="175.0" y="284" width="43.44999999999999" height="14" fill="#d9822b" rx="2"/>
 <rect x="219.0" y="284" width="21.44999999999999" height="14" fill="#d9822b" rx="2"/>
 <rect x="241.0" y="284" width="43.450000000000045" height="14" fill="#d9822b" rx="2"/>

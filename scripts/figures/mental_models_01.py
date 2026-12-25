@@ -1,4 +1,4 @@
-"""Draw the module 1 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 1 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_01.py website/lessons/01-r-fundamentals/figures
 All values come from the module's case study (blank-corrected OD of the WT and dnaA cultures)
@@ -95,7 +95,7 @@ def names_figure():
         cx = sx
         for c, val in enumerate(row):
             head = r == 0 or c == 0
-            b.append(rect(cx, sy + r * 24, ws[c], 24, SAGE2 if head else "white", "#c9d3c6"))
+            b.append(rect(cx, sy + r * 24, ws[c], 24, SAGE2 if head else "white", "#c9cfe3"))
             b.append(text(cx + ws[c] / 2, sy + r * 24 + 17, val, 12.5, "600" if head else "normal",
                           GREY if head else INK, "middle"))
             cx += ws[c]
@@ -298,7 +298,7 @@ def crossing_figure():
     Y = lambda od: 280 - od * 420
     b = [text(20, 28, "A reading every 30 minutes brackets the crossing; it does not time it", 17, "600", LEAF)]
     # Bands
-    b.append(rect(X(90), Y(0.5), X(120) - X(90), Y(0) - Y(0.5), "#cfe3d3", extra=' opacity="0.8"'))
+    b.append(rect(X(90), Y(0.5), X(120) - X(90), Y(0) - Y(0.5), "#cfd6ef", extra=' opacity="0.8"'))
     b.append(rect(X(150), Y(0.5), X(210) - X(150), Y(0) - Y(0.5), "#f6dcc0", extra=' opacity="0.8"'))
     # Axes
     b.append(line(X(0), Y(0), X(240), Y(0), INK, 1.2))

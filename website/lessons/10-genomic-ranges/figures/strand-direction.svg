@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="A gene on the plus strand with its promoter to the left, and a gene on the minus strand with its promoter to the right; a window computed from the start coordinate by hand lands on the wrong side of the minus-strand gene" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="A gene on the plus strand with its promoter to the left, and a gene on the minus strand with its promoter to the right; a window computed from the start coordinate by hand lands on the wrong side of the minus-strand gene" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>A gene on the plus strand with its promoter to the left, and a gene on the minus strand with its promoter to the right; a window computed from the start coordinate by hand lands on the wrong side of the minus-strand gene</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Upstream depends on the strand</text>
-<line x1="60.0" y1="80" x2="780.0" y2="80" stroke="#dfe8dc" stroke-width="1"/>
-<rect x="220.0" y="70" width="240.0" height="20" fill="#2f6b48" rx="3"/>
-<line x1="220.0" y1="62" x2="280.0" y2="62" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="220.0" y="54" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="middle">TSS</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Upstream depends on the strand</text>
+<line x1="60.0" y1="80" x2="780.0" y2="80" stroke="#d5dbed" stroke-width="1"/>
+<rect x="220.0" y="70" width="240.0" height="20" fill="#2f3fb8" rx="3"/>
+<line x1="220.0" y1="62" x2="280.0" y2="62" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="220.0" y="54" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">TSS</text>
 <text x="340.0" y="85" font-size="13" font-weight="600" fill="white" text-anchor="middle">gene on + strand</text>
-<rect x="60.0" y="100" width="176.0" height="14" fill="#cfe3d3" stroke="#2f6b48"/>
-<text x="60.0" y="130" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start">promoters(): 2000 before the TSS, 200 into the gene</text>
-<line x1="60.0" y1="200" x2="780.0" y2="200" stroke="#dfe8dc" stroke-width="1"/>
-<rect x="220.0" y="190" width="240.0" height="20" fill="#2f6b48" rx="3"/>
-<line x1="460.0" y1="182" x2="400.0" y2="182" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="460.0" y="174" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="middle">TSS</text>
+<rect x="60.0" y="100" width="176.0" height="14" fill="#cfd6ef" stroke="#2f3fb8"/>
+<text x="60.0" y="130" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="start">promoters(): 2000 before the TSS, 200 into the gene</text>
+<line x1="60.0" y1="200" x2="780.0" y2="200" stroke="#d5dbed" stroke-width="1"/>
+<rect x="220.0" y="190" width="240.0" height="20" fill="#2f3fb8" rx="3"/>
+<line x1="460.0" y1="182" x2="400.0" y2="182" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="460.0" y="174" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">TSS</text>
 <text x="340.0" y="205" font-size="13" font-weight="600" fill="white" text-anchor="middle">gene on − strand</text>
-<rect x="444.08" y="220" width="176.0" height="14" fill="#cfe3d3" stroke="#2f6b48"/>
-<text x="444.08" y="250" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="start">promoters(): to the right, because the gene is read leftwards</text>
+<rect x="444.08" y="220" width="176.0" height="14" fill="#cfd6ef" stroke="#2f3fb8"/>
+<text x="444.08" y="250" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="start">promoters(): to the right, because the gene is read leftwards</text>
 <rect x="60.0" y="256" width="176.0" height="14" fill="white" stroke="#d9822b" stroke-dasharray="4 3"/>
 <text x="60.0" y="286" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">start − 2000 by hand: the wrong side of the gene</text>
 </svg>

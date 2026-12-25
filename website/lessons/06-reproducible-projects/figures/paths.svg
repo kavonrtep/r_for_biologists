@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 368" width="800" height="368" role="img" aria-label="A folder tree from the root down to variant-report with data/raw/calls.tsv and scripts/prepare.R. Standing in variant-report, the relative path data/raw/calls.tsv finds the file; standing in scripts, the same text points to scripts/data/raw/calls.tsv, which does not exist. On another computer the relative path still works and an absolute path to /home/jana does not" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 368" width="800" height="368" role="img" aria-label="A folder tree from the root down to variant-report with data/raw/calls.tsv and scripts/prepare.R. Standing in variant-report, the relative path data/raw/calls.tsv finds the file; standing in scripts, the same text points to scripts/data/raw/calls.tsv, which does not exist. On another computer the relative path still works and an absolute path to /home/jana does not" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>A folder tree from the root down to variant-report with data/raw/calls.tsv and scripts/prepare.R. Standing in variant-report, the relative path data/raw/calls.tsv finds the file; standing in scripts, the same text points to scripts/data/raw/calls.tsv, which does not exist. On another computer the relative path still works and an absolute path to /home/jana does not</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A relative path starts where you stand</text>
-<text x="20" y="70" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">/</text>
-<text x="20" y="96" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">└── home/</text>
-<text x="20" y="122" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">    └── jana/</text>
-<text x="20" y="148" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">        └── variant-report/</text>
-<text x="20" y="174" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            ├── data/</text>
-<text x="20" y="200" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            │   └── raw/</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">A relative path starts where you stand</text>
+<text x="20" y="70" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">/</text>
+<text x="20" y="96" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">└── home/</text>
+<text x="20" y="122" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">    └── jana/</text>
+<text x="20" y="148" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">        └── variant-report/</text>
+<text x="20" y="174" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            ├── data/</text>
+<text x="20" y="200" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            │   └── raw/</text>
 <rect x="203.2" y="209" width="78.2" height="23" fill="#f6dcc0" rx="3"/>
-<text x="20" y="226" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            │       └── calls.tsv</text>
-<text x="20" y="252" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            └── scripts/</text>
-<text x="20" y="278" font-size="13" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">                └── prepare.R</text>
-<circle cx="262" cy="144" r="11" fill="#2f6b48"/>
+<text x="20" y="226" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            │       └── calls.tsv</text>
+<text x="20" y="252" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">            └── scripts/</text>
+<text x="20" y="278" font-size="13" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">                └── prepare.R</text>
+<circle cx="262" cy="144" r="11" fill="#2f3fb8"/>
 <text x="262" y="149" font-size="13" font-weight="600" fill="white" text-anchor="middle">A</text>
-<text x="280" y="148" font-size="12" font-weight="600" fill="#2f6b48" text-anchor="start">you are here</text>
+<text x="280" y="148" font-size="12" font-weight="600" fill="#2f3fb8" text-anchor="start">you are here</text>
 <circle cx="232" cy="248" r="11" fill="#d9822b"/>
 <text x="232" y="253" font-size="13" font-weight="600" fill="white" text-anchor="middle">B</text>
 <text x="250" y="252" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">or here?</text>
 <text x="20" y="330" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">The same text, data/raw/calls.tsv, is added</text>
 <text x="20" y="348" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">to the folder you stand in (pwd, getwd()).</text>
-<circle cx="383" cy="66" r="11" fill="#2f6b48"/>
+<circle cx="383" cy="66" r="11" fill="#2f3fb8"/>
 <text x="383" y="71" font-size="13" font-weight="600" fill="white" text-anchor="middle">A</text>
-<text x="402" y="71" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="start">Standing in variant-report/</text>
-<text x="402" y="96" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/calls.tsv</text>
-<text x="402" y="118" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">→ /home/jana/variant-report/data/raw/calls.tsv</text>
-<path d="M406,138 l4,5 l9,-11" fill="none" stroke="#2f6b48" stroke-width="2.6"/>
-<text x="426" y="143" font-size="12" font-weight="600" fill="#2f6b48" text-anchor="start">found</text>
+<text x="402" y="71" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">Standing in variant-report/</text>
+<text x="402" y="96" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/calls.tsv</text>
+<text x="402" y="118" font-size="11.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">→ /home/jana/variant-report/data/raw/calls.tsv</text>
+<path d="M406,138 l4,5 l9,-11" fill="none" stroke="#2f3fb8" stroke-width="2.6"/>
+<text x="426" y="143" font-size="12" font-weight="600" fill="#2f3fb8" text-anchor="start">found</text>
 <circle cx="383" cy="184" r="11" fill="#d9822b"/>
 <text x="383" y="189" font-size="13" font-weight="600" fill="white" text-anchor="middle">B</text>
-<text x="402" y="189" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="start">Standing in scripts/</text>
-<text x="402" y="214" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/calls.tsv</text>
-<text x="402" y="236" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">→ /home/jana/variant-report/scripts/data/raw/calls.tsv</text>
+<text x="402" y="189" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">Standing in scripts/</text>
+<text x="402" y="214" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/calls.tsv</text>
+<text x="402" y="236" font-size="11.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">→ /home/jana/variant-report/scripts/data/raw/calls.tsv</text>
 <path d="M407,251 l10,10 M417,251 l-10,10" fill="none" stroke="#d9822b" stroke-width="2.6"/>
 <text x="426" y="261" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">does not exist in current working directory</text>
-<line x1="372" y1="278" x2="790" y2="278" stroke="#dfe8dc" stroke-width="1"/>
-<text x="372" y="300" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="start">Another computer: the project is /home/eva/variant-report/</text>
-<text x="402" y="326" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/calls.tsv</text>
-<path d="M562,322 l4,5 l9,-11" fill="none" stroke="#2f6b48" stroke-width="2.6"/>
-<text x="584" y="327" font-size="12" font-weight="600" fill="#2f6b48" text-anchor="start">still works</text>
+<line x1="372" y1="278" x2="790" y2="278" stroke="#d5dbed" stroke-width="1"/>
+<text x="372" y="300" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">Another computer: the project is /home/eva/variant-report/</text>
+<text x="402" y="326" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">data/raw/calls.tsv</text>
+<path d="M562,322 l4,5 l9,-11" fill="none" stroke="#2f3fb8" stroke-width="2.6"/>
+<text x="584" y="327" font-size="12" font-weight="600" fill="#2f3fb8" text-anchor="start">still works</text>
 <text x="402" y="350" font-size="12.5" fill="#d9822b" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">/home/jana/variant-report/...</text>
 <path d="M629,341 l10,10 M639,341 l-10,10" fill="none" stroke="#d9822b" stroke-width="2.6"/>
 <text x="648" y="351" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">no such folder</text>

@@ -1,55 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="Two number lines for the filter rule: reads per sample with the edge at 10, and samples with enough reads with the edge at 3; test inputs sit at 0, 2, 3 and 8 samples, and the case-study genes per position are 5, 2, 0, 1, 1, 3, 5, 7 and 276" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="Two number lines for the filter rule: reads per sample with the edge at 10, and samples with enough reads with the edge at 3; test inputs sit at 0, 2, 3 and 8 samples, and the case-study genes per position are 5, 2, 0, 1, 1, 3, 5, 7 and 276" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Two number lines for the filter rule: reads per sample with the edge at 10, and samples with enough reads with the edge at 3; test inputs sit at 0, 2, 3 and 8 samples, and the case-study genes per position are 5, 2, 0, 1, 1, 3, 5, 7 and 276</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Test at the edges, where the rule changes its answer</text>
-<text x="20" y="60" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">Reads in one sample: kept from 10 (min_reads)</text>
-<rect x="385.625" y="82" width="364.375" height="24" fill="#cfe3d3" rx="4"/>
-<line x1="100" y1="94" x2="750" y2="94" stroke="#1d2420" stroke-width="1.5"/>
-<line x1="110.0" y1="89" x2="110.0" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="110.0" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">6</text>
-<line x1="188.75" y1="89" x2="188.75" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="188.75" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">7</text>
-<line x1="267.5" y1="89" x2="267.5" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="267.5" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">8</text>
-<line x1="346.25" y1="89" x2="346.25" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="346.25" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">9</text>
-<line x1="425.0" y1="89" x2="425.0" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="425.0" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">10</text>
-<line x1="503.75" y1="89" x2="503.75" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="503.75" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">11</text>
-<line x1="582.5" y1="89" x2="582.5" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="582.5" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">12</text>
-<line x1="661.25" y1="89" x2="661.25" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="661.25" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">13</text>
-<line x1="740.0" y1="89" x2="740.0" y2="99" stroke="#1d2420" stroke-width="1.2"/>
-<text x="740.0" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">14</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Test at the edges, where the rule changes its answer</text>
+<text x="20" y="60" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">Reads in one sample: kept from 10 (min_reads)</text>
+<rect x="385.625" y="82" width="364.375" height="24" fill="#cfd6ef" rx="4"/>
+<line x1="100" y1="94" x2="750" y2="94" stroke="#171f3d" stroke-width="1.5"/>
+<line x1="110.0" y1="89" x2="110.0" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="110.0" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">6</text>
+<line x1="188.75" y1="89" x2="188.75" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="188.75" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">7</text>
+<line x1="267.5" y1="89" x2="267.5" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="267.5" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">8</text>
+<line x1="346.25" y1="89" x2="346.25" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="346.25" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">9</text>
+<line x1="425.0" y1="89" x2="425.0" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="425.0" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">10</text>
+<line x1="503.75" y1="89" x2="503.75" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="503.75" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">11</text>
+<line x1="582.5" y1="89" x2="582.5" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="582.5" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">12</text>
+<line x1="661.25" y1="89" x2="661.25" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="661.25" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">13</text>
+<line x1="740.0" y1="89" x2="740.0" y2="99" stroke="#171f3d" stroke-width="1.2"/>
+<text x="740.0" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">14</text>
 <line x1="385.625" y1="76" x2="385.625" y2="124" stroke="#d9822b" stroke-width="2.5"/>
 <circle cx="346.25" cy="94" r="7" fill="white" stroke="#d9822b" stroke-width="2"/>
 <text x="346.25" y="140" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">9: dropped</text>
 <circle cx="425.0" cy="94" r="7" fill="#d9822b" stroke="#d9822b" stroke-width="2"/>
 <text x="425.0" y="140" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">10: kept</text>
 <text x="750.0" y="140" font-size="12.5" font-weight="normal" fill="#555" text-anchor="end" font-style="italic">x &gt;= 10 and x &gt; 10 differ only at 10</text>
-<text x="20" y="186" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">Samples with at least 10 reads: kept from 3 (min_samples)</text>
-<rect x="306.875" y="208" width="443.125" height="24" fill="#cfe3d3" rx="4"/>
-<line x1="100" y1="220" x2="750" y2="220" stroke="#1d2420" stroke-width="1.5"/>
-<line x1="110.0" y1="215" x2="110.0" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="110.0" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">0</text>
-<line x1="188.75" y1="215" x2="188.75" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="188.75" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<line x1="267.5" y1="215" x2="267.5" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="267.5" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">2</text>
-<line x1="346.25" y1="215" x2="346.25" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="346.25" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">3</text>
-<line x1="425.0" y1="215" x2="425.0" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="425.0" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">4</text>
-<line x1="503.75" y1="215" x2="503.75" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="503.75" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">5</text>
-<line x1="582.5" y1="215" x2="582.5" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="582.5" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">6</text>
-<line x1="661.25" y1="215" x2="661.25" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="661.25" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">7</text>
-<line x1="740.0" y1="215" x2="740.0" y2="225" stroke="#1d2420" stroke-width="1.2"/>
-<text x="740.0" y="242" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">8</text>
+<text x="20" y="186" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">Samples with at least 10 reads: kept from 3 (min_samples)</text>
+<rect x="306.875" y="208" width="443.125" height="24" fill="#cfd6ef" rx="4"/>
+<line x1="100" y1="220" x2="750" y2="220" stroke="#171f3d" stroke-width="1.5"/>
+<line x1="110.0" y1="215" x2="110.0" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="110.0" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">0</text>
+<line x1="188.75" y1="215" x2="188.75" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="188.75" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<line x1="267.5" y1="215" x2="267.5" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="267.5" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">2</text>
+<line x1="346.25" y1="215" x2="346.25" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="346.25" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">3</text>
+<line x1="425.0" y1="215" x2="425.0" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="425.0" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">4</text>
+<line x1="503.75" y1="215" x2="503.75" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="503.75" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">5</text>
+<line x1="582.5" y1="215" x2="582.5" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="582.5" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">6</text>
+<line x1="661.25" y1="215" x2="661.25" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="661.25" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">7</text>
+<line x1="740.0" y1="215" x2="740.0" y2="225" stroke="#171f3d" stroke-width="1.2"/>
+<text x="740.0" y="242" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">8</text>
 <line x1="306.875" y1="202" x2="306.875" y2="250" stroke="#d9822b" stroke-width="2.5"/>
 <text x="20" y="204" font-size="12.5" font-weight="600" fill="#555" text-anchor="start">genes</text>
 <text x="110.0" y="204" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">5</text>
@@ -62,17 +62,17 @@
 <text x="661.25" y="204" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">7</text>
 <text x="740.0" y="204" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">276</text>
 <circle cx="110.0" cy="220" r="7" fill="white" stroke="#d9822b" stroke-width="2"/>
-<text x="110.0" y="270" font-size="12" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">numeric(0)</text>
+<text x="110.0" y="270" font-size="12" fill="#171f3d" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">numeric(0)</text>
 <text x="110.0" y="288" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">empty</text>
 <circle cx="267.5" cy="220" r="7" fill="white" stroke="#d9822b" stroke-width="2"/>
 <line x1="267.5" y1="248" x2="267.5" y2="300" stroke="#d9822b" stroke-width="1" stroke-dasharray="2 2"/>
-<text x="267.5" y="314" font-size="12" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(9, 10, 10, 0, …)</text>
+<text x="267.5" y="314" font-size="12" fill="#171f3d" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(9, 10, 10, 0, …)</text>
 <text x="267.5" y="332" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">one short</text>
 <circle cx="346.25" cy="220" r="7" fill="#d9822b" stroke="#d9822b" stroke-width="2"/>
-<text x="346.25" y="270" font-size="12" fill="#1d2420" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(10, 10, 10, 0, …)</text>
+<text x="346.25" y="270" font-size="12" fill="#171f3d" text-anchor="middle" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(10, 10, 10, 0, …)</text>
 <text x="346.25" y="288" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">exactly at the edge</text>
 <circle cx="740.0" cy="220" r="7" fill="#d9822b" stroke="#d9822b" stroke-width="2"/>
-<text x="750.0" y="270" font-size="12" fill="#1d2420" text-anchor="end" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">a typical gene</text>
+<text x="750.0" y="270" font-size="12" fill="#171f3d" text-anchor="end" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">a typical gene</text>
 <text x="750.0" y="288" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="end">far inside</text>
 <text x="20" y="364" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">gene142 sits on both edges: exactly 10 reads in exactly 3 samples. It is the only gene at 3, and &gt; drops it.</text>
 </svg>

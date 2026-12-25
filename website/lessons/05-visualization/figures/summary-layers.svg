@@ -1,48 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" role="img" aria-label="The atm nuclei drawn as two mean bars with tiny error bars computed from 100 nuclei, and as every nucleus with the 8 seedling means and the mean plus or minus SE of the seedlings; the second panel is three layers with 200, 8 and 2 rows" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" role="img" aria-label="The atm nuclei drawn as two mean bars with tiny error bars computed from 100 nuclei, and as every nucleus with the 8 seedling means and the mean plus or minus SE of the seedlings; the second panel is three layers with 200, 8 and 2 rows" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The atm nuclei drawn as two mean bars with tiny error bars computed from 100 nuclei, and as every nucleus with the 8 seedling means and the mean plus or minus SE of the seedlings; the second panel is three layers with 200, 8 and 2 rows</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">The same 200 atm nuclei, drawn two ways</text>
-<text x="80" y="60" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">A · mean bar, SE from nuclei</text>
-<rect x="80" y="84" width="190" height="250" fill="white" stroke="#dfe8dc"/>
-<line x1="80" y1="84" x2="80" y2="334" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="80" y1="334" x2="270" y2="334" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="76" y1="334.0" x2="80" y2="334.0" stroke="#1d2420" stroke-width="1"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">The same 200 atm nuclei, drawn two ways</text>
+<text x="80" y="60" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">A · mean bar, SE from nuclei</text>
+<rect x="80" y="84" width="190" height="250" fill="white" stroke="#d5dbed"/>
+<line x1="80" y1="84" x2="80" y2="334" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="80" y1="334" x2="270" y2="334" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="76" y1="334.0" x2="80" y2="334.0" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="338.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">0</text>
-<line x1="76" y1="281.9166666666667" x2="80" y2="281.9166666666667" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="281.9166666666667" x2="80" y2="281.9166666666667" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="285.9166666666667" font-size="12" font-weight="normal" fill="#555" text-anchor="end">50</text>
-<line x1="76" y1="229.83333333333331" x2="80" y2="229.83333333333331" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="229.83333333333331" x2="80" y2="229.83333333333331" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="233.83333333333331" font-size="12" font-weight="normal" fill="#555" text-anchor="end">100</text>
-<line x1="76" y1="177.75" x2="80" y2="177.75" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="177.75" x2="80" y2="177.75" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="181.75" font-size="12" font-weight="normal" fill="#555" text-anchor="end">150</text>
-<line x1="76" y1="125.66666666666666" x2="80" y2="125.66666666666666" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="125.66666666666666" x2="80" y2="125.66666666666666" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="129.66666666666666" font-size="12" font-weight="normal" fill="#555" text-anchor="end">200</text>
 <text x="40" y="209.0" font-size="12" fill="#555" text-anchor="middle" transform="rotate(-90 40 209.0)">γH2AX (a.u.)</text>
-<rect x="106" y="225.53854166666667" width="52" height="108.46145833333333" fill="#c9cfcb"/>
-<line x1="132" y1="222.39451120886997" x2="132" y2="228.68257212446332" stroke="#1d2420" stroke-width="1.6"/>
-<line x1="123" y1="222.39451120886997" x2="141" y2="222.39451120886997" stroke="#1d2420" stroke-width="1.6"/>
-<line x1="123" y1="228.68257212446332" x2="141" y2="228.68257212446332" stroke="#1d2420" stroke-width="1.6"/>
-<text x="132" y="213.53854166666667" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">104 ± 3.0</text>
+<rect x="106" y="225.53854166666667" width="52" height="108.46145833333333" fill="#c9ccd6"/>
+<line x1="132" y1="222.39451120886997" x2="132" y2="228.68257212446332" stroke="#171f3d" stroke-width="1.6"/>
+<line x1="123" y1="222.39451120886997" x2="141" y2="222.39451120886997" stroke="#171f3d" stroke-width="1.6"/>
+<line x1="123" y1="228.68257212446332" x2="141" y2="228.68257212446332" stroke="#171f3d" stroke-width="1.6"/>
+<text x="132" y="213.53854166666667" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">104 ± 3.0</text>
 <text x="132" y="350" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">mock</text>
-<rect x="192" y="214.103125" width="52" height="119.896875" fill="#c9cfcb"/>
-<line x1="218" y1="210.5135767576012" x2="218" y2="217.6926732423988" stroke="#1d2420" stroke-width="1.6"/>
-<line x1="209" y1="210.5135767576012" x2="227" y2="210.5135767576012" stroke="#1d2420" stroke-width="1.6"/>
-<line x1="209" y1="217.6926732423988" x2="227" y2="217.6926732423988" stroke="#1d2420" stroke-width="1.6"/>
-<text x="218" y="202.103125" font-size="12" font-weight="600" fill="#1d2420" text-anchor="middle">115 ± 3.4</text>
+<rect x="192" y="214.103125" width="52" height="119.896875" fill="#c9ccd6"/>
+<line x1="218" y1="210.5135767576012" x2="218" y2="217.6926732423988" stroke="#171f3d" stroke-width="1.6"/>
+<line x1="209" y1="210.5135767576012" x2="227" y2="210.5135767576012" stroke="#171f3d" stroke-width="1.6"/>
+<line x1="209" y1="217.6926732423988" x2="227" y2="217.6926732423988" stroke="#171f3d" stroke-width="1.6"/>
+<text x="218" y="202.103125" font-size="12" font-weight="600" fill="#171f3d" text-anchor="middle">115 ± 3.4</text>
 <text x="218" y="350" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">zeocin</text>
 <text x="80" y="374" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">2 marks · SE as if n = 100</text>
-<text x="320" y="60" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">B · every level shown</text>
-<rect x="320" y="84" width="210" height="250" fill="white" stroke="#dfe8dc"/>
-<line x1="320" y1="84" x2="320" y2="334" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="320" y1="334" x2="530" y2="334" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="316" y1="334.0" x2="320" y2="334.0" stroke="#1d2420" stroke-width="1"/>
+<text x="320" y="60" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">B · every level shown</text>
+<rect x="320" y="84" width="210" height="250" fill="white" stroke="#d5dbed"/>
+<line x1="320" y1="84" x2="320" y2="334" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="320" y1="334" x2="530" y2="334" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="316" y1="334.0" x2="320" y2="334.0" stroke="#171f3d" stroke-width="1"/>
 <text x="313" y="338.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">0</text>
-<line x1="316" y1="281.9166666666667" x2="320" y2="281.9166666666667" stroke="#1d2420" stroke-width="1"/>
+<line x1="316" y1="281.9166666666667" x2="320" y2="281.9166666666667" stroke="#171f3d" stroke-width="1"/>
 <text x="313" y="285.9166666666667" font-size="12" font-weight="normal" fill="#555" text-anchor="end">50</text>
-<line x1="316" y1="229.83333333333331" x2="320" y2="229.83333333333331" stroke="#1d2420" stroke-width="1"/>
+<line x1="316" y1="229.83333333333331" x2="320" y2="229.83333333333331" stroke="#171f3d" stroke-width="1"/>
 <text x="313" y="233.83333333333331" font-size="12" font-weight="normal" fill="#555" text-anchor="end">100</text>
-<line x1="316" y1="177.75" x2="320" y2="177.75" stroke="#1d2420" stroke-width="1"/>
+<line x1="316" y1="177.75" x2="320" y2="177.75" stroke="#171f3d" stroke-width="1"/>
 <text x="313" y="181.75" font-size="12" font-weight="normal" fill="#555" text-anchor="end">150</text>
-<line x1="316" y1="125.66666666666666" x2="320" y2="125.66666666666666" stroke="#1d2420" stroke-width="1"/>
+<line x1="316" y1="125.66666666666666" x2="320" y2="125.66666666666666" stroke="#171f3d" stroke-width="1"/>
 <text x="313" y="129.66666666666666" font-size="12" font-weight="normal" fill="#555" text-anchor="end">200</text>
 <circle cx="383.9" cy="196.2" r="2.2" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="0.35"/>
 <circle cx="389.6" cy="213.9" r="2.2" fill="#0072B2" stroke="none" stroke-width="1.2" opacity="0.35"/>
@@ -148,10 +148,10 @@
 <circle cx="373.5" cy="226.7" r="4.6" fill="white" stroke="#0072B2" stroke-width="1.8" opacity="1"/>
 <circle cx="382.5" cy="228.5" r="4.6" fill="white" stroke="#0072B2" stroke-width="1.8" opacity="1"/>
 <circle cx="391.5" cy="238.1" r="4.6" fill="white" stroke="#0072B2" stroke-width="1.8" opacity="1"/>
-<line x1="412" y1="219.44721953042423" x2="412" y2="231.62986380290909" stroke="#1d2420" stroke-width="1.8"/>
-<line x1="406" y1="219.44721953042423" x2="418" y2="219.44721953042423" stroke="#1d2420" stroke-width="1.8"/>
-<line x1="406" y1="231.62986380290909" x2="418" y2="231.62986380290909" stroke="#1d2420" stroke-width="1.8"/>
-<path d="M412,219.5 l6,6 l-6,6 l-6,-6 z" fill="#1d2420"/>
+<line x1="412" y1="219.44721953042423" x2="412" y2="231.62986380290909" stroke="#171f3d" stroke-width="1.8"/>
+<line x1="406" y1="219.44721953042423" x2="418" y2="219.44721953042423" stroke="#171f3d" stroke-width="1.8"/>
+<line x1="406" y1="231.62986380290909" x2="418" y2="231.62986380290909" stroke="#171f3d" stroke-width="1.8"/>
+<path d="M412,219.5 l6,6 l-6,6 l-6,-6 z" fill="#171f3d"/>
 <text x="378" y="350" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">mock</text>
 <circle cx="495.4" cy="175.9" r="2.2" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="0.35"/>
 <circle cx="473.6" cy="229.2" r="2.2" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="0.35"/>
@@ -257,24 +257,24 @@
 <circle cx="467.5" cy="238.6" r="4.6" fill="white" stroke="#E69F00" stroke-width="1.8" opacity="1"/>
 <circle cx="476.5" cy="198.3" r="4.6" fill="white" stroke="#E69F00" stroke-width="1.8" opacity="1"/>
 <circle cx="485.5" cy="217.8" r="4.6" fill="white" stroke="#E69F00" stroke-width="1.8" opacity="1"/>
-<line x1="506" y1="204.88281049449424" x2="506" y2="223.32343950550577" stroke="#1d2420" stroke-width="1.8"/>
-<line x1="500" y1="204.88281049449424" x2="512" y2="204.88281049449424" stroke="#1d2420" stroke-width="1.8"/>
-<line x1="500" y1="223.32343950550577" x2="512" y2="223.32343950550577" stroke="#1d2420" stroke-width="1.8"/>
-<path d="M506,208.1 l6,6 l-6,6 l-6,-6 z" fill="#1d2420"/>
+<line x1="506" y1="204.88281049449424" x2="506" y2="223.32343950550577" stroke="#171f3d" stroke-width="1.8"/>
+<line x1="500" y1="204.88281049449424" x2="512" y2="204.88281049449424" stroke="#171f3d" stroke-width="1.8"/>
+<line x1="500" y1="223.32343950550577" x2="512" y2="223.32343950550577" stroke="#171f3d" stroke-width="1.8"/>
+<path d="M506,208.1 l6,6 l-6,6 l-6,-6 z" fill="#171f3d"/>
 <text x="472" y="350" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">zeocin</text>
-<text x="320" y="374" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">200 + 8 + 2 marks · SE from n = 4</text>
-<text x="566" y="60" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">B is three layers</text>
-<path d="M580,80 h214 l-14,50 h-214 z" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="586" y="100" font-size="11.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_jitter(nuclei)</text>
-<text x="580" y="120" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">200 atm rows · faint points</text>
-<text x="680" y="146" font-size="18" font-weight="600" fill="#2f6b48" text-anchor="middle">+</text>
-<path d="M580,152 h214 l-14,50 h-214 z" fill="#cfe3d3" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="586" y="172" font-size="11.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_point(seedling_means)</text>
-<text x="580" y="192" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">8 atm rows · open circles</text>
-<text x="680" y="218" font-size="18" font-weight="600" fill="#2f6b48" text-anchor="middle">+</text>
-<path d="M580,224 h214 l-14,50 h-214 z" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="586" y="244" font-size="11.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_errorbar(honest)</text>
-<text x="580" y="264" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">2 atm rows · diamond ± SE</text>
+<text x="320" y="374" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">200 + 8 + 2 marks · SE from n = 4</text>
+<text x="566" y="60" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">B is three layers</text>
+<path d="M580,80 h214 l-14,50 h-214 z" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="586" y="100" font-size="11.5" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_jitter(nuclei)</text>
+<text x="580" y="120" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">200 atm rows · faint points</text>
+<text x="680" y="146" font-size="18" font-weight="600" fill="#2f3fb8" text-anchor="middle">+</text>
+<path d="M580,152 h214 l-14,50 h-214 z" fill="#cfd6ef" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="586" y="172" font-size="11.5" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_point(seedling_means)</text>
+<text x="580" y="192" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">8 atm rows · open circles</text>
+<text x="680" y="218" font-size="18" font-weight="600" fill="#2f3fb8" text-anchor="middle">+</text>
+<path d="M580,224 h214 l-14,50 h-214 z" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="586" y="244" font-size="11.5" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">geom_errorbar(honest)</text>
+<text x="580" y="264" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">2 atm rows · diamond ± SE</text>
 <text x="566" y="304" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">Each layer brings its own table:</text>
 <text x="566" y="322" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">nuclei, seedling means, group means.</text>
 </svg>

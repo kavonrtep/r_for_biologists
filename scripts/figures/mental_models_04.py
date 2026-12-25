@@ -1,4 +1,4 @@
-"""Draw the module 4 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 4 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_04.py website/lessons/04-data-wrangling/figures
 """

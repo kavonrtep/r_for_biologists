@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 394" width="800" height="394" role="img" aria-label="Left: the case study's server has two separate reactives; the slider feeds only map_data(), so after moving it to 5 the map shows 1,871 cells while the table and the download still describe 1,980. Right: the repaired server has gene, lineages and max_mito feeding one selected(), from which the map, the cell count, the table and the download are all computed, so every output describes the same 1,871 cells" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 394" width="800" height="394" role="img" aria-label="Left: the case study's server has two separate reactives; the slider feeds only map_data(), so after moving it to 5 the map shows 1,871 cells while the table and the download still describe 1,980. Right: the repaired server has gene, lineages and max_mito feeding one selected(), from which the map, the cell count, the table and the download are all computed, so every output describes the same 1,871 cells" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Left: the case study's server has two separate reactives; the slider feeds only map_data(), so after moving it to 5 the map shows 1,871 cells while the table and the download still describe 1,980. Right: the repaired server has gene, lineages and max_mito feeding one selected(), from which the map, the cell count, the table and the download are all computed, so every output describes the same 1,871 cells</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">One selection behind every output</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">One selection behind every output</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">MYB36, with the slider moved from 20 to 5: how many cells does each output describe?</text>
 <text x="20" y="84" font-size="14" font-weight="600" fill="#d9822b" text-anchor="start">Two copies of the selection (the case study)</text>
-<path d="M112,132 C136.0,132 136.0,118 158,118" fill="none" stroke="#2f6b48" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M112,132 C136.0,132 136.0,118 158,118" fill="none" stroke="#2f3fb8" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M112,196 C136.0,196 136.0,118 158,118" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
-<path d="M112,132 C136.0,132 136.0,216 158,216" fill="none" stroke="#2f6b48" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M112,132 C136.0,132 136.0,216 158,216" fill="none" stroke="#2f3fb8" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M280,118 C298.0,118 298.0,118 314,118" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M280,216 C298.0,216 298.0,194 314,194" fill="none" stroke="#bbbbbb" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M280,216 C298.0,216 298.0,238 314,238" fill="none" stroke="#bbbbbb" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="20" y="117.0" width="92" height="30" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="66.0" y="136.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">symbol</text>
+<rect x="20" y="117.0" width="92" height="30" rx="6" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="66.0" y="136.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">symbol</text>
 <rect x="20" y="181.0" width="92" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="2"/>
-<text x="66.0" y="200.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">max_mito</text>
+<text x="66.0" y="200.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">max_mito</text>
 <rect x="160" y="103.0" width="120" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
-<text x="220.0" y="122.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">map_data()</text>
+<text x="220.0" y="122.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">map_data()</text>
 <rect x="160" y="201.0" width="120" height="30" rx="6" fill="#f2f2f2" stroke="#bbbbbb"/>
 <text x="220.0" y="220.5" font-size="12.5" fill="#888" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">summary_data()</text>
 <rect x="316" y="103.0" width="90" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
-<text x="361.0" y="122.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">umap</text>
+<text x="361.0" y="122.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">umap</text>
 <rect x="316" y="179.0" width="90" height="30" rx="6" fill="#f2f2f2" stroke="#bbbbbb"/>
 <text x="361.0" y="198.5" font-size="12.5" fill="#888" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">summary</text>
 <rect x="316" y="223.0" width="90" height="30" rx="6" fill="#f2f2f2" stroke="#bbbbbb"/>
@@ -27,38 +27,38 @@
 <text x="361.0" y="150" font-size="13" font-weight="600" fill="#d9822b" text-anchor="middle">1,871 cells</text>
 <text x="361.0" y="274" font-size="13" font-weight="600" fill="#888" text-anchor="middle">1,980 cells</text>
 <text x="220.0" y="248" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">no slider here</text>
-<text x="20" y="296" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">The map and the table sit side by side and</text>
+<text x="20" y="296" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">The map and the table sit side by side and</text>
 <text x="20" y="314" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">describe different cells. No error.</text>
-<line x1="420" y1="70" x2="420" y2="320" stroke="#dfe8dc" stroke-width="1"/>
-<text x="440" y="84" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">One selection (the repaired server)</text>
-<path d="M530,118 C551.0,118 551.0,164 570,164" fill="none" stroke="#2f6b48" stroke-width="1.8" marker-end="url(#arr)"/>
-<path d="M530,164 C551.0,164 551.0,164 570,164" fill="none" stroke="#2f6b48" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="420" y1="70" x2="420" y2="320" stroke="#d5dbed" stroke-width="1"/>
+<text x="440" y="84" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">One selection (the repaired server)</text>
+<path d="M530,118 C551.0,118 551.0,164 570,164" fill="none" stroke="#2f3fb8" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M530,164 C551.0,164 551.0,164 570,164" fill="none" stroke="#2f3fb8" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M530,210 C551.0,210 551.0,164 570,164" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M670,164 C686.0,164 686.0,112 700,112" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M670,164 C686.0,164 686.0,150 700,150" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
 <path d="M670,164 C686.0,164 686.0,188 700,188" fill="none" stroke="#d9822b" stroke-width="1.8" marker-end="url(#arr)"/>
-<path d="M670,164 C686.0,164 686.0,226 700,226" fill="none" stroke="#2f6b48" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)"/>
-<rect x="440" y="103.0" width="90" height="30" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="485.0" y="122.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene</text>
-<rect x="440" y="149.0" width="90" height="30" rx="6" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="485.0" y="168.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">lineages</text>
+<path d="M670,164 C686.0,164 686.0,226 700,226" fill="none" stroke="#2f3fb8" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<rect x="440" y="103.0" width="90" height="30" rx="6" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="485.0" y="122.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">gene</text>
+<rect x="440" y="149.0" width="90" height="30" rx="6" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="485.0" y="168.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">lineages</text>
 <rect x="440" y="195.0" width="90" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="2"/>
-<text x="485.0" y="214.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">max_mito</text>
+<text x="485.0" y="214.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">max_mito</text>
 <rect x="572" y="149.0" width="98" height="30" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
-<text x="621.0" y="168.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">selected()</text>
+<text x="621.0" y="168.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">selected()</text>
 <rect x="702" y="98.0" width="80" height="28" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
-<text x="742.0" y="116.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">umap</text>
+<text x="742.0" y="116.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">umap</text>
 <rect x="702" y="136.0" width="80" height="28" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
-<text x="742.0" y="154.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">kept</text>
+<text x="742.0" y="154.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">kept</text>
 <rect x="702" y="174.0" width="80" height="28" rx="6" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
-<text x="742.0" y="192.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">summary</text>
-<rect x="702" y="212.0" width="80" height="28" rx="6" fill="white" stroke="#2f6b48" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="742.0" y="230.5" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">download</text>
-<text x="742.0" y="266" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">1,871 cells</text>
+<text x="742.0" y="192.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">summary</text>
+<rect x="702" y="212.0" width="80" height="28" rx="6" fill="white" stroke="#2f3fb8" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="742.0" y="230.5" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">download</text>
+<text x="742.0" y="266" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1,871 cells</text>
 <text x="742.0" y="282" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">in every output</text>
-<text x="440" y="296" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">The filter is written once; the map, the count,</text>
-<text x="440" y="314" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">the table and the file are computed from it.</text>
-<rect x="20" y="336" width="760" height="46" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="34" y="364" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">Copies drift:</text>
-<text x="124" y="364" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">a filter added to one copy and not the other, &lt;= in one and &lt; in the other. Compute once, use many.</text>
+<text x="440" y="296" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">The filter is written once; the map, the count,</text>
+<text x="440" y="314" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">the table and the file are computed from it.</text>
+<rect x="20" y="336" width="760" height="46" rx="8" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="34" y="364" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">Copies drift:</text>
+<text x="124" y="364" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">a filter added to one copy and not the other, &lt;= in one and &lt; in the other. Compute once, use many.</text>
 </svg>

@@ -1,84 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 348" width="800" height="348" role="img" aria-label="The four types as a ladder from logical through integer and double to character. Combining 1.5, TRUE and FALSE gives the doubles 1.5, 1 and 0; combining 1, a and TRUE gives three character values; sum of four logicals gives 3; as.numeric of four text values gives 0.25, NA, NA and 0.4 with a warning" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 348" width="800" height="348" role="img" aria-label="The four types as a ladder from logical through integer and double to character. Combining 1.5, TRUE and FALSE gives the doubles 1.5, 1 and 0; combining 1, a and TRUE gives three character values; sum of four logicals gives 3; as.numeric of four text values gives 0.25, NA, NA and 0.4 with a warning" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The four types as a ladder from logical through integer and double to character. Combining 1.5, TRUE and FALSE gives the doubles 1.5, 1 and 0; combining 1, a and TRUE gives three character values; sum of four logicals gives 3; as.numeric of four text values gives 0.25, NA, NA and 0.4 with a warning</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">One vector, one type: mixing moves everything up the ladder</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">One vector, one type: mixing moves everything up the ladder</text>
 <rect x="20" y="74" width="150" height="52" fill="#d8c3e0" stroke="#7a4f8c" stroke-width="2" rx="6"/>
 <text x="95.0" y="96" font-size="15" font-weight="600" fill="#7a4f8c" text-anchor="middle">logical</text>
-<text x="95.0" y="116" font-size="13" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
-<line x1="176" y1="100" x2="210" y2="100" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="216" y="74" width="150" height="52" fill="#bcc6e6" stroke="#4a5f9e" stroke-width="2" rx="6"/>
-<text x="291.0" y="96" font-size="15" font-weight="600" fill="#4a5f9e" text-anchor="middle">integer</text>
-<text x="291.0" y="116" font-size="13" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1L</text>
-<line x1="372" y1="100" x2="406" y2="100" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="412" y="74" width="150" height="52" fill="#a8cdb0" stroke="#2f6b48" stroke-width="2" rx="6"/>
-<text x="487.0" y="96" font-size="15" font-weight="600" fill="#2f6b48" text-anchor="middle">double</text>
-<text x="487.0" y="116" font-size="13" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1.5</text>
-<line x1="568" y1="100" x2="602" y2="100" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="95.0" y="116" font-size="13" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<line x1="176" y1="100" x2="210" y2="100" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="216" y="74" width="150" height="52" fill="#b5dede" stroke="#1f7a7a" stroke-width="2" rx="6"/>
+<text x="291.0" y="96" font-size="15" font-weight="600" fill="#1f7a7a" text-anchor="middle">integer</text>
+<text x="291.0" y="116" font-size="13" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1L</text>
+<line x1="372" y1="100" x2="406" y2="100" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="412" y="74" width="150" height="52" fill="#b8c0ec" stroke="#2f3fb8" stroke-width="2" rx="6"/>
+<text x="487.0" y="96" font-size="15" font-weight="600" fill="#2f3fb8" text-anchor="middle">double</text>
+<text x="487.0" y="116" font-size="13" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1.5</text>
+<line x1="568" y1="100" x2="602" y2="100" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
 <rect x="608" y="74" width="150" height="52" fill="#f0caa3" stroke="#9a5a1c" stroke-width="2" rx="6"/>
 <text x="683.0" y="96" font-size="15" font-weight="600" fill="#9a5a1c" text-anchor="middle">character</text>
-<text x="683.0" y="116" font-size="13" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"a"</text>
-<text x="20" y="60" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">c() converts upwards, silently</text>
+<text x="683.0" y="116" font-size="13" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"a"</text>
+<text x="20" y="60" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">c() converts upwards, silently</text>
 <text x="20" y="150" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">as.numeric(), as.logical() go downwards, and can fail: NA and a warning</text>
-<text x="20" y="189" font-size="13.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(…)</text>
-<rect x="150" y="172" width="60" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="180.0" y="189" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1.5</text>
+<text x="20" y="189" font-size="13.5" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(…)</text>
+<rect x="150" y="172" width="60" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="180.0" y="189" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1.5</text>
 <rect x="210" y="172" width="60" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="240.0" y="189" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<text x="240.0" y="189" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
 <rect x="270" y="172" width="60" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="300.0" y="189" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
-<line x1="340" y1="184" x2="430" y2="184" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="440" y="172" width="60" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="470.0" y="189" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1.5</text>
-<rect x="500" y="172" width="60" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="530.0" y="189" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="560" y="172" width="60" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="590.0" y="189" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0</text>
-<text x="20" y="229" font-size="13.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(…)</text>
-<rect x="150" y="212" width="60" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="180.0" y="229" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<text x="300.0" y="189" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<line x1="340" y1="184" x2="430" y2="184" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="440" y="172" width="60" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="470.0" y="189" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1.5</text>
+<rect x="500" y="172" width="60" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="530.0" y="189" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<rect x="560" y="172" width="60" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="590.0" y="189" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0</text>
+<text x="20" y="229" font-size="13.5" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">c(…)</text>
+<rect x="150" y="212" width="60" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="180.0" y="229" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
 <rect x="210" y="212" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="240.0" y="229" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"a"</text>
+<text x="240.0" y="229" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"a"</text>
 <rect x="270" y="212" width="60" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="300.0" y="229" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
-<line x1="340" y1="224" x2="430" y2="224" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300.0" y="229" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<line x1="340" y1="224" x2="430" y2="224" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
 <rect x="440" y="212" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="470.0" y="229" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"1"</text>
+<text x="470.0" y="229" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"1"</text>
 <rect x="500" y="212" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="530.0" y="229" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"a"</text>
+<text x="530.0" y="229" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"a"</text>
 <rect x="560" y="212" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="590.0" y="229" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"TRUE"</text>
-<text x="20" y="269" font-size="13.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sum(…)</text>
+<text x="590.0" y="229" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"TRUE"</text>
+<text x="20" y="269" font-size="13.5" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sum(…)</text>
 <rect x="150" y="252" width="60" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="180.0" y="269" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<text x="180.0" y="269" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
 <rect x="210" y="252" width="60" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="240.0" y="269" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<text x="240.0" y="269" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
 <rect x="270" y="252" width="60" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="300.0" y="269" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<text x="300.0" y="269" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
 <rect x="330" y="252" width="60" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="360.0" y="269" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
-<line x1="400" y1="264" x2="430" y2="264" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="440" y="252" width="60" height="24" fill="#bcc6e6" stroke="white" stroke-width="1.5"/>
-<text x="470.0" y="269" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3</text>
+<text x="360.0" y="269" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<line x1="400" y1="264" x2="430" y2="264" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="440" y="252" width="60" height="24" fill="#b5dede" stroke="white" stroke-width="1.5"/>
+<text x="470.0" y="269" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3</text>
 <text x="512" y="269" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">TRUE counts as 1</text>
-<text x="20" y="309" font-size="13.5" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">as.numeric(…)</text>
+<text x="20" y="309" font-size="13.5" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">as.numeric(…)</text>
 <rect x="150" y="292" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="180.0" y="309" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"0.25"</text>
+<text x="180.0" y="309" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"0.25"</text>
 <rect x="210" y="292" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="240.0" y="309" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"0,31"</text>
+<text x="240.0" y="309" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"0,31"</text>
 <rect x="270" y="292" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="300.0" y="309" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"n.d."</text>
+<text x="300.0" y="309" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">"n.d."</text>
 <rect x="330" y="292" width="60" height="24" fill="#f0caa3" stroke="white" stroke-width="1.5"/>
-<text x="360.0" y="309" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">" 0.4 "</text>
-<line x1="400" y1="304" x2="430" y2="304" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="440" y="292" width="60" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="470.0" y="309" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.25</text>
+<text x="360.0" y="309" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">" 0.4 "</text>
+<line x1="400" y1="304" x2="430" y2="304" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="440" y="292" width="60" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="470.0" y="309" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.25</text>
 <rect x="500" y="292" width="60" height="24" fill="white" stroke="white" stroke-width="1.5"/>
 <rect x="501.5" y="293.5" width="57" height="21" fill="none" stroke="#d9822b" stroke-width="2.5"/>
 <text x="530.0" y="309" font-size="12.5" fill="#888" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NA</text>
 <rect x="560" y="292" width="60" height="24" fill="white" stroke="white" stroke-width="1.5"/>
 <rect x="561.5" y="293.5" width="57" height="21" fill="none" stroke="#d9822b" stroke-width="2.5"/>
 <text x="590.0" y="309" font-size="12.5" fill="#888" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NA</text>
-<rect x="620" y="292" width="60" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="650.0" y="309" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.4</text>
+<rect x="620" y="292" width="60" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="650.0" y="309" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.4</text>
 <text x="440" y="334" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="start">Warning: NAs introduced by coercion</text>
 </svg>

@@ -1,61 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 484" width="800" height="484" role="img" aria-label="A script runs its lines once in the order written, then stops. An app starts, builds its page and waits; an event such as a moved slider, a ticked box or a clicked button arrives, only the code that depends on it runs, the page is updated, and the app waits again. The same model drives JavaScript in web pages, Shiny for Python, desktop programs and spreadsheets; every order of events must work." font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 484" width="800" height="484" role="img" aria-label="A script runs its lines once in the order written, then stops. An app starts, builds its page and waits; an event such as a moved slider, a ticked box or a clicked button arrives, only the code that depends on it runs, the page is updated, and the app waits again. The same model drives JavaScript in web pages, Shiny for Python, desktop programs and spreadsheets; every order of events must work." font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>A script runs its lines once in the order written, then stops. An app starts, builds its page and waits; an event such as a moved slider, a ticked box or a clicked button arrives, only the code that depends on it runs, the page is updated, and the app waits again. The same model drives JavaScript in web pages, Shiny for Python, desktop programs and spreadsheets; every order of events must work.</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A script runs once, top to bottom; an app waits for events</text>
-<text x="20" y="62" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">A script</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">A script runs once, top to bottom; an app waits for events</text>
+<text x="20" y="62" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">A script</text>
 <text x="20" y="80" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">you choose the order</text>
-<rect x="20" y="96" width="190" height="26" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="32" y="113.5" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1  counts &lt;- read…</text>
-<line x1="115" y1="123" x2="115" y2="139" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="20" y="140" width="190" height="26" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="32" y="157.5" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2  cells &lt;- filter…</text>
-<line x1="115" y1="167" x2="115" y2="183" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="20" y="184" width="190" height="26" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="32" y="201.5" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3  tab &lt;- summarise…</text>
-<line x1="115" y1="211" x2="115" y2="227" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="20" y="228" width="190" height="26" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="32" y="245.5" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">4  ggplot(…)</text>
-<line x1="115" y1="255" x2="115" y2="271" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="20" y="272" width="190" height="26" rx="5" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="32" y="289.5" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">5  write.csv(…)</text>
+<rect x="20" y="96" width="190" height="26" rx="5" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="32" y="113.5" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1  counts &lt;- read…</text>
+<line x1="115" y1="123" x2="115" y2="139" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="20" y="140" width="190" height="26" rx="5" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="32" y="157.5" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2  cells &lt;- filter…</text>
+<line x1="115" y1="167" x2="115" y2="183" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="20" y="184" width="190" height="26" rx="5" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="32" y="201.5" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3  tab &lt;- summarise…</text>
+<line x1="115" y1="211" x2="115" y2="227" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="20" y="228" width="190" height="26" rx="5" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="32" y="245.5" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">4  ggplot(…)</text>
+<line x1="115" y1="255" x2="115" y2="271" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="20" y="272" width="190" height="26" rx="5" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="32" y="289.5" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">5  write.csv(…)</text>
 <rect x="20" y="316" width="190" height="28" rx="5" fill="white" stroke="#555" stroke-dasharray="4 3"/>
 <text x="115" y="334.5" font-size="12.5" font-weight="600" fill="#555" text-anchor="middle">end: R stops</text>
-<line x1="240" y1="52" x2="240" y2="350" stroke="#dfe8dc" stroke-width="1.5"/>
-<text x="262" y="62" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">An app</text>
+<line x1="240" y1="52" x2="240" y2="350" stroke="#d5dbed" stroke-width="1.5"/>
+<text x="262" y="62" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">An app</text>
 <text x="262" y="80" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">the user chooses the order</text>
-<rect x="262" y="98" width="150" height="44" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="337" y="116" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">start</text>
+<rect x="262" y="98" width="150" height="44" rx="8" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="337" y="116" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">start</text>
 <text x="337" y="133" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">build the page</text>
-<line x1="413" y1="120" x2="478" y2="168" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="480" y="150" width="160" height="56" rx="28" fill="white" stroke="#2f6b48" stroke-width="2"/>
-<text x="560" y="174" font-size="15" font-weight="700" fill="#1e4d33" text-anchor="middle">wait</text>
+<line x1="413" y1="120" x2="478" y2="168" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="480" y="150" width="160" height="56" rx="28" fill="white" stroke="#2f3fb8" stroke-width="2"/>
+<text x="560" y="174" font-size="15" font-weight="700" fill="#171f3d" text-anchor="middle">wait</text>
 <text x="560" y="193" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">nothing runs</text>
 <rect x="674" y="236" width="110" height="44" rx="8" fill="#fbd9b0" stroke="#d9822b" stroke-width="1.5"/>
-<text x="729" y="254" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">an event</text>
+<text x="729" y="254" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">an event</text>
 <text x="729" y="271" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">arrives</text>
-<rect x="480" y="300" width="160" height="44" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="560" y="318" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="middle">run only the code</text>
+<rect x="480" y="300" width="160" height="44" rx="8" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="560" y="318" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="middle">run only the code</text>
 <text x="560" y="335" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">that depends on it</text>
-<rect x="300" y="236" width="130" height="44" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="365" y="254" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">update</text>
+<rect x="300" y="236" width="130" height="44" rx="8" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="365" y="254" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">update</text>
 <text x="365" y="271" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">the page</text>
-<path d="M641,186 C675,190 690,205 694,234" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<path d="M710,281 C700,310 680,322 643,322" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<path d="M478,322 C420,322 380,305 370,283" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<path d="M372,235 C380,195 420,180 477,178" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M641,186 C675,190 690,205 694,234" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M710,281 C700,310 680,322 643,322" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M478,322 C420,322 380,305 370,283" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M372,235 C380,195 420,180 477,178" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
 <text x="664" y="100" font-size="12" font-weight="600" fill="#555" text-anchor="start">events, in any order</text>
 <rect x="664" y="108" width="120" height="18" rx="9" fill="#fdf0e0" stroke="#f0c48f"/>
-<text x="724" y="121" font-size="11.5" font-weight="normal" fill="#1d2420" text-anchor="middle">slider moved</text>
+<text x="724" y="121" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle">slider moved</text>
 <rect x="664" y="130" width="120" height="18" rx="9" fill="#fdf0e0" stroke="#f0c48f"/>
-<text x="724" y="143" font-size="11.5" font-weight="normal" fill="#1d2420" text-anchor="middle">box ticked</text>
+<text x="724" y="143" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle">box ticked</text>
 <rect x="664" y="152" width="120" height="18" rx="9" fill="#fdf0e0" stroke="#f0c48f"/>
-<text x="724" y="165" font-size="11.5" font-weight="normal" fill="#1d2420" text-anchor="middle">button clicked</text>
+<text x="724" y="165" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle">button clicked</text>
 <rect x="664" y="174" width="120" height="18" rx="9" fill="#fdf0e0" stroke="#f0c48f"/>
-<text x="724" y="187" font-size="11.5" font-weight="normal" fill="#1d2420" text-anchor="middle">Download clicked</text>
-<line x1="752" y1="200" x2="752" y2="234" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="20" y="376" width="764" height="64" rx="8" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="36" y="400" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">The same model elsewhere:</text>
-<text x="220" y="400" font-size="12" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"><tspan fill="#1d2420" font-weight="normal">button.addEventListener("click", f)</tspan><tspan fill="#555" font-weight="normal">  JavaScript in every web page</tspan></text>
-<text x="220" y="424" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">Shiny for Python, a desktop program, a spreadsheet, an instrument waiting for a start signal</text>
+<text x="724" y="187" font-size="11.5" font-weight="normal" fill="#171f3d" text-anchor="middle">Download clicked</text>
+<line x1="752" y1="200" x2="752" y2="234" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="20" y="376" width="764" height="64" rx="8" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="36" y="400" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">The same model elsewhere:</text>
+<text x="220" y="400" font-size="12" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"><tspan fill="#171f3d" font-weight="normal">button.addEventListener("click", f)</tspan><tspan fill="#555" font-weight="normal">  JavaScript in every web page</tspan></text>
+<text x="220" y="424" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">Shiny for Python, a desktop program, a spreadsheet, an instrument waiting for a start signal</text>
 <text x="20" y="468" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">Consequence: every order of events must work. You cannot assume the user sets the gene before the slider.</text>
 </svg>

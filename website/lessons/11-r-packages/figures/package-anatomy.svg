@@ -1,50 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460" role="img" aria-label="The case study's asmqc package as an annotated folder tree after the fix: DESCRIPTION, the R folder with fasta.R, stats.R and contigs.R, tests/testthat with three test files, README and LICENSE are written by you; NAMESPACE and the four help pages in man are generated from the comments in R by document(); the bundle asmqc_0.1.0.tar.gz and the asmqc.Rcheck folder are built one level up and not committed" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460" role="img" aria-label="The case study's asmqc package as an annotated folder tree after the fix: DESCRIPTION, the R folder with fasta.R, stats.R and contigs.R, tests/testthat with three test files, README and LICENSE are written by you; NAMESPACE and the four help pages in man are generated from the comments in R by document(); the bundle asmqc_0.1.0.tar.gz and the asmqc.Rcheck folder are built one level up and not committed" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The case study's asmqc package as an annotated folder tree after the fix: DESCRIPTION, the R folder with fasta.R, stats.R and contigs.R, tests/testthat with three test files, README and LICENSE are written by you; NAMESPACE and the four help pages in man are generated from the comments in R by document(); the bundle asmqc_0.1.0.tar.gz and the asmqc.Rcheck folder are built one level up and not committed</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A package: fixed places, and files you never edit</text>
-<text x="28" y="65" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc/</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">A package: fixed places, and files you never edit</text>
+<text x="28" y="65" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc/</text>
 <text x="222" y="65" font-size="12" font-weight="normal" fill="#555" text-anchor="start"></text>
-<rect x="20" y="76" width="450" height="24" fill="#dfe8dc" rx="4"/>
-<text x="28" y="93" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── DESCRIPTION</text>
+<rect x="20" y="76" width="450" height="24" fill="#d5dbed" rx="4"/>
+<text x="28" y="93" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── DESCRIPTION</text>
 <text x="222" y="93" font-size="12" font-weight="normal" fill="#555" text-anchor="start">name, version, author, Imports, Suggests</text>
-<rect x="20" y="104" width="450" height="24" fill="#dfe8dc" rx="4"/>
-<text x="28" y="121" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── R/</text>
+<rect x="20" y="104" width="450" height="24" fill="#d5dbed" rx="4"/>
+<text x="28" y="121" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── R/</text>
 <text x="222" y="121" font-size="12" font-weight="normal" fill="#555" text-anchor="start">definitions only</text>
-<rect x="20" y="132" width="450" height="24" fill="#dfe8dc" rx="4"/>
-<text x="28" y="149" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   ├── fasta.R  stats.R</text>
+<rect x="20" y="132" width="450" height="24" fill="#d5dbed" rx="4"/>
+<text x="28" y="149" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   ├── fasta.R  stats.R</text>
 <text x="222" y="149" font-size="12" font-weight="normal" fill="#555" text-anchor="start"></text>
-<rect x="20" y="160" width="450" height="24" fill="#dfe8dc" rx="4"/>
-<text x="28" y="177" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   └── contigs.R</text>
+<rect x="20" y="160" width="450" height="24" fill="#d5dbed" rx="4"/>
+<text x="28" y="177" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   └── contigs.R</text>
 <text x="222" y="177" font-size="12" font-weight="normal" fill="#555" text-anchor="start">#' comments above each function</text>
-<rect x="20" y="188" width="450" height="24" fill="#dfe8dc" rx="4"/>
-<text x="28" y="205" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── tests/</text>
+<rect x="20" y="188" width="450" height="24" fill="#d5dbed" rx="4"/>
+<text x="28" y="205" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── tests/</text>
 <text x="222" y="205" font-size="12" font-weight="normal" fill="#555" text-anchor="start">testthat.R, testthat/test-*.R (3 files)</text>
-<rect x="20" y="216" width="450" height="24" fill="#d9dcef" rx="4"/>
-<text x="28" y="233" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── NAMESPACE</text>
+<rect x="20" y="216" width="450" height="24" fill="#d4e8d0" rx="4"/>
+<text x="28" y="233" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── NAMESPACE</text>
 <text x="222" y="233" font-size="12" font-weight="normal" fill="#555" text-anchor="start">export(contig_lengths) and 3 more</text>
-<rect x="20" y="244" width="450" height="24" fill="#d9dcef" rx="4"/>
-<text x="28" y="261" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── man/</text>
+<rect x="20" y="244" width="450" height="24" fill="#d4e8d0" rx="4"/>
+<text x="28" y="261" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── man/</text>
 <text x="222" y="261" font-size="12" font-weight="normal" fill="#555" text-anchor="start">contig_lengths.Rd and 3 more</text>
-<rect x="20" y="272" width="450" height="24" fill="#dfe8dc" rx="4"/>
-<text x="28" y="289" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">└── README.md  LICENSE</text>
+<rect x="20" y="272" width="450" height="24" fill="#d5dbed" rx="4"/>
+<text x="28" y="289" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">└── README.md  LICENSE</text>
 <text x="222" y="289" font-size="12" font-weight="normal" fill="#555" text-anchor="start"></text>
 <rect x="20" y="310" width="450" height="24" rx="4" fill="white" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3"/>
-<text x="28" y="327" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc_0.1.0.tar.gz</text>
+<text x="28" y="327" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc_0.1.0.tar.gz</text>
 <text x="222" y="327" font-size="12" font-weight="normal" fill="#555" text-anchor="start">one level up: R CMD build</text>
 <rect x="20" y="338" width="450" height="24" rx="4" fill="white" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3"/>
-<text x="28" y="355" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc.Rcheck/</text>
+<text x="28" y="355" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc.Rcheck/</text>
 <text x="222" y="355" font-size="12" font-weight="normal" fill="#555" text-anchor="start">one level up: R CMD check</text>
-<path d="M472,172 C540,172 540,228 476,228" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<path d="M472,172 C566,172 566,256 476,256" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="572" y="224" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">document()</text>
+<path d="M472,172 C540,172 540,228 476,228" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M472,172 C566,172 566,256 476,256" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="572" y="224" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">document()</text>
 <text x="572" y="242" font-size="12" font-weight="normal" fill="#555" text-anchor="start">reads the #' comments,</text>
 <text x="572" y="258" font-size="12" font-weight="normal" fill="#555" text-anchor="start">rewrites both files</text>
-<rect x="20" y="386" width="16" height="16" rx="3" fill="#dfe8dc" stroke="#dfe8dc" stroke-width="1.2"/>
-<text x="44" y="399" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">written by you; committed</text>
-<rect x="20" y="408" width="16" height="16" rx="3" fill="#d9dcef" stroke="#d9dcef" stroke-width="1.2"/>
-<text x="44" y="421" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">generated from R/; committed, never edited by hand</text>
+<rect x="20" y="386" width="16" height="16" rx="3" fill="#d5dbed" stroke="#d5dbed" stroke-width="1.2"/>
+<text x="44" y="399" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">written by you; committed</text>
+<rect x="20" y="408" width="16" height="16" rx="3" fill="#d4e8d0" stroke="#d4e8d0" stroke-width="1.2"/>
+<text x="44" y="421" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">generated from R/; committed, never edited by hand</text>
 <rect x="20" y="430" width="16" height="16" rx="3" fill="white" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3"/>
-<text x="44" y="443" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">built from the folder; not committed</text>
+<text x="44" y="443" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">built from the folder; not committed</text>
 <text x="520" y="399" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">Only DESCRIPTION and R/</text>
 <text x="520" y="421" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">are required. R knows</text>
 <text x="520" y="443" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">where to look for the rest.</text>

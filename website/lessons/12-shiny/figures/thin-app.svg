@@ -1,45 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 484" width="800" height="484" role="img" aria-label="The cell-explorer folder drawn as a tree: app.R is the thin interface that reads inputs, calls functions and fills outputs; R/explorer.R holds the four analysis functions; test-explorer.R checks them on three cells worked by hand (3.045, 66.7%, 2.030); test-server.R checks the wiring with testServer (1,871 cells, 216 endodermis cells, 81.9%); notes.md holds the manual test plan for what only the eye can check" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 484" width="800" height="484" role="img" aria-label="The cell-explorer folder drawn as a tree: app.R is the thin interface that reads inputs, calls functions and fills outputs; R/explorer.R holds the four analysis functions; test-explorer.R checks them on three cells worked by hand (3.045, 66.7%, 2.030); test-server.R checks the wiring with testServer (1,871 cells, 216 endodermis cells, 81.9%); notes.md holds the manual test plan for what only the eye can check" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The cell-explorer folder drawn as a tree: app.R is the thin interface that reads inputs, calls functions and fills outputs; R/explorer.R holds the four analysis functions; test-explorer.R checks them on three cells worked by hand (3.045, 66.7%, 2.030); test-server.R checks the wiring with testServer (1,871 cells, 216 endodermis cells, 81.9%); notes.md holds the manual test plan for what only the eye can check</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A thin app over tested functions</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">A thin app over tested functions</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The assignment's folder: where the analysis lives, and what checks each part</text>
-<text x="28" y="85" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">cell-explorer/</text>
+<text x="28" y="85" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">cell-explorer/</text>
 <rect x="20" y="96" width="760" height="40" fill="#f6dcc0" rx="4"/>
-<text x="28" y="111" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── app.R</text>
-<text x="212" y="111" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">the interface: UI and server</text>
+<text x="28" y="111" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── app.R</text>
+<text x="212" y="111" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">the interface: UI and server</text>
 <text x="212" y="129" font-size="12" font-weight="normal" fill="#555" text-anchor="start">read inputs, call functions, fill outputs</text>
-<text x="770" y="111" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="end">thin</text>
-<text x="28" y="155" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── R/</text>
-<rect x="20" y="166" width="760" height="40" fill="#cfe3d3" rx="4"/>
-<text x="28" y="181" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   └── explorer.R</text>
-<text x="212" y="181" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">the analysis: plain data in, data frames out</text>
+<text x="770" y="111" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="end">thin</text>
+<text x="28" y="155" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── R/</text>
+<rect x="20" y="166" width="760" height="40" fill="#cfd6ef" rx="4"/>
+<text x="28" y="181" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   └── explorer.R</text>
+<text x="212" y="181" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">the analysis: plain data in, data frames out</text>
 <text x="212" y="199" font-size="12" font-weight="normal" fill="#555" text-anchor="start">load_explorer_data(), gene_values(), lineage_summary(), gene_choices()</text>
-<text x="770" y="181" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="end">no input$, no output$</text>
-<text x="28" y="225" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── data/</text>
-<text x="212" y="225" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">root_counts.rds, root_cells.csv, root_genes.csv</text>
-<text x="28" y="251" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── tests/testthat/</text>
-<text x="28" y="277" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   ├── setup.R</text>
-<text x="212" y="277" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">source("../../R/explorer.R"): the functions, without the app</text>
-<rect x="20" y="288" width="760" height="40" fill="#d9dcef" rx="4"/>
-<text x="28" y="303" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   ├── test-explorer.R</text>
-<text x="212" y="303" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">checks the functions on 3 cells worked by hand:</text>
+<text x="770" y="181" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="end">no input$, no output$</text>
+<text x="28" y="225" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── data/</text>
+<text x="212" y="225" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">root_counts.rds, root_cells.csv, root_genes.csv</text>
+<text x="28" y="251" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">├── tests/testthat/</text>
+<text x="28" y="277" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   ├── setup.R</text>
+<text x="212" y="277" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">source("../../R/explorer.R"): the functions, without the app</text>
+<rect x="20" y="288" width="760" height="40" fill="#d4e8d0" rx="4"/>
+<text x="28" y="303" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   ├── test-explorer.R</text>
+<text x="212" y="303" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">checks the functions on 3 cells worked by hand:</text>
 <text x="212" y="321" font-size="12" font-weight="normal" fill="#555" text-anchor="start">log1p(20) = 3.045, 66.7% expressing, mean 2.030</text>
-<text x="770" y="303" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="end">in a second</text>
-<rect x="20" y="332" width="760" height="40" fill="#d9dcef" rx="4"/>
-<text x="28" y="347" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   └── test-server.R</text>
-<text x="212" y="347" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">checks the wiring with testServer():</text>
+<text x="770" y="303" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="end">in a second</text>
+<rect x="20" y="332" width="760" height="40" fill="#d4e8d0" rx="4"/>
+<text x="28" y="347" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">│   └── test-server.R</text>
+<text x="212" y="347" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">checks the wiring with testServer():</text>
 <text x="212" y="365" font-size="12" font-weight="normal" fill="#555" text-anchor="start">1,871 cells, 216 endodermis cells, 81.9% express MYB36</text>
-<text x="770" y="347" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="end">no browser</text>
-<rect x="20" y="376" width="760" height="40" fill="#d9dcef" rx="4"/>
-<text x="28" y="391" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">└── notes.md</text>
-<text x="212" y="391" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">the manual test plan: what only the eye can check</text>
+<text x="770" y="347" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="end">no browser</text>
+<rect x="20" y="376" width="760" height="40" fill="#d4e8d0" rx="4"/>
+<text x="28" y="391" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">└── notes.md</text>
+<text x="212" y="391" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">the manual test plan: what only the eye can check</text>
 <text x="212" y="409" font-size="12" font-weight="normal" fill="#555" text-anchor="start">ids in the UI, the map, the layout, the downloaded file</text>
-<text x="770" y="391" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="end">by hand</text>
+<text x="770" y="391" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="end">by hand</text>
 <rect x="20" y="430" width="16" height="16" fill="#f6dcc0" rx="3"/>
-<text x="44" y="443" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">interface</text>
-<rect x="160" y="430" width="16" height="16" fill="#cfe3d3" rx="3"/>
-<text x="184" y="443" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">analysis</text>
-<rect x="300" y="430" width="16" height="16" fill="#d9dcef" rx="3"/>
-<text x="324" y="443" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">checks</text>
-<text x="20" y="472" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">The same functions serve other callers with no Shiny at all: a report, a script, a supplementary table.</text>
+<text x="44" y="443" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">interface</text>
+<rect x="160" y="430" width="16" height="16" fill="#cfd6ef" rx="3"/>
+<text x="184" y="443" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">analysis</text>
+<rect x="300" y="430" width="16" height="16" fill="#d4e8d0" rx="3"/>
+<text x="324" y="443" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">checks</text>
+<text x="20" y="472" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">The same functions serve other callers with no Shiny at all: a report, a script, a supplementary table.</text>
 </svg>

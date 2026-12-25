@@ -16,7 +16,8 @@ data_dir <- "data-raw/front-page/data"
 out_dir <- "website/assets/front"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
-leaf <- "#1e4d33"; leaf2 <- "#2f6b48"; marigold <- "#d9822b"; ink <- "#1d2420"
+# Track design colours (website/_track/track.css).
+leaf <- "#171f3d"; leaf2 <- "#2f3fb8"; marigold <- "#d9822b"; ink <- "#171f3d"
 # Okabe-Ito, distinguishable with the common forms of colour vision deficiency.
 okabe <- c("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00",
            "#56B4E9", "#F0E442", "#999999", "#000000")
@@ -25,9 +26,9 @@ theme_front <- function(base_size = 15) {
   theme_minimal(base_size = base_size) +
     theme(text = element_text(colour = ink),
           plot.title = element_text(face = "bold", colour = leaf, size = rel(1.15)),
-          plot.subtitle = element_text(colour = "#4a5a50", size = rel(0.9)),
+          plot.subtitle = element_text(colour = "#48517a", size = rel(0.9)),
           panel.grid.minor = element_blank(),
-          panel.grid.major = element_line(colour = "#e3e9e0"),
+          panel.grid.major = element_line(colour = "#e1e5f0"),
           strip.text = element_text(face = "bold", colour = leaf),
           plot.background = element_rect(fill = "white", colour = NA),
           plot.margin = margin(12, 14, 10, 12))
@@ -80,7 +81,7 @@ p2 <- ggplot(subset_cells, aes(lineage, myb36, colour = detected)) +
   geom_jitter(width = 0.28, height = 0.18, alpha = 0.55, size = 1.5) +
   stat_summary(fun = mean, geom = "crossbar", width = 0.55,
                colour = ink, linewidth = 0.4) +
-  scale_colour_manual(values = c(`FALSE` = "#b9c4bc", `TRUE` = okabe[2]),
+  scale_colour_manual(values = c(`FALSE` = "#b9bfd0", `TRUE` = okabe[2]),
                       labels = c("not detected", "detected"), name = NULL) +
   labs(title = "Every cell, not just the average",
        subtitle = wrap_text("MYB36 molecules in 880 root cells. The bar is the mean; the points show that in the endodermis most cells express it and in xylem almost none do."),
@@ -127,7 +128,7 @@ p4 <- ggplot(wide, aes(topt_c, ivywrel)) +
   geom_smooth(method = "lm", se = FALSE, colour = marigold, linewidth = 0.8, formula = y ~ x) +
   geom_point(size = 3.4, colour = leaf, alpha = 0.9) +
   geom_text(aes(label = label, hjust = label_hjust, vjust = label_vjust),
-            size = 3.1, colour = "#4a5a50") +
+            size = 3.1, colour = "#48517a") +
   scale_x_continuous(limits = c(-22, 142), breaks = seq(0, 100, 25)) +
   labs(title = "Heat-loving proteins look different",
        subtitle = wrap_text(sprintf("Seven residues (I, V, Y, W, R, E, L) against growth temperature in %d microbes, r = %.2f. Counting letters in a FASTA file finds a physical constraint.",
@@ -184,7 +185,7 @@ p6a <- ggplot(cells, aes(umap_1, umap_2, colour = lineage_label)) +
 
 p6b <- ggplot(cells[order(cells$myb36), ], aes(umap_1, umap_2, colour = myb36)) +
   geom_point(size = 0.8) +
-  scale_colour_gradient(low = "#d7ded9", high = okabe[2], name = "MYB36") +
+  scale_colour_gradient(low = "#d5dbe8", high = okabe[2], name = "MYB36") +
   labs(title = "MYB36 marks one of them", x = NULL, y = NULL) +
   theme_front(base_size = 13) +
   theme(axis.text = element_blank(), legend.position = "right")
@@ -192,7 +193,7 @@ p6b <- ggplot(cells[order(cells$myb36), ], aes(umap_1, umap_2, colour = myb36)) 
 combined <- patchwork::wrap_plots(p6a, p6b, nrow = 1) +
   patchwork::plot_annotation(
     caption = "Real single-cell data. The same two columns drive both plots; only the colour changes.",
-    theme = theme(plot.caption = element_text(colour = "#4a5a50", size = 11, hjust = 0)))
+    theme = theme(plot.caption = element_text(colour = "#48517a", size = 11, hjust = 0)))
 save_figure(combined, "06-single-cell", width = 11, height = 4.6)
 
 # ---- 7. Clades replacing each other ---------------------------------------
@@ -225,7 +226,7 @@ plotted$clade_shown <- factor(plotted$clade_shown, levels = ordered)
 message("Clade panel: ", length(ordered) - 1, " named clades over ",
         length(unique(plotted$date)), " months")
 
-wave_colours <- c(grDevices::hcl.colors(length(ordered) - 1, "Earth"), "#c3ccc6")
+wave_colours <- c(grDevices::hcl.colors(length(ordered) - 1, "Earth"), "#c3c8d6")
 
 p7 <- ggplot(plotted, aes(date, share, fill = clade_shown)) +
   geom_area(colour = "white", linewidth = 0.15) +
@@ -266,7 +267,7 @@ message("Gene panel: ", gene_id, " with ", nrow(exons), " exons and ",
 span <- gene$end - gene$start
 p8 <- ggplot() +
   geom_segment(aes(x = gene$start, xend = gene$end, y = 0, yend = 0),
-               colour = "#8a988f", linewidth = 0.7) +
+               colour = "#8a90a8", linewidth = 0.7) +
   geom_rect(data = exons, aes(xmin = start, xmax = end, ymin = -0.3, ymax = 0.3),
             fill = leaf2, colour = leaf) +
   geom_segment(data = variants, aes(x = pos, xend = pos, y = 0.34, yend = 0.75),
@@ -274,7 +275,7 @@ p8 <- ggplot() +
   geom_point(data = variants, aes(pos, 0.78), colour = variants$colour, size = 4) +
   geom_text(data = variants, aes(pos, 0.92, label = label),
             colour = ink, size = 3.9, hjust = c(1.02, -0.02)) +
-  annotate("text", x = gene$start, y = -0.55, hjust = 0, size = 3.6, colour = "#4a5a50",
+  annotate("text", x = gene$start, y = -0.55, hjust = 0, size = 3.6, colour = "#48517a",
            label = paste0(gene_id, ", ", nrow(exons), " exons on the forward strand")) +
   scale_x_continuous(limits = c(gene$start - 0.35 * span, gene$end + 0.35 * span),
                      labels = function(x) format(x, big.mark = ",", trim = TRUE)) +

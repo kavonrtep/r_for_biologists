@@ -1,183 +1,183 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-label="The case study's sample sheet of 12 samples with treatment and batch, turned by model.matrix into three columns of ones and zeros: an intercept, batchB and treatmentheat, each with the meaning of its coefficient; if treatment and batch coincided, two columns would be identical" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-label="The case study's sample sheet of 12 samples with treatment and batch, turned by model.matrix into three columns of ones and zeros: an intercept, batchB and treatmentheat, each with the meaning of its coefficient; if treatment and batch coincided, two columns would be identical" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The case study's sample sheet of 12 samples with treatment and batch, turned by model.matrix into three columns of ones and zeros: an intercept, batchB and treatmentheat, each with the meaning of its coefficient; if treatment and batch coincided, two columns would be identical</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">A model sees a factor as columns of 0 and 1</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">A model sees a factor as columns of 0 and 1</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The case study's 12 samples, and the matrix that lm(y ~ batch + treatment) actually fits</text>
-<rect x="20" y="64" width="58" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="20" y="64" width="58" height="20" fill="#171f3d" stroke="white"/>
 <text x="49.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">sample</text>
-<rect x="78" y="64" width="80" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="78" y="64" width="80" height="20" fill="#171f3d" stroke="white"/>
 <text x="118.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">treatment</text>
-<rect x="158" y="64" width="52" height="20" fill="#1e4d33" stroke="white"/>
+<rect x="158" y="64" width="52" height="20" fill="#171f3d" stroke="white"/>
 <text x="184.0" y="79" font-size="13" font-weight="600" fill="white" text-anchor="middle">batch</text>
-<rect x="20" y="84" width="58" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="49.0" y="99" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S01</text>
-<rect x="78" y="84" width="80" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="118.0" y="99" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
-<rect x="158" y="84" width="52" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="184.0" y="99" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">A</text>
-<rect x="20" y="104" width="58" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="49.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S02</text>
-<rect x="78" y="104" width="80" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="118.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
-<rect x="158" y="104" width="52" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="184.0" y="119" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">A</text>
-<rect x="20" y="124" width="58" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="49.0" y="139" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S03</text>
-<rect x="78" y="124" width="80" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="118.0" y="139" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
-<rect x="158" y="124" width="52" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="184.0" y="139" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">A</text>
-<rect x="20" y="144" width="58" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="49.0" y="159" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S04</text>
-<rect x="78" y="144" width="80" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="118.0" y="159" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
-<rect x="158" y="144" width="52" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="184.0" y="159" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">A</text>
-<rect x="20" y="164" width="58" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="49.0" y="179" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S05</text>
-<rect x="78" y="164" width="80" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="118.0" y="179" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">heat</text>
-<rect x="158" y="164" width="52" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="184.0" y="179" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">A</text>
-<rect x="20" y="184" width="58" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="49.0" y="199" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S06</text>
-<rect x="78" y="184" width="80" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="118.0" y="199" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">heat</text>
-<rect x="158" y="184" width="52" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="184.0" y="199" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">A</text>
-<rect x="20" y="204" width="58" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="49.0" y="219" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S07</text>
-<rect x="78" y="204" width="80" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="118.0" y="219" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
-<rect x="158" y="204" width="52" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="184.0" y="219" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">B</text>
-<rect x="20" y="224" width="58" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="49.0" y="239" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S08</text>
-<rect x="78" y="224" width="80" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="118.0" y="239" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">control</text>
-<rect x="158" y="224" width="52" height="20" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="184.0" y="239" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">B</text>
-<rect x="20" y="244" width="58" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="49.0" y="259" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S09</text>
-<rect x="78" y="244" width="80" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="118.0" y="259" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">heat</text>
-<rect x="158" y="244" width="52" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="184.0" y="259" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">B</text>
-<rect x="20" y="264" width="58" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="49.0" y="279" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S10</text>
-<rect x="78" y="264" width="80" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="118.0" y="279" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">heat</text>
-<rect x="158" y="264" width="52" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="184.0" y="279" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">B</text>
-<rect x="20" y="284" width="58" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="49.0" y="299" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S11</text>
-<rect x="78" y="284" width="80" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="118.0" y="299" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">heat</text>
-<rect x="158" y="284" width="52" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="184.0" y="299" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">B</text>
-<rect x="20" y="304" width="58" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="49.0" y="319" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">S12</text>
-<rect x="78" y="304" width="80" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="118.0" y="319" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">heat</text>
-<rect x="158" y="304" width="52" height="20" fill="#f6dcc0" stroke="#dfe8dc"/>
-<text x="184.0" y="319" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="middle">B</text>
-<line x1="222" y1="204" x2="318" y2="204" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="270" y="192" font-size="12" fill="#1e4d33" text-anchor="middle" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">model.matrix()</text>
-<rect x="330" y="64" width="100" height="22" fill="#55605a" stroke="white"/>
+<rect x="20" y="84" width="58" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="49.0" y="99" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S01</text>
+<rect x="78" y="84" width="80" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="118.0" y="99" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">control</text>
+<rect x="158" y="84" width="52" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="184.0" y="99" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">A</text>
+<rect x="20" y="104" width="58" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="49.0" y="119" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S02</text>
+<rect x="78" y="104" width="80" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="118.0" y="119" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">control</text>
+<rect x="158" y="104" width="52" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="184.0" y="119" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">A</text>
+<rect x="20" y="124" width="58" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="49.0" y="139" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S03</text>
+<rect x="78" y="124" width="80" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="118.0" y="139" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">control</text>
+<rect x="158" y="124" width="52" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="184.0" y="139" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">A</text>
+<rect x="20" y="144" width="58" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="49.0" y="159" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S04</text>
+<rect x="78" y="144" width="80" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="118.0" y="159" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">control</text>
+<rect x="158" y="144" width="52" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="184.0" y="159" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">A</text>
+<rect x="20" y="164" width="58" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="49.0" y="179" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S05</text>
+<rect x="78" y="164" width="80" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="118.0" y="179" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">heat</text>
+<rect x="158" y="164" width="52" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="184.0" y="179" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">A</text>
+<rect x="20" y="184" width="58" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="49.0" y="199" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S06</text>
+<rect x="78" y="184" width="80" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="118.0" y="199" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">heat</text>
+<rect x="158" y="184" width="52" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="184.0" y="199" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">A</text>
+<rect x="20" y="204" width="58" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="49.0" y="219" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S07</text>
+<rect x="78" y="204" width="80" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="118.0" y="219" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">control</text>
+<rect x="158" y="204" width="52" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="184.0" y="219" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">B</text>
+<rect x="20" y="224" width="58" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="49.0" y="239" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S08</text>
+<rect x="78" y="224" width="80" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="118.0" y="239" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">control</text>
+<rect x="158" y="224" width="52" height="20" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="184.0" y="239" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">B</text>
+<rect x="20" y="244" width="58" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="49.0" y="259" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S09</text>
+<rect x="78" y="244" width="80" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="118.0" y="259" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">heat</text>
+<rect x="158" y="244" width="52" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="184.0" y="259" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">B</text>
+<rect x="20" y="264" width="58" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="49.0" y="279" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S10</text>
+<rect x="78" y="264" width="80" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="118.0" y="279" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">heat</text>
+<rect x="158" y="264" width="52" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="184.0" y="279" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">B</text>
+<rect x="20" y="284" width="58" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="49.0" y="299" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S11</text>
+<rect x="78" y="284" width="80" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="118.0" y="299" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">heat</text>
+<rect x="158" y="284" width="52" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="184.0" y="299" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">B</text>
+<rect x="20" y="304" width="58" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="49.0" y="319" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">S12</text>
+<rect x="78" y="304" width="80" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="118.0" y="319" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">heat</text>
+<rect x="158" y="304" width="52" height="20" fill="#f6dcc0" stroke="#d5dbed"/>
+<text x="184.0" y="319" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="middle">B</text>
+<line x1="222" y1="204" x2="318" y2="204" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="270" y="192" font-size="12" fill="#171f3d" text-anchor="middle" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">model.matrix()</text>
+<rect x="330" y="64" width="100" height="22" fill="#555b70" stroke="white"/>
 <text x="380.0" y="79" font-size="12" fill="white" text-anchor="middle" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">(Intercept)</text>
-<rect x="330" y="86" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="101" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="106" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="121" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="126" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="141" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="146" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="161" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="166" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="181" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="186" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="201" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="206" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="221" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="226" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="241" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="246" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="261" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="266" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="281" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="286" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="301" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="330" y="306" width="100" height="20" fill="#d5dad6" stroke="#dfe8dc"/>
-<text x="380.0" y="321" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="430" y="64" width="100" height="22" fill="#4a5f9e" stroke="white"/>
+<rect x="330" y="86" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="101" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="106" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="121" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="126" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="141" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="146" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="161" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="166" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="181" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="186" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="201" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="206" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="221" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="226" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="241" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="246" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="261" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="266" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="281" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="286" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="301" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="330" y="306" width="100" height="20" fill="#d5d8e0" stroke="#d5dbed"/>
+<text x="380.0" y="321" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="430" y="64" width="100" height="22" fill="#1f7a7a" stroke="white"/>
 <text x="480.0" y="79" font-size="12" fill="white" text-anchor="middle" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">batchB</text>
-<rect x="430" y="86" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="430" y="86" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="480.0" y="101" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="430" y="106" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="430" y="106" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="480.0" y="121" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="430" y="126" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="430" y="126" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="480.0" y="141" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="430" y="146" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="430" y="146" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="480.0" y="161" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="430" y="166" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="430" y="166" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="480.0" y="181" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="430" y="186" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="430" y="186" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="480.0" y="201" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="430" y="206" width="100" height="20" fill="#bcc6e6" stroke="#dfe8dc"/>
-<text x="480.0" y="221" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="430" y="226" width="100" height="20" fill="#bcc6e6" stroke="#dfe8dc"/>
-<text x="480.0" y="241" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="430" y="246" width="100" height="20" fill="#bcc6e6" stroke="#dfe8dc"/>
-<text x="480.0" y="261" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="430" y="266" width="100" height="20" fill="#bcc6e6" stroke="#dfe8dc"/>
-<text x="480.0" y="281" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="430" y="286" width="100" height="20" fill="#bcc6e6" stroke="#dfe8dc"/>
-<text x="480.0" y="301" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="430" y="306" width="100" height="20" fill="#bcc6e6" stroke="#dfe8dc"/>
-<text x="480.0" y="321" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
+<rect x="430" y="206" width="100" height="20" fill="#b5dede" stroke="#d5dbed"/>
+<text x="480.0" y="221" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="430" y="226" width="100" height="20" fill="#b5dede" stroke="#d5dbed"/>
+<text x="480.0" y="241" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="430" y="246" width="100" height="20" fill="#b5dede" stroke="#d5dbed"/>
+<text x="480.0" y="261" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="430" y="266" width="100" height="20" fill="#b5dede" stroke="#d5dbed"/>
+<text x="480.0" y="281" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="430" y="286" width="100" height="20" fill="#b5dede" stroke="#d5dbed"/>
+<text x="480.0" y="301" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="430" y="306" width="100" height="20" fill="#b5dede" stroke="#d5dbed"/>
+<text x="480.0" y="321" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
 <rect x="530" y="64" width="100" height="22" fill="#9a5a1c" stroke="white"/>
 <text x="580.0" y="79" font-size="12" fill="white" text-anchor="middle" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">treatmentheat</text>
-<rect x="530" y="86" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="530" y="86" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="580.0" y="101" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="530" y="106" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="530" y="106" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="580.0" y="121" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="530" y="126" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="530" y="126" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="580.0" y="141" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="530" y="146" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="530" y="146" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="580.0" y="161" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="530" y="166" width="100" height="20" fill="#f0caa3" stroke="#dfe8dc"/>
-<text x="580.0" y="181" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="530" y="186" width="100" height="20" fill="#f0caa3" stroke="#dfe8dc"/>
-<text x="580.0" y="201" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="530" y="206" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="530" y="166" width="100" height="20" fill="#f0caa3" stroke="#d5dbed"/>
+<text x="580.0" y="181" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="530" y="186" width="100" height="20" fill="#f0caa3" stroke="#d5dbed"/>
+<text x="580.0" y="201" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="530" y="206" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="580.0" y="221" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="530" y="226" width="100" height="20" fill="white" stroke="#dfe8dc"/>
+<rect x="530" y="226" width="100" height="20" fill="white" stroke="#d5dbed"/>
 <text x="580.0" y="241" font-size="13" font-weight="normal" fill="#999" text-anchor="middle">0</text>
-<rect x="530" y="246" width="100" height="20" fill="#f0caa3" stroke="#dfe8dc"/>
-<text x="580.0" y="261" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="530" y="266" width="100" height="20" fill="#f0caa3" stroke="#dfe8dc"/>
-<text x="580.0" y="281" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="530" y="286" width="100" height="20" fill="#f0caa3" stroke="#dfe8dc"/>
-<text x="580.0" y="301" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="530" y="306" width="100" height="20" fill="#f0caa3" stroke="#dfe8dc"/>
-<text x="580.0" y="321" font-size="13" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<text x="648" y="78" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">One coefficient each:</text>
-<rect x="648" y="98" width="95.6" height="20" fill="#d5dad6" rx="4"/>
-<text x="654" y="112" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">(Intercept)</text>
-<text x="648" y="136" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">control in batch A,</text>
-<text x="648" y="153" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">the reference</text>
-<rect x="648" y="162" width="57.599999999999994" height="20" fill="#bcc6e6" rx="4"/>
-<text x="654" y="176" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">batchB</text>
-<text x="648" y="200" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">batch B − batch A,</text>
-<text x="648" y="217" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">at the same treatment</text>
+<rect x="530" y="246" width="100" height="20" fill="#f0caa3" stroke="#d5dbed"/>
+<text x="580.0" y="261" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="530" y="266" width="100" height="20" fill="#f0caa3" stroke="#d5dbed"/>
+<text x="580.0" y="281" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="530" y="286" width="100" height="20" fill="#f0caa3" stroke="#d5dbed"/>
+<text x="580.0" y="301" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="530" y="306" width="100" height="20" fill="#f0caa3" stroke="#d5dbed"/>
+<text x="580.0" y="321" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<text x="648" y="78" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">One coefficient each:</text>
+<rect x="648" y="98" width="95.6" height="20" fill="#d5d8e0" rx="4"/>
+<text x="654" y="112" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">(Intercept)</text>
+<text x="648" y="136" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">control in batch A,</text>
+<text x="648" y="153" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">the reference</text>
+<rect x="648" y="162" width="57.599999999999994" height="20" fill="#b5dede" rx="4"/>
+<text x="654" y="176" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">batchB</text>
+<text x="648" y="200" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">batch B − batch A,</text>
+<text x="648" y="217" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">at the same treatment</text>
 <rect x="648" y="226" width="110.8" height="20" fill="#f0caa3" rx="4"/>
-<text x="654" y="240" font-size="12" fill="#1d2420" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">treatmentheat</text>
-<text x="648" y="264" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">heat − control,</text>
-<text x="648" y="281" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">within the same batch</text>
+<text x="654" y="240" font-size="12" fill="#171f3d" text-anchor="start" font-weight="normal" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">treatmentheat</text>
+<text x="648" y="264" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">heat − control,</text>
+<text x="648" y="281" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">within the same batch</text>
 <text x="648" y="312" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">The reference level is</text>
 <text x="648" y="329" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">the one with no column.</text>
 <rect x="20" y="354" width="760" height="50" rx="8" fill="white" stroke="#d9822b" stroke-width="1.4"/>
 <text x="34" y="375" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">Confounded design:</text>
-<text x="154" y="375" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">if every heat sample were in batch B, the batchB and treatmentheat columns</text>
-<text x="34" y="394" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">would be identical, and no fit could split the difference between them: lm() reports NA.</text>
+<text x="170" y="375" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">if every heat sample were in batch B, the batchB and treatmentheat columns</text>
+<text x="34" y="394" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">would be identical, and no fit could split the difference between them: lm() reports NA.</text>
 </svg>

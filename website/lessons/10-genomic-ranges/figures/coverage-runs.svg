@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-label="Four overlapping intervals, the coverage depth drawn as a step line above the axis, and the same coverage written as a few runs of value times length" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-label="Four overlapping intervals, the coverage depth drawn as a step line above the axis, and the same coverage written as a few runs of value times length" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Four overlapping intervals, the coverage depth drawn as a step line above the axis, and the same coverage written as a few runs of value times length</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Coverage: think in runs, not in bases</text>
-<rect x="120.0" y="50" width="210.0" height="12" fill="#2f6b48" rx="2"/>
-<rect x="190.0" y="68" width="210.0" height="12" fill="#2f6b48" rx="2"/>
-<rect x="225.0" y="86" width="140.0" height="12" fill="#2f6b48" rx="2"/>
-<rect x="470.0" y="104" width="140.0" height="12" fill="#2f6b48" rx="2"/>
-<text x="20" y="80" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">intervals</text>
-<text x="20" y="190" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">coverage</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Coverage: think in runs, not in bases</text>
+<rect x="120.0" y="50" width="210.0" height="12" fill="#2f3fb8" rx="2"/>
+<rect x="190.0" y="68" width="210.0" height="12" fill="#2f3fb8" rx="2"/>
+<rect x="225.0" y="86" width="140.0" height="12" fill="#2f3fb8" rx="2"/>
+<rect x="470.0" y="104" width="140.0" height="12" fill="#2f3fb8" rx="2"/>
+<text x="20" y="80" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">intervals</text>
+<text x="20" y="190" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">coverage</text>
 <polyline fill="none" stroke="#d9822b" stroke-width="2.4" points="120.0,190 190.0,190 190.0,170 225.0,170 225.0,150 330.0,150 330.0,170 365.0,170 365.0,190 400.0,190 400.0,210 470.0,210 470.0,190 610.0,190 610.0,210 680.0,210"/>
-<line x1="120.0" y1="210" x2="680.0" y2="210" stroke="#dfe8dc" stroke-width="1"/>
+<line x1="120.0" y1="210" x2="680.0" y2="210" stroke="#d5dbed" stroke-width="1"/>
 <line x1="120.0" y1="46" x2="120.0" y2="216" stroke="#555" stroke-width="0.6" stroke-dasharray="2 3"/>
 <line x1="190.0" y1="46" x2="190.0" y2="216" stroke="#555" stroke-width="0.6" stroke-dasharray="2 3"/>
 <line x1="225.0" y1="46" x2="225.0" y2="216" stroke="#555" stroke-width="0.6" stroke-dasharray="2 3"/>
@@ -19,14 +19,14 @@
 <line x1="470.0" y1="46" x2="470.0" y2="216" stroke="#555" stroke-width="0.6" stroke-dasharray="2 3"/>
 <line x1="610.0" y1="46" x2="610.0" y2="216" stroke="#555" stroke-width="0.6" stroke-dasharray="2 3"/>
 <line x1="680.0" y1="46" x2="680.0" y2="216" stroke="#555" stroke-width="0.6" stroke-dasharray="2 3"/>
-<text x="20" y="244" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">runs</text>
-<text x="155.0" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">1×100</text>
-<text x="207.5" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">2×50</text>
-<text x="277.5" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">3×150</text>
-<text x="347.5" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">2×50</text>
-<text x="382.5" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">1×50</text>
-<text x="435.0" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">0×100</text>
-<text x="540.0" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">1×200</text>
-<text x="645.0" y="244" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">0×100</text>
+<text x="20" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">runs</text>
+<text x="155.0" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1×100</text>
+<text x="207.5" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">2×50</text>
+<text x="277.5" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">3×150</text>
+<text x="347.5" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">2×50</text>
+<text x="382.5" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1×50</text>
+<text x="435.0" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">0×100</text>
+<text x="540.0" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">1×200</text>
+<text x="645.0" y="244" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">0×100</text>
 <text x="120" y="270" font-size="13" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">8 runs (value × length) describe all 800 positions; the depth changes only where an interval starts or ends.</text>
 </svg>

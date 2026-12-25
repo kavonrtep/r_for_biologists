@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 516" width="800" height="516" role="img" aria-label="The 100 Col-0 zeocin nuclei and an axis of 50 to 250: scale limits remove 49 nuclei before the box is computed and its median falls from 247 to 205; coord_cartesian computes the box from all 100 nuclei and only crops the view" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 516" width="800" height="516" role="img" aria-label="The 100 Col-0 zeocin nuclei and an axis of 50 to 250: scale limits remove 49 nuclei before the box is computed and its median falls from 247 to 205; coord_cartesian computes the box from all 100 nuclei and only crops the view" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The 100 Col-0 zeocin nuclei and an axis of 50 to 250: scale limits remove 49 nuclei before the box is computed and its median falls from 247 to 205; coord_cartesian computes the box from all 100 nuclei and only crops the view</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Scale limits remove rows; coordinates only zoom</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Scale limits remove rows; coordinates only zoom</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">Col-0 on zeocin, 100 nuclei; the reviewer wants to see 50–250 a.u.</text>
-<text x="20" y="80" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">scale_y_continuous(limits = c(50, 250))</text>
+<text x="20" y="80" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">scale_y_continuous(limits = c(50, 250))</text>
 <text x="340.2" y="80" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">filter, then compute</text>
-<rect x="70" y="92" width="110" height="150" fill="white" stroke="#dfe8dc"/>
-<line x1="70" y1="92" x2="70" y2="242" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="70" y1="242" x2="180" y2="242" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="66" y1="242.0" x2="70" y2="242.0" stroke="#1d2420" stroke-width="1"/>
+<rect x="70" y="92" width="110" height="150" fill="white" stroke="#d5dbed"/>
+<line x1="70" y1="92" x2="70" y2="242" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="70" y1="242" x2="180" y2="242" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="66" y1="242.0" x2="70" y2="242.0" stroke="#171f3d" stroke-width="1"/>
 <text x="63" y="246.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">100</text>
-<line x1="66" y1="185.75" x2="70" y2="185.75" stroke="#1d2420" stroke-width="1"/>
+<line x1="66" y1="185.75" x2="70" y2="185.75" stroke="#171f3d" stroke-width="1"/>
 <text x="63" y="189.75" font-size="12" font-weight="normal" fill="#555" text-anchor="end">250</text>
-<line x1="66" y1="129.5" x2="70" y2="129.5" stroke="#1d2420" stroke-width="1"/>
+<line x1="66" y1="129.5" x2="70" y2="129.5" stroke="#171f3d" stroke-width="1"/>
 <text x="63" y="133.5" font-size="12" font-weight="normal" fill="#555" text-anchor="end">400</text>
 <circle cx="116.6" cy="169.4" r="2.4" fill="#bbbbbb" stroke="none" stroke-width="1.2" opacity="0.5"/>
 <circle cx="126.4" cy="129.2" r="2.4" fill="#bbbbbb" stroke="none" stroke-width="1.2" opacity="0.5"/>
@@ -116,46 +116,46 @@
 <circle cx="125.6" cy="178.8" r="2.4" fill="#bbbbbb" stroke="none" stroke-width="1.2" opacity="0.5"/>
 <line x1="70" y1="185.75" x2="180" y2="185.75" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="4 3"/>
 <text x="125" y="260" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">49 rows removed</text>
-<line x1="196" y1="167.0" x2="246" y2="167.0" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="221.0" y="159.0" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">box</text>
-<rect x="270" y="92" width="110" height="150" fill="white" stroke="#dfe8dc"/>
-<line x1="270" y1="92" x2="270" y2="242" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="270" y1="242" x2="380" y2="242" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="266" y1="242.0" x2="270" y2="242.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="196" y1="167.0" x2="246" y2="167.0" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="221.0" y="159.0" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">box</text>
+<rect x="270" y="92" width="110" height="150" fill="white" stroke="#d5dbed"/>
+<line x1="270" y1="92" x2="270" y2="242" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="270" y1="242" x2="380" y2="242" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="266" y1="242.0" x2="270" y2="242.0" stroke="#171f3d" stroke-width="1"/>
 <text x="263" y="246.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">100</text>
-<line x1="266" y1="185.75" x2="270" y2="185.75" stroke="#1d2420" stroke-width="1"/>
+<line x1="266" y1="185.75" x2="270" y2="185.75" stroke="#171f3d" stroke-width="1"/>
 <text x="263" y="189.75" font-size="12" font-weight="normal" fill="#555" text-anchor="end">250</text>
-<line x1="266" y1="129.5" x2="270" y2="129.5" stroke="#1d2420" stroke-width="1"/>
+<line x1="266" y1="129.5" x2="270" y2="129.5" stroke="#171f3d" stroke-width="1"/>
 <text x="263" y="133.5" font-size="12" font-weight="normal" fill="#555" text-anchor="end">400</text>
-<line x1="325" y1="186.425" x2="325" y2="191.65625" stroke="#1d2420" stroke-width="1.4"/>
-<line x1="325" y1="214.9625" x2="325" y2="230.675" stroke="#1d2420" stroke-width="1.4"/>
-<rect x="305.0" y="191.65625" width="40" height="23.306250000000006" fill="#fbe3c4" stroke="#1d2420" stroke-width="1.4"/>
-<line x1="305.0" y1="202.7" x2="345.0" y2="202.7" stroke="#1d2420" stroke-width="2.6"/>
-<text x="390" y="206.7" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">median 205</text>
-<line x1="470" y1="167.0" x2="520" y2="167.0" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="495.0" y="159.0" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">draw</text>
-<rect x="560" y="92" width="110" height="150" fill="white" stroke="#dfe8dc"/>
-<line x1="560" y1="92" x2="560" y2="242" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="560" y1="242" x2="670" y2="242" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="556" y1="242.0" x2="560" y2="242.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="325" y1="186.425" x2="325" y2="191.65625" stroke="#171f3d" stroke-width="1.4"/>
+<line x1="325" y1="214.9625" x2="325" y2="230.675" stroke="#171f3d" stroke-width="1.4"/>
+<rect x="305.0" y="191.65625" width="40" height="23.306250000000006" fill="#fbe3c4" stroke="#171f3d" stroke-width="1.4"/>
+<line x1="305.0" y1="202.7" x2="345.0" y2="202.7" stroke="#171f3d" stroke-width="2.6"/>
+<text x="390" y="206.7" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">median 205</text>
+<line x1="470" y1="167.0" x2="520" y2="167.0" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="495.0" y="159.0" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">draw</text>
+<rect x="560" y="92" width="110" height="150" fill="white" stroke="#d5dbed"/>
+<line x1="560" y1="92" x2="560" y2="242" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="560" y1="242" x2="670" y2="242" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="556" y1="242.0" x2="560" y2="242.0" stroke="#171f3d" stroke-width="1"/>
 <text x="553" y="246.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">50</text>
-<line x1="556" y1="167.0" x2="560" y2="167.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="556" y1="167.0" x2="560" y2="167.0" stroke="#171f3d" stroke-width="1"/>
 <text x="553" y="171.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">150</text>
-<line x1="556" y1="92.0" x2="560" y2="92.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="556" y1="92.0" x2="560" y2="92.0" stroke="#171f3d" stroke-width="1"/>
 <text x="553" y="96.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">250</text>
 <clipPath id="win0"><rect x="560" y="92" width="110" height="150"/></clipPath>
-<g clip-path="url(#win0)"><line x1="615" y1="93.35" x2="615" y2="103.8125" stroke="#1d2420" stroke-width="1.4"/><line x1="615" y1="150.425" x2="615" y2="181.85" stroke="#1d2420" stroke-width="1.4"/><rect x="595.0" y="103.8125" width="40" height="46.61250000000001" fill="#fbe3c4" stroke="#1d2420" stroke-width="1.4"/><line x1="595.0" y1="125.89999999999999" x2="635.0" y2="125.89999999999999" stroke="#1d2420" stroke-width="2.6"/></g>
+<g clip-path="url(#win0)"><line x1="615" y1="93.35" x2="615" y2="103.8125" stroke="#171f3d" stroke-width="1.4"/><line x1="615" y1="150.425" x2="615" y2="181.85" stroke="#171f3d" stroke-width="1.4"/><rect x="595.0" y="103.8125" width="40" height="46.61250000000001" fill="#fbe3c4" stroke="#171f3d" stroke-width="1.4"/><line x1="595.0" y1="125.89999999999999" x2="635.0" y2="125.89999999999999" stroke="#171f3d" stroke-width="2.6"/></g>
 <text x="615" y="260" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="middle">a different box</text>
-<text x="20" y="302" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">coord_cartesian(ylim = c(50, 250))</text>
-<text x="301.2" y="302" font-size="13" font-weight="600" fill="#2f6b48" text-anchor="start">compute, then look through a window</text>
-<rect x="70" y="314" width="110" height="150" fill="white" stroke="#dfe8dc"/>
-<line x1="70" y1="314" x2="70" y2="464" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="70" y1="464" x2="180" y2="464" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="66" y1="464.0" x2="70" y2="464.0" stroke="#1d2420" stroke-width="1"/>
+<text x="20" y="302" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">coord_cartesian(ylim = c(50, 250))</text>
+<text x="301.2" y="302" font-size="13" font-weight="600" fill="#2f3fb8" text-anchor="start">compute, then look through a window</text>
+<rect x="70" y="314" width="110" height="150" fill="white" stroke="#d5dbed"/>
+<line x1="70" y1="314" x2="70" y2="464" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="70" y1="464" x2="180" y2="464" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="66" y1="464.0" x2="70" y2="464.0" stroke="#171f3d" stroke-width="1"/>
 <text x="63" y="468.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">100</text>
-<line x1="66" y1="407.75" x2="70" y2="407.75" stroke="#1d2420" stroke-width="1"/>
+<line x1="66" y1="407.75" x2="70" y2="407.75" stroke="#171f3d" stroke-width="1"/>
 <text x="63" y="411.75" font-size="12" font-weight="normal" fill="#555" text-anchor="end">250</text>
-<line x1="66" y1="351.5" x2="70" y2="351.5" stroke="#1d2420" stroke-width="1"/>
+<line x1="66" y1="351.5" x2="70" y2="351.5" stroke="#171f3d" stroke-width="1"/>
 <text x="63" y="355.5" font-size="12" font-weight="normal" fill="#555" text-anchor="end">400</text>
 <circle cx="116.6" cy="391.4" r="2.4" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="0.7"/>
 <circle cx="126.4" cy="351.2" r="2.4" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="0.7"/>
@@ -258,37 +258,37 @@
 <circle cx="123.7" cy="418.2" r="2.4" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="0.7"/>
 <circle cx="125.6" cy="400.8" r="2.4" fill="#E69F00" stroke="none" stroke-width="1.2" opacity="0.7"/>
 <line x1="70" y1="407.75" x2="180" y2="407.75" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="4 3"/>
-<text x="125" y="482" font-size="12.5" font-weight="600" fill="#2f6b48" text-anchor="middle">all 100 rows kept</text>
-<line x1="196" y1="389.0" x2="246" y2="389.0" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="221.0" y="381.0" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">box</text>
-<rect x="270" y="314" width="110" height="150" fill="white" stroke="#dfe8dc"/>
-<line x1="270" y1="314" x2="270" y2="464" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="270" y1="464" x2="380" y2="464" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="266" y1="464.0" x2="270" y2="464.0" stroke="#1d2420" stroke-width="1"/>
+<text x="125" y="482" font-size="12.5" font-weight="600" fill="#2f3fb8" text-anchor="middle">all 100 rows kept</text>
+<line x1="196" y1="389.0" x2="246" y2="389.0" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="221.0" y="381.0" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">box</text>
+<rect x="270" y="314" width="110" height="150" fill="white" stroke="#d5dbed"/>
+<line x1="270" y1="314" x2="270" y2="464" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="270" y1="464" x2="380" y2="464" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="266" y1="464.0" x2="270" y2="464.0" stroke="#171f3d" stroke-width="1"/>
 <text x="263" y="468.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">100</text>
-<line x1="266" y1="407.75" x2="270" y2="407.75" stroke="#1d2420" stroke-width="1"/>
+<line x1="266" y1="407.75" x2="270" y2="407.75" stroke="#171f3d" stroke-width="1"/>
 <text x="263" y="411.75" font-size="12" font-weight="normal" fill="#555" text-anchor="end">250</text>
-<line x1="266" y1="351.5" x2="270" y2="351.5" stroke="#1d2420" stroke-width="1"/>
+<line x1="266" y1="351.5" x2="270" y2="351.5" stroke="#171f3d" stroke-width="1"/>
 <text x="263" y="355.5" font-size="12" font-weight="normal" fill="#555" text-anchor="end">400</text>
-<line x1="325" y1="347.7125" x2="325" y2="390.8375" stroke="#1d2420" stroke-width="1.4"/>
-<line x1="325" y1="424.75625" x2="325" y2="452.675" stroke="#1d2420" stroke-width="1.4"/>
-<rect x="305.0" y="390.8375" width="40" height="33.918750000000045" fill="#fbe3c4" stroke="#1d2420" stroke-width="1.4"/>
-<line x1="305.0" y1="408.89375" x2="345.0" y2="408.89375" stroke="#1d2420" stroke-width="2.6"/>
-<circle cx="325.0" cy="316.6" r="2.2" fill="none" stroke="#1d2420" stroke-width="1" opacity="1"/>
-<circle cx="325.0" cy="332.4" r="2.2" fill="none" stroke="#1d2420" stroke-width="1" opacity="1"/>
-<text x="390" y="412.89375" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">median 247</text>
-<line x1="470" y1="389.0" x2="520" y2="389.0" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="495.0" y="381.0" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="middle">draw</text>
-<rect x="560" y="314" width="110" height="150" fill="white" stroke="#dfe8dc"/>
-<line x1="560" y1="314" x2="560" y2="464" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="560" y1="464" x2="670" y2="464" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="556" y1="464.0" x2="560" y2="464.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="325" y1="347.7125" x2="325" y2="390.8375" stroke="#171f3d" stroke-width="1.4"/>
+<line x1="325" y1="424.75625" x2="325" y2="452.675" stroke="#171f3d" stroke-width="1.4"/>
+<rect x="305.0" y="390.8375" width="40" height="33.918750000000045" fill="#fbe3c4" stroke="#171f3d" stroke-width="1.4"/>
+<line x1="305.0" y1="408.89375" x2="345.0" y2="408.89375" stroke="#171f3d" stroke-width="2.6"/>
+<circle cx="325.0" cy="316.6" r="2.2" fill="none" stroke="#171f3d" stroke-width="1" opacity="1"/>
+<circle cx="325.0" cy="332.4" r="2.2" fill="none" stroke="#171f3d" stroke-width="1" opacity="1"/>
+<text x="390" y="412.89375" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">median 247</text>
+<line x1="470" y1="389.0" x2="520" y2="389.0" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="495.0" y="381.0" font-size="13" font-weight="600" fill="#171f3d" text-anchor="middle">draw</text>
+<rect x="560" y="314" width="110" height="150" fill="white" stroke="#d5dbed"/>
+<line x1="560" y1="314" x2="560" y2="464" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="560" y1="464" x2="670" y2="464" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="556" y1="464.0" x2="560" y2="464.0" stroke="#171f3d" stroke-width="1"/>
 <text x="553" y="468.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">50</text>
-<line x1="556" y1="389.0" x2="560" y2="389.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="556" y1="389.0" x2="560" y2="389.0" stroke="#171f3d" stroke-width="1"/>
 <text x="553" y="393.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">150</text>
-<line x1="556" y1="314.0" x2="560" y2="314.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="556" y1="314.0" x2="560" y2="314.0" stroke="#171f3d" stroke-width="1"/>
 <text x="553" y="318.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">250</text>
 <clipPath id="win1"><rect x="560" y="314" width="110" height="150"/></clipPath>
-<g clip-path="url(#win1)"><line x1="615" y1="193.92499999999995" x2="615" y2="280.17499999999995" stroke="#1d2420" stroke-width="1.4"/><line x1="615" y1="348.0125" x2="615" y2="403.85" stroke="#1d2420" stroke-width="1.4"/><rect x="595.0" y="280.17499999999995" width="40" height="67.83750000000003" fill="#fbe3c4" stroke="#1d2420" stroke-width="1.4"/><line x1="595.0" y1="316.2875" x2="635.0" y2="316.2875" stroke="#1d2420" stroke-width="2.6"/><circle cx="615.0" cy="131.7" r="2.2" fill="none" stroke="#1d2420" stroke-width="1" opacity="1"/><circle cx="615.0" cy="163.2" r="2.2" fill="none" stroke="#1d2420" stroke-width="1" opacity="1"/></g>
-<text x="615" y="482" font-size="12.5" font-weight="600" fill="#2f6b48" text-anchor="middle">the same box, cut by the frame</text>
+<g clip-path="url(#win1)"><line x1="615" y1="193.92499999999995" x2="615" y2="280.17499999999995" stroke="#171f3d" stroke-width="1.4"/><line x1="615" y1="348.0125" x2="615" y2="403.85" stroke="#171f3d" stroke-width="1.4"/><rect x="595.0" y="280.17499999999995" width="40" height="67.83750000000003" fill="#fbe3c4" stroke="#171f3d" stroke-width="1.4"/><line x1="595.0" y1="316.2875" x2="635.0" y2="316.2875" stroke="#171f3d" stroke-width="2.6"/><circle cx="615.0" cy="131.7" r="2.2" fill="none" stroke="#171f3d" stroke-width="1" opacity="1"/><circle cx="615.0" cy="163.2" r="2.2" fill="none" stroke="#171f3d" stroke-width="1" opacity="1"/></g>
+<text x="615" y="482" font-size="12.5" font-weight="600" fill="#2f3fb8" text-anchor="middle">the same box, cut by the frame</text>
 </svg>

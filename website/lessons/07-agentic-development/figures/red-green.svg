@@ -1,57 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 434" width="800" height="434" role="img" aria-label="Specify, delegate, verify as a cycle; below it, four real runs of the qpcr-drought test file: it fails because the function does not exist yet, fails on the treated fold change of 8 because the agent reversed delta Ct, fails because technical wells are not averaged, and passes once they are; the test file never changed" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 434" width="800" height="434" role="img" aria-label="Specify, delegate, verify as a cycle; below it, four real runs of the qpcr-drought test file: it fails because the function does not exist yet, fails on the treated fold change of 8 because the agent reversed delta Ct, fails because technical wells are not averaged, and passes once they are; the test file never changed" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Specify, delegate, verify as a cycle; below it, four real runs of the qpcr-drought test file: it fails because the function does not exist yet, fails on the treated fold change of 8 because the agent reversed delta Ct, fails because technical wells are not averaged, and passes once they are; the test file never changed</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Specify, delegate, verify: one test file, four runs</text>
-<rect x="20" y="46" width="226" height="46" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="32" y="65" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="start">1 specify</text>
-<text x="32" y="83" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">you: the plan and the test</text>
-<line x1="250" y1="69" x2="274" y2="69" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="278" y="46" width="226" height="46" rx="8" fill="white" stroke="#dfe8dc" stroke-width="1.5"/>
-<text x="290" y="65" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="start">2 delegate</text>
-<text x="290" y="83" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">agent: one step, R/ only</text>
-<line x1="508" y1="69" x2="532" y2="69" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="536" y="46" width="226" height="46" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="548" y="65" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="start">3 verify</text>
-<text x="548" y="83" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">you: run the test, read the diff</text>
-<path d="M736,93 C736,112 391,112 391,96" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Specify, delegate, verify: one test file, four runs</text>
+<rect x="20" y="46" width="226" height="46" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="32" y="65" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">1 specify</text>
+<text x="32" y="83" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">you: the plan and the test</text>
+<line x1="250" y1="69" x2="274" y2="69" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="278" y="46" width="226" height="46" rx="8" fill="white" stroke="#d5dbed" stroke-width="1.5"/>
+<text x="290" y="65" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">2 delegate</text>
+<text x="290" y="83" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">agent: one step, R/ only</text>
+<line x1="508" y1="69" x2="532" y2="69" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="536" y="46" width="226" height="46" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="548" y="65" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">3 verify</text>
+<text x="548" y="83" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">you: run the test, read the diff</text>
+<path d="M736,93 C736,112 391,112 391,96" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
 <text x="608" y="117" font-size="12" font-weight="600" fill="#b5452f" text-anchor="middle">red: back to step 2</text>
-<text x="20" y="146" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">$ Rscript --vanilla tests/test_fold_change.R</text>
+<text x="20" y="146" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">$ Rscript --vanilla tests/test_fold_change.R</text>
 <circle cx="36" cy="184" r="13" fill="#b5452f"/>
 <text x="36" y="188.5" font-size="14" font-weight="600" fill="white" text-anchor="middle">✗</text>
 <text x="58" y="180" font-size="13" font-weight="600" fill="#b5452f" text-anchor="start">run 1 · FAIL</text>
 <text x="58" y="198" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">no R/fold_change.R yet</text>
 <rect x="236" y="160" width="330" height="50" rx="6" fill="#f6d6cf" stroke="#f6d6cf" stroke-width="1.5"/>
-<text x="248" y="181" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">cannot open file 'R/fold_change.R':</text>
-<text x="248" y="199" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">No such file or directory</text>
-<text x="580" y="181" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">expected: the contract</text>
-<text x="580" y="199" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">comes before the code</text>
-<line x1="36" y1="198" x2="36" y2="232" stroke="#dfe8dc" stroke-width="2"/>
+<text x="248" y="181" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">cannot open file 'R/fold_change.R':</text>
+<text x="248" y="199" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">No such file or directory</text>
+<text x="580" y="181" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">expected: the contract</text>
+<text x="580" y="199" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">comes before the code</text>
+<line x1="36" y1="198" x2="36" y2="232" stroke="#d5dbed" stroke-width="2"/>
 <circle cx="36" cy="246" r="13" fill="#b5452f"/>
 <text x="36" y="250.5" font-size="14" font-weight="600" fill="white" text-anchor="middle">✗</text>
 <text x="58" y="242" font-size="13" font-weight="600" fill="#b5452f" text-anchor="start">run 2 · FAIL</text>
 <text x="58" y="260" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">the agent's first version</text>
 <rect x="236" y="222" width="330" height="50" rx="6" fill="#f6d6cf" stroke="#f6d6cf" stroke-width="1.5"/>
-<text x="248" y="252" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error: treated fold change is 8</text>
-<text x="580" y="243" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">ΔCt reversed: fix the</text>
-<text x="580" y="261" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">code, never the test</text>
-<line x1="36" y1="260" x2="36" y2="294" stroke="#dfe8dc" stroke-width="2"/>
+<text x="248" y="252" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error: treated fold change is 8</text>
+<text x="580" y="243" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">ΔCt reversed: fix the</text>
+<text x="580" y="261" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">code, never the test</text>
+<line x1="36" y1="260" x2="36" y2="294" stroke="#d5dbed" stroke-width="2"/>
 <circle cx="36" cy="308" r="13" fill="#b5452f"/>
 <text x="36" y="312.5" font-size="14" font-weight="600" fill="white" text-anchor="middle">✗</text>
 <text x="58" y="304" font-size="13" font-weight="600" fill="#b5452f" text-anchor="start">run 3 · FAIL</text>
 <text x="58" y="322" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">the sign corrected</text>
 <rect x="236" y="284" width="330" height="50" rx="6" fill="#f6d6cf" stroke="#f6d6cf" stroke-width="1.5"/>
-<text x="248" y="305" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error: technical wells averaged:</text>
-<text x="248" y="323" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">one row per sample</text>
-<text x="580" y="305" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">plan step 1 missing:</text>
-<text x="580" y="323" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">average the wells</text>
-<line x1="36" y1="322" x2="36" y2="356" stroke="#dfe8dc" stroke-width="2"/>
-<circle cx="36" cy="370" r="13" fill="#2f6b48"/>
+<text x="248" y="305" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error: technical wells averaged:</text>
+<text x="248" y="323" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">one row per sample</text>
+<text x="580" y="305" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">plan step 1 missing:</text>
+<text x="580" y="323" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">average the wells</text>
+<line x1="36" y1="322" x2="36" y2="356" stroke="#d5dbed" stroke-width="2"/>
+<circle cx="36" cy="370" r="13" fill="#2f3fb8"/>
 <text x="36" y="374.5" font-size="14" font-weight="600" fill="white" text-anchor="middle">✓</text>
-<text x="58" y="366" font-size="13" font-weight="600" fill="#2f6b48" text-anchor="start">run 4 · PASS</text>
+<text x="58" y="366" font-size="13" font-weight="600" fill="#2f3fb8" text-anchor="start">run 4 · PASS</text>
 <text x="58" y="384" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">the wells averaged</text>
-<rect x="236" y="346" width="330" height="50" rx="6" fill="#cfe3d3" stroke="#cfe3d3" stroke-width="1.5"/>
-<text x="248" y="376" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">All fold-change tests passed.</text>
-<text x="580" y="367" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start">now read the diff,</text>
-<text x="580" y="385" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start">then commit</text>
+<rect x="236" y="346" width="330" height="50" rx="6" fill="#cfd6ef" stroke="#cfd6ef" stroke-width="1.5"/>
+<text x="248" y="376" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">All fold-change tests passed.</text>
+<text x="580" y="367" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">now read the diff,</text>
+<text x="580" y="385" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">then commit</text>
 <text x="20" y="422" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">The test file never changed. Every run used the same promises, worked out by hand.</text>
 </svg>

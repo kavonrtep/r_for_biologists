@@ -1,4 +1,4 @@
-"""Shared drawing helpers for the Mental models figures (Herbarium colours).
+"""Shared drawing helpers for the Mental models figures (Track colours).
 
 Each module's script (mental_models_NN.py) imports these and writes its SVG files:
     python3 scripts/figures/mental_models_NN.py website/lessons/NN-topic/figures
@@ -9,9 +9,9 @@ cell_fill() for the cell codes); chip() draws a column name as a labelled chip.
 from pathlib import Path
 import sys
 
-LEAF, LEAF2, SAGE, SAGE2, MARI, INK = "#1e4d33", "#2f6b48", "#eef3ec", "#dfe8dc", "#d9822b", "#1d2420"
-GROUP = ["#cfe3d3", "#f6dcc0", "#d9dcef"]   # light fills for three groups
-FONT = 'font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif"'
+LEAF, LEAF2, SAGE, SAGE2, MARI, INK = "#171f3d", "#2f3fb8", "#edf0f8", "#d5dbed", "#d9822b", "#171f3d"
+GROUP = ["#cfd6ef", "#f6dcc0", "#d4e8d0"]   # light fills for three groups
+FONT = 'font-family="Sofia Sans, Helvetica, Arial, sans-serif"'
 
 
 def svg(w, h, body, title):
@@ -56,8 +56,8 @@ def arrow(x1, y1, x2, y2, label=None, lx=None, ly=None, colour=LEAF2):
 
 
 # Cheatsheet-style glyphs: a table is a grid of cells coloured by column.
-COL = {"a": ("#2f6b48", "#a8cdb0"), "b": ("#4a5f9e", "#bcc6e6"), "c": ("#9a5a1c", "#f0caa3"),
-       "d": ("#7a4f8c", "#d8c3e0"), "k": ("#55605a", "#d5dad6"), "n": ("#b8661a", "#f6ad62")}
+COL = {"a": ("#2f3fb8", "#b8c0ec"), "b": ("#1f7a7a", "#b5dede"), "c": ("#9a5a1c", "#f0caa3"),
+       "d": ("#7a4f8c", "#d8c3e0"), "k": ("#555b70", "#d5d8e0"), "n": ("#b8661a", "#f6ad62")}
 CW, RH = 22, 16
 
 

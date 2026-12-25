@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-label="The case study's 12 samples as points: with two genes as axes, HSP101 separates heat from control and gene1191 separates the two batches, and a distance is the line between two points; with all 2,000 genes, PCA finds PC1 (43%), which separates the batches, and PC2 (21%), which separates heat" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-label="The case study's 12 samples as points: with two genes as axes, HSP101 separates heat from control and gene1191 separates the two batches, and a distance is the line between two points; with all 2,000 genes, PCA finds PC1 (43%), which separates the batches, and PC2 (21%), which separates heat" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The case study's 12 samples as points: with two genes as axes, HSP101 separates heat from control and gene1191 separates the two batches, and a distance is the line between two points; with all 2,000 genes, PCA finds PC1 (43%), which separates the batches, and PC2 (21%), which separates heat</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Each sample is a point; each gene is an axis</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Each sample is a point; each gene is an axis</text>
 <text x="20" y="50" font-size="13" font-weight="normal" fill="#555" text-anchor="start">The case study's 12 samples: rows of t(m), 12 samples × 2,000 genes</text>
-<text x="20" y="80" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">A · Two genes, two axes</text>
-<rect x="80" y="96" width="250" height="190" fill="white" stroke="#dfe8dc"/>
-<line x1="80" y1="96" x2="80" y2="286" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="80" y1="286" x2="330" y2="286" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="80.0" y1="286" x2="80.0" y2="290" stroke="#1d2420" stroke-width="1"/>
+<text x="20" y="80" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">A · Two genes, two axes</text>
+<rect x="80" y="96" width="250" height="190" fill="white" stroke="#d5dbed"/>
+<line x1="80" y1="96" x2="80" y2="286" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="80" y1="286" x2="330" y2="286" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="80.0" y1="286" x2="80.0" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="80.0" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">2</text>
-<line x1="142.5" y1="286" x2="142.5" y2="290" stroke="#1d2420" stroke-width="1"/>
+<line x1="142.5" y1="286" x2="142.5" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="142.5" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">4</text>
-<line x1="205.0" y1="286" x2="205.0" y2="290" stroke="#1d2420" stroke-width="1"/>
+<line x1="205.0" y1="286" x2="205.0" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="205.0" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">6</text>
-<line x1="267.5" y1="286" x2="267.5" y2="290" stroke="#1d2420" stroke-width="1"/>
+<line x1="267.5" y1="286" x2="267.5" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="267.5" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">8</text>
-<line x1="330.0" y1="286" x2="330.0" y2="290" stroke="#1d2420" stroke-width="1"/>
+<line x1="330.0" y1="286" x2="330.0" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="330.0" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">10</text>
-<line x1="76" y1="286.0" x2="80" y2="286.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="286.0" x2="80" y2="286.0" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="290.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">8</text>
-<line x1="76" y1="231.71428571428572" x2="80" y2="231.71428571428572" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="231.71428571428572" x2="80" y2="231.71428571428572" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="235.71428571428572" font-size="12" font-weight="normal" fill="#555" text-anchor="end">9</text>
-<line x1="76" y1="177.42857142857144" x2="80" y2="177.42857142857144" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="177.42857142857144" x2="80" y2="177.42857142857144" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="181.42857142857144" font-size="12" font-weight="normal" fill="#555" text-anchor="end">10</text>
-<line x1="76" y1="123.14285714285714" x2="80" y2="123.14285714285714" stroke="#1d2420" stroke-width="1"/>
+<line x1="76" y1="123.14285714285714" x2="80" y2="123.14285714285714" stroke="#171f3d" stroke-width="1"/>
 <text x="73" y="127.14285714285714" font-size="12" font-weight="normal" fill="#555" text-anchor="end">11</text>
-<text x="205.0" y="322" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="middle">HSP101 (log2 CPM)</text>
-<text x="44" y="191.0" font-size="12.5" fill="#1d2420" text-anchor="middle" transform="rotate(-90 44 191.0)">gene1191</text>
-<line x1="93.96875" y1="256.0885714285714" x2="126.65625" y2="129.3314285714286" stroke="#1e4d33" stroke-width="1.6" stroke-dasharray="5 3"/>
-<text x="122.3125" y="196.71" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start">distance</text>
+<text x="205.0" y="322" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="middle">HSP101 (log2 CPM)</text>
+<text x="44" y="191.0" font-size="12.5" fill="#171f3d" text-anchor="middle" transform="rotate(-90 44 191.0)">gene1191</text>
+<line x1="93.96875" y1="256.0885714285714" x2="126.65625" y2="129.3314285714286" stroke="#171f3d" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="122.3125" y="196.71" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">distance</text>
 <circle cx="94.0" cy="256.1" r="5" fill="white" stroke="#7f7f7f" stroke-width="2"/>
 <circle cx="128.7" cy="229.2" r="5" fill="white" stroke="#7f7f7f" stroke-width="2"/>
 <circle cx="114.9" cy="254.4" r="5" fill="white" stroke="#7f7f7f" stroke-width="2"/>
@@ -41,25 +41,25 @@
 <circle cx="296.2" cy="153.5" r="5" fill="#D55E00" stroke="#D55E00" stroke-width="2"/>
 <circle cx="285.2" cy="142.7" r="5" fill="#D55E00" stroke="#D55E00" stroke-width="2"/>
 <circle cx="281.8" cy="136.8" r="5" fill="#D55E00" stroke="#D55E00" stroke-width="2"/>
-<text x="80" y="344" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">HSP101 separates heat; gene1191 separates batch.</text>
-<text x="440" y="80" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">B · 2,000 genes: PCA finds the widest axes</text>
-<rect x="500" y="96" width="250" height="190" fill="white" stroke="#dfe8dc"/>
-<line x1="500" y1="96" x2="500" y2="286" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="500" y1="286" x2="750" y2="286" stroke="#1d2420" stroke-width="1.2"/>
-<line x1="525.0" y1="286" x2="525.0" y2="290" stroke="#1d2420" stroke-width="1"/>
+<text x="80" y="344" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">HSP101 separates heat; gene1191 separates batch.</text>
+<text x="440" y="80" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">B · 2,000 genes: PCA finds the widest axes</text>
+<rect x="500" y="96" width="250" height="190" fill="white" stroke="#d5dbed"/>
+<line x1="500" y1="96" x2="500" y2="286" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="500" y1="286" x2="750" y2="286" stroke="#171f3d" stroke-width="1.2"/>
+<line x1="525.0" y1="286" x2="525.0" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="525.0" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">−20</text>
-<line x1="625.0" y1="286" x2="625.0" y2="290" stroke="#1d2420" stroke-width="1"/>
+<line x1="625.0" y1="286" x2="625.0" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="625.0" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">0</text>
-<line x1="725.0" y1="286" x2="725.0" y2="290" stroke="#1d2420" stroke-width="1"/>
+<line x1="725.0" y1="286" x2="725.0" y2="290" stroke="#171f3d" stroke-width="1"/>
 <text x="725.0" y="303" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">20</text>
-<line x1="496" y1="267.0" x2="500" y2="267.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="496" y1="267.0" x2="500" y2="267.0" stroke="#171f3d" stroke-width="1"/>
 <text x="493" y="271.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">−20</text>
-<line x1="496" y1="191.0" x2="500" y2="191.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="496" y1="191.0" x2="500" y2="191.0" stroke="#171f3d" stroke-width="1"/>
 <text x="493" y="195.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">0</text>
-<line x1="496" y1="115.0" x2="500" y2="115.0" stroke="#1d2420" stroke-width="1"/>
+<line x1="496" y1="115.0" x2="500" y2="115.0" stroke="#171f3d" stroke-width="1"/>
 <text x="493" y="119.0" font-size="12" font-weight="normal" fill="#555" text-anchor="end">20</text>
-<text x="625.0" y="322" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="middle">PC1 (43%): the batch</text>
-<text x="464" y="191.0" font-size="12.5" fill="#1d2420" text-anchor="middle" transform="rotate(-90 464 191.0)">PC2 (21%): heat</text>
+<text x="625.0" y="322" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="middle">PC1 (43%): the batch</text>
+<text x="464" y="191.0" font-size="12.5" fill="#171f3d" text-anchor="middle" transform="rotate(-90 464 191.0)">PC2 (21%): heat</text>
 <circle cx="530.5" cy="171.0" r="5" fill="white" stroke="#7f7f7f" stroke-width="2"/>
 <circle cx="527.0" cy="166.8" r="5" fill="white" stroke="#7f7f7f" stroke-width="2"/>
 <circle cx="531.8" cy="171.2" r="5" fill="white" stroke="#7f7f7f" stroke-width="2"/>
@@ -72,19 +72,19 @@
 <circle cx="718.1" cy="213.4" r="5" fill="#D55E00" stroke="#D55E00" stroke-width="2"/>
 <circle cx="719.0" cy="207.8" r="5" fill="#D55E00" stroke="#D55E00" stroke-width="2"/>
 <circle cx="725.2" cy="210.2" r="5" fill="#D55E00" stroke="#D55E00" stroke-width="2"/>
-<text x="500" y="344" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">Colour by everything in the sample sheet.</text>
+<text x="500" y="344" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">Colour by everything in the sample sheet.</text>
 <circle cx="28.0" cy="368.0" r="5" fill="white" stroke="#7f7f7f" stroke-width="2"/>
-<text x="40" y="372" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">control, batch A</text>
+<text x="40" y="372" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">control, batch A</text>
 <circle cx="188.0" cy="368.0" r="5" fill="#7f7f7f" stroke="#7f7f7f" stroke-width="2"/>
-<text x="200" y="372" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">control, batch B</text>
+<text x="200" y="372" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">control, batch B</text>
 <circle cx="348.0" cy="368.0" r="5" fill="white" stroke="#D55E00" stroke-width="2"/>
-<text x="360" y="372" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">heat, batch A</text>
+<text x="360" y="372" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">heat, batch A</text>
 <circle cx="508.0" cy="368.0" r="5" fill="#D55E00" stroke="#D55E00" stroke-width="2"/>
-<text x="520" y="372" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">heat, batch B</text>
-<text x="20" y="402" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">dist()</text>
-<text x="76" y="402" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">one number per pair of points</text>
-<text x="282" y="402" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">hclust()</text>
-<text x="354" y="402" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">join the nearest points first</text>
-<text x="544" y="402" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prcomp()</text>
-<text x="616" y="402" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start">turn the axes to the widest spread</text>
+<text x="520" y="372" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">heat, batch B</text>
+<text x="20" y="402" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">dist()</text>
+<text x="76" y="402" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">one number per pair of points</text>
+<text x="282" y="402" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">hclust()</text>
+<text x="354" y="402" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">join the nearest points first</text>
+<text x="544" y="402" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prcomp()</text>
+<text x="616" y="402" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start">rotate to the widest spread</text>
 </svg>

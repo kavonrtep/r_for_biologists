@@ -1,75 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 506" width="800" height="506" role="img" aria-label="Four boxes: working folder, staging area, history and the remote origin. git add moves an edited file into the staging area, git commit records it in the history, git push sends commits to the remote; git restore brings a file back from the history, and git pull or clone bring commits from the remote and update the working folder. Below, the git status output after each step: M in the second column after editing, in the first column after git add, ahead 1 after the commit, in step after the push, and ?? for untracked results" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 506" width="800" height="506" role="img" aria-label="Four boxes: working folder, staging area, history and the remote origin. git add moves an edited file into the staging area, git commit records it in the history, git push sends commits to the remote; git restore brings a file back from the history, and git pull or clone bring commits from the remote and update the working folder. Below, the git status output after each step: M in the second column after editing, in the first column after git add, ahead 1 after the commit, in step after the push, and ?? for untracked results" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Four boxes: working folder, staging area, history and the remote origin. git add moves an edited file into the staging area, git commit records it in the history, git push sends commits to the remote; git restore brings a file back from the history, and git pull or clone bring commits from the remote and update the working folder. Below, the git status output after each step: M in the second column after editing, in the first column after git add, ahead 1 after the commit, in step after the push, and ?? for untracked results</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Git: four places, and the commands that move work between them</text>
-<rect x="20" y="96" width="160" height="108" rx="8" fill="#cfe3d3" stroke="white"/>
-<text x="100.0" y="118" font-size="14" font-weight="600" fill="#1d2420" text-anchor="middle">Working folder</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Git: four places, and the commands that move work between them</text>
+<rect x="20" y="96" width="160" height="108" rx="8" fill="#cfd6ef" stroke="white"/>
+<text x="100.0" y="118" font-size="14" font-weight="600" fill="#171f3d" text-anchor="middle">Working folder</text>
 <text x="100.0" y="136" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">the files you edit</text>
-<rect x="220" y="96" width="160" height="108" rx="8" fill="#cfe3d3" stroke="white"/>
-<text x="300.0" y="118" font-size="14" font-weight="600" fill="#1d2420" text-anchor="middle">Staging area</text>
+<rect x="220" y="96" width="160" height="108" rx="8" fill="#cfd6ef" stroke="white"/>
+<text x="300.0" y="118" font-size="14" font-weight="600" fill="#171f3d" text-anchor="middle">Staging area</text>
 <text x="300.0" y="136" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">the next commit</text>
-<rect x="420" y="96" width="160" height="108" rx="8" fill="#eef3ec" stroke="white"/>
-<text x="500.0" y="118" font-size="14" font-weight="600" fill="#1d2420" text-anchor="middle">History</text>
+<rect x="420" y="96" width="160" height="108" rx="8" fill="#edf0f8" stroke="white"/>
+<text x="500.0" y="118" font-size="14" font-weight="600" fill="#171f3d" text-anchor="middle">History</text>
 <text x="500.0" y="136" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">commits on your computer</text>
-<rect x="620" y="96" width="160" height="108" rx="8" fill="#d9dcef" stroke="white"/>
-<text x="700.0" y="118" font-size="14" font-weight="600" fill="#1d2420" text-anchor="middle">Remote: origin</text>
+<rect x="620" y="96" width="160" height="108" rx="8" fill="#d4e8d0" stroke="white"/>
+<text x="700.0" y="118" font-size="14" font-weight="600" fill="#171f3d" text-anchor="middle">Remote: origin</text>
 <text x="700.0" y="136" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">a copy elsewhere</text>
-<text x="100" y="170" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prepare.R</text>
+<text x="100" y="170" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prepare.R</text>
 <text x="100" y="188" font-size="12" font-weight="normal" fill="#d9822b" text-anchor="middle">edited</text>
-<text x="300" y="170" font-size="12.5" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prepare.R</text>
+<text x="300" y="170" font-size="12.5" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">prepare.R</text>
 <text x="300" y="188" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">as it was at git add</text>
-<rect x="434" y="148" width="132" height="20" fill="#fbd9b0" stroke="#dfe8dc" rx="3"/>
-<text x="440" y="162" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0824ed4 Read the…</text>
-<rect x="434" y="172" width="132" height="20" fill="white" stroke="#dfe8dc" rx="3"/>
-<text x="440" y="186" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3220437 Add the…</text>
-<rect x="634" y="172" width="132" height="20" fill="white" stroke="#dfe8dc" rx="3"/>
-<text x="640" y="186" font-size="11.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3220437 Add the…</text>
-<path d="M 120.0 94 C 150.0 56, 250.0 56, 280.0 92" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="200.0" y="58" font-size="13" fill="#1e4d33" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git add</text>
-<path d="M 320.0 94 C 350.0 56, 450.0 56, 480.0 92" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="400.0" y="58" font-size="13" fill="#1e4d33" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git commit</text>
-<path d="M 520.0 94 C 550.0 56, 650.0 56, 680.0 92" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="600.0" y="58" font-size="13" fill="#1e4d33" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git push</text>
+<rect x="434" y="148" width="132" height="20" fill="#fbd9b0" stroke="#d5dbed" rx="3"/>
+<text x="440" y="162" font-size="11.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0824ed4 Read the…</text>
+<rect x="434" y="172" width="132" height="20" fill="white" stroke="#d5dbed" rx="3"/>
+<text x="440" y="186" font-size="11.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3220437 Add the…</text>
+<rect x="634" y="172" width="132" height="20" fill="white" stroke="#d5dbed" rx="3"/>
+<text x="640" y="186" font-size="11.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3220437 Add the…</text>
+<path d="M 120.0 94 C 150.0 56, 250.0 56, 280.0 92" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="200.0" y="58" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git add</text>
+<path d="M 320.0 94 C 350.0 56, 450.0 56, 480.0 92" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="400.0" y="58" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git commit</text>
+<path d="M 520.0 94 C 550.0 56, 650.0 56, 680.0 92" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="600.0" y="58" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git push</text>
 <path d="M 500 206 C 470 262, 130 262, 100 210" fill="none" stroke="#d9822b" stroke-width="2" marker-end="url(#arr)"/>
 <text x="300" y="266" font-size="13" fill="#d9822b" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git restore FILE</text>
-<path d="M 700 206 C 680 244, 520 244, 520 210" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="610" y="252" font-size="13" fill="#1e4d33" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git pull, git clone</text>
+<path d="M 700 206 C 680 244, 520 244, 520 210" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="610" y="252" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git pull, git clone</text>
 <text x="610" y="270" font-size="11.5" font-weight="400" fill="#555" text-anchor="middle">and update the working folder</text>
-<text x="20" y="296" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="start">What git status -sb prints after each step (the case-study fix of prepare.R)</text>
+<text x="20" y="296" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">What git status -sb prints after each step (the case-study fix of prepare.R)</text>
 <text x="174" y="320" font-size="11.5" font-weight="600" fill="#555" text-anchor="middle">code</text>
 <text x="212" y="320" font-size="11.5" font-weight="600" fill="#555" text-anchor="start">output</text>
 <text x="462" y="320" font-size="11.5" font-weight="600" fill="#555" text-anchor="start">meaning</text>
-<rect x="20" y="328" width="770" height="28" fill="#eef3ec"/>
-<text x="28" y="347" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">edit the file</text>
-<rect x="148" y="332" width="24" height="20" fill="white" stroke="#dfe8dc" rx="3"/>
-<text x="160" y="347" font-size="13" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"></text>
-<rect x="174" y="332" width="24" height="20" fill="#fbd9b0" stroke="#dfe8dc" rx="3"/>
-<text x="186" y="347" font-size="13" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">M</text>
-<text x="212" y="347" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">scripts/prepare.R</text>
+<rect x="20" y="328" width="770" height="28" fill="#edf0f8"/>
+<text x="28" y="347" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">edit the file</text>
+<rect x="148" y="332" width="24" height="20" fill="white" stroke="#d5dbed" rx="3"/>
+<text x="160" y="347" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"></text>
+<rect x="174" y="332" width="24" height="20" fill="#fbd9b0" stroke="#d5dbed" rx="3"/>
+<text x="186" y="347" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">M</text>
+<text x="212" y="347" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">scripts/prepare.R</text>
 <text x="462" y="347" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">changed in the folder, not staged</text>
 <rect x="20" y="356" width="770" height="28" fill="white"/>
-<text x="28" y="375" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git add</text>
-<rect x="148" y="360" width="24" height="20" fill="#fbd9b0" stroke="#dfe8dc" rx="3"/>
-<text x="160" y="375" font-size="13" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">M</text>
-<rect x="174" y="360" width="24" height="20" fill="white" stroke="#dfe8dc" rx="3"/>
-<text x="186" y="375" font-size="13" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"></text>
-<text x="212" y="375" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">scripts/prepare.R</text>
+<text x="28" y="375" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git add</text>
+<rect x="148" y="360" width="24" height="20" fill="#fbd9b0" stroke="#d5dbed" rx="3"/>
+<text x="160" y="375" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">M</text>
+<rect x="174" y="360" width="24" height="20" fill="white" stroke="#d5dbed" rx="3"/>
+<text x="186" y="375" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace"></text>
+<text x="212" y="375" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">scripts/prepare.R</text>
 <text x="462" y="375" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">staged: will go into the next commit</text>
-<rect x="20" y="384" width="770" height="28" fill="#eef3ec"/>
-<text x="28" y="403" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git commit</text>
-<text x="212" y="403" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">## main...origin/main [ahead 1]</text>
+<rect x="20" y="384" width="770" height="28" fill="#edf0f8"/>
+<text x="28" y="403" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git commit</text>
+<text x="212" y="403" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">## main...origin/main [ahead 1]</text>
 <text x="462" y="403" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">one commit the remote does not have yet</text>
 <rect x="20" y="412" width="770" height="28" fill="white"/>
-<text x="28" y="431" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git push</text>
-<text x="212" y="431" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">## main...origin/main</text>
+<text x="28" y="431" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">git push</text>
+<text x="212" y="431" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">## main...origin/main</text>
 <text x="462" y="431" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">your history and the remote agree</text>
-<rect x="20" y="440" width="770" height="28" fill="#eef3ec"/>
-<text x="28" y="459" font-size="12.5" fill="#1e4d33" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">run the scripts</text>
-<rect x="148" y="444" width="24" height="20" fill="#fbd9b0" stroke="#dfe8dc" rx="3"/>
-<text x="160" y="459" font-size="13" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">?</text>
-<rect x="174" y="444" width="24" height="20" fill="#fbd9b0" stroke="#dfe8dc" rx="3"/>
-<text x="186" y="459" font-size="13" fill="#1d2420" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">?</text>
-<text x="212" y="459" font-size="12.5" fill="#1d2420" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">results/</text>
+<rect x="20" y="440" width="770" height="28" fill="#edf0f8"/>
+<text x="28" y="459" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">run the scripts</text>
+<rect x="148" y="444" width="24" height="20" fill="#fbd9b0" stroke="#d5dbed" rx="3"/>
+<text x="160" y="459" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">?</text>
+<rect x="174" y="444" width="24" height="20" fill="#fbd9b0" stroke="#d5dbed" rx="3"/>
+<text x="186" y="459" font-size="13" fill="#171f3d" text-anchor="middle" font-weight="600" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">?</text>
+<text x="212" y="459" font-size="12.5" fill="#171f3d" text-anchor="start" font-weight="normal" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">results/</text>
 <text x="462" y="459" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">untracked: in no box; list it in .gitignore</text>
 <text x="20" y="490" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">Only commits travel: push sends history, never the edits still in your folder.</text>
 </svg>

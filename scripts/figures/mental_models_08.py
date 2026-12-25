@@ -1,4 +1,4 @@
-"""Draw the module 8 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 8 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_08.py website/lessons/08-statistics-reporting/figures
 Every number comes from R (the course's Rscript), using the module's own examples:
@@ -110,7 +110,7 @@ def signal_noise_figure():
     b.append(text(20, 58, "A · Noise: how far a mean moves", 14, "600"))
     b.append(text(20, 78, "1,000 simulated experiments; plants: mean 6, sd 0.5", 12.5, fill=GREY, style="italic"))
     x0, w = 30, 280
-    for k, (h, n, se, col) in enumerate([(H4, 4, "0.25", "#a8cdb0"), (H16, 16, "0.12", LEAF2)]):
+    for k, (h, n, se, col) in enumerate([(H4, 4, "0.25", "#b8c0ec"), (H16, 16, "0.12", LEAF2)]):
         y0, hh = 92 + k * 104, 80
         b.append(line(x0, y0 + hh, x0 + w, y0 + hh, INK, 1.2))
         bw = w / len(h)
@@ -200,7 +200,7 @@ def design_figure():
     yc = y0 + rh * 13 + 30
     b.append(box(20, yc, 760, 50, "white", MARI, 8, 1.4))
     b.append(text(34, yc + 21, "Confounded design:", 13, "600", MARI))
-    b.append(text(154, yc + 21, "if every heat sample were in batch B, the batchB and treatmentheat columns", 13))
+    b.append(text(170, yc + 21, "if every heat sample were in batch B, the batchB and treatmentheat columns", 13))
     b.append(text(34, yc + 40, "would be identical, and no fit could split the difference between them: lm() reports NA.", 13))
     return svg(800, yc + 62, b, "The case study's sample sheet of 12 samples with treatment and batch, turned by model.matrix into three columns of ones and zeros: an intercept, batchB and treatmentheat, each with the meaning of its coefficient; if treatment and batch coincided, two columns would be identical")
 
@@ -221,7 +221,7 @@ def many_tests_figure():
          text(20, 50, "2,000 simulated genes, one dot each; only the first 100 (the top two rows) really change", 13, fill=GREY)]
     sp, ncol = 5, 50
     b.append(f'<defs><pattern id="nul" x="0" y="0" width="{sp}" height="{sp}" patternUnits="userSpaceOnUse">'
-             f'<circle cx="{sp / 2}" cy="{sp / 2}" r="1.5" fill="#d3d8d4"/></pattern></defs>')
+             f'<circle cx="{sp / 2}" cy="{sp / 2}" r="1.5" fill="#d3d6df"/></pattern></defs>')
     panels = [("p < 0.05, no correction", "182 called: 100 true, 82 false", set(range(1, 101)), set(RAW_FALSE)),
               ("BH, FDR < 0.05", "85 called: 81 true, 4 false", set(range(1, 101)) - set(BH_MISSED), set(BH_FALSE)),
               ("Bonferroni < 0.05", "16 called: 16 true, 0 false", set(BONF_FOUND), set())]
@@ -240,7 +240,7 @@ def many_tests_figure():
     leg = [(lambda x, y: dot(x, y, 4, LEAF), "real change, called"),
            (lambda x, y: dot(x, y, 3.4, "white", LEAF, 1.4), "real change, missed"),
            (lambda x, y: dot(x, y, 4, MARI), "false positive"),
-           (lambda x, y: dot(x, y, 3, "#d3d8d4"), "no change, not called")]
+           (lambda x, y: dot(x, y, 3, "#d3d6df"), "no change, not called")]
     x = 24
     for f, s in leg:
         b += [f(x + 5, ly - 4), text(x + 16, ly, s, 12.5)]
@@ -294,7 +294,7 @@ def gene_space_figure():
         x = lx + i * 160
         b += [sample_dot(x + 8, ly - 4, t, bt), text(x + 20, ly, s, 12.5)]
     tools = [("dist()", "one number per pair of points"), ("hclust()", "join the nearest points first"),
-             ("prcomp()", "turn the axes to the widest spread")]
+             ("prcomp()", "rotate to the widest spread")]
     for i, (f, s) in enumerate(tools):
         x = 20 + i * 262
         b.append(code(x, 402, f, 12.5, LEAF, weight="600"))

@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="The asmqc namespace as a box: four exported functions listed in NAMESPACE form its door, and an internal helper, read_sequences, sits behind it and is called by contig_lengths. From outside, library(asmqc) attaches the four exports and asmqc::contig_lengths(toy) returns 10 5 10; asmqc::read_sequences(toy) fails because it is not an exported object; asmqc:::read_sequences(toy) reaches in with three colons, which works but promises nothing" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="The asmqc namespace as a box: four exported functions listed in NAMESPACE form its door, and an internal helper, read_sequences, sits behind it and is called by contig_lengths. From outside, library(asmqc) attaches the four exports and asmqc::contig_lengths(toy) returns 10 5 10; asmqc::read_sequences(toy) fails because it is not an exported object; asmqc:::read_sequences(toy) reaches in with three colons, which works but promises nothing" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The asmqc namespace as a box: four exported functions listed in NAMESPACE form its door, and an internal helper, read_sequences, sits behind it and is called by contig_lengths. From outside, library(asmqc) attaches the four exports and asmqc::contig_lengths(toy) returns 10 5 10; asmqc::read_sequences(toy) fails because it is not an exported object; asmqc:::read_sequences(toy) reaches in with three colons, which works but promises nothing</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Exports are the door; everything else stays inside</text>
-<rect x="330" y="50" width="450" height="250" rx="12" fill="#eef3ec" stroke="#2f6b48" stroke-width="2"/>
-<text x="346" y="74" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="start">namespace:asmqc</text>
-<rect x="344" y="90" width="196" height="130" rx="6" fill="white" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="354" y="108" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="start">exported (NAMESPACE)</text>
-<text x="354" y="132" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">assembly_summary()</text>
-<text x="354" y="154" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">compare_assemblies()</text>
-<text x="354" y="176" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">contig_lengths()</text>
-<text x="354" y="198" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">fasta_lengths()</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Exports are the door; everything else stays inside</text>
+<rect x="330" y="50" width="450" height="250" rx="12" fill="#edf0f8" stroke="#2f3fb8" stroke-width="2"/>
+<text x="346" y="74" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">namespace:asmqc</text>
+<rect x="344" y="90" width="196" height="130" rx="6" fill="white" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="354" y="108" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">exported (NAMESPACE)</text>
+<text x="354" y="132" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">assembly_summary()</text>
+<text x="354" y="154" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">compare_assemblies()</text>
+<text x="354" y="176" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">contig_lengths()</text>
+<text x="354" y="198" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">fasta_lengths()</text>
 <rect x="562" y="90" width="196" height="112" rx="6" fill="white" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3"/>
 <text x="572" y="108" font-size="12.5" font-weight="600" fill="#555" text-anchor="start">internal (no @export)</text>
-<text x="572" y="132" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">read_sequences()</text>
+<text x="572" y="132" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">read_sequences()</text>
 <text x="572" y="152" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one string per record;</text>
 <text x="572" y="168" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">contig_lengths() calls it</text>
 <text x="572" y="190" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">(added for this page)</text>
-<line x1="512" y1="170" x2="558" y2="136" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="346" y="250" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">Exported: a promise. Change an argument</text>
-<text x="346" y="268" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start">and every caller breaks (a major version).</text>
+<line x1="512" y1="170" x2="558" y2="136" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="346" y="250" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">Exported: a promise. Change an argument</text>
+<text x="346" y="268" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start">and every caller breaks (a major version).</text>
 <text x="346" y="288" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">Internal: yours to rename or rewrite.</text>
-<text x="20" y="110" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">library(asmqc)</text>
-<text x="20" y="128" font-size="12" font-weight="600" fill="#2f6b48" text-anchor="start">attaches the 4 exports</text>
-<line x1="140" y1="106" x2="338" y2="114" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="20" y="166" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc::contig_lengths(toy)</text>
-<text x="20" y="184" font-size="12" font-weight="normal" fill="#2f6b48" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[1] 10  5 10</text>
-<line x1="222" y1="162" x2="338" y2="172" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="20" y="226" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc::read_sequences(toy)</text>
+<text x="20" y="110" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">library(asmqc)</text>
+<text x="20" y="128" font-size="12" font-weight="600" fill="#2f3fb8" text-anchor="start">attaches the 4 exports</text>
+<line x1="140" y1="106" x2="338" y2="114" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="20" y="166" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc::contig_lengths(toy)</text>
+<text x="20" y="184" font-size="12" font-weight="normal" fill="#2f3fb8" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[1] 10  5 10</text>
+<line x1="222" y1="162" x2="338" y2="172" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="20" y="226" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc::read_sequences(toy)</text>
 <text x="20" y="244" font-size="12" font-weight="normal" fill="#b5452f" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Error: 'read_sequences' is not an</text>
 <text x="20" y="260" font-size="12" font-weight="normal" fill="#b5452f" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">exported object from 'namespace:asmqc'</text>
 <path d="M222,222 L320,222" fill="none" stroke="#b5452f" stroke-width="2" marker-end="url(#arr)"/>
 <path d="M325,213 l9,9 M334,213 l-9,9" stroke="#b5452f" stroke-width="2.6"/>
-<text x="20" y="332" font-size="12.5" font-weight="600" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc:::read_sequences(toy)</text>
+<text x="20" y="332" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">asmqc:::read_sequences(toy)</text>
 <text x="20" y="350" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">three colons reach in: works, but nothing is promised</text>
 <path d="M232,328 L728,328 L728,206" fill="none" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
 </svg>

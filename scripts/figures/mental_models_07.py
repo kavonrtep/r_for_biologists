@@ -1,4 +1,4 @@
-"""Draw the module 7 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 7 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_07.py website/lessons/07-agentic-development/figures
 The test outputs and the diff are real: they come from running the qpcr-drought starter's
@@ -14,7 +14,7 @@ from svgkit import (svg, text, arrow, rect, line, GREY, LEAF, LEAF2, SAGE, SAGE2
                     MARI, INK, MONO)
 
 RED, PALE_RED = "#b5452f", "#f6d6cf"
-PALE_MARI, PALE_LEAF = "#fbe3c4", "#cfe3d3"
+PALE_MARI, PALE_LEAF = "#fbe3c4", "#cfd6ef"
 
 
 def esc(s):
@@ -249,7 +249,7 @@ def diff_figure():
     # diff column
     dx, dy, lh = 250, 82, 25
     b.append(text(dx - 30, 60, "git diff R/fold_change.R  (the pipe; 17 new lines in all)", 13.5, "600"))
-    b.append(rect(dx, dy - 12, 520, lh * len(diff) + 8, "#f7faf6", SAGE2))
+    b.append(rect(dx, dy - 12, 520, lh * len(diff) + 8, "#f6f7fc", SAGE2))
     for i, (s, tag) in enumerate(diff):
         y = dy + i * lh
         hot = tag == "?" or "ref_ct - ct" in s
@@ -257,7 +257,7 @@ def diff_figure():
             b.append(rect(dx + 1, y - 9, 518, lh - 2, PALE_RED if "ref_ct - ct" in s else PALE_MARI))
         b.append(code(dx + 8, y + 7, s, 12, INK))
         if tag:
-            colour = {"?": MARI, "·": "#c9cfcb"}.get(tag, LEAF)
+            colour = {"?": MARI, "·": "#c9ccd6"}.get(tag, LEAF)
             b.append(f'<circle cx="{dx - 16}" cy="{y + 3}" r="9" fill="{colour}"/>')
             b.append(text(dx - 16, y + 7.5, tag if tag != "·" else "", 12, "600", "white", "middle"))
     # connectors from steps to their lines
@@ -269,7 +269,7 @@ def diff_figure():
     notes = [(MARI, "?", "filter(ct < 35): no step asked for it. It removes wells silently, and every test still passes."),
              (RED, "2", "dct = ref_ct - ct: the step is there, reversed. The test caught it (run 2)."),
              (RED, "1", "step 1 has no line: wells are never averaged. The second test caught it (run 3)."),
-             ("#c9cfcb", "", "grey: serves a step or the Outputs (join, group, drop the reference gene's rows).")]
+             ("#c9ccd6", "", "grey: serves a step or the Outputs (join, group, drop the reference gene's rows).")]
     for i, (colour, tag, s) in enumerate(notes):
         y = ny + i * 22
         b.append(f'<circle cx="30" cy="{y}" r="8" fill="{colour}"/>')

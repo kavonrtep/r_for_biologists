@@ -1,4 +1,4 @@
-"""Draw the module 11 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 11 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_11.py website/lessons/11-r-packages/figures
 Everything shown comes from the case study's asmqc package (website/lessons/11-r-packages/data),
@@ -22,7 +22,7 @@ from svgkit import (svg, text, arrow, rect, line, GREY, LEAF, LEAF2, SAGE, SAGE2
                     MARI, INK, GROUP, MONO)
 
 WRITTEN, GENERATED, BUILT = SAGE2, GROUP[2], "white"
-RED, PALE_RED, PALE_LEAF, PALE_MARI = "#b5452f", "#f6d6cf", "#cfe3d3", "#fbe3c4"
+RED, PALE_RED, PALE_LEAF, PALE_MARI = "#b5452f", "#f6d6cf", "#cfd6ef", "#fbe3c4"
 
 
 def esc(s):
@@ -270,11 +270,11 @@ def n50_figure():
         cx = x0
         for k, L in enumerate(lengths):
             w = L * scale
-            fill = MARI if k == crossing else (SAGE2 if k % 2 == 0 else "#b9d6bf")
+            fill = MARI if k == crossing else (SAGE2 if k % 2 == 0 else "#bcc4ec")
             b.append(rect(round(cx, 2), y, round(w, 2), 26, fill, "white", ' stroke-width="0.8"'))
             if ns:
                 nw = ns[k] * scale
-                b.append(rect(round(cx + w - nw, 2), y, round(nw, 2), 26, "#9aa39d", "white",
+                b.append(rect(round(cx + w - nw, 2), y, round(nw, 2), 26, "#9aa0b3", "white",
                               ' stroke-width="0.8"'))
             cx += w
         hx = x0 + half * scale
@@ -290,7 +290,7 @@ def n50_figure():
     b.append(text(gx, y - 42, "genome: about 100,000", 12, "600", LEAF2, "middle"))
     # legend
     ly = y - 8
-    b.append(rect(20, ly, 16, 16, "#9aa39d"))
+    b.append(rect(20, ly, 16, 16, "#9aa0b3"))
     b.append(text(44, ly + 13, "N placeholders, drawn at the end of each record: counted as bases when you measure records", 12.5))
     b.append(rect(20, ly + 24, 16, 16, MARI))
     b.append(text(44, ly + 37, "the piece that carries the running total past half: its length is N50, its rank L50", 12.5))

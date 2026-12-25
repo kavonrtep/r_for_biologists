@@ -1,4 +1,4 @@
-"""Draw the module 9 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 9 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_09.py website/lessons/09-sequence-analysis/figures
 """

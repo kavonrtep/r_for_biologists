@@ -1,34 +1,43 @@
-/* Course design "Herbarium" for reveal.js slides; matches website/course.css. */
+/* Course design "Track" for reveal.js slides; matches website/_track/track.css.
+   Blue is a block, magenta is where you are (the progress bar), ink is text. */
 /*-- scss:defaults --*/
-@import url("https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Source+Sans+3:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Spline+Sans+Mono:wght@400;500&display=swap");
 
-$leaf: #1e4d33;
-$leaf-2: #2f6b48;
-$sage: #eef3ec;
-$sage-2: #dfe8dc;
-$marigold: #d9822b;
+$trk-ink: #171f3d;
+$trk-soft: #48517a;
+$trk-blue: #2f3fb8;
+$trk-here: #b8146e;
+$trk-band: #edf0f8;
+$trk-rule: #b9c1dc;
 
-$font-family-sans-serif: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
-$presentation-heading-font: "Literata", Georgia, serif;
-$presentation-heading-color: $leaf;
-$presentation-heading-font-weight: 650;
-$body-color: #1d2420;
-$link-color: $leaf-2;
-$code-block-bg: #f6f8f4;
-$code-block-border-color: $sage-2;
-$code-color: #6b3d12;
+$font-family-sans-serif: "Sofia Sans", system-ui, sans-serif;
+$font-family-monospace: "Spline Sans Mono", ui-monospace, monospace;
+$presentation-heading-font: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+$presentation-heading-color: $trk-ink;
+$presentation-heading-font-weight: 800;
+$body-color: $trk-ink;
+$link-color: $trk-blue;
+$code-block-bg: $trk-band;
+$code-block-border-color: $trk-band;
+$code-color: $trk-ink;
 
 /*-- scss:rules --*/
-.reveal h1, .reveal h2 { letter-spacing: -0.01em; }
+.reveal h1, .reveal h2 { letter-spacing: 0; line-height: 1; }
 .reveal .slides section.title-slide { text-align: left; }
-.reveal .title-slide .title { font-size: 2.2em; }
-.reveal .title-slide .subtitle { color: $leaf-2; font-family: $font-family-sans-serif; font-weight: 600; }
-// Section dividers (# headings): a sage panel with a marigold rule.
-.reveal .slides section.level1 h1 { border-left: 0.15em solid $marigold; padding-left: 0.5em; }
-.reveal section.level1:has(> h1:only-child) { background: $sage; }
-.reveal table th { background: $sage; color: $leaf; border-bottom: 2px solid $leaf-2; }
-.reveal :not(pre) > code { background: #fbf3ea; padding: 0.05em 0.25em; border-radius: 0.2em; }
-.reveal div.sourceCode { border-radius: 0.3em; }
-.reveal .footer, .reveal .footer a { color: $leaf-2; }
-.reveal .slide-number { color: $leaf; background: transparent; }
-.reveal .progress { color: $marigold; }
+.reveal .title-slide .title { font-size: 2.6em; }
+.reveal .title-slide .subtitle { color: $trk-soft; font-family: $font-family-sans-serif; font-weight: 600; }
+// Section dividers (# headings): a band with a blue rule.
+.reveal .slides section.level1 h1 { border-left: 0.15em solid $trk-blue; padding-left: 0.5em; }
+.reveal section.level1:has(> h1:only-child) { background: $trk-band; }
+.reveal table th { background: none; color: $trk-ink; border-bottom: 2px solid $trk-ink; }
+.reveal :not(pre) > code { background: $trk-band; padding: 0.05em 0.25em; border-radius: 3px; }
+.reveal div.sourceCode { border-radius: 3px; }
+// "Back to module" is the way out of the deck: a clear link on every slide.
+.reveal .footer { color: $trk-soft; }
+.reveal .footer a { color: $trk-blue; font-weight: 700; }
+.reveal .footer a:first-child {
+  display: inline-block; padding: 0.1em 0.6em; border-radius: 3px; background: $trk-blue; color: #fff; text-decoration: none;
+}
+.reveal .footer a:first-child:hover { background: $trk-here; }
+.reveal .slide-number { color: $trk-ink; background: transparent; }
+.reveal .progress { color: $trk-here; }

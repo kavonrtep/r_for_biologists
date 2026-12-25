@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="860" height="220" role="img" aria-label="Seven bases numbered 1 to 7 inside the cells and boundaries numbered 0 to 7 between them; the same three-base interval is 2 to 4 one-based and 1 to 4 zero-based" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="860" height="220" role="img" aria-label="Seven bases numbered 1 to 7 inside the cells and boundaries numbered 0 to 7 between them; the same three-base interval is 2 to 4 one-based and 1 to 4 zero-based" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Seven bases numbered 1 to 7 inside the cells and boundaries numbered 0 to 7 between them; the same three-base interval is 2 to 4 one-based and 1 to 4 zero-based</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">Count the bases, or count the boundaries</text>
-<rect x="80" y="80" width="64" height="44" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="112.0" y="108" font-size="16" font-weight="600" fill="#1d2420" text-anchor="middle">1</text>
-<rect x="144" y="80" width="64" height="44" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="176.0" y="108" font-size="16" font-weight="600" fill="#1d2420" text-anchor="middle">2</text>
-<rect x="208" y="80" width="64" height="44" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="240.0" y="108" font-size="16" font-weight="600" fill="#1d2420" text-anchor="middle">3</text>
-<rect x="272" y="80" width="64" height="44" fill="#cfe3d3" stroke="#dfe8dc"/>
-<text x="304.0" y="108" font-size="16" font-weight="600" fill="#1d2420" text-anchor="middle">4</text>
-<rect x="336" y="80" width="64" height="44" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="368.0" y="108" font-size="16" font-weight="600" fill="#1d2420" text-anchor="middle">5</text>
-<rect x="400" y="80" width="64" height="44" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="432.0" y="108" font-size="16" font-weight="600" fill="#1d2420" text-anchor="middle">6</text>
-<rect x="464" y="80" width="64" height="44" fill="#eef3ec" stroke="#dfe8dc"/>
-<text x="496.0" y="108" font-size="16" font-weight="600" fill="#1d2420" text-anchor="middle">7</text>
-<line x1="80" y1="74" x2="80" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">Count the bases, or count the boundaries</text>
+<rect x="80" y="80" width="64" height="44" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="112.0" y="108" font-size="16" font-weight="600" fill="#171f3d" text-anchor="middle">1</text>
+<rect x="144" y="80" width="64" height="44" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="176.0" y="108" font-size="16" font-weight="600" fill="#171f3d" text-anchor="middle">2</text>
+<rect x="208" y="80" width="64" height="44" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="240.0" y="108" font-size="16" font-weight="600" fill="#171f3d" text-anchor="middle">3</text>
+<rect x="272" y="80" width="64" height="44" fill="#cfd6ef" stroke="#d5dbed"/>
+<text x="304.0" y="108" font-size="16" font-weight="600" fill="#171f3d" text-anchor="middle">4</text>
+<rect x="336" y="80" width="64" height="44" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="368.0" y="108" font-size="16" font-weight="600" fill="#171f3d" text-anchor="middle">5</text>
+<rect x="400" y="80" width="64" height="44" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="432.0" y="108" font-size="16" font-weight="600" fill="#171f3d" text-anchor="middle">6</text>
+<rect x="464" y="80" width="64" height="44" fill="#edf0f8" stroke="#d5dbed"/>
+<text x="496.0" y="108" font-size="16" font-weight="600" fill="#171f3d" text-anchor="middle">7</text>
+<line x1="80" y1="74" x2="80" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="80" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">0</text>
-<line x1="144" y1="74" x2="144" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<line x1="144" y1="74" x2="144" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="144" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">1</text>
-<line x1="208" y1="74" x2="208" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<line x1="208" y1="74" x2="208" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="208" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">2</text>
-<line x1="272" y1="74" x2="272" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<line x1="272" y1="74" x2="272" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="272" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">3</text>
-<line x1="336" y1="74" x2="336" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<line x1="336" y1="74" x2="336" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="336" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">4</text>
-<line x1="400" y1="74" x2="400" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<line x1="400" y1="74" x2="400" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="400" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">5</text>
-<line x1="464" y1="74" x2="464" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<line x1="464" y1="74" x2="464" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="464" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">6</text>
-<line x1="528" y1="74" x2="528" y2="136" stroke="#2f6b48" stroke-width="1.2"/>
+<line x1="528" y1="74" x2="528" y2="136" stroke="#2f3fb8" stroke-width="1.2"/>
 <text x="528" y="154" font-size="15" font-weight="600" fill="#d9822b" text-anchor="middle">7</text>
-<text x="20" y="108" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">bases</text>
+<text x="20" y="108" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">bases</text>
 <text x="20" y="154" font-size="14" font-weight="600" fill="#d9822b" text-anchor="start">gaps</text>
 <text x="80" y="62" font-size="14" font-weight="normal" fill="#555" text-anchor="start">The highlighted interval covers three bases.</text>
-<text x="558" y="102" font-size="14" font-weight="600" fill="#1d2420" text-anchor="start">One-based, both ends included</text>
-<text x="558" y="120" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">start 2, end 4: width = 4 − 2 + 1 = 3</text>
+<text x="558" y="102" font-size="14" font-weight="600" fill="#171f3d" text-anchor="start">One-based, both ends included</text>
+<text x="558" y="120" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">start 2, end 4: width = 4 − 2 + 1 = 3</text>
 <text x="558" y="136" font-size="12" font-weight="normal" fill="#555" text-anchor="start">GFF, VCF, SAM, Bioconductor</text>
 <text x="558" y="168" font-size="14" font-weight="600" fill="#d9822b" text-anchor="start">Zero-based, end excluded</text>
-<text x="558" y="186" font-size="13" font-weight="normal" fill="#1d2420" text-anchor="start">start 1, end 4: width = 4 − 1 = 3</text>
+<text x="558" y="186" font-size="13" font-weight="normal" fill="#171f3d" text-anchor="start">start 1, end 4: width = 4 − 1 = 3</text>
 <text x="558" y="202" font-size="12" font-weight="normal" fill="#555" text-anchor="start">BED, BAM, Python slices</text>
 </svg>

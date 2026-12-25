@@ -1,56 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="The development loop as five boxes: edit R and test files; load_all reads R and DESCRIPTION and writes nothing; test reads tests/testthat and prints failures and passes; document reads the roxygen comments and writes NAMESPACE and man; check builds and installs the package and runs its examples and tests; then back to edit. Below, one real round from the case study: the new test fails with 1 failure and 12 passes because contig_lengths does not exist; document writes NAMESPACE and contig_lengths.Rd; the tests give 13 passes; check gives Status OK, where the package as shipped had 1 warning, and the ranking is still wrong" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="The development loop as five boxes: edit R and test files; load_all reads R and DESCRIPTION and writes nothing; test reads tests/testthat and prints failures and passes; document reads the roxygen comments and writes NAMESPACE and man; check builds and installs the package and runs its examples and tests; then back to edit. Below, one real round from the case study: the new test fails with 1 failure and 12 passes because contig_lengths does not exist; document writes NAMESPACE and contig_lengths.Rd; the tests give 13 passes; check gives Status OK, where the package as shipped had 1 warning, and the ranking is still wrong" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>The development loop as five boxes: edit R and test files; load_all reads R and DESCRIPTION and writes nothing; test reads tests/testthat and prints failures and passes; document reads the roxygen comments and writes NAMESPACE and man; check builds and installs the package and runs its examples and tests; then back to edit. Below, one real round from the case study: the new test fails with 1 failure and 12 passes because contig_lengths does not exist; document writes NAMESPACE and contig_lengths.Rd; the tests give 13 passes; check gives Status OK, where the package as shipped had 1 warning, and the ranking is still wrong</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">The loop: each step reads some files and writes others</text>
-<rect x="20" y="50" width="132" height="84" rx="8" fill="white" stroke="#dfe8dc" stroke-width="1.5"/>
-<text x="86.0" y="72" font-size="14" font-weight="600" fill="#1e4d33" text-anchor="middle">edit</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">The loop: each step reads some files and writes others</text>
+<rect x="20" y="50" width="132" height="84" rx="8" fill="white" stroke="#d5dbed" stroke-width="1.5"/>
+<text x="86.0" y="72" font-size="14" font-weight="600" fill="#171f3d" text-anchor="middle">edit</text>
 <text x="86.0" y="94" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">you write</text>
-<text x="86.0" y="110" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">R/*.R</text>
-<text x="86.0" y="126" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">tests/*.R</text>
-<line x1="155" y1="92" x2="171" y2="92" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="174" y="50" width="132" height="84" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="240.0" y="72" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">load_all()</text>
-<text x="240.0" y="94" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">reads R/ and</text>
-<text x="240.0" y="110" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">DESCRIPTION</text>
+<text x="86.0" y="110" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">R/*.R</text>
+<text x="86.0" y="126" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">tests/*.R</text>
+<line x1="155" y1="92" x2="171" y2="92" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="174" y="50" width="132" height="84" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="240.0" y="72" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">load_all()</text>
+<text x="240.0" y="94" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">reads R/ and</text>
+<text x="240.0" y="110" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">DESCRIPTION</text>
 <text x="240.0" y="126" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">writes nothing</text>
-<line x1="309" y1="92" x2="325" y2="92" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="328" y="50" width="132" height="84" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="394.0" y="72" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">test()</text>
+<line x1="309" y1="92" x2="325" y2="92" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="328" y="50" width="132" height="84" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="394.0" y="72" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">test()</text>
 <text x="394.0" y="94" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">reads</text>
-<text x="394.0" y="110" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">tests/testthat/</text>
+<text x="394.0" y="110" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">tests/testthat/</text>
 <text x="394.0" y="126" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">prints FAIL, PASS</text>
-<line x1="463" y1="92" x2="479" y2="92" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="482" y="50" width="132" height="84" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="548.0" y="72" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">document()</text>
-<text x="548.0" y="94" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">reads #' in R/</text>
+<line x1="463" y1="92" x2="479" y2="92" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="482" y="50" width="132" height="84" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="548.0" y="72" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">document()</text>
+<text x="548.0" y="94" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">reads #' in R/</text>
 <text x="548.0" y="110" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">writes</text>
-<text x="548.0" y="126" font-size="12" font-weight="normal" fill="#1d2420" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NAMESPACE, man/</text>
-<line x1="617" y1="92" x2="633" y2="92" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="636" y="50" width="132" height="84" rx="8" fill="#eef3ec" stroke="#2f6b48" stroke-width="1.5"/>
-<text x="702.0" y="72" font-size="13.5" font-weight="600" fill="#1e4d33" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">check()</text>
+<text x="548.0" y="126" font-size="12" font-weight="normal" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">NAMESPACE, man/</text>
+<line x1="617" y1="92" x2="633" y2="92" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="636" y="50" width="132" height="84" rx="8" fill="#edf0f8" stroke="#2f3fb8" stroke-width="1.5"/>
+<text x="702.0" y="72" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="middle" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">check()</text>
 <text x="702.0" y="94" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">builds, installs,</text>
 <text x="702.0" y="110" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">runs examples</text>
 <text x="702.0" y="126" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">and tests</text>
-<path d="M702.0,136 C702.0,172 86.0,172 86.0,140" fill="none" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="394.0" y="178" font-size="12.5" font-weight="600" fill="#1e4d33" text-anchor="middle">fix what failed, and go round again</text>
-<text x="20" y="210" font-size="13.5" font-weight="600" fill="#1d2420" text-anchor="start">The case study, one round:</text>
+<path d="M702.0,136 C702.0,172 86.0,172 86.0,140" fill="none" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="394.0" y="178" font-size="12.5" font-weight="600" fill="#171f3d" text-anchor="middle">fix what failed, and go round again</text>
+<text x="20" y="210" font-size="13.5" font-weight="600" fill="#171f3d" text-anchor="start">The case study, one round:</text>
 <text x="20" y="245" font-size="13" font-weight="600" fill="#b5452f" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">test()</text>
 <rect x="120" y="224" width="360" height="54" rx="6" fill="#f6d6cf" stroke="#f6d6cf" stroke-width="1.5"/>
-<text x="132" y="246" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[ FAIL 1 | WARN 0 | SKIP 0 | PASS 12 ]</text>
-<text x="132" y="264" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">could not find function "contig_lengths"</text>
+<text x="132" y="246" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[ FAIL 1 | WARN 0 | SKIP 0 | PASS 12 ]</text>
+<text x="132" y="264" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">could not find function "contig_lengths"</text>
 <text x="494" y="245" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">test-contigs.R written, no function yet</text>
-<text x="20" y="307" font-size="13" font-weight="600" fill="#2f6b48" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">document()</text>
-<rect x="120" y="286" width="360" height="72" rx="6" fill="#eef3ec" stroke="#eef3ec" stroke-width="1.5"/>
-<text x="132" y="308" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Writing 'NAMESPACE'</text>
-<text x="132" y="326" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Writing 'contig_lengths.Rd'</text>
-<text x="132" y="344" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">... and the other 3 help pages</text>
+<text x="20" y="307" font-size="13" font-weight="600" fill="#2f3fb8" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">document()</text>
+<rect x="120" y="286" width="360" height="72" rx="6" fill="#edf0f8" stroke="#edf0f8" stroke-width="1.5"/>
+<text x="132" y="308" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Writing 'NAMESPACE'</text>
+<text x="132" y="326" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Writing 'contig_lengths.Rd'</text>
+<text x="132" y="344" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">... and the other 3 help pages</text>
 <text x="494" y="307" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">R/contigs.R written, with @export</text>
-<text x="20" y="387" font-size="13" font-weight="600" fill="#2f6b48" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">test()</text>
-<rect x="120" y="366" width="360" height="36" rx="6" fill="#cfe3d3" stroke="#cfe3d3" stroke-width="1.5"/>
-<text x="132" y="388" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[ FAIL 0 | WARN 0 | SKIP 0 | PASS 13 ]</text>
-<text x="20" y="431" font-size="13" font-weight="600" fill="#2f6b48" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">check()</text>
-<rect x="120" y="410" width="360" height="36" rx="6" fill="#cfe3d3" stroke="#cfe3d3" stroke-width="1.5"/>
-<text x="132" y="432" font-size="12.5" font-weight="normal" fill="#1d2420" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Status: OK</text>
+<text x="20" y="387" font-size="13" font-weight="600" fill="#2f3fb8" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">test()</text>
+<rect x="120" y="366" width="360" height="36" rx="6" fill="#cfd6ef" stroke="#cfd6ef" stroke-width="1.5"/>
+<text x="132" y="388" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">[ FAIL 0 | WARN 0 | SKIP 0 | PASS 13 ]</text>
+<text x="20" y="431" font-size="13" font-weight="600" fill="#2f3fb8" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">check()</text>
+<rect x="120" y="410" width="360" height="36" rx="6" fill="#cfd6ef" stroke="#cfd6ef" stroke-width="1.5"/>
+<text x="132" y="432" font-size="12.5" font-weight="normal" fill="#171f3d" text-anchor="start" xml:space="preserve" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">Status: OK</text>
 <text x="494" y="431" font-size="12" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">as shipped, before document(): 1 WARNING</text>
 <text x="20" y="468" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="start">Status: OK, and compare_assemblies() still ranks the scaffolds first:</text>
 <text x="20" y="486" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="start">the loop checks how the package is built, not what its numbers mean.</text>

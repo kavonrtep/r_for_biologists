@@ -1,165 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 336" width="800" height="336" role="img" aria-label="ATGGCTTCAGGTGTTTAA complemented to TACCGAAGTCCACAAATT, read three to five prime, then reversed to TTAAACACCTGAAGCCAT, the other strand read five to three prime; reverse alone gives AATTTGTGGACTTCGGTA, which is no strand" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 336" width="800" height="336" role="img" aria-label="ATGGCTTCAGGTGTTTAA complemented to TACCGAAGTCCACAAATT, read three to five prime, then reversed to TTAAACACCTGAAGCCAT, the other strand read five to three prime; reverse alone gives AATTTGTGGACTTCGGTA, which is no strand" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>ATGGCTTCAGGTGTTTAA complemented to TACCGAAGTCCACAAATT, read three to five prime, then reversed to TTAAACACCTGAAGCCAT, the other strand read five to three prime; reverse alone gives AATTTGTGGACTTCGGTA, which is no strand</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">The other strand: complement, then reverse</text>
-<text x="20" y="69" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">cds</text>
-<text x="20" y="86" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">5′ → 3′</text>
-<rect x="200" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="215.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="230" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="245.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="260" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="275.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="290" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="305.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="320" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="335.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="350" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="365.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="380" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="395.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="410" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="425.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="440" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="455.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="470" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="485.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="500" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="515.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="530" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="545.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="560" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="575.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="590" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="605.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="620" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="635.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="650" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="665.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="680" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="695.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="710" y="56" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="725.0" y="74.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<text x="20" y="149" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">complement()</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">The other strand: complement, then reverse</text>
+<text x="20" y="69" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">cds</text>
+<text x="20" y="86" font-size="12" font-weight="600" fill="#171f3d" text-anchor="start">5′ → 3′</text>
+<rect x="200" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="215.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="230" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="245.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="260" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="275.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="290" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="305.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="320" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="335.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="350" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="365.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="380" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="395.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="410" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="425.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="440" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="455.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="470" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="485.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="500" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="515.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="530" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="545.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="560" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="575.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="590" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="605.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="620" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="635.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="650" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="665.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="680" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="695.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="710" y="56" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="725.0" y="74.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="20" y="149" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">complement()</text>
 <text x="20" y="166" font-size="12" font-weight="600" fill="#555" text-anchor="start">3′ → 5′</text>
-<rect x="200" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="215.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="230" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="245.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="260" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="275.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="290" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="305.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="320" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="335.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="350" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="365.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="380" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="395.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="410" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="425.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="440" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="455.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="470" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="485.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="500" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="515.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="530" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="545.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="560" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="575.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="590" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="605.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="620" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="635.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="650" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="665.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="680" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="695.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="710" y="136" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="725.0" y="154.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<text x="20" y="229" font-size="13" font-weight="600" fill="#1d2420" text-anchor="start">reverseComplement()</text>
-<text x="20" y="246" font-size="12" font-weight="600" fill="#1e4d33" text-anchor="start">5′ → 3′</text>
-<rect x="200" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="215.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="230" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="245.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="260" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="275.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="290" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="305.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="320" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="335.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="350" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="365.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="380" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="395.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="410" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="425.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="440" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="455.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="470" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="485.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<rect x="500" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="515.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="530" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="545.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="560" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="575.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="590" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="605.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
-<rect x="620" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="635.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="650" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="665.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
-<rect x="680" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="695.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
-<rect x="710" y="216" width="30" height="26" fill="#eef3ec" stroke="white"/>
-<text x="725.0" y="234.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
-<line x1="470" y1="86" x2="470" y2="132" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<text x="482" y="108" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">pair each base: A↔T, C↔G</text>
-<line x1="215.0" y1="166" x2="725.0" y2="212" stroke="#2f6b48" stroke-width="1.2" stroke-dasharray="4 3"/>
-<line x1="365.0" y1="166" x2="575.0" y2="212" stroke="#2f6b48" stroke-width="1.2" stroke-dasharray="4 3"/>
-<line x1="575.0" y1="166" x2="365.0" y2="212" stroke="#2f6b48" stroke-width="1.2" stroke-dasharray="4 3"/>
-<line x1="725.0" y1="166" x2="215.0" y2="212" stroke="#2f6b48" stroke-width="1.2" stroke-dasharray="4 3"/>
-<text x="20" y="196" font-size="13" font-weight="600" fill="#1e4d33" text-anchor="start">then read it backwards</text>
+<rect x="200" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="215.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="230" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="245.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="260" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="275.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="290" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="305.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="320" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="335.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="350" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="365.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="380" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="395.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="410" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="425.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="440" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="455.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="470" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="485.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="500" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="515.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="530" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="545.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="560" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="575.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="590" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="605.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="620" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="635.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="650" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="665.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="680" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="695.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="710" y="136" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="725.0" y="154.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="20" y="229" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">reverseComplement()</text>
+<text x="20" y="246" font-size="12" font-weight="600" fill="#171f3d" text-anchor="start">5′ → 3′</text>
+<rect x="200" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="215.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="230" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="245.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="260" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="275.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="290" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="305.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="320" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="335.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="350" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="365.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="380" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="395.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="410" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="425.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="440" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="455.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="470" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="485.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<rect x="500" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="515.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="530" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="545.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="560" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="575.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="590" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="605.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<rect x="620" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="635.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="650" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="665.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<rect x="680" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="695.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<rect x="710" y="216" width="30" height="26" fill="#edf0f8" stroke="white"/>
+<text x="725.0" y="234.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<line x1="470" y1="86" x2="470" y2="132" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="482" y="108" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">pair each base: A↔T, C↔G</text>
+<line x1="215.0" y1="166" x2="725.0" y2="212" stroke="#2f3fb8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="365.0" y1="166" x2="575.0" y2="212" stroke="#2f3fb8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="575.0" y1="166" x2="365.0" y2="212" stroke="#2f3fb8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="725.0" y1="166" x2="215.0" y2="212" stroke="#2f3fb8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="20" y="196" font-size="13" font-weight="600" fill="#171f3d" text-anchor="start">then read it backwards</text>
 <text x="20" y="303" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">reverse() alone</text>
 <text x="20" y="320" font-size="12" font-weight="600" fill="#d9822b" text-anchor="start">no strand at all</text>
 <rect x="200" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="215.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="215.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
 <rect x="230" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="245.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="245.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
 <rect x="260" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="275.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="275.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
 <rect x="290" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="305.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="305.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
 <rect x="320" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="335.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="335.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
 <rect x="350" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="365.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="365.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
 <rect x="380" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="395.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="395.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
 <rect x="410" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="425.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="425.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
 <rect x="440" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="455.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="455.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
 <rect x="470" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="485.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="485.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
 <rect x="500" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="515.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<text x="515.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
 <rect x="530" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="545.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="545.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
 <rect x="560" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="575.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="575.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
 <rect x="590" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="605.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
+<text x="605.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">C</text>
 <rect x="620" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="635.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="635.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
 <rect x="650" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="665.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
+<text x="665.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">G</text>
 <rect x="680" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="695.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
+<text x="695.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">T</text>
 <rect x="710" y="290" width="30" height="26" fill="white" stroke="white"/>
-<text x="725.0" y="308.0" font-size="15" font-weight="600" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
+<text x="725.0" y="308.0" font-size="15" font-weight="600" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">A</text>
 <rect x="200" y="290" width="540" height="26" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="5 4"/>
 </svg>

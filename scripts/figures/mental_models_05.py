@@ -1,4 +1,4 @@
-"""Draw the module 5 mental-model figures as SVG (Herbarium colours).
+"""Draw the module 5 mental-model figures as SVG (Track colours).
 
 Run: python3 scripts/figures/mental_models_05.py website/lessons/05-visualization/figures
 The points in the summary and zoom figures are the case study's nuclei (data/nuclei.csv).
@@ -158,7 +158,7 @@ def choose_figure():
         b += [line(ix, iy, ix, iy + ih, INK, 1), line(ix, iy + ih, ix + iw, iy + ih, INK, 1)]
         if icon == "hist":
             for k, hgt in enumerate([8, 18, 32, 40, 26, 14, 6]):
-                b.append(rect(ix + 4 + k * 11, iy + ih - hgt, 10, hgt, "#a8cdb0", "white"))
+                b.append(rect(ix + 4 + k * 11, iy + ih - hgt, 10, hgt, "#b8c0ec", "white"))
         elif icon == "groups":
             for k, (c, ys) in enumerate([(GROUP[0], [26, 20, 14, 8]), (GROUP[1], [40, 34, 28, 22])]):
                 gx = ix + 22 + k * 40
@@ -176,7 +176,7 @@ def choose_figure():
             for k, hgt in enumerate([36, 20, 28]):
                 b.append(rect(ix + 10 + k * 24, iy + ih - hgt, 16, hgt, "#bcc6e6", "white"))
         else:
-            shades = ["#eef3ec", "#a8cdb0", "#2f6b48", "#cfe3d3", "#5d9471", "#a8cdb0", "#2f6b48", "#eef3ec", "#5d9471"]
+            shades = ["#edf0f8", "#b8c0ec", "#2f3fb8", "#cfd6ef", "#5865c8", "#b8c0ec", "#2f3fb8", "#edf0f8", "#5865c8"]
             for k, s in enumerate(shades):
                 b.append(rect(ix + 14 + (k % 3) * 18, iy + 2 + (k // 3) * 13, 18, 13, s, "white"))
     return svg(800, 78 + 2 * (ch + 12) + 4, b, "Six questions, each with what one row holds, the plot that answers it and what one mark represents: histogram, points over a box plot, scatter plot, one line per subject, bars for counts and a heatmap")
@@ -244,7 +244,7 @@ def summary_figure(nuclei):
     for j, t in enumerate(["mock", "zeocin"]):
         cx = 80 + 52 + j * 86
         m, s = statistics.mean(vals[t]), se(vals[t])
-        b.append(rect(cx - 26, Y(m), 52, Y(0) - Y(m), "#c9cfcb"))
+        b.append(rect(cx - 26, Y(m), 52, Y(0) - Y(m), "#c9ccd6"))
         b += [line(cx, Y(m + s), cx, Y(m - s), INK, 1.6), line(cx - 9, Y(m + s), cx + 9, Y(m + s), INK, 1.6),
               line(cx - 9, Y(m - s), cx + 9, Y(m - s), INK, 1.6)]
         b.append(text(cx, Y(m) - 12, f"{m:.0f} ± {s:.1f}", 12, "600", anchor="middle"))

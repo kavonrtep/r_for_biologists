@@ -1,165 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 506" width="800" height="506" role="img" aria-label="Four shapes of result. Element by element: six raw readings minus a recycled blank give six corrected readings. Summary: max of six readings is one value, 0.45, and the sum of six comparisons is 2. Between neighbours: diff of six readings gives five differences. Recycling: a vector of five plus a vector of two gives five values and a warning" font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 506" width="800" height="506" role="img" aria-label="Four shapes of result. Element by element: six raw readings minus a recycled blank give six corrected readings. Summary: max of six readings is one value, 0.45, and the sum of six comparisons is 2. Between neighbours: diff of six readings gives five differences. Recycling: a vector of five plus a vector of two gives five values and a warning" font-family="Sofia Sans, Helvetica, Arial, sans-serif">
 <title>Four shapes of result. Element by element: six raw readings minus a recycled blank give six corrected readings. Summary: max of six readings is one value, 0.45, and the sum of six comparisons is 2. Between neighbours: diff of six readings gives five differences. Recycling: a vector of five plus a vector of two gives five values and a warning</title>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b48"/></marker></defs>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1e4d33" text-anchor="start">How long is the result? Four shapes</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f3fb8"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#171f3d" text-anchor="start">How long is the result? Four shapes</text>
 <text x="20" y="48" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">wt: the first six blank-corrected wild-type readings of the case study (0–150 min)</text>
-<rect x="10" y="64" width="780" height="110" fill="#eef3ec" opacity="0.6"/>
-<text x="20" y="84" font-size="14.5" font-weight="600" fill="#1e4d33" text-anchor="start">Element by element</text>
+<rect x="10" y="64" width="780" height="110" fill="#edf0f8" opacity="0.6"/>
+<text x="20" y="84" font-size="14.5" font-weight="600" fill="#171f3d" text-anchor="start">Element by element</text>
 <text x="20" y="104" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">n in → n out</text>
 <text x="20" y="126" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">arithmetic, comparisons,</text>
 <text x="20" y="142" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">log2(), round(), is.na()</text>
-<text x="222" y="87" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt_raw</text>
-<rect x="305" y="70" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="87" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
-<rect x="351" y="70" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="87" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
-<rect x="397" y="70" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="420.0" y="87" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.13</text>
-<rect x="443" y="70" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="466.0" y="87" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.21</text>
-<rect x="489" y="70" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="512.0" y="87" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.33</text>
-<rect x="535" y="70" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="558.0" y="87" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.49</text>
-<text x="222" y="117" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">- blank</text>
-<rect x="305" y="100" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="117" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
-<rect x="351" y="100" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<text x="222" y="87" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt_raw</text>
+<rect x="305" y="70" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="87" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
+<rect x="351" y="70" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="374.0" y="87" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
+<rect x="397" y="70" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="420.0" y="87" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.13</text>
+<rect x="443" y="70" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="466.0" y="87" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.21</text>
+<rect x="489" y="70" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="512.0" y="87" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.33</text>
+<rect x="535" y="70" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="558.0" y="87" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.49</text>
+<text x="222" y="117" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">- blank</text>
+<rect x="305" y="100" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="117" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
+<rect x="351" y="100" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="374.0" y="117" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
-<rect x="397" y="100" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<rect x="397" y="100" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="420.0" y="117" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
-<rect x="443" y="100" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<rect x="443" y="100" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="466.0" y="117" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
-<rect x="489" y="100" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<rect x="489" y="100" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="512.0" y="117" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
-<rect x="535" y="100" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<rect x="535" y="100" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="558.0" y="117" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
 <text x="593" y="117" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">one value, recycled</text>
-<text x="222" y="147" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">= wt</text>
-<rect x="305" y="130" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="147" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
-<rect x="351" y="130" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="147" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
-<rect x="397" y="130" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="420.0" y="147" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
-<rect x="443" y="130" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="466.0" y="147" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.17</text>
-<rect x="489" y="130" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="512.0" y="147" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.29</text>
-<rect x="535" y="130" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="558.0" y="147" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
-<text x="20" y="210" font-size="14.5" font-weight="600" fill="#1e4d33" text-anchor="start">Summary</text>
+<text x="222" y="147" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">= wt</text>
+<rect x="305" y="130" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="147" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
+<rect x="351" y="130" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="374.0" y="147" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
+<rect x="397" y="130" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="420.0" y="147" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
+<rect x="443" y="130" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="466.0" y="147" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.17</text>
+<rect x="489" y="130" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="512.0" y="147" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.29</text>
+<rect x="535" y="130" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="558.0" y="147" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
+<text x="20" y="210" font-size="14.5" font-weight="600" fill="#171f3d" text-anchor="start">Summary</text>
 <text x="20" y="230" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">n in → one value out</text>
 <text x="20" y="252" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">sum(), mean(), max()</text>
-<text x="222" y="213" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt</text>
-<rect x="305" y="196" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="213" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
-<rect x="351" y="196" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="213" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
-<rect x="397" y="196" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="420.0" y="213" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
-<rect x="443" y="196" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="466.0" y="213" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.17</text>
-<rect x="489" y="196" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="512.0" y="213" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.29</text>
-<rect x="535" y="196" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="558.0" y="213" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
-<line x1="591" y1="208" x2="631" y2="208" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="637" y="196" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="660.0" y="213" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
+<text x="222" y="213" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt</text>
+<rect x="305" y="196" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="213" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
+<rect x="351" y="196" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="374.0" y="213" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
+<rect x="397" y="196" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="420.0" y="213" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
+<rect x="443" y="196" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="466.0" y="213" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.17</text>
+<rect x="489" y="196" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="512.0" y="213" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.29</text>
+<rect x="535" y="196" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="558.0" y="213" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
+<line x1="591" y1="208" x2="631" y2="208" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="637" y="196" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="660.0" y="213" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
 <text x="693" y="213" font-size="12.5" fill="#555" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">max(wt)</text>
-<text x="222" y="245" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt &gt; 0.2</text>
+<text x="222" y="245" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt &gt; 0.2</text>
 <rect x="305" y="228" width="46" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="245" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<text x="328.0" y="245" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
 <rect x="351" y="228" width="46" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="245" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<text x="374.0" y="245" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
 <rect x="397" y="228" width="46" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="420.0" y="245" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<text x="420.0" y="245" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
 <rect x="443" y="228" width="46" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="466.0" y="245" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
+<text x="466.0" y="245" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">FALSE</text>
 <rect x="489" y="228" width="46" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="512.0" y="245" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<text x="512.0" y="245" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
 <rect x="535" y="228" width="46" height="24" fill="#d8c3e0" stroke="white" stroke-width="1.5"/>
-<text x="558.0" y="245" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
-<line x1="591" y1="240" x2="631" y2="240" stroke="#2f6b48" stroke-width="2" marker-end="url(#arr)"/>
-<rect x="637" y="228" width="46" height="24" fill="#bcc6e6" stroke="white" stroke-width="1.5"/>
-<text x="660.0" y="245" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<text x="558.0" y="245" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">TRUE</text>
+<line x1="591" y1="240" x2="631" y2="240" stroke="#2f3fb8" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="637" y="228" width="46" height="24" fill="#b5dede" stroke="white" stroke-width="1.5"/>
+<text x="660.0" y="245" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
 <text x="693" y="245" font-size="12.5" fill="#555" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">sum(wt &gt; 0.2)</text>
-<rect x="10" y="290" width="780" height="84" fill="#eef3ec" opacity="0.6"/>
-<text x="20" y="310" font-size="14.5" font-weight="600" fill="#1e4d33" text-anchor="start">Between neighbours</text>
+<rect x="10" y="290" width="780" height="84" fill="#edf0f8" opacity="0.6"/>
+<text x="20" y="310" font-size="14.5" font-weight="600" fill="#171f3d" text-anchor="start">Between neighbours</text>
 <text x="20" y="330" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">n in → n − 1 out</text>
 <text x="20" y="352" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">diff()</text>
-<text x="222" y="313" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt</text>
-<rect x="305" y="296" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="313" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
-<rect x="351" y="296" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="313" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
-<rect x="397" y="296" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="420.0" y="313" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
-<rect x="443" y="296" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="466.0" y="313" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.17</text>
-<rect x="489" y="296" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="512.0" y="313" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.29</text>
-<rect x="535" y="296" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="558.0" y="313" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
-<line x1="328.0" y1="320" x2="347.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="374.0" y1="320" x2="355.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="374.0" y1="320" x2="393.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="420.0" y1="320" x2="401.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="420.0" y1="320" x2="439.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="466.0" y1="320" x2="447.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="466.0" y1="320" x2="485.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="512.0" y1="320" x2="493.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="512.0" y1="320" x2="531.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<line x1="558.0" y1="320" x2="539.0" y2="330" stroke="#2f6b48" stroke-width="1.2"/>
-<text x="222" y="349" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">diff(wt)</text>
-<rect x="328.0" y="332" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="351.0" y="349" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.00</text>
-<rect x="374.0" y="332" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="397.0" y="349" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
-<rect x="420.0" y="332" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="443.0" y="349" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.08</text>
-<rect x="466.0" y="332" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="489.0" y="349" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.12</text>
-<rect x="512.0" y="332" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="535.0" y="349" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.16</text>
-<text x="20" y="410" font-size="14.5" font-weight="600" fill="#1e4d33" text-anchor="start">Recycling a longer vector</text>
+<text x="222" y="313" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">wt</text>
+<rect x="305" y="296" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="313" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
+<rect x="351" y="296" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="374.0" y="313" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.05</text>
+<rect x="397" y="296" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="420.0" y="313" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.09</text>
+<rect x="443" y="296" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="466.0" y="313" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.17</text>
+<rect x="489" y="296" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="512.0" y="313" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.29</text>
+<rect x="535" y="296" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="558.0" y="313" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.45</text>
+<line x1="328.0" y1="320" x2="347.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="374.0" y1="320" x2="355.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="374.0" y1="320" x2="393.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="420.0" y1="320" x2="401.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="420.0" y1="320" x2="439.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="466.0" y1="320" x2="447.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="466.0" y1="320" x2="485.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="512.0" y1="320" x2="493.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="512.0" y1="320" x2="531.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<line x1="558.0" y1="320" x2="539.0" y2="330" stroke="#2f3fb8" stroke-width="1.2"/>
+<text x="222" y="349" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">diff(wt)</text>
+<rect x="328.0" y="332" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="351.0" y="349" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.00</text>
+<rect x="374.0" y="332" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="397.0" y="349" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.04</text>
+<rect x="420.0" y="332" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="443.0" y="349" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.08</text>
+<rect x="466.0" y="332" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="489.0" y="349" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.12</text>
+<rect x="512.0" y="332" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="535.0" y="349" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">0.16</text>
+<text x="20" y="410" font-size="14.5" font-weight="600" fill="#171f3d" text-anchor="start">Recycling a longer vector</text>
 <text x="20" y="430" font-size="13" font-weight="600" fill="#d9822b" text-anchor="start">uneven lengths: a warning</text>
 <text x="20" y="452" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">usually two vectors that</text>
 <text x="20" y="468" font-size="12.5" font-weight="normal" fill="#555" text-anchor="start">should match do not</text>
-<text x="222" y="413" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">x</text>
-<rect x="305" y="396" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="413" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="351" y="396" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="413" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
-<rect x="397" y="396" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="420.0" y="413" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3</text>
-<rect x="443" y="396" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="466.0" y="413" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">4</text>
-<rect x="489" y="396" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="512.0" y="413" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">5</text>
-<text x="222" y="443" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">+ c(1, 10)</text>
-<rect x="305" y="426" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="443" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="351" y="426" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="443" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">10</text>
-<rect x="397" y="426" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<text x="222" y="413" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">x</text>
+<rect x="305" y="396" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="413" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<rect x="351" y="396" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="374.0" y="413" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="397" y="396" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="420.0" y="413" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">3</text>
+<rect x="443" y="396" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="466.0" y="413" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">4</text>
+<rect x="489" y="396" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="512.0" y="413" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">5</text>
+<text x="222" y="443" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">+ c(1, 10)</text>
+<rect x="305" y="426" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="443" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
+<rect x="351" y="426" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="374.0" y="443" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">10</text>
+<rect x="397" y="426" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="420.0" y="443" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
-<rect x="443" y="426" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<rect x="443" y="426" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="466.0" y="443" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">10</text>
-<rect x="489" y="426" width="46" height="24" fill="white" stroke="#2f6b48" stroke-dasharray="4 3" stroke-width="1.5"/>
+<rect x="489" y="426" width="46" height="24" fill="white" stroke="#2f3fb8" stroke-dasharray="4 3" stroke-width="1.5"/>
 <rect x="490.5" y="427.5" width="43" height="21" fill="none" stroke="#d9822b" stroke-width="2.5"/>
 <text x="512.0" y="443" font-size="12.5" fill="#555" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">1</text>
 <text x="547" y="443" font-size="12.5" font-weight="600" fill="#d9822b" text-anchor="start">5 is not a multiple of 2</text>
-<text x="222" y="473" font-size="13" fill="#1e4d33" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">=</text>
-<rect x="305" y="456" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="328.0" y="473" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
-<rect x="351" y="456" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="374.0" y="473" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">12</text>
-<rect x="397" y="456" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="420.0" y="473" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">4</text>
-<rect x="443" y="456" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="466.0" y="473" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">14</text>
-<rect x="489" y="456" width="46" height="24" fill="#a8cdb0" stroke="white" stroke-width="1.5"/>
-<text x="512.0" y="473" font-size="12.5" fill="#1d2420" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">6</text>
+<text x="222" y="473" font-size="13" fill="#171f3d" text-anchor="start" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">=</text>
+<rect x="305" y="456" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="328.0" y="473" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">2</text>
+<rect x="351" y="456" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="374.0" y="473" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">12</text>
+<rect x="397" y="456" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="420.0" y="473" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">4</text>
+<rect x="443" y="456" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="466.0" y="473" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">14</text>
+<rect x="489" y="456" width="46" height="24" fill="#b8c0ec" stroke="white" stroke-width="1.5"/>
+<text x="512.0" y="473" font-size="12.5" fill="#171f3d" text-anchor="middle" font-family="Source Code Pro, DejaVu Sans Mono, Menlo, Consolas, monospace">6</text>
 </svg>
