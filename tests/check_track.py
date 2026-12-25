@@ -72,8 +72,13 @@ def check_headers(page, base):
     for path in ("capstone/index.html", "projects/capstones.html"):
         page.goto(base + path, wait_until="domcontentloaded")
         assert page.locator(".trk-strip a.is-cap[aria-current='page']").count() == 1, page.url
+        assert page.locator(".trk-tabs > div > span > a").first.inner_text() == "Overview", page.url
+    page.goto(base + "lessons/index.html", wait_until="domcontentloaded")
+    assert page.locator(".trk-strip .trk-line > a").count() == len(CORE) + len(EXTENSIONS) + 1, "no module strip on Modules"
     page.goto(base + "projects/bacterial-growth.html", wait_until="domcontentloaded")
     assert page.locator(".trk-crumbs a").inner_text() == "Projects"
+    crumb, title = page.locator(".trk-crumbs").bounding_box(), page.locator("#title-block-header h1").bounding_box()
+    assert crumb["y"] + crumb["height"] <= title["y"], "the breadcrumb should be above the title"
     assert page.locator("#quarto-header .nav-link.active").inner_text().strip() == "Projects"
 
 
@@ -119,6 +124,32 @@ def check_reading_position(page, base):
         assert text.startswith(f"{noun} {middle + 1} of {n}:"), f"{page.url}: {text}"
         bar_box, heading = bar.bounding_box(), page.locator(f"[id=\"{target}\"]").bounding_box()
         assert heading["y"] >= bar_box["y"] + bar_box["height"] - 2, f"{page.url}: the heading is under the bar"
+    # At the very bottom the last section is the current one, even when it is short.
+    for path in ("lessons/01-r-fundamentals/summary.html", "lessons/01-r-fundamentals/case-study.html",
+                 "lessons/05-visualization/assignment.html", "exercises/growth-vectors.html"):
+        page.goto(base + path, wait_until="domcontentloaded")
+        n = page.locator(".trk-menu a").count()
+        page.wait_for_timeout(200)
+        page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+        page.wait_for_timeout(500)
+        text = page.locator(".trk-compact .trk-here").inner_text()
+        assert f" {n} of {n}:" in text, f"{page.url}: at the bottom the bar says {text!r}"
+    # Scrolling back up brings the site menu back: the bar must stay below it, not under it.
+    page.goto(base + "lessons/01-r-fundamentals/concepts.html", wait_until="domcontentloaded")
+    page.wait_for_timeout(200)
+    page.mouse.move(640, 400)
+    for _ in range(12):
+        page.mouse.wheel(0, 600)
+        page.wait_for_timeout(60)
+    page.wait_for_timeout(500)
+    for _ in range(2):
+        page.mouse.wheel(0, -150)
+        page.wait_for_timeout(100)
+    page.wait_for_timeout(800)
+    header, bar = page.locator("#quarto-header").bounding_box(), page.locator(".trk-compact").bounding_box()
+    assert header["y"] + header["height"] > 0, "the site menu did not come back when scrolling up"
+    assert bar["y"] >= header["y"] + header["height"] - 1, \
+        f"after scrolling up the bar (top {bar['y']}) is under the site menu (bottom {header['y'] + header['height']})"
 
 
 def check_solved(page, base):
@@ -183,6 +214,15 @@ def check_narrow(browser, base):
         page.wait_for_timeout(200)
         if page.evaluate("document.documentElement.scrollWidth") > 320:
             wide.append(name)
+    # Every course-map tile on the home page shows its whole number and name.
+    for width in (320, 390, 800):
+        page.set_viewport_size({"width": width, "height": 720})
+        page.goto(base, wait_until="domcontentloaded")
+        squeezed = page.evaluate("""() => [...document.querySelectorAll('.trk-map .trk-modules > a > *')]
+          .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().width < 8)
+          .map(e => e.textContent)""")
+        assert not squeezed, f"home page tiles squeezed at {width} px: {squeezed}"
+    page.set_viewport_size({"width": 320, "height": 720})
     page.goto(base + "lessons/01-r-fundamentals/concepts.html")
     tabs = page.locator(".trk-tabs > div > span").bounding_box()
     assert tabs["height"] < 60, f"the part tabs take {tabs['height']} px on a phone: they should be one row"

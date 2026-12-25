@@ -105,7 +105,7 @@ end
 -- ---- The shared header -----------------------------------------------------
 
 local CAPSTONE = {
-  {name = "The capstone project", href = "capstone/index.html"},
+  {name = "Overview", href = "capstone/index.html"},
   {name = "Capstone briefs", href = "projects/capstones.html"},
 }
 
@@ -119,7 +119,7 @@ local function module_strip(current)
       esc(name), esc(name), m == current and ' aria-current="page"' or "", esc(m.tile))
   end
   for _, m in ipairs(modules) do tile(m, "is-core") end
-  out[#out + 1] = '<span class="trk-gap" aria-hidden="true"></span>'
+  out[#out + 1] = '<span class="trk-gap" aria-hidden="true">Self-study</span>'
   for _, m in ipairs(extensions) do tile(m, "is-ext") end
   out[#out + 1] = string.format('<a class="is-cap" href="%scapstone/index.html" title="The capstone project"%s>Capstone</a>',
     root, current == "capstone" and ' aria-current="page"' or "")
@@ -164,7 +164,11 @@ local function exercise_kind(block)
   if not (block and block.t == "Para") then return nil end
   local first = block.content[1]
   if first and first.t == "Strong" and str(first) == "Core" then return "Core" end
-  if first and first.t == "Emph" and str(first):match("^%a+ ·") then return "Extra" end
+  if first and first.t == "Emph" then
+    local label = str(first)
+    if label:match("^Investigate") or label:match("graded") or label:match("Ungraded") then return "Investigate" end
+    if label:match("^%a+ ·") then return "Extra" end
+  end
   return nil
 end
 
@@ -182,7 +186,7 @@ end
 -- The compact bar under the header. It stays on screen while reading: the
 -- module tile and the part name, then on long pages "Section 3 of 18: name",
 -- a progress line and a Sections menu (for screens without "On this page").
-local function compact(m_tile, up, part, doc, practice, overview_page)
+local function compact(m_tile, up, part, doc, practice, overview_page, title)
   local list, noun, track
   if overview_page then
     list = {}
@@ -194,12 +198,17 @@ local function compact(m_tile, up, part, doc, practice, overview_page)
     list, noun, track = sections(doc, function() return true end), "Section", "sections"
     if #list < 4 then list = {} end
   end
-  local out = {string.format('<div class="trk-compact%s"><div class="trk-compact-line"><a class="trk-tile" href="%s" title="Overview of the module">%s</a><a class="trk-part" href="#">%s</a>',
-    #list > 0 and " has-sections" or "", up, esc(m_tile), esc(part))}
+  local out = {string.format('<div class="trk-compact%s"><div class="trk-compact-line"><a class="trk-tile" href="%s" title="Overview of the module">%s</a>%s<a class="trk-part" href="#">%s</a>',
+    #list > 0 and " has-sections" or "", up, esc(m_tile),
+    title and string.format('<a class="trk-name" href="%s">%s</a>', up, esc(title)) or "", esc(part))}
   if #list > 0 then
-    local core = 0
-    for _, s in ipairs(list) do if s.kind == "Core" then core = core + 1 end end
-    local count = #list .. " " .. noun:lower() .. "s" .. (core > 0 and (", " .. core .. " of them core") or "")
+    local core, open = 0, 0
+    for _, s in ipairs(list) do
+      if s.kind == "Core" then core = core + 1 elseif s.kind == "Investigate" then open = open + 1 end
+    end
+    local graded = #list - open
+    local count = graded .. " " .. noun:lower() .. (graded == 1 and "" or "s") .. (core > 0 and (", " .. core .. " of them core") or "") ..
+      (open == 1 and ", and an investigation" or open > 1 and (", and " .. open .. " investigations") or "")
     out[#out + 1] = string.format('<span class="trk-here" data-noun="%s" data-count="%d" data-track="%s" aria-live="polite">%s</span>',
       noun, #list, track, esc(count))
     out[#out + 1] = string.format('<details class="trk-menu"><summary>%ss</summary><ol>', noun)
@@ -330,6 +339,23 @@ local function hub(doc, m)
           for _ = 1, 4 do if inl[1] and inl[1].t ~= "Link" then inl:remove(1) end end
         end
       end
+      -- The group title says "Before class": keep only what the tag adds to it.
+      local done = false
+      card = pandoc.walk_block(card, {Inlines = function(inl)
+        for i, x in ipairs(inl) do
+          if not done and x.t == "Span" and x.classes:includes("part-tag") then
+            done = true
+            if str(x) == name then
+              inl:remove(i)
+              if inl[i] and (inl[i].t == "Space" or inl[i].t == "SoftBreak") then inl:remove(i) end
+            end
+            return inl
+          end
+        end
+      end})
+      card.content = card.content:filter(function(b)
+        return not ((b.t == "Para" or b.t == "Plain") and #b.content == 0)
+      end)
       card.classes:insert("trk-card")
       groups[name]:insert(card)
     end
@@ -415,7 +441,7 @@ local function home(doc)
     add('<a href="lessons/%s.html" aria-label="%s" title="%s"><b>%d</b><span>%s</span></a>',
       m.stem, esc(full_name(m)), esc(full_name(m) .. ": " .. m.question), m.n, esc(m.short))
   end
-  add([[</div><div class="trk-row trk-capstone"><b>Capstone</b><span style="grid-column:span 5"></span><a href="capstone/index.html" style="grid-column:span 8" aria-label="The capstone project, weeks 6 to 12 and the final session"><span>Write the spec</span><span></span><span>Agree the scope</span><span></span><span></span><span>Classmate reruns it</span><span></span><span>Defense</span></a></div></div></div>
+  add([[</div></div></div><div class="trk-scroll"><div class="trk-wide is-cap"><div class="trk-row trk-capstone"><b>Capstone</b><span style="grid-column:span 5"></span><a href="capstone/index.html" style="grid-column:span 8" aria-label="The capstone project, weeks 6 to 12 and the final session"><span>Write the spec</span><span></span><span>Agree the scope</span><span></span><span></span><span>Classmate reruns it</span><span></span><span>Defense</span></a></div></div></div>
 <div class="trk-extra" id="extension-modules-for-self-study"><b>Self-study</b>]])
   for _, e in ipairs(extensions) do
     add('<a href="lessons/%s.html" aria-label="%s (self-study)"><b>%s</b> %s</a>', e.stem, esc(full_name(e)), e.tile, esc(e.short))
@@ -483,17 +509,19 @@ function Pandoc(doc)
     local list = tabs_of(m)
     local name = full_name(m)
     above = module_strip(m) .. part_tabs(name, hub_href(m), list) ..
-      compact(m.tile, hub_href(m), current_name(list) or "Overview", doc, practice, stem ~= nil)
+      compact(m.tile, hub_href(m), current_name(list) or "Overview", doc, practice, stem ~= nil, overview(m.stem).title)
     if stem then
       hub(doc, m)
       doc.meta.title = pandoc.Inlines(name)
     end
     below = module_pager(m)
+  elseif here == "lessons/index.qmd" then
+    above = module_strip(nil)
   elseif here == "capstone/index.qmd" or here == "projects/capstones.qmd" then
     above = module_strip("capstone") .. part_tabs("Capstone", root .. "capstone/index.html", CAPSTONE) ..
       compact("Capstone", root .. "capstone/index.html", current_name(CAPSTONE), doc, false)
     local first = here == "capstone/index.qmd"
-    below = pager(not first and CAPSTONE[1] or nil, first and CAPSTONE[2] or nil)
+    below = pager(not first and {href = CAPSTONE[1].href, name = "The capstone project"} or nil, first and CAPSTONE[2] or nil)
   else
     local crumb = crumbs(doc)
     if crumb then doc.blocks:insert(1, crumb) end

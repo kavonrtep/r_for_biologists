@@ -10,6 +10,9 @@
   var above = document.querySelector(".trk-above");
   var columns = document.getElementById("quarto-content");
   if (above && columns) columns.parentNode.insertBefore(above, columns);
+  // The sidebar button is labelled "All modules" on small screens (track.css).
+  var toggle = above && document.querySelector(".quarto-secondary-nav .quarto-btn-toggle");
+  if (toggle) toggle.setAttribute("aria-label", "All modules");
 
   // On a narrow screen, bring the current module and the current part into view.
   document.querySelectorAll(".trk-strip a[aria-current], .trk-tabs a[aria-current]").forEach(function (here) {
@@ -22,6 +25,9 @@
   // Pages outside the sidebar: mark their menu item, as Quarto does for its own pages.
   var crumbs = document.querySelector(".trk-crumbs[data-menu]");
   if (crumbs) {
+    // Above the title, where a breadcrumb is expected (without the script it stays below).
+    var title = document.getElementById("title-block-header");
+    if (title) { title.parentNode.insertBefore(crumbs, title); crumbs.classList.add("is-above"); }
     var target = new URL(crumbs.querySelector("a").getAttribute("href"), location.href).href;
     document.querySelectorAll("#quarto-header .nav-link").forEach(function (link) {
       if (link.href === target) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
@@ -32,6 +38,7 @@
   if (!bar) return;
   var header = document.getElementById("quarto-header");
   var counter = bar.querySelector(".trk-here");
+  var summary = counter ? counter.textContent : "";
   var fill = bar.querySelector(".trk-bar i");
   var menu = bar.querySelector(".trk-menu");
   // Quarto rewrites "#x" links to full URLs, so targets are read from link.hash.
@@ -58,6 +65,10 @@
     // A section counts as being read once its heading is in the upper part of the window.
     var line = bar.getBoundingClientRect().bottom + Math.min(160, window.innerHeight / 4), found = null;
     items.forEach(function (item) { if (item.section.getBoundingClientRect().top <= line) found = item; });
+    // A short last section never reaches the line: at the bottom of the page it is the one being read.
+    var last = items[items.length - 1];
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 &&
+        last.section.getBoundingClientRect().top < window.innerHeight) found = last;
     if (found === current) return;
     current = found;
     var index = found ? items.indexOf(found) : -1;
@@ -68,7 +79,7 @@
     if (found) {
       counter.textContent = counter.dataset.noun + " " + (index + 1) + " of " + items.length + ": " + found.name;
     } else {
-      counter.textContent = counter.dataset.count + " " + counter.dataset.noun.toLowerCase() + "s";
+      counter.textContent = summary;
     }
     fill.style.width = ((index + 1) / items.length * 100) + "%";
   }
