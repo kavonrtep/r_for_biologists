@@ -175,19 +175,21 @@ Please confirm with the site owner before starting 3.3.
 
 ## 6. Acceptance checklist
 
-- [ ] Every module overview and part page shows the module tiles and part tabs in the same place (Slides excepted).
-- [ ] The module and part are visible after scrolling on Concepts and Practice.
-- [ ] Numbered tiles are used only for modules, and extensions in the same strip.
-- [ ] Clicking any tile opens a page (home page: according to section 5).
-- [ ] The module page has one visible list of its parts.
-- [ ] A reader can go from module 1 Overview to module 2 Overview using only "next".
-- [ ] No "Next" sentence contradicts its arrow.
-- [ ] No breadcrumb or section link opens an unrelated module.
-- [ ] Extension and capstone pages use the same header as core modules.
-- [ ] Menu and page names follow the table in 3.7.
-- [ ] Solved exercises saved before the change are still marked.
-- [ ] Old URLs work, and the site is usable at 320 px and without JavaScript.
-- [ ] `scripts/check_all.sh` passes with the updated tests.
+Done on 25 December 2026; the items are tested in `tests/check_track.py`, `tests/check_browser.py` and `scripts/lint_content.py`.
+
+- [x] Every module overview and part page shows the module tiles and part tabs in the same place (Slides excepted).
+- [x] The module and part are visible after scrolling on Concepts and Practice.
+- [x] Numbered tiles are used only for modules, and extensions in the same strip.
+- [x] Clicking any tile opens a page (home page: according to section 5).
+- [x] The module page has one visible list of its parts.
+- [x] A reader can go from module 1 Overview to module 2 Overview using only "next".
+- [x] No "Next" sentence contradicts its arrow.
+- [x] No breadcrumb or section link opens an unrelated module.
+- [x] Extension and capstone pages use the same header as core modules.
+- [x] Menu and page names follow the table in 3.7.
+- [x] Solved exercises saved before the change are still marked.
+- [x] Old URLs work, and the site is usable at 320 px and without JavaScript.
+- [x] `scripts/check_all.sh` passes with the updated tests.
 
 ## 7. Suggested order of work
 
