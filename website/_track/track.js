@@ -78,7 +78,9 @@
     var hidden = header && header.classList.contains("headroom--unpinned");
     var top = header && !hidden ? header.offsetHeight : 0;
     list.parentNode.style.setProperty("--trk-top", top + "px");
-    var line = list.getBoundingClientRect().bottom + 40, found = null;
+    // A section jumped to lands about 90 px below the track once the header has
+    // slid away (scroll-margin-top in track.css), so the reading line sits 120 px below.
+    var line = list.getBoundingClientRect().bottom + 120, found = null;
     items.forEach(function (item) { if (item.section.getBoundingClientRect().top <= line) found = item; });
     found = found || items[0];
     if (found === current) return;
