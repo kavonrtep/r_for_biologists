@@ -1,0 +1,77 @@
+# Data for the tracks that is not in the pages in a readable form.
+# groups: how many weeks each section of the course spans, in order.
+# modules: file stem in lessons/, a short label that fits a block (at most 10
+#   letters), the question shown on the home page, and the week as
+#   "kind minutes" pairs. Kinds: setup, slides, practice, case, models,
+#   assignment, talk (closing discussion). `class` must add up to 90 and `after` to 120:
+#   track.lua stops the render if they do not.
+#   Keep the minutes equal to the page's "Your week" table: the assignment has
+#   what remains of the 2 hours. tests/check_track.py compares them.
+groups:
+  - {name: Foundations, span: 3}
+  - {name: Data analysis, span: 2}
+  - {name: Research computing, span: 2}
+  - {name: Statistics, span: 1}
+  - {name: Bioinformatics, span: 2}
+  - {name: Research software, span: 2}
+modules:
+  - stem: 01-r-fundamentals
+    short: Vectors
+    question: When did a bacterial culture first exceed a threshold optical density?
+    class: setup 15, slides 25, practice 15, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 02-data-structures
+    short: Tables
+    question: Do sample identities survive import, cleaning and export?
+    class: setup 10, slides 30, practice 15, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 03-functions-testing
+    short: Functions
+    question: Does a threshold rule behave correctly at its boundary, and on every sample?
+    class: setup 10, slides 30, practice 15, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 04-data-wrangling
+    short: Tidyverse
+    question: Which accession carries which allele, and does joining to the annotation change the row count?
+    class: setup 10, slides 30, practice 15, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 05-visualization
+    short: Graphics
+    question: What does each mark on a plot represent, and does the figure show the observations behind a mean?
+    class: setup 10, slides 30, practice 15, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 06-reproducible-projects
+    short: Git
+    question: Can someone else, or you in six months, rerun this analysis from a clean copy and get the same figure?
+    class: setup 10, slides 30, practice 15, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 07-agentic-development
+    short: Agents
+    question: How do you get a correct analysis from an agent, and how do you prove that it is correct?
+    class: setup 10, slides 30, practice 15, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 08-statistics-reporting
+    short: Statistics
+    question: Is a difference larger than the variation between replicates, and how large is it?
+    class: setup 10, slides 35, practice 15, case 20, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 09-sequence-analysis
+    short: Sequences
+    question: Where in a sequence is the signal, and would you notice if the answer were on the other strand?
+    class: setup 10, slides 35, practice 15, case 20, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 10-genomic-ranges
+    short: Intervals
+    question: Which peaks are in promoters, and does the answer depend on how you wrote the coordinates down?
+    class: setup 10, slides 25, practice 20, case 25, talk 10
+    after: practice 15, models 20, assignment 85
+  - stem: 11-r-packages
+    short: Packages
+    question: A package ranks a gap-padded assembly above a long-read one, and all its tests pass. What did they miss?
+    class: setup 10, slides 25, assignment 20, case 25, talk 10
+    after: practice 30, models 20, assignment 70
+  - stem: 12-shiny
+    short: Shiny
+    question: When the screen shows a number, how do you know it is right?
+    class: setup 10, slides 25, assignment 20, case 25, talk 10
+    after: practice 30, models 25, assignment 65

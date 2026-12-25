@@ -1,0 +1,9 @@
+# The "Track" design, layered over the original "Herbarium" design.
+#   Preview:   quarto preview website --profile track
+#   Switch on: add to the top of _quarto.yml
+#                profile:
+#                  default: track
+#   Switch off: delete those two lines. Nothing else needs to change.
+# The filter adds the stylesheet, the script and the tracks. No page is edited.
+filters:
+  - _track/track.lua
