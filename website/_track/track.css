@@ -272,14 +272,41 @@ main p > .part-tag:first-child::after { content: ":"; }
 .module-parts p > .part-tag:first-child::after { content: none; }
 
 /* ---- Home page ------------------------------------------------------------ */
+/* Why R: six reasons in a ruled grid, each with a small code sample or line drawing. */
+.trk-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--trk-rule); border-left: 1px solid var(--trk-rule); margin: 1.2rem 0 2.5rem; }
+.trk-why > div { padding: 1rem 1.2rem 1.2rem; border-right: 1px solid var(--trk-rule); border-bottom: 1px solid var(--trk-rule); min-width: 0; }
+.trk-why h3 { margin: 0 0 0.4rem; font-family: inherit; font-size: 1.15rem; font-weight: 700; color: var(--trk-ink); }
+.trk-why p { margin: 0 0 0.6rem; font-size: 0.97rem; }
+.trk-why-n { font-family: var(--trk-code); font-size: 0.85rem; color: var(--trk-soft); }
+.trk-why pre { margin: 0.4rem 0 0; padding: 0.5rem 0.7rem; background: var(--trk-band); border: 0; font-size: 0.85rem; }
+.trk-why img { display: block; width: 100%; margin-top: 0.3rem; border: 1px solid var(--trk-rule); }
+.trk-why-pk { list-style: none; margin: 0.3rem 0 0; padding: 0; font-size: 0.92rem; }
+.trk-why-pk li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0; border-bottom: 1px dotted var(--trk-rule); }
+.trk-why-pk code { padding: 0; background: none; color: var(--trk-blue); }
+.trk-why-svg { display: block; width: 100%; height: auto; margin-top: 0.3rem; }
+.trk-why-svg text { font-family: var(--trk-code); font-size: 12px; fill: var(--trk-ink); }
+.trk-why-svg text.soft { font-size: 11px; fill: var(--trk-soft); }
+.trk-align text { font-size: 14px; text-anchor: middle; }
+.trk-align text.code, .trk-align text.soft { text-anchor: start; font-size: 12px; }
+.trk-align text.code { fill: var(--trk-blue); }
+.trk-align text.mis { fill: var(--trk-here); font-weight: 700; }
+.trk-align text.gap { fill: var(--trk-soft); }
+.trk-align rect.mis { fill: none; stroke: var(--trk-here); stroke-width: 1.2; }
+.trk-align line { stroke: var(--trk-blue); stroke-width: 1.4; }
+.trk-shiny circle { fill: #9aa4cf; }
+.trk-shiny circle.on { fill: var(--trk-here); }
+.trk-shiny .box { fill: #fff; stroke: var(--trk-blue); stroke-width: 1.2; }
+.trk-shiny .track { stroke: var(--trk-rule); stroke-width: 4; stroke-linecap: round; }
+.trk-shiny .fill { stroke: var(--trk-blue); stroke-width: 4; stroke-linecap: round; }
+.trk-shiny circle.knob { fill: #fff; stroke: var(--trk-blue); stroke-width: 2; }
+@media (max-width: 991.98px) { .trk-why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .trk-why { grid-template-columns: 1fr; } }
+
 .trk-map { background: var(--trk-band); box-shadow: 0 0 0 100vmax var(--trk-band); clip-path: inset(0 -100vmax); }
 .trk-home section { padding: 0; }
-.trk-hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.2rem 4rem; margin: 1.8rem 0 2rem; }
-.trk-title {
-  flex: 999 1 min(100%, 32rem); margin: 0; font-family: var(--trk-display); font-weight: 800;
-  font-size: clamp(2.6rem, 4.2vw, 4rem); line-height: 0.95; text-wrap: balance;
-}
-.trk-hero > div { flex: 1 1 20rem; max-width: 27rem; }
+.trk-hero { margin: 2.2rem 0 1.6rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--trk-rule); }
+.trk-home .trk-title { margin: 0 0 0.6rem; font-family: var(--trk-display); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--trk-ink); }
+.trk-hero p { max-width: 46rem; margin: 0 0 0.9rem; color: var(--trk-soft); font-size: 1.1rem; }
 .trk-hero p:last-child { margin: 0; }
 .trk-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .trk-home section.trk-map { padding: 22px 0 26px; margin-bottom: 3rem; }
@@ -308,16 +335,7 @@ main p > .part-tag:first-child::after { content: ":"; }
 .trk-extra a { padding: 0.25rem 0.75rem; border: 2px solid var(--trk-blue); border-radius: 3px; text-decoration: none; }
 .trk-extra span { flex: 1 0 100%; color: var(--trk-soft); }
 @media (min-width: 992px) { .trk-extra span { padding-left: calc(10.6% + 0.5rem); } }
-.trk-start { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; }
 .trk-home h2 { margin-top: 0; }
-.trk-start > div { flex: 1 1 18rem; }
-.trk-start ol { flex: 2 1 min(100%, 32rem); min-width: 0; display: grid; gap: 0.7rem; align-content: start; }
-.trk-home .trk-figure { margin-top: 4.5rem; }
-.trk-figure p { max-width: 62ch; }
-.trk-figure pre { margin-top: 1.5rem; padding: 1rem 1.3rem; background: var(--trk-band); border-radius: 3px; font-size: 1rem; }
-.trk-skew { display: block; width: 100%; height: auto; margin-top: 1.5rem; overflow: visible; }
-.trk-skew line { stroke: var(--trk-rule); }
-.trk-skew polyline { fill: none; stroke: var(--trk-blue); stroke-width: 3; stroke-linejoin: round; }
 .trk-skew circle { fill: var(--trk-here); }
 .trk-skew text { font-size: 17px; fill: var(--trk-ink); }
 @media (max-width: 600px) { .trk-skew text { font-size: 40px; } }
@@ -365,7 +383,7 @@ main table { overflow-wrap: break-word; }
   body { font-size: 1.0625rem; }
   main h2 { font-size: 1.8rem; }
   #title-block-header .title { font-size: 2.1rem; }
-  .trk-title { font-size: 2.5rem; }
+  .trk-home .trk-title { font-size: 2.2rem; }
 }
 
 @media print {

@@ -573,37 +573,13 @@ end
 
 -- ---- Home page -----------------------------------------------------------
 
-local function skew_figure()
-  local points, x, y, last = {}, {}, {}, 0
-  for line in read_file(path.join({site, "..", "data-raw", "front-page", "data", "ecoli_gc_skew.csv"})):gmatch("[^\n]+") do
-    local px, py = line:match("^(%d+),([-%d.e]+)$")
-    if px then x[#x + 1], y[#y + 1] = tonumber(px), tonumber(py) end
-  end
-  last = x[#x]
-  local low, high = 1, 1
-  for i = 1, #x do
-    if y[i] < y[low] then low = i end
-    if y[i] > y[high] then high = i end
-  end
-  local span = y[high] - y[low]
-  local function X(i) return x[i] / last * 1168 end
-  local function Y(v) return 24 + (y[high] - v) / span * 156 end
-  for i = 1, #x do points[i] = string.format("%.1f,%.1f", X(i), Y(y[i])) end
-  local function mark(i, label, anchor, dx, dy)
-    return string.format('<circle cx="%.1f" cy="%.1f" r="8"/><text x="%.1f" y="%.1f" text-anchor="%s">%s, %.2f Mb</text>',
-      X(i), Y(y[i]), X(i) + dx, Y(y[i]) + dy, anchor, label, x[i] / 1e6)
-  end
-  return string.format('<svg class="trk-skew" viewBox="0 0 1168 214" role="img" aria-label="Cumulative GC skew along the E. coli chromosome; its turning points mark the terminus and the origin of replication"><line x1="0" x2="1168" y1="%.1f" y2="%.1f"/><polyline points="%s"/>%s%s</svg>',
-    Y(0), Y(0), table.concat(points, " "), mark(high, "terminus", "start", 18, 0), mark(low, "origin of replication", "end", -18, 26))
-end
-
 local function home(doc)
   local modules, groups, extensions = course()
   local out = {}
   local function add(text, ...) out[#out + 1] = select("#", ...) > 0 and string.format(text, ...) or text end
-  add([[<div class="trk-home"><section class="trk-hero"><p class="trk-title">Turn a biological question into an analysis you can rerun</p><div>
-<p>Twelve modules in R, from your first vector to genomic intervals, packages and Shiny. For biology students with little or no programming experience.</p>
-<p class="trk-buttons"><a class="trk-button" href="#start-here">First steps</a> <a class="trk-button is-line" href="exercises/growth-vectors.html">Try R in your browser</a></p></div></section>
+  add([[<div class="trk-home"><section class="trk-hero"><p class="trk-title">R for Biologists</p>
+<p>R programming and scientific computing for biology students with little or no programming experience: twelve weekly modules, a capstone project on real data, and self-study extensions.</p>
+<p class="trk-buttons"><a class="trk-button" href="start-here.html">Start here</a> <a class="trk-button is-line" href="exercises/growth-vectors.html">Try R in your browser</a></p></section>
 ]])
   add('%s', '<section class="trk-resume" hidden aria-label="Continue reading" data-pages="' .. esc(reading_pages()) .. '"></section>')
   add([[<section class="trk-map" id="course-map" aria-label="Course map"><div class="trk-scroll"><div class="trk-wide">
@@ -621,14 +597,8 @@ local function home(doc)
   for _, e in ipairs(extensions) do
     add('<a href="lessons/%s.html" aria-label="%s (self-study)"><b>%s</b> %s</a>', e.stem, esc(full_name(e)), e.tile, esc(e.short))
   end
-  add([[<span>E5–E9 are planned and not yet available: targets, purrr, how R works, large data, advanced Shiny. The extensions keep the numbers of the plan, so E10 follows E4.</span></div></section>
-<section class="trk-start" id="start-here"><div><h2>Your first steps</h2><p>Plan about 3 hours of your own work each week, plus 20 hours for the capstone.</p>
-<p>All twelve modules are written and checked, and are still being reviewed. The course has not yet been taught in this form. Your instructor will tell you each week which module and assignment to do, and confirms the assessment rules before the course starts.</p></div>
-<ol><li>Read <a href="start-here.html">how the course works</a>. Ten minutes.</li><li><a href="exercises/growth-vectors.html">Try R in your browser</a>. Nothing to install, no account.</li><li><a href="setup/index.html#ai-service">Register for the course AI service</a>. Do this early: approval can take several days.</li><li>At the first class you get a server key: <a href="setup/index.html">connect Positron to the course server</a>. About 20 minutes. Your assignment folders are already there.</li><li>Start <a href="lessons/01-r-fundamentals.html">module 1</a>.</li></ol></section>
-<section class="trk-figure"><h2>Count two letters, find where a genome starts copying</h2><p>Cumulative GC skew along the <i>E. coli</i> chromosome. Its turning points fall on the terminus and origin of replication, with no annotation at all.</p>]])
-  add("%s", skew_figure())
-  add('<pre>ggplot(skew, aes(position_bp / 1e6, cumulative_skew)) +\n  geom_line()</pre></section></div>')
-  -- Keep the figure gallery and the projects section of index.qmd as they are.
+  add([[<span>E5–E9 are planned and not yet available: targets, purrr, how R works, large data, advanced Shiny. The extensions keep the numbers of the plan, so E10 follows E4.</span></div></section></div>]])
+  -- Keep the Why R and projects sections of index.qmd as they are.
   local kept, keep = pandoc.List({html(table.concat(out, "\n"))}), false
   for _, block in ipairs(doc.blocks) do
     if block.t == "Header" and block.level == 2 then

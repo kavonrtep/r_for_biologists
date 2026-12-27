@@ -177,7 +177,7 @@ def check_browser(engine, base):
     expect(rows).to_have_count(12)
     expect(rows.first).to_contain_text("Module 1 practice: objects, vectors and indexing")
     page.goto(base)
-    page.get_by_role("link", name="how the course works").click()
+    page.locator(".trk-hero").get_by_role("link", name="Start here", exact=True).click()
     expect(page).to_have_url(base + "start-here.html")
     expect(page.get_by_role("heading", name="Your first steps")).to_be_visible()
     page.get_by_role("link", name="Start module 1", exact=True).click()

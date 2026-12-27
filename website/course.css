@@ -177,38 +177,3 @@ main a[href$=".zip"]::before {
   .lc-illustration { width: 7rem; }
   .map-illustration, .listing-illustration { display: none; }
 }
-
-/* Front-page gallery of motivation figures: one figure at a time in the text column,
-   slid with native scroll-snap; the arrows and dots are added by assets/front/gallery.js. */
-.gallery { margin: 1.4rem 0 1.8rem; }
-.gallery-track {
-  display: flex; gap: 1.5rem; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
-}
-.gallery-track::-webkit-scrollbar { display: none; }
-.gallery-track:focus-visible { outline: 2px solid var(--leaf-2); outline-offset: 3px; }
-.gallery-slide {
-  flex: 0 0 100%; scroll-snap-align: center; margin: 0;
-  display: flex; flex-direction: column; gap: 0.7rem;
-  background: #fff; border: 1px solid var(--sage-2); border-radius: 0.6rem;
-  padding: 1rem 1.2rem 1.1rem;
-}
-.gallery-slide img { width: 100%; height: auto; }
-.gallery-slide figcaption { font-size: 0.95rem; color: #36443b; line-height: 1.45; }
-.gallery-slide figcaption strong { color: var(--leaf); }
-.gallery-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.8rem; }
-.gallery:not(.has-controls) .gallery-controls { display: none; }
-.gallery-arrow {
-  width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  border: 1px solid var(--sage-2); background: #fff; color: var(--leaf);
-  font-size: 1.5rem; line-height: 1; cursor: pointer;
-}
-.gallery-arrow:hover:not(:disabled) { background: var(--sage); border-color: var(--leaf-2); }
-.gallery-arrow:disabled { opacity: 0.3; cursor: default; }
-.gallery-dots { display: flex; gap: 0.45rem; }
-.gallery-dot {
-  width: 0.62rem; height: 0.62rem; padding: 0; border-radius: 50%; cursor: pointer;
-  border: 1px solid var(--leaf-2); background: #fff;
-}
-.gallery-dot.is-current { background: var(--leaf); }
-@media (prefers-reduced-motion: reduce) { .gallery-track { scroll-behavior: auto; } }
