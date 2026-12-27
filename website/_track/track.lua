@@ -670,10 +670,14 @@ function Pandoc(doc)
   if not quarto.doc.is_format("html:js") or quarto.doc.is_format("revealjs") then return nil end
   -- course.css is the last stylesheet in the head, so track.css is linked at
   -- the start of the body, where its equal rules win without !important.
-  quarto.doc.add_html_dependency({name = "track-design", version = "1.0.0",
+  -- The version carries a hash of the style and the script, so their address changes
+  -- with their content and no browser keeps an old copy after a publish.
+  local stamp = pandoc.utils.sha1(read_file(path.join({site, "_track", "track.css"})) .. read_file(path.join({site, "_track", "track.js"})))
+  local version = "1.0." .. tonumber(stamp:sub(1, 7), 16)
+  quarto.doc.add_html_dependency({name = "track-design", version = version,
     resources = {{name = "track.css", path = "track.css"}}, scripts = {{path = "track.js", afterBody = true}}})
   quarto.doc.include_text("before-body",
-    '<link rel="stylesheet" href="' .. root .. 'site_libs/quarto-contrib/track-design-1.0.0/track.css">')
+    '<link rel="stylesheet" href="' .. root .. 'site_libs/quarto-contrib/track-design-' .. version .. '/track.css">')
 
   if here == "index.qmd" then home(doc) return doc end
 
